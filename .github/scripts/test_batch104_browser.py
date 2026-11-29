@@ -116,7 +116,7 @@ class Browser104(unittest.TestCase):
     def test_new_arabic_lessons_and_chain(self):
         for route,nav in ((TCI,"/ar/inference/confidence-intervals/ci-for-mean-sigma-known-z/"),
                           (NORM,"/ar/inference/assumptions-robustness/independence-and-dependence/"),
-                          (PREC,"/inference/confidence-intervals/common-mistakes-and-interpretation/"),
+                          (PREC,"/ar/inference/confidence-intervals/common-mistakes-and-interpretation/"),
                           ("/ar"+PROP,"/ar/inference/confidence-intervals/ci-for-difference-of-means-independent/")):
             for width in (320,375):
                 with self.subTest(route=route,width=width):

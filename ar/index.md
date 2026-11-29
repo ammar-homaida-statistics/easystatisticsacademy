@@ -41,6 +41,10 @@ lang: ar
 <p><a href="/ar/inference/confidence-intervals/ci-for-difference-of-proportions/">فترة الثقة للفرق بين نسبتين — درس عربي ومختبر والد/نيوكومب</a></p>
 <p><a href="/ar/inference/confidence-intervals/ci-for-difference-of-means-independent/">فترة الثقة للفرق بين متوسطين — درس عربي ومختبر ويلش</a></p>
 <p><a href="/ar/inference/assumptions-robustness/model-assumptions-vs-design-assumptions/">افتراضات النموذج مقابل افتراضات التصميم — درس عربي</a></p>
+<p><a href="/ar/inference/confidence-intervals/ci-for-paired-mean-difference/">فترة الثقة لمتوسط الفروق الزوجية — درس عربي ومختبران تفاعليان</a></p>
+<p><a href="/ar/inference/confidence-intervals/common-mistakes-and-interpretation/">أخطاء شائعة في تفسير فترات الثقة — درس عربي</a></p>
+<p><a href="/ar/inference/assumptions-robustness/assumptions-vs-robustness-mindset/">عقلية الافتراضات والمتانة — درس عربي</a></p>
+<p><a href="/ar/inference/power-sample-size/power-curve-and-tradeoffs/">منحنيات القوة والمفاضلات — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-independence-test/">اختبار كاي تربيع للاستقلال — درس عربي ومختبر تفاعلي لجدول 2 × 2</a></p>

@@ -4,6 +4,8 @@ title: Power Curves and Trade-Offs
 description: Learn how power changes with effect size, sample size, significance level, and variability, and understand the key trade-offs in study design.
 permalink: /inference/power-sample-size/power-curve-and-tradeoffs/
 sidebar: false
+learning_resource: true
+translation_pair: power-curve-and-tradeoffs
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Power Curves and Trade-Offs</h1>
+
+    <p><a href="/ar/inference/power-sample-size/power-curve-and-tradeoffs/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: منحنيات القوة والمفاضلات</a></p>
 {% include lab-noscript.html %}
 
     <p class="lead">

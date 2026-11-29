@@ -90,7 +90,7 @@ translation_pair: model-assumptions-vs-design-assumptions
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/inference/assumptions-robustness/assumptions-vs-robustness-mindset/" hreflang="en" lang="en" dir="ltr">← Previous: Assumptions vs Robustness Mindset (English)</a>
+<a class="btn btn-outline" href="/ar/inference/assumptions-robustness/assumptions-vs-robustness-mindset/">→ السابق: عقلية الافتراضات والمتانة</a>
 <a class="btn" href="/ar/inference/assumptions-robustness/checking-normality-what-and-why/">التالي: فحص الطبيعية ←</a>
 </div>
 </div></section>

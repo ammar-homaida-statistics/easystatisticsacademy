@@ -4,6 +4,8 @@ title: Assumptions vs Robustness Mindset
 description: Learn why statistical methods rely on assumptions, what robustness means, and how to think critically about conclusions when assumptions are imperfect.
 permalink: /inference/assumptions-robustness/assumptions-vs-robustness-mindset/
 sidebar: false
+learning_resource: true
+translation_pair: assumptions-vs-robustness-mindset
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +38,8 @@ sidebar: false
     </div>
 
     <h1>Assumptions vs Robustness Mindset</h1>
+
+    <p><a href="/ar/inference/assumptions-robustness/assumptions-vs-robustness-mindset/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: عقلية الافتراضات والمتانة</a></p>
 
     <p class="lead">
       Every statistical method relies on assumptions.

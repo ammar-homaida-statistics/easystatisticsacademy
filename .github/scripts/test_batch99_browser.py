@@ -111,7 +111,7 @@ class Browser99(unittest.TestCase):
 
     def test_arabic_lessons_and_links(self):
         for route,next_href in (("/ar"+ALPHA,"/ar/inference/hypothesis-testing/type1-type2-errors/"),
-                                ("/ar"+ES,"/inference/power-sample-size/power-curve-and-tradeoffs/")):
+                                ("/ar"+ES,"/ar/inference/power-sample-size/power-curve-and-tradeoffs/")):
             for width in (320,375):
                 with self.subTest(route=route,width=width):
                     self.page.set_viewport_size({"width":width,"height":820})

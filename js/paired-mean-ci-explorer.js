@@ -74,6 +74,8 @@ function paired(mean,sd,n,level){
 window.esaPairedCIMath={paired,tQuantile};
 const root=document.getElementById('esa-paired-ci-lab');if(!root)return;
 const get=id=>root.querySelector('#esa-pci-'+id),ids=['mean','sd','n','level'];
+const AR=root.dataset.locale==='ar';
+const T=AR?{error:'أدخل متوسط فروق منتهيًا، وانحرافًا معياريًا موجبًا للفروق، وعدد أزواج صحيحًا من 2 إلى 1,000,000، ومستوى ثقة متاحًا.',inside:'الصفر داخل هذه الفترة؛ واختبار t الزوجي ثنائي الطرف المقابل لا يرفض فرضية أن متوسط الفروق صفر عند مستوى الدلالة المقابل.',outside:'الصفر خارج هذه الفترة؛ واختبار t الزوجي ثنائي الطرف المقابل يرفض فرضية أن متوسط الفروق صفر عند مستوى الدلالة المقابل.',title:'فترة الثقة لمتوسط الفروق الزوجية',desc:'فترة أفقية، والتقدير النقطي، وخط عمودي متقطع عند الصفر.',aria:(l,lo,up,m)=>'فترة ثقة '+l+'% من '+lo+' إلى '+up+'؛ متوسط الفروق المقدَّر '+m+'؛ الخط المتقطع عند الصفر.'}:{error:'Enter finite mean difference, positive sample SD, integer number of pairs 2–1,000,000, and a supported confidence level.',inside:'Zero lies within this interval; the corresponding two-sided t test does not reject a zero mean difference at the matching significance level.',outside:'Zero lies outside this interval; the corresponding two-sided t test rejects a zero mean difference at the matching significance level.',title:'Confidence interval for mean paired difference',desc:'Horizontal interval, point estimate and vertical dashed null line at zero.',aria:(l,lo,up,m)=>l+' percent confidence interval from '+lo+' to '+up+'; estimated mean paired difference '+m+'; dashed line at zero.'};
 const el=(tag,attrs={},content)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(content!==undefined)n.textContent=String(content);return n;};
 function render(){
  const data=ids.map(id=>get(id).value.trim());
@@ -81,14 +83,14 @@ function render(){
  const stats=paired(mean,sd,n,level),error=get('error'),results=get('results'),chart=get('chart');
  error.hidden=Boolean(stats);results.hidden=!stats;chart.hidden=!stats;
  ids.forEach(id=>get(id).setAttribute('aria-invalid',stats?'false':'true'));
- if(!stats){get('error').textContent='Enter finite mean difference, positive sample SD, integer number of pairs 2–1,000,000, and a supported confidence level.';return;}
+ if(!stats){get('error').textContent=T.error;return;}
  for(const name of ['df','se','critical','margin','lower','upper'])get(name).textContent=stats[name].toFixed(5);
- get('zero').textContent=stats.includesZero?'Zero lies within this interval; the corresponding two-sided t test does not reject a zero mean difference at the matching significance level.':'Zero lies outside this interval; the corresponding two-sided t test rejects a zero mean difference at the matching significance level.';
+ get('zero').textContent=stats.includesZero?T.inside:T.outside;
  const scale=Math.max(stats.margin*.3,1e-6),min=Math.min(stats.lower,0)-scale,max=Math.max(stats.upper,0)+scale;
  const x=v=>35+(v-min)/(max-min)*560;
- const nodes=[el('title',{},'Confidence interval for mean paired difference'),el('desc',{},'Horizontal interval, point estimate and vertical dashed null line at zero.'),el('line',{x1:35,x2:595,y1:90,y2:90,stroke:'currentColor'}),el('line',{x1:x(0),x2:x(0),y1:22,y2:112,stroke:'#64748b','stroke-dasharray':'5 5'}),el('line',{x1:x(stats.lower),x2:x(stats.upper),y1:55,y2:55,stroke:'#0f766e','stroke-width':7}),el('circle',{cx:x(stats.lower),cy:55,r:5,fill:'#0f766e'}),el('circle',{cx:x(stats.upper),cy:55,r:5,fill:'#0f766e'}),el('circle',{cx:x(stats.mean),cy:55,r:7,fill:'#b45309'}),el('text',{x:35,y:115,fill:'currentColor','font-size':12},min.toFixed(2)),el('text',{x:595,y:115,fill:'currentColor','font-size':12,'text-anchor':'end'},max.toFixed(2))];
+ const nodes=[el('title',{},T.title),el('desc',{},T.desc),el('line',{x1:35,x2:595,y1:90,y2:90,stroke:'currentColor'}),el('line',{x1:x(0),x2:x(0),y1:22,y2:112,stroke:'#64748b','stroke-dasharray':'5 5'}),el('line',{x1:x(stats.lower),x2:x(stats.upper),y1:55,y2:55,stroke:'#0f766e','stroke-width':7}),el('circle',{cx:x(stats.lower),cy:55,r:5,fill:'#0f766e'}),el('circle',{cx:x(stats.upper),cy:55,r:5,fill:'#0f766e'}),el('circle',{cx:x(stats.mean),cy:55,r:7,fill:'#b45309'}),el('text',{x:35,y:115,fill:'currentColor','font-size':12},min.toFixed(2)),el('text',{x:595,y:115,fill:'currentColor','font-size':12,'text-anchor':'end'},max.toFixed(2))];
  chart.replaceChildren(...nodes);
- chart.setAttribute('aria-label',level+' percent confidence interval from '+stats.lower.toFixed(4)+' to '+stats.upper.toFixed(4)+'; estimated mean paired difference '+stats.mean.toFixed(4)+'; dashed line at zero.');
+ chart.setAttribute('aria-label',T.aria(level,stats.lower.toFixed(4),stats.upper.toFixed(4),stats.mean.toFixed(4)));
 }
 ids.forEach(id=>get(id).addEventListener('input',render));
 get('reset').addEventListener('click',()=>{get('mean').value='4.2';get('sd').value='3';get('n').value='10';get('level').value='95';render();});
