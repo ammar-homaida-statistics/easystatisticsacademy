@@ -478,6 +478,27 @@ sidebar: false
 
     </ul>
 
+    <section class="concept-box" id="esa-tss-lab" aria-labelledby="esa-tss-heading" style="min-width:0;overflow-wrap:anywhere">
+      <h2 id="esa-tss-heading">Interactive Sample-Size Planner for a t Test</h2>
+      <p>When σ is unknown, the test uses the Student t statistic, and its power follows the <strong>noncentral t distribution</strong> with <span dir="ltr">n − 1</span> degrees of freedom and noncentrality <span dir="ltr">d√n</span>, where <span dir="ltr">d = (μ − μ₀)/σ</span> is the standardized effect assumed for planning. The laboratory searches for the smallest n whose exact power reaches the target and compares it with the familiar normal formula.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px">
+        <label for="esa-tss-d">Standardized effect d (0.05–3)<input id="esa-tss-d" type="number" min="0.05" max="3" step="0.05" value="0.5" style="width:100%"></label>
+        <label for="esa-tss-alpha">Significance level α<select id="esa-tss-alpha" style="width:100%"><option value="0.01">0.01</option><option value="0.05" selected>0.05</option><option value="0.1">0.10</option></select></label>
+        <label for="esa-tss-power">Target power<select id="esa-tss-power" style="width:100%"><option value="0.8" selected>0.80</option><option value="0.9">0.90</option><option value="0.95">0.95</option></select></label>
+        <label for="esa-tss-sides">Alternative<select id="esa-tss-sides" style="width:100%"><option value="2" selected>Two-sided</option><option value="1">One-sided (direction of d)</option></select></label>
+      </div>
+      <p id="esa-tss-error" role="alert" hidden></p>
+      <div id="esa-tss-results" aria-live="polite">
+        <p><strong>Exact t-test sample size:</strong> n = <output id="esa-tss-nt">—</output> (critical t: <output id="esa-tss-critical">—</output>; exact power: <output id="esa-tss-powert">—</output>; power at n − 1: <output id="esa-tss-below">—</output>)</p>
+        <p>Normal formula <span dir="ltr">((z₁₋α/k + z_power)/d)²</span> = <output id="esa-tss-raw">—</output>, rounded up: n = <output id="esa-tss-nz">—</output> (exact t power at this n: <output id="esa-tss-powerz">—</output>). With Guenther's correction <span dir="ltr">+ (z₁₋α/k)²/2</span>: n = <output id="esa-tss-ng">—</output>.</p>
+        <p id="esa-tss-note"></p>
+      </div>
+      <svg id="esa-tss-chart" role="img" viewBox="0 0 630 235" style="display:block;width:100%;height:auto" aria-label="Exact t-test power versus sample size"></svg>
+      <button class="btn btn-outline" type="button" id="esa-tss-reset">Reset example</button>
+      <p class="muted-mini">Here k = 2 for a two-sided test and k = 1 for a one-sided test. Assumptions: independent observations from a normal population (or paired differences that are approximately normal — the same calculation applies to a paired t test with d = μ_d/σ_d). The planning effect d must be chosen on substantive grounds; using an effect estimated from a small pilot study usually makes the plan optimistic. Exact values agree with <code>scipy.stats.nct</code> and with simulated rejection rates. The two-sided power includes the small probability of rejecting in the wrong direction.</p>
+    </section>
+    <script defer src="/js/t-sample-size-planner.js"></script>
+
     <h2>The Role of Effect Size</h2>
 
     <p>

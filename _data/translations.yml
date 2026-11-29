@@ -236,3 +236,15 @@
 - id: model-assumptions-vs-design-assumptions
   en: /inference/assumptions-robustness/model-assumptions-vs-design-assumptions/
   ar: /ar/inference/assumptions-robustness/model-assumptions-vs-design-assumptions/
+- id: ci-for-paired-mean-difference
+  en: /inference/confidence-intervals/ci-for-paired-mean-difference/
+  ar: /ar/inference/confidence-intervals/ci-for-paired-mean-difference/
+- id: common-mistakes-and-interpretation
+  en: /inference/confidence-intervals/common-mistakes-and-interpretation/
+  ar: /ar/inference/confidence-intervals/common-mistakes-and-interpretation/
+- id: assumptions-vs-robustness-mindset
+  en: /inference/assumptions-robustness/assumptions-vs-robustness-mindset/
+  ar: /ar/inference/assumptions-robustness/assumptions-vs-robustness-mindset/
+- id: power-curve-and-tradeoffs
+  en: /inference/power-sample-size/power-curve-and-tradeoffs/
+  ar: /ar/inference/power-sample-size/power-curve-and-tradeoffs/

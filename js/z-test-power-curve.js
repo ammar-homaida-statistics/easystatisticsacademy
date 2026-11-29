@@ -38,6 +38,8 @@ function power(effect,n,alpha){
 window.esaPowerCurveMath={normalCDF,inverseCDF,power};
 const root=document.getElementById("esa-power-curve-lab");if(!root)return;
 const get=k=>root.querySelector("#esa-pcurve-"+k);
+const AR=root.dataset.locale==="ar";
+const TX=AR?{error:"أدخل حجم أثر بين −3 و3، وحجم عيّنة صحيحًا من 2 إلى 10000، واختر مستوى دلالة متاحًا.",title:"القدرة بتقريب التوزيع الطبيعي مع تغيّر حجم العيّنة",desc:"اختبار z ثنائي الطرف بحجم أثر معياري ومستوى دلالة ثابتين؛ النقطة تمثّل حجم العيّنة المختار.",line:"قدرة 80%",aria:(e,a,n,p)=>"منحنى القدرة لحجم أثر معياري "+e+" ومستوى دلالة "+a+". حجم العيّنة المختار "+n+" يعطي قدرة "+p+"."}:{error:"Enter an effect size between -3 and 3, integer sample size from 2 to 10000, and an available significance level.",title:"Normal approximation power as sample size changes",desc:"Two-sided Z test, fixed standardized effect and significance level. The point marks the selected sample size.",line:"80% power",aria:(e,a,n,p)=>"Power curve for standardized effect "+e+", alpha "+a+". Selected sample size "+n+" gives power "+p+"."};
 const ns="http://www.w3.org/2000/svg";
 function node(tag,attrs={},content){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));if(content!==undefined)e.textContent=String(content);return e;}
 function render(){
@@ -47,14 +49,14 @@ function render(){
  error.hidden=!!result;out.hidden=!result;chart.hidden=!result;
  // SVG display:block overrides the UA [hidden] rule; explicitly hide invalid charts.
  chart.style.display=result?"block":"none";
- if(!result){error.textContent="Enter an effect size between -3 and 3, integer sample size from 2 to 10000, and an available significance level.";return;}
+ if(!result){error.textContent=TX.error;return;}
  for(const k of ["power","beta","critical"])get(k).textContent=result[k].toFixed(5);
  get("noncentrality").textContent=result.noncentrality.toFixed(4);
  const maxN=Math.max(100,Math.min(10000,Math.ceil(result.n*1.5/10)*10));
  const sx=n=>45+540*(n-2)/(maxN-2),sy=p=>200-160*p;
  const pts=[];for(let i=0;i<=100;i++){const n=Math.max(2,Math.round(2+(maxN-2)*i/100));pts.push([sx(n),sy(power(result.effect,n,result.alpha).power)]);}
- const shapes=[node("title",{},"Normal approximation power as sample size changes"),node("desc",{},"Two-sided Z test, fixed standardized effect and significance level. The point marks the selected sample size."),node("line",{x1:45,x2:585,y1:200,y2:200,stroke:"currentColor"}),node("line",{x1:45,x2:45,y1:40,y2:200,stroke:"currentColor"}),node("line",{x1:45,x2:585,y1:72,y2:72,stroke:"#64748b","stroke-dasharray":"5 5"}),node("text",{x:50,y:68,fill:"currentColor","font-size":11},"80% power"),node("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:"#0f766e","stroke-width":3}),node("circle",{cx:sx(result.n),cy:sy(result.power),r:6,fill:"#b45309"}),node("text",{x:45,y:222,fill:"currentColor","font-size":12},"n = 2"),node("text",{x:585,y:222,fill:"currentColor","font-size":12,"text-anchor":"end"},"n = "+maxN)];
- chart.replaceChildren(...shapes);chart.setAttribute("aria-label","Power curve for standardized effect "+result.effect+", alpha "+result.alpha+". Selected sample size "+result.n+" gives power "+result.power.toFixed(4)+".");
+ const shapes=[node("title",{},TX.title),node("desc",{},TX.desc),node("line",{x1:45,x2:585,y1:200,y2:200,stroke:"currentColor"}),node("line",{x1:45,x2:45,y1:40,y2:200,stroke:"currentColor"}),node("line",{x1:45,x2:585,y1:72,y2:72,stroke:"#64748b","stroke-dasharray":"5 5"}),node("text",{x:50,y:68,fill:"currentColor","font-size":11},TX.line),node("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:"#0f766e","stroke-width":3}),node("circle",{cx:sx(result.n),cy:sy(result.power),r:6,fill:"#b45309"}),node("text",{x:45,y:222,fill:"currentColor","font-size":12},"n = 2"),node("text",{x:585,y:222,fill:"currentColor","font-size":12,"text-anchor":"end"},"n = "+maxN)];
+ chart.replaceChildren(...shapes);chart.setAttribute("aria-label",TX.aria(result.effect,result.alpha,result.n,result.power.toFixed(4)));
 }
 ["effect","n","alpha"].forEach(id=>get(id).addEventListener("input",render));
 get("reset").addEventListener("click",()=>{get("effect").value="0.5";get("n").value="40";get("alpha").value="0.05";render();});

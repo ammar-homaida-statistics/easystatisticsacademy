@@ -244,6 +244,6 @@ translation_pair: ci-for-difference-of-proportions
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/inference/confidence-intervals/ci-for-difference-of-means-independent/">→ السابق: فترة الثقة للفرق بين متوسطين</a>
-<a class="btn" href="/inference/confidence-intervals/ci-for-paired-mean-difference/" hreflang="en" lang="en" dir="ltr">Next: CI for Paired Mean Difference (English) →</a>
+<a class="btn" href="/ar/inference/confidence-intervals/ci-for-paired-mean-difference/">التالي: فترة الثقة لمتوسط الفروق الزوجية ←</a>
 </div>
 </div></section>

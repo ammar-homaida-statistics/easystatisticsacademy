@@ -4,6 +4,8 @@ title: Common Mistakes and Interpretation
 description: Learn the most common confidence interval misconceptions and how to interpret intervals correctly in statistical inference.
 permalink: /inference/confidence-intervals/common-mistakes-and-interpretation/
 sidebar: false
+learning_resource: true
+translation_pair: common-mistakes-and-interpretation
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Common Mistakes and Interpre<wbr>tation</h1>
+
+    <p><a href="/ar/inference/confidence-intervals/common-mistakes-and-interpretation/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: أخطاء شائعة في تفسير فترات الثقة</a></p>
 
     <p class="lead">
       Confidence intervals are among the most useful tools in statistics, but they are also among the most frequently misunderstood.

@@ -85,7 +85,7 @@ s_{\mathrm{pooled}}^2=\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2},\quad s_{\math
 </ul></div>
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/inference/power-sample-size/what-is-statistical-power/">→ السابق: ما القوة الإحصائية؟</a>
-<a class="btn" href="/inference/power-sample-size/power-curve-and-tradeoffs/" hreflang="en">التالي: منحنيات القوة والمفاضلات (بالإنجليزية) ←</a>
+<a class="btn" href="/ar/inference/power-sample-size/power-curve-and-tradeoffs/">التالي: منحنيات القوة والمفاضلات ←</a>
 </div>
 </div></section>
 <style>

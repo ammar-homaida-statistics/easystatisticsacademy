@@ -4,6 +4,8 @@ title: Confidence Interval for a Paired Mean Difference
 description: Learn how to construct and interpret confidence intervals for paired data such as before-and-after studies and matched observations.
 permalink: /inference/confidence-intervals/ci-for-paired-mean-difference/
 sidebar: false
+learning_resource: true
+translation_pair: ci-for-paired-mean-difference
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Confidence Interval for a Paired Mean Difference</h1>
+
+    <p><a href="/ar/inference/confidence-intervals/ci-for-paired-mean-difference/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: فترة الثقة لمتوسط الفروق الزوجية</a></p>
 
     <p class="lead">
       Not all comparisons involve independent groups.

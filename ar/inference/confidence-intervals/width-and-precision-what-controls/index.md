@@ -161,7 +161,7 @@ translation_pair: width-and-precision-what-controls
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/inference/confidence-intervals/ci-for-paired-mean-difference/" hreflang="en" lang="en" dir="ltr">← Previous: CI for Paired Mean Difference (English)</a>
-<a class="btn" href="/inference/confidence-intervals/common-mistakes-and-interpretation/" hreflang="en" lang="en" dir="ltr">Next: Common Mistakes and Interpretation (English) →</a>
+<a class="btn btn-outline" href="/ar/inference/confidence-intervals/ci-for-paired-mean-difference/">→ السابق: فترة الثقة لمتوسط الفروق الزوجية</a>
+<a class="btn" href="/ar/inference/confidence-intervals/common-mistakes-and-interpretation/">التالي: أخطاء شائعة في تفسير فترات الثقة ←</a>
 </div>
 </div></section>
