@@ -4,6 +4,8 @@ title: Sample Size for a Mean
 description: Learn how sample size requirements are determined for estimating and testing population means with desired precision and power.
 permalink: /inference/power-sample-size/sample-size-for-mean/
 sidebar: false
+learning_resource: true
+translation_pair: sample-size-for-mean
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,7 @@ sidebar: false
 
     <h1>Sample Size for a Mean</h1>
 {% include lab-noscript.html %}
+    <p><a href="/ar/inference/power-sample-size/sample-size-for-mean/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: حجم العيّنة لتقدير المتوسط واختباره</a></p>
 
     <p class="lead">
       One of the most important questions in study design is determining how many observations are needed before collecting data.

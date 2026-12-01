@@ -4,6 +4,8 @@ title: Sample Size for a Proportion
 description: Learn how sample-size requirements are determined when estimating or testing population proportions and percentages.
 permalink: /inference/power-sample-size/sample-size-for-proportion/
 sidebar: false
+learning_resource: true
+translation_pair: sample-size-for-proportion
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,7 @@ sidebar: false
 
     <h1>Sample Size for a Proportion</h1>
 {% include lab-noscript.html %}
+    <p><a href="/ar/inference/power-sample-size/sample-size-for-proportion/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: حجم العيّنة للنسبة</a></p>
 
     <p class="lead">
       Many studies focus on proportions rather than means.
@@ -530,7 +533,7 @@ n_0\propto\frac{1}{E^2}
     </div>
 
     <p>
-      Smaller effects generally require larger samples to detect at fixed significance level, power, and experimental design. The precision calculator below is not a power calculator.
+      Smaller effects generally require larger samples to detect at fixed significance level, power, and experimental design. The precision calculator above is not a power calculator; the two-proportion planner later in this lesson addresses power.
     </p>
 
     <h2>The Role of Baseline Proportion</h2>
@@ -558,6 +561,65 @@ p_{\mathrm{plan}}=0.5
     <p>
       Consequently, required sample sizes also depend on the expected baseline proportion.
     </p>
+
+    <h2>A Formula for Comparing Two Proportions</h2>
+
+    <p>
+      Suppose two independent groups of equal size n are compared with the two-sided pooled z test of H₀: p₁ = p₂ (equivalently, the Pearson chi-square test without continuity correction) at level α. To reach power 1 − β when the true proportions are p₁ and p₂, the usual normal-approximation planning formula for the size of <strong>each group</strong> is:
+    </p>
+
+    \[
+n=\frac{\left[z_{1-\alpha/2}\sqrt{2\bar p\,\bar q}+z_{1-\beta}\sqrt{p_1q_1+p_2q_2}\right]^2}{(p_1-p_2)^2}
+\]
+
+    <p>
+      where \(q_i=1-p_i\), \(\bar p=(p_1+p_2)/2\) and \(\bar q=1-\bar p\). The first square root is the standard-error term under H₀ (common proportion) and the second is the term under the planned alternative.
+    </p>
+
+    <h2>Worked Example: 10% versus 11%</h2>
+
+    <p>
+      With p₁ = 0.10, p₂ = 0.11, α = 0.05 (two-sided) and power 0.80, we have \(z_{0.975}=1.95996\), \(z_{0.80}=0.84162\) and \(\bar p=0.105\):
+    </p>
+
+    \[
+n=\frac{\left[1.95996\sqrt{0.18795}+0.84162\sqrt{0.1879}\right]^2}{0.01^2}\approx14{,}750.8
+\]
+
+    <p>
+      Rounding up gives <strong>14,751 per group</strong>, or 29,502 participants in total, to detect a one-percentage-point increase. For 10% versus 20% the same formula gives only 199 per group: the required size grows roughly with 1/(p₁ − p₂)².
+    </p>
+
+    <h2>Is the Approximate Formula Accurate?</h2>
+
+    <p>
+      The formula relies on a normal approximation. The exact power of the planned design can be computed by summing over both binomial distributions all outcomes (x₁, x₂) that lead to rejection. For 10% versus 11% with 14,751 per group the exact power is 0.8002; for 10% versus 20% with 199 per group it is 0.8088. The approximation can also fall short: for 50% versus 60% with α = 0.01 and target power 0.90 it gives 735 per group, whose exact power is 0.8986.
+    </p>
+
+    <p>
+      If the analysis will use the continuity-corrected (Yates) chi-square test, the Fleiss–Tytun–Ury correction enlarges the size: \(n_{cc}=\tfrac{n}{4}\bigl(1+\sqrt{1+4/(n\lvert\Delta\rvert)}\bigr)^2\), where n is the unrounded value above and Δ = p₁ − p₂.
+    </p>
+
+    <section class="concept-box" id="esa-tpp-lab" aria-labelledby="esa-tpp-heading" style="min-width:0;overflow-wrap:anywhere">
+      <h2 id="esa-tpp-heading">Interactive Two-Proportion Sample-Size Planner</h2>
+      <p>Plan equal groups for a <strong>two-sided test comparing two independent proportions</strong>. The planner applies the formula above, then computes the <strong>exact power</strong> of that design from the two binomial distributions, so you can see whether the approximation reaches its target.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px">
+        <label for="esa-tpp-p1">Proportion in group 1, p₁<input id="esa-tpp-p1" type="number" min="0.001" max="0.999" step="0.01" value="0.1" style="width:100%"></label>
+        <label for="esa-tpp-p2">Proportion in group 2, p₂<input id="esa-tpp-p2" type="number" min="0.001" max="0.999" step="0.01" value="0.2" style="width:100%"></label>
+        <label for="esa-tpp-alpha">Significance level α (two-sided)<select id="esa-tpp-alpha" style="width:100%"><option value="0.01">0.01</option><option value="0.05" selected>0.05</option><option value="0.1">0.10</option></select></label>
+        <label for="esa-tpp-power">Target power<select id="esa-tpp-power" style="width:100%"><option value="0.8" selected>0.80</option><option value="0.9">0.90</option><option value="0.95">0.95</option></select></label>
+      </div>
+      <p id="esa-tpp-error" role="alert" hidden></p>
+      <div id="esa-tpp-results" aria-live="polite">
+        <p><strong>Normal-approximation formula:</strong> unrounded n = <output id="esa-tpp-raw">—</output>; size per group n = <output id="esa-tpp-n">—</output> (total <output id="esa-tpp-total">—</output>). Exact power of the pooled z test at this n: <output id="esa-tpp-powern">—</output>.</p>
+        <p><strong>Continuity-corrected (Fleiss–Tytun–Ury):</strong> unrounded n = <output id="esa-tpp-rawcc">—</output>; size per group n = <output id="esa-tpp-ncc">—</output>. Exact power of the Yates-corrected test at this n: <output id="esa-tpp-powercc">—</output>.</p>
+        <p>Exact type I error rate of the pooled z test at size n when both proportions equal p₁: <output id="esa-tpp-size">—</output>.</p>
+        <p id="esa-tpp-note"></p>
+      </div>
+      <button class="btn btn-outline" type="button" id="esa-tpp-reset">Reset example</button>
+      <p class="muted-mini">Assumptions: two independent simple random samples (or randomized groups) of equal size, independent Bernoulli outcomes, and a two-sided test. Exact power is the probability of rejection summed over all binomial outcomes (binomial mass more than ten standard deviations plus ten counts from the mean is neglected; it was below 10⁻²⁰ in every case checked). Because the outcomes are discrete, exact power does not increase smoothly with n, and the actual type I error rate can differ from α. The planning proportions must come from substantive knowledge or earlier studies, not from the data to be analysed. Unequal allocation, clustering, one-sided tests and nonresponse are not covered.</p>
+    </section>
+    <script defer src="/js/two-proportion-power.js"></script>
 
     <h2>Polling Example</h2>
 
@@ -670,7 +732,7 @@ p_{\mathrm{plan}}=0.5
 
         <li>Required sample size depends on baseline proportion and variability</li>
 
-        <li>Smaller effects require larger samples to detect</li>
+        <li>Smaller effects require larger samples to detect, and the exact power of a planned design can differ from the value targeted by the approximation</li>
 
         <li>Polling and A/B testing rely heavily on proportion-based sample-size calculations</li>
 

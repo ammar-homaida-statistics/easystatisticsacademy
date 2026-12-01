@@ -4,6 +4,8 @@ title: Reporting Assumptions and Limitations
 description: Learn how to communicate assumptions, limitations, uncertainty, and robustness transparently so statistical conclusions can be interpreted appropriately.
 permalink: /inference/assumptions-robustness/reporting-assumptions-and-limitations/
 sidebar: false
+learning_resource: true
+translation_pair: reporting-assumptions-and-limitations
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +38,7 @@ sidebar: false
     </div>
 
     <h1>Reporting Assumptions and Limitations</h1>
+    <p><a href="/ar/inference/assumptions-robustness/reporting-assumptions-and-limitations/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الإبلاغ عن الافتراضات والقيود</a></p>
 
     <p class="lead">
       Every statistical analysis relies on assumptions and faces limitations.
