@@ -117,7 +117,7 @@ translation_pair: power-curve-and-tradeoffs
 <div class="concept-box"><strong>الرسالة الأساسية:</strong><p>توضّح منحنيات القوة كيف يتغير احتمال اكتشاف أثر حقيقي مع تغيّر ظروف الدراسة. فالآثار الأكبر والعيّنات الأكبر ومستويات الدلالة الأعلى تزيد القوة عمومًا، بينما يقلّلها التباين الأكبر.</p></div>
 
 <h2>14. ماذا بعد؟</h2>
-<p>من أشهر تطبيقات تحليل القوة تحديد عدد المشاهدات اللازم للدراسة. يقدّم الدرس التالي (بالإنجليزية حاليًا) حسابات حجم العيّنة لتقدير المتوسط واختباره، ومعه مختبر يحسب حجم العيّنة الدقيق لاختبار t.</p>
+<p>من أشهر تطبيقات تحليل القوة تحديد عدد المشاهدات اللازم للدراسة. يقدّم الدرس التالي حسابات حجم العيّنة لتقدير المتوسط واختباره، ومعه مختبر يحسب حجم العيّنة الدقيق لاختبار t.</p>
 
 <div class="summary-box">
 <h2>خلاصة الدرس</h2>
@@ -135,6 +135,6 @@ translation_pair: power-curve-and-tradeoffs
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/inference/power-sample-size/effect-size-and-practical-importance/">→ السابق: حجم الأثر والأهمية العملية</a>
-<a class="btn" href="/inference/power-sample-size/sample-size-for-mean/" hreflang="en" lang="en" dir="ltr">Next: Sample Size for a Mean (English) →</a>
+<a class="btn" href="/ar/inference/power-sample-size/sample-size-for-mean/">التالي: حجم العيّنة لتقدير المتوسط واختباره ←</a>
 </div>
 </div></section>

@@ -3353,7 +3353,7 @@ class SearchTests(unittest.TestCase):
                 r"H_0:\ p\le0.50",
                 r"H_a:\ p>0.50",
                 "equality boundary", "before inspecting the sample results")),
-            ("/inference/power-sample-size/sample-size-for-proportion/", 15, (
+            ("/inference/power-sample-size/sample-size-for-proportion/", 17, (
                 r"\frac{z_{1-\alpha/2}^{\,2}\,p_{\mathrm{plan}}(1-p_{\mathrm{plan}})}{E^2}",
                 r"p_{\mathrm{plan}}(1-p_{\mathrm{plan}})\le\frac14",
                 r"\lceil n_0\rceil=1068",

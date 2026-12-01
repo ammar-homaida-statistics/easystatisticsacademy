@@ -45,6 +45,9 @@ lang: ar
 <p><a href="/ar/inference/confidence-intervals/common-mistakes-and-interpretation/">أخطاء شائعة في تفسير فترات الثقة — درس عربي</a></p>
 <p><a href="/ar/inference/assumptions-robustness/assumptions-vs-robustness-mindset/">عقلية الافتراضات والمتانة — درس عربي</a></p>
 <p><a href="/ar/inference/power-sample-size/power-curve-and-tradeoffs/">منحنيات القوة والمفاضلات — درس عربي ومختبر تفاعلي</a></p>
+<p><a href="/ar/inference/power-sample-size/sample-size-for-mean/">حجم العيّنة لتقدير المتوسط واختباره — درس عربي وحاسبة ومخطِّط اختبار t</a></p>
+<p><a href="/ar/inference/power-sample-size/sample-size-for-proportion/">حجم العيّنة للنسبة — درس عربي ومخطِّط القوة الدقيقة لنسبتين</a></p>
+<p><a href="/ar/inference/assumptions-robustness/reporting-assumptions-and-limitations/">الإبلاغ عن الافتراضات والقيود — درس عربي</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-independence-test/">اختبار كاي تربيع للاستقلال — درس عربي ومختبر تفاعلي لجدول 2 × 2</a></p>

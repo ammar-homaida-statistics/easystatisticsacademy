@@ -248,3 +248,12 @@
 - id: power-curve-and-tradeoffs
   en: /inference/power-sample-size/power-curve-and-tradeoffs/
   ar: /ar/inference/power-sample-size/power-curve-and-tradeoffs/
+- id: sample-size-for-mean
+  en: /inference/power-sample-size/sample-size-for-mean/
+  ar: /ar/inference/power-sample-size/sample-size-for-mean/
+- id: sample-size-for-proportion
+  en: /inference/power-sample-size/sample-size-for-proportion/
+  ar: /ar/inference/power-sample-size/sample-size-for-proportion/
+- id: reporting-assumptions-and-limitations
+  en: /inference/assumptions-robustness/reporting-assumptions-and-limitations/
+  ar: /ar/inference/assumptions-robustness/reporting-assumptions-and-limitations/
