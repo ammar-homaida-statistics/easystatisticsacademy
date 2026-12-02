@@ -13,7 +13,7 @@ translation_pair: reporting-assumptions-and-limitations
 <h1>الإبلاغ عن الافتراضات والقيود</h1>
 <p class="lead">يعتمد كل تحليل إحصائي على افتراضات، ويواجه قيودًا.</p>
 <p class="lead">ويتطلب الإبلاغ المسؤول توضيح هذه الافتراضات بجلاء، حتى يتمكن القرّاء من تقييم قوة الاستنتاجات ومصداقيتها ونطاقها.</p>
-<p><a href="/inference/assumptions-robustness/reporting-assumptions-and-limitations/" lang="en" dir="ltr">English version</a> · <a href="/inference/assumptions-robustness/sensitivity-analysis-and-specification/" lang="en" dir="ltr" hreflang="en">Previous lesson: Sensitivity Analysis and Specification (English)</a></p>
+<p><a href="/inference/assumptions-robustness/reporting-assumptions-and-limitations/" lang="en" dir="ltr">English version</a> · <a href="/ar/inference/assumptions-robustness/sensitivity-analysis-and-specification/">الدرس السابق: تحليل الحساسية والتوصيف</a></p>
 </div></section>
 <section><div class="content-narrow">
 
@@ -195,7 +195,7 @@ translation_pair: reporting-assumptions-and-limitations
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/inference/assumptions-robustness/sensitivity-analysis-and-specification/" hreflang="en" lang="en" dir="ltr">← Previous: Sensitivity Analysis and Specification (English)</a>
+<a class="btn btn-outline" href="/ar/inference/assumptions-robustness/sensitivity-analysis-and-specification/">→ السابق: تحليل الحساسية والتوصيف</a>
 <a class="btn" href="/ar/">متابعة التعلّم: الصفحة العربية الرئيسية ←</a>
 </div>
 </div></section>

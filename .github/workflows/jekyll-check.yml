@@ -109,6 +109,8 @@ jobs:
         run: python -m unittest discover -s .github/scripts -p 'test_batch106_math.py' -v
       - name: Verify Batch #107 two-proportion planner exact power vs SciPy and pure-Python enumeration, proportion lesson fixes, Arabic sample-size and reporting pages and pairs
         run: python -m unittest discover -s .github/scripts -p 'test_batch107_math.py' -v
+      - name: Verify Batch #108 Type S/M explorer vs SciPy, midpoint integration and seeded simulation, corrected power lessons, bilingual sensitivity lab, Arabic pairs and chain
+        run: python -m unittest discover -s .github/scripts -p 'test_batch108_math.py' -v
       - name: Verify homepage Courses and Code Lab showcase links, counts and markup
         run: python -m unittest discover -s .github/scripts -p 'test_home_showcase.py' -v
       - name: Inventory mathematical placeholders and reject new damage
@@ -190,6 +192,8 @@ jobs:
         run: python .github/scripts/test_batch106_browser.py --site _site
       - name: Check Batch #107 two-proportion planner, Arabic sample-size calculators and new Arabic lessons at 320/375 px
         run: python .github/scripts/test_batch107_browser.py --site _site
+      - name: Check Batch #108 Type S/M explorer, bilingual sensitivity lab and new Arabic lessons at 320/375 px
+        run: python .github/scripts/test_batch108_browser.py --site _site
       - name: Check homepage Courses and Code Lab tabs, keyboard, no-JS fallback and widths
         run: python .github/scripts/test_home_showcase_browser.py --site _site
       - name: Check generated search, CSS assets, and browser behavior

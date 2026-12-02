@@ -4,6 +4,8 @@ title: Software and Power Analysis
 description: Learn how statistical software is used to perform power analysis, estimate sample sizes, and evaluate study designs before data collection.
 permalink: /inference/power-sample-size/software-and-power-analysis/
 sidebar: false
+learning_resource: true
+translation_pair: software-and-power-analysis
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Software and Power Analysis</h1>
+
+    <p><a href="/ar/inference/power-sample-size/software-and-power-analysis/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: البرمجيات وتحليل القوة</a></p>
 
     <p class="lead">
       Modern studies rarely rely on hand calculations for power analysis.
@@ -124,7 +128,7 @@ sidebar: false
     </ul>
 
     <p>
-      Once three are specified, software can often determine the fourth.
+      Once three are specified, software can often determine the fourth. If the effect is given in raw units (for example a difference of 5 mmHg), its variability (for example the standard deviation) must be specified as well; a standardized effect size such as Cohen's d already combines the two.
     </p>
 
     <h2>The Typical Workflow</h2>
@@ -234,6 +238,32 @@ sidebar: false
 
     <p>
       Its graphical interface makes it popular among students and researchers.
+    </p>
+
+    <h2>Where to Find Power Tools</h2>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Built-in power procedures in common software (examples, not a complete list)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Software</th>
+            <th scope="col">Procedures</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>R (base package stats)</td><td><code>power.t.test</code>, <code>power.prop.test</code>, <code>power.anova.test</code></td></tr>
+          <tr><td>R (package pwr)</td><td><code>pwr.t.test</code>, <code>pwr.2p.test</code>, <code>pwr.anova.test</code>, <code>pwr.chisq.test</code> (Cohen's effect sizes)</td></tr>
+          <tr><td>Python (statsmodels)</td><td><code>statsmodels.stats.power</code>, e.g. <code>TTestIndPower</code> and <code>NormalIndPower</code> with <code>solve_power</code></td></tr>
+          <tr><td>SAS/STAT</td><td><code>PROC POWER</code> and <code>PROC GLMPOWER</code> (linear models)</td></tr>
+          <tr><td>SPSS Statistics</td><td>Analyze → Power Analysis (introduced in version 27)</td></tr>
+          <tr><td>Stata</td><td>The <code>power</code> command (introduced in Stata 13)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Programs can differ in small details. For example, R's <code>power.t.test</code> by default (<code>strict = FALSE</code>) ignores rejections in the tail opposite to the true effect, so its two-sided power can differ slightly from a formula that counts both tails. When two programs disagree, check the test, the effect-size definition and these options before suspecting an error.
     </p>
 
     <h2>Power Analysis in R</h2>
@@ -495,6 +525,8 @@ sidebar: false
 
       <li>Choosing power targets after seeing data</li>
 
+      <li>Computing "observed" (post hoc) power from the study's own estimate: it is a one-to-one function of the p-value and adds no new information (Hoenig &amp; Heisey, 2001, <em>The American Statistician</em>, 55(1), 19–24)</li>
+
       <li>Confusing statistical significance with power</li>
 
       <li>Failing to justify sample-size choices</li>
@@ -606,6 +638,9 @@ sidebar: false
         <li>Sensitivity analysis evaluates multiple design scenarios</li>
 
         <li>Simulation methods support complex power analyses</li>
+
+
+        <li>"Observed" power computed after the study is only a re-expression of the p-value</li>
 
         <li>Software results depend on assumptions and should be interpreted carefully</li>
 

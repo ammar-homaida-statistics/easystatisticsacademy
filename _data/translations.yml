@@ -257,3 +257,15 @@
 - id: reporting-assumptions-and-limitations
   en: /inference/assumptions-robustness/reporting-assumptions-and-limitations/
   ar: /ar/inference/assumptions-robustness/reporting-assumptions-and-limitations/
+- id: precision-vs-detectability
+  en: /inference/power-sample-size/precision-vs-detectability/
+  ar: /ar/inference/power-sample-size/precision-vs-detectability/
+- id: underpowered-studies
+  en: /inference/power-sample-size/underpowered-studies/
+  ar: /ar/inference/power-sample-size/underpowered-studies/
+- id: software-and-power-analysis
+  en: /inference/power-sample-size/software-and-power-analysis/
+  ar: /ar/inference/power-sample-size/software-and-power-analysis/
+- id: sensitivity-analysis-and-specification
+  en: /inference/assumptions-robustness/sensitivity-analysis-and-specification/
+  ar: /ar/inference/assumptions-robustness/sensitivity-analysis-and-specification/
