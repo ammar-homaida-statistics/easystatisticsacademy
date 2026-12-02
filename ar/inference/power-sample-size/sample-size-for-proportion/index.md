@@ -248,6 +248,6 @@ form.addEventListener("input",render);form.addEventListener("change",render);ren
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/inference/power-sample-size/sample-size-for-mean/">→ السابق: حجم العيّنة لتقدير المتوسط واختباره</a>
-<a class="btn" href="/inference/power-sample-size/precision-vs-detectability/" hreflang="en" lang="en" dir="ltr">Next: Precision vs Detectability (English) →</a>
+<a class="btn" href="/ar/inference/power-sample-size/precision-vs-detectability/">التالي: الدقة مقابل قابلية الكشف ←</a>
 </div>
 </div></section>

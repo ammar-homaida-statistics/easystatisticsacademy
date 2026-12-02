@@ -48,6 +48,10 @@ lang: ar
 <p><a href="/ar/inference/power-sample-size/sample-size-for-mean/">حجم العيّنة لتقدير المتوسط واختباره — درس عربي وحاسبة ومخطِّط اختبار t</a></p>
 <p><a href="/ar/inference/power-sample-size/sample-size-for-proportion/">حجم العيّنة للنسبة — درس عربي ومخطِّط القوة الدقيقة لنسبتين</a></p>
 <p><a href="/ar/inference/assumptions-robustness/reporting-assumptions-and-limitations/">الإبلاغ عن الافتراضات والقيود — درس عربي</a></p>
+<p><a href="/ar/inference/power-sample-size/precision-vs-detectability/">الدقة مقابل قابلية الكشف — درس عربي</a></p>
+<p><a href="/ar/inference/power-sample-size/underpowered-studies/">الدراسات منخفضة القوة — درس عربي ومستكشف خطأَي الإشارة والمقدار</a></p>
+<p><a href="/ar/inference/power-sample-size/software-and-power-analysis/">البرمجيات وتحليل القوة — درس عربي</a></p>
+<p><a href="/ar/inference/assumptions-robustness/sensitivity-analysis-and-specification/">تحليل الحساسية والتوصيف — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-independence-test/">اختبار كاي تربيع للاستقلال — درس عربي ومختبر تفاعلي لجدول 2 × 2</a></p>

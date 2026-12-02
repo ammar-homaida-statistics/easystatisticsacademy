@@ -4,6 +4,8 @@ title: Precision vs Detectability
 description: Learn the difference between estimating quantities precisely and detecting meaningful effects, and understand how these goals influence study design.
 permalink: /inference/power-sample-size/precision-vs-detectability/
 sidebar: false
+learning_resource: true
+translation_pair: precision-vs-detectability
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Precision vs Detectability</h1>
+    <p><a href="/ar/inference/power-sample-size/precision-vs-detectability/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الدقة مقابل قابلية الكشف</a></p>
 
     <p class="lead">
       Researchers often assume that all sample-size calculations serve the same purpose.
@@ -108,7 +111,7 @@ sidebar: false
     </p>
 
     <p>
-      High precision means estimates tend to fall close to the true value.
+      High precision means estimates vary little from sample to sample, so repeated estimates fall close to one another. They fall close to the true value only if the estimator is also unbiased: precision is about variability, not about systematic error.
     </p>
 
     <p>
@@ -301,6 +304,10 @@ sidebar: false
       Estimates may be quite precise, yet the study may still struggle to distinguish the tiny effect from zero.
     </p>
 
+    <p>
+      Precision is judged on the scale of the measurement, while detectability depends on the effect measured in standard errors. A standard error that is small in absolute terms can still be large relative to a tiny effect.
+    </p>
+
     <h2>Can a Study Have High Detectability but Lower Precision?</h2>
 
     <p>
@@ -313,6 +320,44 @@ sidebar: false
 
     <p>
       Detectability and precision are related but not identical objectives.
+    </p>
+
+    <h2>One Ratio Connects Both Goals</h2>
+
+    <p>
+      For an approximately normal estimate with standard error SE, a 95% confidence interval has half-width 1.96 × SE, and a two-sided z test at α = 0.05 of a true effect δ has power
+    </p>
+
+    \[
+    \text{Power}=\Phi\!\left(\frac{\delta}{SE}-1.96\right)+\Phi\!\left(-\frac{\delta}{SE}-1.96\right)
+    \]
+
+    <p>
+      Precision depends on SE alone. Detectability depends on the ratio δ / SE. The same study can therefore be precise but weak for a small effect, and imprecise but strong for a large one:
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Precision and power for three designs (normal approximation, α = 0.05)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Standard error</th>
+            <th scope="col">95% CI half-width</th>
+            <th scope="col">True effect δ</th>
+            <th scope="col">δ / SE</th>
+            <th scope="col">Power</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>0.5</td><td>±0.98</td><td>0.5</td><td>1</td><td>0.170</td></tr>
+          <tr><td>0.5</td><td>±0.98</td><td>3</td><td>6</td><td>&gt; 0.999</td></tr>
+          <tr><td>2</td><td>±3.92</td><td>10</td><td>5</td><td>0.999</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      The first two rows have the same precision but very different detectability. The third row has an interval four times wider than the first two, yet it detects its large effect almost surely.
     </p>
 
     <h2>The Role of Sample Size</h2>
@@ -551,6 +596,9 @@ sidebar: false
         <li>Confidence intervals are central to precision</li>
 
         <li>Statistical power is central to detectability</li>
+
+
+        <li>Precision depends on the standard error; detectability depends on the ratio δ / SE</li>
 
         <li>Sample size influences both objectives</li>
 

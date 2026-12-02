@@ -70,5 +70,5 @@ get("esa-boot-run").addEventListener("click",run);run();
 <section class="section section-slim"><div class="container">
 <h2>خلاصة الدرس</h2>
 <ul><li>تعتمد بوتستراب على إعادة السحب مع الإرجاع من العينة الأصلية.</li><li>يُستخدم توزيع الإحصاء عبر العينات المعاد سحبها لتقدير الخطأ المعياري وفترات الثقة.</li><li>تساعد البذرة العشوائية الثابتة على تكرار المحاكاة والتحقق منها.</li><li>الاستقلال والتمثيل الجيد للعينة مهمان، ولا تعالج الطريقة التحيز الناتج عن سوء المعاينة.</li><li>يجب تفسير فترات المئينات بحذر، خاصة في العينات الصغيرة.</li></ul>
-<p><a href="/inference/assumptions-robustness/bootstrap-as-robust-tool/" lang="en" dir="ltr">Return to the English lesson</a> · <a href="/ar/">الصفحة العربية</a></p>
+<p><a href="/inference/assumptions-robustness/bootstrap-as-robust-tool/" lang="en" dir="ltr">Return to the English lesson</a> · <a href="/ar/">الصفحة العربية</a> · <a href="/ar/inference/assumptions-robustness/sensitivity-analysis-and-specification/">الدرس التالي: تحليل الحساسية والتوصيف</a></p>
 </div></section>

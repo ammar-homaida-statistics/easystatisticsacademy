@@ -173,6 +173,7 @@ class Pages(unittest.TestCase):
         self.assertIn('href="/ar/inference/power-sample-size/sample-size-for-proportion/"',mean)
         prop=page("/ar/inference/power-sample-size/sample-size-for-proportion/")
         self.assertIn('href="/ar/inference/power-sample-size/sample-size-for-mean/"',prop)
-        self.assertIn('href="/inference/power-sample-size/precision-vs-detectability/" hreflang="en"',prop)
+        # Batch #108 translated the next lesson, so the chain now continues in Arabic.
+        self.assertIn('href="/ar/inference/power-sample-size/precision-vs-detectability/"',prop)
 
 if __name__=="__main__":unittest.main()

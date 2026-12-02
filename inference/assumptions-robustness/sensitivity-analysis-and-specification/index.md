@@ -4,6 +4,8 @@ title: Sensitivity Analysis and Specification
 description: Learn how sensitivity analysis evaluates the stability of statistical conclusions under alternative assumptions, models, and analytical decisions.
 permalink: /inference/assumptions-robustness/sensitivity-analysis-and-specification/
 sidebar: false
+learning_resource: true
+translation_pair: sensitivity-analysis-and-specification
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -22,19 +24,6 @@ sidebar: false
 })();
 </script>
 
-<section class="concept-box" id="esa-sensitivity-lab" aria-labelledby="esa-sens-title" style="min-width:0;overflow-wrap:anywhere">
-<h2 id="esa-sens-title">Interactive Descriptive-Statistic Sensitivity Laboratory</h2>
-<p>Use ten fixed observations (2, 4, 5, 6, 8, 9, 10, 12, 14, 15), plus <strong>one adjustable eleventh observation</strong>. Compare their sample mean, median and 10% trimmed mean. This isolates <em>sample-statistic sensitivity to one data value</em>; it is not a formal model-specification analysis or a causal sensitivity analysis.</p>
-<label for="esa-sens-value">Eleventh observation (between −1000 and 1000)</label>
-<input id="esa-sens-value" type="number" step="any" min="-1000" max="1000" value="11" aria-describedby="esa-sens-error" style="width:min(100%,230px)">
-<p id="esa-sens-error" role="alert" hidden></p>
-<div id="esa-sens-results" aria-live="polite"><p><strong>Mean:</strong> <output id="esa-sens-mean">—</output> · <strong>Median:</strong> <output id="esa-sens-median">—</output> · <strong>10% trimmed mean:</strong> <output id="esa-sens-trimmed">—</output></p><p>Ordered observations: <output id="esa-sens-observations">—</output></p></div>
-<svg id="esa-sens-chart" viewBox="0 0 480 210" role="img" aria-label="Comparison of the mean, median and trimmed mean" style="width:100%;height:auto"></svg>
-<button type="button" class="btn btn-outline" id="esa-sens-reset">Reset example</button>
-<p>The trimmed mean removes exactly the smallest and largest observation (floor(0.10 × 11) = 1 from each side). When one value becomes extremely large or small, the sample mean may change considerably while the median and trimmed mean can be less sensitive. These three statistics answer different questions and neither one is universally preferable. Results depend on the selected dataset and contamination mechanism.</p>
-</section>
-<noscript><p>The sensitivity calculator requires JavaScript; the statistical explanation remains available without it.</p></noscript>
-<script defer src="/js/sensitivity-summary-lab.js"></script>
 
 <!-- HERO -->
 
@@ -50,6 +39,9 @@ sidebar: false
     </div>
 
     <h1>Sensitivity Analysis and Specification</h1>
+{% include lab-noscript.html %}
+
+    <p><a href="/ar/inference/assumptions-robustness/sensitivity-analysis-and-specification/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: تحليل الحساسية والتوصيف</a></p>
 
     <p class="lead">
       Statistical conclusions often depend on analytical choices.
@@ -254,6 +246,18 @@ sidebar: false
     <p>
       Large changes may indicate that conclusions depend heavily on a small number of data points.
     </p>
+<section class="concept-box" id="esa-sensitivity-lab" aria-labelledby="esa-sens-title" style="min-width:0;overflow-wrap:anywhere">
+<h2 id="esa-sens-title">Interactive Descriptive-Statistic Sensitivity Laboratory</h2>
+<p>Use ten fixed observations (2, 4, 5, 6, 8, 9, 10, 12, 14, 15), plus <strong>one adjustable eleventh observation</strong>. Compare their sample mean, median and 10% trimmed mean. This isolates <em>sample-statistic sensitivity to one data value</em>; it is not a formal model-specification analysis or a causal sensitivity analysis.</p>
+<label for="esa-sens-value">Eleventh observation (between −1000 and 1000)</label>
+<input id="esa-sens-value" type="number" step="any" min="-1000" max="1000" value="11" aria-describedby="esa-sens-error" style="width:min(100%,230px)">
+<p id="esa-sens-error" role="alert" hidden></p>
+<div id="esa-sens-results" aria-live="polite"><p><strong>Mean:</strong> <output id="esa-sens-mean">—</output> · <strong>Median:</strong> <output id="esa-sens-median">—</output> · <strong>10% trimmed mean:</strong> <output id="esa-sens-trimmed">—</output></p><p>Ordered observations: <output id="esa-sens-observations">—</output></p></div>
+<svg id="esa-sens-chart" viewBox="0 0 480 210" role="img" aria-label="Comparison of the mean, median and trimmed mean" style="width:100%;height:auto"></svg>
+<button type="button" class="btn btn-outline" id="esa-sens-reset">Reset example</button>
+<p>The trimmed mean removes exactly the smallest and largest observation (floor(0.10 × 11) = 1 from each side). When one value becomes extremely large or small, the sample mean may change considerably while the median and trimmed mean can be less sensitive. These three statistics answer different questions and neither one is universally preferable. Results depend on the selected dataset and contamination mechanism.</p>
+</section>
+<script defer src="/js/sensitivity-summary-lab.js"></script>
 
     <h2>Model Sensitivity</h2>
 
@@ -361,6 +365,10 @@ sidebar: false
       This provides a transparent view of analytical sensitivity.
     </p>
 
+    <p>
+      Specification curve analysis, as formalized by Simonsohn, Simmons and Nelson (2020, <em>Nature Human Behaviour</em>, 4, 1208–1214), has three steps: define the set of reasonable, valid and non-redundant specifications; display the estimate from every one of them; and test the whole family jointly. Intervals from different specifications on the same data are strongly dependent, so their overlap alone is weak evidence of robustness.
+    </p>
+
     <h2>Fragile Conclusions</h2>
 
     <p>
@@ -391,7 +399,7 @@ sidebar: false
 
       <li>Estimates remain similar across specifications</li>
 
-      <li>Confidence intervals overlap substantially</li>
+      <li>Point estimates and confidence intervals are similar in direction and size</li>
 
       <li>Conclusions are consistent across methods</li>
 
