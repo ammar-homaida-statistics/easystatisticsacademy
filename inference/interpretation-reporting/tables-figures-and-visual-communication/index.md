@@ -208,10 +208,20 @@ sidebar: false
       For example:
     </p>
 
-    
+    <div class="example-box">
+
+      <p>
+        Mean satisfaction score (0–10) in three departments: A = 7.2, B = 6.5, C = 8.1.
+      </p>
+
+      <p>
+        A bar chart with one bar per department, on an axis that starts at zero, shows at a glance that C scores highest and B lowest.
+      </p>
+
+    </div>
 
     <p>
-      Differences between groups are immediately visible.
+      Differences between groups are immediately visible. Because bar length encodes the value, the axis of a bar chart should start at zero; a truncated axis exaggerates small differences.
     </p>
 
     <h2>Histograms</h2>

@@ -4,6 +4,8 @@ title: Multiple Testing and False Positives
 description: Learn why conducting many hypothesis tests increases the chance of false positives and how statisticians address the multiple-testing problem.
 permalink: /inference/interpretation-reporting/multiple-testing-and-false-positives/
 sidebar: false
+learning_resource: true
+translation_pair: multiple-testing-and-false-positives
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,8 @@ sidebar: false
 
     <h1>Multiple Testing and False Positives</h1>
 {% include lab-noscript.html %}
+
+    <p><a href="/ar/inference/interpretation-reporting/multiple-testing-and-false-positives/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الاختبارات المتعددة والنتائج الإيجابية الكاذبة</a></p>
 
     <p class="lead">
       Hypothesis-testing procedures are usually taught one test at a time.
@@ -168,13 +172,16 @@ sidebar: false
       This quantity is often much larger than the nominal significance level for individual tests.
     </p>
 
-    <h2>An Approximation</h2>
+    <h2>An Exact Formula Under Independence</h2>
 
     <p>
-      For independent tests, the probability of at least one false positive is:
+      If all m null hypotheses are true and the tests are independent, the probability of at least one false positive is:
     </p>
 
-    
+    \[
+    \text{FWER} = 1-(1-\alpha)^{m}
+    \]
+
 
     <p>
       where:
@@ -187,6 +194,18 @@ sidebar: false
       <li>m = number of tests</li>
 
     </ul>
+
+    <p>
+      This expression is exact under independence, not an approximation. Without independence it no longer applies, but a simpler upper bound always holds:
+    </p>
+
+    \[
+    \text{FWER}\le m\alpha
+    \]
+
+    <p>
+      This union (Boole) bound is the idea behind the Bonferroni correction below. For small mα the two values are close; for m = 20 and α = 0.05 the bound equals 1 and is no longer informative.
+    </p>
 
     <h2>Example</h2>
 
@@ -205,7 +224,9 @@ sidebar: false
       Then:
     </p>
 
-    
+    \[
+    1-(1-0.05)^{20} = 1-0.95^{20} \approx 0.6415
+    \]
 
     <p>
       There is approximately a 64% chance of observing at least one false positive.
@@ -338,7 +359,13 @@ sidebar: false
       The adjusted significance level becomes:
     </p>
 
-    
+    \[
+    \alpha_{\text{Bonferroni}} = \frac{\alpha}{m}
+    \]
+
+    <p>
+      Testing each hypothesis at α/m keeps the family-wise error rate at or below α, whether or not the tests are independent.
+    </p>
 
     <h2>Bonferroni Example</h2>
 
@@ -357,10 +384,12 @@ sidebar: false
       Then:
     </p>
 
-    
+    \[
+    \alpha_{\text{Bonferroni}} = \frac{0.05}{10} = 0.005
+    \]
 
     <p>
-      Each individual test must meet the stricter threshold.
+      Each individual test must meet the stricter threshold. Without the adjustment, ten independent tests of true nulls at α = 0.05 would give FWER = 1 − 0.95<sup>10</sup> ≈ 0.401; with it, FWER = 1 − 0.995<sup>10</sup> ≈ 0.0489.
     </p>
 
     <h2>Advantages and Limitations</h2>

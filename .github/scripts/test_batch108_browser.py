@@ -114,7 +114,7 @@ class Browser108(unittest.TestCase):
     def test_new_arabic_lessons_and_chain(self):
         b="/ar/inference/power-sample-size/";a="/ar/inference/assumptions-robustness/"
         for route,navs in (("/ar"+PREC,("/ar"+SSP,"/ar"+UND)),("/ar"+UND,("/ar"+PREC,"/ar"+SOFT)),
-                           ("/ar"+SOFT,("/ar"+UND,"/inference/interpretation-reporting/")),
+                           ("/ar"+SOFT,("/ar"+UND,"/ar/inference/interpretation-reporting/p-values-what-they-mean/")),
                            ("/ar"+SENS,("/ar"+BOOT,"/ar"+REP))):
             for width in (320,375):
                 with self.subTest(route=route,width=width):

@@ -232,6 +232,6 @@ translation_pair: software-and-power-analysis
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/inference/power-sample-size/underpowered-studies/">→ السابق: الدراسات منخفضة القوة</a>
-<a class="btn" href="/inference/interpretation-reporting/" hreflang="en" lang="en" dir="ltr">Next Block: Interpretation &amp; Reporting (English) →</a>
+<a class="btn" href="/ar/inference/interpretation-reporting/p-values-what-they-mean/">الوحدة التالية: القيم الاحتمالية وما تعنيه ←</a>
 </div>
 </div></section>

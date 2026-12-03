@@ -111,6 +111,10 @@ jobs:
         run: python -m unittest discover -s .github/scripts -p 'test_batch107_math.py' -v
       - name: Verify Batch #108 Type S/M explorer vs SciPy, midpoint integration and seeded simulation, corrected power lessons, bilingual sensitivity lab, Arabic pairs and chain
         run: python -m unittest discover -s .github/scripts -p 'test_batch108_math.py' -v
+      - name: Verify Batch #109 effect-size explorer vs SciPy, restored Block 6 formulas, bilingual multiple-testing lab and new Arabic pairs
+        run: python -m unittest discover -s .github/scripts -p 'test_batch109_math.py' -v
+      - name: Test Batch #109 parallel shard runner (exact cover, failure propagation)
+        run: python -m unittest discover -s .github/scripts -p 'test_run_test_shards.py' -v
       - name: Verify homepage Courses and Code Lab showcase links, counts and markup
         run: python -m unittest discover -s .github/scripts -p 'test_home_showcase.py' -v
       - name: Inventory mathematical placeholders and reject new damage
@@ -194,7 +198,9 @@ jobs:
         run: python .github/scripts/test_batch107_browser.py --site _site
       - name: Check Batch #108 Type S/M explorer, bilingual sensitivity lab and new Arabic lessons at 320/375 px
         run: python .github/scripts/test_batch108_browser.py --site _site
+      - name: Check Batch #109 effect-size explorer, Arabic multiple-testing lab and new Arabic lessons at 320/375 px
+        run: python .github/scripts/test_batch109_browser.py --site _site
       - name: Check homepage Courses and Code Lab tabs, keyboard, no-JS fallback and widths
         run: python .github/scripts/test_home_showcase_browser.py --site _site
-      - name: Check generated search, CSS assets, and browser behavior
-        run: python .github/scripts/test_search.py --site _site
+      - name: Check generated search, CSS assets, and browser behavior (all tests, 4 parallel shards)
+        run: python .github/scripts/run_test_shards.py --shards 4 .github/scripts/test_search.py -- --site _site

@@ -269,3 +269,12 @@
 - id: sensitivity-analysis-and-specification
   en: /inference/assumptions-robustness/sensitivity-analysis-and-specification/
   ar: /ar/inference/assumptions-robustness/sensitivity-analysis-and-specification/
+- id: p-values-what-they-mean
+  en: /inference/interpretation-reporting/p-values-what-they-mean/
+  ar: /ar/inference/interpretation-reporting/p-values-what-they-mean/
+- id: interpreting-confidence-intervals
+  en: /inference/interpretation-reporting/interpreting-confidence-intervals/
+  ar: /ar/inference/interpretation-reporting/interpreting-confidence-intervals/
+- id: multiple-testing-and-false-positives
+  en: /inference/interpretation-reporting/multiple-testing-and-false-positives/
+  ar: /ar/inference/interpretation-reporting/multiple-testing-and-false-positives/
