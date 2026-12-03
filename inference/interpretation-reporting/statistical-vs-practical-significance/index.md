@@ -257,6 +257,53 @@ sidebar: false
       Consider two effects:
     </p>
 
+    <div class="table-wrap">
+
+      <table>
+
+        <caption>Two hypothetical blood-pressure trials (standard deviation 10 mmHg in each group)</caption>
+
+        <thead>
+          <tr>
+            <th scope="col">Study</th>
+            <th scope="col">n per group</th>
+            <th scope="col">Mean reduction</th>
+            <th scope="col">Cohen's d</th>
+            <th scope="col">Two-sided p</th>
+            <th scope="col">95% CI for the difference</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>A</td>
+            <td>20,000</td>
+            <td>0.5 mmHg</td>
+            <td>0.05</td>
+            <td>&lt; 0.000001</td>
+            <td>(0.30, 0.70) mmHg</td>
+          </tr>
+
+          <tr>
+            <td>B</td>
+            <td>10</td>
+            <td>8 mmHg</td>
+            <td>0.80</td>
+            <td>≈ 0.09</td>
+            <td>(−1.4, 17.4) mmHg</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <p>
+      Study A is highly significant, yet a reduction of 0.5 mmHg is clinically negligible. Study B is not significant at α = 0.05, yet its estimate is large; its wide interval shows that the data are compatible with no effect and with a substantial one. Neither p-value alone describes the size of the effect.
+    </p>
+
       
 
     <p>

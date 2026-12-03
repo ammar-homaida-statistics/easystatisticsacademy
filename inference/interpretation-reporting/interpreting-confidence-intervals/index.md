@@ -4,6 +4,8 @@ title: Interpreting Confidence Intervals
 description: Learn how to correctly interpret confidence intervals, understand what they communicate about uncertainty, and avoid common misconceptions.
 permalink: /inference/interpretation-reporting/interpreting-confidence-intervals/
 sidebar: false
+learning_resource: true
+translation_pair: interpreting-confidence-intervals
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +38,8 @@ sidebar: false
     </div>
 
     <h1>Interpreting Confidence Intervals</h1>
+
+    <p><a href="/ar/inference/interpretation-reporting/interpreting-confidence-intervals/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: تفسير فترات الثقة</a></p>
 
     <p class="lead">
       Confidence intervals are among the most informative outputs of statistical analysis.
@@ -348,7 +352,7 @@ sidebar: false
     </p>
 
     <p>
-      This corresponds to rejecting:
+      For the matching two-sided test at α = 0.05 (one built from the same estimate and standard error), this corresponds to rejecting:
     </p>
 
     <div class="example-box">

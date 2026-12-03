@@ -4,6 +4,8 @@ title: "P-Values: What They Mean"
 description: Learn what p-values measure, how they are interpreted in hypothesis testing, and the common misconceptions surrounding them.
 permalink: /inference/interpretation-reporting/p-values-what-they-mean/
 sidebar: false
+learning_resource: true
+translation_pair: p-values-what-they-mean
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +38,8 @@ sidebar: false
     </div>
 
     <h1>P-Values: What They Mean</h1>
+
+    <p><a href="/ar/inference/interpretation-reporting/p-values-what-they-mean/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: القيم الاحتمالية وما تعنيه</a></p>
 
     <p class="lead">
       The p-value is one of the most widely reported and widely misunderstood quantities in statistics.
