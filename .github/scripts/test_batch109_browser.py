@@ -124,7 +124,7 @@ class Browser109(unittest.TestCase):
                 expect(self.page.locator('main a[href="%s"][hreflang="ar"]'%route)).to_have_count(1)
 
     def test_restored_english_lessons_fit(self):
-        for route,text in ((MT,"FWER}\\le m\\alpha"),(ES,"g=J\\,d"),(SP,"(−1.4, 17.4) mmHg"),(TF,"A = 7.2, B = 6.5, C = 8.1")):
+        for route,text in ((MT,"union (Boole) bound"),(ES,"Hedges' g corrects this bias"),(SP,"(−1.4, 17.4) mmHg"),(TF,"A = 7.2, B = 6.5, C = 8.1")):
             for width in (320,375):
                 with self.subTest(route=route,width=width):
                     self.page.set_viewport_size({"width":width,"height":820})
