@@ -163,6 +163,6 @@ class ArabicPairs(unittest.TestCase):
         ci=page("/ar"+B6+"interpreting-confidence-intervals/")
         self.assertIn('href="/ar'+B6+'interpreting-effect-sizes/"',ci)  # Batch #110 translated this lesson
         mt=page("/ar"+B6+"multiple-testing-and-false-positives/")
-        self.assertIn('href="'+B6+'reporting-results-clear-language/"',mt)
+        self.assertIn('href="/ar'+B6+'reporting-results-clear-language/"',mt)  # Batch #111 translated this lesson
 
 if __name__=="__main__":unittest.main()

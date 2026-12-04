@@ -284,3 +284,15 @@
 - id: multiple-testing-and-false-positives
   en: /inference/interpretation-reporting/multiple-testing-and-false-positives/
   ar: /ar/inference/interpretation-reporting/multiple-testing-and-false-positives/
+- id: reporting-results-clear-language
+  en: /inference/interpretation-reporting/reporting-results-clear-language/
+  ar: /ar/inference/interpretation-reporting/reporting-results-clear-language/
+- id: tables-figures-and-visual-communication
+  en: /inference/interpretation-reporting/tables-figures-and-visual-communication/
+  ar: /ar/inference/interpretation-reporting/tables-figures-and-visual-communication/
+- id: reproducibility-and-analysis-checklist
+  en: /inference/interpretation-reporting/reproducibility-and-analysis-checklist/
+  ar: /ar/inference/interpretation-reporting/reproducibility-and-analysis-checklist/
+- id: adjusted-r-squared
+  en: /modeling/model-fit-comparison/adjusted-r-squared/
+  ar: /ar/modeling/model-fit-comparison/adjusted-r-squared/

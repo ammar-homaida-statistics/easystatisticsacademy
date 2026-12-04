@@ -107,8 +107,8 @@ class Browser109(unittest.TestCase):
                 self.fit("#esa-mt-lab",width);self.fit("main",width)
 
     def test_new_arabic_lessons_and_chain(self):
-        # Batch #110 translated SP and ES, so the Arabic chain now links to their Arabic versions.
-        for route,navs in (("/ar"+PV,(SOFT,"/ar"+SP)),("/ar"+CI,("/ar"+SP,"/ar"+ES)),("/ar"+MT,("/ar"+ES,B6+"reporting-results-clear-language/")),
+        # Batch #110 translated SP and ES, and Batch #111 the reporting lesson, so the Arabic chain links to their Arabic versions.
+        for route,navs in (("/ar"+PV,(SOFT,"/ar"+SP)),("/ar"+CI,("/ar"+SP,"/ar"+ES)),("/ar"+MT,("/ar"+ES,"/ar"+B6+"reporting-results-clear-language/")),
                            (SOFT,("/ar/inference/power-sample-size/underpowered-studies/","/ar"+PV))):
             for width in (320,375):
                 with self.subTest(route=route,width=width):

@@ -117,6 +117,8 @@ jobs:
         run: python -m unittest discover -s .github/scripts -p 'test_run_test_shards.py' -v
       - name: Verify Batch #110 restored Modeling formulas, model-fit penalty explorer vs NumPy and normal equations, bilingual effect-size lab and new Arabic pairs
         run: python -m unittest discover -s .github/scripts -p 'test_batch110_math.py' -v
+      - name: Verify Batch #111 Descriptive fixes, train/test error explorer vs NumPy/SciPy, Arabic Block 6 lessons and Arabic adjusted R-squared
+        run: python -m unittest discover -s .github/scripts -p 'test_batch111_math.py' -v
       - name: Verify homepage Courses and Code Lab showcase links, counts and markup
         run: python -m unittest discover -s .github/scripts -p 'test_home_showcase.py' -v
       - name: Inventory mathematical placeholders and reject new damage
@@ -204,6 +206,8 @@ jobs:
         run: python .github/scripts/test_batch109_browser.py --site _site
       - name: Check Batch #110 model-fit penalty explorer, Arabic effect-size lab and new Arabic lessons at 320/375 px
         run: python .github/scripts/test_batch110_browser.py --site _site
+      - name: Check Batch #111 train/test explorer, Arabic adjusted R-squared lab, new Arabic lessons and fixes at 320/375 px
+        run: python .github/scripts/test_batch111_browser.py --site _site
       - name: Check homepage Courses and Code Lab tabs, keyboard, no-JS fallback and widths
         run: python .github/scripts/test_home_showcase_browser.py --site _site
       - name: Check generated search, CSS assets, and browser behavior (all tests, 4 parallel shards)

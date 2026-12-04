@@ -241,6 +241,6 @@ translation_pair: multiple-testing-and-false-positives
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/inference/interpretation-reporting/interpreting-effect-sizes/">→ السابق: تفسير أحجام الأثر</a>
-<a class="btn" href="/inference/interpretation-reporting/reporting-results-clear-language/" hreflang="en" lang="en" dir="ltr">Next: Reporting Results in Clear Language (English) →</a>
+<a class="btn" href="/ar/inference/interpretation-reporting/reporting-results-clear-language/">التالي: الإبلاغ عن النتائج بلغة واضحة ←</a>
 </div>
 </div></section>

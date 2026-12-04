@@ -57,6 +57,10 @@ lang: ar
 <p><a href="/ar/inference/interpretation-reporting/interpreting-confidence-intervals/">تفسير فترات الثقة — درس عربي</a></p>
 <p><a href="/ar/inference/interpretation-reporting/interpreting-effect-sizes/">تفسير أحجام الأثر — درس عربي ومستكشف تفاعلي</a></p>
 <p><a href="/ar/inference/interpretation-reporting/multiple-testing-and-false-positives/">الاختبارات المتعددة والنتائج الإيجابية الكاذبة — درس عربي ومستكشف تفاعلي</a></p>
+<p><a href="/ar/inference/interpretation-reporting/reporting-results-clear-language/">الإبلاغ عن النتائج بلغة واضحة — درس عربي</a></p>
+<p><a href="/ar/inference/interpretation-reporting/tables-figures-and-visual-communication/">الجداول والأشكال والتواصل البصري — درس عربي</a></p>
+<p><a href="/ar/inference/interpretation-reporting/reproducibility-and-analysis-checklist/">قابلية إعادة الإنتاج وقائمة التحقق من التحليل — درس عربي</a></p>
+<p><a href="/ar/modeling/model-fit-comparison/adjusted-r-squared/">معامل التحديد المعدَّل — أول درس عربي في النمذجة مع مستكشف تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-independence-test/">اختبار كاي تربيع للاستقلال — درس عربي ومختبر تفاعلي لجدول 2 × 2</a></p>
