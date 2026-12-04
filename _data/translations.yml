@@ -272,9 +272,15 @@
 - id: p-values-what-they-mean
   en: /inference/interpretation-reporting/p-values-what-they-mean/
   ar: /ar/inference/interpretation-reporting/p-values-what-they-mean/
+- id: statistical-vs-practical-significance
+  en: /inference/interpretation-reporting/statistical-vs-practical-significance/
+  ar: /ar/inference/interpretation-reporting/statistical-vs-practical-significance/
 - id: interpreting-confidence-intervals
   en: /inference/interpretation-reporting/interpreting-confidence-intervals/
   ar: /ar/inference/interpretation-reporting/interpreting-confidence-intervals/
+- id: interpreting-effect-sizes
+  en: /inference/interpretation-reporting/interpreting-effect-sizes/
+  ar: /ar/inference/interpretation-reporting/interpreting-effect-sizes/
 - id: multiple-testing-and-false-positives
   en: /inference/interpretation-reporting/multiple-testing-and-false-positives/
   ar: /ar/inference/interpretation-reporting/multiple-testing-and-false-positives/

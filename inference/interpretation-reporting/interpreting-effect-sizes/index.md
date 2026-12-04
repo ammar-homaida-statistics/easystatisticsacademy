@@ -4,6 +4,8 @@ title: Interpreting Effect Sizes
 description: Learn how to interpret effect sizes, understand their practical meaning, and use them alongside p-values and confidence intervals.
 permalink: /inference/interpretation-reporting/interpreting-effect-sizes/
 sidebar: false
+learning_resource: true
+translation_pair: interpreting-effect-sizes
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +38,8 @@ sidebar: false
     </div>
 
     <h1>Interpreting Effect Sizes</h1>
+
+    <p><a href="/ar/inference/interpretation-reporting/interpreting-effect-sizes/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: تفسير أحجام الأثر</a></p>
 {% include lab-noscript.html %}
 
     <p class="lead">
@@ -407,7 +411,7 @@ sidebar: false
     </p>
 
     <!-- EFFECT SIZE VERSUS SAMPLE SIZE EXPLORER -->
-    <div class="concept-box" id="esa-es-lab" style="min-width:0;overflow-wrap:anywhere">
+    <div class="concept-box" id="esa-es-lab" aria-labelledby="esa-es-title" style="min-width:0;overflow-wrap:anywhere">
       <h2 id="esa-es-title">Interactive Explorer: Effect Size Versus Sample Size</h2>
       <p>Two independent groups of equal size n are compared with the pooled two-sample t test.
       Enter an observed Cohen's d and the group size. The explorer reports the t statistic, the two-sided p-value,

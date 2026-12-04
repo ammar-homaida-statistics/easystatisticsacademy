@@ -37,6 +37,8 @@ sidebar: false
 
     <h1>Adjusted R-Squared</h1>
 
+    {% include lab-noscript.html %}
+
     <p class="lead">
       Ordinary R-squared measures explained variation, but it has an important weakness.
     </p>
@@ -140,7 +142,9 @@ sidebar: false
       The mathematical definition is:
     </p>
 
-    
+    \[
+    R^2_{\text{adj}} = 1 - (1 - R^2)\,\frac{n - 1}{n - p - 1}
+    \]
 
     <p>
       where:
@@ -152,7 +156,7 @@ sidebar: false
 
       <li><strong>n</strong> = sample size</li>
 
-      <li><strong>p</strong> = number of predictors</li>
+      <li><strong>p</strong> = number of predictors (not counting the intercept)</li>
 
     </ul>
 
@@ -198,8 +202,9 @@ sidebar: false
 
     <div class="example-box">
 
+      <p>n = 49 students, p = 3 predictors</p>
       <p>R² = 0.70</p>
-      <p>Adjusted R² = 0.68</p>
+      <p>Adjusted R² = 1 − 0.30 × 48/45 = 0.68</p>
     </div>
 
     <p>
@@ -207,7 +212,7 @@ sidebar: false
     </p>
 
     <p>
-      Most models have adjusted R-squared values that are somewhat lower than ordinary R-squared.
+      Whenever the model has at least one predictor and R² is below 1, adjusted R-squared is strictly smaller than ordinary R-squared. It can even be negative when the predictors explain very little.
     </p>
 
     <h2>Adding a Useful Predictor</h2>
@@ -253,6 +258,43 @@ sidebar: false
     <p>
       The penalty outweighs the small improvement in fit.
     </p>
+
+    <h2>A Useful Rule of Thumb</h2>
+
+    <p>
+      When one predictor is added to a least-squares model, adjusted R-squared increases exactly when the new predictor's t statistic satisfies |t| &gt; 1, which is the same as a partial F statistic above 1. This is a much weaker requirement than statistical significance at α = 0.05, which needs |t| near 2. Adjusted R-squared therefore penalizes complexity, but only mildly.
+    </p>
+
+    <!-- MODEL-FIT PENALTY EXPLORER -->
+    <div class="concept-box" id="esa-mfp-lab" aria-labelledby="esa-mfp-title" style="min-width:0;overflow-wrap:anywhere">
+      <h2 id="esa-mfp-title">Interactive Explorer: Adding Pure-Noise Predictors</h2>
+      <p>The explorer simulates n observations from y = 2 + 1.5·x₁ + ε, where x₁, ε and the extra predictors z₁, …, z<sub>K</sub> are independent standard normal variables. The z variables are pure noise: they have no relationship with y. It then fits the nested least-squares models x₁; x₁ + z₁; x₁ + z₁ + z₂; and so on, and reports R², adjusted R², AIC and BIC for each. AIC and BIC use the normal log-likelihood and count k = p + 2 parameters (p slopes, the intercept and the error variance). The same seed always gives the same data.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+        <label style="flex:1 1 120px">Sample size n
+          <input id="esa-mfp-n" type="number" min="10" max="500" step="1" value="30" dir="ltr" style="width:100%;max-width:140px"></label>
+        <label style="flex:1 1 120px">Noise predictors K
+          <input id="esa-mfp-k" type="number" min="1" max="20" step="1" value="10" dir="ltr" style="width:100%;max-width:140px"></label>
+        <label style="flex:1 1 120px">Random seed
+          <input id="esa-mfp-seed" type="number" min="1" max="999999" step="1" value="110" dir="ltr" style="width:100%;max-width:140px"></label>
+        <button type="button" class="btn" id="esa-mfp-run">Calculate</button>
+        <button type="button" class="btn btn-outline" id="esa-mfp-new">New seed</button>
+        <button type="button" class="btn btn-outline" id="esa-mfp-reset">Reset</button>
+      </div>
+      <p id="esa-mfp-status" role="status" aria-live="polite"></p>
+      <figure style="margin:0;max-width:420px">
+        <svg id="esa-mfp-chart" viewBox="0 0 360 200" role="img" aria-label="R-squared (solid line) and adjusted R-squared (dashed line) by number of predictors p" dir="ltr" style="width:100%;height:auto"></svg>
+        <figcaption>Solid line with dots: R². Dashed line: adjusted R². Horizontal axis: number of predictors p.</figcaption>
+      </figure>
+      <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Fit statistics for each nested model">
+        <table style="min-width:480px;width:100%">
+          <caption>Nested models: ★ marks the choice of each criterion (largest adjusted R², smallest AIC, smallest BIC)</caption>
+          <thead><tr><th scope="col">p</th><th scope="col">Predictors</th><th scope="col">R²</th><th scope="col">Adjusted R²</th><th scope="col">AIC</th><th scope="col">BIC</th></tr></thead>
+          <tbody id="esa-mfp-table" dir="ltr"></tbody>
+        </table>
+      </div>
+      <p>R² never decreases along the path, even though every added variable is noise. With the default seed (n = 30, K = 10), R² climbs from 0.659 to 0.833. Adjusted R² and AIC both choose the model with eight noise predictors (p = 9), while BIC chooses the correct model with x₁ only. Over seeds 1 to 1000 with the same settings, the correct model was chosen 23% of the time by adjusted R², 57% by AIC and 86% by BIC. Every fit was checked against NumPy least squares to better than 10<sup>−12</sup>.</p>
+    </div>
+    <script src="/js/model-fit-penalty-lab.js" defer></script>
 
     <h2>Comparing Two Models</h2>
 

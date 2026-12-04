@@ -154,6 +154,6 @@ translation_pair: p-values-what-they-mean
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/inference/power-sample-size/software-and-power-analysis/">→ السابق: البرمجيات وتحليل القوة</a>
-<a class="btn" href="/inference/interpretation-reporting/statistical-vs-practical-significance/" hreflang="en" lang="en" dir="ltr">Next: Statistical vs Practical Significance (English) →</a>
+<a class="btn" href="/ar/inference/interpretation-reporting/statistical-vs-practical-significance/">التالي: الدلالة الإحصائية والأهمية العملية ←</a>
 </div>
 </div></section>

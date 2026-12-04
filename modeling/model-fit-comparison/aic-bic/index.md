@@ -197,7 +197,9 @@ sidebar: false
       The basic AIC formula is:
     </p>
 
-    
+    \[
+    \text{AIC} = 2k - 2\ln(\hat{L})
+    \]
 
     <p>
       where:
@@ -207,7 +209,7 @@ sidebar: false
 
       <li><strong>k</strong> = number of model parameters</li>
 
-      <li><strong>L</strong> = likelihood of the model</li>
+      <li><strong>L̂</strong> = maximized likelihood of the model</li>
 
     </ul>
 
@@ -221,7 +223,9 @@ sidebar: false
       The basic BIC formula is:
     </p>
 
-    
+    \[
+    \text{BIC} = k\ln(n) - 2\ln(\hat{L})
+    \]
 
     <p>
       where:
@@ -233,12 +237,16 @@ sidebar: false
 
       <li><strong>n</strong> = sample size</li>
 
-      <li><strong>L</strong> = likelihood</li>
+      <li><strong>L̂</strong> = maximized likelihood</li>
 
     </ul>
 
     <p>
-      Because the penalty includes sample size, BIC tends to penalize complexity more heavily than AIC.
+      Each extra parameter costs 2 in AIC but ln(n) in BIC. Since ln(n) &gt; 2 whenever n ≥ 8, BIC penalizes complexity more heavily than AIC in almost every real data set.
+    </p>
+
+    <p>
+      In a normal linear regression, k counts the coefficients and the error variance σ². Software packages differ in which constants and parameters they include, so compare AIC or BIC values only when they were computed by the same method on the same observations.
     </p>
 
     <h2>How To Interpret Them</h2>
@@ -300,6 +308,10 @@ sidebar: false
     </p>
 
     <p>
+      The numbers are internally consistent: for every model, BIC − AIC = k(ln n − 2). With n = 330 observations, Models A, B and C would have k = 4, 6 and 12 parameters (the table rounds to whole numbers).
+    </p>
+
+    <p>
       Using BIC, Model B would be preferred because its stronger complexity penalty changes the comparison.
     </p>
 
@@ -319,6 +331,10 @@ sidebar: false
 
     <p>
       As a result, they sometimes recommend different models.
+    </p>
+
+    <p>
+      The <a href="/modeling/model-fit-comparison/adjusted-r-squared/#esa-mfp-lab">interactive explorer on the Adjusted R-Squared page</a> fits a sequence of models with added pure-noise predictors and shows which model adjusted R², AIC and BIC each choose.
     </p>
 
     <h2>AIC vs BIC</h2>

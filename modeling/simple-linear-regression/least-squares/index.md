@@ -117,7 +117,13 @@ localStorage.setItem(KEY, JSON.stringify({
       A residual measures prediction error:
     </p>
 
-    
+    \[
+    e_i = y_i - \hat{y}_i, \qquad \hat{y}_i = b_0 + b_1 x_i
+    \]
+
+    <p>
+      Here y<sub>i</sub> is the observed value and ŷ<sub>i</sub> is the value predicted by the line for observation i.
+    </p>
 
     <p>
       Residuals indicate how far observations are from the fitted regression line.
@@ -222,18 +228,18 @@ localStorage.setItem(KEY, JSON.stringify({
     \operatorname{RSS}(b_0,b_1)=\sum_{i=1}^{n}\left[y_i-(b_0+b_1x_i)\right]^2
     \]
 
-    <p>For a line with an intercept and distinct predictor values, the minimizing coefficients are:</p>
+    <p>
+      This quantity is called the Residual Sum of Squares (RSS), also known as the Sum of Squared Residuals or the error sum of squares (SSE).
+    </p>
+
+    <p>As long as the predictor takes at least two different values, the minimizing coefficients are unique:</p>
     \[
     \hat b_1=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{\sum_i(x_i-\bar x)^2},
     \qquad \hat b_0=\bar y-\hat b_1\bar x.
     \]
 
     <p>
-      This quantity is called the Sum of Squared Residuals (SSR) or Residual Sum of Squares (RSS).
-    </p>
-
-    <p>
-      The best-fitting line is the one with the smallest possible value.
+      The best-fitting line is the one with the smallest possible RSS.
     </p>
 
     <h2>What Does This Mean Geometrically?</h2>

@@ -53,7 +53,9 @@ lang: ar
 <p><a href="/ar/inference/power-sample-size/software-and-power-analysis/">البرمجيات وتحليل القوة — درس عربي</a></p>
 <p><a href="/ar/inference/assumptions-robustness/sensitivity-analysis-and-specification/">تحليل الحساسية والتوصيف — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/interpretation-reporting/p-values-what-they-mean/">القيم الاحتمالية وما تعنيه — درس عربي</a></p>
+<p><a href="/ar/inference/interpretation-reporting/statistical-vs-practical-significance/">الدلالة الإحصائية والأهمية العملية — درس عربي</a></p>
 <p><a href="/ar/inference/interpretation-reporting/interpreting-confidence-intervals/">تفسير فترات الثقة — درس عربي</a></p>
+<p><a href="/ar/inference/interpretation-reporting/interpreting-effect-sizes/">تفسير أحجام الأثر — درس عربي ومستكشف تفاعلي</a></p>
 <p><a href="/ar/inference/interpretation-reporting/multiple-testing-and-false-positives/">الاختبارات المتعددة والنتائج الإيجابية الكاذبة — درس عربي ومستكشف تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>

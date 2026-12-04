@@ -4,6 +4,8 @@ title: Statistical vs Practical Significance
 description: Learn the difference between statistical significance and practical significance, and why both are necessary for sound decision-making.
 permalink: /inference/interpretation-reporting/statistical-vs-practical-significance/
 sidebar: false
+learning_resource: true
+translation_pair: statistical-vs-practical-significance
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +38,8 @@ sidebar: false
     </div>
 
     <h1>Statistical vs Practical Significance</h1>
+
+    <p><a href="/ar/inference/interpretation-reporting/statistical-vs-practical-significance/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الدلالة الإحصائية والأهمية العملية</a></p>
 
     <p class="lead">
       Statistical significance tells us whether evidence exists against a null hypothesis.
@@ -136,7 +140,7 @@ sidebar: false
     </div>
 
     <p>
-      Under this framework, the observed data would be considered unlikely if the null hypothesis were true.
+      Under this framework, data at least as extreme as those observed would be considered unlikely if the null hypothesis were true.
     </p>
 
     <h2>What Statistical Significance Does NOT Tell Us</h2>
