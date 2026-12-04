@@ -153,7 +153,13 @@ sidebar: false
       A simple model might describe this relationship mathematically:
     </p>
 
-    
+    \[
+    \text{House price} = \beta_0 + \beta_1 \times \text{House size} + \varepsilon
+    \]
+
+    <p>
+      The intercept β₀ and slope β₁ are fixed but unknown numbers, and the error term ε collects everything that house size does not explain.
+    </p>
 
     <p>
       Here, house size helps explain variation in house price.

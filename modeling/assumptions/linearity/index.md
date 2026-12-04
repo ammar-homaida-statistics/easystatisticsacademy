@@ -156,7 +156,13 @@ sidebar: false
       A simple regression model takes the form:
     </p>
 
-    
+    \[
+    Y = \beta_0 + \beta_1 X + \varepsilon
+    \]
+
+    <p>
+      Equivalently, the mean of Y is a straight-line function of X: E(Y | X) = β₀ + β₁X.
+    </p>
 
     <p>
       This equation assumes a constant slope across all values of the predictor.

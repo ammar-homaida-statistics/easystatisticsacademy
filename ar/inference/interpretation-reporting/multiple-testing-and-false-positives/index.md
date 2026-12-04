@@ -15,7 +15,7 @@ translation_pair: multiple-testing-and-false-positives
 {% include lab-noscript.html %}
 <p class="lead">تُدرَّس إجراءات اختبار الفرضيات عادةً اختبارًا واحدًا في كل مرة.</p>
 <p class="lead">لكن الباحثين في الواقع يجرون غالبًا اختبارات كثيرة في الوقت نفسه، فيرتفع خطر الوصول إلى نتائج إيجابية كاذبة.</p>
-<p><a href="/inference/interpretation-reporting/multiple-testing-and-false-positives/" lang="en" dir="ltr">English version</a> · <a href="/inference/interpretation-reporting/interpreting-effect-sizes/" hreflang="en" lang="en" dir="ltr">Previous: Interpreting Effect Sizes (English)</a></p>
+<p><a href="/inference/interpretation-reporting/multiple-testing-and-false-positives/" lang="en" dir="ltr">English version</a> · <a href="/ar/inference/interpretation-reporting/interpreting-effect-sizes/">الدرس السابق: تفسير أحجام الأثر</a></p>
 </div></section>
 <section><div class="content-narrow">
 
@@ -240,7 +240,7 @@ translation_pair: multiple-testing-and-false-positives
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/inference/interpretation-reporting/interpreting-effect-sizes/" hreflang="en" lang="en" dir="ltr">← Previous: Interpreting Effect Sizes (English)</a>
+<a class="btn btn-outline" href="/ar/inference/interpretation-reporting/interpreting-effect-sizes/">→ السابق: تفسير أحجام الأثر</a>
 <a class="btn" href="/inference/interpretation-reporting/reporting-results-clear-language/" hreflang="en" lang="en" dir="ltr">Next: Reporting Results in Clear Language (English) →</a>
 </div>
 </div></section>

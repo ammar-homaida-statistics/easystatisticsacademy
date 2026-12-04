@@ -13,7 +13,7 @@ translation_pair: interpreting-confidence-intervals
 <h1>تفسير فترات الثقة</h1>
 <p class="lead">فترات الثقة من أغنى مخرجات التحليل الإحصائي بالمعلومات.</p>
 <p class="lead">فهي تقدّم معلومات عن عدم اليقين والدقة والمدى المعقول لقيم المعلمة، لكنها كثيرًا ما يُساء فهمها.</p>
-<p><a href="/inference/interpretation-reporting/interpreting-confidence-intervals/" lang="en" dir="ltr">English version</a> · <a href="/inference/interpretation-reporting/statistical-vs-practical-significance/" hreflang="en" lang="en" dir="ltr">Previous: Statistical vs Practical Significance (English)</a></p>
+<p><a href="/inference/interpretation-reporting/interpreting-confidence-intervals/" lang="en" dir="ltr">English version</a> · <a href="/ar/inference/interpretation-reporting/statistical-vs-practical-significance/">الدرس السابق: الدلالة الإحصائية والأهمية العملية</a></p>
 </div></section>
 <section><div class="content-narrow">
 
@@ -156,7 +156,7 @@ translation_pair: interpreting-confidence-intervals
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/inference/interpretation-reporting/statistical-vs-practical-significance/" hreflang="en" lang="en" dir="ltr">← Previous: Statistical vs Practical Significance (English)</a>
-<a class="btn" href="/inference/interpretation-reporting/interpreting-effect-sizes/" hreflang="en" lang="en" dir="ltr">Next: Interpreting Effect Sizes (English) →</a>
+<a class="btn btn-outline" href="/ar/inference/interpretation-reporting/statistical-vs-practical-significance/">→ السابق: الدلالة الإحصائية والأهمية العملية</a>
+<a class="btn" href="/ar/inference/interpretation-reporting/interpreting-effect-sizes/">التالي: تفسير أحجام الأثر ←</a>
 </div>
 </div></section>

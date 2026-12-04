@@ -107,7 +107,13 @@ sidebar: false
       A logistic regression model has the form:
     </p>
 
-    
+    \[
+    \ln\!\left(\frac{p}{1 - p}\right) = \beta_0 + \beta_1 x_1 + \cdots + \beta_k x_k
+    \]
+
+    <p>
+      Here p = P(Y = 1 | x) is the probability that the outcome occurs.
+    </p>
 
     <p>
       The left side represents the logit, which is the logarithm of the odds.
@@ -168,7 +174,13 @@ sidebar: false
       An odds ratio is obtained by exponentiating a coefficient:
     </p>
 
-    
+    \[
+    \text{OR}_j = e^{\beta_j}
+    \]
+
+    <p>
+      OR<sub>j</sub> compares the odds at x<sub>j</sub> + 1 with the odds at x<sub>j</sub>, holding the other predictors fixed.
+    </p>
 
     <p>
       This transformation converts log-odds effects into multiplicative effects on odds.

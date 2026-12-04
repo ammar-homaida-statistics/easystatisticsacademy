@@ -214,7 +214,9 @@ sidebar: false
       For example, a linear model might be written as:
     </p>
 
-    
+    \[
+    Y = \beta_0 + \beta_1 X + \varepsilon
+    \]
 
     <p>
       Here, β₀ and β₁ are parameters.

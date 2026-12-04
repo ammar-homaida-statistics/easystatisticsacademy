@@ -161,7 +161,7 @@ class ArabicPairs(unittest.TestCase):
         self.assertIn('href="/ar'+B6+'p-values-what-they-mean/"',sw)
         self.assertIn('href="/ar/inference/power-sample-size/software-and-power-analysis/"',page("/ar"+B6+"p-values-what-they-mean/"))
         ci=page("/ar"+B6+"interpreting-confidence-intervals/")
-        self.assertIn('href="'+B6+'interpreting-effect-sizes/"',ci)
+        self.assertIn('href="/ar'+B6+'interpreting-effect-sizes/"',ci)  # Batch #110 translated this lesson
         mt=page("/ar"+B6+"multiple-testing-and-false-positives/")
         self.assertIn('href="'+B6+'reporting-results-clear-language/"',mt)
 

@@ -4,7 +4,8 @@
    standardized difference delta (inverting the noncentral t distribution) and the large-sample
    Hedges-Olkin interval d +/- z*SE. The noncentral t CDF is computed as E[Phi(t*S - ncp)] with
    S = sqrt(chi2_df/df), by composite Simpson integration, which stays accurate for large ncp.
-   Pure math is exposed on window.esaEffectSize before any DOM work, for independent benchmarks. */
+   Pure math is exposed on window.esaEffectSize before any DOM work, for independent benchmarks.
+   Batch #110: bilingual; an Arabic page sets data-locale="ar" on #esa-es-lab (same element IDs). */
 (function(){
 "use strict";
 const T=[9.60497373987051638749,90.0260197203842689217,2232.00534594684319226,7003.32514112805075473,55592.3013010394962768];
@@ -93,6 +94,14 @@ window.esaEffectSize={normalCDF,normalQuantile,logGamma,betaInc,twoSidedP,nctCDF
 const root=document.getElementById("esa-es-lab");
 if(!root)return;
 const $=id=>document.getElementById(id);
+const AR=root.dataset.locale==="ar";
+const TX=AR?{
+ invalid:"أدخل قيمة d بين −3 و3 وعددًا صحيحًا n من 2 إلى 5000 في كل مجموعة.",
+ updated:(d,n,pct,lo,hi)=>"تم التحديث: مع d = "+d+" وn = "+n+" في كل مجموعة، تمتد فترة "+pct+"% الدقيقة لـ δ من "+lo+" إلى "+hi+"."
+}:{
+ invalid:"Enter d between −3 and 3 and a whole number n from 2 to 5000 per group.",
+ updated:(d,n,pct,lo,hi)=>"Updated: with d = "+d+" and n = "+n+" per group, the exact "+pct+"% interval for δ runs from "+lo+" to "+hi+"."
+};
 const dIn=$("esa-es-d"),nIn=$("esa-es-n"),lvIn=$("esa-es-level"),status=$("esa-es-status");
 function f(x,dp){return Number.isFinite(x)?x.toFixed(dp):"—";}
 function fp(p){return p<1e-4?"< 0.0001":p.toFixed(4);}
@@ -102,7 +111,7 @@ function render(){
  const d=Number(dIn.value),n=Number(nIn.value),level=Number(lvIn.value);
  if(!dIn.value.trim()||!nIn.value.trim()||!valid(d,n,level)){
   clearOut();
-  status.textContent="Enter d between −3 and 3 and a whole number n from 2 to 5000 per group.";
+  status.textContent=TX.invalid;
   return;
  }
  const r=analyze(d,n,level),pct=Math.round(level*100);
@@ -118,7 +127,7 @@ function render(){
   cell(tr,m,"th");cell(tr,f(q.t,2));cell(tr,fp(q.p));cell(tr,"("+f(q.lower,2)+", "+f(q.upper,2)+")");
   tr.firstChild.setAttribute("scope","row");body.appendChild(tr);
  });
- status.textContent="Updated: with d = "+f(d,2)+" and n = "+n+" per group, the exact "+pct+"% interval for δ runs from "+f(r.lower,3)+" to "+f(r.upper,3)+".";
+ status.textContent=TX.updated(f(d,2),n,pct,f(r.lower,3),f(r.upper,3));
 }
 [dIn,nIn,lvIn].forEach(el=>el.addEventListener("change",render));
 $("esa-es-run").addEventListener("click",render);

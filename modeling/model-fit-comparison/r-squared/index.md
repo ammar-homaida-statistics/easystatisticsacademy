@@ -118,7 +118,13 @@ sidebar: false
       Conceptually, R-squared can be expressed as:
     </p>
 
-    
+    \[
+    R^2 = 1 - \frac{\text{SS}_{\text{res}}}{\text{SS}_{\text{tot}}} = 1 - \frac{\sum_{i}(y_i - \hat{y}_i)^2}{\sum_{i}(y_i - \bar{y})^2}
+    \]
+
+    <p>
+      SS<sub>res</sub> is the residual (unexplained) sum of squares and SS<sub>tot</sub> is the total sum of squares around the mean ȳ.
+    </p>
 
     <p>
       Higher values indicate that the model explains a larger proportion of the outcome variability.
@@ -127,7 +133,7 @@ sidebar: false
     <h2>Interpreting R-Squared</h2>
 
     <p>
-      R-squared ranges from 0 to 1.
+      For a least-squares model with an intercept, evaluated on the data used to fit it, R-squared ranges from 0 to 1. Without an intercept, or on new data, the formula above can give a negative value.
     </p>
 
     <div class="table-wrap">
@@ -392,6 +398,10 @@ sidebar: false
 
     <p>
       Adjusted R-squared introduces a penalty for unnecessary predictors and provides a more balanced measure of model fit.
+    </p>
+
+    <p>
+      To see R-squared rise as pure-noise predictors are added, try the <a href="/modeling/model-fit-comparison/adjusted-r-squared/#esa-mfp-lab">interactive explorer on the Adjusted R-Squared page</a>.
     </p>
 
     <p>

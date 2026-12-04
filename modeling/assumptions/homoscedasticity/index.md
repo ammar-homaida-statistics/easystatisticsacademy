@@ -99,7 +99,13 @@ sidebar: false
       Recall that residuals represent prediction errors:
     </p>
 
-    
+    \[
+    e_i = y_i - \hat{y}_i
+    \]
+
+    <p>
+      Homoscedasticity is an assumption about the unobserved errors ε<sub>i</sub>: their variance is the same constant σ² at every value of the predictors, Var(ε<sub>i</sub> | X) = σ². Residuals are our estimates of those errors.
+    </p>
 
     <p>
       Some residuals are positive and some are negative.

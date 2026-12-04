@@ -100,7 +100,9 @@ sidebar: false
       Residuals are calculated as:
     </p>
 
-    
+    \[
+    e = y - \hat{y}
+    \]
 
     <p>
       where:

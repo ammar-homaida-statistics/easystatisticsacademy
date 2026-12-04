@@ -208,7 +208,9 @@ sidebar: false
       The systematic component is the familiar linear predictor:
     </p>
 
-    
+    \[
+    \eta = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \cdots + \beta_p x_p
+    \]
 
     <p>
       This part closely resembles ordinary regression.
@@ -225,8 +227,12 @@ sidebar: false
     </p>
 
     <p>
-      It transforms the outcome scale into a form suitable for regression modeling.
+      It transforms the expected outcome μ = E(Y | x), not the individual observations, so that it can be set equal to the linear predictor:
     </p>
+
+    \[
+    g(\mu) = \eta
+    \]
 
     <p>
       Different GLMs use different link functions.
