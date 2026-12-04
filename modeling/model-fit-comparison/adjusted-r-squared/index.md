@@ -4,6 +4,8 @@ title: Adjusted R-Squared
 description: Learn what adjusted R-squared measures, why it improves upon ordinary R-squared, and how it helps compare regression models with different numbers of predictors.
 permalink: /modeling/model-fit-comparison/adjusted-r-squared/
 sidebar: false
+learning_resource: true
+translation_pair: adjusted-r-squared
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +38,8 @@ sidebar: false
     </div>
 
     <h1>Adjusted R-Squared</h1>
+
+    <p><a href="/ar/modeling/model-fit-comparison/adjusted-r-squared/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: معامل التحديد المعدَّل</a></p>
 
     {% include lab-noscript.html %}
 
@@ -78,7 +82,7 @@ sidebar: false
     <h2>Why Ordinary R-Squared Has a Problem</h2>
 
     <p>
-      R-squared increases whenever additional predictors are added to a regression model.
+      R-squared never decreases when additional predictors are added to a regression model, and it usually increases.
     </p>
 
     <p>

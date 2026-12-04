@@ -472,6 +472,20 @@ sidebar: false
       A common rule classifies observations as potential outliers if they lie beyond:
     </p>
 
+    \[
+    \text{Lower fence} = Q_1 - 1.5 \times \text{IQR}
+    \]
+
+    \[
+    \text{Upper fence} = Q_3 + 1.5 \times \text{IQR}
+    \]
+
+    <p>
+      For the nine values above, IQR = 16 − 7.5 = 8.5, so the fences are
+      7.5 − 1.5 × 8.5 = −5.25 and 16 + 1.5 × 8.5 = 28.75. No observation lies
+      outside them, so none is flagged.
+    </p>
+
     <p>
   Observations outside these boundaries are commonly flagged
   as potential outliers.
@@ -704,7 +718,7 @@ sidebar: false
 
 </ul>
 
-<div style="flex:1; min-width:300px;">
+<div style="flex:1; min-width:min(300px, 100%);">
     <img src="{{ '/descriptive/images/spss_boxplot_output.png' | relative_url }}"
          alt="SPSS boxplot output"
          style="width:100%; height:auto;">

@@ -4,6 +4,8 @@ title: Tables, Figures, and Visual Communication
 description: Learn how tables, charts, and visualizations help communicate statistical findings clearly, accurately, and effectively.
 permalink: /inference/interpretation-reporting/tables-figures-and-visual-communication/
 sidebar: false
+learning_resource: true
+translation_pair: tables-figures-and-visual-communication
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Tables, Figures, and Visual Communication</h1>
+
+    <p><a href="/ar/inference/interpretation-reporting/tables-figures-and-visual-communication/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الجداول والأشكال والتواصل البصري</a></p>
 
     <p class="lead">
       Statistical results are often easier to understand when presented visually.

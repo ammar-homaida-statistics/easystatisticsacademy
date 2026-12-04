@@ -227,10 +227,6 @@ into compact interval summaries.
       Formula:
     </p>
 
-    <p>
-  Formula:
-</p>
-
 <div class="formula-box">
   Class Width = Upper Class Boundary − Lower Class Boundary
 </div>
@@ -240,9 +236,14 @@ into compact interval summaries.
     </p>
 
     <ul class="bullets">
-      <li>70–79 → width ≈ 10</li>
-      <li>80–89 → width ≈ 10</li>
+      <li>70–79 → boundaries 69.5 and 79.5 → width = 79.5 − 69.5 = 10</li>
+      <li>80–89 → boundaries 79.5 and 89.5 → width = 89.5 − 79.5 = 10</li>
     </ul>
+
+    <p>
+      For whole-number data, the class boundaries lie halfway between adjacent classes.
+      Subtracting the stated limits (79 − 70 = 9) would understate the width by one unit.
+    </p>
 
     <p>
       Consistent class widths usually improve readability.

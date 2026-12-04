@@ -4,6 +4,8 @@ title: Reproducibility and Analysis Checklist
 description: Learn why reproducibility matters in statistical analysis and use a practical checklist to evaluate analyses before reporting results.
 permalink: /inference/interpretation-reporting/reproducibility-and-analysis-checklist/
 sidebar: false
+learning_resource: true
+translation_pair: reproducibility-and-analysis-checklist
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +38,8 @@ sidebar: false
     </div>
 
     <h1>Reproduc<wbr>ibility and Analysis Checklist</h1>
+
+    <p><a href="/ar/inference/interpretation-reporting/reproducibility-and-analysis-checklist/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: قابلية إعادة الإنتاج وقائمة التحقق من التحليل</a></p>
 
     <p class="lead">
       Statistical conclusions are only as trustworthy as the process used to produce them.

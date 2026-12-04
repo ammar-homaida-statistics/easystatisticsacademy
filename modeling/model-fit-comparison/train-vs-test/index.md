@@ -37,6 +37,8 @@ sidebar: false
 
     <h1>Train vs Test Performance</h1>
 
+    {% include lab-noscript.html %}
+
     <p class="lead">
       A model's performance on the data used to build it is only part of the story.
     </p>
@@ -263,16 +265,55 @@ sidebar: false
 
     <h2>Visualizing the Idea</h2>
 
-    
+    <!-- TRAIN/TEST ERROR EXPLORER -->
+    <div class="concept-box" id="esa-tt-lab" aria-labelledby="esa-tt-title" style="min-width:0;overflow-wrap:anywhere">
+      <h3 id="esa-tt-title">Interactive Explorer: Training Error, Test Error and Cross-Validation</h3>
+      <p>The explorer simulates n observations with x uniform on [−1, 1] and y = sin(πx) + σ·ε, where ε is standard normal. It fits polynomials of degree 0 to 8 by least squares. One random split puts a quarter of the observations in a <strong>holdout test set</strong> and fits on the rest. Separately, <strong>5-fold cross-validation</strong> fits each degree five times, each time predicting the fold that was left out. Because the simulation knows the true curve, it also reports the <strong>true expected error</strong> of each fitted curve on new data, σ² plus the average squared distance between the true and fitted curves. The same seeds always give the same results.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+        <label style="flex:1 1 110px">Sample size n
+          <input id="esa-tt-n" type="number" min="20" max="200" step="1" value="30" dir="ltr" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 110px">Noise SD σ
+          <input id="esa-tt-sigma" type="number" min="0.05" max="2" step="0.05" value="0.3" dir="ltr" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 110px">Data seed
+          <input id="esa-tt-seed" type="number" min="1" max="999999" step="1" value="111" dir="ltr" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 110px">Split seed
+          <input id="esa-tt-split" type="number" min="1" max="999999" step="1" value="1" dir="ltr" style="width:100%;max-width:130px"></label>
+        <button type="button" class="btn" id="esa-tt-run">Calculate</button>
+        <button type="button" class="btn btn-outline" id="esa-tt-new">New split</button>
+        <button type="button" class="btn btn-outline" id="esa-tt-reset">Reset</button>
+      </div>
+      <p id="esa-tt-status" role="status" aria-live="polite"></p>
+      <figure style="margin:0;max-width:420px">
+        <svg id="esa-tt-chart" viewBox="0 0 360 210" role="img" aria-label="Training, holdout test, cross-validation and true expected error by polynomial degree" dir="ltr" style="width:100%;height:auto"></svg>
+        <figcaption>Thick line with dots: training MSE. Dashed: holdout test MSE. Dotted: 5-fold cross-validation MSE. Thin line: true expected error. Horizontal axis: polynomial degree. An arrow at the top marks a test error above the plotted range.</figcaption>
+      </figure>
+      <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Error estimates for each polynomial degree">
+        <table style="min-width:480px;width:100%">
+          <caption>Mean squared error by degree for this split: ★ marks the degree each column would choose</caption>
+          <thead><tr><th scope="col">Degree</th><th scope="col">Training</th><th scope="col">Holdout test</th><th scope="col">5-fold CV</th><th scope="col">True expected error</th></tr></thead>
+          <tbody id="esa-tt-table" dir="ltr"></tbody>
+        </table>
+      </div>
+      <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Chosen degree over 100 different splits of the same data">
+        <table style="min-width:300px;width:100%">
+          <caption>Same data, 100 different random splits (split seeds 1 to 100): how often each degree is chosen</caption>
+          <thead><tr><th scope="col">Degree</th><th scope="col">Holdout test</th><th scope="col">5-fold CV</th></tr></thead>
+          <tbody id="esa-tt-var" dir="ltr"></tbody>
+        </table>
+      </div>
+      <p>Training error falls at every degree, so it always prefers the most complex model. With the default settings (n = 30, σ = 0.3, data seed 111, split seed 1), the 8 test points favour degree 5 with a test MSE of 0.039. That is below the noise variance σ² = 0.09, so it is too optimistic: the true expected error of that fit is 0.101. Cross-validation picks degree 3 (CV MSE 0.099), and the fitted degree-3 curve has a true error of 0.102, almost the same as degree 5. Across 100 splits of the same 30 observations, the holdout choice ranges from degree 1 to degree 7, while cross-validation stays between degrees 3 and 6.</p>
+      <p>Over data seeds 1 to 1000 with the same settings and split seed 1, the average true error was U-shaped with its minimum at degree 3 (0.122). The holdout split chose degree 3 for 32% of the datasets and cross-validation for 57%. On average, the degree chosen by the holdout split had a true error 0.32 above the best degree for that dataset, against 0.12 for cross-validation. At degree 3, the holdout estimate varied about 2.5 times as much as the cross-validation estimate (SD 0.105 against 0.042). Every fit was checked against NumPy least squares and every true error against SciPy numerical integration.</p>
+    </div>
+    <script src="/js/train-test-error-lab.js" defer></script>
 
     <p>
       The healthiest models typically show strong and relatively similar performance on both datasets.
     </p>
 
-    <h2>Generalization Error</h2>
+    <h2>The Generalization Gap</h2>
 
     <p>
-      The difference between training and test performance is often called the generalization gap.
+      The <strong>generalization error</strong> is a model's expected prediction error on new observations; test error estimates it. The difference between training and test performance is often called the generalization gap.
     </p>
 
     <p>

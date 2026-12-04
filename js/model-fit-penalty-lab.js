@@ -74,9 +74,9 @@ const TX=AR?{
  invalid:"أدخل n بين 10 و500، وعددًا من متنبئات الضجيج بين 1 و20، على أن تبقى درجتا حرية على الأقل للبواقي، وبذرة عددًا صحيحًا من 1 إلى 999999.",
  model:p=>p===1?"x₁ فقط":"x₁ + "+(p-1)+" ضجيج",
  best:"الأفضل",
- chart:"R² و R² المعدّل بحسب عدد المتنبئات",
- legendR2:"R²",legendAdj:"R² المعدّل",
- updated:(n,K,a,b,c)=>"تم التحديث: n = "+n+" و"+K+" متنبئات ضجيج. يختار R² المعدّل النموذج ذا p = "+a+"، ويختار AIC النموذج ذا p = "+b+"، ويختار BIC النموذج ذا p = "+c+"."
+ chart:"R² و R² المعدَّل بحسب عدد المتنبئات",
+ legendR2:"R²",legendAdj:"R² المعدَّل",
+ updated:(n,K,a,b,c)=>"تم التحديث: n = "+n+" و"+K+" متنبئات ضجيج. يختار R² المعدَّل النموذج ذا p = "+a+"، ويختار AIC النموذج ذا p = "+b+"، ويختار BIC النموذج ذا p = "+c+"."
 }:{
  invalid:"Enter n from 10 to 500, 1 to 20 noise predictors with at least 2 residual degrees of freedom left, and a whole-number seed from 1 to 999999.",
  model:p=>p===1?"x₁ only":"x₁ + "+(p-1)+" noise",

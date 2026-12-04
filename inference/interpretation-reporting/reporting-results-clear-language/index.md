@@ -4,6 +4,8 @@ title: Reporting Results in Clear Language
 description: Learn how to communicate statistical findings accurately, clearly, and effectively for both technical and non-technical audiences.
 permalink: /inference/interpretation-reporting/reporting-results-clear-language/
 sidebar: false
+learning_resource: true
+translation_pair: reporting-results-clear-language
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Reporting Results in Clear Language</h1>
+
+    <p><a href="/ar/inference/interpretation-reporting/reporting-results-clear-language/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الإبلاغ عن النتائج بلغة واضحة</a></p>
 
     <p class="lead">
       Statistical analysis is only useful if its results can be understood and interpreted correctly.
