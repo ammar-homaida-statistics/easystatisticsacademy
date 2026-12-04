@@ -718,7 +718,7 @@ sidebar: false
 
 </ul>
 
-<div style="flex:1; min-width:300px;">
+<div style="flex:1; min-width:min(300px, 100%);">
     <img src="{{ '/descriptive/images/spss_boxplot_output.png' | relative_url }}"
          alt="SPSS boxplot output"
          style="width:100%; height:auto;">

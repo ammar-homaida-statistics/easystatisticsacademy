@@ -118,6 +118,7 @@ class DescriptiveFixes(unittest.TestCase):
         self.assertEqual((q1-1.5*iqr,q3+1.5*iqr),(-5.25,28.75))
         self.assertIn("7.5 − 1.5 × 8.5 = −5.25 and 16 + 1.5 × 8.5 = 28.75",t)
         self.assertEqual(re.findall(r'lie beyond:\s*</p>\s*<p>',t),[])
+        self.assertNotIn("min-width:300px",t)  # the SPSS figure no longer widens a 320 px screen
 
     def test_class_width_example(self):
         t=page("/descriptive/tabular-summaries/grouped-frequency-tables/")
