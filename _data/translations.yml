@@ -296,3 +296,18 @@
 - id: adjusted-r-squared
   en: /modeling/model-fit-comparison/adjusted-r-squared/
   ar: /ar/modeling/model-fit-comparison/adjusted-r-squared/
+- id: train-vs-test
+  en: /modeling/model-fit-comparison/train-vs-test/
+  ar: /ar/modeling/model-fit-comparison/train-vs-test/
+- id: model-fit-r-squared
+  en: /modeling/model-fit-comparison/r-squared/
+  ar: /ar/modeling/model-fit-comparison/r-squared/
+- id: overfitting
+  en: /modeling/model-fit-comparison/overfitting/
+  ar: /ar/modeling/model-fit-comparison/overfitting/
+- id: descriptive-variance
+  en: /descriptive/spread/variance/
+  ar: /ar/descriptive/spread/variance/
+- id: interquartile-range
+  en: /descriptive/spread/interquartile-range/
+  ar: /ar/descriptive/spread/interquartile-range/

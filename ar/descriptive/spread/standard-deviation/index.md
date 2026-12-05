@@ -17,7 +17,7 @@ math: true
 <p class="lead">التباين مقياس أساسي للتشتت، لكن وحدته مربعة؛ لذا نأخذ جذره التربيعي للحصول على
 الانحراف المعياري الذي يُعبَّر عنه بوحدة القياس الأصلية، ويشيع استعماله لوصف تشتت البيانات.</p>
 <div class="hero-actions">
-<a class="btn" lang="en" dir="ltr" href="/descriptive/spread/variance/">Previous: Variance (English)</a>
+<a class="btn" href="/ar/descriptive/spread/variance/">→ السابق: التباين</a>
 <a class="btn btn-outline" href="/ar/descriptive/spread/coefficient-of-variation/">التالي: معامل الاختلاف</a>
 </div></div></section>
 <section class="section"><div class="content-narrow">
@@ -161,6 +161,6 @@ s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}},\qquad n\ge 2
 <li>يُعد من أهم مقاييس التشتت في الإحصاء الوصفي.</li>
 </ul></div>
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/descriptive/spread/variance/" lang="en" dir="ltr">Previous: Variance (English)</a>
+<a class="btn btn-outline" href="/ar/descriptive/spread/variance/">→ السابق: التباين</a>
 <a class="btn" href="/ar/descriptive/spread/coefficient-of-variation/">التالي: معامل الاختلاف</a>
 </div></div></section>

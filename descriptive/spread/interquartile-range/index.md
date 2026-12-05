@@ -4,6 +4,8 @@ title: Interquartile Range (IQR)
 description: Learn what the Interquartile Range (IQR) is, how it is calculated, and why it is one of the most important resistant measures of variability.
 permalink: /descriptive/spread/interquartile-range/
 sidebar: false
+learning_resource: true
+translation_pair: interquartile-range
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,9 @@ sidebar: false
     </div>
 
     <h1>Interquartile Range (IQR)</h1>
+
+
+    <p><a href="/ar/descriptive/spread/interquartile-range/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: المدى الربيعي (IQR)</a></p>
 
     <p class="lead">
       The range measures spread using only the smallest and largest observations.
@@ -288,41 +293,51 @@ sidebar: false
     </p>
 
     <p>
-      Consider:
+      Consider nine ordered observations:
     </p>
 
     <div class="example-box">
 
       <p>
-        10, 11, 12, 13, 14
+        10, 11, 12, 13, 14, 15, 16, 17, 18
       </p>
 
     </div>
 
     <p>
-      Now replace 14 with 100.
+      With the median-of-halves convention used above, the lower half is 10, 11, 12, 13
+      and the upper half is 15, 16, 17, 18, so Q1 = 11.5, Q3 = 16.5 and IQR = 5.
+      The range is 18 − 10 = 8.
+    </p>
+
+    <p>
+      Now replace 18 with 100.
     </p>
 
     <div class="example-box">
 
       <p>
-        10, 11, 12, 13, 100
+        10, 11, 12, 13, 14, 15, 16, 17, 100
       </p>
 
     </div>
 
     <p>
-      The range changes dramatically.
+      The range jumps from 8 to 100 − 10 = 90.
     </p>
 
     <p>
       However,
-      the middle observations remain largely unchanged.
+      the upper half is now 15, 16, 17, 100, and its median is still 16.5.
+      Q1 and Q3 do not move, so the IQR stays at 5.
     </p>
 
     <p>
-      As a result,
-      the IQR changes very little compared with the range.
+      With very small datasets the protection is weaker. For five values such as
+      10, 11, 12, 13, 14, the upper half under this convention is only 13, 14,
+      so changing 14 to 100 would move Q3 from 13.5 to 56.5. The IQR resists
+      outliers because it ignores the most extreme quarter of the data at each
+      end, and that needs enough observations.
     </p>
 
     <div class="example-box">

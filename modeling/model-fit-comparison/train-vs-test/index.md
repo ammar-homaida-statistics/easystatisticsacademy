@@ -4,6 +4,8 @@ title: Train vs Test Performance
 description: Learn why analysts evaluate models on both training and test data, how train-test comparisons reveal overfitting, and why generalization is the ultimate goal of modeling.
 permalink: /modeling/model-fit-comparison/train-vs-test/
 sidebar: false
+learning_resource: true
+translation_pair: train-vs-test
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +38,9 @@ sidebar: false
     </div>
 
     <h1>Train vs Test Performance</h1>
+
+
+    <p><a href="/ar/modeling/model-fit-comparison/train-vs-test/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: أداء التدريب مقابل أداء الاختبار</a></p>
 
     {% include lab-noscript.html %}
 

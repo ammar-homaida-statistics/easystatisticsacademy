@@ -60,7 +60,12 @@ lang: ar
 <p><a href="/ar/inference/interpretation-reporting/reporting-results-clear-language/">الإبلاغ عن النتائج بلغة واضحة — درس عربي</a></p>
 <p><a href="/ar/inference/interpretation-reporting/tables-figures-and-visual-communication/">الجداول والأشكال والتواصل البصري — درس عربي</a></p>
 <p><a href="/ar/inference/interpretation-reporting/reproducibility-and-analysis-checklist/">قابلية إعادة الإنتاج وقائمة التحقق من التحليل — درس عربي</a></p>
+<p><a href="/ar/modeling/model-fit-comparison/r-squared/">معامل التحديد R² في مقارنة النماذج — درس عربي</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/adjusted-r-squared/">معامل التحديد المعدَّل — أول درس عربي في النمذجة مع مستكشف تفاعلي</a></p>
+<p><a href="/ar/modeling/model-fit-comparison/overfitting/">فرط الملاءمة — درس عربي مع مستكشف تفاعلي لتعقيد النموذج</a></p>
+<p><a href="/ar/modeling/model-fit-comparison/train-vs-test/">أداء التدريب مقابل أداء الاختبار — درس عربي ومستكشف للتحقق المتقاطع</a></p>
+<p><a href="/ar/descriptive/spread/interquartile-range/">المدى الربيعي (IQR) — درس عربي في مقاومة القيم المتطرفة</a></p>
+<p><a href="/ar/descriptive/spread/variance/">التباين — درس عربي مع مثال محسوب خطوة بخطوة</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-independence-test/">اختبار كاي تربيع للاستقلال — درس عربي ومختبر تفاعلي لجدول 2 × 2</a></p>

@@ -5,6 +5,8 @@ seo_title: R-Squared for Model Fit Comparison
 description: Learn what R-squared measures, how it is interpreted, and why it is one of the most commonly reported statistics in regression analysis.
 permalink: /modeling/model-fit-comparison/r-squared/
 sidebar: false
+learning_resource: true
+translation_pair: model-fit-r-squared
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -37,6 +39,9 @@ sidebar: false
     </div>
 
     <h1>R-Squared</h1>
+
+
+    <p><a href="/ar/modeling/model-fit-comparison/r-squared/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: معامل التحديد R²</a></p>
 
     <p class="lead">
       One of the most common questions in regression analysis is:
@@ -365,7 +370,7 @@ sidebar: false
     <h2>R-Squared and Additional Predictors</h2>
 
     <p>
-      Adding predictors can only maintain or increase R-squared.
+      In least-squares fitting, adding predictors to a model can only maintain or increase R-squared.
     </p>
 
     <p>
@@ -470,7 +475,7 @@ sidebar: false
 
         <li>R-squared measures the proportion of outcome variation explained by a model</li>
 
-        <li>R-squared ranges from 0 to 1</li>
+        <li>R-squared ranges from 0 to 1 (for a least-squares model with an intercept, on the data used to fit it)</li>
 
         <li>Higher values generally indicate better fit</li>
 
