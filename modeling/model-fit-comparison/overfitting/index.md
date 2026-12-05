@@ -4,6 +4,8 @@ title: Overfitting
 description: Learn what overfitting is, why it occurs, how it affects predictive performance, and why balancing fit and generalization is essential in statistical modeling.
 permalink: /modeling/model-fit-comparison/overfitting/
 sidebar: false
+learning_resource: true
+translation_pair: overfitting
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +38,9 @@ sidebar: false
     </div>
 
     <h1>Overfitting</h1>
+
+
+    <p><a href="/ar/modeling/model-fit-comparison/overfitting/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: فرط الملاءمة</a></p>
 {% include lab-noscript.html %}
 
     <p class="lead">
@@ -494,6 +499,7 @@ sidebar: false
 <p id="esa-overfit-status" role="status" aria-live="polite"></p>
 <svg id="esa-overfit-plot" role="img" aria-label="Training points, test points and fitted polynomial curve" viewBox="0 0 640 300" style="width:100%;max-width:640px;display:block"></svg>
 <p><small>Blue circles: training; orange squares: held-out test; dark line: fitted polynomial. MSE is the average squared prediction error on each set. High-degree interpolation can reduce training error while increasing test error. Real workflows select complexity using training/validation data and reserve the test set for final evaluation.</small></p>
+<p>With these fixed data, training MSE falls with every extra degree (from 0.22750 at degree 0 to 0.00185 at degree 6), while test MSE is smallest at degree 3 (0.04688) and rises to 0.10251 at degree 5.</p>
 </div></div></section>
 <script>
 (function(){

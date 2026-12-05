@@ -362,6 +362,56 @@ translation_pair: tables-figures-and-visual-communication
       Error bars remind readers that estimates are not exact.
     </p>
 
+    <h3>Always Say What the Error Bars Show</h3>
+
+    <p>
+      An error bar has no meaning until the reader knows what it represents. The same
+      data can produce bars of very different lengths. For one group with n = 25
+      observations and a standard deviation of 10:
+    </p>
+
+    <ul class="bullets">
+
+      <li><strong>±1 SD</strong> = ±10. It describes how spread out individual observations are, and it does not shrink as n grows.</li>
+
+      <li><strong>±1 SE</strong> = ±10/√25 = ±2. It describes the precision of the mean. For an approximately normal estimate it covers only about 68% of the sampling distribution.</li>
+
+      <li><strong>95% CI</strong> = ±t<sub>0.975, 24</sub> × 2 = ±2.064 × 2 ≈ ±4.13. It is a 95% confidence interval for the population mean.</li>
+
+    </ul>
+
+    <p>
+      The longest bar here is more than four times the shortest, so a figure that does not
+      say which one it uses can be read very differently by different readers. The caption
+      or legend should state whether the bars show SD, SE or a confidence interval (and its
+      level), together with the sample size of each group.
+    </p>
+
+    <h3>Overlap Is Not a Significance Test</h3>
+
+    <p>
+      Readers often judge two groups by whether their bars overlap. This is unreliable.
+      For two independent means with equal standard errors (SE), a large-sample test
+      finds the difference significant at the 5% level when it exceeds about
+      1.96 × √2 × SE ≈ 2.77 SE. Yet two 95% confidence intervals stop overlapping only when
+      the difference exceeds 2 × 1.96 × SE ≈ 3.92 SE.
+    </p>
+
+    <ul class="bullets">
+
+      <li>Overlapping 95% CIs do <strong>not</strong> show that the difference is non-significant. In this equal-SE case, the intervals can overlap by more than half of one margin of error while p is still below 0.05. When they just touch, p ≈ 0.006.</li>
+
+      <li>Non-overlapping ±1 SE bars do <strong>not</strong> show that the difference is significant. When they just touch (a difference of 2 SE), p ≈ 0.16.</li>
+
+      <li>For paired or repeated measurements, separate group intervals say little about the within-subject difference. Show the interval for the difference itself.</li>
+
+    </ul>
+
+    <p>
+      When the comparison matters, report or plot the estimated difference with its own
+      confidence interval rather than asking readers to judge overlap by eye.
+    </p>
+
     <div class="concept-box">
 
       <strong>Good practice:</strong>

@@ -164,12 +164,17 @@ translation_pair: reporting-results-clear-language
     <div class="example-box">
 
       <p>
-        Participants receiving the new treatment scored higher on average than those receiving the standard treatment, and the difference was statistically significant (t = 2.73, p = 0.007).
+        Participants receiving the new treatment (n = 60) scored on average 4.0 points higher than those receiving the standard treatment (n = 60): mean difference = 4.0 points, 95% CI 1.1 to 6.9, Cohen's d = 0.50 (pooled SD ≈ 8.0), t(118) = 2.73, p = 0.007.
       </p>
     </div>
 
     <p>
-      The second statement combines statistical information with practical meaning.
+      The second statement combines statistical information with practical meaning. It
+      states the direction and size of the effect in the outcome's own units, gives a
+      standardized effect size, and shows the uncertainty with a confidence interval
+      before the test statistic. The interval tells readers that the data are compatible
+      with improvements from about 1 to 7 points, so whether the treatment matters in
+      practice depends on how large an improvement is meaningful in this setting.
     </p>
 
     <h2>Use Plain Language When Possible</h2>

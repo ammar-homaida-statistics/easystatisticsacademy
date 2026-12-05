@@ -16,7 +16,7 @@ translation_pair: adjusted-r-squared
 <p class="lead">يقيس معامل التحديد العادي R² نسبة التباين المفسَّر، لكن فيه نقطة ضعف مهمة.</p>
 <p class="lead">فـ R² لا يتناقص أبدًا عند إضافة متنبئات، حتى لو كانت هذه المتنبئات لا تضيف إلا القليل من المعلومات المفيدة.</p>
 <p class="lead">ويعالج R² المعدَّل هذا القصور بمراعاة تعقيد النموذج.</p>
-<p><a href="/modeling/model-fit-comparison/adjusted-r-squared/" lang="en" dir="ltr">English version</a> · <a href="/modeling/model-fit-comparison/r-squared/" hreflang="en" lang="en" dir="ltr">Previous lesson: R-Squared (English)</a></p>
+<p><a href="/modeling/model-fit-comparison/adjusted-r-squared/" lang="en" dir="ltr">English version</a> · <a href="/ar/modeling/model-fit-comparison/r-squared/">الدرس السابق: معامل التحديد R²</a></p>
 </div></section>
 <section><div class="content-narrow">
 
@@ -198,7 +198,7 @@ R^2_{\text{adj}} = 1 - (1 - R^2)\,\frac{n - 1}{n - p - 1}
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/modeling/model-fit-comparison/r-squared/" hreflang="en" lang="en" dir="ltr">← Previous: R-Squared (English)</a>
-<a class="btn" href="/modeling/model-fit-comparison/overfitting/" hreflang="en" lang="en" dir="ltr">Next: Overfitting (English) →</a>
+<a class="btn btn-outline" href="/ar/modeling/model-fit-comparison/r-squared/">→ السابق: معامل التحديد R²</a>
+<a class="btn" href="/ar/modeling/model-fit-comparison/overfitting/">التالي: فرط الملاءمة ←</a>
 </div>
 </div></section>

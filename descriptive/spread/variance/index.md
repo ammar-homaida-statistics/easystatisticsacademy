@@ -4,6 +4,8 @@ title: Variance
 description: Learn what variance is, how it measures variability, and why it forms the foundation for many advanced statistical methods.
 permalink: /descriptive/spread/variance/
 sidebar: false
+learning_resource: true
+translation_pair: descriptive-variance
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,9 @@ sidebar: false
     </div>
 
     <h1>Variance</h1>
+
+
+    <p><a href="/ar/descriptive/spread/variance/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: التباين</a></p>
 
     <p class="lead">
       The range and the interquartile range provide useful summaries of variability,
