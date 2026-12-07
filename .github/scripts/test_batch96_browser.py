@@ -98,8 +98,9 @@ class Browser96(unittest.TestCase):
             self.visit("/inference/classical-tests/mcnemar-test/")
             expect(self.page.locator('[role="group"][aria-label="Language selection"]').locator('a[lang="ar"]')).to_have_attribute("href","/ar/inference/classical-tests/mcnemar-test/")
             # An English page without a pair keeps the old behaviour.
-            # (Variance gained an Arabic pair in Batch #112, so use Range.)
-            self.visit("/descriptive/spread/range/")
+            # (Variance gained an Arabic pair in Batch #112 and Range in Batch #113,
+            # so use Model Comparison, which is still English-only.)
+            self.visit("/modeling/model-fit-comparison/model-comparison/")
             expect(self.page.locator('[role="group"][aria-label="Language selection"]').locator("a")).to_have_count(1)
 
     def test_arabic_toc_and_search_messages(self):

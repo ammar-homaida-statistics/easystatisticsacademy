@@ -4,6 +4,8 @@ title: Reporting Spread Properly
 description: Learn how to communicate measures of variability clearly, choose appropriate measures of spread, and report statistical results professionally.
 permalink: /descriptive/spread/reporting-spread-properly/
 sidebar: false
+learning_resource: true
+translation_pair: reporting-spread-properly
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Reporting Spread Properly</h1>
+
+    <p><a href="/ar/descriptive/spread/reporting-spread-properly/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: عرض التشتت بطريقة صحيحة</a></p>
 
     <p class="lead">
       Calculating a measure of variability is only part of descriptive statistics.

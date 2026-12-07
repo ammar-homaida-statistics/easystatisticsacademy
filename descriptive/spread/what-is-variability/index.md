@@ -4,6 +4,8 @@ title: What Is Variability?
 description: Learn what variability means, why it matters, and how statisticians measure the spread of data around a center.
 permalink: /descriptive/spread/what-is-variability/
 sidebar: false
+learning_resource: true
+translation_pair: what-is-variability
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>What Is Variability?</h1>
+
+    <p><a href="/ar/descriptive/spread/what-is-variability/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: ما التشتت؟</a></p>
 
     <p class="lead">
       Measures of center tell us where a distribution is located.

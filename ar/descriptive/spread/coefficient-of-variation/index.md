@@ -23,7 +23,7 @@ math: true
 {% include lab-noscript.html %}
 <p><a href="/descriptive/spread/coefficient-of-variation/" lang="en" dir="ltr">English — Coefficient of Variation</a></p>
 <p class="lead">يصف الانحراف المعياري مقدار تشتت البيانات بوحدتها الأصلية، لكن المقارنة بين مجموعتين مختلفتين في متوسطاتهما قد تتطلب مقياساً نسبياً. ولهذا نستخدم <strong>معامل الاختلاف (CV)</strong> مع الانتباه إلى نوع مقياس القياس وإلى المتوسط الحسابي.</p>
-<div class="hero-actions"><a class="btn" href="/ar/descriptive/spread/standard-deviation/">الدرس السابق: الانحراف المعياري</a><a class="btn btn-outline" href="/descriptive/spread/reporting-spread-properly/" lang="en" dir="ltr">Next (English): Reporting Spread</a></div>
+<div class="hero-actions"><a class="btn" href="/ar/descriptive/spread/standard-deviation/">الدرس السابق: الانحراف المعياري</a><a class="btn btn-outline" href="/ar/descriptive/spread/reporting-spread-properly/">التالي: عرض التشتت بطريقة صحيحة ←</a></div>
 </div></section>
 <section class="section"><div class="content-narrow">
 <h2>لماذا نحتاج إلى معامل الاختلاف؟</h2>
@@ -125,7 +125,7 @@ math: true
 <h2>أهمية معامل الاختلاف</h2>
 <p>يوفر معامل الاختلاف منظوراً نسبياً يكمل الانحراف المعياري والتباين. وتكمن قيمته في توفير مقارنة أوضح للتشتت عندما لا تكون المقاييس المطلقة قابلة للمقارنة مباشرةً.</p>
 <h2>ماذا بعد؟</h2>
-<p>بعد دراسة المدى والربيعات والتباين والانحراف المعياري ومعامل الاختلاف، ننتقل إلى كيفية عرض مقاييس التشتت والتواصل بشأنها بوضوح. <a href="/descriptive/spread/reporting-spread-properly/" lang="en" dir="ltr">Reporting Spread Properly (English)</a>.</p>
+<p>بعد دراسة المدى والربيعات والتباين والانحراف المعياري ومعامل الاختلاف، ننتقل إلى كيفية عرض مقاييس التشتت والتواصل بشأنها بوضوح. انظر درس <a href="/ar/descriptive/spread/reporting-spread-properly/">عرض التشتت بطريقة صحيحة</a>.</p>
 <div class="summary-box"><h2>خلاصة الدرس</h2><ul class="bullets">
 <li>معامل الاختلاف هو نسبة الانحراف المعياري إلى المتوسط الحسابي.</li>
 <li>يمكن التعبير عنه كنسبة مئوية، ويكون بلا وحدة عندما تلغى وحدات البسط والمقام.</li>
@@ -133,6 +133,6 @@ math: true
 <li>يجب الحذر عند المتوسط الصفري أو السالب أو القريب من الصفر، وعند المقاييس ذات الصفر الاعتباطي.</li>
 <li>توفر الأداة التفاعلية مقارنة بين حسابات العينة والمجتمع مع تحذيرات تفسيرية.</li>
 </ul></div>
-<div class="lesson-nav"><a class="btn btn-outline" href="/ar/descriptive/spread/standard-deviation/">السابق: الانحراف المعياري</a><a class="btn" href="/descriptive/spread/coefficient-of-variation/" lang="en" dir="ltr">English version</a></div>
+<div class="lesson-nav"><a class="btn btn-outline" href="/ar/descriptive/spread/standard-deviation/">السابق: الانحراف المعياري</a><a class="btn" href="/ar/descriptive/spread/reporting-spread-properly/">التالي: عرض التشتت بطريقة صحيحة ←</a></div>
 </div></section>
 <script src="/js/coefficient-of-variation-explorer.js" defer></script>

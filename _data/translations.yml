@@ -311,3 +311,18 @@
 - id: interquartile-range
   en: /descriptive/spread/interquartile-range/
   ar: /ar/descriptive/spread/interquartile-range/
+- id: underfitting
+  en: /modeling/model-fit-comparison/underfitting/
+  ar: /ar/modeling/model-fit-comparison/underfitting/
+- id: aic-bic
+  en: /modeling/model-fit-comparison/aic-bic/
+  ar: /ar/modeling/model-fit-comparison/aic-bic/
+- id: what-is-variability
+  en: /descriptive/spread/what-is-variability/
+  ar: /ar/descriptive/spread/what-is-variability/
+- id: range
+  en: /descriptive/spread/range/
+  ar: /ar/descriptive/spread/range/
+- id: reporting-spread-properly
+  en: /descriptive/spread/reporting-spread-properly/
+  ar: /ar/descriptive/spread/reporting-spread-properly/

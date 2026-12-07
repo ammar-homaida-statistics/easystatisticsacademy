@@ -14,7 +14,7 @@ translation_pair: interquartile-range
 <h1>المدى الربيعي (IQR)</h1>
 <p class="lead">يقيس المدى التشتت باستعمال أصغر مشاهدة وأكبر مشاهدة فقط.</p>
 <p class="lead">ولأن القيم المتطرفة قد تؤثر في المدى تأثيرًا قويًا، يفضّل الإحصائيون في الغالب مقياسًا للتشتت أكثر مقاومة: المدى الربيعي (IQR).</p>
-<p><a href="/descriptive/spread/interquartile-range/" lang="en" dir="ltr">English version</a> · <a href="/descriptive/spread/range/" hreflang="en" lang="en" dir="ltr">Previous lesson: Range (English)</a></p>
+<p><a href="/descriptive/spread/interquartile-range/" lang="en" dir="ltr">English version</a> · <a href="/ar/descriptive/spread/range/">الدرس السابق: المدى</a></p>
 </div></section>
 <section class="section"><div class="content-narrow">
 
@@ -145,7 +145,7 @@ translation_pair: interquartile-range
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/descriptive/spread/range/" hreflang="en" lang="en" dir="ltr">← Previous: Range (English)</a>
+<a class="btn btn-outline" href="/ar/descriptive/spread/range/">→ السابق: المدى</a>
 <a class="btn" href="/ar/descriptive/spread/variance/">التالي: التباين ←</a>
 </div>
 </div></section>

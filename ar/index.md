@@ -63,9 +63,14 @@ lang: ar
 <p><a href="/ar/modeling/model-fit-comparison/r-squared/">معامل التحديد R² في مقارنة النماذج — درس عربي</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/adjusted-r-squared/">معامل التحديد المعدَّل — أول درس عربي في النمذجة مع مستكشف تفاعلي</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/overfitting/">فرط الملاءمة — درس عربي مع مستكشف تفاعلي لتعقيد النموذج</a></p>
+<p><a href="/ar/modeling/model-fit-comparison/underfitting/">نقص الملاءمة — درس عربي مع مستكشف تفاعلي لمربع التحيز والتباين</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/train-vs-test/">أداء التدريب مقابل أداء الاختبار — درس عربي ومستكشف للتحقق المتقاطع</a></p>
+<p><a href="/ar/modeling/model-fit-comparison/aic-bic/">معيارا AIC وBIC — درس عربي في الموازنة بين الملاءمة والتعقيد</a></p>
 <p><a href="/ar/descriptive/spread/interquartile-range/">المدى الربيعي (IQR) — درس عربي في مقاومة القيم المتطرفة</a></p>
 <p><a href="/ar/descriptive/spread/variance/">التباين — درس عربي مع مثال محسوب خطوة بخطوة</a></p>
+<p><a href="/ar/descriptive/spread/what-is-variability/">ما التشتت؟ — درس عربي في معنى التشتت وأهميته</a></p>
+<p><a href="/ar/descriptive/spread/range/">المدى — درس عربي في أبسط مقاييس التشتت</a></p>
+<p><a href="/ar/descriptive/spread/reporting-spread-properly/">عرض التشتت بطريقة صحيحة — درس عربي ختامي لوحدة التشتت</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-independence-test/">اختبار كاي تربيع للاستقلال — درس عربي ومختبر تفاعلي لجدول 2 × 2</a></p>

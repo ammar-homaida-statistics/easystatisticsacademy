@@ -4,6 +4,8 @@ title: Underfitting
 description: Learn what underfitting is, why overly simple models can fail to capture important patterns, and how underfitting differs from overfitting.
 permalink: /modeling/model-fit-comparison/underfitting/
 sidebar: false
+learning_resource: true
+translation_pair: underfitting
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +38,10 @@ sidebar: false
     </div>
 
     <h1>Underfitting</h1>
+
+    <p><a href="/ar/modeling/model-fit-comparison/underfitting/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: نقص الملاءمة</a></p>
+
+    {% include lab-noscript.html %}
 
     <p class="lead">
       While overfitting occurs when a model is too complex, the opposite problem occurs when a model is too simple.
@@ -304,6 +310,50 @@ sidebar: false
     <p>
       Overfitting, by contrast, is often associated with high variance.
     </p>
+
+    <p>
+      For a new observation Y = f(x₀) + ε at a point x₀, where the noise ε has mean 0 and variance σ² and is independent of the training data, the expected squared prediction error of a fitted curve f̂ splits into three parts:
+    </p>
+
+    \[
+    \mathbb{E}\big[(Y - \hat{f}(x_0))^2\big] = \sigma^2 + \big(f(x_0) - \mathbb{E}[\hat{f}(x_0)]\big)^2 + \operatorname{Var}\big(\hat{f}(x_0)\big)
+    \]
+
+    <p>
+      The expectations are taken over new training samples. The first term is irreducible noise that no model can remove. The second is the <strong>squared bias</strong>: how far the average fitted curve sits from the truth. The third is the <strong>variance</strong>: how much the fitted curve changes from one training sample to another. Averaging over x₀ gives the same decomposition for the whole range of x.
+    </p>
+
+    <!-- BIAS-VARIANCE EXPLORER -->
+    <div class="concept-box" id="esa-bv-lab" aria-labelledby="esa-bv-title" style="min-width:0;overflow-wrap:anywhere">
+      <h3 id="esa-bv-title">Interactive Explorer: Squared Bias, Variance and Expected Error</h3>
+      <p>The explorer draws n values of x uniformly on [−1, 1] and then keeps them fixed. The true curve is f(x) = sin(πx) and new responses are y = f(x) + σ·ε with ε standard normal. For each polynomial degree from 0 to 8 it computes, exactly, the squared bias and the variance of the least-squares fit averaged over x in [−1, 1], and their sum with σ². As a check, it also fits 500 simulated training samples on the same x values and estimates squared bias and variance from those fits. The same seed always gives the same results.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+        <label style="flex:1 1 110px">Sample size n
+          <input id="esa-bv-n" type="number" min="20" max="200" step="1" value="30" dir="ltr" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 110px">Noise SD σ
+          <input id="esa-bv-sigma" type="number" min="0.05" max="2" step="0.05" value="0.3" dir="ltr" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 110px">Seed
+          <input id="esa-bv-seed" type="number" min="1" max="999999" step="1" value="111" dir="ltr" style="width:100%;max-width:130px"></label>
+        <button type="button" class="btn" id="esa-bv-run">Calculate</button>
+        <button type="button" class="btn btn-outline" id="esa-bv-new">New seed</button>
+        <button type="button" class="btn btn-outline" id="esa-bv-reset">Reset</button>
+      </div>
+      <p id="esa-bv-status" role="status" aria-live="polite"></p>
+      <figure style="margin:0;max-width:420px">
+        <svg id="esa-bv-chart" viewBox="0 0 360 210" role="img" aria-label="Squared bias, variance and expected prediction error by polynomial degree" dir="ltr" style="width:100%;height:auto"></svg>
+        <figcaption>Thick line with dots: squared bias. Dashed: variance. Thin line: expected prediction error, with a circle at its minimum. Dotted horizontal line: noise variance σ². Horizontal axis: polynomial degree. An arrow at the top marks an expected error above the plotted range.</figcaption>
+      </figure>
+      <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Bias-variance decomposition for each polynomial degree">
+        <table style="min-width:560px;width:100%">
+          <caption>Exact decomposition by degree (★ marks the smallest expected error) and the Monte Carlo check from 500 simulated samples</caption>
+          <thead><tr><th scope="col">Degree</th><th scope="col">Squared bias</th><th scope="col">Variance</th><th scope="col">Noise σ²</th><th scope="col">Expected error</th><th scope="col">Simulated squared bias</th><th scope="col">Simulated variance</th></tr></thead>
+          <tbody id="esa-bv-table" dir="ltr"></tbody>
+        </table>
+      </div>
+      <p>With the default settings (n = 30, σ = 0.3, seed 111), the squared bias falls from 0.513 for a constant (degree 0) to 0.006 at degree 3 and is essentially zero from degree 5 on. The variance rises steadily, from 0.003 to 0.063 at degree 8. The expected error is smallest at degree 3: 0.108 = 0.090 + 0.006 + 0.012. Degrees 0 to 2 underfit: their expected error is at least 0.298, almost three times the minimum, and nearly all of the extra error is squared bias. Because sin(πx) is an odd function, even-degree terms add almost nothing, and the squared bias at degree 2 (0.207) is even slightly above degree 1 (0.202): least squares fits the 30 observed x values, not the whole interval. The simulation agrees with the exact values (at degree 3: 0.0060 and 0.0125 against 0.0057 and 0.0123).</p>
+      <p>Over seeds 1 to 1000 with the same settings, degree 3 had the smallest expected error for every one of the 1000 designs. The average squared bias was 0.517 at degree 0 and 0.006 at degree 3, and the average variance at degree 3 was 0.015. At degree 8 a few designs with sparse points near ±1 made the variance very large (mean 3.57 across seeds). The exact values were checked against NumPy least squares and SciPy numerical integration (largest difference below 10<sup>−10</sup>), and the simulated values were reproduced independently.</p>
+    </div>
+    <script src="/js/bias-variance-lab.js" defer></script>
 
     <h2>How Analysts Respond</h2>
 

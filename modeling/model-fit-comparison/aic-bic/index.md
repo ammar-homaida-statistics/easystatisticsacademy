@@ -4,6 +4,8 @@ title: AIC and BIC
 description: Learn how AIC and BIC help compare statistical models by balancing model fit and complexity, and understand when analysts use these information criteria.
 permalink: /modeling/model-fit-comparison/aic-bic/
 sidebar: false
+learning_resource: true
+translation_pair: aic-bic
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +38,8 @@ sidebar: false
     </div>
 
     <h1>AIC and BIC</h1>
+
+    <p><a href="/ar/modeling/model-fit-comparison/aic-bic/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: معيارا AIC وBIC</a></p>
 
     <p class="lead">
       Better fit is desirable, but more complex models almost always fit data more closely.
@@ -165,7 +169,7 @@ sidebar: false
     <div class="example-box">
 
       <p>
-        Score = Model Fit + Complexity Penalty
+        Score = Lack of Fit + Complexity Penalty
       </p>
     </div>
 

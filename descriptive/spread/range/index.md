@@ -4,6 +4,8 @@ title: Range
 description: Learn what the range is, how it measures variability, and why it provides the simplest summary of spread in a dataset.
 permalink: /descriptive/spread/range/
 sidebar: false
+learning_resource: true
+translation_pair: range
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Range</h1>
+
+    <p><a href="/ar/descriptive/spread/range/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: المدى</a></p>
 
     <p class="lead">
       The simplest measure of variability is the range.
