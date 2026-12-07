@@ -6900,8 +6900,9 @@ class SearchTests(unittest.TestCase):
 
     def test_bilingual_navigation_keeps_compact_mobile_header(self):
         self.page.set_viewport_size({"width":375,"height":650})
-        # An unpaired English page (Variance gained an Arabic pair in Batch #112, so use Range).
-        self.page.goto(self.origin+"/descriptive/spread/range/",wait_until="networkidle")
+        # An unpaired English page (Variance gained an Arabic pair in Batch #112 and Range in
+        # Batch #113, so use Model Comparison, which is still English-only).
+        self.page.goto(self.origin+"/modeling/model-fit-comparison/model-comparison/",wait_until="networkidle")
         header=self.page.locator(".site-header")
         self.assertLessEqual(header.evaluate("e=>e.getBoundingClientRect().height"),125)
         arabic=self.page.get_by_role("group",name="Language selection").locator('a[lang="ar"]')

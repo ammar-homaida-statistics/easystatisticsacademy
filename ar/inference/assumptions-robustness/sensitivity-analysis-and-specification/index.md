@@ -14,7 +14,7 @@ translation_pair: sensitivity-analysis-and-specification
 {% include lab-noscript.html %}
 <p class="lead">تعتمد الاستنتاجات الإحصائية كثيرًا على اختيارات تحليلية.</p>
 <p class="lead">ويقيّم تحليل الحساسية ما إذا كانت الاستنتاجات تبقى ثابتة حين تتغير الافتراضات أو النماذج أو المتغيرات أو الطرق.</p>
-<p><a href="/inference/assumptions-robustness/sensitivity-analysis-and-specification/" lang="en" dir="ltr">English version</a> · <a href="/ar/inference/assumptions-robustness/bootstrap-as-robust-tool/">الدرس السابق: بوتستراب أداة لتقدير عدم اليقين</a></p>
+<p><a href="/inference/assumptions-robustness/sensitivity-analysis-and-specification/" lang="en" dir="ltr">English version</a> · <a href="/ar/inference/assumptions-robustness/bootstrap-as-robust-tool/">الدرس السابق: بوتستراب أداة حصينة</a></p>
 </div></section>
 <section><div class="content-narrow">
 
@@ -201,7 +201,7 @@ translation_pair: sensitivity-analysis-and-specification
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/ar/inference/assumptions-robustness/bootstrap-as-robust-tool/">→ السابق: بوتستراب أداة لتقدير عدم اليقين</a>
+<a class="btn btn-outline" href="/ar/inference/assumptions-robustness/bootstrap-as-robust-tool/">→ السابق: بوتستراب أداة حصينة</a>
 <a class="btn" href="/ar/inference/assumptions-robustness/reporting-assumptions-and-limitations/">التالي: الإبلاغ عن الافتراضات والقيود ←</a>
 </div>
 </div></section>

@@ -15,7 +15,7 @@ translation_pair: train-vs-test
 <p class="lead">أداء النموذج على البيانات التي بُني منها ليس إلا جزءًا من القصة.</p>
 <p class="lead">والتحدي الحقيقي هو معرفة هل يؤدي النموذج أداءً جيدًا على مشاهدات جديدة لم يرها من قبل.</p>
 <p class="lead">وتُعدّ مقارنة أداء التدريب بأداء الاختبار من أهم أدوات تقييم جودة النموذج.</p>
-<p><a href="/modeling/model-fit-comparison/train-vs-test/" lang="en" dir="ltr">English version</a> · <a href="/modeling/model-fit-comparison/underfitting/" hreflang="en" lang="en" dir="ltr">Previous lesson: Underfitting (English)</a></p>
+<p><a href="/modeling/model-fit-comparison/train-vs-test/" lang="en" dir="ltr">English version</a> · <a href="/ar/modeling/model-fit-comparison/underfitting/">الدرس السابق: نقص الملاءمة</a></p>
 </div></section>
 <section><div class="content-narrow">
 
@@ -174,7 +174,7 @@ translation_pair: train-vs-test
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/modeling/model-fit-comparison/underfitting/" hreflang="en" lang="en" dir="ltr">← Previous: Underfitting (English)</a>
+<a class="btn btn-outline" href="/ar/modeling/model-fit-comparison/underfitting/">→ السابق: نقص الملاءمة</a>
 <a class="btn" href="/modeling/model-fit-comparison/model-comparison/" hreflang="en" lang="en" dir="ltr">Next: Model Comparison (English) →</a>
 </div>
 </div></section>

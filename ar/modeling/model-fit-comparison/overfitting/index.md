@@ -172,6 +172,6 @@ degree.addEventListener("change",render);document.getElementById("esa-overfit-re
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/modeling/model-fit-comparison/adjusted-r-squared/">→ السابق: معامل التحديد المعدَّل</a>
-<a class="btn" href="/modeling/model-fit-comparison/underfitting/" hreflang="en" lang="en" dir="ltr">Next: Underfitting (English) →</a>
+<a class="btn" href="/ar/modeling/model-fit-comparison/underfitting/">التالي: نقص الملاءمة ←</a>
 </div>
 </div></section>
