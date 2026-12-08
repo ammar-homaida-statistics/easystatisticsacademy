@@ -604,6 +604,14 @@ SPSS can calculate weighted statistics after you specify a weighting variable.
 Each case is then counted according to its assigned weight.
 </p>
 
+<p>
+SPSS treats this variable as a frequency (replication) weight: a weight of 3 counts a case three times.
+Many procedures round fractional weights such as 0.20, 0.30 and 0.50 to whole numbers,
+which can change the result. Enter the course-grade weights as whole numbers (20, 30, 50);
+the weighted mean is the same, 77, because only the relative sizes of the weights matter.
+For survey sampling weights, use a procedure designed for them (for example, SPSS Complex Samples).
+</p>
+
 <div class="step-box">
 
   <h3>Using Case Weights</h3>

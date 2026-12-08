@@ -28,7 +28,7 @@ math: true
 {% include lab-noscript.html %}
   <p><a href="/descriptive/center/mean-vs-median/" lang="en" dir="ltr">English — Mean vs Median</a></p>
   <p class="lead">يُعدّ المتوسط الحسابي والوسيط من أشهر مقاييس النزعة المركزية. يهدف كلاهما إلى وصف مركز البيانات أو قيمتها النموذجية، لكن طريقة الحساب والاستجابة للقيم المتطرفة تختلف بينهما. ويتوقف اختيار المقياس المناسب على طبيعة البيانات والغرض من التحليل.</p>
-  <div class="hero-actions"><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a><a class="btn" href="/descriptive/center/mode/" lang="en" dir="ltr">Previous: Mode (English)</a><a class="btn btn-outline" href="/descriptive/center/weighted-mean/" lang="en" dir="ltr">Next: Weighted Mean (English)</a></div>
+  <div class="hero-actions"><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a><a class="btn" href="/ar/descriptive/center/mode/">الدرس السابق: المنوال</a><a class="btn btn-outline" href="/descriptive/center/weighted-mean/" lang="en" dir="ltr">Next: Weighted Mean (English)</a></div>
 </div></section>
 
 <section class="section"><div class="content-narrow">

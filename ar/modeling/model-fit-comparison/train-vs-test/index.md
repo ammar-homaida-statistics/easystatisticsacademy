@@ -175,6 +175,6 @@ translation_pair: train-vs-test
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/modeling/model-fit-comparison/underfitting/">→ السابق: نقص الملاءمة</a>
-<a class="btn" href="/modeling/model-fit-comparison/model-comparison/" hreflang="en" lang="en" dir="ltr">Next: Model Comparison (English) →</a>
+<a class="btn" href="/ar/modeling/model-fit-comparison/model-comparison/">التالي: مقارنة النماذج ←</a>
 </div>
 </div></section>

@@ -146,28 +146,18 @@ sidebar: false
     </p>
 
     <p>
-      Then:
+      Then the sum of their squares follows a chi-square distribution with k degrees of freedom:
     </p>
 
-    
     \[
     \sum_{i=1}^{k}Z_i^2\sim\chi^2_{k},\qquad Z_i\overset{\mathrm{iid}}{\sim}N(0,1)
     \]
-
-
-    <p>
-      follows a chi-square distribution with:
-    </p>
-
-    <p>
-      k degrees of freedom.
-    </p>
 
     <h2>Key Characteristics</h2>
 
     <ul class="bullets">
 
-      <li>Always positive</li>
+      <li>Takes only nonnegative values</li>
 
       <li>Right-skewed</li>
 

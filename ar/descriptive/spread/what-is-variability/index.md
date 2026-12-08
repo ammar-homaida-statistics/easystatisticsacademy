@@ -13,7 +13,7 @@ translation_pair: what-is-variability
 <h1>ما التشتت؟</h1>
 <p class="lead">تخبرنا مقاييس النزعة المركزية أين يقع التوزيع.</p>
 <p class="lead">لكن المركز وحده لا يخبرنا هل المشاهدات متقاربة متجمّعة أم متباعدة منتشرة. ولفهم هذا الجانب من البيانات يدرس الإحصائيون التشتت.</p>
-<p><a href="/descriptive/spread/what-is-variability/" lang="en" dir="ltr">English version</a> · <a href="/descriptive/center/reporting-center-properly/" hreflang="en" lang="en" dir="ltr">Previous lesson: Reporting Center Properly (English)</a></p>
+<p><a href="/descriptive/spread/what-is-variability/" lang="en" dir="ltr">English version</a> · <a href="/ar/descriptive/center/reporting-center-properly/">الدرس السابق: عرض مقاييس المركز بطريقة صحيحة</a></p>
 </div></section>
 <section><div class="content-narrow">
 
@@ -147,7 +147,7 @@ translation_pair: what-is-variability
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/descriptive/center/reporting-center-properly/" hreflang="en" lang="en" dir="ltr">← Previous: Reporting Center Properly (English)</a>
+<a class="btn btn-outline" href="/ar/descriptive/center/reporting-center-properly/">→ السابق: عرض مقاييس المركز بطريقة صحيحة</a>
 <a class="btn" href="/ar/descriptive/spread/range/">التالي: المدى ←</a>
 </div>
 </div></section>

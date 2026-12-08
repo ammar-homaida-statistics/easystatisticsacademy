@@ -15,7 +15,7 @@ translation_pair: model-fit-r-squared
 <p class="lead">من أكثر الأسئلة شيوعًا في تحليل الانحدار:</p>
 <p class="lead">ما مقدار التباين في المتغير التابع الذي يفسّره النموذج؟</p>
 <p class="lead">ويقدّم معامل التحديد R² جوابًا رقميًا عن هذا السؤال، وهو من أكثر مقاييس ملاءمة النماذج انتشارًا في التقارير.</p>
-<p><a href="/modeling/model-fit-comparison/r-squared/" lang="en" dir="ltr">English version</a> · <a href="/modeling/model-fit-comparison/what-is-model-fit/" hreflang="en" lang="en" dir="ltr">Previous lesson: What Is Model Fit? (English)</a></p>
+<p><a href="/modeling/model-fit-comparison/r-squared/" lang="en" dir="ltr">English version</a> · <a href="/ar/modeling/model-fit-comparison/what-is-model-fit/">الدرس السابق: ما ملاءمة النموذج؟</a></p>
 </div></section>
 <section><div class="content-narrow">
 
@@ -128,7 +128,7 @@ R^2 = 1 - \frac{\text{SS}_{\text{res}}}{\text{SS}_{\text{tot}}} = 1 - \frac{\sum
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/modeling/model-fit-comparison/what-is-model-fit/" hreflang="en" lang="en" dir="ltr">← Previous: What Is Model Fit? (English)</a>
+<a class="btn btn-outline" href="/ar/modeling/model-fit-comparison/what-is-model-fit/">→ السابق: ما ملاءمة النموذج؟</a>
 <a class="btn" href="/ar/modeling/model-fit-comparison/adjusted-r-squared/">التالي: معامل التحديد المعدَّل ←</a>
 </div>
 </div></section>

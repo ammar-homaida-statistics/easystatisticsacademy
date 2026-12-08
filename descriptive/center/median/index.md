@@ -4,6 +4,8 @@ title: Median
 description: Learn what the median is, how it is calculated, and why it is often preferred when data contain outliers or skewed distributions.
 permalink: /descriptive/center/median/
 sidebar: false
+learning_resource: true
+translation_pair: median
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Median</h1>
+
+    <p><a href="/ar/descriptive/center/median/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الوسيط</a></p>
 
     <p class="lead">
       The mean uses every observation in a dataset,
@@ -115,8 +119,10 @@ sidebar: false
     </p>
 
     <p>
-      Half of the observations lie below the median,
-      and half lie above it.
+      At least half of the observations are less than or equal to the median,
+      and at least half are greater than or equal to it.
+      When there are no repeated values, the observations split into two equal halves,
+      apart from the median itself when the sample size is odd.
     </p>
 
     <div class="concept-box">
@@ -298,9 +304,9 @@ Ordering the observations makes it easy to identify the middle value.
 
     <ul class="bullets">
 
-      <li>50% of observations lie below the median</li>
+      <li>At least 50% of observations are less than or equal to the median</li>
 
-      <li>50% of observations lie above the median</li>
+      <li>At least 50% of observations are greater than or equal to the median</li>
 
     </ul>
 
@@ -567,7 +573,7 @@ The outlier pulls the mean upward, while the median remains unchanged.
 
     <li>Confusing the median with the mean.</li>
 
-    <li>Using the median for categorical variables, where it is not meaningful.</li>
+    <li>Using the median for nominal variables (categories with no natural order), where it is not meaningful. For ordinal data the median can be used.</li>
 
   </ul>
 

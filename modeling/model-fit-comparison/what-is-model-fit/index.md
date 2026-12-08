@@ -4,6 +4,8 @@ title: What Is Model Fit?
 description: Learn what model fit means, why it matters in regression analysis, and how analysts evaluate whether a model adequately represents the data.
 permalink: /modeling/model-fit-comparison/what-is-model-fit/
 sidebar: false
+learning_resource: true
+translation_pair: what-is-model-fit
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +38,8 @@ sidebar: false
     </div>
 
     <h1>What Is Model Fit?</h1>
+
+    <p><a href="/ar/modeling/model-fit-comparison/what-is-model-fit/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: ما ملاءمة النموذج؟</a></p>
 
     <p class="lead">
       A regression model is useful only if it adequately represents the relationship between predictors and outcomes.

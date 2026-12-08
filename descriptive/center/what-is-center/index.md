@@ -4,6 +4,8 @@ title: What Is Center?
 description: Learn the concept of center in statistics and why summarizing the typical value of a dataset is one of the most important goals of descriptive analysis.
 permalink: /descriptive/center/what-is-center/
 sidebar: false
+learning_resource: true
+translation_pair: what-is-center
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>What Is Center?</h1>
+
+    <p><a href="/ar/descriptive/center/what-is-center/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: ما مقياس المركز؟</a></p>
 
     <p class="lead">
       One of the most common goals in statistics is describing what is typical in a dataset.
@@ -532,8 +536,16 @@ scores = [68,72,74,77,80,82,85,88,91]
 
 print("Mean =", statistics.mean(scores))
 print("Median =", statistics.median(scores))
-print("Mode =", statistics.mode(scores))
+# Every score occurs once, so there is no single mode.
+# statistics.mode() would return the first value (68);
+# multimode() lists all values tied for the highest count.
+print("Most frequent values =", statistics.multimode(scores))
 </code></pre>
+
+<p>
+Here all nine scores are different, so the data have no meaningful mode.
+Be careful: <code>statistics.mode()</code> does not warn about this and returns the first value, 68.
+</p>
 
 <h3>R Example</h3>
 

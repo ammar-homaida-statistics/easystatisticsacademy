@@ -516,12 +516,12 @@ The relative positions of the mean and median provide clues about distribution s
 
           <tr>
             <td>Mean > Median</td>
-            <td>Right skewness</td>
+            <td>Right skewness or influential large values</td>
           </tr>
 
           <tr>
             <td>Mean < Median</td>
-            <td>Left skewness</td>
+            <td>Left skewness or influential small values</td>
           </tr>
 
         </tbody>
@@ -529,6 +529,12 @@ The relative positions of the mean and median provide clues about distribution s
       </table>
 
     </div>
+
+    <p>
+      These relationships are guides, not a test of distribution shape.
+      Some asymmetric distributions have equal means and medians,
+      so also look at a histogram or boxplot and at the context.
+    </p>
 
     <h2>Income: A Famous Example</h2>
 
