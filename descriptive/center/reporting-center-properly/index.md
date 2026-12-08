@@ -4,6 +4,8 @@ title: Reporting Center Properly
 description: Learn how to communicate measures of center accurately, choose appropriate summaries, and report statistical results clearly and professionally.
 permalink: /descriptive/center/reporting-center-properly/
 sidebar: false
+learning_resource: true
+translation_pair: reporting-center-properly
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Reporting Center Properly</h1>
+
+    <p><a href="/ar/descriptive/center/reporting-center-properly/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: عرض مقاييس المركز بطريقة صحيحة</a></p>
 
     <p class="lead">
       Calculating a measure of center is only part of statistical analysis.

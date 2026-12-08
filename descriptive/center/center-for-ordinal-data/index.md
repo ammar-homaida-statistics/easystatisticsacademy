@@ -236,6 +236,20 @@ sidebar: false
       This tells us where the center of the responses lies.
     </p>
 
+    <div class="warning-box">
+
+      <strong>Even number of responses:</strong>
+
+      <p>
+        With an even number of responses, the two middle responses may fall in different categories,
+        for example Fair and Good.
+        The two categories cannot be averaged, because the distance between them is not defined.
+        In that case, report that the median lies between Fair and Good,
+        or report the cumulative percentage of responses in each category.
+      </p>
+
+    </div>
+
     <h2>The Mode Is Also Useful</h2>
 
     <p>

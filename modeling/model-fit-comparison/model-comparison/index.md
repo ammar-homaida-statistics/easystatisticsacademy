@@ -4,6 +4,8 @@ title: Model Comparison
 description: Learn how analysts compare competing models, evaluate trade-offs between fit and complexity, and select models appropriate for their goals.
 permalink: /modeling/model-fit-comparison/model-comparison/
 sidebar: false
+learning_resource: true
+translation_pair: model-comparison
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +38,8 @@ sidebar: false
     </div>
 
     <h1>Model Comparison</h1>
+
+    <p><a href="/ar/modeling/model-fit-comparison/model-comparison/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: مقارنة النماذج</a></p>
 
     <p class="lead">
       Statistical analysis rarely involves only one possible model.
@@ -210,7 +214,7 @@ sidebar: false
     <h2>The Complexity Problem</h2>
 
     <p>
-      Adding predictors almost always increases R-squared.
+      In least-squares regression with an intercept, adding predictors never decreases R-squared, and it usually increases it.
     </p>
 
     <p>

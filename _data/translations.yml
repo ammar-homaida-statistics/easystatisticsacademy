@@ -326,3 +326,27 @@
 - id: reporting-spread-properly
   en: /descriptive/spread/reporting-spread-properly/
   ar: /ar/descriptive/spread/reporting-spread-properly/
+- id: what-is-center
+  en: /descriptive/center/what-is-center/
+  ar: /ar/descriptive/center/what-is-center/
+- id: arithmetic-mean
+  en: /descriptive/center/arithmetic-mean/
+  ar: /ar/descriptive/center/arithmetic-mean/
+- id: median
+  en: /descriptive/center/median/
+  ar: /ar/descriptive/center/median/
+- id: mode
+  en: /descriptive/center/mode/
+  ar: /ar/descriptive/center/mode/
+- id: reporting-center-properly
+  en: /descriptive/center/reporting-center-properly/
+  ar: /ar/descriptive/center/reporting-center-properly/
+- id: what-is-model-fit
+  en: /modeling/model-fit-comparison/what-is-model-fit/
+  ar: /ar/modeling/model-fit-comparison/what-is-model-fit/
+- id: model-comparison
+  en: /modeling/model-fit-comparison/model-comparison/
+  ar: /ar/modeling/model-fit-comparison/model-comparison/
+- id: model-selection-thinking
+  en: /modeling/model-fit-comparison/model-selection-thinking/
+  ar: /ar/modeling/model-fit-comparison/model-selection-thinking/

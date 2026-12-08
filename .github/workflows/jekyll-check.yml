@@ -123,6 +123,8 @@ jobs:
         run: python -m unittest discover -s .github/scripts -p 'test_batch112_math.py' -v
       - name: Verify Batch #113 bias-variance explorer vs frozen NumPy/SciPy references, Arabic AIC/BIC, Underfitting and spread lessons, Arabic bootstrap page and formula-slot guard
         run: python -m unittest discover -s .github/scripts -p 'test_batch113_math.py' -v
+      - name: Verify Batch #114 robust-center explorer vs frozen NumPy/SciPy references, center corrections, eight Arabic lessons and chains, bootstrap caveat parity
+        run: python -m unittest discover -s .github/scripts -p 'test_batch114_math.py' -v
       - name: Verify homepage Courses and Code Lab showcase links, counts and markup
         run: python -m unittest discover -s .github/scripts -p 'test_home_showcase.py' -v
       - name: Inventory mathematical placeholders and reject new damage
@@ -216,6 +218,8 @@ jobs:
         run: python .github/scripts/test_batch112_browser.py --site _site
       - name: Check Batch #113 bias-variance explorer, new Arabic lessons and chains, and the rebuilt Arabic bootstrap page at 320/375 px
         run: python .github/scripts/test_batch113_browser.py --site _site
+      - name: Check Batch #114 robust-center explorer, new Arabic Center and Model Fit lessons and chains at 320/375 px
+        run: python .github/scripts/test_batch114_browser.py --site _site
       - name: Check homepage Courses and Code Lab tabs, keyboard, no-JS fallback and widths
         run: python .github/scripts/test_home_showcase_browser.py --site _site
       - name: Check generated search, CSS assets, and browser behavior (all tests, 4 parallel shards)

@@ -133,8 +133,8 @@ class Browser112(unittest.TestCase):
             self.visit("/ar"+OV);self.fit("#esa-overfit-lab",width);self.fit("main",width)
 
     def test_new_arabic_lessons_and_chain(self):
-        cases=((TT,("/ar"+MF+"underfitting/","/modeling/model-fit-comparison/model-comparison/")),
-               (R2,("/modeling/model-fit-comparison/what-is-model-fit/","/ar"+MF+"adjusted-r-squared/")),
+        cases=((TT,("/ar"+MF+"underfitting/","/ar/modeling/model-fit-comparison/model-comparison/")),
+               (R2,("/ar/modeling/model-fit-comparison/what-is-model-fit/","/ar"+MF+"adjusted-r-squared/")),
                (MF+"adjusted-r-squared/",("/ar"+R2,"/ar"+OV)),
                (OV,("/ar"+MF+"adjusted-r-squared/","/ar"+MF+"underfitting/")),
                (IQR,("/ar/descriptive/spread/range/","/ar"+VAR)),

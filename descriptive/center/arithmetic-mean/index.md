@@ -4,6 +4,8 @@ title: Arithmetic Mean
 description: Learn what the arithmetic mean is, how it is calculated, how it is interpreted, and why it is one of the most important statistics in data analysis.
 permalink: /descriptive/center/arithmetic-mean/
 sidebar: false
+learning_resource: true
+translation_pair: arithmetic-mean
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Arithmetic Mean</h1>
+
+    <p><a href="/ar/descriptive/center/arithmetic-mean/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: المتوسط الحسابي</a></p>
 
     <p class="lead">
       The arithmetic mean is the most widely used measure of center in statistics.

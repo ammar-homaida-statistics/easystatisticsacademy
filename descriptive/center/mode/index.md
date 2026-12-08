@@ -4,6 +4,8 @@ title: Mode
 description: Learn what the mode is, how it is determined, and when it provides useful information about the most common value in a dataset.
 permalink: /descriptive/center/mode/
 sidebar: false
+learning_resource: true
+translation_pair: mode
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Mode</h1>
+
+    <p><a href="/ar/descriptive/center/mode/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: المنوال</a></p>
 
     <p class="lead">
       The mean describes the balance point of a distribution,

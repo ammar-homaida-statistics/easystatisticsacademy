@@ -100,11 +100,11 @@ class Browser113(unittest.TestCase):
 
     def test_new_arabic_lessons_and_chains(self):
         cases=((UF,("/ar"+MF+"overfitting/","/ar"+MF+"train-vs-test/")),
-               (AB,(MF+"model-comparison/",MF+"model-selection-thinking/")),
-               (SP+"what-is-variability/",("/descriptive/center/reporting-center-properly/","/ar"+SP+"range/")),
+               (AB,("/ar"+MF+"model-comparison/","/ar"+MF+"model-selection-thinking/")),
+               (SP+"what-is-variability/",("/ar/descriptive/center/reporting-center-properly/","/ar"+SP+"range/")),
                (SP+"range/",("/ar"+SP+"what-is-variability/","/ar"+SP+"interquartile-range/")),
                (SP+"reporting-spread-properly/",("/ar"+SP+"coefficient-of-variation/","/descriptive/shape/")),
-               (MF+"train-vs-test/",("/ar"+UF,MF+"model-comparison/")),
+               (MF+"train-vs-test/",("/ar"+UF,"/ar"+MF+"model-comparison/")),
                (MF+"overfitting/",("/ar"+MF+"adjusted-r-squared/","/ar"+UF)),
                (SP+"interquartile-range/",("/ar"+SP+"range/","/ar"+SP+"variance/")))
         for en,navs in cases:

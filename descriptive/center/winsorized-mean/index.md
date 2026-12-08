@@ -41,6 +41,8 @@ sidebar: false
 
     <h1>Winsorized Mean</h1>
 
+    {% include lab-noscript.html %}
+
     <p class="lead">
       The trimmed mean reduces the impact of extreme observations by removing them.
     </p>
@@ -521,6 +523,60 @@ Replacing extreme observations reduces their influence while retaining all data 
       </table>
 
     </div>
+
+    <!-- ROBUST CENTER EXPLORER -->
+    <div class="concept-box" id="esa-rc-lab" aria-labelledby="esa-rc-title" style="min-width:0;overflow-wrap:anywhere">
+      <h3 id="esa-rc-title">Interactive Explorer: Mean, Median, Trimmed Mean and Winsorized Mean</h3>
+      <p>Enter your own data and choose a trimming proportion. With n observations and proportion γ, the explorer handles k = ⌊nγ⌋ observations in each tail, the same rule used by R (<code>mean(x, trim = γ)</code>) and SciPy (<code>trim_mean</code>, <code>mstats.winsorize</code>). The <strong>trimmed mean</strong> drops those 2k values; the <strong>winsorized mean</strong> replaces them with the nearest remaining values and keeps all n.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+        <label style="flex:1 1 240px">Data (3–200 values)
+          <textarea id="esa-rc-data" rows="2" dir="ltr" style="width:100%" aria-describedby="esa-rc-help">10, 11, 12, 13, 14, 15, 100</textarea></label>
+        <label style="flex:0 1 150px">Trimming proportion γ (each tail)
+          <select id="esa-rc-trim" dir="ltr" style="width:100%">
+            <option value="0">0%</option><option value="0.05">5%</option><option value="0.1">10%</option><option value="0.15">15%</option>
+            <option value="0.2" selected>20%</option><option value="0.25">25%</option><option value="0.3">30%</option><option value="0.4">40%</option>
+          </select></label>
+        <button type="button" class="btn" id="esa-rc-run">Calculate</button>
+        <button type="button" class="btn btn-outline" id="esa-rc-reset">Reset</button>
+      </div>
+      <p id="esa-rc-help"><small>Separate values with commas, spaces or semicolons and use a period as the decimal separator. Values must be finite, with absolute value at most one billion.</small></p>
+      <p id="esa-rc-status" role="status" aria-live="polite"></p>
+      <p id="esa-rc-k"></p>
+      <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Four measures of center for your data">
+        <table style="width:100%">
+          <caption>Measures of center for your data</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead>
+          <tbody id="esa-rc-table" dir="ltr"></tbody>
+        </table>
+      </div>
+      <figure style="margin:0;max-width:420px">
+        <svg id="esa-rc-chart" viewBox="0 0 360 200" role="img" aria-label="Sorted values with the positions of the four measures" dir="ltr" style="width:100%;height:auto"></svg>
+        <figcaption>Filled dots: values used by the trimmed mean. Open dots: values removed by trimming (and replaced by winsorizing). Vertical lines: mean (solid), median (dashed), trimmed mean (dotted) and winsorized mean (dash-dot). Repeated values are stacked.</figcaption>
+      </figure>
+      <h4>How much do the estimates vary from sample to sample?</h4>
+      <p>The second part draws 2,000 samples of size n from a normal distribution in which a proportion ε of the observations come from a much wider normal distribution (a <strong>contaminated normal</strong>). The distribution is symmetric about 0, so all four measures estimate the same centre, 0, and their standard deviations can be compared fairly. Efficiency compares each measure with the mean: Var(mean) ÷ Var(measure). Values above 1 mean a more precise estimate than the mean. The trimming proportion above is used here too.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+        <label style="flex:1 1 100px">Sample size n
+          <input id="esa-rc-n" type="number" min="5" max="100" step="1" value="20" dir="ltr" style="width:100%;max-width:120px"></label>
+        <label style="flex:1 1 130px">Contamination ε
+          <select id="esa-rc-eps" dir="ltr" style="width:100%;max-width:140px"><option value="0">0 (pure normal)</option><option value="0.05">0.05</option><option value="0.1" selected>0.10</option><option value="0.2">0.20</option></select></label>
+        <label style="flex:1 1 130px">SD of contaminating values
+          <select id="esa-rc-outsd" dir="ltr" style="width:100%;max-width:140px"><option value="3">3</option><option value="10" selected>10</option></select></label>
+        <label style="flex:1 1 100px">Seed
+          <input id="esa-rc-seed" type="number" min="1" max="999999" step="1" value="114" dir="ltr" style="width:100%;max-width:120px"></label>
+        <button type="button" class="btn" id="esa-rc-simrun">Simulate</button>
+      </div>
+      <p id="esa-rc-simstatus" role="status" aria-live="polite"></p>
+      <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Sampling variability of the four measures">
+        <table style="min-width:360px;width:100%">
+          <caption>2,000 simulated samples: average estimate, standard deviation and efficiency relative to the mean</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Average</th><th scope="col">SD</th><th scope="col">Efficiency</th></tr></thead>
+          <tbody id="esa-rc-simtable" dir="ltr"></tbody>
+        </table>
+      </div>
+      <p>With the default settings (n = 20, γ = 20%, seed 114) and pure normal data (ε = 0), the mean is the most precise: the SDs are 0.224 for the mean, 0.240 for the 20% trimmed mean, 0.236 for the 20% winsorized mean and 0.275 for the median (efficiencies 0.87, 0.90 and 0.67). With 10% contamination from a normal with SD 10, the mean's SD rises to 0.739, while the trimmed mean (0.277), winsorized mean (0.285) and median (0.305) are about six to seven times as efficient. Robust measures give up a little precision when the data are clean in exchange for large gains when they are not. These results were checked against an independent NumPy simulation with 100,000 samples (SDs within 3%), and the four measures were checked against NumPy and SciPy on 400 random data sets at every trimming level.</p>
+    </div>
+    <script src="/js/robust-center-lab.js" defer></script>
 
     <h2>Common Mistakes</h2>
 

@@ -4,6 +4,8 @@ title: Model Selection Thinking
 description: Learn how experienced analysts think about model selection, balance competing objectives, and choose models that are useful rather than merely statistically impressive.
 permalink: /modeling/model-fit-comparison/model-selection-thinking/
 sidebar: false
+learning_resource: true
+translation_pair: model-selection-thinking
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +38,8 @@ sidebar: false
     </div>
 
     <h1>Model Selection Thinking</h1>
+
+    <p><a href="/ar/modeling/model-fit-comparison/model-selection-thinking/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: التفكير في اختيار النموذج</a></p>
 
     <p class="lead">
       Statistical software can calculate dozens of fit statistics, but choosing a model ultimately requires judgment.

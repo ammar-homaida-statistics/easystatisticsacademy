@@ -15,7 +15,7 @@ translation_pair: aic-bic
 <p class="lead">الملاءمة الأفضل أمر مرغوب، لكن النماذج الأكثر تعقيدًا تلائم البيانات دائمًا تقريبًا ملاءمةً أوثق.</p>
 <p class="lead">ولمنع مكافأة التعقيد غير الضروري تلقائيًا، يستعمل الإحصائيون معايير المعلومات مثل AIC وBIC.</p>
 <p class="lead">وتساعد هذه المقاييس على مقارنة النماذج المتنافسة مع الموازنة بين الملاءمة والبساطة.</p>
-<p><a href="/modeling/model-fit-comparison/aic-bic/" lang="en" dir="ltr">English version</a> · <a href="/modeling/model-fit-comparison/model-comparison/" hreflang="en" lang="en" dir="ltr">Previous lesson: Model Comparison (English)</a></p>
+<p><a href="/modeling/model-fit-comparison/aic-bic/" lang="en" dir="ltr">English version</a> · <a href="/ar/modeling/model-fit-comparison/model-comparison/">الدرس السابق: مقارنة النماذج</a></p>
 </div></section>
 <section><div class="content-narrow">
 
@@ -184,7 +184,7 @@ translation_pair: aic-bic
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/modeling/model-fit-comparison/model-comparison/" hreflang="en" lang="en" dir="ltr">← Previous: Model Comparison (English)</a>
-<a class="btn" href="/modeling/model-fit-comparison/model-selection-thinking/" hreflang="en" lang="en" dir="ltr">Next: Model Selection Thinking (English) →</a>
+<a class="btn btn-outline" href="/ar/modeling/model-fit-comparison/model-comparison/">→ السابق: مقارنة النماذج</a>
+<a class="btn" href="/ar/modeling/model-fit-comparison/model-selection-thinking/">التالي: التفكير في اختيار النموذج ←</a>
 </div>
 </div></section>
