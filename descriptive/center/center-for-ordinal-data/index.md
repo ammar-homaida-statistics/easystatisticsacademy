@@ -4,6 +4,8 @@ title: Center for Ordinal Data
 description: Learn how measures of center apply to ordinal variables and why the median is usually preferred over the mean for ordered categories.
 permalink: /descriptive/center/center-for-ordinal-data/
 sidebar: false
+learning_resource: true
+translation_pair: center-for-ordinal-data
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Center for Ordinal Data</h1>
+
+    <p><a href="/ar/descriptive/center/center-for-ordinal-data/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: المركز في البيانات الرتبية</a></p>
 
     <p class="lead">
       Not all data are numerical.
@@ -348,6 +352,10 @@ sidebar: false
 
     <p>
       Whether means should be reported for Likert scales remains a topic of discussion among researchers.
+    </p>
+
+    <p>
+      Part of the disagreement is about what is being summarized. A single Likert item is ordinal. A scale score formed by adding or averaging several items has many possible values and is often treated as approximately interval, so its mean is more defensible than the mean of one item. Report which one you summarized.
     </p>
 
     <h2>Why Order Matters</h2>

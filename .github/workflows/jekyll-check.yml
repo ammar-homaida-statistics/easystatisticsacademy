@@ -125,6 +125,8 @@ jobs:
         run: python -m unittest discover -s .github/scripts -p 'test_batch113_math.py' -v
       - name: Verify Batch #114 robust-center explorer vs frozen NumPy/SciPy references, center corrections, eight Arabic lessons and chains, bootstrap caveat parity
         run: python -m unittest discover -s .github/scripts -p 'test_batch114_math.py' -v
+      - name: Verify Batch #115 weighted-mean explorer vs NumPy, mobile-safe formulas, winsorizing caveat, four Arabic Center lessons and chain
+        run: python -m unittest discover -s .github/scripts -p 'test_batch115_math.py' -v
       - name: Verify homepage Courses and Code Lab showcase links, counts and markup
         run: python -m unittest discover -s .github/scripts -p 'test_home_showcase.py' -v
       - name: Inventory mathematical placeholders and reject new damage
@@ -220,6 +222,8 @@ jobs:
         run: python .github/scripts/test_batch113_browser.py --site _site
       - name: Check Batch #114 robust-center explorer, new Arabic Center and Model Fit lessons and chains at 320/375 px
         run: python .github/scripts/test_batch114_browser.py --site _site
+      - name: Check Batch #115 weighted-mean explorer, Arabic Center pages and mobile formulas at 320/375 px
+        run: python .github/scripts/test_batch115_browser.py --site _site
       - name: Check homepage Courses and Code Lab tabs, keyboard, no-JS fallback and widths
         run: python .github/scripts/test_home_showcase_browser.py --site _site
       - name: Check generated search, CSS assets, and browser behavior (all tests, 4 parallel shards)

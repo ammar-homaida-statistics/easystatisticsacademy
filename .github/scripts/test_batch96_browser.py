@@ -98,9 +98,10 @@ class Browser96(unittest.TestCase):
             self.visit("/inference/classical-tests/mcnemar-test/")
             expect(self.page.locator('[role="group"][aria-label="Language selection"]').locator('a[lang="ar"]')).to_have_attribute("href","/ar/inference/classical-tests/mcnemar-test/")
             # An English page without a pair keeps the old behaviour.
-            # (Variance gained an Arabic pair in Batch #112, Range in Batch #113 and
-            # Model Comparison in Batch #114, so use Weighted Mean, which is still English-only.)
-            self.visit("/descriptive/center/weighted-mean/")
+            # (Variance gained an Arabic pair in Batch #112, Range in Batch #113,
+            # Model Comparison in Batch #114 and Weighted Mean in Batch #115, so use
+            # Diagnostics Residuals, which is still English-only.)
+            self.visit("/modeling/diagnostics/residuals/")
             expect(self.page.locator('[role="group"][aria-label="Language selection"]').locator("a")).to_have_count(1)
 
     def test_arabic_toc_and_search_messages(self):
