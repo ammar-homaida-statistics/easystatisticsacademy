@@ -350,3 +350,15 @@
 - id: model-selection-thinking
   en: /modeling/model-fit-comparison/model-selection-thinking/
   ar: /ar/modeling/model-fit-comparison/model-selection-thinking/
+- id: weighted-mean
+  en: /descriptive/center/weighted-mean/
+  ar: /ar/descriptive/center/weighted-mean/
+- id: trimmed-mean
+  en: /descriptive/center/trimmed-mean/
+  ar: /ar/descriptive/center/trimmed-mean/
+- id: winsorized-mean
+  en: /descriptive/center/winsorized-mean/
+  ar: /ar/descriptive/center/winsorized-mean/
+- id: center-for-ordinal-data
+  en: /descriptive/center/center-for-ordinal-data/
+  ar: /ar/descriptive/center/center-for-ordinal-data/

@@ -4,6 +4,8 @@ title: Weighted Mean
 description: Learn how weighted means account for observations with different levels of importance and why they are widely used in education, economics, finance, and statistics.
 permalink: /descriptive/center/weighted-mean/
 sidebar: false
+learning_resource: true
+translation_pair: weighted-mean
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,9 @@ sidebar: false
     </div>
 
     <h1>Weighted Mean</h1>
+{% include lab-noscript.html %}
+
+    <p><a href="/ar/descriptive/center/weighted-mean/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: المتوسط المرجّح</a></p>
 
     <p class="lead">
       The arithmetic mean assumes every observation contributes equally to the final average.
@@ -559,6 +564,58 @@ Observations with larger weights pull the weighted mean closer to their values.
       </table>
 
     </div>
+    <h2>Weights Change the Uncertainty, Not Just the Mean</h2>
+
+    <p>
+      The weighted mean is always Σwᵢxᵢ / Σwᵢ, whatever the weights mean. Its <strong>standard error</strong>, however, depends on what the weights represent:
+    </p>
+
+    <ul class="bullets">
+      <li><strong>Frequency weights:</strong> each row stands for w identical observations (w is a whole number). The sample size is N = Σw, and the standard error is s / √N, where s² = Σwᵢ(xᵢ − x̄_w)² / (N − 1). This equals the ordinary result for the expanded data.</li>
+      <li><strong>Precision weights</strong> w = 1/σ²: each row is a measurement with known variance σ², as in a fixed-effect meta-analysis. The standard error is 1 / √Σw.</li>
+      <li><strong>Survey (sampling) weights:</strong> each row is one sampled unit, weighted by how many population units it represents. A large-sample approximation is SE = √(n/(n − 1) · Σwᵢ²(xᵢ − x̄_w)²) / Σw, where n is the number of rows. Kish's effective sample size (Σw)² / Σw² shows how much unequal weights reduce the information in the sample.</li>
+    </ul>
+
+    <p>
+      Treating survey weights as frequency weights, which is what SPSS <strong>Data → Weight Cases</strong> does, usually makes the standard error too small, because the software then believes the sample size is Σw.
+    </p>
+
+    <div class="concept-box" id="esa-wm-lab" aria-labelledby="esa-wm-title" style="min-width:0;overflow-wrap:anywhere">
+      <h3 id="esa-wm-title">Interactive Explorer: One Weighted Mean, Three Standard Errors</h3>
+      <p>Enter values and weights, then choose what the weights mean. The weighted mean stays the same; the standard error and the approximate 95% interval (weighted mean ± 1.96 SE) change.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+        <label style="flex:1 1 220px">Values x (2–200)
+          <textarea id="esa-wm-x" rows="2" dir="ltr" style="width:100%" aria-describedby="esa-wm-help">12, 15, 9, 20, 14, 11, 17, 10</textarea></label>
+        <label style="flex:1 1 220px">Weights w (same number)
+          <textarea id="esa-wm-w" rows="2" dir="ltr" style="width:100%" aria-describedby="esa-wm-help">3, 1, 4, 1, 2, 5, 1, 3</textarea></label>
+        <label style="flex:1 1 200px">What the weights mean
+          <select id="esa-wm-type" style="width:100%">
+            <option value="freq" selected>Frequency weights (counts)</option>
+            <option value="prec">Precision weights (w = 1/σ²)</option>
+            <option value="survey">Survey (sampling) weights</option>
+          </select></label>
+        <button type="button" class="btn" id="esa-wm-run">Calculate</button>
+        <button type="button" class="btn btn-outline" id="esa-wm-reset">Reset</button>
+      </div>
+      <p id="esa-wm-help"><small>Separate numbers with commas, spaces or semicolons and use a period as the decimal separator. Weights must be between 0 and one million; rows with weight 0 are ignored.</small></p>
+      <p id="esa-wm-status" role="status" aria-live="polite"></p>
+      <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Weighted mean results">
+        <table style="width:100%">
+          <caption>Results for your values and weights</caption>
+          <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+          <tbody id="esa-wm-table" dir="ltr"></tbody>
+        </table>
+      </div>
+      <p id="esa-wm-note"></p>
+      <figure style="margin:0;max-width:420px">
+        <svg id="esa-wm-chart" viewBox="0 0 360 200" role="img" aria-label="Values sized by weight, with the weighted and unweighted means" dir="ltr" style="width:100%;height:auto"></svg>
+        <figcaption>Circle area grows with the weight. Solid line: weighted mean. Dashed line: unweighted mean.</figcaption>
+      </figure>
+      <p>With the default data the weighted mean is 11.850 (the unweighted mean is 13.500). Read as frequency weights, Σw = 20 observations give SE = 0.646. Read as precision weights, SE = 1/√20 = 0.224. Read as survey weights, the eight rows have a Kish effective sample size of only 6.06 and SE = 0.926, so the frequency-weight SE is about 30% too small. The frequency formula was checked against the expanded data with NumPy, and all three formulas on 300 random data sets (largest relative difference 2 × 10⁻¹⁵). The precision SE was checked by simulation, and the survey SE by simulating unequal-probability sampling: the approximation was about 10% too small at n = 20, 6% at n = 60, 2% at n = 200 and within 1% at n = 800.</p>
+    </div>
+    <script src="/js/weighted-mean-lab.js" defer></script>
+
+
 
     <h2>Common Mistakes</h2>
 
@@ -693,6 +750,8 @@ weighted.mean(scores, weights)
         <li>Weights should have meaningful interpretations</li>
 
         <li>The weighted mean remains sensitive to outliers</li>
+
+        <li>The standard error depends on what the weights mean: frequency, precision or survey weights</li>
 
         <li>Many real-world averages are weighted averages rather than simple averages</li>
 

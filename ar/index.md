@@ -78,6 +78,10 @@ lang: ar
 <p><a href="/ar/descriptive/center/arithmetic-mean/">المتوسط الحسابي — درس عربي مع أمثلة محسوبة وأثر القيم المتطرفة</a></p>
 <p><a href="/ar/descriptive/center/median/">الوسيط — درس عربي في المقاومة للقيم المتطرفة</a></p>
 <p><a href="/ar/descriptive/center/mode/">المنوال — درس عربي للبيانات العددية والفئوية</a></p>
+<p><a href="/ar/descriptive/center/weighted-mean/">المتوسط المرجّح — درس عربي ومستكشف أنواع الأوزان</a></p>
+<p><a href="/ar/descriptive/center/trimmed-mean/">المتوسط المشذَّب — درس عربي ومستكشف المقاييس الحصينة</a></p>
+<p><a href="/ar/descriptive/center/winsorized-mean/">المتوسط المُونْسَر — درس عربي ومستكشف المقاييس الحصينة</a></p>
+<p><a href="/ar/descriptive/center/center-for-ordinal-data/">المركز في البيانات الرتبية — درس عربي</a></p>
 <p><a href="/ar/descriptive/center/reporting-center-properly/">عرض مقاييس المركز بطريقة صحيحة — درس عربي ختامي لوحدة المركز</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>

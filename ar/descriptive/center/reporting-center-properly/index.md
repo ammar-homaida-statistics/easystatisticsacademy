@@ -14,7 +14,7 @@ translation_pair: reporting-center-properly
 <h1>عرض مقاييس المركز بطريقة صحيحة</h1>
 <p class="lead">حساب مقياس المركز جزء واحد فقط من التحليل الإحصائي.</p>
 <p class="lead">ولا يقل عنه أهمية عرض النتائج بدقة ووضوح وأمانة؛ فالإحصاءة المعروضة عرضًا سيئًا قد تسبب سوء فهم حتى لو كان حسابها صحيحًا.</p>
-<p><a href="/descriptive/center/reporting-center-properly/" lang="en" dir="ltr">English version</a> · <a href="/descriptive/center/center-for-ordinal-data/" hreflang="en" lang="en" dir="ltr">Previous lesson: Center for Ordinal Data (English)</a></p>
+<p><a href="/descriptive/center/reporting-center-properly/" lang="en" dir="ltr">English version</a> · <a href="/ar/descriptive/center/center-for-ordinal-data/">الدرس السابق: المركز في البيانات الرتبية</a></p>
 </div></section>
 <section><div class="content-narrow">
 
@@ -159,7 +159,7 @@ translation_pair: reporting-center-properly
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/descriptive/center/center-for-ordinal-data/" hreflang="en" lang="en" dir="ltr">← Previous: Center for Ordinal Data (English)</a>
+<a class="btn btn-outline" href="/ar/descriptive/center/center-for-ordinal-data/">→ السابق: المركز في البيانات الرتبية</a>
 <a class="btn" href="/ar/descriptive/spread/what-is-variability/">التالي: ما التشتت؟ ←</a>
 </div>
 </div></section>

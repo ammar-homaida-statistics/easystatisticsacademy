@@ -4,6 +4,8 @@ title: Trimmed Mean
 description: Learn what a trimmed mean is, how it reduces the influence of extreme values, and why it provides a compromise between the mean and median.
 permalink: /descriptive/center/trimmed-mean/
 sidebar: false
+learning_resource: true
+translation_pair: trimmed-mean
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Trimmed Mean</h1>
+
+    <p><a href="/ar/descriptive/center/trimmed-mean/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: المتوسط المشذَّب</a></p>
 
     {% include lab-noscript.html %}
 
@@ -177,14 +181,13 @@ sidebar: false
     </p>
 
     <p>
-      The ordinary mean is:
+      The seven values add up to 10 + 11 + 12 + 13 + 14 + 15 + 100 = 175, so the ordinary mean is:
     </p>
 
     <div class="formula-box">
 
 \[
-\bar{x}=\frac{10+11+12+13+14+15+100}{7}
-=\frac{175}{7}=25
+\bar{x}=\frac{175}{7}=25
 \]
 
 </div>
@@ -220,17 +223,13 @@ sidebar: false
     </div>
 
     <p>
-      The trimmed mean is:
+      The five remaining values add up to 11 + 12 + 13 + 14 + 15 = 65, so the trimmed mean is:
     </p>
 
     <div class="formula-box">
 
 \[
-\bar{x}_{\text{trimmed}}
-=
-\frac{11+12+13+14+15}{5}
-=
-13
+\bar{x}_{\text{trimmed}}=\frac{65}{5}=13
 \]
 
 </div>

@@ -150,7 +150,7 @@ sidebar: false
     </p>
 
     \[
-    \sum_{i=1}^{k}Z_i^2\sim\chi^2_{k},\qquad Z_i\overset{\mathrm{iid}}{\sim}N(0,1)
+    \sum_{i=1}^{k}Z_i^2\sim\chi^2_{k}
     \]
 
     <h2>Key Characteristics</h2>
@@ -221,12 +221,12 @@ sidebar: false
 
     
     \[
-    \frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}\quad(\text{normal iid sample})
+    \frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}
     \]
 
 
     <p>
-      when data come from a normal population.
+      when the observations are independent and come from a normal population.
     </p>
 
     <p>

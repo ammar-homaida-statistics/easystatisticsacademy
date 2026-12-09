@@ -4,6 +4,8 @@ title: Winsorized Mean
 description: Learn what the winsorized mean is, how it reduces the influence of extreme values, and how it differs from the trimmed mean.
 permalink: /descriptive/center/winsorized-mean/
 sidebar: false
+learning_resource: true
+translation_pair: winsorized-mean
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Winsorized Mean</h1>
+
+    <p><a href="/ar/descriptive/center/winsorized-mean/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: المتوسط المُونْسَر</a></p>
 
     {% include lab-noscript.html %}
 
@@ -177,19 +181,13 @@ Unlike trimming, no observations are discarded; only their values are modified a
     </p>
 
     <p>
-      The ordinary mean is:
+      The seven values add up to 10 + 11 + 12 + 13 + 14 + 15 + 100 = 175, so the ordinary mean is:
     </p>
 
     <div class="formula-box">
 
 \[
-\bar{x}
-=
-\frac{10+11+12+13+14+15+100}{7}
-=
-\frac{175}{7}
-=
-25
+\bar{x}=\frac{175}{7}=25
 \]
 
 </div>
@@ -265,19 +263,13 @@ Unlike trimming, no observations are discarded; only their values are modified a
     </div>
 
     <p>
-      The winsorized mean is:
+      The winsorized values add up to 11 + 11 + 12 + 13 + 14 + 15 + 15 = 91, so the winsorized mean is:
     </p>
 
     <div class="formula-box">
 
 \[
-\bar{x}_{\text{winsorized}}
-=
-\frac{11+11+12+13+14+15+15}{7}
-=
-\frac{91}{7}
-=
-13
+\bar{x}_{\text{winsorized}}=\frac{91}{7}=13
 \]
 
 </div>
@@ -664,6 +656,13 @@ Winsorization is typically performed by creating a new variable in which extreme
 
   </ol>
 
+    <div class="warning-box">
+      <strong>Two kinds of winsorizing:</strong>
+      <p>
+        This procedure clips values at percentiles. The explorer above, R code that replaces a fixed number of values, and SciPy's <code>mstats.winsorize</code> instead replace the ⌊nγ⌋ most extreme values in each tail with the nearest remaining observed value. In small samples the two approaches can disagree. For the seven scores, clipping at the 5th and 95th percentiles (10.3 and 74.5 with NumPy's default percentile definition) gives a mean of 21.4, whereas count-based 5% winsorizing changes nothing, because ⌊7 × 0.05⌋ = 0, and the mean stays 25. Percentile values also depend on the software's percentile definition. Report which method and which level you used.
+      </p>
+    </div>
+
 </div>
 
 <div class="tip-box">
@@ -692,6 +691,10 @@ winsorized = np.array([11,11,12,13,14,15,15])
 
 print("Mean =", np.mean(scores))
 print("Winsorized Mean =", np.mean(winsorized))
+
+# The same result with SciPy: 20% of 7 is 1.4, rounded down to 1 value per tail
+from scipy.stats.mstats import winsorize
+print(winsorize(scores, limits=(0.2, 0.2)).mean())   # 13.0
 </code></pre>
 
 <h3>R Example</h3>
