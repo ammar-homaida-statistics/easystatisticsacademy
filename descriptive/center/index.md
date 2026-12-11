@@ -4,6 +4,8 @@ title: Block 4 — Measures of Center
 description: Learn how to describe typical values correctly using mean, median, mode, weighted means, and robust measures of center.
 permalink: /descriptive/center/
 sidebar: false
+learning_resource: true
+translation_pair: center-hub
 ---
 
 <!-- SAVE LAST VISITED BLOCK -->
@@ -42,6 +44,7 @@ sidebar: false
       </div>
 
       <h1>Block 4 — Measures of Center</h1>
+      <p><a href="/ar/descriptive/center/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية من هذه الوحدة: مقاييس المركز</a></p>
 
       <p class="lead">
         Measures of center attempt to describe a “typical” value in a dataset.

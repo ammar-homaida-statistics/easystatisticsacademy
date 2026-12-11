@@ -296,7 +296,7 @@ x=\mu\quad\Longrightarrow\quad z=\frac{\mu-\mu}{\sigma}=0,\qquad \sigma>0
 
           <tr>
             <th>Z-Score Range</th>
-            <th>Approximate Percentage</th>
+            <th>Approximate Percentage (normal data)</th>
           </tr>
 
         </thead>
@@ -409,8 +409,26 @@ x=\mu\quad\Longrightarrow\quad z=\frac{\mu-\mu}{\sigma}=0,\qquad \sigma>0
     </ul>
 
     <p>
-      These are guidelines rather than strict rules.
+      These are guidelines rather than strict rules, and they have three important limits.
     </p>
+
+    <ul class="bullets">
+
+      <li><strong>They assume roughly normal data.</strong> In heavy-tailed or strongly skewed data, values with |z| &gt; 3 are more common than the 0.3% of a normal distribution.</li>
+
+      <li><strong>Small samples cap the z-score.</strong> When z-scores use the sample mean and sample standard deviation, no observation can have |z| larger than \((n-1)/\sqrt{n}\) (Shiffler, 1988). For n = 10 the cap is 2.85, so the |z| &gt; 3 rule can never flag anything in 10 or fewer observations. The cap first exceeds 3 at n = 11.</li>
+
+      <li><strong>An outlier inflates the standard deviation and hides itself.</strong> In the data 10, 11, 12, 13, 14, 15, 100, the value 100 is clearly an outlier, yet its z-score is only 2.26 (mean 25, standard deviation 33.1). This is called <em>masking</em>.</li>
+
+    </ul>
+
+    <p>
+      For these reasons, resistant rules based on the median and the interquartile range, such as the boxplot rule, are often better for flagging outliers. The boxplot rule flags 100 in the example above.
+    </p>
+
+    <p><small>
+      Reference: Shiffler, R. E. (1988). Maximum Z scores and outliers. <em>The American Statistician</em>, 42, 79–80.
+    </small></p>
 
     <h2>Standardization Creates a Common Scale</h2>
 

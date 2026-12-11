@@ -4,6 +4,8 @@ title: Tails, Outliers, and Extremes
 description: Learn what tails, outliers, and extreme values are, how they influence distribution shape, and why they are important in statistical analysis.
 permalink: /descriptive/shape/tails-outliers-and-extremes/
 sidebar: false
+learning_resource: true
+translation_pair: tails-outliers-and-extremes
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Tails, Outliers, and Extremes</h1>
+    <p><a href="/ar/descriptive/shape/tails-outliers-and-extremes/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الذيول والقيم الشاذة والقيم المتطرفة</a></p>
 
     <p class="lead">
       Not all observations lie near the center of a distribution.
@@ -58,8 +61,8 @@ sidebar: false
       </a>
 
       <a class="btn btn-outline"
-         href="/descriptive/shape/empirical-rule/">
-         Next: Empirical Rule →
+         href="/descriptive/shape/normal-distribution-concept/">
+         Next: The Normal Distribution →
       </a>
 
     </div>
@@ -346,7 +349,7 @@ sidebar: false
 
     <p>
       However,
-      the Interquartile Range (IQR) is much more resistant.
+      the <a href="/descriptive/spread/interquartile-range/">Interquartile Range (IQR)</a> is much more resistant.
     </p>
 
     <p>
@@ -483,8 +486,8 @@ sidebar: false
 
     <p>
       The next lesson introduces the
-      <strong>Empirical Rule</strong>,
-      a powerful guideline for understanding variability in such distributions.
+      <strong>normal distribution</strong>,
+      the bell-shaped reference model behind the Empirical Rule and z-scores.
     </p>
 
     <!-- TAKEAWAYS -->
@@ -523,8 +526,8 @@ sidebar: false
       </a>
 
       <a class="btn"
-         href="/descriptive/shape/empirical-rule/">
-         Next: Empirical Rule →
+         href="/descriptive/shape/normal-distribution-concept/">
+         Next: The Normal Distribution →
       </a>
 
     </div>

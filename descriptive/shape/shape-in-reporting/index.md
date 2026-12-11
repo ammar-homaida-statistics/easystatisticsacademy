@@ -285,7 +285,7 @@ sidebar: false
     <div class="example-box">
 
       <p>
-        "Median income was $52,000 (IQR: $44,000–$71,000). The distribution was strongly right-skewed."
+        "Median income was $52,000 (IQR $27,000; quartiles $44,000 and $71,000). The distribution was strongly right-skewed."
       </p>
 
     </div>
@@ -459,6 +459,8 @@ sidebar: false
       <li>How skewness affects center</li>
 
       <li>Tails and outliers</li>
+
+      <li>The normal distribution as a reference model</li>
 
       <li>The Empirical Rule</li>
 

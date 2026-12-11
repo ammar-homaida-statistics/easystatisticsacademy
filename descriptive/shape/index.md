@@ -539,6 +539,7 @@ sidebar: false
     // Exact active lesson writers; the under-construction conceptual normal lesson does not save progress.
     const canonical = Object.freeze({
           "/descriptive/shape/empirical-rule/": "Empirical Rule",
+          "/descriptive/shape/normal-distribution-concept/": "The Normal Distribution (Conceptual)",
           "/descriptive/shape/shape-in-reporting/": "Shape in Reporting",
           "/descriptive/shape/skewness-and-center-choice/": "Skewness and Center Choice",
           "/descriptive/shape/standardization-when-and-when-not/": "Standardization: When and When Not",

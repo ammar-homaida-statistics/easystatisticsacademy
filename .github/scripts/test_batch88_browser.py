@@ -94,11 +94,14 @@ class Browser88(unittest.TestCase):
         expect(panel).to_be_visible()
         save({"url":canonical,"label":"Why Shape Matters","ts":1730000000000})
         expect(panel).to_be_visible()
+        # Batch #116: the rebuilt Normal Distribution lesson saves this canonical record.
+        save({"url":route+"normal-distribution-concept/","label":"The Normal Distribution (Conceptual)"})
+        expect(panel).to_be_visible()
         for invalid in ({"url":canonical,"label":"Why Distribution Shape Matters"},
                         {"url":canonical,"label":"<img src=x onerror=alert(1)>"},
                         {"url":"javascript:alert(1)","label":"Why Shape Matters"},
                         {"url":canonical+"?x=1","label":"Why Shape Matters"},
-                        {"url":route+"normal-distribution-concept/","label":"The Normal Distribution (Conceptual)"},
+                        {"url":route+"normal-distribution-concept/","label":"Lesson 5 — The Normal Distribution (Conceptual)"},
                         {"url":canonical,"label":"Why Shape Matters","ts":False},
                         {"url":canonical,"label":"Why Shape Matters","ts":9999999999999999}):
             save(invalid);expect(panel).to_be_hidden()

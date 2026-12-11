@@ -54,7 +54,7 @@ sidebar: false
     <div class="hero-actions">
 
       <a class="btn"
-         href="/descriptive/shape/tails-outliers-and-extremes/">
+         href="/descriptive/shape/normal-distribution-concept/">
          ← Previous Lesson
       </a>
 
@@ -311,7 +311,7 @@ sidebar: false
     </p>
 
     <p>
-      According to the Empirical Rule:
+      For approximately normal data, the Empirical Rule implies:
     </p>
 
     <ul class="bullets">
@@ -325,7 +325,7 @@ sidebar: false
     </ul>
 
     <p>
-      Values beyond three standard deviations are therefore extremely unusual.
+      In approximately normal data, values beyond three standard deviations are therefore extremely unusual. In heavy-tailed or strongly skewed data they are more common, so a value beyond ±3 SD is a reason to look closer, not proof of an error.
     </p>
 
     <h2>Why Three Standard Deviations Are Important</h2>
@@ -357,15 +357,29 @@ sidebar: false
     <h2>The Empirical Rule and Shape</h2>
 
     <p>
-      The rule works because bell-shaped distributions are symmetric.
+      The three percentages come from the <strong>normal distribution</strong> specifically, not from symmetry alone. For an exactly normal distribution they are 68.27%, 95.45% and 99.73%. (The value that captures exactly 95% is 1.96 standard deviations.)
     </p>
 
     <p>
-      The percentages are distributed evenly around the mean.
+      Symmetry splits each percentage evenly between the two sides of the mean, but other symmetric shapes give different percentages:
     </p>
 
+    <div class="table-wrap">
+      <table>
+        <caption>Percentage within k standard deviations of the mean</caption>
+        <thead>
+          <tr><th scope="col">Distribution</th><th scope="col">±1 SD</th><th scope="col">±2 SD</th><th scope="col">±3 SD</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Normal</td><td>68.3%</td><td>95.4%</td><td>99.7%</td></tr>
+          <tr><td>Uniform (flat, no tails)</td><td>57.7%</td><td>100%</td><td>100%</td></tr>
+          <tr><td>t with 3 degrees of freedom (bell-shaped, heavy tails)</td><td>81.8%</td><td>95.9%</td><td>98.6%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <p>
-      This connection reinforces the importance of understanding distribution shape.
+      Both the uniform and the t distribution are symmetric, and the t distribution is also single-peaked and bell-shaped. Yet with heavy tails it puts 1.4% of its values beyond ±3 SD, about five times the normal 0.27%. Looking bell-shaped is not enough: the rule describes data that are approximately <em>normal</em>.
     </p>
 
     <h2>When the Rule Does Not Apply</h2>
@@ -394,6 +408,30 @@ sidebar: false
       Before applying the rule,
       analysts should examine the shape of the distribution.
     </p>
+
+    <h2>A Guarantee for Any Distribution: Chebyshev's Inequality</h2>
+
+    <p>
+      When the data are clearly not normal, a weaker but universal statement still holds. For any distribution with a finite standard deviation, and for any k greater than 1, the proportion of values within k standard deviations of the mean is <strong>at least 1 − 1/k²</strong>.
+    </p>
+
+    <p>
+      So at least 75% of values lie within 2 standard deviations of the mean, and at least 88.9% lie within 3, whatever the shape. The same bounds hold for the observations in any data set, using its mean and standard deviation (with divisor n or n − 1). For k = 1 the inequality says nothing.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Empirical Rule (normal data) versus Chebyshev's guarantee (any data)</caption>
+        <thead>
+          <tr><th scope="col">Within</th><th scope="col">Normal distribution</th><th scope="col">Any distribution (at least)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>±1 SD</td><td>about 68%</td><td>no guarantee</td></tr>
+          <tr><td>±2 SD</td><td>about 95%</td><td>75%</td></tr>
+          <tr><td>±3 SD</td><td>about 99.7%</td><td>88.9%</td></tr>
+        </tbody>
+      </table>
+    </div>
 
     <h2>Relationship to Standard Deviation</h2>
 
@@ -518,8 +556,8 @@ sidebar: false
     <div class="lesson-nav">
 
       <a class="btn btn-outline"
-         href="/descriptive/shape/tails-outliers-and-extremes/">
-         ← Previous: Tails, Outliers, and Extremes
+         href="/descriptive/shape/normal-distribution-concept/">
+         ← Previous: The Normal Distribution
       </a>
 
       <a class="btn"

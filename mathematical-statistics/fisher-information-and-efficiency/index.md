@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Fisher Information & Efficiency
-description: Fisher information, Cramér–Rao lower bound, and efficiency concepts.
+description: "Fisher information, the Cramér–Rao lower bound, and the efficiency of unbiased estimators, explained step by step."
 permalink: /mathematical-statistics/fisher-information-and-efficiency/
 sidebar: false
 ---

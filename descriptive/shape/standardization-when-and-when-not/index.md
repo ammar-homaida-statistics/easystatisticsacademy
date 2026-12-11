@@ -192,7 +192,7 @@ sidebar: false
     </p>
 
     <p>
-      It would generally be considered highly unusual.
+      If the data are approximately normal, it would generally be considered highly unusual. In heavy-tailed or skewed data, and in very small samples, |z| needs more care (see the limits listed in the <a href="/descriptive/shape/z-scores/">Z-Scores</a> lesson).
     </p>
 
     <p>
