@@ -412,12 +412,8 @@ sidebar: false
     <h2>A Guarantee for Any Distribution: Chebyshev's Inequality</h2>
 
     <p>
-      When the data are clearly not normal, a weaker but universal statement still holds. For any distribution with a finite standard deviation, and for any k greater than 1,
+      When the data are clearly not normal, a weaker but universal statement still holds. For any distribution with a finite standard deviation, and for any k greater than 1, the proportion of values within k standard deviations of the mean is <strong>at least 1 − 1/k²</strong>.
     </p>
-
-\[
-P\big(|X-\mu|&lt;k\sigma\big)\ \ge\ 1-\frac{1}{k^{2}}
-\]
 
     <p>
       So at least 75% of values lie within 2 standard deviations of the mean, and at least 88.9% lie within 3, whatever the shape. The same bounds hold for the observations in any data set, using its mean and standard deviation (with divisor n or n − 1). For k = 1 the inequality says nothing.
