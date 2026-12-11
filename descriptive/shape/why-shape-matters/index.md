@@ -4,6 +4,8 @@ title: Why Shape Matters
 description: Learn why the shape of a distribution is important and how it provides information that center and spread alone cannot reveal.
 permalink: /descriptive/shape/why-shape-matters/
 sidebar: false
+learning_resource: true
+translation_pair: why-shape-matters
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Why Shape Matters</h1>
+    <p><a href="/ar/descriptive/shape/why-shape-matters/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: لماذا يهمّ شكل التوزيع؟</a></p>
 
     <p class="lead">
       Measures of center tell us where data are located.
@@ -395,17 +398,19 @@ sidebar: false
 
     <ul class="bullets">
 
-      <li>Symmetry</li>
+      <li>Symmetry and skewness</li>
 
-      <li>Skewness</li>
+      <li>How skewness affects the choice of center</li>
 
-      <li>Modality</li>
+      <li>Tails, outliers and extreme values</li>
 
-      <li>Tails</li>
+      <li>The normal distribution as a reference model</li>
 
-      <li>Kurtosis</li>
+      <li>The Empirical Rule</li>
 
-      <li>Distribution patterns</li>
+      <li>Z-scores and standardization</li>
+
+      <li>Reporting shape</li>
 
     </ul>
 

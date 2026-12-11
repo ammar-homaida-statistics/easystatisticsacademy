@@ -28,7 +28,7 @@ math: true
 {% include lab-noscript.html %}
   <p><a href="/descriptive/center/mean-vs-median/" lang="en" dir="ltr">English — Mean vs Median</a></p>
   <p class="lead">يُعدّ المتوسط الحسابي والوسيط من أشهر مقاييس النزعة المركزية. يهدف كلاهما إلى وصف مركز البيانات أو قيمتها النموذجية، لكن طريقة الحساب والاستجابة للقيم المتطرفة تختلف بينهما. ويتوقف اختيار المقياس المناسب على طبيعة البيانات والغرض من التحليل.</p>
-  <div class="hero-actions"><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a><a class="btn" href="/ar/descriptive/center/mode/">الدرس السابق: المنوال</a><a class="btn btn-outline" href="/ar/descriptive/center/weighted-mean/">الدرس التالي: المتوسط المرجّح</a></div>
+  <div class="hero-actions"><a class="btn btn-outline" href="/ar/descriptive/center/">وحدة مقاييس المركز</a><a class="btn" href="/ar/descriptive/center/mode/">الدرس السابق: المنوال</a><a class="btn btn-outline" href="/ar/descriptive/center/weighted-mean/">الدرس التالي: المتوسط المرجّح</a></div>
 </div></section>
 
 <section class="section"><div class="content-narrow">
@@ -175,5 +175,5 @@ median(income)</code></pre>
     <li>يعتمد اختيار المقياس على البيانات والهدف التحليلي، وليس على قاعدة واحدة مطلقة.</li>
     <li>يسمح المختبر التفاعلي بملاحظة الفروق عددياً وبصرياً دون تعديل البيانات الأصلية للمستخدم.</li>
   </ul></div>
-  <div class="lesson-nav"><a class="btn btn-outline" href="/ar/">← الدروس العربية</a><a class="btn" href="/descriptive/center/mean-vs-median/" lang="en" dir="ltr">English version →</a><a class="btn" href="/ar/descriptive/center/weighted-mean/">التالي: المتوسط المرجّح ←</a></div>
+  <div class="lesson-nav"><a class="btn btn-outline" href="/ar/descriptive/center/">← وحدة مقاييس المركز</a><a class="btn" href="/descriptive/center/mean-vs-median/" lang="en" dir="ltr">English version →</a><a class="btn" href="/ar/descriptive/center/weighted-mean/">التالي: المتوسط المرجّح ←</a></div>
 </div></section>

@@ -4,6 +4,8 @@ title: Skewness and Center Choice
 description: Learn how skewness affects measures of center and why statisticians often choose different summaries for symmetric and skewed distributions.
 permalink: /descriptive/shape/skewness-and-center-choice/
 sidebar: false
+learning_resource: true
+translation_pair: skewness-and-center-choice
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Skewness and Center Choice</h1>
+    <p><a href="/ar/descriptive/shape/skewness-and-center-choice/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الالتواء واختيار مقياس المركز</a></p>
 
     <p class="lead">
       Measures of center are not equally appropriate for every distribution.
@@ -193,7 +196,7 @@ sidebar: false
       </p>
 
       <p>
-        Mean > Median
+        Usually: Mean &gt; Median
       </p>
 
     </div>
@@ -240,7 +243,7 @@ sidebar: false
       </p>
 
       <p>
-        Mean < Median
+        Usually: Mean &lt; Median
       </p>
 
     </div>
@@ -254,8 +257,8 @@ sidebar: false
         <thead>
 
           <tr>
-            <th>Distribution Shape</th>
-            <th>Mean vs Median</th>
+            <th scope="col">Distribution Shape</th>
+            <th scope="col">Usual Pattern</th>
           </tr>
 
         </thead>
@@ -269,12 +272,12 @@ sidebar: false
 
           <tr>
             <td>Right-Skewed</td>
-            <td>Mean > Median</td>
+            <td>Mean &gt; Median</td>
           </tr>
 
           <tr>
             <td>Left-Skewed</td>
-            <td>Mean < Median</td>
+            <td>Mean &lt; Median</td>
           </tr>
 
         </tbody>
@@ -282,6 +285,26 @@ sidebar: false
       </table>
 
     </div>
+
+    <h2>When the Rule Fails</h2>
+
+    <p>
+      The pattern in the table is a useful guide, not a law. It holds for smooth, single-peaked continuous distributions, but it can fail. Von Hippel (2005) shows that it fails most often for discrete data, and also for distributions with several peaks or with one tail that is long while the other is heavy.
+    </p>
+
+    <div class="example-box">
+      <p>
+        <strong>Example.</strong> Suppose each of 10 items is defective with probability 0.09, independently. The number of defective items has a binomial distribution with a long right tail: its skewness is +0.91. Yet the mean is 10 × 0.09 = 0.9, while the median is 1, because P(0 defects) = 0.389 is below one half. The distribution is right-skewed, but the mean is <em>below</em> the median.
+      </p>
+    </div>
+
+    <p>
+      So use the comparison of the mean and the median as a clue to shape, and confirm it with a graph. Do not use it as a definition of skewness.
+    </p>
+
+    <p><small>
+      Reference: von Hippel, P. T. (2005). Mean, median, and skew: Correcting a textbook rule. <em>Journal of Statistics Education</em>, 13(2). <a href="https://jse.amstat.org/v13n2/vonhippel.html" rel="noopener">jse.amstat.org/v13n2/vonhippel.html</a>
+    </small></p>
 
     <h2>Why the Mean Moves</h2>
 
@@ -499,6 +522,8 @@ sidebar: false
         <li>In right-skewed distributions, mean is typically greater than the median</li>
 
         <li>In left-skewed distributions, mean is typically less than the median</li>
+
+        <li>The mean–median rule can fail, especially for discrete or multimodal data; confirm shape with a graph</li>
 
         <li>Choosing an appropriate measure of center improves interpretation</li>
 

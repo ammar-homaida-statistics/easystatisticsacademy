@@ -83,11 +83,12 @@ class Batch88Math(unittest.TestCase):
         page=(ROOT/"descriptive/shape/index.md").read_text()
         mapping=page.split("const canonical = Object.freeze(")[1].split("if (!data")[0]
         pairs=re.findall(r'"/descriptive/shape/([a-z0-9-]+)/": "([^"]+)"',mapping)
-        self.assertEqual(len(pairs),8)
+        self.assertEqual(len(pairs),9)
         for slug,label in pairs:
             self.assertIn('label: "'+label+'"',
                 (ROOT/"descriptive/shape"/slug/"index.md").read_text())
-        self.assertNotIn("normal-distribution-concept/",mapping)
+        # Batch #116 rebuilt the Normal Distribution lesson; it now saves a canonical label.
+        self.assertIn('"/descriptive/shape/normal-distribution-concept/": "The Normal Distribution (Conceptual)"',mapping)
         for term in ("Object.prototype.hasOwnProperty.call(canonical,data.url)",
                      "data.label !== canonical[data.url]","Number.isSafeInteger(data.ts)",
                      "data.ts>Date.now()+300000"):

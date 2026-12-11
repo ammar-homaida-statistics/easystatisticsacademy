@@ -1,7 +1,7 @@
 ---
 layout: default
 title: أكاديمية الإحصاء المبسط — العربية
-description: دروس إحصائية باللغة العربية مع أمثلة ومختبرات تفاعلية.
+description: "دروس إحصائية مجانية باللغة العربية: الإحصاء الوصفي والاحتمالات والاستدلال والنمذجة، مع أمثلة محسوبة ومختبرات تفاعلية."
 permalink: /ar/
 lang: ar
 ---
@@ -69,11 +69,13 @@ lang: ar
 <p><a href="/ar/modeling/model-fit-comparison/model-comparison/">مقارنة النماذج — درس عربي في الموازنة بين الملاءمة والتعقيد وقابلية التفسير</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/aic-bic/">معيارا AIC وBIC — درس عربي في الموازنة بين الملاءمة والتعقيد</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/model-selection-thinking/">التفكير في اختيار النموذج — درس عربي ختامي لوحدة ملاءمة النماذج</a></p>
+<p><a href="/ar/descriptive/spread/">الوحدة 5 — مقاييس التشتت: صفحة الوحدة العربية ودروسها بالترتيب</a></p>
 <p><a href="/ar/descriptive/spread/interquartile-range/">المدى الربيعي (IQR) — درس عربي في مقاومة القيم المتطرفة</a></p>
 <p><a href="/ar/descriptive/spread/variance/">التباين — درس عربي مع مثال محسوب خطوة بخطوة</a></p>
 <p><a href="/ar/descriptive/spread/what-is-variability/">ما التشتت؟ — درس عربي في معنى التشتت وأهميته</a></p>
 <p><a href="/ar/descriptive/spread/range/">المدى — درس عربي في أبسط مقاييس التشتت</a></p>
 <p><a href="/ar/descriptive/spread/reporting-spread-properly/">عرض التشتت بطريقة صحيحة — درس عربي ختامي لوحدة التشتت</a></p>
+<p><a href="/ar/descriptive/center/">الوحدة 4 — مقاييس المركز: صفحة الوحدة العربية ودروسها بالترتيب</a></p>
 <p><a href="/ar/descriptive/center/what-is-center/">ما مقياس المركز؟ — درس عربي يفتتح وحدة مقاييس النزعة المركزية</a></p>
 <p><a href="/ar/descriptive/center/arithmetic-mean/">المتوسط الحسابي — درس عربي مع أمثلة محسوبة وأثر القيم المتطرفة</a></p>
 <p><a href="/ar/descriptive/center/median/">الوسيط — درس عربي في المقاومة للقيم المتطرفة</a></p>
@@ -83,6 +85,11 @@ lang: ar
 <p><a href="/ar/descriptive/center/winsorized-mean/">المتوسط المُونْسَر — درس عربي ومستكشف المقاييس الحصينة</a></p>
 <p><a href="/ar/descriptive/center/center-for-ordinal-data/">المركز في البيانات الرتبية — درس عربي</a></p>
 <p><a href="/ar/descriptive/center/reporting-center-properly/">عرض مقاييس المركز بطريقة صحيحة — درس عربي ختامي لوحدة المركز</a></p>
+<p><a href="/ar/descriptive/shape/why-shape-matters/">لماذا يهمّ شكل التوزيع؟ — درس عربي يفتتح وحدة شكل التوزيع</a></p>
+<p><a href="/ar/descriptive/shape/symmetry-and-skewness/">التماثل والالتواء — درس عربي ومستكشف معاملات الالتواء</a></p>
+<p><a href="/ar/descriptive/shape/skewness-and-center-choice/">الالتواء واختيار مقياس المركز — درس عربي</a></p>
+<p><a href="/ar/descriptive/shape/tails-outliers-and-extremes/">الذيول والقيم الشاذة والقيم المتطرفة — درس عربي</a></p>
+<p><a href="/ar/descriptive/shape/normal-distribution-concept/">التوزيع الطبيعي (مفاهيميًا) — درس عربي</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-independence-test/">اختبار كاي تربيع للاستقلال — درس عربي ومختبر تفاعلي لجدول 2 × 2</a></p>

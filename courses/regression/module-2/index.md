@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Module 2: Multiple Regression — Regression Analysis Course"
-description: "Module 2 of the regression course: multiple regression in matrix form, least squares and the hat matrix, properties of the OLS estimator, inference, model comparison, categorical predictors and interactions."
+description: "Module 2 of the regression course: multiple regression in matrix form, least squares and the hat matrix, OLS properties, inference, model comparison, and categorical predictors."
 permalink: /courses/regression/module-2/
 sidebar: false
 paths_styles: true

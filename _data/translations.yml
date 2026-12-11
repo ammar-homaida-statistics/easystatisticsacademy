@@ -362,3 +362,24 @@
 - id: center-for-ordinal-data
   en: /descriptive/center/center-for-ordinal-data/
   ar: /ar/descriptive/center/center-for-ordinal-data/
+- id: why-shape-matters
+  en: /descriptive/shape/why-shape-matters/
+  ar: /ar/descriptive/shape/why-shape-matters/
+- id: symmetry-and-skewness
+  en: /descriptive/shape/symmetry-and-skewness/
+  ar: /ar/descriptive/shape/symmetry-and-skewness/
+- id: skewness-and-center-choice
+  en: /descriptive/shape/skewness-and-center-choice/
+  ar: /ar/descriptive/shape/skewness-and-center-choice/
+- id: tails-outliers-and-extremes
+  en: /descriptive/shape/tails-outliers-and-extremes/
+  ar: /ar/descriptive/shape/tails-outliers-and-extremes/
+- id: normal-distribution-concept
+  en: /descriptive/shape/normal-distribution-concept/
+  ar: /ar/descriptive/shape/normal-distribution-concept/
+- id: center-hub
+  en: /descriptive/center/
+  ar: /ar/descriptive/center/
+- id: spread-hub
+  en: /descriptive/spread/
+  ar: /ar/descriptive/spread/

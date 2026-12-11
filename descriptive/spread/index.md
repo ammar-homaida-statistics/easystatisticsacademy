@@ -4,6 +4,8 @@ title: Block 5 — Measures of Spread
 description: Learn how to quantify variability correctly using range, IQR, variance, standard deviation, and robust measures of spread.
 permalink: /descriptive/spread/
 sidebar: false
+learning_resource: true
+translation_pair: spread-hub
 ---
 
 <!-- SAVE LAST VISITED BLOCK -->
@@ -42,6 +44,7 @@ sidebar: false
       </div>
 
       <h1>Block 5 — Measures of Spread</h1>
+      <p><a href="/ar/descriptive/spread/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية من هذه الوحدة: مقاييس التشتت</a></p>
 
       <p class="lead">
         Measures of center describe typical values.

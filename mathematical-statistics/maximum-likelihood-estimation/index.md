@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Maximum Likelihood Estimation
-description: Constructing estimators via likelihood maximization.
+description: "Maximum likelihood estimation: building the likelihood, finding the maximum, and the properties of maximum likelihood estimators."
 permalink: /mathematical-statistics/maximum-likelihood-estimation/
 sidebar: false
 ---

@@ -173,6 +173,7 @@ translation_pair: reporting-spread-properly
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/descriptive/spread/coefficient-of-variation/">→ السابق: معامل الاختلاف</a>
+<a class="btn" href="/ar/descriptive/shape/why-shape-matters/">التالي: لماذا يهمّ شكل التوزيع؟ ←</a>
 <a class="btn" href="/descriptive/shape/" hreflang="en" lang="en" dir="ltr">Next block: Shape (English) →</a>
 </div>
 </div></section>

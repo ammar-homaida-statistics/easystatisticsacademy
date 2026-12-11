@@ -4,6 +4,9 @@ title: Symmetry and Skewness
 description: Learn how statisticians describe the balance of a distribution and how skewness helps reveal important patterns in data.
 permalink: /descriptive/shape/symmetry-and-skewness/
 sidebar: false
+math: true
+learning_resource: true
+translation_pair: symmetry-and-skewness
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +43,8 @@ sidebar: false
     </div>
 
     <h1>Symmetry and Skewness</h1>
+{% include lab-noscript.html %}
+    <p><a href="/ar/descriptive/shape/symmetry-and-skewness/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: التماثل والالتواء</a></p>
 
     <p class="lead">
       One of the first questions statisticians ask about a distribution is whether it is balanced around its center.
@@ -134,7 +139,7 @@ sidebar: false
     </ul>
 
     <p>
-      Symmetry is especially important because many statistical methods work best when distributions are reasonably balanced.
+      Symmetry matters because several common summaries and methods behave best when distributions are reasonably balanced: the mean is a good summary of center, and normal-based methods for small samples are more accurate.
     </p>
 
     <h2>What Is Skewness?</h2>
@@ -345,6 +350,123 @@ sidebar: false
       The strength of the asymmetry determines the degree of skewness.
     </p>
 
+    <h2>Measuring Skewness with a Number</h2>
+
+    <p>
+      A histogram shows skewness; a <strong>skewness coefficient</strong> measures it. The most common coefficients are based on the third power of the deviations from the mean. Cubing keeps the sign of each deviation, so large deviations in the right tail make the coefficient positive and large deviations in the left tail make it negative. A symmetric distribution has skewness 0.
+    </p>
+
+    <p>
+      With \(\bar x\) the sample mean, \(s\) the sample standard deviation (divisor \(n-1\)) and the moments
+    </p>
+
+\[
+m_r=\frac{1}{n}\sum_{i=1}^{n}(x_i-\bar x)^r ,
+\]
+
+    <p>
+      software reports one of three closely related coefficients:
+    </p>
+
+\[
+g_1=\frac{m_3}{m_2^{3/2}}
+\]
+
+\[
+G_1=g_1\,\frac{\sqrt{n(n-1)}}{n-2}
+\]
+
+\[
+b_1=\frac{m_3}{s^{3}}=g_1\left(\frac{n-1}{n}\right)^{3/2}
+\]
+
+    <p>
+      For a sample of size n, the three always have the same sign and are ordered \(b_1&lt;g_1&lt;G_1\) in absolute value (unless they are all 0). They differ noticeably only in small samples; for n = 100 the factors relating them are within about 2% of 1.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Which coefficient common software reports</caption>
+        <thead>
+          <tr><th scope="col">Coefficient</th><th scope="col">Software (default unless noted)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>g₁</td><td>Python SciPy <code>scipy.stats.skew(x)</code> (default <code>bias=True</code>); R <code>e1071::skewness(x, type = 1)</code></td></tr>
+          <tr><td>G₁</td><td>SciPy <code>skew(x, bias=False)</code>; pandas <code>Series.skew()</code>; R <code>e1071::skewness(x, type = 2)</code></td></tr>
+          <tr><td>b₁</td><td>R <code>e1071::skewness(x)</code> (default <code>type = 3</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Always state which coefficient you report, because two programs can give different values for the same data. For the data 2, 3, 3, 4, 4, 5, 6, 7, 9, 15 (n = 10): g₁ = 1.438, G₁ = 1.705 and b₁ = 1.228.
+    </p>
+
+    <h3>Sample skewness is unstable in small samples</h3>
+
+    <p>
+      Skewness depends on cubed deviations, so one or two extreme values can change it a lot, and it varies widely from sample to sample. For normal data the standard error of G₁ is
+    </p>
+
+\[
+\operatorname{SE}(G_1)=\sqrt{\frac{6n(n-1)}{(n-2)(n+1)(n+3)}}
+\]
+
+    <p>
+      which is 0.687 for n = 10, 0.512 for n = 20 and 0.337 for n = 50. A coefficient of 0.8 from 10 observations is therefore weak evidence of skewness. As a rough guide, a value of G₁ more than about twice its standard error suggests real skewness. For the example data above, G₁ = 1.705 is 2.5 times its standard error of 0.687.
+    </p>
+
+    <p>
+      For skewed populations all three coefficients also tend to <em>underestimate</em> the size of the skewness in small samples. G₁ is the least biased of the three, but it is not unbiased. The explorer below shows both effects.
+    </p>
+
+    <div class="concept-box" id="esa-sk-lab" aria-labelledby="esa-sk-title" style="min-width:0;overflow-wrap:anywhere">
+      <h3 id="esa-sk-title">Interactive Explorer: Three Skewness Coefficients</h3>
+      <p>Enter your own data to see g₁, G₁ and b₁ side by side, with the normal-theory standard error of G₁ and Pearson's median coefficient 3(x̄ − median)/s, which compares the mean with the median.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+        <label style="flex:1 1 240px">Data (3–500 values)
+          <textarea id="esa-sk-data" rows="2" dir="ltr" style="width:100%" aria-describedby="esa-sk-help">2, 3, 3, 4, 4, 5, 6, 7, 9, 15</textarea></label>
+        <button type="button" class="btn" id="esa-sk-run">Calculate</button>
+        <button type="button" class="btn btn-outline" id="esa-sk-reset">Reset</button>
+      </div>
+      <p id="esa-sk-help"><small>Separate values with commas, spaces or semicolons and use a period as the decimal separator. Values must be finite, with absolute value at most one billion, and not all equal.</small></p>
+      <p id="esa-sk-status" role="status" aria-live="polite"></p>
+      <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Skewness coefficients for your data">
+        <table style="width:100%">
+          <caption>Summary and skewness coefficients for your data</caption>
+          <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+          <tbody id="esa-sk-table" dir="ltr"></tbody>
+        </table>
+      </div>
+      <p id="esa-sk-dir"></p>
+      <h4>How much does sample skewness vary?</h4>
+      <p>The second part draws 2,000 samples of size n from a population with known skewness: a normal distribution (skewness 0), a lognormal distribution with log-scale standard deviation 0.5 (skewness 1.750) or an exponential distribution (skewness 2). For each coefficient it reports the average over the samples, the standard deviation, the middle 95% of the values, and how often the sample gets the direction wrong.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+        <label style="flex:1 1 100px">Sample size n
+          <input id="esa-sk-n" type="number" min="5" max="200" step="1" value="20" dir="ltr" style="width:100%;max-width:120px"></label>
+        <label style="flex:1 1 160px">Population
+          <select id="esa-sk-dist" style="width:100%;max-width:220px"><option value="normal">Normal (skewness 0)</option><option value="lognormal">Lognormal (skewness 1.750)</option><option value="exponential" selected>Exponential (skewness 2)</option></select></label>
+        <label style="flex:1 1 100px">Seed
+          <input id="esa-sk-seed" type="number" min="1" max="999999" step="1" value="116" dir="ltr" style="width:100%;max-width:120px"></label>
+        <button type="button" class="btn" id="esa-sk-simrun">Simulate</button>
+      </div>
+      <p id="esa-sk-simstatus" role="status" aria-live="polite"></p>
+      <p id="esa-sk-truth"></p>
+      <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Sampling variability of the skewness coefficients">
+        <table style="min-width:min(360px, 100%);width:100%">
+          <caption>2,000 simulated samples: average, standard deviation, middle 95% and direction errors</caption>
+          <thead><tr><th scope="col">Coefficient</th><th scope="col">Average</th><th scope="col">SD</th><th scope="col">Middle 95%</th><th scope="col" id="esa-sk-wronghead">Share of samples with the wrong sign (≤ 0)</th></tr></thead>
+          <tbody id="esa-sk-simtable" dir="ltr"></tbody>
+        </table>
+      </div>
+      <p>With the default settings (exponential population, skewness 2, n = 20, seed 116), the averages are 1.297 for g₁, 1.405 for G₁ and 1.201 for b₁. All three fall well short of 2, and G₁ comes closest. The standard deviation of G₁ is 0.700, and the middle 95% of its values runs from 0.31 to 3.05. Even with strongly skewed data, a sample of 20 can give a skewness anywhere from mild to extreme. For normal data and n = 20, the standard deviation of G₁ in the simulation is 0.515, close to the formula value 0.512. These results were checked against an independent NumPy simulation with 200,000 samples (averages within 0.03), and the three coefficients were checked against SciPy and pandas.</p>
+    </div>
+    <script src="/js/skewness-lab.js" defer></script>
+
+    <p>
+      Skewness coefficients are summaries, not substitutes for a graph. Two distributions can have the same skewness coefficient and very different shapes, a coefficient of 0 does not guarantee symmetry, and a single extreme value can produce a large coefficient. Look at a histogram or boxplot as well.
+    </p>
+
     <h2>How Skewness Affects Interpretation</h2>
 
     <p>
@@ -405,11 +527,11 @@ sidebar: false
     <h2>Why Symmetry Matters</h2>
 
     <p>
-      Many classical statistical methods assume that distributions are approximately symmetric.
+      Many classical methods, such as t procedures, are derived for normally distributed data, and a normal distribution is symmetric.
     </p>
 
     <p>
-      Understanding symmetry helps determine whether those methods are appropriate.
+      With large samples these methods often tolerate moderate skewness, but with small samples strong skewness can make their results inaccurate. Checking symmetry helps decide whether they are appropriate.
     </p>
 
     <p>
@@ -467,6 +589,10 @@ sidebar: false
         <li>Skewness affects interpretation and statistical decision-making</li>
 
         <li>Understanding skewness helps determine appropriate summary measures</li>
+
+        <li>Skewness coefficients (g₁, G₁, b₁) differ by software; say which one you report</li>
+
+        <li>Sample skewness is very unstable in small samples</li>
 
       </ul>
 
