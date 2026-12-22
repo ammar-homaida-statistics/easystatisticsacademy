@@ -1052,6 +1052,20 @@ th code{
   }
 }
 
+/* The short two-column tables on unit hubs sit in a grid column. Without min-width: 0 the
+   640 px table stretches that column past the screen edge, so let them wrap on phones. */
+.callout-copy{
+  min-width: 0;
+}
+
+@media (max-width: 760px){
+  .callout-copy .table-wrap table{
+    display: table;
+    min-width: 0;
+    white-space: normal;
+  }
+}
+
 /* =========================================================
    CODE / PRE
    ========================================================= */

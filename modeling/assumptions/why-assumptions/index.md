@@ -5,6 +5,8 @@ seo_title: Why Assumptions Matter in Regression Modeling
 description: Learn why regression assumptions exist, how they affect statistical conclusions, and why checking assumptions is a fundamental part of modeling.
 permalink: /modeling/assumptions/why-assumptions/
 sidebar: false
+learning_resource: true
+translation_pair: assumption-why
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,7 @@ sidebar: false
     </div>
 
     <h1>Why Assumptions Matter</h1>
+    <p><a href="/ar/modeling/assumptions/why-assumptions/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: لماذا تهمّ الافتراضات؟</a></p>
 
     <p class="lead">
       Regression models are powerful tools, but their conclusions depend on underlying assumptions.
@@ -244,20 +247,30 @@ sidebar: false
 
     <ul class="bullets">
 
-      <li>Linearity</li>
+      <li>Linearity: the mean of the outcome has the form written in the model</li>
 
-      <li>Independence of observations</li>
+      <li>Independence of the errors</li>
 
-      <li>Constant variance of residuals</li>
+      <li>Constant variance of the errors</li>
 
-      <li>Normality of residuals</li>
-
-      <li>Limited multicollinearity</li>
+      <li>Normality of the errors</li>
 
     </ul>
 
     <p>
       Each assumption addresses a different aspect of model behavior.
+    </p>
+
+    <p>
+      The last three concern the errors, which are never observed. Residuals are only estimates of them. Even when every assumption holds, residuals are slightly correlated and do not have exactly equal variances.
+    </p>
+
+    <p>
+      Least squares does not need normal errors to estimate the coefficients. Normality is what makes t tests and intervals exact in small samples, and prediction intervals for single cases depend on it at any sample size.
+    </p>
+
+    <p>
+      Multicollinearity is often added to this list, but only perfect collinearity breaks the model, because the coefficients then have no unique solution. Strong but imperfect collinearity violates no assumption. It makes the slopes less precise, and the standard errors already show that. The <a href="/modeling/multiple-regression/multicollinearity/">Multicollinearity</a> lesson explains this.
     </p>
 
     <h2>Assumptions and Interpretation</h2>
@@ -364,6 +377,10 @@ sidebar: false
       Assumption checking is therefore a normal part of analysis rather than a separate activity.
     </p>
 
+    <p>
+      Revising has a cost, however. P-values and intervals from the final model do not take the revisions into account. The <a href="/modeling/multiple-regression/model-building/">Model Building</a> lesson shows how large this effect can be.
+    </p>
+
     <h2>Why This Block Matters</h2>
 
     <p>
@@ -409,7 +426,7 @@ sidebar: false
     </p>
 
     <p>
-      Linearity concerns whether the relationship between predictors and the outcome can reasonably be represented by a straight-line relationship.
+      Linearity concerns whether the mean of the outcome really has the form written in the model.
     </p>
 
     <p>

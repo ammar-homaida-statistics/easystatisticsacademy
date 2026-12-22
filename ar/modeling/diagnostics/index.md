@@ -124,6 +124,6 @@ translation_pair: diagnostics-hub
 </div></section>
 
 <section class="section section-slim"><div class="lesson-nav">
-<a class="btn btn-outline" href="/modeling/assumptions/" hreflang="en" lang="en" dir="ltr">← Previous Block: Model Assumptions (English)</a>
+<a class="btn btn-outline" href="/ar/modeling/assumptions/">→ الوحدة السابقة: افتراضات النموذج</a>
 <a class="btn" href="/ar/modeling/model-fit-comparison/what-is-model-fit/">الوحدة التالية: ملاءمة النماذج ومقارنتها ←</a>
 </div></section>

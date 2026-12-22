@@ -437,6 +437,36 @@
 - id: assumption-normality
   en: /modeling/assumptions/normality/
   ar: /ar/modeling/assumptions/normality/
+- id: mr-why-multiple
+  en: /modeling/multiple-regression/why-multiple/
+  ar: /ar/modeling/multiple-regression/why-multiple/
+- id: mr-model-structure
+  en: /modeling/multiple-regression/model-structure/
+  ar: /ar/modeling/multiple-regression/model-structure/
+- id: mr-adjusted-effects
+  en: /modeling/multiple-regression/adjusted-effects/
+  ar: /ar/modeling/multiple-regression/adjusted-effects/
+- id: mr-confounding
+  en: /modeling/multiple-regression/confounding/
+  ar: /ar/modeling/multiple-regression/confounding/
+- id: mr-coefficients
+  en: /modeling/multiple-regression/coefficients/
+  ar: /ar/modeling/multiple-regression/coefficients/
+- id: assumptions-hub
+  en: /modeling/assumptions/
+  ar: /ar/modeling/assumptions/
+- id: assumption-why
+  en: /modeling/assumptions/why-assumptions/
+  ar: /ar/modeling/assumptions/why-assumptions/
+- id: assumption-outliers
+  en: /modeling/assumptions/outliers/
+  ar: /ar/modeling/assumptions/outliers/
+- id: assumption-violations
+  en: /modeling/assumptions/violations/
+  ar: /ar/modeling/assumptions/violations/
+- id: assumption-robustness
+  en: /modeling/assumptions/robustness/
+  ar: /ar/modeling/assumptions/robustness/
 - id: shape-hub
   en: /descriptive/shape/
   ar: /ar/descriptive/shape/

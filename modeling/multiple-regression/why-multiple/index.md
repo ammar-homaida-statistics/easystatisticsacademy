@@ -4,6 +4,8 @@ title: Why Multiple Regression?
 description: Learn why many real-world problems require multiple predictors and how multiple regression extends simple linear regression.
 permalink: /modeling/multiple-regression/why-multiple/
 sidebar: false
+learning_resource: true
+translation_pair: mr-why-multiple
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Why Multiple Regression?</h1>
+    <p><a href="/ar/modeling/multiple-regression/why-multiple/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: لماذا الانحدار المتعدد؟</a></p>
 
     <p class="lead">
       Simple linear regression uses a single predictor to explain an outcome.

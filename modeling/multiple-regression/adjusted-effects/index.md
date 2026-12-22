@@ -4,6 +4,8 @@ title: Adjusted Effects
 description: Learn how to interpret regression coefficients in multiple regression and understand what it means to adjust for other variables.
 permalink: /modeling/multiple-regression/adjusted-effects/
 sidebar: false
+learning_resource: true
+translation_pair: mr-adjusted-effects
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Adjusted Effects</h1>
+    <p><a href="/ar/modeling/multiple-regression/adjusted-effects/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الآثار المعدَّلة</a></p>
 
     <p class="lead">
       The biggest conceptual difference between simple and multiple regression is how coefficients are interpreted.
@@ -186,7 +189,7 @@ sidebar: false
     </p>
 
     <p>
-      Adjustment helps isolate individual contributions.
+      Adjustment separates the part of the relationship that each predictor does not share with the others. Whether that brings the coefficient closer to a causal effect depends on the role of the added variable, as the next lesson shows.
     </p>
 
     <h2>Comparing Simple and Multiple Regression</h2>
@@ -279,10 +282,92 @@ sidebar: false
       <strong>Key insight:</strong>
 
       <p>
-        Multiple regression estimates the effect of a predictor after removing variation explained by the other predictors.
+        The adjusted slope uses only the part of a predictor that the other predictors do not explain.
       </p>
 
     </div>
+
+    <h2>What "Adjusting" Does, in Numbers</h2>
+
+    <p>
+      Five employees have these values. Salary is in thousands of dollars.
+    </p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Education, experience and salary of five employees">
+
+      <table style="display:table;min-width:0;white-space:normal">
+
+        <thead>
+          <tr>
+            <th scope="col">Employee</th>
+            <th scope="col">Education (years)</th>
+            <th scope="col">Experience (years)</th>
+            <th scope="col">Salary</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <th scope="row">A</th>
+            <td>20</td>
+            <td>2</td>
+            <td>73</td>
+          </tr>
+
+          <tr>
+            <th scope="row">B</th>
+            <td>16</td>
+            <td>4</td>
+            <td>68</td>
+          </tr>
+
+          <tr>
+            <th scope="row">C</th>
+            <td>14</td>
+            <td>6</td>
+            <td>64</td>
+          </tr>
+
+          <tr>
+            <th scope="row">D</th>
+            <td>14</td>
+            <td>8</td>
+            <td>66</td>
+          </tr>
+
+          <tr>
+            <th scope="row">E</th>
+            <td>16</td>
+            <td>10</td>
+            <td>79</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <p>
+      Regressing salary on both predictors gives: Salary = 10 + 3 × Education + 2 × Experience. The adjusted education slope is 3. The same slope can be found in two steps:
+    </p>
+
+    <ul class="bullets">
+
+      <li>Regress education on experience and keep the residuals: 2, −1, −2, −1, 2. This is the part of education that experience does not explain.</li>
+
+      <li>Regress salary on those residuals. The products with salary add up to 42 and the squared residuals to 14, so the slope is 42 / 14 = 3.</li>
+
+    </ul>
+
+    <p>
+      This result holds for every least-squares regression and is known as the Frisch–Waugh–Lovell theorem. It also explains why strongly related predictors have uncertain slopes: little of each one is left after the others are taken into account.
+    </p>
+
+    <p>
+      Education alone gives a slope of 1.33. In these data, one more year of education goes with 0.83 fewer years of experience, so the simple slope mixes the two: 3 + 2 × (−0.83) = 1.33.
+    </p>
 
     <h2>Why Coefficients Can Change</h2>
 
@@ -319,7 +404,7 @@ sidebar: false
     </ul>
 
     <p>
-      Such changes occur because part of the original relationship was shared with experience.
+      Such changes occur because education and experience are related, so the simple slope for education also carried part of the experience effect. In the example above, the slope rises from 1.33 to 3.
     </p>
 
     <h2>Adjusted Does Not Mean Causal</h2>
@@ -371,13 +456,13 @@ sidebar: false
     </ul>
 
     <p>
-      Multiple regression was developed specifically to answer such questions.
+      Multiple regression is a direct tool for answering such questions.
     </p>
 
     <h2>Adjusted Effects and Prediction</h2>
 
     <p>
-      Adjustment improves not only interpretation but often prediction as well.
+      Adding useful predictors often improves prediction as well as interpretation.
     </p>
 
     <p>
@@ -459,6 +544,8 @@ sidebar: false
         <li>Coefficients may change when new variables are added</li>
 
         <li>Adjusted effects are sometimes called partial effects</li>
+
+        <li>The adjusted slope equals the slope on the part of the predictor that the others do not explain</li>
 
         <li>Adjustment improves interpretation but does not automatically imply causation</li>
 

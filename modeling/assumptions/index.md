@@ -4,6 +4,8 @@ title: Block 4 — Model Assumptions
 description: Learn the assumptions behind regression models, why they matter, how violations affect interpretation, and how statisticians think about model validity.
 permalink: /modeling/assumptions/
 sidebar: false
+learning_resource: true
+translation_pair: assumptions-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -43,6 +45,7 @@ sidebar: false
       </div>
 
       <h1>Block 4 — Model Assumptions</h1>
+      <p><a href="/ar/modeling/assumptions/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: افتراضات النموذج</a></p>
 
       <p class="lead">
         Statistical models rely on assumptions about how data are generated

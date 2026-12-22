@@ -5,6 +5,8 @@ description: Learn what confounding is, how omitted variables bias regression sl
 permalink: /modeling/multiple-regression/confounding/
 sidebar: false
 math: true
+learning_resource: true
+translation_pair: mr-confounding
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -42,6 +44,7 @@ math: true
 
     <h1>Confounding</h1>
     {% include lab-noscript.html %}
+    <p><a href="/ar/modeling/multiple-regression/confounding/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الإرباك</a></p>
 
     <p class="lead">
       Relationships observed in data can sometimes be misleading because important variables are omitted from the analysis.

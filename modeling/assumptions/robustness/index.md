@@ -4,6 +4,8 @@ title: Robustness
 description: Learn what robustness means in statistical modeling and why some regression conclusions remain reliable even when assumptions are imperfect.
 permalink: /modeling/assumptions/robustness/
 sidebar: false
+learning_resource: true
+translation_pair: assumption-robustness
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Robustness</h1>
+    <p><a href="/ar/modeling/assumptions/robustness/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الحصانة</a></p>
 
     <p class="lead">
       Real-world data rarely satisfy statistical assumptions perfectly.

@@ -5,6 +5,8 @@ seo_title: Regression Assumption Violations
 description: Learn what happens when regression assumptions are violated and how analysts evaluate, interpret, and respond to model problems.
 permalink: /modeling/assumptions/violations/
 sidebar: false
+learning_resource: true
+translation_pair: assumption-violations
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,7 @@ sidebar: false
     </div>
 
     <h1>Assumption Violations</h1>
+    <p><a href="/ar/modeling/assumptions/violations/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: مخالفة الافتراضات</a></p>
 
     <p class="lead">
       In real-world data, regression assumptions are rarely satisfied perfectly.

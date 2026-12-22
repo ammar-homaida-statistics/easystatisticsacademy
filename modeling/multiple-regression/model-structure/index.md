@@ -4,6 +4,8 @@ title: Model Structure
 description: Learn the structure of the multiple regression model and how several predictors are combined to explain and predict an outcome.
 permalink: /modeling/multiple-regression/model-structure/
 sidebar: false
+learning_resource: true
+translation_pair: mr-model-structure
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Model Structure</h1>
+    <p><a href="/ar/modeling/multiple-regression/model-structure/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: بنية النموذج</a></p>
 
     <p class="lead">
       Multiple regression extends the simple regression model by allowing several predictors to influence an outcome simultaneously.
@@ -118,7 +121,23 @@ sidebar: false
     </div>
 
     <p>
-      This equation may appear more complex than simple regression, but the underlying logic is the same.
+      This equation gives the average outcome for given predictor values, so the predicted value ŷ comes from it once the coefficients have been estimated.
+    </p>
+
+    <p>
+      A single observation also contains a random error, written ε, which holds everything the predictors do not explain:
+    </p>
+
+    <div class="example-box">
+
+      <p>
+        y = β₀ + β₁x₁ + ... + βₖxₖ + ε
+      </p>
+
+    </div>
+
+    <p>
+      The equation may appear more complex than simple regression, but the underlying logic is the same.
     </p>
 
     <h2>What the Symbols Mean</h2>
@@ -266,7 +285,19 @@ sidebar: false
     </ul>
 
     <p>
-      The prediction combines contributions from both variables.
+      The prediction combines contributions from both variables:
+    </p>
+
+    <div class="example-box">
+
+      <p>
+        50,000 + 120 × 2,000 + 15,000 × 3 = 50,000 + 240,000 + 45,000 = 335,000
+      </p>
+
+    </div>
+
+    <p>
+      The predicted price is $335,000. If the home actually sells for $350,000, its residual is 350,000 − 335,000 = $15,000.
     </p>
 
     <p>
@@ -364,7 +395,7 @@ sidebar: false
     </div>
 
     <p>
-      Residuals continue to represent unexplained variation.
+      Residuals continue to represent unexplained variation. A residual is computed from the fitted model. The error ε belongs to the true model and is never observed.
     </p>
 
     <h2>Least Squares Still Fits the Model</h2>

@@ -4,6 +4,8 @@ title: Coefficients
 description: Learn how to interpret coefficients in multiple regression and understand what regression estimates reveal about relationships among variables.
 permalink: /modeling/multiple-regression/coefficients/
 sidebar: false
+learning_resource: true
+translation_pair: mr-coefficients
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Coefficients</h1>
+    <p><a href="/ar/modeling/multiple-regression/coefficients/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: المعاملات</a></p>
 
     <p class="lead">
       Regression coefficients are the primary outputs of a multiple regression model.
@@ -318,7 +321,7 @@ sidebar: false
       <strong>Key insight:</strong>
 
       <p>
-        A coefficient describes a predictor's unique contribution after the model accounts for the other included predictors.
+        A coefficient compares cases that differ by one unit in this predictor and have the same values of the other included predictors. Change that set of predictors and the coefficient answers a different question.
       </p>
 
     </div>
@@ -351,6 +354,10 @@ sidebar: false
       Different measurement scales make direct comparisons difficult.
     </p>
 
+    <p>
+      Even one predictor can give two very different numbers. A slope of 2,500 dollars per year of education is the same relationship as 2,500 / 12 = 208.33 dollars per month of education. The smaller number does not mean a weaker effect.
+    </p>
+
     <h2>Estimated vs True Coefficients</h2>
 
     <p>
@@ -377,6 +384,10 @@ sidebar: false
 
     <p>
       Changing a coefficient changes the model's predictions.
+    </p>
+
+    <p>
+      The split into contributions is not unique when predictors are related. The coefficients do not divide R² into separate shares.
     </p>
 
     <h2>Coefficients and Statistical Inference</h2>
