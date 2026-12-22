@@ -100,8 +100,9 @@ class Browser96(unittest.TestCase):
             # An English page without a pair keeps the old behaviour.
             # (Variance gained an Arabic pair in Batch #112, Range in Batch #113,
             # Model Comparison in Batch #114, Weighted Mean in Batch #115 and Diagnostics
-            # Residuals in Batch #118, so use Cook's Distance, which is still English-only.)
-            self.visit("/modeling/diagnostics/cooks-distance/")
+            # Residuals in Batch #118 and Cook's Distance in Batch #119, so use Diagnostic
+            # Workflow, which is still English-only.)
+            self.visit("/modeling/diagnostics/diagnostic-workflow/")
             expect(self.page.locator('[role="group"][aria-label="Language selection"]').locator("a")).to_have_count(1)
 
     def test_arabic_toc_and_search_messages(self):

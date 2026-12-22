@@ -30,7 +30,7 @@ translation_pair: residual-plots
 <li>القيم الشاذة؛</li>
 <li>سوء توصيف النموذج.</li>
 </ul>
-<p>لكنها لا تكشف المشاهدات المؤثرة كشفًا موثوقًا؛ فالنقطة ذات قيم المتنبئات غير المعتادة قد تجذب الخط نحوها فتصبح بقيتها عادية. ولهذا الغرض تُستعمل مقاييس الرفع <a href="/modeling/diagnostics/leverage/" hreflang="en" lang="en" dir="ltr">Leverage (English)</a> ومسافة كوك <a href="/modeling/diagnostics/cooks-distance/" hreflang="en" lang="en" dir="ltr">Cook's Distance (English)</a>.</p>
+<p>لكنها لا تكشف المشاهدات المؤثرة كشفًا موثوقًا؛ فالنقطة ذات قيم المتنبئات غير المعتادة قد تجذب الخط نحوها فتصبح بقيتها عادية. ولهذا الغرض تُستعمل مقاييس <a href="/ar/modeling/diagnostics/leverage/">الرفع</a> و<a href="/ar/modeling/diagnostics/cooks-distance/">مسافة كوك</a>.</p>
 <p>ولهذه الأسباب تُعدّ مخططات البواقي جزءًا ثابتًا من تشخيص الانحدار.</p>
 
 <h2>3. مخطط البواقي الأكثر شيوعًا</h2>

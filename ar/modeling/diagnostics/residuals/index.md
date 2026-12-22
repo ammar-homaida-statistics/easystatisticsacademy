@@ -121,7 +121,7 @@ e = y - \hat{y}
 \operatorname{Var}(e_i)=\sigma^2(1-h_{ii})
 \]
 </div>
-<p>حيث \(h_{ii}\) هو <strong>الرفع</strong> (leverage) للمشاهدة i. فالنقطة ذات قيم المتنبئات غير المعتادة تجذب الخط الملائَم نحوها، فتميل بقيتها الخام إلى الصغر. والقسمة على \(s\sqrt{1-h_{ii}}\)، حيث s هو الانحراف المعياري للبواقي، تضع البواقي كلها على أساس واحد. ويشرح ذلك درسا <a href="/modeling/diagnostics/leverage/" hreflang="en" lang="en" dir="ltr">Leverage (English)</a> و<a href="/modeling/diagnostics/outliers/" hreflang="en" lang="en" dir="ltr">Outliers (English)</a>.</p>
+<p>حيث \(h_{ii}\) هو <strong>الرفع</strong> (leverage) للمشاهدة i. فالنقطة ذات قيم المتنبئات غير المعتادة تجذب الخط الملائَم نحوها، فتميل بقيتها الخام إلى الصغر. والقسمة على \(s\sqrt{1-h_{ii}}\)، حيث s هو الانحراف المعياري للبواقي، تضع البواقي كلها على أساس واحد. ويشرح ذلك درسا <a href="/ar/modeling/diagnostics/leverage/">الرفع</a> و<a href="/ar/modeling/diagnostics/outliers/">القيم الشاذة</a>.</p>
 
 <h2>15. البواقي والقيم الشاذة</h2>
 <p>قد تكون المشاهدات ذات البواقي الكبيرة جدًا قيمًا شاذة. وهي تستحق الانتباه لأنها قد تؤثر في الاستنتاجات وتدل على مواطن ضعف في النموذج.</p>

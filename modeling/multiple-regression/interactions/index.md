@@ -4,6 +4,7 @@ title: Interactions
 description: Learn how interaction effects allow the relationship between a predictor and an outcome to depend on another predictor.
 permalink: /modeling/multiple-regression/interactions/
 sidebar: false
+math: true
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -42,7 +43,7 @@ sidebar: false
     <h1>Interactions</h1>
 
     <p class="lead">
-      Standard regression models assume that the effect of a predictor is constant across all observations.
+      A regression model without interaction terms assumes that the effect of a predictor is the same at every value of the other predictors.
     </p>
 
     <p class="lead">
@@ -100,15 +101,15 @@ sidebar: false
     <h2>Main Effects vs Interaction Effects</h2>
 
     <p>
-      Before introducing interactions, regression models contain only main effects.
+      A model without interactions contains only main effects. Each coefficient is then one slope that applies at every value of the other predictors.
     </p>
 
     <p>
-      A main effect describes the average relationship between a predictor and the outcome.
+      Once the product X₁X₂ is in the model, the coefficient of X₁ changes its meaning. It becomes the slope of X₁ when X₂ = 0. It is not an average effect.
     </p>
 
     <p>
-      An interaction effect describes how that relationship changes across different situations.
+      The interaction coefficient describes how that slope changes as X₂ changes.
     </p>
 
     <div class="table-wrap">
@@ -117,21 +118,26 @@ sidebar: false
 
         <thead>
           <tr>
-            <th>Effect Type</th>
-            <th>Meaning</th>
+            <th>Coefficient</th>
+            <th>Meaning when X₁X₂ is in the model</th>
           </tr>
         </thead>
 
         <tbody>
 
           <tr>
-            <td>Main Effect</td>
-            <td>Average predictor-outcome relationship</td>
+            <td>β₁ (X₁)</td>
+            <td>Slope of X₁ when X₂ = 0</td>
           </tr>
 
           <tr>
-            <td>Interaction Effect</td>
-            <td>Change in that relationship across conditions</td>
+            <td>β₂ (X₂)</td>
+            <td>Slope of X₂ when X₁ = 0</td>
+          </tr>
+
+          <tr>
+            <td>β₃ (X₁X₂)</td>
+            <td>Change in the slope of X₁ for each one-unit increase in X₂</td>
           </tr>
 
         </tbody>
@@ -196,13 +202,17 @@ sidebar: false
     <div class="example-box">
 
       <p>
-        y = β₀ + β₁X₁ + β₂X₂ + β₃(X₁X₂)
+        Y = β₀ + β₁X₁ + β₂X₂ + β₃(X₁X₂) + ε
       </p>
     </div>
 
     <p>
-      The coefficient β₃ represents the interaction effect.
+      The coefficient β₃ represents the interaction effect. Collecting the terms that contain X₁ gives its slope at a chosen value of X₂:
     </p>
+
+    \[
+\text{slope of } X_1 = \beta_1 + \beta_3 X_2
+\]
 
     <h2>Interpreting the Interaction Coefficient</h2>
 
@@ -211,11 +221,11 @@ sidebar: false
     </p>
 
     <p>
-      Unlike ordinary coefficients, interaction coefficients do not usually have a simple stand-alone interpretation.
+      It is a difference between slopes: when X₂ rises by one unit, the slope of X₁ changes by β₃. The relation is symmetric, so β₃ is also the change in the slope of X₂ for each unit of X₁.
     </p>
 
     <p>
-      Instead, they modify the interpretation of the main effects.
+      Read β₁, β₂ and β₃ together. β₁ alone answers a question about X₂ = 0, which may lie outside the data.
     </p>
 
     <div class="concept-box">
@@ -227,6 +237,77 @@ sidebar: false
       </p>
 
     </div>
+
+    <h2>A Worked Example</h2>
+
+    <p>
+      Suppose the fitted model for an exam score uses study hours H and attendance A, in percent:
+    </p>
+
+    <div class="example-box">
+
+      <p>
+        Predicted score = 40 + 2H + 0.1A + 0.03(H × A)
+      </p>
+    </div>
+
+    <p>
+      The slope of study hours is 2 + 0.03A, so it depends on attendance:
+    </p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Slope of study hours at three attendance rates">
+      <table style="display:table;min-width:0;white-space:normal">
+        <caption>Expected points per extra study hour</caption>
+        <thead><tr><th scope="col">A</th><th scope="col">Calculation</th><th scope="col">Slope</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0%</th><td>2 + 0.03 × 0</td><td>2.0</td></tr>
+          <tr><th scope="row">50%</th><td>2 + 0.03 × 50</td><td>3.5</td></tr>
+          <tr><th scope="row">90%</th><td>2 + 0.03 × 90</td><td>4.7</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      The coefficient 2 describes a student who never attends. If nobody in the data has attendance near 0%, it describes nobody.
+    </p>
+
+    <h2>Centering Makes the Coefficients Easier to Read</h2>
+
+    <p>
+      Measure attendance from a typical value, for example C = A − 80. The same model becomes:
+    </p>
+
+    <div class="example-box">
+
+      <p>
+        Predicted score = 48 + 4.4H + 0.1C + 0.03(H × C)
+      </p>
+    </div>
+
+    <p>
+      The coefficient of H is now 4.4, the slope at 80% attendance. The interaction coefficient is still 0.03, and every predicted score is unchanged. Centering changes which question β₁ answers. It does not change the model.
+    </p>
+
+    <p>
+      For the same reason, the p-value of β₁ depends on where X₂ is centered. The p-value of β₃ does not. A large p-value for β₁ is therefore not a reason to drop X₁ while X₁X₂ stays in the model.
+    </p>
+
+    <h2>Uncertainty of a Slope</h2>
+
+    <p>
+      The slope at X₂ = x₂ is estimated by b₁ + b₃x₂. Its variance involves both estimates and their covariance:
+    </p>
+
+    <div class="example-box">
+
+      <p>
+        Var(b₁ + b₃x₂) = Var(b₁) + x₂² Var(b₃) + 2x₂ Cov(b₁, b₃)
+      </p>
+    </div>
+
+    <p>
+      The square root of the estimated variance is the standard error. Report the slope with a confidence interval at a few meaningful values of X₂, not only the p-value of β₃.
+    </p>
 
     <h2>Graphical Interpretation</h2>
 
@@ -259,7 +340,7 @@ sidebar: false
     </ul>
 
     <p>
-      Nonparallel lines are often evidence of interaction effects.
+      Lines fitted to a sample are almost never exactly parallel, even without an interaction. The confidence interval for β₃ shows whether the difference in slopes is larger than sampling variation would explain.
     </p>
 
     <h2>Interactions with Dummy Variables</h2>
@@ -390,7 +471,7 @@ sidebar: false
     </p>
 
     <p>
-      Instead of assuming predictors operate independently, interactions allow predictors to influence one another's effects.
+      An interaction does not mean that the predictors are correlated with each other. Correlated predictors may have no interaction, and uncorrelated predictors may have a strong one.
     </p>
 
     <p>
@@ -471,7 +552,11 @@ sidebar: false
 
         <li>Interactions occur when one predictor's effect depends on another predictor</li>
 
-        <li>Main effects describe average relationships, while interactions describe changing relationships</li>
+        <li>With X₁X₂ in the model, β₁ is the slope of X₁ when X₂ = 0, not an average effect</li>
+
+        <li>The slope of X₁ at a given X₂ is β₁ + β₃X₂</li>
+
+        <li>Centering changes β₁ but not β₃ or the predictions</li>
 
         <li>Interaction terms are created by multiplying predictors together</li>
 

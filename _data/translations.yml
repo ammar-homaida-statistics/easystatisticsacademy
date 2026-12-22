@@ -407,6 +407,18 @@
 - id: diagnosing-heteroscedasticity
   en: /modeling/diagnostics/heteroscedasticity/
   ar: /ar/modeling/diagnostics/heteroscedasticity/
+- id: diagnosing-outliers
+  en: /modeling/diagnostics/outliers/
+  ar: /ar/modeling/diagnostics/outliers/
+- id: leverage
+  en: /modeling/diagnostics/leverage/
+  ar: /ar/modeling/diagnostics/leverage/
+- id: influence
+  en: /modeling/diagnostics/influence/
+  ar: /ar/modeling/diagnostics/influence/
+- id: cooks-distance
+  en: /modeling/diagnostics/cooks-distance/
+  ar: /ar/modeling/diagnostics/cooks-distance/
 - id: shape-hub
   en: /descriptive/shape/
   ar: /ar/descriptive/shape/

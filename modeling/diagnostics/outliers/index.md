@@ -4,6 +4,8 @@ title: Outliers and Influential Observations
 description: Learn how to identify outliers in regression diagnostics, understand their effects on models, and distinguish unusual observations from influential ones.
 permalink: /modeling/diagnostics/outliers/
 sidebar: false
+learning_resource: true
+translation_pair: diagnosing-outliers
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Outliers and Influential Observations</h1>
+
+    <p><a href="/ar/modeling/diagnostics/outliers/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: القيم الشاذة والمشاهدات المؤثرة</a></p>
 
     <p class="lead">
       Some observations differ substantially from the rest of the dataset.

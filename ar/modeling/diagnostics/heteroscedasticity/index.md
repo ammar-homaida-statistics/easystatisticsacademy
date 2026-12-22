@@ -128,7 +128,7 @@ translation_pair: diagnosing-heteroscedasticity
 
 <h2>14. الأخطاء المعيارية الحصينة</h2>
 <p>من الحلول الشائعة استعمال أخطاء معيارية حصينة من عدم تجانس التباين. وهي تُبقي تقديرات المعاملات كما هي وتحسّن تقديرات عدم اليقين، وتُستعمل على نطاق واسع في البحوث التطبيقية.</p>
-<p>لميل الانحدار البسيط نكتب \(d_i=x_i-\bar x\) و\(S_{xx}=\sum d_i^2\)، ونرمز بـ \(e_i\) إلى البواقي وبـ \(h_i\) إلى قيم الرفع <a href="/modeling/diagnostics/leverage/" hreflang="en" lang="en" dir="ltr">Leverage (English)</a>. تستعمل الصيغة الكلاسيكية تباين خطأ واحدًا مشتركًا \(s^2\):</p>
+<p>لميل الانحدار البسيط نكتب \(d_i=x_i-\bar x\) و\(S_{xx}=\sum d_i^2\)، ونرمز بـ \(e_i\) إلى البواقي وبـ \(h_i\) إلى قيم <a href="/ar/modeling/diagnostics/leverage/">الرفع</a>. تستعمل الصيغة الكلاسيكية تباين خطأ واحدًا مشتركًا \(s^2\):</p>
 <div class="esa-math-ltr">
 \[
 \mathrm{SE_{classical}} = \sqrt{s^2/S_{xx}}
@@ -226,7 +226,7 @@ translation_pair: diagnosing-heteroscedasticity
 <div class="concept-box"><strong>الرسالة الأساسية:</strong><p>يحدث عدم تجانس التباين حين يتغير تشتت البواقي على امتداد مدى التنبؤات. وقد تبقى تقديرات المعاملات معقولة، لكن تقديرات عدم اليقين قد تصبح غير موثوقة، ولذلك يلزم التقييم التشخيصي.</p></div>
 
 <h2>19. ما التالي؟</h2>
-<p>ليس انتشار البواقي السمة الوحيدة التي تُفحص في التشخيص؛ فقد تكون لمشاهدات مفردة بواقٍ كبيرة على غير المعتاد أو تأثير مفرط في النموذج. ويتناول الدرس التالي، المتاح بالإنجليزية، القيم الشاذة والمشاهدات المؤثرة: <a href="/modeling/diagnostics/outliers/" hreflang="en" lang="en" dir="ltr">Outliers (English)</a>.</p>
+<p>ليس انتشار البواقي السمة الوحيدة التي تُفحص في التشخيص؛ فقد تكون لمشاهدات مفردة بواقٍ كبيرة على غير المعتاد أو تأثير مفرط في النموذج. ويتناول الدرس التالي <a href="/ar/modeling/diagnostics/outliers/">القيم الشاذة والمشاهدات المؤثرة</a>.</p>
 
 <div class="summary-box">
 <h2>خلاصات الدرس</h2>
@@ -244,6 +244,6 @@ translation_pair: diagnosing-heteroscedasticity
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/modeling/diagnostics/nonlinearity/">→ السابق: تشخيص اللاخطية</a>
-<a class="btn" href="/modeling/diagnostics/outliers/" hreflang="en" lang="en" dir="ltr">Next: Outliers (English) →</a>
+<a class="btn" href="/ar/modeling/diagnostics/outliers/">التالي: القيم الشاذة والمشاهدات المؤثرة ←</a>
 </div>
 </div></section>
