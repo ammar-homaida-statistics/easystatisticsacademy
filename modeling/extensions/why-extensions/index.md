@@ -4,6 +4,8 @@ title: Why Extensions?
 description: Learn why basic linear regression is not sufficient for every problem and how regression extensions allow analysts to model a wider variety of real-world situations.
 permalink: /modeling/extensions/why-extensions/
 sidebar: false
+learning_resource: true
+translation_pair: ext-why-extensions
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Why Extensions?</h1>
+    <p><a href="/ar/modeling/extensions/why-extensions/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: لماذا التوسيعات؟</a></p>
 
     <p class="lead">
       Linear regression is one of the most important statistical tools, but it cannot solve every modeling problem.
@@ -80,7 +83,7 @@ sidebar: false
     <h2>Why Linear Regression Is Not Always Enough</h2>
 
     <p>
-      Linear regression assumes that the outcome variable is continuous and that relationships can be represented using a linear model with normally distributed errors.
+      Standard linear regression assumes that the expected outcome is a linear function of the coefficients and that the errors are independent with constant variance. Exact tests and intervals in small samples also use normal errors.
     </p>
 
     <p>
@@ -115,7 +118,7 @@ sidebar: false
 
       <li>The number of accidents at an intersection</li>
 
-      <li>The probability of default on a loan</li>
+      <li>Whether a loan defaults</li>
 
     </ul>
 
@@ -206,15 +209,33 @@ sidebar: false
     </ul>
 
     <p>
-      Extensions allow analysts to model these more complex patterns.
+      Many curves do not need a new kind of model. Adding x² or using log(x) as a predictor is still linear regression, because the model stays linear in the coefficients:
     </p>
+
+    <div class="example-box">
+
+      <p>
+        y = β₀ + β₁x + β₂x² + ε
+      </p>
+    </div>
+
+    <p>
+      Extensions are needed when the curve is nonlinear in the coefficients themselves. An example is growth that levels off at an unknown maximum:
+    </p>
+
+    <div class="example-box">
+
+      <p>
+        y = β₀(1 − exp(−β₁x)) + ε
+      </p>
+    </div>
 
     <div class="concept-box">
 
       <strong>Key insight:</strong>
 
       <p>
-        Real-world relationships are often more complicated than a single straight line.
+        "Linear" refers to the coefficients, not to the shape of the curve.
       </p>
 
     </div>
@@ -372,7 +393,7 @@ sidebar: false
 
           <tr>
             <td>Nonlinear Models</td>
-            <td>Curved relationships</td>
+            <td>Curves nonlinear in the coefficients</td>
           </tr>
 
         </tbody>

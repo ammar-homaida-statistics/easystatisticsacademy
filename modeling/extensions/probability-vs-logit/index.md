@@ -4,6 +4,8 @@ title: Probability vs Logit
 description: Learn the difference between probabilities and logits, why logistic regression uses logits internally, and how the logit transformation makes binary outcome modeling possible.
 permalink: /modeling/extensions/probability-vs-logit/
 sidebar: false
+learning_resource: true
+translation_pair: ext-probability-vs-logit
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Probability vs Logit</h1>
+    <p><a href="/ar/modeling/extensions/probability-vs-logit/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الاحتمال مقابل اللوجيت</a></p>
 
     <p class="lead">
       Logistic regression predicts probabilities, but the model itself is built using something called the logit.
@@ -155,7 +158,7 @@ sidebar: false
     </p>
 
     <p>
-      Regression is performed on logits rather than directly on probabilities.
+      The model sets the logit of the probability equal to a linear combination of the predictors.
     </p>
 
     <h2>What Is a Logit?</h2>
@@ -176,7 +179,7 @@ sidebar: false
     </div>
 
     <p>
-      Logistic regression converts probabilities into logits, fits a linear model, and then converts results back into probabilities.
+      These steps describe the model, not a recipe for the data. We observe outcomes of 0 or 1, not probabilities, and the logit of 0 or 1 is infinite. So the software does not transform the outcomes and fit a line by least squares. It estimates the coefficients by maximum likelihood, as the previous lesson, <a href="/modeling/extensions/logistic-regression/">Logistic Regression</a>, shows.
     </p>
 
     <h2>Why Use Logits?</h2>
@@ -318,7 +321,7 @@ sidebar: false
     </div>
 
     <p>
-      Notice that probabilities near 0 and 1 correspond to increasingly extreme logit values.
+      Notice that probabilities near 0 and 1 correspond to increasingly extreme logit values. Probabilities of exactly 0 and 1 have no finite logit.
     </p>
 
     <h2>The Logistic Curve Connects Them</h2>
@@ -463,7 +466,7 @@ sidebar: false
       <strong>Core message:</strong>
 
       <p>
-        Probabilities describe chances between 0 and 1, while logits transform those probabilities onto an unrestricted scale. Logistic regression models logits because they can be analyzed using linear regression principles while still producing valid probabilities.
+        Probabilities describe chances between 0 and 1, while logits transform those probabilities onto an unrestricted scale. Logistic regression models logits because a linear combination of predictors can take any value on that scale while the probabilities stay valid.
       </p>
 
     </div>
@@ -495,6 +498,8 @@ sidebar: false
         <li>Directly modeling probabilities creates challenges for regression</li>
 
         <li>Logits transform probabilities onto an unrestricted scale</li>
+
+        <li>The 0/1 outcomes are not converted into logits; the coefficients are estimated by maximum likelihood</li>
 
         <li>Logistic regression is linear in the logit, not in the probability</li>
 

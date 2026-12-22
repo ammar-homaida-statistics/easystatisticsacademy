@@ -149,7 +149,7 @@ translation_pair: slr-intercept
 <h2>17. ما التالي؟</h2>
 <p>حتى أفضل خطوط الانحدار ملاءمةً نادرًا ما يتنبأ بكل مشاهدة تنبؤًا تامًا.</p>
 <p>وتحتوي الفروق بين القيم المشاهدة والقيم المتنبأ بها على معلومات مهمة عن أداء النموذج.</p>
-<p>ويقدّم الدرس التالي، المتاح بالإنجليزية، البواقي، ويشرح كيف تقيس أخطاء التنبؤ في نماذج الانحدار.</p>
+<p>ويقدّم الدرس التالي البواقي، ويشرح كيف تقيس أخطاء التنبؤ في نماذج الانحدار.</p>
 
 <div class="summary-box">
 <h2>خلاصات الدرس</h2>
@@ -167,6 +167,6 @@ translation_pair: slr-intercept
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/modeling/simple-linear-regression/slope/">→ السابق: الميل</a>
-<a class="btn" href="/modeling/simple-linear-regression/residuals/" hreflang="en" lang="en" dir="ltr">Next: Residuals (English) →</a>
+<a class="btn" href="/ar/modeling/simple-linear-regression/residuals/">التالي: البواقي ←</a>
 </div>
 </div></section>

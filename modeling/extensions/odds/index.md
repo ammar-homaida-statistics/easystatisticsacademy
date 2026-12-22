@@ -4,6 +4,8 @@ title: Odds
 description: Learn what odds are, how they differ from probabilities, and why odds play a central role in logistic regression and odds ratio interpretation.
 permalink: /modeling/extensions/odds/
 sidebar: false
+learning_resource: true
+translation_pair: ext-odds
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Odds</h1>
+    <p><a href="/ar/modeling/extensions/odds/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الأرجحية</a></p>
 
     <p class="lead">
       Logistic regression is built around probabilities, odds, and logits.
@@ -329,7 +332,11 @@ sidebar: false
     </ul>
 
     <p>
-      Statistical odds follow the same basic logic as many everyday uses of the term.
+      Betting odds need care, because they are usually quoted against the event. A bookmaker's 3 to 1 means three parts against and one part for, so the implied probability is 1 / (1 + 3) = 25%. Statistical odds of 3 are in favor of the event and mean a probability of 75%.
+    </p>
+
+    <p>
+      Bookmakers also build in a margin: the implied probabilities of all outcomes of a race add up to more than 100%. They are prices, not pure estimates of probability.
     </p>
 
     <h2>From Odds to Logits</h2>

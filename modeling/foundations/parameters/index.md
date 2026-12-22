@@ -258,9 +258,9 @@ sidebar: false
 
     <ul class="bullets">
 
-      <li>A larger slope implies a stronger relationship</li>
+      <li>A slope further from 0 implies a larger expected change in the outcome per unit of the predictor</li>
 
-      <li>A smaller slope implies a weaker relationship</li>
+      <li>A slope of 0 implies that the expected outcome does not change with the predictor</li>
 
       <li>A positive slope implies an increasing relationship</li>
 
@@ -271,6 +271,8 @@ sidebar: false
     <p>
       Parameters determine the shape and behavior of models.
     </p>
+
+    <p>The size of a slope does not measure how strong a relationship is, because it depends on the units. A slope of 6 points per hour is the same line as 0.1 points per minute. Strength concerns how closely the outcomes follow the line, which <a href="/modeling/simple-linear-regression/correlation-vs-regression/">correlation</a> describes.</p>
 
     <h2>Unknown but Fixed</h2>
 

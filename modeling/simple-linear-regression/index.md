@@ -4,6 +4,8 @@ title: Block 2 — Simple Linear Regression
 description: "Learn simple linear regression from first principles: regression equations, slope, intercept, residuals, least squares, prediction, and explained variation."
 permalink: /modeling/simple-linear-regression/
 sidebar: false
+learning_resource: true
+translation_pair: simple-linear-regression-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -41,6 +43,7 @@ sidebar: false
       </div>
 
       <h1>Block 2 — Simple Linear Regression</h1>
+    <p><a href="/ar/modeling/simple-linear-regression/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الانحدار الخطي البسيط</a></p>
 
       <p class="lead">
         Simple linear regression is the first complete statistical model.

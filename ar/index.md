@@ -60,10 +60,15 @@ lang: ar
 <p><a href="/ar/inference/interpretation-reporting/reporting-results-clear-language/">الإبلاغ عن النتائج بلغة واضحة — درس عربي</a></p>
 <p><a href="/ar/inference/interpretation-reporting/tables-figures-and-visual-communication/">الجداول والأشكال والتواصل البصري — درس عربي</a></p>
 <p><a href="/ar/inference/interpretation-reporting/reproducibility-and-analysis-checklist/">قابلية إعادة الإنتاج وقائمة التحقق من التحليل — درس عربي</a></p>
+<p><a href="/ar/modeling/simple-linear-regression/">وحدة الانحدار الخطي البسيط — صفحة الوحدة بتسعة دروس عربية</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/what-is-regression/">ما الانحدار؟ — درس عربي يفتتح الانحدار الخطي البسيط</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/regression-equation/">معادلة الانحدار الخطي البسيط — درس عربي في مكوناتها ومعانيها</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/slope/">ميل الانحدار — درس عربي في التفسير والوحدات</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/intercept/">الحد الثابت في الانحدار — درس عربي في معناه ومتى يُفسَّر</a></p>
+<p><a href="/ar/modeling/simple-linear-regression/residuals/">البواقي في الانحدار الخطي البسيط — درس عربي ومختبر تفاعلي</a></p>
+<p><a href="/ar/modeling/simple-linear-regression/least-squares/">المربعات الصغرى — درس عربي ومستكشف تفاعلي لخط الانحدار</a></p>
+<p><a href="/ar/modeling/simple-linear-regression/r-squared/">معامل التحديد في الانحدار الخطي البسيط — درس عربي ومستكشف تفاعلي لأثر المدى</a></p>
+<p><a href="/ar/modeling/simple-linear-regression/correlation-vs-regression/">الارتباط مقابل الانحدار — درس عربي مع مثال محسوب</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/prediction/">التنبؤ بالانحدار — درس عربي ومستكشف تفاعلي لفترتي الثقة والتنبؤ</a></p>
 <p><a href="/ar/modeling/multiple-regression/">وحدة الانحدار المتعدد — صفحة الوحدة بتسعة دروس عربية</a></p>
 <p><a href="/ar/modeling/multiple-regression/why-multiple/">لماذا الانحدار المتعدد؟ — درس عربي يفتتح الانحدار المتعدد</a></p>
@@ -103,6 +108,10 @@ lang: ar
 <p><a href="/ar/modeling/model-fit-comparison/model-comparison/">مقارنة النماذج — درس عربي في الموازنة بين الملاءمة والتعقيد وقابلية التفسير</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/aic-bic/">معيارا AIC وBIC — درس عربي في الموازنة بين الملاءمة والتعقيد</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/model-selection-thinking/">التفكير في اختيار النموذج — درس عربي ختامي لوحدة ملاءمة النماذج</a></p>
+<p><a href="/ar/modeling/extensions/why-extensions/">لماذا توسيعات الانحدار؟ — درس عربي يفتتح وحدة التوسيعات</a></p>
+<p><a href="/ar/modeling/extensions/logistic-regression/">الانحدار اللوجستي — درس عربي ومستكشفان تفاعليان للمنحنى وللإمكان الأعظم</a></p>
+<p><a href="/ar/modeling/extensions/probability-vs-logit/">الاحتمال مقابل اللوجيت — درس عربي في مقياس اللوجيت</a></p>
+<p><a href="/ar/modeling/extensions/odds/">الأرجحية — درس عربي في حسابها ومعناها</a></p>
 <p><a href="/ar/descriptive/spread/">الوحدة 5 — مقاييس التشتت: صفحة الوحدة العربية ودروسها بالترتيب</a></p>
 <p><a href="/ar/descriptive/spread/interquartile-range/">المدى الربيعي (IQR) — درس عربي في مقاومة القيم المتطرفة</a></p>
 <p><a href="/ar/descriptive/spread/variance/">التباين — درس عربي مع مثال محسوب خطوة بخطوة</a></p>

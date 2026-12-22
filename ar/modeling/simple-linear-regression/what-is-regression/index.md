@@ -192,7 +192,7 @@ translation_pair: slr-what-is-regression
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/modeling/simple-linear-regression/" hreflang="en" lang="en" dir="ltr">← Previous: Simple Linear Regression unit (English)</a>
+<a class="btn btn-outline" href="/ar/modeling/simple-linear-regression/">→ السابق: وحدة الانحدار الخطي البسيط</a>
 <a class="btn" href="/ar/modeling/simple-linear-regression/regression-equation/">التالي: معادلة الانحدار ←</a>
 </div>
 </div></section>
