@@ -388,6 +388,18 @@ sidebar: false
       Standardized residuals are especially useful for identifying unusual observations.
     </p>
 
+    <p>
+      Scale is not the only reason. Even when every error has the same variance \(\sigma^2\), the residuals do not:
+    </p>
+
+    \[
+\operatorname{Var}(e_i)=\sigma^2(1-h_{ii})
+\]
+
+    <p>
+      Here \(h_{ii}\) is the <a href="/modeling/diagnostics/leverage/">leverage</a> of observation i. A point with unusual predictor values pulls the fitted line toward itself, so its raw residual tends to be small. Dividing by \(s\sqrt{1-h_{ii}}\), where s is the residual standard deviation, puts all residuals on the same footing. The <a href="/modeling/diagnostics/outliers/">Outliers</a> lesson shows why this matters.
+    </p>
+
     <h2>Residuals and Outliers</h2>
 
     <p>

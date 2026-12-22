@@ -377,6 +377,18 @@
 - id: normal-distribution-concept
   en: /descriptive/shape/normal-distribution-concept/
   ar: /ar/descriptive/shape/normal-distribution-concept/
+- id: empirical-rule
+  en: /descriptive/shape/empirical-rule/
+  ar: /ar/descriptive/shape/empirical-rule/
+- id: z-scores
+  en: /descriptive/shape/z-scores/
+  ar: /ar/descriptive/shape/z-scores/
+- id: standardization-when-and-when-not
+  en: /descriptive/shape/standardization-when-and-when-not/
+  ar: /ar/descriptive/shape/standardization-when-and-when-not/
+- id: shape-in-reporting
+  en: /descriptive/shape/shape-in-reporting/
+  ar: /ar/descriptive/shape/shape-in-reporting/
 - id: center-hub
   en: /descriptive/center/
   ar: /ar/descriptive/center/

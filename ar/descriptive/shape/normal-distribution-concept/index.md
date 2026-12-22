@@ -51,7 +51,7 @@ f(x)=\frac{1}{\sigma\sqrt{2\pi}}\,e^{-(x-\mu)^2/(2\sigma^2)}
 Z=\frac{X-\mu}{\sigma}\ \sim\ N(0,\,1)
 \]
 </div>
-<p>وهذا هو <strong>التوزيع الطبيعي المعياري</strong>، ومتوسطه 0 وانحرافه المعياري 1. والقيمة Z هي الدرجة المعيارية لـ X. وبفضل هذا التحويل يكفي جدول واحد أو دالة برمجية واحدة لكل التوزيعات الطبيعية. ويطوّر درس <a href="/descriptive/shape/z-scores/" hreflang="en" lang="en" dir="ltr">Z-Scores (English)</a> هذه الفكرة.</p>
+<p>وهذا هو <strong>التوزيع الطبيعي المعياري</strong>، ومتوسطه 0 وانحرافه المعياري 1. والقيمة Z هي الدرجة المعيارية لـ X. وبفضل هذا التحويل يكفي جدول واحد أو دالة برمجية واحدة لكل التوزيعات الطبيعية. ويطوّر درس <a href="/ar/descriptive/shape/z-scores/">الدرجات المعيارية (Z)</a> هذه الفكرة.</p>
 
 <h2>5. لماذا التوزيع الطبيعي مهم إلى هذا الحد؟</h2>
 <ul class="bullets">
@@ -110,6 +110,6 @@ Z=\frac{X-\mu}{\sigma}\ \sim\ N(0,\,1)
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/descriptive/shape/tails-outliers-and-extremes/">→ السابق: الذيول والقيم الشاذة والقيم المتطرفة</a>
-<a class="btn" href="/descriptive/shape/empirical-rule/" hreflang="en" lang="en" dir="ltr">Next: Empirical Rule (English) →</a>
+<a class="btn" href="/ar/descriptive/shape/empirical-rule/">التالي: القاعدة التجريبية ←</a>
 </div>
 </div></section>

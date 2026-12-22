@@ -262,6 +262,66 @@ sidebar: false
       Large absolute standardized residuals may indicate potential outliers.
     </p>
 
+    <h2>Why Raw Residuals Can Hide an Outlier</h2>
+
+    <p>
+      An observation with unusual predictor values pulls the fitted line toward itself. With constant error variance \(\sigma^2\), its residual has variance \(\sigma^2(1-h_{ii})\), where \(h_{ii}\) is its <a href="/modeling/diagnostics/leverage/">leverage</a>. The higher the leverage, the smaller the raw residual tends to be, even for a genuine outlier.
+    </p>
+
+    <p>
+      Two rescaled residuals correct for this. They differ in the estimate of the error standard deviation:
+    </p>
+
+    <ul class="bullets">
+
+      <li><strong>Internally studentized</strong> (R: <code>rstandard()</code>) uses s from the fit to all observations.</li>
+
+      <li><strong>Externally studentized</strong> (R: <code>rstudent()</code>) uses \(s_{(i)}\) from the fit without observation i, so an outlier cannot inflate its own yardstick.</li>
+
+    </ul>
+
+    \[
+r_i=\frac{e_i}{s\sqrt{1-h_{ii}}}
+\]
+
+    \[
+t_i=\frac{e_i}{s_{(i)}\sqrt{1-h_{ii}}}
+\]
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Eight observations">
+      <table>
+        <caption>Eight observations; the last one has an unusual x and breaks the trend</caption>
+        <tbody>
+          <tr><th scope="row">x</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>15</td></tr>
+          <tr><th scope="row">y</th><td>2.1</td><td>3.9</td><td>6.2</td><td>7.8</td><td>10.1</td><td>12.0</td><td>13.9</td><td>12.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      The first seven points lie almost exactly on y = 2x; the eighth, at x = 15, does not. The line fitted to all eight points is ŷ = 4.726 + 0.702x, and it leaves these residuals:
+    </p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Three residuals for three observations">
+      <table>
+        <caption>Raw and studentized residuals of three of the eight observations</caption>
+        <thead><tr><th scope="col">x</th><th scope="col">Raw residual</th><th scope="col">Leverage</th><th scope="col">Internally studentized</th><th scope="col">Externally studentized</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1</th><td>−3.33</td><td>0.268</td><td>−1.25</td><td>−1.33</td></tr>
+          <tr><th scope="row">7</th><td>4.26</td><td>0.145</td><td>1.48</td><td>1.70</td></tr>
+          <tr><th scope="row">15</th><td>−3.26</td><td>0.817</td><td>−2.45</td><td>−51.10</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      By raw residual, the outlier ranks only third. The externally studentized residual exposes it at once.
+    </p>
+
+    <p>
+      If the model is correct with independent normal errors, \(t_i\) follows a t distribution with n − p − 1 degrees of freedom, where p is the number of coefficients. That applies to an observation chosen in advance. When you scan all n observations for the largest \(|t_i|\), adjust for multiple testing, for example with a Bonferroni correction.
+    </p>
+
     <h2>Visual Diagnostics</h2>
 
     <p>

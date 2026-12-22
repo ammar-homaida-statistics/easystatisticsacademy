@@ -4,6 +4,8 @@ title: "Standardization: When and When Not"
 description: Learn when standardization and z-scores are useful, when they can be misleading, and how to decide whether standardization is appropriate.
 permalink: /descriptive/shape/standardization-when-and-when-not/
 sidebar: false
+learning_resource: true
+translation_pair: standardization-when-and-when-not
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Standard<wbr>ization: When and When Not</h1>
+
+    <p><a href="/ar/descriptive/shape/standardization-when-and-when-not/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: التوحيد المعياري: متى نستعمله ومتى لا؟</a></p>
 
     <p class="lead">
       Z-scores allow observations to be compared on a common scale.
@@ -210,7 +214,7 @@ sidebar: false
     </p>
 
     <p>
-      Standardization changes only the scale.
+      Standardization changes the location and the scale: the mean becomes 0 and the standard deviation becomes 1. Because it is a linear transformation with a positive multiplier, it does not change the shape.
     </p>
 
     <p>

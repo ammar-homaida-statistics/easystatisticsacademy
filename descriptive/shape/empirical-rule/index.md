@@ -4,6 +4,8 @@ title: Empirical Rule
 description: Learn the Empirical Rule, the 68-95-99.7 rule for bell-shaped distributions, and how it helps interpret standard deviations and probabilities.
 permalink: /descriptive/shape/empirical-rule/
 sidebar: false
+learning_resource: true
+translation_pair: empirical-rule
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Empirical Rule</h1>
+
+    <p><a href="/ar/descriptive/shape/empirical-rule/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: القاعدة التجريبية</a></p>
 
     <p class="lead">
       Some distributions are approximately symmetric and bell-shaped.
@@ -533,7 +537,7 @@ sidebar: false
 
       <ul class="bullets">
 
-        <li>The Empirical Rule applies to many bell-shaped distributions</li>
+        <li>The Empirical Rule applies to data that are approximately normal</li>
 
         <li>Approximately 68% of observations fall within 1 standard deviation of the mean</li>
 
@@ -541,7 +545,7 @@ sidebar: false
 
         <li>Approximately 99.7% fall within 3 standard deviations</li>
 
-        <li>Values beyond 3 standard deviations are extremely unusual</li>
+        <li>In approximately normal data, values beyond 3 standard deviations are extremely unusual</li>
 
         <li>The rule helps interpret standard deviation and identify unusual observations</li>
 

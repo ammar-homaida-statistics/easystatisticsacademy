@@ -4,6 +4,8 @@ title: Shape in Reporting
 description: Learn how to describe distribution shape clearly, communicate important patterns, and incorporate shape into professional statistical reporting.
 permalink: /descriptive/shape/shape-in-reporting/
 sidebar: false
+learning_resource: true
+translation_pair: shape-in-reporting
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Shape in Reporting</h1>
+
+    <p><a href="/ar/descriptive/shape/shape-in-reporting/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: عرض شكل التوزيع في التقارير</a></p>
 
     <p class="lead">
       Understanding shape is important,
