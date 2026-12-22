@@ -4,6 +4,8 @@ title: Normality
 description: Learn what the normality assumption in regression applies to, when it matters, and how to check it with residuals and an interactive Q–Q plot.
 permalink: /modeling/assumptions/normality/
 sidebar: false
+learning_resource: true
+translation_pair: assumption-normality
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -42,6 +44,7 @@ sidebar: false
     <h1>Normality</h1>
 
     {% include lab-noscript.html %}
+    <p><a href="/ar/modeling/assumptions/normality/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الطبيعية</a></p>
 
     <p class="lead">
       One of the most frequently misunderstood regression assumptions concerns normality.

@@ -4,6 +4,8 @@ title: Block 5 — Diagnostics
 description: Learn how to evaluate regression models using residuals, diagnostic plots, leverage, influence measures, and practical model-checking workflows.
 permalink: /modeling/diagnostics/
 sidebar: false
+learning_resource: true
+translation_pair: diagnostics-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -43,6 +45,7 @@ sidebar: false
       </div>
 
       <h1>Block 5 — Diagnostics</h1>
+      <p><a href="/ar/modeling/diagnostics/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية من هذه الوحدة: تشخيص نماذج الانحدار</a></p>
 
       <p class="lead">
         Building a model is only the beginning.
@@ -450,7 +453,7 @@ sidebar: false
 
       <div class="table-wrap">
 
-        <table>
+        <table style="display:table;min-width:0;white-space:normal">
 
           <thead>
             <tr>

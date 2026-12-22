@@ -135,6 +135,8 @@ jobs:
         run: python -m unittest discover -s .github/scripts -p 'test_batch118_math.py' -v
       - name: Verify Batch #119 ridge explorer, masking and interaction numbers, assumption wording and Arabic Diagnostics lessons
         run: python -m unittest discover -s .github/scripts -p 'test_batch119_math.py' -v
+      - name: Verify Batch #120 adjustment and prediction interval explorers, odds ratio numbers, Linearity wording and Arabic lessons
+        run: python -m unittest discover -s .github/scripts -p 'test_batch120_math.py' -v
       - name: Verify homepage Courses and Code Lab showcase links, counts and markup
         run: python -m unittest discover -s .github/scripts -p 'test_home_showcase.py' -v
       - name: Inventory mathematical placeholders and reject new damage
@@ -240,6 +242,8 @@ jobs:
         run: python .github/scripts/test_batch118_browser.py --site _site
       - name: Check Batch #119 ridge explorer, corrected lessons and Arabic Diagnostics lessons at 320/375 px
         run: python .github/scripts/test_batch119_browser.py --site _site
+      - name: Check Batch #120 explorers, corrected lessons, Arabic Assumptions lessons and Arabic Diagnostics hub at 320/375 px
+        run: python .github/scripts/test_batch120_browser.py --site _site
       - name: Check homepage Courses and Code Lab tabs, keyboard, no-JS fallback and widths
         run: python .github/scripts/test_home_showcase_browser.py --site _site
       - name: Check generated search, CSS assets, and browser behavior (all tests, 4 parallel shards)

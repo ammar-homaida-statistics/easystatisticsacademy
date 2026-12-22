@@ -4,6 +4,8 @@ title: Diagnostic Workflow
 description: Learn a systematic workflow for evaluating regression models using residual analysis, assumption checks, influence diagnostics, and model refinement.
 permalink: /modeling/diagnostics/diagnostic-workflow/
 sidebar: false
+learning_resource: true
+translation_pair: diagnostic-workflow
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Diagnostic Workflow</h1>
+    <p><a href="/ar/modeling/diagnostics/diagnostic-workflow/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: سير العمل التشخيصي</a></p>
 
     <p class="lead">
       Individual diagnostic tools are useful, but effective model evaluation requires a systematic process.

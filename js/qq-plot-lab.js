@@ -140,7 +140,7 @@ function render(){
  const p=r.p<.0015?"0.001":r.p.toFixed(3);
  [r.outside+TX.of+r.n,r.r[0].toFixed(2).replace("-","−"),r.r[n-1].toFixed(2),r.corr.toFixed(4),p].forEach((v,i)=>{
   const tr=document.createElement("tr"),th=document.createElement("th"),td=document.createElement("td");
-  th.setAttribute("scope","row");th.textContent=TX.rows[i];td.textContent=v;tr.append(th,td);stats.appendChild(tr);
+  th.setAttribute("scope","row");th.textContent=TX.rows[i];td.textContent=v;if(AR){th.dir="rtl";if(i===0)td.dir="rtl";}tr.append(th,td);stats.appendChild(tr);
  });
  draw(r);
  svg.setAttribute("aria-label",TX.chart+": "+TX.shape[r.shape]+", n = "+r.n+", "+TX.rows[0]+": "+r.outside);
