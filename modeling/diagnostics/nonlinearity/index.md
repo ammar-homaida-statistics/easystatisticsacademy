@@ -367,7 +367,7 @@ sidebar: false
     </p>
 
     <p>
-      The model is still linear in its coefficients, so ordinary least squares applies unchanged. The effect of x is no longer one number, though: the slope at x is \(b_1+2b_2x\), so \(b_1\) alone is the slope only at x = 0.
+      The model is still linear in its coefficients, so ordinary least squares applies unchanged. The effect of x is no longer one number, though: the slope at x is b₁ + 2b₂x, so b₁ alone is the slope only at x = 0.
     </p>
 
     <h2>Transformations</h2>
