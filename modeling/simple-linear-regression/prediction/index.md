@@ -239,14 +239,14 @@ localStorage.setItem(KEY, JSON.stringify({
     </p>
 
     <p>
-      Residuals come from the same data that chose the line, so they are a little too optimistic as a guide to new cases. Let \(h_{ii}\) be the <a href="/modeling/diagnostics/leverage/">leverage</a> of observation i, and \(h_0\) the same quantity at a new value x₀. If the errors have variance σ²:
+      Residuals come from the same data that chose the line, so they are a little too optimistic as a guide to new cases. Let h<sub>ii</sub> be the <a href="/modeling/diagnostics/leverage/">leverage</a> of observation i, and h₀ the same quantity at a new value x₀. If the errors have variance σ²:
     </p>
 
     <ul class="bullets">
 
-      <li>A residual has variance \(\sigma^2(1-h_{ii})\), which is below σ²</li>
+      <li>A residual has variance σ²(1 − h<sub>ii</sub>), which is below σ²</li>
 
-      <li>A new prediction error has variance \(\sigma^2(1+h_0)\), which is above σ²</li>
+      <li>A new prediction error has variance σ²(1 + h₀), which is above σ²</li>
 
     </ul>
 

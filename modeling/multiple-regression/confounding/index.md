@@ -194,7 +194,7 @@ math: true
     <h2>How Large Is the Bias?</h2>
 
     <p>
-      Suppose the outcome depends on X with coefficient \(\beta_1\) and on Z with coefficient \(\beta_2\). If you leave Z out, the slope of X does not estimate \(\beta_1\). It estimates:
+      Suppose the outcome depends on X with coefficient β₁ and on Z with coefficient β₂. If you leave Z out, the slope of X does not estimate β₁. It estimates:
     </p>
 
     \[
