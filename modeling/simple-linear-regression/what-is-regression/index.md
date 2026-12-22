@@ -4,6 +4,8 @@ title: What Is Regression?
 description: Learn what regression is, why it is one of the most important statistical modeling techniques, and how it helps explain and predict outcomes.
 permalink: /modeling/simple-linear-regression/what-is-regression/
 sidebar: false
+learning_resource: true
+translation_pair: slr-what-is-regression
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -38,6 +40,7 @@ localStorage.setItem(KEY, JSON.stringify({
     </div>
 
     <h1>What Is Regression?</h1>
+    <p><a href="/ar/modeling/simple-linear-regression/what-is-regression/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: ما الانحدار؟</a></p>
 
     <p class="lead">
       Regression is one of the most widely used statistical modeling techniques for describing relationships between variables.

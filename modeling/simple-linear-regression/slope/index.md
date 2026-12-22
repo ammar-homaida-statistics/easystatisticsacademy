@@ -4,6 +4,8 @@ title: The Slope
 description: Learn how to interpret the slope in simple linear regression and why it is one of the most important quantities in a regression model.
 permalink: /modeling/simple-linear-regression/slope/
 sidebar: false
+learning_resource: true
+translation_pair: slr-slope
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -38,6 +40,7 @@ localStorage.setItem(KEY, JSON.stringify({
     </div>
 
     <h1>The Slope</h1>
+    <p><a href="/ar/modeling/simple-linear-regression/slope/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الميل</a></p>
 
     <p class="lead">
       The slope is often the most important parameter in a simple linear regression model.
@@ -73,9 +76,7 @@ localStorage.setItem(KEY, JSON.stringify({
 
     <h2>Why the Slope Matters</h2>
 
-    <p>
-      When people ask how strongly two variables are related, they are often asking about the slope.
-    </p>
+    <p>When people ask how much one variable changes with another, they are asking about the slope. How closely the points follow the line is a different question, answered by the correlation.</p>
 
     <p>
       The slope quantifies how much the outcome is expected to change when the predictor changes.
@@ -270,7 +271,7 @@ localStorage.setItem(KEY, JSON.stringify({
 
           <tr>
             <td>Magnitude</td>
-            <td>Strength of change per unit</td>
+            <td>Size of the change per unit</td>
           </tr>
 
         </tbody>

@@ -49,9 +49,7 @@ sidebar: false
       Link functions allow regression methods to work with outcomes that are not naturally suited to ordinary linear regression.
     </p>
 
-    <p class="lead">
-      They create the connection between the outcome and the linear predictor.
-    </p>
+    <p class="lead">They create the connection between the expected outcome and the linear predictor.</p>
 
     <div class="hero-actions">
 
@@ -89,7 +87,7 @@ sidebar: false
 
     <ul class="bullets">
 
-      <li>The outcome being modeled</li>
+      <li>The expected value of the outcome</li>
 
       <li>The regression equation</li>
 
@@ -103,9 +101,7 @@ sidebar: false
 
       <strong>Main idea:</strong>
 
-      <p>
-        A link function transforms an outcome into a form that can be modeled using a linear combination of predictors.
-      </p>
+      <p>A link function transforms the expected outcome, not the observations, so that it can be modeled with a linear combination of predictors.</p>
 
     </div>
 
@@ -133,9 +129,7 @@ sidebar: false
 
     </ul>
 
-    <p>
-      Link functions solve this problem by transforming outcomes onto a scale that is compatible with linear modeling.
-    </p>
+    <p>Link functions solve this problem by moving the expected outcome to a scale that has no such limits.</p>
 
     <h2>The General Structure</h2>
 
@@ -160,9 +154,25 @@ sidebar: false
     \]
 
 
-    <p>
-      The link function determines how the outcome is connected to that predictor.
-    </p>
+    <p>The link function determines how the expected outcome is connected to that predictor.</p>
+
+    <h2>Transforming the Mean Is Not Transforming the Data</h2>
+
+    <p>A log link models the logarithm of the mean. That differs from taking the logarithm of every observation and fitting an ordinary regression.</p>
+
+    <p>Take one group with two counts, 2 and 8:</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Log of the mean and mean of the logs for the counts 2 and 8">
+      <table style="display:table;min-width:0;white-space:normal">
+        <thead><tr><th scope="col">Step</th><th scope="col">Log link</th><th scope="col">Logged data</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Log scale</th><td>log(5) = 1.609</td><td>(0.693 + 2.079) / 2 = 1.386</td></tr>
+          <tr><th scope="row">Back to counts</th><td>5</td><td>4</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The log link returns the ordinary mean, 5. Logging the data returns the geometric mean, 4. Logging also fails as soon as a count is 0, because log(0) is not defined. A log link has no problem with zeros, since only the mean must be positive.</p>
 
     <h2>The Identity Link</h2>
 
@@ -176,14 +186,10 @@ sidebar: false
 
     <div class="example-box">
 
-      <p>
-        Outcome = Linear Predictor
-      </p>
+      <p>Expected Outcome = Linear Predictor</p>
     </div>
 
-    <p>
-      This works because continuous outcomes can take a wide range of values.
-    </p>
+    <p>This works when the mean of the outcome is not confined to a narrow range.</p>
 
     <h2>The Logit Link</h2>
 
@@ -219,17 +225,11 @@ sidebar: false
       Poisson regression commonly uses the log link.
     </p>
 
-    <p>
-      Count outcomes cannot be negative.
-    </p>
+    <p>Counts cannot be negative, so their mean must be positive.</p>
 
-    <p>
-      The logarithm transforms positive values onto a scale suitable for linear modeling.
-    </p>
+    <p>The logarithm maps positive means onto the whole number line.</p>
 
-    <p>
-      This guarantees nonnegative predicted counts.
-    </p>
+    <p>This guarantees positive predicted means.</p>
 
     <h2>Common Link Functions</h2>
 
@@ -325,15 +325,11 @@ sidebar: false
 
     </ul>
 
-    <p>
-      The link function simply modifies how outcomes connect to the regression equation.
-    </p>
+    <p>The link function simply modifies how the expected outcome connects to the regression equation.</p>
 
     <h2>Different Links, Different Interpretations</h2>
 
-    <p>
-      Because link functions transform outcomes, coefficient interpretation depends on the chosen link.
-    </p>
+    <p>Because link functions transform the expected outcome, coefficient interpretation depends on the chosen link.</p>
 
     <p>
       For example:
@@ -341,11 +337,11 @@ sidebar: false
 
     <ul class="bullets">
 
-      <li>Linear regression coefficients describe changes in the outcome</li>
+      <li>Linear regression coefficients describe changes in the expected outcome</li>
 
-      <li>Logistic regression coefficients describe changes in log-odds</li>
+      <li>Logistic regression coefficients describe changes in the log-odds of the outcome</li>
 
-      <li>Poisson regression coefficients describe changes in log-counts</li>
+      <li>Poisson regression coefficients describe changes in the logarithm of the expected count, so e<sup>β</sup> is a ratio of expected counts</li>
 
     </ul>
 
@@ -381,9 +377,7 @@ sidebar: false
 
       <strong>Important perspective:</strong>
 
-      <p>
-        Different regression models often look different on the surface, but many of their differences arise simply because they use different link functions.
-      </p>
+      <p>Different regression models often look different on the surface, but they differ mainly in two choices: the link function and the distribution of the outcome.</p>
 
     </div>
 
@@ -417,9 +411,7 @@ sidebar: false
       Link functions are the mechanism that allows generalized linear models to extend beyond ordinary regression.
     </p>
 
-    <p>
-      They transform outcomes into a scale that can be modeled linearly while respecting the natural constraints of the data.
-    </p>
+    <p>They move the expected outcome to a scale that can be modeled linearly while respecting the natural limits of the mean.</p>
 
     <p>
       Understanding link functions helps reveal the common structure underlying many different statistical models.
@@ -429,9 +421,7 @@ sidebar: false
 
       <strong>Core message:</strong>
 
-      <p>
-        A link function connects an outcome variable to a linear predictor. By transforming outcomes appropriately, link functions allow regression methods to handle probabilities, counts, and many other types of data within the GLM framework.
-      </p>
+      <p>A link function connects the expected value of an outcome to a linear predictor. It transforms the mean, not the data, and so allows regression methods to handle probabilities, counts, and many other types of data within the GLM framework.</p>
 
     </div>
 
@@ -457,9 +447,9 @@ sidebar: false
 
       <ul class="bullets">
 
-        <li>Link functions connect outcomes to linear predictors</li>
+        <li>Link functions connect expected outcomes to linear predictors</li>
 
-        <li>They allow regression methods to handle restricted outcome ranges</li>
+        <li>They transform the mean, which is not the same as transforming the data</li>
 
         <li>Linear regression uses the identity link</li>
 

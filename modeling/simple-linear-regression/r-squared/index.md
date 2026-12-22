@@ -5,6 +5,7 @@ seo_title: R-Squared in Simple Linear Regression
 description: Learn what R-squared measures, how it summarizes regression model fit, and how to interpret the proportion of variation explained by a regression model.
 permalink: /modeling/simple-linear-regression/r-squared/
 sidebar: false
+math: true
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +40,7 @@ localStorage.setItem(KEY, JSON.stringify({
     </div>
 
     <h1>R-Squared</h1>
+{% include lab-noscript.html %}
 
     <p class="lead">
       After fitting a regression model, an important question remains:
@@ -102,9 +104,11 @@ localStorage.setItem(KEY, JSON.stringify({
       R-squared (R²) is one of the most commonly reported statistics in regression analysis.
     </p>
 
-    <p>
-      It summarizes how well the regression model explains variation in the outcome variable.
-    </p>
+    <p>It compares the residual sum of squares (RSS) with the total sum of squares of the outcome around its mean (TSS):</p>
+
+    \[
+    R^2=1-\frac{\mathrm{RSS}}{\mathrm{TSS}}
+    \]
 
     <p>
       R-squared is often called:
@@ -224,13 +228,9 @@ localStorage.setItem(KEY, JSON.stringify({
 
     <h2>Explained vs Unexplained Variation</h2>
 
-    <p>
-      Recall that data contain both signal and noise.
-    </p>
+    <p>R-squared splits the variation of the outcome in this dataset into two parts.</p>
 
-    <p>
-      R-squared measures how much signal the regression model has captured.
-    </p>
+    <p>It is a share, not an amount. The same error size can go with a high or a low R-squared, as shown below.</p>
 
     <div class="table-wrap">
 
@@ -442,9 +442,7 @@ localStorage.setItem(KEY, JSON.stringify({
 
     <h2>R-Squared and Residuals</h2>
 
-    <p>
-      As residuals become smaller:
-    </p>
+    <p>If the total variation of the outcome stays the same, smaller residuals mean that:</p>
 
     <ul class="bullets">
 
@@ -454,9 +452,7 @@ localStorage.setItem(KEY, JSON.stringify({
 
     </ul>
 
-    <p>
-      As residuals become larger:
-    </p>
+    <p>and larger residuals mean that:</p>
 
     <ul class="bullets">
 
@@ -466,9 +462,7 @@ localStorage.setItem(KEY, JSON.stringify({
 
     </ul>
 
-    <p>
-      This is why R-squared is closely connected to model fit.
-    </p>
+    <p>When datasets differ in total variation, this link breaks. Equal residuals can then give different values of R-squared.</p>
 
     <h2>A Visual Intuition</h2>
 
@@ -478,15 +472,76 @@ localStorage.setItem(KEY, JSON.stringify({
 
     <ul class="bullets">
 
-      <li>Points tightly clustered around a line → High R²</li>
+      <li>Points close to the line compared with the overall spread of y → High R²</li>
 
-      <li>Points widely scattered around a line → Low R²</li>
+      <li>Points scattered almost as widely as y itself → Low R²</li>
 
     </ul>
 
-    <p>
-      R-squared reflects how tightly observations follow the fitted relationship.
-    </p>
+    <p>R-squared compares the scatter around the line with the spread of the outcome as a whole. Tight scatter alone is not enough: points close to a nearly flat line can still give a low R-squared.</p>
+
+    <h2>R-Squared Depends on the Spread of X</h2>
+
+    <p>Suppose the true line has slope β₁ and errors with variance σ². In a population where X has variance σ<sub>x</sub>², the proportion of explained variance is:</p>
+
+    \[
+    \frac{\beta_1^2\sigma_x^2}{\beta_1^2\sigma_x^2+\sigma^2}
+    \]
+
+    <p>The slope and the errors are only part of this formula. The spread of X matters just as much. Take exam scores that follow 30 + 4 × hours, with an error standard deviation of 8, and study three groups of students whose hours are spread evenly over different ranges:</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="R-squared for three ranges of study hours">
+      <table style="display:table;min-width:0;white-space:normal">
+        <thead><tr><th scope="col">Study hours</th><th scope="col">Slope</th><th scope="col">Error SD</th><th scope="col">R²</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">5 to 8</th><td>4</td><td>8</td><td>15.8%</td></tr>
+          <tr><th scope="row">3 to 10</th><td>4</td><td>8</td><td>50.5%</td></tr>
+          <tr><th scope="row">1 to 12</th><td>4</td><td>8</td><td>71.6%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>An extra hour is worth 4 points in every group, and predictions within each range miss by about 8 points. Only the variety of study hours differs. So a lower R-squared in one study than in another does not show that the relationship is weaker there.</p>
+
+    <div class="concept-box" id="esa-rng-lab" aria-labelledby="esa-rng-title" style="min-width:0;overflow-wrap:anywhere">
+      <h3 id="esa-rng-title">Interactive Explorer: Same Line, Different R²</h3>
+      <p>The explorer draws n students with hours spread evenly at random around 6.5. One column uses the full range from 1 to 12, the other the range you choose. Both use the same random errors. The averages come from 2,000 simulated samples.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+        <label style="flex:1 1 130px">True slope β₁
+          <input id="esa-rng-beta" type="number" min="-10" max="10" step="0.5" value="4" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 130px">Error SD σ
+          <input id="esa-rng-sigma" type="number" min="0.5" max="20" step="0.5" value="8" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 130px">Sample size n
+          <input id="esa-rng-n" type="number" min="10" max="200" step="1" value="60" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 130px">Seed
+          <input id="esa-rng-seed" type="number" min="1" max="999999" step="1" value="122" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 100%">Range of study hours: <output id="esa-rng-wvalue" for="esa-rng-width">5.00 to 8.00</output>
+          <input id="esa-rng-width" type="range" min="1" max="11" step="0.5" value="3" style="display:block;width:100%;max-width:420px;margin:0;box-sizing:border-box"></label>
+        <button type="button" class="btn" id="esa-rng-new">New seed</button>
+        <button type="button" class="btn btn-outline" id="esa-rng-reset">Reset</button>
+      </div>
+      <p id="esa-rng-status" role="status" aria-live="polite"></p>
+      <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Results for the full range and for your range">
+        <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+          <caption>Same slope and errors, two ranges of X</caption>
+          <thead><tr><th scope="col">Quantity</th><th scope="col">1 to 12</th><th scope="col">Your range</th></tr></thead>
+          <tbody id="esa-rng-table"></tbody>
+        </table>
+      </div>
+      <figure style="margin:0;max-width:420px">
+        <svg id="esa-rng-chart" viewBox="0 0 360 240" role="img" aria-label="The sample inside your range with its fitted line" style="width:100%;height:auto"></svg>
+        <figcaption>Dots: your sample. Shaded band: your range. Orange line: fitted line.</figcaption>
+      </figure>
+      <p><strong>Try this:</strong></p>
+      <ul class="bullets">
+        <li>Move the slider. R² changes a lot, while the average slope and the average residual standard error s stay almost the same.</li>
+        <li>Set the slope to 0.5 and σ to 1 over the full range. The errors are small, yet the true R² is only 71.6%, the same as in the example, because only the ratio of slope to σ matters.</li>
+        <li>Choose a narrow range and press New seed several times. The slope of a single sample now jumps around, because a narrow range tells us little about it.</li>
+      </ul>
+    </div>
+    <script src="/js/r-squared-range-lab.js" defer></script>
+
+    <p>Report the residual standard error s together with R-squared. It is in the units of the outcome and says how far predictions typically miss.</p>
 
     <h2>Why Analysts Report R-Squared</h2>
 
@@ -567,6 +622,10 @@ localStorage.setItem(KEY, JSON.stringify({
         <li>R-squared measures explained variation, not perfect prediction</li>
 
         <li>Low R² values may still be useful in noisy domains</li>
+
+        <li>R² also depends on the spread of X, so it should not be compared across studies with different ranges</li>
+
+        <li>The residual standard error shows the size of prediction errors in the units of the outcome</li>
 
         <li>In simple linear regression, R² equals the square of the correlation coefficient</li>
 

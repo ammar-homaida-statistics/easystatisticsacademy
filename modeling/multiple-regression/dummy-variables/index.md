@@ -4,6 +4,8 @@ title: Dummy Variables
 description: Learn how categorical variables are incorporated into regression models using dummy variables and how to interpret their coefficients.
 permalink: /modeling/multiple-regression/dummy-variables/
 sidebar: false
+learning_resource: true
+translation_pair: mr-dummy-variables
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Dummy Variables</h1>
+    <p><a href="/ar/modeling/multiple-regression/dummy-variables/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: المتغيرات الصورية</a></p>
 
     <p class="lead">
       Many important predictors are categorical rather than numerical.

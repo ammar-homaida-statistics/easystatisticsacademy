@@ -467,6 +467,36 @@
 - id: assumption-robustness
   en: /modeling/assumptions/robustness/
   ar: /ar/modeling/assumptions/robustness/
+- id: mr-multicollinearity
+  en: /modeling/multiple-regression/multicollinearity/
+  ar: /ar/modeling/multiple-regression/multicollinearity/
+- id: mr-dummy-variables
+  en: /modeling/multiple-regression/dummy-variables/
+  ar: /ar/modeling/multiple-regression/dummy-variables/
+- id: mr-interactions
+  en: /modeling/multiple-regression/interactions/
+  ar: /ar/modeling/multiple-regression/interactions/
+- id: mr-model-building
+  en: /modeling/multiple-regression/model-building/
+  ar: /ar/modeling/multiple-regression/model-building/
+- id: multiple-regression-hub
+  en: /modeling/multiple-regression/
+  ar: /ar/modeling/multiple-regression/
+- id: slr-what-is-regression
+  en: /modeling/simple-linear-regression/what-is-regression/
+  ar: /ar/modeling/simple-linear-regression/what-is-regression/
+- id: slr-regression-equation
+  en: /modeling/simple-linear-regression/regression-equation/
+  ar: /ar/modeling/simple-linear-regression/regression-equation/
+- id: slr-slope
+  en: /modeling/simple-linear-regression/slope/
+  ar: /ar/modeling/simple-linear-regression/slope/
+- id: slr-intercept
+  en: /modeling/simple-linear-regression/intercept/
+  ar: /ar/modeling/simple-linear-regression/intercept/
+- id: slr-prediction
+  en: /modeling/simple-linear-regression/prediction/
+  ar: /ar/modeling/simple-linear-regression/prediction/
 - id: shape-hub
   en: /descriptive/shape/
   ar: /ar/descriptive/shape/

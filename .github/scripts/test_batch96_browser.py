@@ -101,8 +101,9 @@ class Browser96(unittest.TestCase):
             # (Variance gained an Arabic pair in Batch #112, Range in Batch #113,
             # Model Comparison in Batch #114, Weighted Mean in Batch #115 and Diagnostics
             # Residuals in Batch #118, Cook's Distance in Batch #119 and Diagnostic Workflow in
-            # Batch #120, so use Model Building, which is still English-only.)
-            self.visit("/modeling/multiple-regression/model-building/")
+            # Batch #120, and Model Building in
+            # Batch #122, so use Why Extensions, which is still English-only.)
+            self.visit("/modeling/extensions/why-extensions/")
             expect(self.page.locator('[role="group"][aria-label="Language selection"]').locator("a")).to_have_count(1)
 
     def test_arabic_toc_and_search_messages(self):

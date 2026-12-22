@@ -13,7 +13,7 @@ translation_pair: mr-why-multiple
 <h1>لماذا الانحدار المتعدد؟</h1>
 <p class="lead">يستعمل الانحدار الخطي البسيط متنبئًا واحدًا لتفسير النتيجة.</p>
 <p class="lead">غير أن معظم النتائج الواقعية تتأثر بعوامل كثيرة في الوقت نفسه، وهذا ما يدعو إلى الانحدار المتعدد.</p>
-<p><a href="/modeling/multiple-regression/why-multiple/" lang="en" dir="ltr">English version</a> · <a href="/modeling/multiple-regression/" hreflang="en" lang="en" dir="ltr">Previous: Multiple Regression unit (English)</a></p>
+<p><a href="/modeling/multiple-regression/why-multiple/" lang="en" dir="ltr">English version</a> · <a href="/ar/modeling/multiple-regression/">وحدة الانحدار المتعدد</a></p>
 </div></section>
 <section><div class="content-narrow">
 
@@ -160,7 +160,7 @@ translation_pair: mr-why-multiple
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/modeling/multiple-regression/" hreflang="en" lang="en" dir="ltr">← Previous: Multiple Regression unit (English)</a>
+<a class="btn btn-outline" href="/ar/modeling/multiple-regression/">→ وحدة الانحدار المتعدد</a>
 <a class="btn" href="/ar/modeling/multiple-regression/model-structure/">التالي: بنية النموذج ←</a>
 </div>
 </div></section>

@@ -4,6 +4,7 @@ title: Correlation vs Regression
 description: Learn the differences between correlation and regression, what each measures, and when to use one instead of the other.
 permalink: /modeling/simple-linear-regression/correlation-vs-regression/
 sidebar: false
+math: true
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -93,17 +94,13 @@ localStorage.setItem(KEY, JSON.stringify({
 
       <strong>Main idea:</strong>
 
-      <p>
-        Correlation measures the strength of association between variables, while regression models how one variable changes as another changes.
-      </p>
+      <p>Correlation measures the strength of the linear association between two variables, while regression models how the expected value of one variable changes with the other.</p>
 
     </div>
 
     <h2>What Correlation Measures</h2>
 
-    <p>
-      Correlation measures the strength and direction of a relationship between two variables.
-    </p>
+    <p>Correlation measures the strength and direction of a linear relationship between two variables. A strong curved relationship can have a correlation near 0.</p>
 
     <p>
       The most common measure is the Pearson correlation coefficient, denoted by:
@@ -229,9 +226,31 @@ localStorage.setItem(KEY, JSON.stringify({
 
     </ul>
 
-    <p>
-      Reversing those roles generally changes the regression model.
-    </p>
+    <p>Reversing those roles generally changes the regression model.</p>
+
+    <h2>How the Slope and the Correlation Are Linked</h2>
+
+    <p>The least-squares slope is the correlation rescaled by the two standard deviations:</p>
+
+    \[
+    b_1=r\,\frac{s_y}{s_x}
+    \]
+
+    <p>So the slope and the correlation always have the same sign, and they are equal when both variables are standardized. A large slope does not mean a strong correlation: measuring y in smaller units makes the slope larger and leaves r unchanged.</p>
+
+    <p>Take the five points (1, 2), (2, 4), (3, 5), (4, 4) and (5, 5). Their correlation is r = 0.775, with s<sub>x</sub> = 1.581 and s<sub>y</sub> = 1.225.</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Slopes of the two regressions for the same five points">
+      <table style="display:table;min-width:0;white-space:normal">
+        <thead><tr><th scope="col">Regression</th><th scope="col">Formula</th><th scope="col">Slope</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">y on x</th><td>r s<sub>y</sub> / s<sub>x</sub></td><td>0.6</td></tr>
+          <tr><th scope="row">x on y</th><td>r s<sub>x</sub> / s<sub>y</sub></td><td>1.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The product of the two slopes is 0.6 × 1.0 = 0.6, which is r². The second line is not the first one turned around. Solving the first equation for x would give a slope of 1 / 0.6 = 1.667, not 1.0. The two agree only if |r| = 1. To predict y from x, regress y on x.</p>
 
     <h2>Correlation Does Not Produce Predictions</h2>
 
@@ -246,9 +265,7 @@ localStorage.setItem(KEY, JSON.stringify({
       </p>
     </div>
 
-    <p>
-      This tells us the relationship is strong and positive.
-    </p>
+    <p>This tells us that the linear relationship is strong and positive.</p>
 
     <p>
       However, it does not tell us:
@@ -264,9 +281,7 @@ localStorage.setItem(KEY, JSON.stringify({
 
     </ul>
 
-    <p>
-      Correlation alone cannot generate predictions.
-    </p>
+    <p>Correlation alone cannot generate predictions. Together with both means and both standard deviations it can, because these five numbers determine the regression line.</p>
 
     <h2>Regression Produces Predictions</h2>
 
@@ -352,9 +367,7 @@ localStorage.setItem(KEY, JSON.stringify({
       </p>
     </div>
 
-    <p>
-      This relationship explains why strong correlations often correspond to high R-squared values.
-    </p>
+    <p>A correlation of 0.80 therefore means R² = 0.64. Like R-squared, the correlation depends on how widely x is spread, so restricting the range of x usually brings it closer to 0. The <a href="/modeling/simple-linear-regression/r-squared/">R-Squared</a> lesson has an interactive example.</p>
 
     <h2>Correlation Does Not Imply Causation</h2>
 
@@ -534,7 +547,7 @@ localStorage.setItem(KEY, JSON.stringify({
 
       <ul class="bullets">
 
-        <li>Correlation measures association, while regression models relationships</li>
+        <li>Correlation measures linear association, while regression models relationships</li>
 
         <li>Correlation is symmetric; regression is directional</li>
 
@@ -546,7 +559,7 @@ localStorage.setItem(KEY, JSON.stringify({
 
         <li>Regression slopes depend on measurement units</li>
 
-        <li>In simple linear regression, R² equals r²</li>
+        <li>In simple linear regression, R² equals r², and the slope equals r times s<sub>y</sub> / s<sub>x</sub></li>
 
         <li>Neither correlation nor regression alone proves causation</li>
 

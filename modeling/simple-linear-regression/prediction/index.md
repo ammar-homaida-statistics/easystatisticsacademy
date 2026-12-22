@@ -5,6 +5,8 @@ description: Learn how regression makes predictions, how prediction intervals di
 permalink: /modeling/simple-linear-regression/prediction/
 sidebar: false
 math: true
+learning_resource: true
+translation_pair: slr-prediction
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,7 @@ localStorage.setItem(KEY, JSON.stringify({
     </div>
 
     <h1>Prediction</h1>
+    <p><a href="/ar/modeling/simple-linear-regression/prediction/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: التنبؤ</a></p>
     {% include lab-noscript.html %}
 
     <p class="lead">

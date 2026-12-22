@@ -5,6 +5,8 @@ description: Learn how interaction effects allow the relationship between a pred
 permalink: /modeling/multiple-regression/interactions/
 sidebar: false
 math: true
+learning_resource: true
+translation_pair: mr-interactions
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,7 @@ math: true
     </div>
 
     <h1>Interactions</h1>
+    <p><a href="/ar/modeling/multiple-regression/interactions/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: التفاعلات</a></p>
 
     <p class="lead">
       A regression model without interaction terms assumes that the effect of a predictor is the same at every value of the other predictors.

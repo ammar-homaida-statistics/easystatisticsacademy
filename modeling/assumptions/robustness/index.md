@@ -178,9 +178,7 @@ translation_pair: assumption-robustness
 
     <h2>The Role of Sample Size</h2>
 
-    <p>
-      Larger samples frequently increase robustness.
-    </p>
+    <p>A larger sample helps with some violations, but not with all of them.</p>
 
     <p>
       As sample size grows:
@@ -192,13 +190,23 @@ translation_pair: assumption-robustness
 
       <li>Sampling variability decreases</li>
 
-      <li>Many inference procedures become more reliable</li>
+      <li>Tests and intervals for coefficients depend less on normal errors</li>
 
     </ul>
 
-    <p>
-      This is one reason large datasets are often more forgiving of assumption violations.
-    </p>
+    <p>Other problems stay, however many observations you collect:</p>
+
+    <ul class="bullets">
+
+      <li><strong>Dependence:</strong> if the observations follow a first-order autoregressive pattern with correlation 0.5, the usual standard error of a mean is only about 58% of the correct one in large samples</li>
+
+      <li><strong>Nonlinearity:</strong> a straight line fitted to a curve settles on the best straight line, not on the curve</li>
+
+      <li><strong>Unequal variances:</strong> the ordinary standard errors can stay wrong, while robust standard errors correct them in large samples</li>
+
+    </ul>
+
+    <p>In such cases more data gives a narrower interval, not a more trustworthy one.</p>
 
     <h2>The Central Limit Theorem</h2>
 
@@ -467,7 +475,7 @@ translation_pair: assumption-robustness
 
         <li>Robust methods tolerate moderate deviations from ideal conditions</li>
 
-        <li>Larger samples often increase robustness</li>
+        <li>Larger samples reduce the need for normal errors, but they do not cure dependence, nonlinearity or wrong standard errors</li>
 
         <li>Normality violations are frequently less serious in large samples</li>
 

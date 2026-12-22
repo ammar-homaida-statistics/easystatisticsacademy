@@ -4,6 +4,8 @@ title: Block 3 — Multiple Regression
 description: Learn multiple regression, adjusted effects, confounding, multicollinearity, categorical predictors, interactions, and responsible model building.
 permalink: /modeling/multiple-regression/
 sidebar: false
+learning_resource: true
+translation_pair: multiple-regression-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -43,6 +45,7 @@ sidebar: false
       </div>
 
       <h1>Block 3 — Multiple Regression</h1>
+    <p><a href="/ar/modeling/multiple-regression/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الانحدار المتعدد</a></p>
 
       <p class="lead">
         Real-world relationships rarely involve only one predictor.
