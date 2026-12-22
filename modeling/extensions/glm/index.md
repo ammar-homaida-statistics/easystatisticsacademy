@@ -4,6 +4,7 @@ title: Generalized Linear Models (GLMs)
 description: Learn what Generalized Linear Models are, why they were developed, and how they unify many important statistical models within a single framework.
 permalink: /modeling/extensions/glm/
 sidebar: false
+math: true
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +41,7 @@ sidebar: false
     </div>
 
     <h1>Generalized Linear Models (GLMs)</h1>
+{% include lab-noscript.html %}
 
     <p class="lead">
       Linear regression and logistic regression may seem like completely different techniques.
@@ -130,13 +132,9 @@ sidebar: false
       </p>
     </div>
 
-    <p>
-      What changes is how the outcome is connected to the predictors.
-    </p>
+    <p>What changes is how the expected outcome is connected to the predictors.</p>
 
-    <p>
-      Different outcome types require different probability distributions and transformations.
-    </p>
+    <p>Different outcome types require different probability distributions and link functions.</p>
 
     <h2>Three Components of a GLM</h2>
 
@@ -160,9 +158,7 @@ sidebar: false
 
     <h2>The Random Component</h2>
 
-    <p>
-      The random component specifies the probability distribution of the outcome variable.
-    </p>
+    <p>The random component specifies the probability distribution of the outcome for given values of the predictors.</p>
 
     <p>
       Different outcomes require different distributions.
@@ -270,9 +266,7 @@ sidebar: false
       In this case, no transformation is required.
     </p>
 
-    <p>
-      The outcome is modeled directly.
-    </p>
+    <p>The mean of the outcome is modeled directly.</p>
 
     <h2>Logistic Regression as a GLM</h2>
 
@@ -314,9 +308,93 @@ sidebar: false
 
     </ul>
 
-    <p>
-      This combination is appropriate for nonnegative count outcomes.
-    </p>
+    <p>It is the usual starting point for counts. It also makes a strong assumption, which needs checking.</p>
+
+    <h2>Overdispersion: When Counts Vary Too Much</h2>
+
+    <p>The Poisson distribution has no separate variance parameter. Its variance equals its mean:</p>
+
+    \[
+    \operatorname{Var}(Y\mid x)=\mu
+    \]
+
+    <p>Real counts often vary more, for example because people differ in ways the model does not include, or because events come in clusters. This is called overdispersion. A simple description is a variance that is φ times the mean:</p>
+
+    \[
+    \operatorname{Var}(Y\mid x)=\phi\,\mu
+    \]
+
+    <p>If the model for the mean is right, the estimated coefficients are still sensible. The Poisson standard errors are not. They are too small by the factor √φ, so confidence intervals are too narrow and p-values too small.</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Large-sample coverage of a nominal 95% Poisson interval">
+      <table style="display:table;min-width:0;white-space:normal">
+        <caption>Large-sample coverage of a "95%" Poisson interval</caption>
+        <thead><tr><th scope="col">Variance / mean (φ)</th><th scope="col">Coverage</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1</th><td>95.0%</td></tr>
+          <tr><th scope="row">1.5</th><td>89.0%</td></tr>
+          <tr><th scope="row">2</th><td>83.4%</td></tr>
+          <tr><th scope="row">3</th><td>74.2%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>To estimate φ, divide the Pearson chi-square statistic by the residual degrees of freedom, where p is the number of coefficients:</p>
+
+    \[
+    \hat\phi=\frac{1}{n-p}\sum\frac{(y_i-\hat\mu_i)^2}{\hat\mu_i}
+    \]
+
+    <p>A value near 1 agrees with the Poisson assumption. The estimate is unreliable when most expected counts are very small, and a value above 1 can also come from a missing predictor or a wrong link.</p>
+
+    <div class="concept-box" id="esa-over-lab" aria-labelledby="esa-over-title" style="min-width:0;overflow-wrap:anywhere">
+      <h3 id="esa-over-title">Interactive Explorer: Can You Trust the Poisson Interval?</h3>
+      <p>The explorer compares two groups with n counts each. Group 2 has the mean of group 1 times the rate ratio, and in both groups the variance is φ times the mean. Poisson regression estimates b₁, the logarithm of the rate ratio, in 2,000 simulated samples. The adjusted column multiplies the standard error by the square root of the estimated φ.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+        <label style="flex:1 1 130px">Mean of group 1
+          <input id="esa-over-mu" type="number" min="2" max="20" step="0.5" value="4" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 130px">True rate ratio
+          <input id="esa-over-ratio" type="number" min="0.5" max="2" step="0.05" value="1" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 130px">Variance / mean φ
+          <input id="esa-over-phi" type="number" min="1" max="5" step="0.1" value="2" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 130px">Counts per group n
+          <input id="esa-over-n" type="number" min="20" max="200" step="1" value="50" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 130px">Seed
+          <input id="esa-over-seed" type="number" min="1" max="999999" step="1" value="122" style="width:100%;max-width:130px"></label>
+        <button type="button" class="btn" id="esa-over-new">New seed</button>
+        <button type="button" class="btn btn-outline" id="esa-over-reset">Reset</button>
+      </div>
+      <p id="esa-over-status" role="status" aria-live="polite"></p>
+      <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Results of the Poisson and the adjusted intervals">
+        <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+          <caption>Results over 2,000 samples</caption>
+          <thead><tr><th scope="col">Result</th><th scope="col">Poisson</th><th scope="col">Adjusted</th></tr></thead>
+          <tbody id="esa-over-table"></tbody>
+        </table>
+      </div>
+      <figure style="margin:0;max-width:420px">
+        <svg id="esa-over-chart" viewBox="0 0 360 230" role="img" aria-label="First 40 Poisson confidence intervals" style="width:100%;height:auto"></svg>
+        <figcaption>The first 40 Poisson intervals, shown as distance from the true value. Thin blue intervals contain it. Thick orange intervals miss it.</figcaption>
+      </figure>
+      <p><strong>Try this:</strong></p>
+      <ul class="bullets">
+        <li>Set φ to 1. The two columns then agree closely.</li>
+        <li>Raise n to 200 with φ = 2. The Poisson interval gets narrower, but its coverage does not recover.</li>
+        <li>With a rate ratio of 1, every p-value below 0.05 is a false alarm. Compare the two columns.</li>
+      </ul>
+    </div>
+    <script src="/js/overdispersion-lab.js" defer></script>
+
+    <h3>What You Can Do</h3>
+
+    <ul class="bullets">
+      <li>Use quasi-Poisson regression. It keeps the coefficients and multiplies their standard errors by the square root of the estimated φ, as the explorer does.</li>
+      <li>Use negative binomial regression. It usually assumes a variance of μ + αμ², so it weights the observations differently and the coefficients can change (Ver Hoef and Boveng, 2007).</li>
+      <li>Use robust standard errors if you trust the model for the mean but not the variance.</li>
+      <li>None of these corrects for a wrong model of the mean or for dependent observations.</li>
+    </ul>
+
+    <p><small>Reference: Ver Hoef, J. M., &amp; Boveng, P. L. (2007). Quasi-Poisson vs. negative binomial regression: How should we model overdispersed count data? <em>Ecology</em>, 88(11), 2766–2772.</small></p>
 
     <h2>A Unified Framework</h2>
 
@@ -410,7 +488,7 @@ sidebar: false
           </tr>
 
           <tr>
-            <td>Count data</td>
+            <td>Count data, if the variance is close to the mean</td>
             <td>Poisson regression</td>
           </tr>
 
@@ -514,9 +592,7 @@ sidebar: false
       One of the defining features of a GLM is the link function.
     </p>
 
-    <p>
-      Link functions connect outcomes to linear predictors and make it possible to model probabilities, counts, and other non-continuous outcomes.
-    </p>
+    <p>Link functions connect expected outcomes to linear predictors and make it possible to model probabilities, counts, and other non-continuous outcomes.</p>
 
     <p>
       The next lesson explores link functions in greater detail and explains how they enable different types of generalized linear models.
@@ -538,11 +614,11 @@ sidebar: false
 
         <li>Different outcomes require different probability distributions</li>
 
-        <li>Link functions connect outcomes to linear predictors</li>
+        <li>Link functions connect expected outcomes to linear predictors</li>
 
         <li>GLMs provide a unified framework for many statistical models</li>
 
-        <li>Model selection often depends on the outcome type being analyzed</li>
+        <li>Poisson regression assumes that the variance equals the mean; if counts vary more, its intervals are too narrow</li>
 
         <li>GLMs preserve familiar regression concepts while increasing flexibility</li>
 

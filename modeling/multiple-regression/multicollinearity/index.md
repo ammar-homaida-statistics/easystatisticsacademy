@@ -5,6 +5,8 @@ description: Learn what multicollinearity is, why highly correlated predictors c
 permalink: /modeling/multiple-regression/multicollinearity/
 sidebar: false
 math: true
+learning_resource: true
+translation_pair: mr-multicollinearity
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -42,6 +44,7 @@ math: true
 
     <h1>Multi<wbr>collinearity</h1>
 {% include lab-noscript.html %}
+    <p><a href="/ar/modeling/multiple-regression/multicollinearity/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: التعددية الخطية</a></p>
 
     <p class="lead">
       Least squares needs only one thing from the predictors: no predictor may be an exact linear combination of the others.

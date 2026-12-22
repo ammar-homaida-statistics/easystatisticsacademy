@@ -151,7 +151,7 @@ translation_pair: mr-coefficients
 <h2>18. ما التالي؟</h2>
 <p>يعمل الانحدار المتعدد على أفضل وجه حين تقدم المتنبئات معلومات متمايزة.</p>
 <p>وحين ترتبط المتنبئات بعضها ببعض ارتباطًا شديدًا قد تصبح تقديرات المعاملات غير مستقرة وصعبة التفسير.</p>
-<p>ويقدّم الدرس التالي، المتاح بالإنجليزية، التعددية الخطية، ويشرح لماذا تسبب المتنبئات شديدة الترابط صعوبات في تحليل الانحدار.</p>
+<p>ويقدّم الدرس التالي التعددية الخطية، ويشرح لماذا تسبب المتنبئات شديدة الترابط صعوبات في تحليل الانحدار.</p>
 
 <div class="summary-box">
 <h2>خلاصات الدرس</h2>
@@ -169,6 +169,6 @@ translation_pair: mr-coefficients
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/modeling/multiple-regression/confounding/">→ السابق: الإرباك</a>
-<a class="btn" href="/modeling/multiple-regression/multicollinearity/" hreflang="en" lang="en" dir="ltr">Next: Multicollinearity (English) →</a>
+<a class="btn" href="/ar/modeling/multiple-regression/multicollinearity/">التالي: التعددية الخطية ←</a>
 </div>
 </div></section>

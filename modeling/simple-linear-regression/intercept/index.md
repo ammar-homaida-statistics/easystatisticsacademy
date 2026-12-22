@@ -4,6 +4,8 @@ title: The Intercept
 description: Learn what the intercept means in a regression model, how it affects the regression line, and when its interpretation is meaningful.
 permalink: /modeling/simple-linear-regression/intercept/
 sidebar: false
+learning_resource: true
+translation_pair: slr-intercept
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -38,6 +40,7 @@ localStorage.setItem(KEY, JSON.stringify({
     </div>
 
     <h1>The Intercept</h1>
+    <p><a href="/ar/modeling/simple-linear-regression/intercept/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الحد الثابت</a></p>
 
     <p class="lead">
       The intercept is one of the two key parameters in a simple linear regression model.

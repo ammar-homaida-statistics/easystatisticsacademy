@@ -109,6 +109,6 @@ translation_pair: assumptions-hub
 </div></section>
 
 <section class="section section-slim"><div class="lesson-nav">
-<a class="btn btn-outline" href="/modeling/multiple-regression/" hreflang="en" lang="en" dir="ltr">← Previous Block: Multiple Regression (English)</a>
+<a class="btn btn-outline" href="/ar/modeling/multiple-regression/">→ الوحدة السابقة: الانحدار المتعدد</a>
 <a class="btn" href="/ar/modeling/diagnostics/">الوحدة التالية: تشخيص نماذج الانحدار ←</a>
 </div></section>

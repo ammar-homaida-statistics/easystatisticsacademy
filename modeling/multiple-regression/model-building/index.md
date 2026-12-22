@@ -5,6 +5,8 @@ description: Learn how regression models are constructed, how predictors are sel
 permalink: /modeling/multiple-regression/model-building/
 sidebar: false
 math: true
+learning_resource: true
+translation_pair: mr-model-building
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,7 @@ math: true
     </div>
 
     <h1>Model Building</h1>
+    <p><a href="/ar/modeling/multiple-regression/model-building/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: بناء النموذج</a></p>
     {% include lab-noscript.html %}
 
     <p class="lead">
@@ -422,7 +425,7 @@ math: true
         <thead>
           <tr>
             <th scope="col">Candidates k</th>
-            <th scope="col">Strongest has p < 0.05</th>
+            <th scope="col">Strongest has p &lt; 0.05</th>
             <th scope="col">Its 95% interval contains 0</th>
           </tr>
         </thead>

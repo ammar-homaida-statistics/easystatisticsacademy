@@ -302,13 +302,11 @@ translation_pair: assumptions-hub
 
       <h3>
         <a href="/modeling/assumptions/normality/">
-          Normality of Residuals
+          Normality of the Errors
         </a>
       </h3>
 
-      <p>
-        Learn why residual normality matters mainly for inference rather than estimation.
-      </p>
+      <p>Learn why normal errors matter mainly for inference rather than estimation.</p>
 
       <div class="lesson-card-tags">
         <span class="pill">Normality</span>

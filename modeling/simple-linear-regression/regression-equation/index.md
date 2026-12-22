@@ -4,6 +4,8 @@ title: The Regression Equation
 description: Learn the structure of the simple linear regression equation and how its components describe relationships between predictor and outcome variables.
 permalink: /modeling/simple-linear-regression/regression-equation/
 sidebar: false
+learning_resource: true
+translation_pair: slr-regression-equation
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -38,6 +40,7 @@ localStorage.setItem(KEY, JSON.stringify({
     </div>
 
     <h1>The Regression Equation</h1>
+    <p><a href="/ar/modeling/simple-linear-regression/regression-equation/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: معادلة الانحدار</a></p>
 
     <p class="lead">
       Every regression model is built around an equation that describes how an outcome variable relates to a predictor variable.
@@ -246,9 +249,7 @@ localStorage.setItem(KEY, JSON.stringify({
       The slope is often the most important parameter in a regression model.
     </p>
 
-    <p>
-      It quantifies the strength and direction of the relationship.
-    </p>
+    <p>It gives the direction of the relationship and the change per unit. It does not show how closely the observations follow the line.</p>
 
     <h2>A Practical Example</h2>
 
@@ -309,15 +310,12 @@ localStorage.setItem(KEY, JSON.stringify({
 
     <h2>Population vs Sample Equations</h2>
 
-    <p>
-      In theory, a population regression model uses unknown parameters:
-    </p>
+    <p>In theory, a population regression model uses unknown parameters and an error term ε, which has mean zero for every x:</p>
 
     <div class="example-box">
 
       <p>
-        y = β₀ + β₁x
-      </p>
+        y = β₀ + β₁x + ε</p>
     </div>
 
     <p>
