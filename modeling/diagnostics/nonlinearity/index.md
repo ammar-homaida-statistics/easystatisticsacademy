@@ -359,7 +359,7 @@ sidebar: false
     </p>
 
     \[
-\hat{y}=b_0+b_1x+b_2x^2
+\hat{y} = b_0 + b_1 x + b_2 x^2
 \]
 
     <p>

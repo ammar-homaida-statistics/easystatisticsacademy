@@ -99,7 +99,7 @@ class RestoredExamples(unittest.TestCase):
     def test_no_blank_example_slots(self):
         for rel in (DG+"heteroscedasticity/",DG+"nonlinearity/","/modeling/extensions/probability-vs-logit/",MD):
             self.assertNotRegex(page(rel),r"\n[ \t]*\n[ \t]+\n[ \t]*\n",rel)
-        self.assertIn(r"\hat{y}=b_0+b_1x+b_2x^2",page(DG+"nonlinearity/"))
+        self.assertEqual(blocks(page(DG+"nonlinearity/")),[r"\hat{y}=b_0+b_1x+b_2x^2"])
     def test_residual_figures_are_the_explorer_data(self):
         for rel,scen,q in (("heteroscedasticity/","funnel",("0.44","3.41")),("nonlinearity/","curved",("+1.34","−0.94","+1.14"))):
             r=js("(()=>{const r=window.esaResidualPattern.analyze('%s',60,114);return {f:r.fit.fitted,e:r.fit.resid,b:r.bins}})()"%scen,"js/residual-pattern-lab.js")
