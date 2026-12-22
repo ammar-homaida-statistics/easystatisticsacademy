@@ -4,6 +4,8 @@ title: Homoscedasticity
 description: Learn the homoscedasticity assumption, why constant residual variance matters in regression, and how analysts detect and address heteroscedasticity.
 permalink: /modeling/assumptions/homoscedasticity/
 sidebar: false
+learning_resource: true
+translation_pair: assumption-homoscedasticity
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Homo<wbr>scedasticity</h1>
+    <p><a href="/ar/modeling/assumptions/homoscedasticity/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: تجانس التباين</a></p>
 
     <p class="lead">
       The standard regression model assumes that the errors have the same variance at every value of the predictors.

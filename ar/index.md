@@ -60,6 +60,11 @@ lang: ar
 <p><a href="/ar/inference/interpretation-reporting/reporting-results-clear-language/">الإبلاغ عن النتائج بلغة واضحة — درس عربي</a></p>
 <p><a href="/ar/inference/interpretation-reporting/tables-figures-and-visual-communication/">الجداول والأشكال والتواصل البصري — درس عربي</a></p>
 <p><a href="/ar/inference/interpretation-reporting/reproducibility-and-analysis-checklist/">قابلية إعادة الإنتاج وقائمة التحقق من التحليل — درس عربي</a></p>
+<p><a href="/ar/modeling/assumptions/linearity/">الخطية — درس عربي في افتراضات الانحدار</a></p>
+<p><a href="/ar/modeling/assumptions/independence/">الاستقلال — درس عربي في الترابط والارتباط الذاتي وإحصاءة دوربن–واتسون</a></p>
+<p><a href="/ar/modeling/assumptions/homoscedasticity/">تجانس التباين — درس عربي في تباين الأخطاء والبواقي</a></p>
+<p><a href="/ar/modeling/assumptions/normality/">الطبيعية — درس عربي ومستكشف تفاعلي لمخطط Q–Q</a></p>
+<p><a href="/ar/modeling/diagnostics/">وحدة تشخيص نماذج الانحدار — صفحة الوحدة بتسعة دروس عربية</a></p>
 <p><a href="/ar/modeling/diagnostics/residuals/">البواقي — درس عربي يفتتح تشخيص الانحدار</a></p>
 <p><a href="/ar/modeling/diagnostics/residual-plots/">مخططات البواقي — درس عربي ومستكشف تفاعلي للأنماط</a></p>
 <p><a href="/ar/modeling/diagnostics/nonlinearity/">تشخيص اللاخطية — درس عربي</a></p>
@@ -68,6 +73,7 @@ lang: ar
 <p><a href="/ar/modeling/diagnostics/leverage/">الرفع — درس عربي في مصفوفة القبعة وقيم الرفع</a></p>
 <p><a href="/ar/modeling/diagnostics/influence/">التأثير — درس عربي مع مثال محسوب</a></p>
 <p><a href="/ar/modeling/diagnostics/cooks-distance/">مسافة كوك — درس عربي ومستكشف تفاعلي</a></p>
+<p><a href="/ar/modeling/diagnostics/diagnostic-workflow/">سير العمل التشخيصي — درس عربي في تقييم النموذج بإحدى عشرة خطوة</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/what-is-model-fit/">ما ملاءمة النموذج؟ — درس عربي يفتتح وحدة ملاءمة النماذج ومقارنتها</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/r-squared/">معامل التحديد R² في مقارنة النماذج — درس عربي</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/adjusted-r-squared/">معامل التحديد المعدَّل — أول درس عربي في النمذجة مع مستكشف تفاعلي</a></p>

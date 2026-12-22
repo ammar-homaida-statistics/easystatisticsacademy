@@ -173,7 +173,7 @@ D_i=\frac{r_i^2}{p}\cdot\frac{h_{ii}}{1-h_{ii}}
 <h2>20. ما التالي؟</h2>
 <p>الأدوات التشخيصية المفردة مفيدة، لكن التقييم الفعّال للنموذج يجمع عادة عدة أدوات في عملية منظمة.</p>
 <p>فنادرًا ما يفحص المحللون البواقي أو الرفع أو التأثير أو أنماط التباين كلًا على حدة.</p>
-<p>ويقدّم الدرس التالي، المتاح بالإنجليزية، سير عمل تشخيصيًا عمليًا يجمع هذه الأدوات: <a href="/modeling/diagnostics/diagnostic-workflow/" hreflang="en" lang="en" dir="ltr">Diagnostic Workflow (English)</a>.</p>
+<p>ويقدّم الدرس التالي سير عمل تشخيصيًا عمليًا يجمع هذه الأدوات: <a href="/ar/modeling/diagnostics/diagnostic-workflow/">سير العمل التشخيصي</a>.</p>
 
 <div class="card" id="esa-cook-lab" data-locale="ar" aria-labelledby="esa-cook-heading" style="min-width:0;overflow-wrap:anywhere">
 <h2 id="esa-cook-heading">مستكشف تفاعلي لمسافة كوك والتأثير</h2>
@@ -233,6 +233,6 @@ D_i=\frac{r_i^2}{p}\cdot\frac{h_{ii}}{1-h_{ii}}
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/modeling/diagnostics/influence/">→ السابق: التأثير</a>
-<a class="btn" href="/modeling/diagnostics/diagnostic-workflow/" hreflang="en" lang="en" dir="ltr">Next: Diagnostic Workflow (English) →</a>
+<a class="btn" href="/ar/modeling/diagnostics/diagnostic-workflow/">التالي: سير العمل التشخيصي ←</a>
 </div>
 </div></section>

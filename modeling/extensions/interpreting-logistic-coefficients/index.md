@@ -217,7 +217,7 @@ sidebar: false
     <h2>Positive Coefficients</h2>
 
     <p>
-      Positive coefficients indicate that larger predictor values increase the likelihood of the outcome.
+      A positive coefficient means that the outcome is more probable at larger predictor values, with the other predictors held fixed.
     </p>
 
     <div class="table-wrap">
@@ -343,6 +343,10 @@ sidebar: false
       This corresponds to an 80% increase in odds.
     </p>
 
+    <p>
+      It does not mean that recovery is 80% more probable. If 50% of untreated patients recover, the odds are 1, the treated odds are 1.8, and the treated probability is 1.8 / 2.8 = 64.3%. That is 1.29 times the untreated probability.
+    </p>
+
     <h2>A Business Example</h2>
 
     <p>
@@ -391,19 +395,36 @@ sidebar: false
     <h2>Why Probability Changes Depend on Context</h2>
 
     <p>
-      Consider two situations:
+      Take an odds ratio of 2 and three starting probabilities. Convert the starting probability to odds, multiply by 2, and convert back with p = odds / (1 + odds):
     </p>
 
-    <ul class="bullets">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Effect of an odds ratio of 2 at three starting probabilities">
 
-      <li>Starting probability = 10%</li>
+      <table style="display:table;min-width:0;white-space:normal">
 
-      <li>Starting probability = 80%</li>
+        <caption>Effect of an odds ratio of 2</caption>
 
-    </ul>
+        <thead>
+          <tr>
+            <th scope="col">Start</th>
+            <th scope="col">New</th>
+            <th scope="col">Change (points)</th>
+            <th scope="col">Ratio</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr><th scope="row">10%</th><td>18.2%</td><td>+8.2</td><td>1.82</td></tr>
+          <tr><th scope="row">50%</th><td>66.7%</td><td>+16.7</td><td>1.33</td></tr>
+          <tr><th scope="row">80%</th><td>88.9%</td><td>+8.9</td><td>1.11</td></tr>
+        </tbody>
+
+      </table>
+
+    </div>
 
     <p>
-      The same odds ratio can produce very different probability changes in these two cases.
+      The same odds ratio changes the probability by different amounts. It is close to the ratio of probabilities only when the outcome is rare.
     </p>
 
     <p>
@@ -417,7 +438,11 @@ sidebar: false
     </p>
 
     <p>
-      The interpretation is otherwise unchanged.
+      For an increase of c units, multiply the coefficient by c before exponentiating, which raises the odds ratio to the power c. With an odds ratio of 1.25 per unit, a 4-unit increase multiplies the odds by 1.25<sup>4</sup> = 2.44, not by 4 × 1.25 = 5.
+    </p>
+
+    <p>
+      This assumes that the log-odds change linearly with the predictor.
     </p>
 
     <p>
@@ -449,7 +474,64 @@ sidebar: false
     </p>
 
     <p>
-      If a confidence interval includes 1, evidence for an effect may be weak.
+      The usual large-sample 95% interval is computed for β and then exponentiated. If b = 0.69 with standard error 0.30, the interval for β runs from 0.102 to 1.278, so the interval for the odds ratio runs from 1.11 to 3.59. It is not symmetric around the estimate of 1.99.
+    </p>
+
+    <p>
+      If the interval includes 1, the data are compatible with no association, but they are also compatible with every other value inside it. This does not show that there is no effect.
+    </p>
+
+    <h2>Odds Ratios Can Change Without Confounding</h2>
+
+    <p>
+      In linear regression, adding a predictor that is unrelated to X does not change what the slope of X estimates. Logistic regression is different.
+    </p>
+
+    <p>
+      Suppose a treatment is assigned at random in two equally large groups, one at low risk and one at high risk. The percentages show how many recover:
+    </p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Odds ratios within groups and overall">
+
+      <table style="display:table;min-width:0;white-space:normal">
+
+        <caption>Recovery in a randomized comparison</caption>
+
+        <thead>
+          <tr>
+            <th scope="col">Group</th>
+            <th scope="col">Control</th>
+            <th scope="col">Treated</th>
+            <th scope="col">Odds ratio</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr><th scope="row">High risk</th><td>10%</td><td>50%</td><td>9.00</td></tr>
+          <tr><th scope="row">Low risk</th><td>50%</td><td>90%</td><td>9.00</td></tr>
+          <tr><th scope="row">All</th><td>30%</td><td>70%</td><td>5.44</td></tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <p>
+      The odds ratio is 9 in each group but 5.44 overall. There is no confounding, because randomization made the groups comparable. The difference in probability is 40 points in every row. This property of the odds ratio is called non-collapsibility.
+    </p>
+
+    <div class="concept-box">
+
+      <strong>Practical consequence:</strong>
+
+      <p>
+        A change in a logistic coefficient after adding a predictor is not proof of confounding. Odds ratios from models with different sets of predictors are not directly comparable, even when they come from the same data.
+      </p>
+
+    </div>
+
+    <p>
+      <small>Reference: Greenland, S., Robins, J. M., &amp; Pearl, J. (1999). Confounding and collapsibility in causal inference. <em>Statistical Science</em>, 14(1), 29–46.</small>
     </p>
 
     <h2>Why Odds Ratios Are Popular</h2>
@@ -509,7 +591,7 @@ sidebar: false
       <strong>Core message:</strong>
 
       <p>
-        Logistic regression coefficients operate on the logit scale, but exponentiating them produces odds ratios that describe how predictors change the odds of an outcome. Odds ratios are usually the most practical way to interpret logistic regression effects.
+        Logistic regression coefficients operate on the logit scale, but exponentiating them produces odds ratios that describe how predictors change the odds of an outcome. To show practical importance, report predicted probabilities for realistic cases as well.
       </p>
 
     </div>
@@ -548,7 +630,9 @@ sidebar: false
 
         <li>Odds ratios are not the same as probability changes</li>
 
-        <li>Probability effects depend on the starting probability level</li>
+        <li>Probability effects depend on the starting probability level: an odds ratio of 2 turns 10% into 18.2% and 80% into 88.9%</li>
+
+        <li>An odds ratio can change when a predictor is added, even without confounding</li>
 
         <li>Odds ratios are widely used to communicate logistic regression results</li>
 

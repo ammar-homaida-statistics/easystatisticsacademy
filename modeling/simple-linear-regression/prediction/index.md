@@ -1,9 +1,10 @@
 ---
 layout: default
 title: Prediction
-description: Learn how regression models generate predictions, how to interpret predicted values, and the limitations of prediction in statistical modeling.
+description: Learn how regression makes predictions, how prediction intervals differ from confidence intervals for the mean, and why extrapolation is risky.
 permalink: /modeling/simple-linear-regression/prediction/
 sidebar: false
+math: true
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -38,6 +39,7 @@ localStorage.setItem(KEY, JSON.stringify({
     </div>
 
     <h1>Prediction</h1>
+    {% include lab-noscript.html %}
 
     <p class="lead">
       One of the most important uses of regression is prediction.
@@ -216,7 +218,7 @@ localStorage.setItem(KEY, JSON.stringify({
     </ul>
 
     <p>
-      Residuals capture these prediction errors.
+      These sources of variation also appear in the residuals of the data used to fit the line.
     </p>
 
     <h2>Prediction and Residuals</h2>
@@ -237,7 +239,19 @@ localStorage.setItem(KEY, JSON.stringify({
     </p>
 
     <p>
-      Smaller residuals generally imply more accurate predictions.
+      Residuals come from the same data that chose the line, so they are a little too optimistic as a guide to new cases. Let h<sub>ii</sub> be the <a href="/modeling/diagnostics/leverage/">leverage</a> of observation i, and h₀ the same quantity at a new value x₀. If the errors have variance σ²:
+    </p>
+
+    <ul class="bullets">
+
+      <li>A residual has variance σ²(1 − h<sub>ii</sub>), which is below σ²</li>
+
+      <li>A new prediction error has variance σ²(1 + h₀), which is above σ²</li>
+
+    </ul>
+
+    <p>
+      The gap is small in simple regression with many observations. It grows when a model has many coefficients, which is why predictions should be checked on data that were not used for fitting. See <a href="/modeling/model-fit-comparison/train-vs-test/">Train vs Test</a>.
     </p>
 
     <h2>Interpolation</h2>
@@ -252,7 +266,7 @@ localStorage.setItem(KEY, JSON.stringify({
 
     <ul class="bullets">
 
-      <li>Observed study hours range from 1 to 15</li>
+      <li>Observed study hours range from 1 to 12</li>
 
       <li>Prediction made for 10 study hours</li>
 
@@ -274,7 +288,7 @@ localStorage.setItem(KEY, JSON.stringify({
 
     <ul class="bullets">
 
-      <li>Observed study hours range from 1 to 15</li>
+      <li>Observed study hours range from 1 to 12</li>
 
       <li>Prediction made for 40 study hours</li>
 
@@ -286,6 +300,10 @@ localStorage.setItem(KEY, JSON.stringify({
 
     <p>
       Extrapolation can be risky because the assumed relationship may no longer hold.
+    </p>
+
+    <p>
+      Here the line gives 50 + 4(40) = 210 points. If the exam is marked out of 100, that is impossible. The equation does not know about the limit.
     </p>
 
     <div class="concept-box">
@@ -324,11 +342,11 @@ localStorage.setItem(KEY, JSON.stringify({
 
     <ul class="bullets">
 
-      <li>Small residuals</li>
+      <li>Low prediction error on new data</li>
 
-      <li>Low prediction error</li>
+      <li>Intervals that contain new outcomes about as often as claimed</li>
 
-      <li>Reasonable performance on new data</li>
+      <li>Similar performance on new data and on the data used for fitting</li>
 
     </ul>
 
@@ -343,11 +361,112 @@ localStorage.setItem(KEY, JSON.stringify({
     </p>
 
     <p>
-      A prediction interval provides a range of plausible outcomes for a future observation.
+      Two intervals are often confused. Both are centered at the predicted value ŷ₀ = b₀ + b₁x₀, but they answer different questions:
     </p>
 
+    <ul class="bullets">
+
+      <li><strong>Confidence interval for the mean:</strong> where is the average outcome of all cases with x = x₀?</li>
+
+      <li><strong>Prediction interval:</strong> where will the outcome of one new case with x = x₀ fall?</li>
+
+    </ul>
+
     <p>
-      These intervals are wider than confidence intervals for mean responses because individual outcomes contain additional variability.
+      Both use the same quantity, which grows as x₀ moves away from the mean of x:
+    </p>
+
+    \[
+h_0=\frac{1}{n}+\frac{(x_0-\bar{x})^2}{\sum(x_i-\bar{x})^2}
+\]
+
+    <p>
+      The confidence interval for the mean is:
+    </p>
+
+    \[
+\hat{y}_0\pm t\,s\sqrt{h_0}
+\]
+
+    <p>
+      The prediction interval has one extra term, the 1 under the root:
+    </p>
+
+    \[
+\hat{y}_0\pm t\,s\sqrt{1+h_0}
+\]
+
+    <p>
+      Here s is the residual standard error and t is the 97.5% point of the t distribution with n − 2 degrees of freedom, for 95% intervals. The extra 1 is the variance of the new case's own error. More data shrinks h₀ but not that 1.
+    </p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Half-widths of the two intervals for three sample sizes">
+
+      <table style="display:table;min-width:0;white-space:normal">
+
+        <caption>Half-width of each 95% interval at x₀ = x̄ when s = 4</caption>
+
+        <thead>
+          <tr>
+            <th scope="col">n</th>
+            <th scope="col">Mean</th>
+            <th scope="col">New case</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr><th scope="row">12</th><td>2.57</td><td>9.28</td></tr>
+          <tr><th scope="row">50</th><td>1.14</td><td>8.12</td></tr>
+          <tr><th scope="row">500</th><td>0.35</td><td>7.87</td></tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <p>
+      With 500 students we know the average score very well, yet one student's score is still uncertain by almost 8 points either way.
+    </p>
+
+    <div class="concept-box" id="esa-pi-lab" aria-labelledby="esa-pi-title" style="min-width:0;overflow-wrap:anywhere">
+      <h3 id="esa-pi-title">Interactive Explorer: Mean or New Case?</h3>
+      <p>The explorer simulates n students whose study hours are evenly spaced from 1 to 12. The true line is the example above, score = 50 + 4 × hours, and σ is the standard deviation of the errors. Move x₀ and watch both intervals. Coverage comes from 2,000 simulated samples, each with one new student at x₀.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+        <label style="flex:1 1 110px">Sample size n
+          <input id="esa-pi-n" type="number" min="5" max="200" step="1" value="12" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 110px">Error SD σ
+          <input id="esa-pi-sigma" type="number" min="0.5" max="15" step="0.5" value="4" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 180px">Shape of the errors
+          <select id="esa-pi-shape" style="width:100%;max-width:260px">
+            <option value="normal" selected>Normal</option>
+            <option value="skewed">Right-skewed</option>
+          </select></label>
+        <label style="flex:1 1 110px">Seed
+          <input id="esa-pi-seed" type="number" min="1" max="999999" step="1" value="120" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 100%">New value x₀: <output id="esa-pi-xvalue" for="esa-pi-x0">10.0</output> hours
+          <input id="esa-pi-x0" type="range" min="0" max="20" step="0.5" value="10" style="display:block;width:100%;max-width:420px;margin:0;box-sizing:border-box"></label>
+        <button type="button" class="btn" id="esa-pi-new">New seed</button>
+        <button type="button" class="btn btn-outline" id="esa-pi-reset">Reset</button>
+      </div>
+      <p id="esa-pi-status" role="status" aria-live="polite"></p>
+      <figure style="margin:0;max-width:420px">
+        <svg id="esa-pi-chart" viewBox="0 0 360 250" role="img" aria-label="Data, fitted line, confidence band and prediction band" style="width:100%;height:auto"></svg>
+        <figcaption>Dots: data. Narrow orange band: confidence intervals for the mean. Wide blue band: prediction intervals. Red bar: prediction interval at x₀. Dotted verticals: the range of the data.</figcaption>
+      </figure>
+      <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Both intervals and their simulated coverage">
+        <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+          <caption>Results at x₀</caption>
+          <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+          <tbody id="esa-pi-table"></tbody>
+        </table>
+      </div>
+      <p><strong>Default settings.</strong> The fitted line gives 90.84 points for 10 hours. The confidence interval for the mean runs from 87.49 to 94.18, and the prediction interval from 82.04 to 99.63.</p>
+      <p><strong>Large samples do not repair skewed errors.</strong> Set n = 200 and choose right-skewed errors. In a separate simulation of 400,000 samples, the interval for the mean covered the truth 94.8% of the time. The prediction interval looked fine as well, at 94.7%, but all of its misses were on one side: 5.3% of new outcomes fell above it and none below. The Central Limit Theorem helps the average, not a single case.</p>
+    </div>
+    <script src="/js/prediction-interval-lab.js" defer></script>
+
+    <p>
+      Both intervals assume that the line, the constant error variance and the independence of the cases are correct. The prediction interval also relies on normal errors at every sample size. For derivations and a real data example, see the course lesson <a href="/courses/regression/module-1/confidence-and-prediction-intervals/">Confidence and Prediction Intervals</a>.
     </p>
 
     <h2>Factors Affecting Prediction Quality</h2>
@@ -504,13 +623,13 @@ localStorage.setItem(KEY, JSON.stringify({
 
         <li>Predictions represent expected outcomes, not certainties</li>
 
-        <li>Residuals measure prediction errors</li>
+        <li>Residuals describe the data used for fitting, and errors on new cases are larger on average</li>
 
         <li>Interpolation is generally safer than extrapolation</li>
 
         <li>Prediction accuracy depends on relationship strength and data quality</li>
 
-        <li>Prediction intervals quantify uncertainty in future outcomes</li>
+        <li>A prediction interval is for one new case and stays wide in large samples; a confidence interval for the mean shrinks toward zero width</li>
 
         <li>Many real-world prediction problems require multiple predictors</li>
 

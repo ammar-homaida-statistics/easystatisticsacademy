@@ -5,6 +5,8 @@ description: Learn the independence assumption in regression, why dependent obse
 permalink: /modeling/assumptions/independence/
 sidebar: false
 math: true
+learning_resource: true
+translation_pair: assumption-independence
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,7 @@ math: true
     </div>
 
     <h1>Independence</h1>
+    <p><a href="/ar/modeling/assumptions/independence/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الاستقلال</a></p>
 
     <p class="lead">
       Regression assumes that observations contribute independent pieces of information.

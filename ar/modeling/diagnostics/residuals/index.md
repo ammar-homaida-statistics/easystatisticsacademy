@@ -152,7 +152,7 @@ e = y - \hat{y}
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/modeling/diagnostics/" hreflang="en" lang="en" dir="ltr">← Back to Block Home (English)</a>
+<a class="btn btn-outline" href="/ar/modeling/diagnostics/">→ صفحة الوحدة: التشخيص</a>
 <a class="btn" href="/ar/modeling/diagnostics/residual-plots/">التالي: مخططات البواقي ←</a>
 </div>
 </div></section>

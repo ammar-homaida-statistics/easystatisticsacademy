@@ -1,9 +1,11 @@
 ---
 layout: default
 title: Linearity
-description: Learn the linearity assumption in regression, why it matters, how to assess it, and what happens when relationships are not linear.
+description: Learn what the linearity assumption in regression means, why a model linear in its coefficients can still fit curves, and how to check the assumption.
 permalink: /modeling/assumptions/linearity/
 sidebar: false
+learning_resource: true
+translation_pair: assumption-linearity
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,13 +42,14 @@ sidebar: false
     </div>
 
     <h1>Linearity</h1>
+    <p><a href="/ar/modeling/assumptions/linearity/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الخطية</a></p>
 
     <p class="lead">
       The first major regression assumption concerns the shape of the relationship between predictors and the outcome.
     </p>
 
     <p class="lead">
-      Regression assumes that predictors are related to the outcome through a linear pattern, meaning changes in predictors produce approximately proportional changes in the expected outcome.
+      Regression assumes that predictors are related to the outcome through a linear pattern, meaning that equal steps in a predictor go with equal changes in the expected outcome.
     </p>
 
     <div class="hero-actions">
@@ -76,11 +79,11 @@ sidebar: false
     <h2>What Is the Linearity Assumption?</h2>
 
     <p>
-      Regression models assume that the expected value of the outcome changes linearly with the predictors.
+      A linear regression model assumes that the expected outcome is a sum of coefficients multiplied by the predictors entered in the model.
     </p>
 
     <p>
-      In practical terms, this means the model assumes that a straight-line relationship provides a reasonable description of the data.
+      If a predictor X is entered as it is, this means that the expected outcome changes along a straight line in X while the other predictors stay fixed.
     </p>
 
     <div class="concept-box">
@@ -88,7 +91,7 @@ sidebar: false
       <strong>Main idea:</strong>
 
       <p>
-        The linearity assumption states that the average relationship between predictors and the outcome can be represented by a linear function.
+        The linearity assumption states that the mean of the outcome has the form the model gives it. With untransformed predictors, that form is a straight line.
       </p>
 
     </div>
@@ -165,7 +168,7 @@ sidebar: false
     </p>
 
     <p>
-      This equation assumes a constant slope across all values of the predictor.
+      This equation assumes a constant slope across all values of the predictor. Equal steps in X give equal changes in the mean of Y. The mean of Y is not proportional to X unless β₀ = 0: with E(Y | X) = 50 + 4X, doubling X from 5 to 10 raises the mean from 70 to 90, which is not double.
     </p>
 
     <p>
@@ -216,6 +219,10 @@ sidebar: false
 
     <p>
       This pattern creates curvature rather than a straight line.
+    </p>
+
+    <p>
+      A model such as E(Y | X) = 40 + 15 ln(X) describes it. Going from 1 to 2 hours adds 15 ln(2) = 10.4 points, while going from 10 to 11 hours adds only 15 ln(1.1) = 1.4 points.
     </p>
 
     <h2>What Happens When Linearity Fails?</h2>
@@ -323,15 +330,38 @@ sidebar: false
     <h2>Linearity Does Not Mean Simplicity</h2>
 
     <p>
-      The term "linear" refers to the model's coefficients rather than necessarily the raw variables themselves.
+      The term "linear" in linear regression refers to the coefficients, not to the raw variables.
     </p>
 
     <p>
-      Analysts can often model nonlinear relationships by introducing transformed predictors while maintaining a linear regression framework.
+      So there are two different questions, and it helps to keep them apart:
     </p>
 
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Linear in the coefficients and straight in X">
+
+      <table style="display:table;min-width:0;white-space:normal">
+
+        <thead>
+          <tr>
+            <th scope="col">Mean of Y</th>
+            <th scope="col">Linear in the coefficients?</th>
+            <th scope="col">Straight line in X?</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr><th scope="row">β₀ + β₁X</th><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">β₀ + β₁X + β₂X²</th><td>Yes</td><td>No</td></tr>
+          <tr><th scope="row">β₀ + β₁ ln(X)</th><td>Yes</td><td>No</td></tr>
+          <tr><th scope="row">β₀ exp(β₁X)</th><td>No</td><td>No</td></tr>
+        </tbody>
+
+      </table>
+
+    </div>
+
     <p>
-      This distinction becomes important in more advanced modeling.
+      Ordinary least squares can fit the first three models. The second and third describe curves. The last one needs nonlinear least squares, or a model for the logarithm of Y, which makes a different assumption about the errors.
     </p>
 
     <h2>Possible Solutions</h2>
@@ -346,7 +376,7 @@ sidebar: false
 
       <li>Add polynomial terms</li>
 
-      <li>Use interaction terms</li>
+      <li>Add an interaction term, if the slope of one predictor depends on another</li>
 
       <li>Fit alternative models</li>
 
@@ -413,7 +443,7 @@ sidebar: false
       <strong>Core message:</strong>
 
       <p>
-        The linearity assumption states that predictors have approximately linear relationships with the expected outcome. When strong nonlinearity is present, coefficient interpretations and predictions may become unreliable, making diagnostic evaluation essential.
+        The linearity assumption states that the mean of the outcome has the form written in the model. The model must be linear in its coefficients, but transformed predictors let it follow curves. When strong curvature is ignored, coefficient interpretations and predictions may become unreliable.
       </p>
 
     </div>
@@ -442,7 +472,9 @@ sidebar: false
 
         <li>The linearity assumption concerns the average relationship between predictors and the outcome</li>
 
-        <li>Regression coefficients assume approximately constant effects</li>
+        <li>Linear regression is linear in the coefficients, so terms such as X² or ln(X) are allowed</li>
+
+        <li>With an untransformed predictor, equal steps in X give equal changes in the mean of Y</li>
 
         <li>Strong nonlinear relationships can distort interpretation and prediction</li>
 

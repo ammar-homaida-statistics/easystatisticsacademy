@@ -6902,9 +6902,9 @@ class SearchTests(unittest.TestCase):
         self.page.set_viewport_size({"width":375,"height":650})
         # An unpaired English page (Variance gained an Arabic pair in Batch #112, Range in
         # Batch #113, Model Comparison in Batch #114, Weighted Mean in Batch #115 and Diagnostics
-        # Residuals in Batch #118 and Cook's Distance in Batch #119, so use Diagnostic Workflow,
-        # which is still English-only).
-        self.page.goto(self.origin+"/modeling/diagnostics/diagnostic-workflow/",wait_until="networkidle")
+        # Residuals in Batch #118, Cook's Distance in Batch #119 and Diagnostic Workflow in
+        # Batch #120, so use Model Building, which is still English-only).
+        self.page.goto(self.origin+"/modeling/multiple-regression/model-building/",wait_until="networkidle")
         header=self.page.locator(".site-header")
         self.assertLessEqual(header.evaluate("e=>e.getBoundingClientRect().height"),125)
         arabic=self.page.get_by_role("group",name="Language selection").locator('a[lang="ar"]')

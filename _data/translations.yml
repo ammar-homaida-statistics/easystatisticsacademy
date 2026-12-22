@@ -419,6 +419,24 @@
 - id: cooks-distance
   en: /modeling/diagnostics/cooks-distance/
   ar: /ar/modeling/diagnostics/cooks-distance/
+- id: diagnostic-workflow
+  en: /modeling/diagnostics/diagnostic-workflow/
+  ar: /ar/modeling/diagnostics/diagnostic-workflow/
+- id: diagnostics-hub
+  en: /modeling/diagnostics/
+  ar: /ar/modeling/diagnostics/
+- id: assumption-linearity
+  en: /modeling/assumptions/linearity/
+  ar: /ar/modeling/assumptions/linearity/
+- id: assumption-independence
+  en: /modeling/assumptions/independence/
+  ar: /ar/modeling/assumptions/independence/
+- id: assumption-homoscedasticity
+  en: /modeling/assumptions/homoscedasticity/
+  ar: /ar/modeling/assumptions/homoscedasticity/
+- id: assumption-normality
+  en: /modeling/assumptions/normality/
+  ar: /ar/modeling/assumptions/normality/
 - id: shape-hub
   en: /descriptive/shape/
   ar: /ar/descriptive/shape/
