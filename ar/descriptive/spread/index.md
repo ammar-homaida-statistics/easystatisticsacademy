@@ -83,7 +83,7 @@ translation_pair: spread-hub
 <section class="section section-slim"><div class="callout">
 <div class="callout-copy"><h2>مخرجات الوحدة 5</h2><ul class="bullets"><li>فهم لماذا يُعدّ التشتت ضروريًا لتفسير البيانات</li><li>اختيار مقاييس التشتت المناسبة بحسب شكل التوزيع</li><li>تفسير التباين والانحراف المعياري تفسيرًا صحيحًا</li><li>استعمال المقاييس الحصينة عند وجود قيم شاذة</li><li>مقارنة التشتت بين مجموعات البيانات بمسؤولية</li><li>الاستعداد لوحدة شكل التوزيع والتوحيد المعياري (الوحدة 6)</li></ul></div>
 <div class="callout-side">
-<div class="mini"><div class="mini-title">الوحدة التالية</div><div class="mini-body">تابع إلى <a href="/ar/descriptive/shape/why-shape-matters/"><strong>الوحدة 6 — شكل التوزيع: لماذا يهمّ شكل التوزيع؟</strong></a></div></div>
+<div class="mini"><div class="mini-title">الوحدة التالية</div><div class="mini-body">تابع إلى <a href="/ar/descriptive/shape/"><strong>الوحدة 6 — شكل التوزيع والتوحيد المعياري</strong></a>، وأول دروسها <a href="/ar/descriptive/shape/why-shape-matters/">لماذا يهمّ شكل التوزيع؟</a></div></div>
 <div class="mini"><div class="mini-title">مبدأ أساسي</div><div class="mini-body">المتوسطات وحدها ناقصة؛ فالتشتت هو الذي يحدد كيف تتصرف البيانات فعلًا.</div></div>
 </div>
 </div></section>

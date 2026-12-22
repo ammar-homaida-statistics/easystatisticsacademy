@@ -153,7 +153,7 @@ class Pages(unittest.TestCase):
         self.assertIn('href="/ar%srange/"'%SP,nav(a(SP+"interquartile-range/")))
         self.assertNotIn('href="%srange/" hreflang="en"'%SP,a(SP+"interquartile-range/"))
         cv=a(SP+"coefficient-of-variation/");self.assertEqual(cv.count('href="/ar%sreporting-spread-properly/"'%SP),3);self.assertNotIn('href="%sreporting-spread-properly/"'%SP,cv)
-        rs=nav(a(SP+"reporting-spread-properly/"));self.assertIn('href="/ar%scoefficient-of-variation/"'%SP,rs);self.assertIn('href="/descriptive/shape/" hreflang="en"',rs)
+        rs=nav(a(SP+"reporting-spread-properly/"));self.assertIn('href="/ar%scoefficient-of-variation/"'%SP,rs);self.assertIn('href="/ar/descriptive/shape/"',rs)  # Arabic hub since Batch #118
 
     def test_aic_bic_formulas_example_and_label(self):
         en=page(MF+"aic-bic/");ar=page("/ar"+MF+"aic-bic/")

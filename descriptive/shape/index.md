@@ -4,6 +4,8 @@ title: Block 6 — Distribution Shape & Standardization
 description: Learn how distribution shape changes interpretation using skewness, tails, normal patterns, and z-score standardization.
 permalink: /descriptive/shape/
 sidebar: false
+learning_resource: true
+translation_pair: shape-hub
 ---
 
 <!-- SAVE LAST VISITED BLOCK -->
@@ -42,6 +44,8 @@ sidebar: false
       </div>
 
       <h1>Block 6 — Distribution Shape &amp; Standard<wbr>ization</h1>
+
+      <p><a href="/ar/descriptive/shape/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية من هذه الوحدة: شكل التوزيع والتوحيد المعياري</a></p>
 
       <p class="lead">
         Center and spread are not enough.

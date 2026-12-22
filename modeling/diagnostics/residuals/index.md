@@ -5,6 +5,8 @@ seo_title: Residuals for Regression Diagnostics
 description: Learn what residuals are, why they are central to regression diagnostics, and how they help analysts evaluate model quality.
 permalink: /modeling/diagnostics/residuals/
 sidebar: false
+learning_resource: true
+translation_pair: diagnostics-residuals
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,8 @@ sidebar: false
     </div>
 
     <h1>Residuals</h1>
+
+    <p><a href="/ar/modeling/diagnostics/residuals/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: البواقي</a></p>
 
     <p class="lead">
       Every regression model makes mistakes.

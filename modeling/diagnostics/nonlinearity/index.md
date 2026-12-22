@@ -4,6 +4,8 @@ title: Diagnosing Nonlinearity
 description: Learn how to identify nonlinear relationships in regression models, why nonlinearity matters, and how analysts respond when linear assumptions fail.
 permalink: /modeling/diagnostics/nonlinearity/
 sidebar: false
+learning_resource: true
+translation_pair: diagnosing-nonlinearity
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Diagnosing Nonlinearity</h1>
+
+    <p><a href="/ar/modeling/diagnostics/nonlinearity/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: تشخيص اللاخطية</a></p>
 
     <p class="lead">
       Linear regression assumes that predictors have approximately linear relationships with the outcome.

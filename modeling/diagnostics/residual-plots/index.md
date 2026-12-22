@@ -4,6 +4,8 @@ title: Residual Plots
 description: Learn how residual plots help diagnose regression models by revealing patterns, assumption violations, and opportunities for model improvement.
 permalink: /modeling/diagnostics/residual-plots/
 sidebar: false
+learning_resource: true
+translation_pair: residual-plots
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -42,6 +44,8 @@ sidebar: false
     <h1>Residual Plots</h1>
 
     {% include lab-noscript.html %}
+
+    <p><a href="/ar/modeling/diagnostics/residual-plots/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: مخططات البواقي</a></p>
 
     <p class="lead">
       Residuals contain valuable information about how well a regression model fits the data.
@@ -117,11 +121,13 @@ sidebar: false
 
       <li>Outliers</li>
 
-      <li>Influential observations</li>
-
       <li>Model misspecification</li>
 
     </ul>
+
+    <p>
+      They do not reliably show influential observations. A point with unusual predictor values can pull the line toward itself and end up with an ordinary residual. Use <a href="/modeling/diagnostics/leverage/">leverage</a> and <a href="/modeling/diagnostics/cooks-distance/">Cook's Distance</a> for that.
+    </p>
 
     <p>
       For this reason, residual plots are a standard part of regression diagnostics.
@@ -345,7 +351,7 @@ sidebar: false
     </p>
 
     <p>
-      Persistent deviation from zero may indicate systematic bias.
+      Look at this region by region. When the model has an intercept, least squares forces the residuals to average exactly zero overall, so only a local run above or below zero is a sign of systematic bias.
     </p>
 
     <h2>Residual Plots and Assumption Checking</h2>
@@ -369,7 +375,7 @@ sidebar: false
 
           <tr>
             <td>Random scatter</td>
-            <td>Assumptions appear reasonable</td>
+            <td>No sign of curvature or changing variance</td>
           </tr>
 
           <tr>
@@ -397,6 +403,10 @@ sidebar: false
       </table>
 
     </div>
+
+    <p>
+      One assumption is missing from the table: independence. Random scatter in this plot does not show that the observations are independent. Judge that from the study design and, for data with a time order, from a plot of the residuals in that order. See <a href="/modeling/assumptions/independence/">Independence</a>.
+    </p>
 
     <h2>Residuals Versus Predictors</h2>
 
