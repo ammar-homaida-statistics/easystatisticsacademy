@@ -4,6 +4,7 @@ title: Independence
 description: Learn the independence assumption in regression, why dependent observations create problems, and how analysts detect and address violations.
 permalink: /modeling/assumptions/independence/
 sidebar: false
+math: true
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -104,11 +105,11 @@ sidebar: false
     </p>
 
     <p>
-      When observations are dependent, the effective amount of information in the dataset becomes smaller than the sample size suggests.
+      When observations are positively dependent, meaning that related observations tend to resemble each other, the effective amount of information in the dataset is often smaller than the sample size suggests.
     </p>
 
     <p>
-      As a result, uncertainty may be underestimated.
+      As a result, uncertainty is often underestimated.
     </p>
 
     <h2>An Everyday Example</h2>
@@ -152,7 +153,7 @@ sidebar: false
       <strong>Key insight:</strong>
 
       <p>
-        Dependence reduces the amount of truly independent information available for estimation.
+        Positive dependence usually reduces the amount of independent information available for estimation.
       </p>
 
     </div>
@@ -304,10 +305,32 @@ sidebar: false
       <strong>Important warning:</strong>
 
       <p>
-        Independence violations often make uncertainty appear smaller than it truly is.
+        Positive dependence, the most common kind, often makes uncertainty appear smaller than it truly is.
       </p>
 
     </div>
+
+    <h2>The Direction Depends on the Dependence</h2>
+
+    <p>
+      Intervals are not always too narrow. The table shows a straight-line trend fitted to 50 equally spaced time points, where the correlation between neighboring errors is ρ and fades with distance (an AR(1) process). SE is the usual least-squares standard error, averaged over samples, and coverage is how often the usual 95% interval contains the true slope.
+    </p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Effect of autocorrelation on the slope interval">
+      <table>
+        <caption>Usual 95% interval for a trend, n = 50</caption>
+        <thead><tr><th scope="col">ρ</th><th scope="col">SE ÷ true SD</th><th scope="col">Coverage</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">−0.5</th><td>1.69</td><td>99.8%</td></tr>
+          <tr><th scope="row">0</th><td>1.00</td><td>95.0%</td></tr>
+          <tr><th scope="row">0.5</th><td>0.58</td><td>74.5%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Positive autocorrelation makes the interval too narrow, and negative autocorrelation makes it too wide. The predictor matters as well: when x itself has no pattern over time, the same errors with ρ = 0.5 leave the coverage of the slope interval at 95.0%. The coverages come from simulations of at least 100,000 samples per setting.
+    </p>
 
     <h2>How Independence Is Assessed</h2>
 
@@ -366,11 +389,33 @@ sidebar: false
     </p>
 
     <p>
-      It helps identify autocorrelation in regression residuals.
+      It compares each residual with the one before it:
+    </p>
+
+    \[
+d=\frac{\sum_{t=2}^{n}(e_t-e_{t-1})^2}{\sum_{t=1}^{n}e_t^2}
+\]
+
+    <p>
+      The statistic lies between 0 and 4, and is roughly 2(1 − r₁), where r₁ is the correlation between neighboring residuals:
+    </p>
+
+    <ul class="bullets">
+
+      <li>Near 2: little first-order autocorrelation</li>
+
+      <li>Toward 0: positive autocorrelation</li>
+
+      <li>Toward 4: negative autocorrelation</li>
+
+    </ul>
+
+    <p>
+      For example, take ten residuals in time order: 1.2, 0.9, 1.1, 0.4, −0.3, −0.8, −1.0, −0.9, −0.6, 0.0. The squared changes sum to 1.86 and the squared residuals to 6.52, so d = 1.86 / 6.52 = 0.29. The residuals drift slowly instead of jumping around zero, which is strong positive autocorrelation.
     </p>
 
     <p>
-      Values indicating strong autocorrelation suggest that independence may not hold.
+      The statistic has limits. It needs a meaningful order, it looks only at neighboring residuals, and it is biased toward 2 when the model uses a lagged value of the outcome as a predictor. It cannot detect dependence within groups.
     </p>
 
     <h2>Addressing Dependence</h2>
@@ -444,7 +489,7 @@ sidebar: false
       <strong>Core message:</strong>
 
       <p>
-        The independence assumption requires observations to contribute separate information. Violations often affect standard errors, confidence intervals, and hypothesis tests by making uncertainty appear smaller than it truly is.
+        The independence assumption requires observations to contribute separate information. Violations distort standard errors, confidence intervals, and hypothesis tests. Positive dependence, the most common kind, often makes uncertainty appear smaller than it truly is.
       </p>
 
     </div>
@@ -473,7 +518,7 @@ sidebar: false
 
         <li>Independence means observations do not provide redundant information</li>
 
-        <li>Dependence reduces the effective amount of information in a dataset</li>
+        <li>Positive dependence usually reduces the effective amount of information in a dataset</li>
 
         <li>Common sources include repeated measures, clusters, and time-series data</li>
 
@@ -481,7 +526,9 @@ sidebar: false
 
         <li>Violations often affect standard errors and hypothesis tests more than coefficient estimates</li>
 
-        <li>Dependence can produce confidence intervals that are too narrow and p-values that are too small</li>
+        <li>Positive dependence often produces confidence intervals that are too narrow and p-values that are too small; negative dependence can do the opposite</li>
+
+        <li>The Durbin–Watson statistic runs from 0 to 4, and values near 2 suggest little first-order autocorrelation</li>
 
         <li>Study design is an important tool for evaluating independence</li>
 

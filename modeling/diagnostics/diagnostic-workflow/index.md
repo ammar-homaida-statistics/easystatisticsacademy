@@ -221,10 +221,34 @@ sidebar: false
       Funnel-shaped residual plots often indicate heteroscedasticity.
     </p>
 
-    <h2>Step 5: Evaluate Normality</h2>
+    <h2>Step 5: Check Independence</h2>
 
     <p>
-      Normality diagnostics help assess whether residual distributions are approximately normal.
+      Residual plots against fitted values say little about independence, so this step starts with how the data were collected.
+    </p>
+
+    <p>
+      Analysts ask:
+    </p>
+
+    <ul class="bullets">
+
+      <li>Were the same people or units measured more than once?</li>
+
+      <li>Do observations belong to groups, such as schools or clinics?</li>
+
+      <li>Were the data recorded over time or across space?</li>
+
+    </ul>
+
+    <p>
+      If the data have a time order, plot the residuals in that order and check for autocorrelation. Dependence often makes standard errors too small, and a larger sample does not fix it. See <a href="/modeling/assumptions/independence/">Independence</a>.
+    </p>
+
+    <h2>Step 6: Evaluate Normality</h2>
+
+    <p>
+      Normality diagnostics use the residuals to judge whether the model's errors are approximately normal.
     </p>
 
     <p>
@@ -242,10 +266,10 @@ sidebar: false
     </ul>
 
     <p>
-      These diagnostics are especially relevant when inference is important.
+      These diagnostics matter most for inference in small samples and for prediction intervals. The <a href="/modeling/assumptions/normality/">Normality</a> lesson has an interactive Q–Q plot.
     </p>
 
-    <h2>Step 6: Search for Outliers</h2>
+    <h2>Step 7: Search for Outliers</h2>
 
     <p>
       Analysts investigate observations with unusually large residuals.
@@ -269,7 +293,7 @@ sidebar: false
       Outlier investigation helps determine whether unusual observations affect conclusions.
     </p>
 
-    <h2>Step 7: Examine Leverage</h2>
+    <h2>Step 8: Examine Leverage</h2>
 
     <p>
       High-leverage observations occupy unusual locations in the predictor space.
@@ -283,7 +307,7 @@ sidebar: false
       Leverage diagnostics help highlight observations that deserve closer inspection.
     </p>
 
-    <h2>Step 8: Evaluate Influence</h2>
+    <h2>Step 9: Evaluate Influence</h2>
 
     <p>
       Influence diagnostics determine whether observations actually change the model.
@@ -317,7 +341,7 @@ sidebar: false
 
     </div>
 
-    <h2>Step 9: Assess Practical Consequences</h2>
+    <h2>Step 10: Assess Practical Consequences</h2>
 
     <p>
       Finding a diagnostic issue does not automatically invalidate a model.
@@ -343,7 +367,7 @@ sidebar: false
       Practical importance is often more relevant than perfect assumptions.
     </p>
 
-    <h2>Step 10: Revise the Model If Necessary</h2>
+    <h2>Step 11: Revise the Model If Necessary</h2>
 
     <p>
       Diagnostics often suggest improvements.
@@ -399,6 +423,24 @@ sidebar: false
       This iterative process helps improve model quality over time.
     </p>
 
+    <div class="concept-box">
+
+      <strong>Important warning:</strong>
+
+      <p>
+        P-values and confidence intervals from the final model do not know that you revised it. They are calculated as if that model had been chosen before seeing the data.
+      </p>
+
+      <p>
+        A simulation shows the size of the problem. We generated 200,000 samples of 50 observations in which x and y were unrelated, deleted every observation whose externally studentized residual was beyond ±2, and refitted. The 5% test of the slope then rejected 11.4% of the time, instead of 5%.
+      </p>
+
+      <p>
+        Report the changes you made and why, show the results before and after them, and confirm important findings on new data when you can.
+      </p>
+
+    </div>
+
     <h2>A Practical Checklist</h2>
 
     <div class="table-wrap">
@@ -430,8 +472,13 @@ sidebar: false
           </tr>
 
           <tr>
+            <td>Independence</td>
+            <td>Could observations be linked through time, groups, or repeated measurement?</td>
+          </tr>
+
+          <tr>
             <td>Normality</td>
-            <td>Are residuals approximately normal?</td>
+            <td>Do the residuals suggest approximately normal errors?</td>
           </tr>
 
           <tr>
@@ -523,7 +570,9 @@ sidebar: false
 
         <li>Residual analysis is the foundation of model evaluation</li>
 
-        <li>Linearity, variance, normality, leverage, and influence should all be assessed</li>
+        <li>Linearity, variance, independence, normality, leverage, and influence should all be assessed</li>
+
+        <li>Independence is judged mainly from how the data were collected</li>
 
         <li>Diagnostic issues should be evaluated based on practical consequences</li>
 
@@ -531,7 +580,7 @@ sidebar: false
 
         <li>Diagnostics support both model understanding and model refinement</li>
 
-        <li>Model evaluation is typically an iterative process</li>
+        <li>Model evaluation is typically an iterative process, and p-values from the final model ignore the revisions that led to it</li>
 
         <li>A systematic workflow improves the reliability of statistical conclusions</li>
 

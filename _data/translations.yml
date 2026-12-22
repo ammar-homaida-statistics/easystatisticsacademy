@@ -395,3 +395,18 @@
 - id: spread-hub
   en: /descriptive/spread/
   ar: /ar/descriptive/spread/
+- id: diagnostics-residuals
+  en: /modeling/diagnostics/residuals/
+  ar: /ar/modeling/diagnostics/residuals/
+- id: residual-plots
+  en: /modeling/diagnostics/residual-plots/
+  ar: /ar/modeling/diagnostics/residual-plots/
+- id: diagnosing-nonlinearity
+  en: /modeling/diagnostics/nonlinearity/
+  ar: /ar/modeling/diagnostics/nonlinearity/
+- id: diagnosing-heteroscedasticity
+  en: /modeling/diagnostics/heteroscedasticity/
+  ar: /ar/modeling/diagnostics/heteroscedasticity/
+- id: shape-hub
+  en: /descriptive/shape/
+  ar: /ar/descriptive/shape/

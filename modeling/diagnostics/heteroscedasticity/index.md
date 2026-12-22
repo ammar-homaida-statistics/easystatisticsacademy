@@ -4,6 +4,8 @@ title: Diagnosing Heteroscedasticity
 description: Learn how to identify heteroscedasticity in regression models, understand its consequences, and explore common approaches for addressing it.
 permalink: /modeling/diagnostics/heteroscedasticity/
 sidebar: false
+learning_resource: true
+translation_pair: diagnosing-heteroscedasticity
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,8 @@ sidebar: false
 
     <h1>Diagnosing Hetero<wbr>scedasticity</h1>
     {% include lab-noscript.html %}
+
+    <p><a href="/ar/modeling/diagnostics/heteroscedasticity/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: تشخيص عدم تجانس التباين</a></p>
 
     <p class="lead">
       A key regression assumption is that residual variability remains approximately constant across the range of predictions.

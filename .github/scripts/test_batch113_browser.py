@@ -103,7 +103,7 @@ class Browser113(unittest.TestCase):
                (AB,("/ar"+MF+"model-comparison/","/ar"+MF+"model-selection-thinking/")),
                (SP+"what-is-variability/",("/ar/descriptive/center/reporting-center-properly/","/ar"+SP+"range/")),
                (SP+"range/",("/ar"+SP+"what-is-variability/","/ar"+SP+"interquartile-range/")),
-               (SP+"reporting-spread-properly/",("/ar"+SP+"coefficient-of-variation/","/descriptive/shape/")),
+               (SP+"reporting-spread-properly/",("/ar"+SP+"coefficient-of-variation/","/ar/descriptive/shape/")),  # Arabic hub since Batch #118
                (MF+"train-vs-test/",("/ar"+UF,"/ar"+MF+"model-comparison/")),
                (MF+"overfitting/",("/ar"+MF+"adjusted-r-squared/","/ar"+UF)),
                (SP+"interquartile-range/",("/ar"+SP+"range/","/ar"+SP+"variance/")))

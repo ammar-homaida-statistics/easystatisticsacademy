@@ -60,6 +60,10 @@ lang: ar
 <p><a href="/ar/inference/interpretation-reporting/reporting-results-clear-language/">الإبلاغ عن النتائج بلغة واضحة — درس عربي</a></p>
 <p><a href="/ar/inference/interpretation-reporting/tables-figures-and-visual-communication/">الجداول والأشكال والتواصل البصري — درس عربي</a></p>
 <p><a href="/ar/inference/interpretation-reporting/reproducibility-and-analysis-checklist/">قابلية إعادة الإنتاج وقائمة التحقق من التحليل — درس عربي</a></p>
+<p><a href="/ar/modeling/diagnostics/residuals/">البواقي — درس عربي يفتتح تشخيص الانحدار</a></p>
+<p><a href="/ar/modeling/diagnostics/residual-plots/">مخططات البواقي — درس عربي ومستكشف تفاعلي للأنماط</a></p>
+<p><a href="/ar/modeling/diagnostics/nonlinearity/">تشخيص اللاخطية — درس عربي</a></p>
+<p><a href="/ar/modeling/diagnostics/heteroscedasticity/">تشخيص عدم تجانس التباين — درس عربي ومستكشف الأخطاء المعيارية الحصينة</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/what-is-model-fit/">ما ملاءمة النموذج؟ — درس عربي يفتتح وحدة ملاءمة النماذج ومقارنتها</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/r-squared/">معامل التحديد R² في مقارنة النماذج — درس عربي</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/adjusted-r-squared/">معامل التحديد المعدَّل — أول درس عربي في النمذجة مع مستكشف تفاعلي</a></p>
@@ -85,6 +89,7 @@ lang: ar
 <p><a href="/ar/descriptive/center/winsorized-mean/">المتوسط المُونْسَر — درس عربي ومستكشف المقاييس الحصينة</a></p>
 <p><a href="/ar/descriptive/center/center-for-ordinal-data/">المركز في البيانات الرتبية — درس عربي</a></p>
 <p><a href="/ar/descriptive/center/reporting-center-properly/">عرض مقاييس المركز بطريقة صحيحة — درس عربي ختامي لوحدة المركز</a></p>
+<p><a href="/ar/descriptive/shape/">وحدة شكل التوزيع والتوحيد المعياري — صفحة الوحدة بتسعة دروس عربية</a></p>
 <p><a href="/ar/descriptive/shape/why-shape-matters/">لماذا يهمّ شكل التوزيع؟ — درس عربي يفتتح وحدة شكل التوزيع</a></p>
 <p><a href="/ar/descriptive/shape/symmetry-and-skewness/">التماثل والالتواء — درس عربي ومستكشف معاملات الالتواء</a></p>
 <p><a href="/ar/descriptive/shape/skewness-and-center-choice/">الالتواء واختيار مقياس المركز — درس عربي</a></p>
