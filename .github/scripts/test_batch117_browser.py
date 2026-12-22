@@ -40,10 +40,25 @@ class Browser117(unittest.TestCase):
         self.ctx.close()
     def visit(self,route):
         self.page.goto(self.origin+route,wait_until="networkidle")
+    def widest(self,selector):
+        """Elements and text that end to the right of the box, widest first, plus the font in use."""
+        found=self.page.locator(selector).evaluate("""m=>{const R=m.getBoundingClientRect().left+m.clientWidth,o=[];
+            for(const e of m.querySelectorAll('*')){const c=getComputedStyle(e),r=e.getBoundingClientRect();
+              if(r.right>R+1||(e.scrollWidth>e.clientWidth+1&&e.clientWidth&&c.overflowX==='visible'))
+                o.push([Math.round(r.right-R),Math.round(r.width),e.scrollWidth,e.tagName+'#'+e.id+'.'+String(e.className.baseVal??e.className).slice(0,30),(e.textContent||'').trim().slice(0,50),c.whiteSpace]);}
+            const w=document.createTreeWalker(m,4);let n;while(n=w.nextNode()){const g=document.createRange();g.selectNodeContents(n);
+              const x=Math.max(0,...[...g.getClientRects()].map(c=>c.right))-R;if(x>1)o.push([Math.round(x),'text',n.parentElement.tagName,n.nodeValue.trim().slice(0,60)]);}
+            return o.sort((a,b)=>b[0]-a[0]).slice(0,14);}""")
+        cdp=self.ctx.new_cdp_session(self.page);cdp.send("DOM.enable");cdp.send("CSS.enable")
+        root=cdp.send("DOM.getDocument")["root"]["nodeId"]
+        node=cdp.send("DOM.querySelector",{"nodeId":root,"selector":"main p"})["nodeId"]
+        return {"font":[f["familyName"] for f in cdp.send("CSS.getPlatformFontsForNode",{"nodeId":node})["fonts"]],"found":found}
+
     def fit(self,selector,width):
         rect=self.page.locator(selector).evaluate("""e=>({left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right,scroll:e.scrollWidth,client:e.clientWidth})""")
         self.assertGreaterEqual(rect["left"],-2,rect)
         self.assertLessEqual(rect["right"],width+2,rect)
+        if rect["scroll"]-rect["client"]>2:rect["wide"]=self.widest(selector)  # name the cause in the failure message
         self.assertLessEqual(rect["scroll"]-rect["client"],2,rect)
         doc=self.page.evaluate("()=>document.documentElement.scrollWidth")
         wide=self.page.evaluate("""w=>[...document.querySelectorAll('body *')].filter(e=>{if(e.getBoundingClientRect().right<=w+1)return false;
