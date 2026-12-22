@@ -5,6 +5,8 @@ seo_title: Outliers in Regression Modeling
 description: Learn what outliers are, why they matter in regression analysis, how they influence models, and how analysts investigate unusual observations.
 permalink: /modeling/assumptions/outliers/
 sidebar: false
+learning_resource: true
+translation_pair: assumption-outliers
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,7 @@ sidebar: false
     </div>
 
     <h1>Outliers</h1>
+    <p><a href="/ar/modeling/assumptions/outliers/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: القيم الشاذة</a></p>
 
     <p class="lead">
       Most observations follow the general pattern present in a dataset.

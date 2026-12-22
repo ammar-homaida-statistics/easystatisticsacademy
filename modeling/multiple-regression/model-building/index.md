@@ -4,6 +4,7 @@ title: Model Building
 description: Learn how regression models are constructed, how predictors are selected, and how analysts balance simplicity, interpretability, and predictive performance.
 permalink: /modeling/multiple-regression/model-building/
 sidebar: false
+math: true
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +41,7 @@ sidebar: false
     </div>
 
     <h1>Model Building</h1>
+    {% include lab-noscript.html %}
 
     <p class="lead">
       Building a regression model involves more than fitting an equation to data.
@@ -178,21 +180,21 @@ sidebar: false
     <h2>Including Relevant Variables</h2>
 
     <p>
-      Omitting important predictors can create:
+      What an omitted predictor does depends on its role:
     </p>
 
     <ul class="bullets">
 
-      <li>Bias</li>
+      <li>Leaving out a confounder biases the slope of the predictor you care about</li>
 
-      <li>Confounding</li>
+      <li>Leaving out a predictor of the outcome that is unrelated to the others does not bias their slopes, but it leaves more unexplained variation and usually larger standard errors</li>
 
-      <li>Poor predictions</li>
+      <li>Either omission can make predictions less accurate</li>
 
     </ul>
 
     <p>
-      Including relevant variables often improves both interpretation and performance.
+      Adding a variable can also do harm. If the goal is the total effect of a predictor, do not adjust for a mediator, which lies between the predictor and the outcome, or for a collider, which both of them influence. The <a href="/modeling/multiple-regression/confounding/">Confounding</a> lesson shows the size of the bias.
     </p>
 
     <h2>Avoiding Irrelevant Variables</h2>
@@ -396,7 +398,128 @@ sidebar: false
     </ul>
 
     <p>
-      This cycle continues until a satisfactory model is obtained.
+      This cycle is useful for finding out what a model misses. It should not run until the results look satisfactory, because every choice guided by the data changes what the final p-values and intervals mean.
+    </p>
+
+    <h2>The Price of Choosing with the Same Data</h2>
+
+    <p>
+      An ordinary p-value or confidence interval assumes that the model was chosen before anyone looked at the data. If the same data also chose the predictor, that promise no longer holds.
+    </p>
+
+    <p>
+      Suppose none of k independent candidate predictors is related to the outcome. You test each one and report the strongest. The chance that its p-value is below 0.05 is then:
+    </p>
+
+    \[
+1-0.95^k
+\]
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Chance that the strongest of k unrelated predictors looks significant">
+
+      <table style="display:table;min-width:0;white-space:normal">
+
+        <thead>
+          <tr>
+            <th scope="col">Candidates k</th>
+            <th scope="col">Strongest has p < 0.05</th>
+            <th scope="col">Its 95% interval contains 0</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <th scope="row">1</th>
+            <td>5.0%</td>
+            <td>95.0%</td>
+          </tr>
+
+          <tr>
+            <th scope="row">5</th>
+            <td>22.6%</td>
+            <td>77.4%</td>
+          </tr>
+
+          <tr>
+            <th scope="row">10</th>
+            <td>40.1%</td>
+            <td>59.9%</td>
+          </tr>
+
+          <tr>
+            <th scope="row">20</th>
+            <td>64.2%</td>
+            <td>35.8%</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <p>
+      With ten candidates, four studies out of ten would report a "significant" predictor although nothing is there. Its interval is still labelled 95% but contains the true value only 59.9% of the time.
+    </p>
+
+    <p>
+      Real effects are affected too. A predictor is more likely to be chosen in samples that happen to exaggerate its slope, so the slopes that get reported tend to be too large in size.
+    </p>
+
+    <div class="concept-box" id="esa-sel-lab" aria-labelledby="esa-sel-title" style="min-width:0;overflow-wrap:anywhere">
+      <h3 id="esa-sel-title">Interactive Explorer: Choose First, Test Later</h3>
+      <p>The explorer creates 2,000 samples with k candidate predictors. Only X₁ can have a real effect. In every sample it reports one simple regression slope in three ways: for X₁, fixed in advance; for the candidate with the largest |t|, using the same data; and for the candidate chosen in the first half of the data, tested in the second half.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+        <label style="flex:1 1 130px">Candidates k
+          <input id="esa-sel-k" type="number" min="1" max="20" step="1" value="10" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 130px">True slope of X₁
+          <input id="esa-sel-beta" type="number" min="0" max="1" step="0.1" value="0" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 130px">Sample size n (even)
+          <input id="esa-sel-n" type="number" min="20" max="100" step="2" value="50" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 130px">Seed
+          <input id="esa-sel-seed" type="number" min="1" max="999999" step="1" value="121" style="width:100%;max-width:130px"></label>
+        <button type="button" class="btn" id="esa-sel-new">New seed</button>
+        <button type="button" class="btn btn-outline" id="esa-sel-reset">Reset</button>
+      </div>
+      <p id="esa-sel-status" role="status" aria-live="polite"></p>
+      <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Results of the three ways to choose">
+        <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+          <caption>Results over 2,000 samples</caption>
+          <thead><tr><th scope="col">Result</th><th scope="col">Fixed</th><th scope="col">Same data</th><th scope="col">Split</th></tr></thead>
+          <tbody id="esa-sel-table"></tbody>
+        </table>
+      </div>
+      <figure style="margin:0;max-width:420px">
+        <svg id="esa-sel-chart" viewBox="0 0 360 230" role="img" aria-label="First 40 confidence intervals after choosing on the same data" style="width:100%;height:auto"></svg>
+        <figcaption>The first 40 intervals after choosing on the same data, shown as distance from the true slope. Thin blue intervals contain it. Thick orange intervals miss it.</figcaption>
+      </figure>
+      <p><strong>Try this:</strong></p>
+      <ul class="bullets">
+        <li>Set k to 1. With nothing to choose from, choosing on the same data is as good as fixing the predictor in advance.</li>
+        <li>Set the slope to 0.3. The average reported slope after choosing on the same data is larger than for X₁ fixed in advance.</li>
+        <li>Look at the split column. Its intervals keep their 95%, but with half the data they find a real effect less often.</li>
+      </ul>
+      <p>The candidates are independent, the errors are normal and only one predictor is reported. Real searches also try transformations, interactions and exclusions, so their effect can be larger.</p>
+    </div>
+    <script src="/js/post-selection-lab.js" defer></script>
+
+    <h3>What You Can Do</h3>
+
+    <ul class="bullets">
+
+      <li>Write down the model before looking at the outcome, based on subject knowledge.</li>
+
+      <li>If you need a search, choose with one part of the data and test with another, or use a method built for inference after selection.</li>
+
+      <li>For prediction, repeat the whole selection inside each cross-validation fold. Selecting first and validating afterwards gives results that are too good.</li>
+
+      <li>Report every model you tried and the rule you used, and call the results exploratory.</li>
+
+    </ul>
+
+    <p>
+      <small>References: Berk, R., Brown, L., Buja, A., Zhang, K., &amp; Zhao, L. (2013). Valid post-selection inference. <em>The Annals of Statistics</em>, 41(2), 802–837. Heinze, G., Wallisch, C., &amp; Dunkler, D. (2018). Variable selection – A review and recommendations for the practicing statistician. <em>Biometrical Journal</em>, 60(3), 431–449.</small>
     </p>
 
     <h2>Different Models for Different Goals</h2>
@@ -438,6 +561,8 @@ sidebar: false
       <li>Overfitting the data</li>
 
       <li>Relying exclusively on automated selection procedures</li>
+
+      <li>Reporting ordinary p-values after a data-driven search as if the model had been fixed in advance</li>
 
       <li>Ignoring assumption violations</li>
 
@@ -501,7 +626,7 @@ sidebar: false
 
         <li>Predictor selection should be guided by theory and subject knowledge</li>
 
-        <li>Important variables should be included to reduce bias and confounding</li>
+        <li>Confounders should be included to reduce bias, while mediators and colliders can add bias</li>
 
         <li>Irrelevant variables can increase complexity and overfitting</li>
 
@@ -509,7 +634,9 @@ sidebar: false
 
         <li>Assumption checking is a critical component of model building</li>
 
-        <li>Model development is typically iterative rather than one-time</li>
+        <li>Model development is typically iterative, but p-values and intervals do not account for the search</li>
+
+        <li>If the strongest of k unrelated, independent predictors is reported, it looks significant with probability 1 − 0.95<sup>k</sup></li>
 
         <li>The best model depends on the goals of the analysis</li>
 

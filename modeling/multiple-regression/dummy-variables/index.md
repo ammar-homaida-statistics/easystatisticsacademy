@@ -227,7 +227,11 @@ sidebar: false
     </ul>
 
     <p>
-      The coefficient measures how much the outcome changes when moving from the reference category to the indicated category.
+      The coefficient is the difference between the two group means: indicated group minus reference group.
+    </p>
+
+    <p>
+      β₀ is the mean of the reference group only because this model has no other predictors. Once other predictors are added, β₀ is the expected outcome for the reference group when all of them equal zero.
     </p>
 
     <h2>The Reference Category</h2>
@@ -308,7 +312,7 @@ sidebar: false
     </div>
 
     <p>
-      then the model predicts that males have outcomes that are 5 units higher than females, holding other variables constant.
+      then the expected outcome is 5 units higher for males than for females with the same values of the other predictors.
     </p>
 
     <h2>More Than Two Categories</h2>
@@ -362,7 +366,7 @@ sidebar: false
     </div>
 
     <p>
-      One category is omitted and becomes the reference category.
+      One category is omitted and becomes the reference category. The rule applies to models with an intercept, which is the usual case.
     </p>
 
     <h2>A Four-Region Example</h2>
@@ -405,6 +409,64 @@ sidebar: false
       Each coefficient compares that region with North.
     </p>
 
+    <p>
+      Suppose the mean outcomes are 50 in North, 57 in South, 46 in East and 52 in West. With region as the only predictor, the choice of reference changes the coefficients:
+    </p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Coefficients for two choices of the reference region">
+
+      <table style="display:table;min-width:0;white-space:normal">
+
+        <thead>
+          <tr>
+            <th scope="col">Coefficient</th>
+            <th scope="col">Reference North</th>
+            <th scope="col">Reference South</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <th scope="row">Intercept</th>
+            <td>50</td>
+            <td>57</td>
+          </tr>
+
+          <tr>
+            <th scope="row">North</th>
+            <td>—</td>
+            <td>−7</td>
+          </tr>
+
+          <tr>
+            <th scope="row">South</th>
+            <td>7</td>
+            <td>—</td>
+          </tr>
+
+          <tr>
+            <th scope="row">East</th>
+            <td>−4</td>
+            <td>−11</td>
+          </tr>
+
+          <tr>
+            <th scope="row">West</th>
+            <td>2</td>
+            <td>−5</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <p>
+      Both models give the same four predicted means. Only the comparisons differ, and so do the p-values of the single coefficients. To ask whether region matters at all, test the three dummies together with an F test. Its result does not depend on the reference.
+    </p>
+
     <h2>Why Not Use All Categories?</h2>
 
     <p>
@@ -419,7 +481,7 @@ sidebar: false
     </div>
 
     <p>
-      Because category membership is completely determined, the predictors become perfectly redundant.
+      Every observation belongs to exactly one category, so the k dummies always add up to 1. That is the same as the intercept column, and one of the columns is redundant.
     </p>
 
     <p>
@@ -440,7 +502,7 @@ sidebar: false
     </div>
 
     <p>
-      Using k − 1 dummy variables avoids this problem.
+      Using k − 1 dummy variables avoids this problem. The alternative is to keep all k dummies and drop the intercept. Each coefficient is then the mean of its own group, if there are no other predictors, rather than a difference.
     </p>
 
     <h2>Dummy Variables and Multiple Regression</h2>
@@ -570,9 +632,11 @@ sidebar: false
 
         <li>Dummy coefficients represent differences relative to the reference category</li>
 
-        <li>Categorical variables with k categories require k − 1 dummy variables</li>
+        <li>In a model with an intercept, k categories require k − 1 dummy variables</li>
 
-        <li>Including all category indicators causes perfect multicollinearity</li>
+        <li>Including all category indicators together with an intercept causes perfect multicollinearity</li>
+
+        <li>Changing the reference category changes the coefficients but not the predictions</li>
 
         <li>Dummy variables can be combined with numerical predictors</li>
 

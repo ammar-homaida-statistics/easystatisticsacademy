@@ -14,7 +14,7 @@ translation_pair: assumption-linearity
 <h1>الخطية</h1>
 <p class="lead">يتعلق أول افتراضات الانحدار الكبرى بشكل العلاقة بين المتنبئات والنتيجة.</p>
 <p class="lead">يفترض الانحدار أن المتنبئات ترتبط بالنتيجة ارتباطًا خطيًا، أي إن الخطوات المتساوية في المتنبئ تقابلها تغيّرات متساوية في النتيجة المتوقعة.</p>
-<p><a href="/modeling/assumptions/linearity/" lang="en" dir="ltr">English version</a> · <a href="/modeling/assumptions/why-assumptions/" hreflang="en" lang="en" dir="ltr">Previous: Why Assumptions Matter (English)</a></p>
+<p><a href="/modeling/assumptions/linearity/" lang="en" dir="ltr">English version</a> · <a href="/ar/modeling/assumptions/why-assumptions/">الدرس السابق: لماذا تهمّ الافتراضات؟</a></p>
 </div></section>
 <section><div class="content-narrow">
 
@@ -179,7 +179,7 @@ Y = \beta_0 + \beta_1 X + \varepsilon
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/modeling/assumptions/why-assumptions/" hreflang="en" lang="en" dir="ltr">← Previous: Why Assumptions Matter (English)</a>
+<a class="btn btn-outline" href="/ar/modeling/assumptions/why-assumptions/">→ السابق: لماذا تهمّ الافتراضات؟</a>
 <a class="btn" href="/ar/modeling/assumptions/independence/">التالي: الاستقلال ←</a>
 </div>
 </div></section>

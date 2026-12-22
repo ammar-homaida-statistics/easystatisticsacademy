@@ -210,7 +210,7 @@ translation_pair: assumption-normality
 <h2>18. ما التالي؟</h2>
 <p>حتى حين تبدو الافتراضات معقولة عمومًا، قد يكون لمشاهدات مفردة تأثير غير معتاد في نموذج الانحدار.</p>
 <p>وتُعرف هذه المشاهدات بالقيم الشاذة.</p>
-<p>ويتناول الدرس التالي، المتاح بالإنجليزية، القيم الشاذة وأثرها في نتائج الانحدار: <a href="/modeling/assumptions/outliers/" hreflang="en" lang="en" dir="ltr">Outliers (English)</a>. ويمكنك أيضًا قراءة درس <a href="/ar/modeling/diagnostics/outliers/">القيم الشاذة والمشاهدات المؤثرة</a> بالعربية.</p>
+<p>ويتناول الدرس التالي <a href="/ar/modeling/assumptions/outliers/">القيم الشاذة</a> وأثرها في نتائج الانحدار. ويمكنك أيضًا قراءة درس <a href="/ar/modeling/diagnostics/outliers/">القيم الشاذة والمشاهدات المؤثرة</a> بالعربية.</p>
 
 <div class="summary-box">
 <h2>خلاصات الدرس</h2>
@@ -228,6 +228,6 @@ translation_pair: assumption-normality
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/modeling/assumptions/homoscedasticity/">→ السابق: تجانس التباين</a>
-<a class="btn" href="/modeling/assumptions/outliers/" hreflang="en" lang="en" dir="ltr">Next: Outliers (English) →</a>
+<a class="btn" href="/ar/modeling/assumptions/outliers/">التالي: القيم الشاذة ←</a>
 </div>
 </div></section>
