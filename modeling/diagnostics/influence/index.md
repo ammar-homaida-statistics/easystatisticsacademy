@@ -235,6 +235,42 @@ sidebar: false
       That observation is influential.
     </p>
 
+    <h2>A Worked Example</h2>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Eight observations">
+      <table>
+        <caption>Eight observations; the last one has an unusual x and breaks the trend</caption>
+        <tbody>
+          <tr><th scope="row">x</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>15</td></tr>
+          <tr><th scope="row">y</th><td>2.1</td><td>3.9</td><td>6.2</td><td>7.8</td><td>10.1</td><td>12.0</td><td>13.9</td><td>12.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Fit a straight line with all eight observations, then again without the last one:
+    </p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Fits with and without the last observation">
+      <table>
+        <caption>Least-squares fit with and without the observation at x = 15</caption>
+        <thead><tr><th scope="col">Quantity</th><th scope="col">All 8 observations</th><th scope="col">Without x = 15</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Intercept</th><td>4.726</td><td>0.071</td></tr>
+          <tr><th scope="row">Slope</th><td>0.702</td><td>1.982</td></tr>
+          <tr><th scope="row">Residual standard deviation</th><td>3.112</td><td>0.149</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      One observation cuts the slope from about 2 to 0.7. Its leverage is 0.817 and its Cook's Distance is 13.37; the next largest Cook's Distance is 0.29. Its raw residual, −3.26, is not even the largest in the data. Residual size alone would have missed it.
+    </p>
+
+    <p>
+      The comparison shows that the conclusion depends on this observation. It does not show which fit is right. The point could be an error, or it could be the only evidence that the trend levels off at large x.
+    </p>
+
     <h2>Not All Outliers Are Influential</h2>
 
     <p>

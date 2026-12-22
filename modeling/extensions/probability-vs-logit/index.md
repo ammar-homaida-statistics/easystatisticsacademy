@@ -331,10 +331,32 @@ sidebar: false
       This creates the familiar S-shaped logistic curve.
     </p>
 
-    
+    <figure style="margin:1rem 0;max-width:420px">
+        <svg viewBox="0 0 360 230" role="img" id="esa-logistic-figure" aria-label="Logistic curve: probability rises from near 0 to near 1 as the logit goes from −6 to 6, and equals 0.5 at logit 0" style="width:100%;height:auto">
+        <line x1="42" y1="190" x2="350" y2="190" stroke="currentColor" stroke-opacity=".4"/>
+        <line x1="42" y1="12" x2="42" y2="190" stroke="currentColor" stroke-opacity=".4"/>
+        <line x1="42" y1="101.0" x2="350" y2="101.0" stroke="currentColor" stroke-dasharray="5 4" stroke-opacity=".5"/>
+        <text x="38" y="194.0" text-anchor="end" font-size="12" fill="currentColor">0</text>
+        <text x="38" y="105.0" text-anchor="end" font-size="12" fill="currentColor">0.5</text>
+        <text x="38" y="16.0" text-anchor="end" font-size="12" fill="currentColor">1</text>
+        <text x="42.0" y="205" text-anchor="middle" font-size="12" fill="currentColor">−6</text>
+        <text x="119.0" y="205" text-anchor="middle" font-size="12" fill="currentColor">−3</text>
+        <text x="196.0" y="205" text-anchor="middle" font-size="12" fill="currentColor">0</text>
+        <text x="273.0" y="205" text-anchor="middle" font-size="12" fill="currentColor">3</text>
+        <text x="350.0" y="205" text-anchor="middle" font-size="12" fill="currentColor">6</text>
+        <text x="196" y="225" text-anchor="middle" font-size="12" fill="currentColor">logit</text>
+        <text x="11" y="101" text-anchor="middle" font-size="12" fill="currentColor" transform="rotate(-90 11 101)">probability</text>
+        <polyline points="42.0,189.6 47.1,189.5 52.3,189.3 57.4,189.2 62.5,189.0 67.7,188.8 72.8,188.5 77.9,188.2 83.1,187.8 88.2,187.4 93.3,186.8 98.5,186.1 103.6,185.3 108.7,184.3 113.9,183.0 119.0,181.6 124.1,179.8 129.3,177.7 134.4,175.2 139.5,172.2 144.7,168.8 149.8,164.8 154.9,160.1 160.1,154.8 165.2,148.8 170.3,142.1 175.5,134.8 180.6,126.9 185.7,118.6 190.9,109.9 196.0,101.0 201.1,92.1 206.3,83.4 211.4,75.1 216.5,67.2 221.7,59.9 226.8,53.2 231.9,47.2 237.1,41.9 242.2,37.2 247.3,33.2 252.5,29.8 257.6,26.8 262.7,24.3 267.9,22.2 273.0,20.4 278.1,19.0 283.3,17.7 288.4,16.7 293.5,15.9 298.7,15.2 303.8,14.6 308.9,14.2 314.1,13.8 319.2,13.5 324.3,13.2 329.5,13.0 334.6,12.8 339.7,12.7 344.9,12.5 350.0,12.4" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+        <circle cx="196.0" cy="101.0" r="4" fill="currentColor"/><circle cx="221.7" cy="59.9" r="4" fill="currentColor"/><circle cx="273.0" cy="20.4" r="4" fill="currentColor"/><circle cx="298.7" cy="15.2" r="4" fill="currentColor"/></svg>
+      <figcaption>The logistic curve p = 1/(1 + e<sup>−logit</sup>). The dots mark logits 0, 1, 3 and 4.</figcaption>
+    </figure>
 
     <p>
       Small changes in logit values can produce different changes in probability depending on where you are on the curve.
+    </p>
+
+    <p>
+      Moving from logit 0 to 1 raises the probability from 0.500 to 0.731, a gain of 0.231. Moving from logit 3 to 4 raises it only from 0.953 to 0.982, a gain of 0.029. The step on the logit scale is the same; the change in probability is not.
     </p>
 
     <h2>Why This Matters for Coefficients</h2>

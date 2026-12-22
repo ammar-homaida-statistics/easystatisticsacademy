@@ -4,6 +4,8 @@ title: Z-Scores
 description: Learn what z-scores are, how they standardize observations, and how they help compare values across different distributions.
 permalink: /descriptive/shape/z-scores/
 sidebar: false
+learning_resource: true
+translation_pair: z-scores
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Z-Scores</h1>
+
+    <p><a href="/ar/descriptive/shape/z-scores/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الدرجات المعيارية (Z)</a></p>
 
     <p class="lead">
       The Empirical Rule tells us how observations are distributed around the mean.
@@ -462,7 +466,7 @@ x=\mu\quad\Longrightarrow\quad z=\frac{\mu-\mu}{\sigma}=0,\qquad \sigma>0
     </ul>
 
     <p>
-      Only the scale changes.
+      Only the location and the scale change.
     </p>
 
     <h2>Z-Scores in Practice</h2>
@@ -494,7 +498,7 @@ x=\mu\quad\Longrightarrow\quad z=\frac{\mu-\mu}{\sigma}=0,\qquad \sigma>0
     <h2>Shape Still Matters</h2>
 
     <p>
-      Z-scores can be calculated for any numerical dataset.
+      Z-scores can be calculated for any numerical dataset whose standard deviation is not zero.
     </p>
 
     <p>

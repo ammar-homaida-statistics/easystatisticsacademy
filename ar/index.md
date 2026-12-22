@@ -90,6 +90,10 @@ lang: ar
 <p><a href="/ar/descriptive/shape/skewness-and-center-choice/">الالتواء واختيار مقياس المركز — درس عربي</a></p>
 <p><a href="/ar/descriptive/shape/tails-outliers-and-extremes/">الذيول والقيم الشاذة والقيم المتطرفة — درس عربي</a></p>
 <p><a href="/ar/descriptive/shape/normal-distribution-concept/">التوزيع الطبيعي (مفاهيميًا) — درس عربي</a></p>
+<p><a href="/ar/descriptive/shape/empirical-rule/">القاعدة التجريبية — درس عربي</a></p>
+<p><a href="/ar/descriptive/shape/z-scores/">الدرجات المعيارية (Z) — درس عربي</a></p>
+<p><a href="/ar/descriptive/shape/standardization-when-and-when-not/">التوحيد المعياري: متى نستعمله ومتى لا؟ — درس عربي</a></p>
+<p><a href="/ar/descriptive/shape/shape-in-reporting/">عرض شكل التوزيع في التقارير — درس عربي ختامي لوحدة شكل التوزيع</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-independence-test/">اختبار كاي تربيع للاستقلال — درس عربي ومختبر تفاعلي لجدول 2 × 2</a></p>

@@ -171,7 +171,24 @@ sidebar: false
 
     <h2>Example of a Curved Residual Pattern</h2>
 
-    
+    <p>
+      The plot shows the residuals of a straight-line fit to 60 simulated observations whose true relationship is a curve.
+    </p>
+
+    <figure style="margin:1rem 0;max-width:420px">
+        <svg viewBox="0 0 360 230" role="img" id="esa-curve-figure" aria-label="Residuals against fitted values: mostly positive at both ends and negative in the middle, forming a U" style="width:100%;height:auto">
+        <line x1="42" y1="10" x2="42" y2="192" stroke="currentColor" stroke-opacity=".4"/>
+        <line x1="42" y1="101.0" x2="350" y2="101.0" stroke="currentColor" stroke-dasharray="5 4" stroke-opacity=".7"/>
+        <text x="38" y="14.0" text-anchor="end" font-size="12" fill="currentColor">4.0</text>
+        <text x="38" y="105.0" text-anchor="end" font-size="12" fill="currentColor">0.0</text>
+        <text x="38" y="196.0" text-anchor="end" font-size="12" fill="currentColor">−4.0</text>
+        <text x="42.0" y="207" text-anchor="start" font-size="12" fill="currentColor">3.5</text>
+        <text x="350.0" y="207" text-anchor="end" font-size="12" fill="currentColor">8.7</text>
+        <text x="196" y="225" text-anchor="middle" font-size="12" fill="currentColor">fitted value</text>
+        <text x="11" y="101" text-anchor="middle" font-size="12" fill="currentColor" transform="rotate(-90 11 101)">residual</text>
+        <g fill="#2563eb" fill-opacity=".65"><circle cx="178.8" cy="134.3" r="2.8"/><circle cx="196.5" cy="126.5" r="2.8"/><circle cx="285.0" cy="114.3" r="2.8"/><circle cx="297.3" cy="90.8" r="2.8"/><circle cx="190.7" cy="68.5" r="2.8"/><circle cx="197.5" cy="138.5" r="2.8"/><circle cx="293.8" cy="99.1" r="2.8"/><circle cx="340.1" cy="88.4" r="2.8"/><circle cx="237.4" cy="154.8" r="2.8"/><circle cx="82.8" cy="102.0" r="2.8"/><circle cx="190.2" cy="128.7" r="2.8"/><circle cx="341.2" cy="35.8" r="2.8"/><circle cx="205.6" cy="153.1" r="2.8"/><circle cx="220.1" cy="127.0" r="2.8"/><circle cx="60.0" cy="81.2" r="2.8"/><circle cx="204.8" cy="81.1" r="2.8"/><circle cx="154.7" cy="164.0" r="2.8"/><circle cx="314.8" cy="42.5" r="2.8"/><circle cx="142.8" cy="158.8" r="2.8"/><circle cx="72.6" cy="69.9" r="2.8"/><circle cx="83.7" cy="92.4" r="2.8"/><circle cx="334.4" cy="77.6" r="2.8"/><circle cx="277.3" cy="117.4" r="2.8"/><circle cx="348.5" cy="98.2" r="2.8"/><circle cx="346.1" cy="80.1" r="2.8"/><circle cx="181.6" cy="103.9" r="2.8"/><circle cx="51.6" cy="74.6" r="2.8"/><circle cx="228.5" cy="103.7" r="2.8"/><circle cx="341.7" cy="14.3" r="2.8"/><circle cx="295.2" cy="92.9" r="2.8"/><circle cx="77.9" cy="97.3" r="2.8"/><circle cx="145.7" cy="112.1" r="2.8"/><circle cx="93.9" cy="100.1" r="2.8"/><circle cx="248.7" cy="93.1" r="2.8"/><circle cx="199.9" cy="156.6" r="2.8"/><circle cx="81.2" cy="38.1" r="2.8"/><circle cx="277.1" cy="106.5" r="2.8"/><circle cx="127.5" cy="87.7" r="2.8"/><circle cx="64.9" cy="67.0" r="2.8"/><circle cx="243.4" cy="109.0" r="2.8"/><circle cx="110.1" cy="180.3" r="2.8"/><circle cx="172.0" cy="138.4" r="2.8"/><circle cx="42.0" cy="55.4" r="2.8"/><circle cx="136.4" cy="109.2" r="2.8"/><circle cx="227.7" cy="106.4" r="2.8"/><circle cx="315.6" cy="65.2" r="2.8"/><circle cx="61.8" cy="51.2" r="2.8"/><circle cx="106.5" cy="114.9" r="2.8"/><circle cx="307.5" cy="130.5" r="2.8"/><circle cx="350.0" cy="75.3" r="2.8"/><circle cx="202.3" cy="126.5" r="2.8"/><circle cx="279.8" cy="127.4" r="2.8"/><circle cx="64.3" cy="114.7" r="2.8"/><circle cx="285.9" cy="125.9" r="2.8"/><circle cx="300.4" cy="99.9" r="2.8"/><circle cx="46.6" cy="65.5" r="2.8"/><circle cx="135.9" cy="136.3" r="2.8"/><circle cx="70.5" cy="66.9" r="2.8"/><circle cx="216.6" cy="126.2" r="2.8"/><circle cx="53.2" cy="61.8" r="2.8"/></g></svg>
+      <figcaption>Simulated curve. The mean residual is +1.34 in the lowest fifth of the fitted values, −0.94 in the middle fifth and +1.14 in the highest fifth. These are the data of the curved scenario (seed 114) in the <a href="/modeling/diagnostics/residual-plots/">Residual Plots</a> explorer.</figcaption>
+    </figure>
 
     <p>
       The systematic curve indicates that the linear model is consistently overpredicting in some regions and underpredicting in others.
@@ -341,10 +358,16 @@ sidebar: false
       For example:
     </p>
 
-    
+    \[
+\hat{y} = b_0 + b_1 x + b_2 x^2
+\]
 
     <p>
       The additional term allows the model to represent curvature while remaining within a regression framework.
+    </p>
+
+    <p>
+      The model is still linear in its coefficients, so ordinary least squares applies unchanged. The effect of x is no longer one number, though: the slope at x is b₁ + 2b₂x, so b₁ alone is the slope only at x = 0.
     </p>
 
     <h2>Transformations</h2>

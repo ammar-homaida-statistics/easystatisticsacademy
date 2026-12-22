@@ -207,7 +207,7 @@ class ArabicPages(unittest.TestCase):
         self.assertIn('href="/ar/descriptive/spread/reporting-spread-properly/"',page(a+"why-shape-matters/"))
         self.assertIn('href="/ar/descriptive/shape/why-shape-matters/"',page("/ar/descriptive/spread/reporting-spread-properly/"))
         nd=page(a+"normal-distribution-concept/")
-        self.assertIn('href="/descriptive/shape/empirical-rule/" hreflang="en" lang="en" dir="ltr"',nd)
+        self.assertIn('href="/ar/descriptive/shape/empirical-rule/"',nd)  # Arabic since #117
         self.assertIn('href="/ar/probability/lln-clt/central-limit-theorem/"',nd)
         mv=page("/ar/descriptive/center/mean-vs-median/")
         self.assertEqual(mv.count('href="/ar/descriptive/center/"'),2);self.assertNotIn('href="/ar/"',mv)

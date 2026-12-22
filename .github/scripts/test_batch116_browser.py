@@ -96,7 +96,7 @@ class Browser116(unittest.TestCase):
                     expect(group.locator('a[lang="en"]')).to_have_attribute("href",SH+slug+"/")
                     self.fit("main",width)
         self.visit(a+"normal-distribution-concept/")
-        expect(self.page.locator('main .lesson-nav a[href="/descriptive/shape/empirical-rule/"]')).to_have_attribute("hreflang","en")
+        expect(self.page.locator('main .lesson-nav a[href="/ar/descriptive/shape/empirical-rule/"]')).to_have_count(1)  # Arabic since #117
 
     def test_english_shape_pages(self):
         for slug,text in (("skewness-and-center-choice","the mean is below the median"),("normal-distribution-concept","Normality should be checked, not assumed."),

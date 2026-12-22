@@ -310,11 +310,37 @@ sidebar: false
       These values are often called hat values.
     </p>
 
+    <p>
+      With one predictor and an intercept, the hat value has a simple form:
+    </p>
+
+    \[
+h_{ii}=\frac{1}{n}+\frac{(x_i-\bar x)^2}{\sum_j(x_j-\bar x)^2}
+\]
+
     <h2>Leverage Values</h2>
 
     <p>
-      Leverage values range between 0 and 1.
+      Leverage values never fall below 0 or exceed 1. In a model with an intercept, the lower limit is 1/n, so every observation has some leverage.
     </p>
+
+    <p>
+      The leverages add up to p, the number of estimated coefficients including the intercept. Their average is therefore p/n. A common screening rule looks more closely at observations with leverage above 2p/n. It is a prompt to look, not a test.
+    </p>
+
+    <div class="example-box">
+
+      <strong>Worked example</strong>
+
+      <p>
+        Twelve observations have predictor values 20, 22, 24, …, 40 and 95. Their mean is 35.42. With p = 2 coefficients, the average leverage is 2/12 = 0.167 and the screening value is 0.333.
+      </p>
+
+      <p>
+        The observation at 95 has leverage 0.906. The other eleven lie between 0.083 and 0.138.
+      </p>
+
+    </div>
 
     <p>
       Larger values indicate greater distance from the center of the predictor space.

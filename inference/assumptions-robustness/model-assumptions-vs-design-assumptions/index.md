@@ -327,7 +327,21 @@ translation_pair: model-assumptions-vs-design-assumptions
 
     <h2>A Comparison</h2>
 
-    
+<div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of design and model assumptions"><table>
+<caption>Design assumptions and model assumptions compared</caption>
+<thead><tr><th scope="col">Aspect</th><th scope="col">Design assumptions</th><th scope="col">Model assumptions</th></tr></thead>
+<tbody>
+<tr><th scope="row">Question answered</th><td>Do the data represent the target population or comparison?</td><td>Does the mathematical model describe the data adequately?</td></tr>
+<tr><th scope="row">Examples</th><td>Random sampling, random assignment, low nonresponse bias</td><td>Linearity, equal variances, normal errors</td></tr>
+<tr><th scope="row">Set by</th><td>How the data are collected</td><td>How the data are analyzed</td></tr>
+<tr><th scope="row">Can the data check it?</th><td>Only partly; it needs knowledge of how the study was run</td><td>Often, with residual plots and other diagnostics</td></tr>
+<tr><th scope="row">If it fails</th><td>Estimates may answer the wrong question, and a larger sample does not remove the bias</td><td>Standard errors, intervals and p-values may be inaccurate; with a wrong mean model, estimates may be too</td></tr>
+<tr><th scope="row">Usual remedy</th><td>Better design; sometimes weighting or adjustment</td><td>Another model, a transformation or a robust method</td></tr>
+</tbody></table></div>
+
+    <p>
+      Independence sits on the border: it is an assumption of the model, but whether it holds is usually decided by the design.
+    </p>
 
     <p>
       Both contribute to valid inference, but failures in study design often have broader consequences.
