@@ -19,6 +19,18 @@ function compute(xs,ys){
 }
 window.esaResidualOLS={compute};
 const root=document.getElementById("esa-residual-lab");if(!root)return;
+const AR=root.dataset.locale==="ar"; // Batch #123: Arabic labels
+const TX=AR?{
+ title:"النقاط المشاهدة وخط المربعات الصغرى والبواقي العمودية",desc:"تمثل النقاط الزرقاء المشاهدات، والخط الأخضر القيم الملائَمة، والخطوط البرتقالية المتقطعة البواقي العمودية.",
+ label:"بواقي المربعات الصغرى: ",point:(i,v)=>"النقطة "+i+" بقيتها "+v,join:"؛ ",
+ invalid:"أدخل قائمتين متساويتي الطول من 3 إلى 12 عددًا ضمن \u2066±1000\u2069. يجب أن تختلف قيم المتنبئ، ولا يجوز أن تتساوى كل قيم النتيجة.",
+ note:"يجعل الخط مجموع مربعات البواقي العمودية أصغر ما يمكن. لاحظ كيف يتغير الميل الملائَم وSSE وR² بعد تعديل مشاهدة."
+}:{
+ title:"Observed points, fitted OLS line, vertical residuals",desc:"Blue points show observations, a green line shows fitted predictions and dashed orange lines show vertical residuals.",
+ label:"OLS residuals: ",point:(i,v)=>"point "+i+" residual "+v,join:"; ",
+ invalid:"Enter matching lists of 3–12 finite numbers within ±1000. Predictor values must vary and observed outcomes cannot all be equal.",
+ note:"The line minimizes the sum of squared vertical residuals. Inspect how the fitted slope, SSE and R² change after editing an observation."
+};
 const get=id=>root.querySelector("#esa-residual-"+id);
 const x=get("x"),y=get("y"),error=get("error"),results=get("results");
 const parse=t=>{
@@ -34,19 +46,19 @@ function draw(s){
  const plot=get("plot"),xmin=Math.min(...s.xs),xmax=Math.max(...s.xs);
  const values=[...s.ys,...s.fitted],ymin=Math.min(...values),ymax=Math.max(...values),xspan=Math.max(1e-9,xmax-xmin),yspan=Math.max(1e-9,ymax-ymin);
  const px=v=>45+(v-xmin)/xspan*465,py=v=>243-(v-ymin)/yspan*195;
- plot.replaceChildren(svg("title",{},"Observed points, fitted OLS line, vertical residuals"),svg("desc",{},"Blue points show observations, a green line shows fitted predictions and dashed orange lines show vertical residuals."),svg("line",{x1:45,y1:243,x2:520,y2:243,stroke:"currentColor"}),svg("line",{x1:45,y1:40,x2:45,y2:243,stroke:"currentColor"}));
+ plot.replaceChildren(svg("title",{},TX.title),svg("desc",{},TX.desc),svg("line",{x1:45,y1:243,x2:520,y2:243,stroke:"currentColor"}),svg("line",{x1:45,y1:40,x2:45,y2:243,stroke:"currentColor"}));
  plot.appendChild(svg("line",{x1:px(xmin),y1:py(s.intercept+s.slope*xmin),x2:px(xmax),y2:py(s.intercept+s.slope*xmax),stroke:"#0f766e","stroke-width":2}));
  s.xs.forEach((xi,i)=>{plot.appendChild(svg("line",{x1:px(xi),y1:py(s.fitted[i]),x2:px(xi),y2:py(s.ys[i]),stroke:"#c2410c","stroke-dasharray":"4 3","stroke-width":2}));plot.appendChild(svg("circle",{cx:px(xi),cy:py(s.ys[i]),r:4.5,fill:"#1d4ed8"}));});
- plot.setAttribute("aria-label","OLS residuals: "+s.residuals.map((v,i)=>"point "+(i+1)+" residual "+fmt(v)).join("; "));
+ plot.setAttribute("aria-label",TX.label+s.residuals.map((v,i)=>TX.point(i+1,fmt(v))).join(TX.join));
 }
 function render(){
  const a=parse(x.value),b=parse(y.value),s=a&&b?compute(a,b):null;
  x.setAttribute("aria-invalid",String(!a||!b||!s));y.setAttribute("aria-invalid",String(!b||!a||!s));
- if(!s){error.textContent="Enter matching lists of 3–12 finite numbers within ±1000. Predictor values must vary and observed outcomes cannot all be equal.";error.hidden=false;results.hidden=true;get("plot").replaceChildren();return;}
+ if(!s){error.textContent=TX.invalid;error.hidden=false;results.hidden=true;get("plot").replaceChildren();return;}
  error.textContent="";error.hidden=true;results.hidden=false;
  for(const key of ["intercept","slope","sse","r2"])get(key).textContent=fmt(s[key]);
  const rows=s.xs.map((xi,i)=>{const tr=document.createElement("tr");for(const v of [xi,s.ys[i],s.fitted[i],s.residuals[i]]){const td=document.createElement("td");td.textContent=fmt(v);tr.appendChild(td);}return tr;});
- get("table").replaceChildren(...rows);get("interpretation").textContent="The line minimizes the sum of squared vertical residuals. Inspect how the fitted slope, SSE and R² change after editing an observation.";draw(s);
+ get("table").replaceChildren(...rows);get("interpretation").textContent=TX.note;draw(s);
 }
 x.addEventListener("input",render);y.addEventListener("input",render);
 get("base").addEventListener("click",()=>{x.value="1, 2, 3, 4, 5";y.value="2, 4, 5, 4, 5";render()});

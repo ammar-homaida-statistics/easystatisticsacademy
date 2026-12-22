@@ -314,15 +314,15 @@ translation_pair: diagnostics-residuals
     <h2>Residuals and Prediction Accuracy</h2>
 
     <p>
-      Prediction accuracy is closely related to residual size.
+      Residual size shows how closely the model fits the data it was estimated from.
     </p>
 
     <p>
-      Smaller residuals generally indicate more accurate predictions.
+      Errors for new cases are larger on average, and adding predictors shrinks the residuals even when it makes new predictions worse. The <a href="/modeling/simple-linear-regression/residuals/">Residuals lesson in Simple Linear Regression</a> gives an example with numbers.
     </p>
 
     <p>
-      Larger residuals suggest greater prediction error.
+      Large residuals are still a warning: a model that misses its own data by a wide margin is unlikely to predict new data well.
     </p>
 
     <h2>Residuals and Least Squares</h2>

@@ -6,6 +6,8 @@ description: Learn what R-squared measures, how it summarizes regression model f
 permalink: /modeling/simple-linear-regression/r-squared/
 sidebar: false
 math: true
+learning_resource: true
+translation_pair: slr-r-squared
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,7 @@ localStorage.setItem(KEY, JSON.stringify({
 
     <h1>R-Squared</h1>
 {% include lab-noscript.html %}
+    <p><a href="/ar/modeling/simple-linear-regression/r-squared/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: معامل التحديد</a></p>
 
     <p class="lead">
       After fitting a regression model, an important question remains:

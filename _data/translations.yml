@@ -497,6 +497,33 @@
 - id: slr-prediction
   en: /modeling/simple-linear-regression/prediction/
   ar: /ar/modeling/simple-linear-regression/prediction/
+- id: slr-residuals
+  en: /modeling/simple-linear-regression/residuals/
+  ar: /ar/modeling/simple-linear-regression/residuals/
+- id: slr-least-squares
+  en: /modeling/simple-linear-regression/least-squares/
+  ar: /ar/modeling/simple-linear-regression/least-squares/
+- id: slr-r-squared
+  en: /modeling/simple-linear-regression/r-squared/
+  ar: /ar/modeling/simple-linear-regression/r-squared/
+- id: slr-correlation-vs-regression
+  en: /modeling/simple-linear-regression/correlation-vs-regression/
+  ar: /ar/modeling/simple-linear-regression/correlation-vs-regression/
+- id: simple-linear-regression-hub
+  en: /modeling/simple-linear-regression/
+  ar: /ar/modeling/simple-linear-regression/
+- id: ext-why-extensions
+  en: /modeling/extensions/why-extensions/
+  ar: /ar/modeling/extensions/why-extensions/
+- id: ext-logistic-regression
+  en: /modeling/extensions/logistic-regression/
+  ar: /ar/modeling/extensions/logistic-regression/
+- id: ext-probability-vs-logit
+  en: /modeling/extensions/probability-vs-logit/
+  ar: /ar/modeling/extensions/probability-vs-logit/
+- id: ext-odds
+  en: /modeling/extensions/odds/
+  ar: /ar/modeling/extensions/odds/
 - id: shape-hub
   en: /descriptive/shape/
   ar: /ar/descriptive/shape/

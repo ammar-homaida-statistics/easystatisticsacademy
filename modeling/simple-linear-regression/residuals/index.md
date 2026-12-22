@@ -5,6 +5,8 @@ seo_title: Residuals in Simple Linear Regression
 description: Learn what residuals are, how they measure prediction errors, and why they are essential for evaluating regression models.
 permalink: /modeling/simple-linear-regression/residuals/
 sidebar: false
+learning_resource: true
+translation_pair: slr-residuals
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ localStorage.setItem(KEY, JSON.stringify({
 
     <h1>Residuals</h1>
 {% include lab-noscript.html %}
+    <p><a href="/ar/modeling/simple-linear-regression/residuals/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: البواقي</a></p>
 
     <p class="lead">
       No regression model predicts every observation perfectly.
@@ -425,16 +428,29 @@ localStorage.setItem(KEY, JSON.stringify({
     <h2>Residuals and Prediction Error</h2>
 
     <p>
-      Every residual is a prediction error for a particular observation.
+      Every residual is the error the fitted line makes for one observation in the data.
     </p>
 
     <p>
-      Collectively, residuals summarize how well the model performs across the entire dataset.
+      Collectively, residuals summarize how closely the model fits the entire dataset.
     </p>
 
-    <p>
-      Smaller residuals generally indicate better predictive performance.
-    </p>
+    <p>Within the data used to fit the line, smaller residuals mean a closer fit. They do not by themselves mean better predictions for new cases, because the line was chosen to make exactly these residuals small.</p>
+
+    <p>Suppose the errors have standard deviation 4, the model form is correct, and a model with p coefficients is fitted to n observations. The table compares the typical size (root mean square) of the residuals with that of the errors in predicting new outcomes at the same x values:</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Typical size of residuals and of new prediction errors">
+      <table style="display:table;min-width:0;white-space:normal">
+        <thead><tr><th scope="col">n</th><th scope="col">p</th><th scope="col">Residuals</th><th scope="col">New errors</th></tr></thead>
+        <tbody>
+          <tr><td>10</td><td>2</td><td>3.58</td><td>4.38</td></tr>
+          <tr><td>10</td><td>6</td><td>2.53</td><td>5.06</td></tr>
+          <tr><td>50</td><td>2</td><td>3.92</td><td>4.08</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The values are 4√(1 − p/n) and 4√(1 + p/n). In the second row, four unneeded coefficients make the residuals smaller and the predictions worse. Predictive performance should be checked on data that were not used for fitting. See <a href="/modeling/model-fit-comparison/train-vs-test/">Training vs Test Performance</a>.</p>
 
     <h2>Why Residuals Sum to Zero</h2>
 
@@ -575,7 +591,9 @@ localStorage.setItem(KEY, JSON.stringify({
 
         <li>Negative residuals indicate overprediction</li>
 
-        <li>Zero residuals indicate perfect predictions</li>
+        <li>A zero residual means that the line passes exactly through that observation</li>
+
+        <li>Smaller residuals mean a closer fit to these data, not necessarily better predictions for new cases</li>
 
         <li>Residuals represent unexplained variation in the data</li>
 

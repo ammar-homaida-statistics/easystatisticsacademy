@@ -115,6 +115,6 @@ translation_pair: multiple-regression-hub
 </div></section>
 
 <section class="section section-slim"><div class="lesson-nav">
-<a class="btn btn-outline" href="/modeling/simple-linear-regression/" hreflang="en" lang="en" dir="ltr">← Previous Block: Simple Linear Regression (English)</a>
+<a class="btn btn-outline" href="/ar/modeling/simple-linear-regression/">→ الوحدة السابقة: الانحدار الخطي البسيط</a>
 <a class="btn" href="/ar/modeling/assumptions/">الوحدة التالية: افتراضات النموذج ←</a>
 </div></section>

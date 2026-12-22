@@ -5,6 +5,8 @@ description: Learn the differences between correlation and regression, what each
 permalink: /modeling/simple-linear-regression/correlation-vs-regression/
 sidebar: false
 math: true
+learning_resource: true
+translation_pair: slr-correlation-vs-regression
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,7 @@ localStorage.setItem(KEY, JSON.stringify({
     </div>
 
     <h1>Correlation vs Regression</h1>
+    <p><a href="/ar/modeling/simple-linear-regression/correlation-vs-regression/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الارتباط مقابل الانحدار</a></p>
 
     <p class="lead">
       Correlation and regression are closely related statistical tools, and they are often introduced together.

@@ -248,7 +248,7 @@ math: true
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/modeling/simple-linear-regression/correlation-vs-regression/" hreflang="en" lang="en" dir="ltr">← Previous: Correlation vs Regression (English)</a>
+<a class="btn btn-outline" href="/ar/modeling/simple-linear-regression/correlation-vs-regression/">→ السابق: الارتباط مقابل الانحدار</a>
 <a class="btn" href="/ar/modeling/multiple-regression/">التالي: وحدة الانحدار المتعدد ←</a>
 </div>
 </div></section>

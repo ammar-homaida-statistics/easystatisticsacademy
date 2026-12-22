@@ -4,6 +4,8 @@ title: Logistic Regression
 description: Learn what logistic regression is, why it is used for binary outcomes, and how it extends regression ideas beyond continuous outcomes.
 permalink: /modeling/extensions/logistic-regression/
 sidebar: false
+learning_resource: true
+translation_pair: ext-logistic-regression
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,7 @@ sidebar: false
 
     <h1>Logistic Regression</h1>
 {% include lab-noscript.html %}
+    <p><a href="/ar/modeling/extensions/logistic-regression/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الانحدار اللوجستي</a></p>
 
     <p class="lead">
       Many important questions involve outcomes with only two possible categories.
@@ -309,49 +312,7 @@ sidebar: false
       #esa-logistic-lab [hidden]{display:none!important}
       #esa-logistic-lab p{margin:11px 0}
     </style>
-    <script>
-    (function () {
-      "use strict";
-      const root=document.getElementById("esa-logistic-lab");if(!root)return;
-      const get=id=>root.querySelector("#esa-logistic-"+id);
-      const inputs=["b0","b1","x","threshold"].map(get);
-      const logistic=z=>z>=0?1/(1+Math.exp(-z)):Math.exp(z)/(1+Math.exp(z));
-      const X=v=>44+(v+8)*370/16,Y=p=>210-188*p;
-      function update(){
-        const values=inputs.map(i=>i.value.trim()===""?NaN:Number(i.value));
-        const [b0,b1,x,t]=values;
-        if(!values.every(Number.isFinite)||Math.abs(b0)>10||Math.abs(b1)>10||x< -8||x>8||t<0||t>1){
-          get("error").textContent="Enter finite intercept and slope between −10 and 10, x from −8 to 8, and threshold from 0 to 1.";
-          get("error").hidden=false;get("chart").setAttribute("hidden","");
-          ["eta","prob","odds","or","class"].forEach(k=>get(k).textContent="—");
-          return;
-        }
-        const eta=b0+b1*x,p=logistic(eta),odds=Math.exp(eta),OR=Math.exp(b1);
-        get("error").hidden=true;get("error").textContent="";get("chart").removeAttribute("hidden");
-        get("eta").textContent=eta.toFixed(6);get("prob").textContent=p.toFixed(6);
-        get("odds").textContent=odds>=1000000||odds<0.00001?odds.toExponential(4):odds.toFixed(6);
-        get("or").textContent=OR.toFixed(6);get("class").textContent=p>=t?"1 (positive)":"0 (negative)";
-        let d="";
-        for(let i=0;i<=160;i++){
-          const xx=-8+i/10;
-          d+=(i?" L ":"M ")+X(xx).toFixed(2)+" "+Y(logistic(b0+b1*xx)).toFixed(2);
-        }
-        get("curve").setAttribute("d",d);
-        get("threshold-line").setAttribute("y1",Y(t));get("threshold-line").setAttribute("y2",Y(t));
-        get("selected-line").setAttribute("x1",X(x));get("selected-line").setAttribute("x2",X(x));
-        get("selected-line").setAttribute("y1",Y(p));get("selected-line").setAttribute("y2",210);
-        get("selected-dot").setAttribute("cx",X(x));get("selected-dot").setAttribute("cy",Y(p));
-        get("chart").setAttribute("aria-label","Logistic model: at x "+x+", probability "+
-          p.toFixed(6)+", odds "+odds.toPrecision(5)+", threshold "+t+
-          ", classified "+(p>=t?"positive":"negative")+".");
-      }
-      inputs.forEach(i=>{i.addEventListener("input",update);i.addEventListener("change",update)});
-      get("reset").addEventListener("click",()=>{
-        [-2,1,2,0.5].forEach((v,i)=>inputs[i].value=String(v));update();
-      });
-      update();
-    })();
-    </script>
+    <script src="/js/logistic-curve-lab.js" defer></script>
 
     <h2>Probabilities Change Gradually</h2>
 
@@ -526,6 +487,96 @@ sidebar: false
       This makes it a natural extension of ordinary regression.
     </p>
 
+    <h2>How the Model Is Fitted</h2>
+
+    <p>Least squares does not carry over directly. Each observed outcome is 0 or 1, and the logit of 0 or 1 is infinite, so there are no observed logits to draw a line through. Logistic regression uses <strong>maximum likelihood</strong> instead: it chooses the coefficients under which the observed outcomes are most probable.</p>
+
+    <p>Take ten students who studied from 1 to 10 hours. Those with 4, 6, 8, 9 and 10 hours passed. For any curve, a student who passed contributes log(p) and a student who failed contributes log(1 − p). The sum over independent observations is the log-likelihood:</p>
+
+    \[
+    \ell(\beta_0,\beta_1)=\sum_i\left[y_i\log p_i+(1-y_i)\log(1-p_i)\right]
+    \]
+
+    <p>It is never above 0, and larger is better. Three curves for these students:</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Log-likelihood of three curves for the ten students">
+      <table style="display:table;min-width:0;white-space:normal">
+        <thead><tr><th scope="col">Curve</th><th scope="col">β₀</th><th scope="col">β₁</th><th scope="col">Log-likelihood</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">p = 0.5 for all</th><td>0</td><td>0</td><td>−6.931</td></tr>
+          <tr><th scope="row">A guess</th><td>−2</td><td>0.5</td><td>−4.925</td></tr>
+          <tr><th scope="row">Fitted</th><td>−3.722</td><td>0.677</td><td>−4.335</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>No other intercept and slope give these data a higher log-likelihood than the fitted pair. Unlike least squares in linear regression, there is no general formula for the solution, so software finds it step by step. The fitted odds ratio is exp(0.677) = 1.97 per hour, but the standard error of the slope is 0.398, so ten students leave a lot of uncertainty.</p>
+
+    <h3>When No Finite Estimate Exists</h3>
+
+    <p>Suppose instead that everyone with 5 hours or less failed and everyone with 6 or more passed. One cut point then separates the two groups perfectly. A steeper curve through 5.5 hours always fits better:</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Log-likelihood for steeper curves when the groups are separated">
+      <table style="display:table;min-width:0;white-space:normal">
+        <thead><tr><th scope="col">Slope β₁</th><th scope="col">Log-likelihood</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1</th><td>−1.590</td></tr>
+          <tr><th scope="row">2</th><td>−0.739</td></tr>
+          <tr><th scope="row">5</th><td>−0.159</td></tr>
+          <tr><th scope="row">10</th><td>−0.013</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The log-likelihood approaches 0 but never reaches it, so the maximum likelihood estimate does not exist. This is called <strong>complete separation</strong> (Albert and Anderson, 1984, Biometrika 71, 1–10). A very large coefficient with a huge standard error is a typical sign of it. Some software adds a penalty by default and then reports finite values. For example, LogisticRegression in scikit-learn does this, so its default estimates are not maximum likelihood estimates.</p>
+
+    <div class="concept-box" id="esa-fit-lab" aria-labelledby="esa-fit-title" style="min-width:0;overflow-wrap:anywhere">
+      <h3 id="esa-fit-title">Interactive Explorer: Find the Maximum</h3>
+      <p>Move the intercept and the slope to raise the log-likelihood of your curve, then compare it with the fitted one. You can also change who passed.</p>
+      <fieldset style="min-width:0;border:1px solid var(--border-strong);border-radius:9px;padding:12px;margin:0 0 1rem">
+        <legend>Students who passed, by hours studied</legend>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem 1rem">
+          <label style="white-space:nowrap"><input type="checkbox" id="esa-fit-y1"> 1 h</label>
+          <label style="white-space:nowrap"><input type="checkbox" id="esa-fit-y2"> 2 h</label>
+          <label style="white-space:nowrap"><input type="checkbox" id="esa-fit-y3"> 3 h</label>
+          <label style="white-space:nowrap"><input type="checkbox" id="esa-fit-y4" checked> 4 h</label>
+          <label style="white-space:nowrap"><input type="checkbox" id="esa-fit-y5"> 5 h</label>
+          <label style="white-space:nowrap"><input type="checkbox" id="esa-fit-y6" checked> 6 h</label>
+          <label style="white-space:nowrap"><input type="checkbox" id="esa-fit-y7"> 7 h</label>
+          <label style="white-space:nowrap"><input type="checkbox" id="esa-fit-y8" checked> 8 h</label>
+          <label style="white-space:nowrap"><input type="checkbox" id="esa-fit-y9" checked> 9 h</label>
+          <label style="white-space:nowrap"><input type="checkbox" id="esa-fit-y10" checked> 10 h</label>
+        </div>
+      </fieldset>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+        <label style="flex:1 1 130px">Your intercept
+          <input id="esa-fit-b0" type="number" min="-100" max="100" step="0.1" value="-2" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 130px">Your slope
+          <input id="esa-fit-b1" type="number" min="-20" max="20" step="0.05" value="0.5" style="width:100%;max-width:130px"></label>
+        <button type="button" class="btn" id="esa-fit-use">Use the fitted values</button>
+        <button type="button" class="btn btn-outline" id="esa-fit-separate">Separate the groups</button>
+        <button type="button" class="btn btn-outline" id="esa-fit-reset">Reset</button>
+      </div>
+      <p id="esa-fit-status" role="status" aria-live="polite"></p>
+      <figure style="margin:0;max-width:420px">
+        <svg id="esa-fit-chart" viewBox="0 0 360 230" role="img" aria-label="The ten outcomes, your curve and the fitted curve" style="width:100%;height:auto"></svg>
+        <figcaption>Filled dots: passed. Open dots: failed. Dashed orange: your curve. Solid teal: fitted curve.</figcaption>
+      </figure>
+      <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Your curve and the fitted curve">
+        <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+          <caption>Your curve against the fitted curve</caption>
+          <thead><tr><th scope="col">Quantity</th><th scope="col">Yours</th><th scope="col">Fitted</th></tr></thead>
+          <tbody id="esa-fit-table"></tbody>
+        </table>
+      </div>
+      <p><strong>Try this:</strong></p>
+      <ul class="bullets">
+        <li>Press Separate the groups, then change the intercept to −11 and the slope to 2. The log-likelihood rises, and it keeps rising for steeper curves.</li>
+        <li>Press Reset and swap the result of one student. A single student can change the fitted slope a lot, because ten outcomes carry little information.</li>
+      </ul>
+    </div>
+    <script src="/js/logistic-fit-lab.js" defer></script>
+
     <h2>Common Applications</h2>
 
     <p>
@@ -621,6 +672,10 @@ sidebar: false
         <li>Probabilities can be converted into classifications</li>
 
         <li>Logistic regression retains many familiar regression concepts</li>
+
+        <li>The coefficients are estimated by maximum likelihood, not by least squares on logits</li>
+
+        <li>If one cut point separates the two outcomes perfectly, no finite maximum likelihood estimate exists</li>
 
         <li>It is one of the most widely used statistical modeling techniques</li>
 
