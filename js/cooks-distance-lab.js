@@ -1,8 +1,22 @@
 /* Cook's Distance and leave-one-out simple-regression explorer.
-   Small fixed x,y dataset; one editable observation. No remote dependencies. */
+   Small fixed x,y dataset; one editable observation. No remote dependencies.
+   Bilingual (Batch #119): a page may set data-locale="ar" on #esa-cook-lab and reuse the same element IDs. */
 (function () {
   "use strict";
-  if (!document.getElementById("esa-cook-lab")) return;
+  const root = document.getElementById("esa-cook-lab");
+  if (!root) return;
+  const AR = root.dataset.locale === "ar";
+  const TX = AR ? {
+    few: "تشتت x أو عدد المشاهدات غير كافٍ.",
+    check: "فشل فحص تطابق حسابَي مسافة كوك.",
+    range: "استعمل مدى x وy المتاح.",
+    updated: "تم تحديث النموذج الكامل وملاءمة حذف المشاهدة والمقاييس التشخيصية الثمانية."
+  } : {
+    few: "Insufficient x-variation or observations.",
+    check: "Cook's Distance consistency check failed.",
+    range: "Use the available x/y ranges.",
+    updated: "Updated the full model, leave-one-out fit and all eight diagnostics."
+  };
   const fixed = [[1,2.3],[2,3.7],[3,6.0],[4,7.8],[5,10.3],[6,11.9],[7,13.8]];
   const $ = id => document.getElementById(id);
   const xInput = $("esa-cook-x"), yInput = $("esa-cook-y");
@@ -21,7 +35,7 @@
     const my = data.reduce((s, z) => s + z[1], 0) / n;
     const sxx = data.reduce((s, z) => s + (z[0] - mx) ** 2, 0);
     const sxy = data.reduce((s, z) => s + (z[0] - mx) * (z[1] - my), 0);
-    if (sxx < 1e-12 || n <= 2) throw Error("Insufficient x-variation or observations.");
+    if (sxx < 1e-12 || n <= 2) throw Error(TX.few);
     const slope = sxy / sxx, intercept = my - slope * mx;
     const residuals = data.map(z => z[1] - intercept - slope * z[0]);
     const sse = residuals.reduce((s, e) => s + e * e, 0);
@@ -45,7 +59,7 @@
       }, 0);
       const direct = full.mse > 1e-12 ? change / (p * full.mse) : 0;
       if (Math.abs(expression - direct) > 1e-6 * Math.max(1, expression))
-        throw Error("Cook's Distance consistency check failed.");
+        throw Error(TX.check);
       return {expression, loo, residual:e, leverage:h};
     });
   }
@@ -80,7 +94,7 @@
     try {
       const x=Number(xInput.value),y=Number(yInput.value);
       if(!Number.isFinite(x)||!Number.isFinite(y)||x<7.5||x>15||y<0||y>35)
-        throw Error("Use the available x/y ranges.");
+        throw Error(TX.range);
       const data=[...fixed,[x,y]];
       const full=fit(data);
       const cooks=cookValues(data,full),selected=cooks[data.length-1];
@@ -105,7 +119,7 @@
         rows.appendChild(tr);
       });
       chart(data,full,leave);
-      status.textContent="Updated the full model, leave-one-out fit and all eight diagnostics.";
+      status.textContent=TX.updated;
     } catch(error) {
       status.textContent=error.message;
       while(svg.firstChild)svg.removeChild(svg.firstChild);

@@ -4,6 +4,7 @@ title: Multicollinearity
 description: Learn what multicollinearity is, why highly correlated predictors can create problems in regression models, and how analysts identify and manage it.
 permalink: /modeling/multiple-regression/multicollinearity/
 sidebar: false
+math: true
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -43,11 +44,11 @@ sidebar: false
 {% include lab-noscript.html %}
 
     <p class="lead">
-      Multiple regression assumes that predictors provide useful and distinct information about the outcome.
+      Least squares needs only one thing from the predictors: no predictor may be an exact linear combination of the others.
     </p>
 
     <p class="lead">
-      When predictors become highly correlated with one another, separating their individual effects becomes difficult. This problem is known as multicollinearity.
+      When predictors come close to such a combination, the model can still be fitted, but separating their individual effects becomes difficult. This problem is known as multicollinearity.
     </p>
 
     <div class="hero-actions">
@@ -77,7 +78,7 @@ sidebar: false
     <h2>What Is Multicollinearity?</h2>
 
     <p>
-      Multicollinearity occurs when two or more predictors in a regression model are strongly related to one another.
+      Multicollinearity occurs when one predictor can be predicted well from the others by a linear equation. Two strongly correlated predictors are the simplest case, but three or more can be involved.
     </p>
 
     <p>
@@ -113,7 +114,7 @@ sidebar: false
     </p>
 
     <p>
-      The regression model cannot easily determine how much of the effect should be assigned to each predictor.
+      The regression model cannot determine how much of the effect should be assigned to each predictor. This is the extreme case, called perfect multicollinearity.
     </p>
 
     <h2>A More Realistic Example</h2>
@@ -217,13 +218,13 @@ sidebar: false
     </p>
 
     <p>
-      One sample may produce:
+      The true coefficients stay the same, but their estimates vary from sample to sample. One sample may produce:
     </p>
 
     <div class="example-box">
 
       <p>
-        β₁ = 10, β₂ = 2
+        b₁ = 10, b₂ = 2
       </p>
     </div>
 
@@ -234,7 +235,7 @@ sidebar: false
     <div class="example-box">
 
       <p>
-        β₁ = 4, β₂ = 8
+        b₁ = 4, b₂ = 8
       </p>
     </div>
 
@@ -286,10 +287,14 @@ sidebar: false
       A model may predict well even when coefficient interpretations are unreliable.
     </p>
 
+    <p>
+      This holds only for new observations that follow the same pattern among the predictors. Take two standardized predictors with correlation 0.95. The standard error of the slope part of the prediction, b₁x₁ + b₂x₂, is 6.2 times as large at the point (1, −1) as at (1, 1), because the data contain almost no cases where one predictor is high and the other is low.
+    </p>
+
     <h2>Perfect Multicollinearity</h2>
 
     <p>
-      The most extreme case occurs when one predictor is an exact linear combination of another predictor.
+      The most extreme case occurs when one predictor is an exact linear combination of the others, possibly of several at once.
     </p>
 
     <p>
@@ -328,6 +333,10 @@ sidebar: false
 
     <p>
       These clues suggest substantial overlap among predictors.
+    </p>
+
+    <p>
+      Pairwise correlations can miss the problem. Suppose X₁, X₂ and X₃ are uncorrelated with variance 1, and X₄ = X₁ + X₂ + X₃ plus independent noise with variance 0.1. No correlation between two predictors exceeds 0.57. Yet the VIF, defined below, is 11 for X₁, X₂ and X₃ and 31 for X₄.
     </p>
 
     <h2>The Variance Inflation Factor (VIF)</h2>
@@ -432,7 +441,15 @@ sidebar: false
     </p>
 
     <p>
-      VIF measures how much coefficient uncertainty increases because of relationships among predictors.
+      For any number of predictors, regress \(X_j\) on all the other predictors and call the resulting R-squared \(R_j^2\). Then:
+    </p>
+
+    \[
+\mathrm{VIF}_j=\frac{1}{1-R_j^2}
+\]
+
+    <p>
+      VIF is the factor by which the variance of \(b_j\) is larger than it would be if \(X_j\) were uncorrelated with the other predictors. The standard error grows by the square root: a VIF of 9 triples it. With two predictors, \(R_j^2=\rho^2\), which gives the formula used in the explorer.
     </p>
 
     <p>
@@ -453,12 +470,80 @@ sidebar: false
 
       <li>Collect more data</li>
 
-      <li>Use specialized modeling techniques</li>
+      <li>Use a shrinkage method such as ridge regression</li>
 
     </ul>
 
     <p>
-      The best solution depends on the analytical objective.
+      The best solution depends on the analytical objective. Dropping a predictor that belongs in the model trades variance for bias, so it is not a free repair.
+    </p>
+
+    <h2>Ridge Regression: Accepting a Little Bias</h2>
+
+    <p>
+      Ridge regression adds a positive constant k to the diagonal of X′X before solving for the coefficients (Hoerl and Kennard, 1970):
+    </p>
+
+    \[
+b(k)=(X^\top X+kI)^{-1}X^\top y
+\]
+
+    <p>
+      This shrinks the estimates, so they are biased, but their variance falls. Hoerl and Kennard showed that some k &gt; 0 always gives a smaller total mean squared error (MSE = variance + squared bias) than least squares. The catch is that the best k depends on the unknown coefficients and error variance.
+    </p>
+
+    <div class="concept-box" id="esa-ridge-lab" aria-labelledby="esa-ridge-title" style="min-width:0;overflow-wrap:anywhere">
+      <h3 id="esa-ridge-title">Interactive Explorer: Ridge versus Least Squares</h3>
+      <p>Two predictors with correlation ρ are centered and scaled to unit length, and y is centered. You choose the true coefficients, the error standard deviation σ and the ridge constant k. The table gives exact values. Its last row checks the MSE with 2,000 simulated samples.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+        <label style="flex:1 1 110px">Correlation ρ
+          <input id="esa-ridge-rho" type="number" min="-0.99" max="0.99" step="0.01" value="0.95" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 110px">True β₁
+          <input id="esa-ridge-b1" type="number" min="-10" max="10" step="0.5" value="3" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 110px">True β₂
+          <input id="esa-ridge-b2" type="number" min="-10" max="10" step="0.5" value="2" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 110px">Error SD σ
+          <input id="esa-ridge-sigma" type="number" min="0.1" max="5" step="0.1" value="1" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 110px">Seed
+          <input id="esa-ridge-seed" type="number" min="1" max="999999" step="1" value="119" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 100%">Ridge constant k: <output id="esa-ridge-kvalue" for="esa-ridge-k">0.10</output>
+          <input id="esa-ridge-k" type="range" min="0" max="1" step="0.01" value="0.1" style="display:block;width:100%;max-width:420px;margin:0;box-sizing:border-box"></label>
+        <button type="button" class="btn" id="esa-ridge-new">New seed</button>
+        <button type="button" class="btn btn-outline" id="esa-ridge-reset">Reset</button>
+      </div>
+      <p id="esa-ridge-status" role="status" aria-live="polite"></p>
+      <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Exact results for least squares and ridge">
+        <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+          <caption>Bias and variance, summed over both coefficients</caption>
+          <thead><tr><th scope="col">Quantity</th><th scope="col">Least squares</th><th scope="col">Ridge</th></tr></thead>
+          <tbody id="esa-ridge-table"></tbody>
+        </table>
+      </div>
+      <figure style="margin:0;max-width:420px">
+        <svg id="esa-ridge-chart" viewBox="0 0 360 230" role="img" aria-label="Squared bias, total variance and mean squared error against k" style="width:100%;height:auto"></svg>
+        <figcaption>Solid line: MSE. Dashed blue line: total variance. Dotted orange line: squared bias. The red dot marks your k and the green triangle the best k. Large values near k = 0 may be cut off at the top.</figcaption>
+      </figure>
+      <p><strong>Default settings</strong> (ρ = 0.95, β = (3, 2), σ = 1, k = 0.10): the MSE falls from 20.513 to 2.938. Variance drops from 20.513 to 2.686, at the price of a squared bias of 0.252. The best possible k is 0.367, with an MSE of 1.352.</p>
+      <p><strong>Ridge can also be worse.</strong> Set β = (3, −3) and σ = 0.5, still with k = 0.10. The MSE rises from 5.128 to 8.672, because ridge shrinks most in exactly the direction where the true effect lies. The best k here is only about 0.014, with an MSE of 4.039.</p>
+    </div>
+    <script src="/js/ridge-lab.js" defer></script>
+
+    <h3>Using Ridge in Practice</h3>
+
+    <ul class="bullets">
+
+      <li>Center and scale the predictors first. The penalty depends on their units.</li>
+
+      <li>Choose k from the data, for example by cross-validation. An estimated k does not carry the guarantee above.</li>
+
+      <li>Do not compute ordinary t-tests or confidence intervals from ridge estimates. They ignore the bias.</li>
+
+      <li>Check how your software defines the penalty. For example, scikit-learn's Ridge does not standardize the predictors for you.</li>
+
+    </ul>
+
+    <p>
+      <small>Reference: Hoerl, A. E., &amp; Kennard, R. W. (1970). Ridge regression: Biased estimation for nonorthogonal problems. <em>Technometrics</em>, 12(1), 55–67.</small>
     </p>
 
     <h2>When Multicollinearity Is Acceptable</h2>
@@ -468,7 +553,7 @@ sidebar: false
     </p>
 
     <p>
-      If prediction is the primary goal, moderate multicollinearity may be acceptable.
+      If prediction is the primary goal and new cases resemble the old ones, multicollinearity may be acceptable. It is also harmless when it involves only control variables whose coefficients you do not interpret.
     </p>
 
     <p>
@@ -498,7 +583,7 @@ sidebar: false
       <strong>Important distinction:</strong>
 
       <p>
-        Multicollinearity is primarily an interpretation problem rather than a prediction problem.
+        Multicollinearity mainly affects individual coefficients. Predictions suffer much less, as long as new observations keep the same relationships among the predictors.
       </p>
 
     </div>
@@ -520,7 +605,7 @@ sidebar: false
     <h2>The Bigger Picture</h2>
 
     <p>
-      Multiple regression works best when predictors contribute distinct information.
+      Multiple regression separates effects best when predictors contribute distinct information.
     </p>
 
     <p>
@@ -536,7 +621,7 @@ sidebar: false
       <strong>Core message:</strong>
 
       <p>
-        Multicollinearity occurs when predictors are highly correlated with one another. It primarily affects coefficient stability and interpretation, making it difficult to determine the unique contribution of individual predictors.
+        Multicollinearity occurs when a predictor is nearly a linear combination of the others. It primarily affects coefficient stability and interpretation, making it difficult to determine the unique contribution of individual predictors.
       </p>
 
     </div>
@@ -563,7 +648,7 @@ sidebar: false
 
       <ul class="bullets">
 
-        <li>Multicollinearity occurs when predictors are highly correlated</li>
+        <li>Multicollinearity occurs when a predictor is nearly a linear combination of the others</li>
 
         <li>Predictor overlap makes individual effects harder to isolate</li>
 
@@ -573,11 +658,13 @@ sidebar: false
 
         <li>Perfect multicollinearity prevents coefficient estimation</li>
 
-        <li>VIF is a common diagnostic tool for detecting multicollinearity</li>
+        <li>VIF detects overlap among several predictors that pairwise correlations can miss</li>
 
         <li>Prediction may remain accurate even when interpretation becomes difficult</li>
 
-        <li>Multicollinearity is primarily an interpretation challenge rather than a prediction challenge</li>
+        <li>That accuracy is lost when new data break the pattern among the predictors</li>
+
+        <li>Ridge regression accepts some bias in exchange for lower variance, but the best k is unknown in practice</li>
 
       </ul>
 

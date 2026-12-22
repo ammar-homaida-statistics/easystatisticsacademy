@@ -64,6 +64,10 @@ lang: ar
 <p><a href="/ar/modeling/diagnostics/residual-plots/">مخططات البواقي — درس عربي ومستكشف تفاعلي للأنماط</a></p>
 <p><a href="/ar/modeling/diagnostics/nonlinearity/">تشخيص اللاخطية — درس عربي</a></p>
 <p><a href="/ar/modeling/diagnostics/heteroscedasticity/">تشخيص عدم تجانس التباين — درس عربي ومستكشف الأخطاء المعيارية الحصينة</a></p>
+<p><a href="/ar/modeling/diagnostics/outliers/">القيم الشاذة والمشاهدات المؤثرة — درس عربي في البواقي المعيارية داخليًا وخارجيًا</a></p>
+<p><a href="/ar/modeling/diagnostics/leverage/">الرفع — درس عربي في مصفوفة القبعة وقيم الرفع</a></p>
+<p><a href="/ar/modeling/diagnostics/influence/">التأثير — درس عربي مع مثال محسوب</a></p>
+<p><a href="/ar/modeling/diagnostics/cooks-distance/">مسافة كوك — درس عربي ومستكشف تفاعلي</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/what-is-model-fit/">ما ملاءمة النموذج؟ — درس عربي يفتتح وحدة ملاءمة النماذج ومقارنتها</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/r-squared/">معامل التحديد R² في مقارنة النماذج — درس عربي</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/adjusted-r-squared/">معامل التحديد المعدَّل — أول درس عربي في النمذجة مع مستكشف تفاعلي</a></p>

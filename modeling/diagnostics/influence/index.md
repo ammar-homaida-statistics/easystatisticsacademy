@@ -4,6 +4,8 @@ title: Influence
 description: Learn what influence means in regression diagnostics, how influential observations affect models, and why influence differs from both outliers and leverage.
 permalink: /modeling/diagnostics/influence/
 sidebar: false
+learning_resource: true
+translation_pair: influence
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Influence</h1>
+
+    <p><a href="/ar/modeling/diagnostics/influence/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: التأثير</a></p>
 
     <p class="lead">
       Some observations have the power to substantially change a regression model.

@@ -4,6 +4,8 @@ title: Leverage
 description: Learn what leverage means in regression diagnostics, how high-leverage observations arise, and why they can have a large impact on regression models.
 permalink: /modeling/diagnostics/leverage/
 sidebar: false
+learning_resource: true
+translation_pair: leverage
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Leverage</h1>
+
+    <p><a href="/ar/modeling/diagnostics/leverage/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الرفع</a></p>
 
     <p class="lead">
       Not all observations contribute equally to a regression model.

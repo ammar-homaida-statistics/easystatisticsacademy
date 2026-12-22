@@ -42,7 +42,7 @@ sidebar: false
     <h1>Homo<wbr>scedasticity</h1>
 
     <p class="lead">
-      Regression assumes that residual variability remains roughly constant across the range of predictor values.
+      The standard regression model assumes that the errors have the same variance at every value of the predictors.
     </p>
 
     <p class="lead">
@@ -76,7 +76,7 @@ sidebar: false
     <h2>What Is Homoscedasticity?</h2>
 
     <p>
-      Homoscedasticity means that residuals have approximately the same variance across all levels of the predictors.
+      Homoscedasticity means that the errors of the model have the same variance at all levels of the predictors.
     </p>
 
     <p>
@@ -88,7 +88,7 @@ sidebar: false
       <strong>Main idea:</strong>
 
       <p>
-        Homoscedasticity means that residuals maintain roughly constant variability across the range of fitted values or predictor values.
+        Homoscedasticity means that the error variance is constant. We cannot see the errors, so we check whether the residuals show roughly constant spread.
       </p>
 
     </div>
@@ -112,7 +112,25 @@ sidebar: false
     </p>
 
     <p>
-      Homoscedasticity concerns the spread of these residuals rather than their average value.
+      Homoscedasticity concerns spread rather than average value.
+    </p>
+
+    <h2>Errors and Residuals Do Not Have the Same Variance</h2>
+
+    <p>
+      Even when every error has variance σ², the residuals do not. If \(h_{ii}\) is the <a href="/modeling/diagnostics/leverage/">leverage</a> of observation i, then:
+    </p>
+
+    \[
+\operatorname{Var}(e_i)=\sigma^2(1-h_{ii})
+\]
+
+    <p>
+      In the Leverage lesson's example, the observation at x = 95 has leverage 0.906. Its residual has standard deviation √(1 − 0.906) σ = 0.31σ, while the other eleven lie between 0.93σ and 0.96σ. The errors are homoscedastic, but the raw residuals are not.
+    </p>
+
+    <p>
+      Standardized residuals divide by this factor. Use them when some observations have high leverage, so that a narrow residual spread at the edge of the data is not mistaken for heteroscedasticity.
     </p>
 
     <h2>A Visual Intuition</h2>
@@ -132,7 +150,7 @@ sidebar: false
     <h2>Why It Matters</h2>
 
     <p>
-      Regression formulas for standard errors, confidence intervals, and hypothesis tests assume constant residual variance.
+      Regression formulas for standard errors, confidence intervals, and hypothesis tests assume constant error variance.
     </p>
 
     <p>
@@ -160,7 +178,7 @@ sidebar: false
     </p>
 
     <p>
-      Heteroscedasticity occurs when residual variance changes across the range of predictor values.
+      Heteroscedasticity occurs when the error variance changes across the range of predictor values.
     </p>
 
     <p>
@@ -430,7 +448,7 @@ sidebar: false
     <h2>The Bigger Picture</h2>
 
     <p>
-      Constant residual variance is an important assumption supporting the reliability of regression inference.
+      Constant error variance is an important assumption supporting the reliability of regression inference.
     </p>
 
     <p>
@@ -446,7 +464,7 @@ sidebar: false
       <strong>Core message:</strong>
 
       <p>
-        Homoscedasticity means that residuals have approximately constant variance across the range of predictor or fitted values. Violations primarily affect standard errors, confidence intervals, and hypothesis tests rather than the basic regression line itself.
+        Homoscedasticity means that the errors have constant variance across the range of the predictors. Residuals are the evidence we use to check it. Violations primarily affect standard errors, confidence intervals, and hypothesis tests rather than the basic regression line itself.
       </p>
 
     </div>
@@ -458,7 +476,7 @@ sidebar: false
     </p>
 
     <p>
-      Rather than focusing on predictor relationships or residual variance, the normality assumption examines the distribution of residuals.
+      Rather than focusing on predictor relationships or residual variance, the normality assumption concerns the distribution of the errors, which we examine through the residuals.
     </p>
 
     <p>
@@ -473,9 +491,11 @@ sidebar: false
 
       <ul class="bullets">
 
-        <li>Homoscedasticity means residual variance remains approximately constant</li>
+        <li>Homoscedasticity means the error variance is constant</li>
 
-        <li>Heteroscedasticity occurs when residual variance changes across the data range</li>
+        <li>Raw residuals have variance σ²(1 − h), so high-leverage points show smaller spread even when the assumption holds</li>
+
+        <li>Heteroscedasticity occurs when the error variance changes across the data range</li>
 
         <li>Residual plots are the primary diagnostic tool for assessing variance patterns</li>
 

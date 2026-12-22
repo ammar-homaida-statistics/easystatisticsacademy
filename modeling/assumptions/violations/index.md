@@ -146,7 +146,7 @@ sidebar: false
 
           <tr>
             <td>Dependence</td>
-            <td>Misleading standard errors and p-values</td>
+            <td>Misleading standard errors and p-values, too small or too large</td>
           </tr>
 
           <tr>
@@ -187,11 +187,11 @@ sidebar: false
     <h2>Independence Violations</h2>
 
     <p>
-      Dependent observations provide less information than their number suggests.
+      The usual standard errors assume independent errors. When errors are dependent, those standard errors can be wrong in either direction.
     </p>
 
     <p>
-      As a result:
+      Positive dependence is the most common case in practice, for example repeated measurements, students in the same class, or slowly changing time series. The observations then carry less information than their number suggests. As a result:
     </p>
 
     <ul class="bullets">
@@ -208,10 +208,14 @@ sidebar: false
       This often creates false confidence.
     </p>
 
+    <p>
+      Negative dependence can do the opposite: standard errors that are too large and intervals that are too wide. The <a href="/modeling/assumptions/independence/">Independence</a> lesson shows both cases with numbers.
+    </p>
+
     <h2>Heteroscedasticity Violations</h2>
 
     <p>
-      Changing residual variance typically affects uncertainty calculations more than coefficient estimates.
+      Changing error variance typically affects uncertainty calculations more than coefficient estimates.
     </p>
 
     <p>
@@ -225,11 +229,11 @@ sidebar: false
     <h2>Normality Violations</h2>
 
     <p>
-      Non-normal residuals primarily affect statistical inference.
+      Non-normal errors primarily affect statistical inference. Residuals are how we look for them.
     </p>
 
     <p>
-      Their impact is often modest in large samples because of the Central Limit Theorem.
+      Their impact on tests and intervals for coefficients is often modest in large samples because of the Central Limit Theorem. Prediction intervals for single observations do not gain this protection.
     </p>
 
     <p>

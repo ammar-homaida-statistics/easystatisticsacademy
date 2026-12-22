@@ -5,6 +5,8 @@ description: Learn what Cook's Distance measures, how it combines leverage and r
 permalink: /modeling/diagnostics/cooks-distance/
 sidebar: false
 math: true
+learning_resource: true
+translation_pair: cooks-distance
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -42,6 +44,8 @@ math: true
 
     <h1>Cook's Distance</h1>
 {% include lab-noscript.html %}
+
+    <p><a href="/ar/modeling/diagnostics/cooks-distance/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: مسافة كوك</a></p>
 
     <p class="lead">
       Some observations affect a regression model far more than others.
@@ -171,6 +175,24 @@ math: true
 
     </div>
 
+    <h2>The Formula</h2>
+
+    <p>
+      Let \(r_i\) be the internally studentized residual of observation i, \(h_{ii}\) its <a href="/modeling/diagnostics/leverage/">leverage</a>, and p the number of coefficients including the intercept. Then:
+    </p>
+
+    \[
+D_i=\frac{r_i^2}{p}\cdot\frac{h_{ii}}{1-h_{ii}}
+\]
+
+    <p>
+      The first factor measures how badly the observation fits. The second grows quickly as leverage approaches 1. No refitting is needed: the formula gives exactly the sum of squared changes in all fitted values that deleting observation i would cause, divided by p times the residual variance.
+    </p>
+
+    <p>
+      In the <a href="/modeling/diagnostics/influence/">Influence</a> example, the point at x = 15 has r = −2.447 and h = 0.817. With p = 2 this gives D = 13.37.
+    </p>
+
     <h2>Why Leverage Alone Is Not Enough</h2>
 
     <p>
@@ -257,6 +279,46 @@ math: true
 
       <p>
         Large Cook's Distance values identify observations for investigation. They do not automatically justify removing observations.
+      </p>
+
+    </div>
+
+    <h2>Masking: When Two Points Hide Each Other</h2>
+
+    <p>
+      Cook's Distance removes one observation at a time. If two influential observations lie close together, removing one leaves the other in place and the fit hardly moves. Both then receive small values. This is called masking.
+    </p>
+
+    <p>
+      Take the seven observations of the Influence example that lie almost exactly on y = 2x. Add the point (15, 12) once, then twice:
+    </p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Cook's Distance with one and with two identical unusual points">
+      <table style="display:table;min-width:0;white-space:normal">
+        <caption>One unusual point is flagged; two identical ones are not</caption>
+        <thead><tr><th scope="col">Points at (15, 12)</th><th scope="col">Slope</th><th scope="col">Leverage (each)</th><th scope="col">Cook's D (each)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0</th><td>1.982</td><td>–</td><td>–</td></tr>
+          <tr><th scope="row">1</th><td>0.702</td><td>0.817</td><td>13.37</td></tr>
+          <tr><th scope="row">2</th><td>0.573</td><td>0.450</td><td>0.26</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      The second point pulls the slope further from 2, yet the largest Cook's Distance falls from 13.37 to 0.32. That largest value now belongs to x = 1, a point that follows the trend. Neither the cutoff 1 nor 4/n = 0.44 flags anything.
+    </p>
+
+    <p>
+      Deleting both points together reveals them. The same measure computed for the pair is 31.20.
+    </p>
+
+    <div class="concept-box">
+
+      <strong>What to do:</strong>
+
+      <p>
+        Small Cook's Distances do not prove that no group of observations is influential. Plot the data, refit without suspicious clusters as a group, and compare the least-squares fit with a robust regression fit.
       </p>
 
     </div>
@@ -525,6 +587,8 @@ math: true
         <li>Influential observations are not necessarily errors</li>
 
         <li>Cook's Distance supports robustness assessment</li>
+
+        <li>Two influential observations can mask each other, so also check suspicious groups together</li>
 
         <li>Diagnostic interpretation requires context rather than rigid thresholds</li>
 
