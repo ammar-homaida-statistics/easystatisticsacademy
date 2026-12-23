@@ -6,22 +6,6 @@ permalink: /mathematical-statistics/alternative-estimation-methods/estimating-eq
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 introduces estimating equations as a unifying framework
-        for estimation. Later versions will connect this to GMM, M-estimators,
-        and robust methods.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- Continue-reading tracking -->
 <script>
   (function () {
@@ -97,110 +81,56 @@ sidebar: false
     <h2>1) General idea</h2>
   </div>
 
-  <div class="card">
-
-An estimator \(\hat{\theta}\) can be defined as the solution to
-
-\[
-\sum_{i=1}^{n} \psi(X_i, \theta) = 0.
-\]
-
-  </div>
-
-  <p style="margin-top:.75rem;">
-    The function \(\psi\) defines the estimating equation.
-  </p>
-
-</section>
-
-<section class="section">
-  <div class="section-head">
-    <h2>2) Method of moments as a special case</h2>
-  </div>
-
-  <div class="card">
-
-Moment conditions can be written as
-
-\[
-\mathbb{E}[g(X, \theta)] = 0.
-\]
-
-  </div>
-
-  <div class="card">
-
-Replacing expectation with sample average gives
-
-\[
-\frac{1}{n}\sum g(X_i, \theta) = 0.
-\]
-
-  </div>
-
-  <p class="muted-mini">
-    This is exactly an estimating equation.
-  </p>
-
-</section>
-
-<section class="section">
-  <div class="section-head">
-    <h2>3) Likelihood as estimating equation</h2>
-  </div>
-
-  <div class="card">
-
-MLE solves the score equation
-
-\[
-\sum_{i=1}^{n} \frac{\partial}{\partial \theta} \log f(X_i|\theta) = 0.
-\]
-
-  </div>
-
   <p>
-    This is also an estimating equation.
+    Many estimators are defined as the solution θ̂ of an equation of the form
   </p>
-
-  <p class="muted-mini">
-    Likelihood is one specific choice of \(\psi\).
+  <div class="card">
+    \[
+    \sum_{i=1}^{n} \psi(X_i,\hat{\theta}) = 0.
+    \]
+  </div>
+  <p>
+    The function ψ decides what is estimated and how strongly each observation counts. For the equation to point at the true value θ₀, it must be <strong>unbiased</strong>:
   </p>
-
+  <div class="card">
+    \[
+    \mathbb{E}[\psi(X,\theta_0)] = 0.
+    \]
+  </div>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>4) Why this framework matters</h2>
+    <h2>2) Familiar estimators as special cases</h2>
   </div>
 
   <div class="grid grid-2">
 
     <div class="card">
-      <h3>Flexibility</h3>
+      <h3>Method of moments</h3>
       <p style="margin:0;">
-        We can design equations for specific goals.
+        ψ is the difference between a power of X and its expectation. For the mean, ψ = x − θ.
       </p>
     </div>
 
     <div class="card">
-      <h3>Robustness</h3>
+      <h3>Maximum likelihood</h3>
       <p style="margin:0;">
-        Some choices reduce sensitivity to outliers.
+        ψ is the score of one observation. This holds when the maximum is inside the parameter space.
       </p>
     </div>
 
     <div class="card">
-      <h3>Generalization</h3>
+      <h3>Median</h3>
       <p style="margin:0;">
-        Includes GMM, M-estimators, and more.
+        ψ is the sign of x − θ. As many observations lie above the solution as below it.
       </p>
     </div>
 
     <div class="card">
-      <h3>Unification</h3>
+      <h3>Huber estimator</h3>
       <p style="margin:0;">
-        Moments and likelihood are special cases.
+        ψ is x − θ, cut off at −c and c. It is a compromise between the mean and the median.
       </p>
     </div>
 
@@ -209,23 +139,77 @@ MLE solves the score equation
 
 <section class="section">
   <div class="section-head">
-    <h2>5) Preview of modern methods</h2>
+    <h2>3) Worked example: three equations, one data set</h2>
+  </div>
+
+  <p>
+    Take the data 1, 2, 3, 4 and 20. For the Huber estimator use c = 4.
+  </p>
+  <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Mean, median and Huber estimates of the same five observations">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <caption>Data: 1, 2, 3, 4, 20</caption>
+      <thead><tr><th scope="col">ψ(x, θ)</th><th scope="col">Estimate</th><th scope="col">Value counted for 20</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">x − θ</th><td>6.0</td><td>14</td></tr>
+        <tr><th scope="row">sign of x − θ</th><td>3.0</td><td>1</td></tr>
+        <tr><th scope="row">x − θ cut at ±4</th><td>3.5</td><td>4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <strong>Check for Huber.</strong> At θ = 3.5 the differences are −2.5, −1.5, −0.5, 0.5 and 16.5. The last one is cut to 4, and the sum is −4 + 4 = 0.
+  </div>
+  <p>
+    The value 20 pulls the mean far from the other data. A bounded ψ limits the pull of any single observation. The next lessons return to this idea.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>4) Standard errors without the full model</h2>
+  </div>
+
+  <p>
+    Under regularity conditions the solution is asymptotically normal, with a variance of the <strong>sandwich</strong> form:
+  </p>
+  <div class="card">
+    \[
+    \sqrt{n}(\hat{\theta}-\theta_0) \xrightarrow{d} N(0,\,B/A^2),
+    \]
+  </div>
+  <div class="card">
+    \[
+    A = \mathbb{E}\!\left[-\frac{\partial\psi}{\partial\theta}\right]
+    \]
+  </div>
+  <div class="card">
+    \[
+    B = \mathbb{E}[\psi^2]
+    \]
+  </div>
+  <p>
+    both evaluated at θ₀. If ψ is the score of a correct model, then A = B = I₁(θ₀), and the variance reduces to 1/I₁(θ₀).
+  </p>
+  <div class="card">
+    <strong>Example.</strong> The counts 0, 1, 2, 5 and 12 have mean 4. The Poisson score equation gives θ̂ = 4, and the Poisson standard error is √(4/5) = 0.894. The variance of the data with divisor n is 18.8, not 4, so the sandwich standard error is √(18.8/5) = 1.939. The estimate is the same; the model-based standard error is too small.
+  </div>
+  <p class="muted-mini">
+    With only five observations the sandwich value is itself imprecise. The example shows the calculation, not a recommended sample size.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>5) Where the idea leads</h2>
   </div>
 
   <div class="card">
-    Estimating equations lead to:
-
     <ul class="bullets">
-      <li>Generalized Method of Moments (GMM)</li>
-      <li>M-estimators</li>
-      <li>Robust statistics</li>
+      <li><strong>M-estimators:</strong> the general class studied here, including robust estimators.</li>
+      <li><strong>Generalized method of moments (GMM):</strong> more equations than parameters. They cannot all be zero, so a weighted distance from zero is minimized.</li>
+      <li><strong>Generalized estimating equations (GEE):</strong> regression for repeated measurements on the same units.</li>
     </ul>
   </div>
-
-  <p class="muted-mini">
-    These methods are widely used in econometrics and machine learning.
-  </p>
-
 </section>
 
 <section class="section section-slim">
@@ -233,10 +217,10 @@ MLE solves the score equation
     <div class="callout-copy">
       <h2>Outcome of this lesson</h2>
       <ul class="bullets">
-        <li>Define estimating equations</li>
-        <li>Connect method of moments and likelihood</li>
-        <li>Understand general estimation framework</li>
-        <li>Prepare for modern estimation methods</li>
+        <li>Define an unbiased estimating equation</li>
+        <li>See moments, likelihood, median and Huber as special cases</li>
+        <li>Compute the sandwich standard error in a simple case</li>
+        <li>Prepare for robust estimation</li>
       </ul>
     </div>
   </div>

@@ -4,6 +4,8 @@ title: What Is a Sampling Distribution?
 description: Learn what a sampling distribution is and why it is one of the most important ideas in statistical inference.
 permalink: /probability/sampling-distributions/what-is-a-sampling-distribution/
 sidebar: false
+learning_resource: true
+translation_pair: sd-what-is-sampling-distribution
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>What Is a Sampling Distribution?</h1>
+
+    <p><a href="/ar/probability/sampling-distributions/what-is-a-sampling-distribution/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Every sample produces slightly different results.

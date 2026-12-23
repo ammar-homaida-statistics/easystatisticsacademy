@@ -4,6 +4,8 @@ title: F Distribution and ANOVA Preview
 description: Learn the F distribution and see how it forms the foundation of ANOVA, one of the most important methods for comparing multiple groups.
 permalink: /probability/sampling-distributions/f-distribution-and-anova-preview/
 sidebar: false
+learning_resource: true
+translation_pair: sd-f-distribution
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>F Distribution and ANOVA Preview</h1>
+
+    <p><a href="/ar/probability/sampling-distributions/f-distribution-and-anova-preview/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       The normal, t, and chi-square distributions provide foundations for statistical inference.
@@ -151,7 +155,7 @@ sidebar: false
 
     <ul class="bullets">
 
-      <li>Always positive</li>
+      <li>Never negative</li>
 
       <li>Right-skewed</li>
 
@@ -236,7 +240,7 @@ sidebar: false
     </p>
 
     <p>
-      Large between-group variability suggests meaningful differences.
+      Large between-group variability, compared with the within-group variability, is evidence that the population means differ.
     </p>
 
     <p>
@@ -259,6 +263,58 @@ sidebar: false
       Large F values indicate stronger evidence that group means differ.
     </p>
 
+    <h2>A Worked Example</h2>
+
+    <p>
+      Take the three group means from above, 75, 82 and 78, with 10 observations per group and a standard deviation of 8 within each group.
+    </p>
+
+    <div class="example-box">
+
+      <p>
+        Between groups: 10 times the variance of the three means = 10 × 12.333 = 123.33
+      </p>
+
+      <p>
+        Within groups: 8² = 64
+      </p>
+
+      <p>
+        F = 123.33/64 = 1.93, with 2 and 27 degrees of freedom
+      </p>
+
+      <p>
+        p-value = 0.165; the 5% critical value is 3.35
+      </p>
+
+    </div>
+
+    <p>
+      The means differ by up to 7 points, yet differences of this size are not unusual when all population means are equal. This does not prove that the means are equal: the sample may be too small to detect the difference.
+    </p>
+
+    <h2>Assumptions of the ANOVA F Test</h2>
+
+    <p>
+      If all population means are equal, the statistic follows the F distribution with k − 1 and N − k degrees of freedom, for k groups and N observations in total, when:
+    </p>
+
+    <ul class="bullets">
+
+      <li>The observations are independent, within and between groups</li>
+
+      <li>Each group comes from a normal population</li>
+
+      <li>All populations have the same variance</li>
+
+    </ul>
+
+    <p>
+      Independence matters most and must come from the design. Moderate non-normality is often a minor problem when the groups are not very small. Unequal variances are a serious problem when the group sizes differ; Welch's ANOVA does not assume equal variances.
+    </p>
+
+    <p><a href="/inference/classical-tests/one-way-anova-f-test/">See the full One-Way ANOVA lesson</a></p>
+
     <h2>Interpreting the F Statistic</h2>
 
     <div class="table-wrap">
@@ -278,7 +334,7 @@ sidebar: false
 
           <tr>
             <td>Near 1</td>
-            <td>Groups appear similar</td>
+            <td>The data are compatible with equal means</td>
           </tr>
 
           <tr>
@@ -308,7 +364,7 @@ sidebar: false
     </p>
 
     <p>
-      This increases the chance of false positive conclusions.
+      This increases the chance of at least one false positive conclusion. With six tests at the 5% level, that chance can be as high as 30%.
     </p>
 
     <div class="concept-box">
@@ -316,7 +372,7 @@ sidebar: false
       <strong>Advantage of ANOVA:</strong>
 
       <p>
-        ANOVA tests all groups simultaneously while controlling error rates more effectively.
+        ANOVA tests the single hypothesis that all means are equal, with one error rate of 5%. A significant result does not say which means differ; that needs a post-hoc comparison.
       </p>
 
     </div>
@@ -464,15 +520,15 @@ sidebar: false
 
         <li>The F distribution is based on ratios of chi-square variables</li>
 
-        <li>It is positive, right-skewed, and depends on two degrees of freedom values</li>
+        <li>It is never negative, is right-skewed, and depends on two degrees of freedom values</li>
 
         <li>ANOVA uses the F distribution to compare multiple groups</li>
 
         <li>ANOVA evaluates between-group variability relative to within-group variability</li>
 
-        <li>Large F values suggest meaningful group differences</li>
+        <li>Large F values are evidence that at least two population means differ</li>
 
-        <li>ANOVA is often preferable to multiple t-tests</li>
+        <li>The F test assumes independence, normal populations and equal variances</li>
 
         <li>The F distribution completes the core family of inference distributions</li>
 

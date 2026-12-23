@@ -4,6 +4,8 @@ title: Block 7 — Sampling Distributions
 description: Understand sampling distributions, standard error, z and t statistics, chi-square and F distributions, and how probability becomes statistical inference.
 permalink: /probability/sampling-distributions/
 sidebar: false
+learning_resource: true
+translation_pair: sampling-distributions-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -43,6 +45,8 @@ sidebar: false
       </div>
 
       <h1>Block 7 — Sampling Distributions</h1>
+
+      <p><a href="/ar/probability/sampling-distributions/" lang="ar" dir="rtl" hreflang="ar">افتح هذه الوحدة بالعربية</a></p>
 
       <p class="lead">
         A statistic is a random variable.

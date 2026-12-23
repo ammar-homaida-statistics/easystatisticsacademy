@@ -6,21 +6,6 @@ permalink: /mathematical-statistics/fisher-information-and-efficiency/informatio
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 explains why Fisher information is additive under independence.
-        Later versions will include dependent-data extensions.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- ✅ Update continue-reading keys -->
 <script>
   (function () {
@@ -129,7 +114,7 @@ sidebar: false
   </p>
 
   <p class="muted-mini">
-    Independence eliminates cross-covariance terms.
+    Independence makes the covariances between different observations zero.
   </p>
 </section>
 
@@ -152,7 +137,7 @@ sidebar: false
   </div>
 
   <p class="muted-mini">
-    Information grows linearly with sample size.
+    Independence gives the sum. Identical distributions make all terms equal, which gives n times one term.
   </p>
 </section>
 
@@ -162,7 +147,7 @@ sidebar: false
   </div>
 
   <div class="card">
-    The CRLB becomes
+    For an unbiased estimator the CRLB becomes
     \[
     \text{Var}(\hat{\theta})
     \ge
@@ -175,13 +160,45 @@ sidebar: false
   </p>
 
   <p class="muted-mini">
-    Precision improves at rate \(1/n\).
+    The variance bound shrinks like 1/n, so the bound for the standard deviation shrinks like 1/√n. Four times the data halve it.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>5) Intuition</h2>
+    <h2>5) What dependence does</h2>
+  </div>
+
+  <p>
+    Suppose n normal observations have a common mean μ, variance σ², and the same correlation ρ between every pair. The information about μ is
+  </p>
+
+  <div class="card">
+    \[
+    I_n(\mu) = \frac{n}{\sigma^2\,[1+(n-1)\rho]}.
+    \]
+  </div>
+
+  <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Information about the mean with and without correlation, in units of one over sigma squared">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <caption>Information about μ, in units of 1/σ²</caption>
+      <thead><tr><th scope="col">n</th><th scope="col">ρ = 0</th><th scope="col">ρ = 0.1</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">10</th><td>10</td><td>5.26</td></tr>
+        <tr><th scope="row">100</th><td>100</td><td>9.17</td></tr>
+        <tr><th scope="row">1,000</th><td>1,000</td><td>9.91</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    With ρ = 0.1 the information can never exceed 1/(ρσ²) = 10/σ², however large n is. Treating dependent data as independent can overstate the precision greatly.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>6) Intuition</h2>
   </div>
 
   <div class="grid grid-2">
@@ -196,14 +213,14 @@ sidebar: false
     <div class="card">
       <h3>More data → smaller variance</h3>
       <p style="margin:0;">
-        Variance shrinks proportionally to \(1/n\).
+        The variance bound shrinks proportionally to \(1/n\).
       </p>
     </div>
 
     <div class="card">
       <h3>Independence matters</h3>
       <p style="margin:0;">
-        Dependence changes additivity.
+        Dependence breaks additivity, as the table shows.
       </p>
     </div>
 
