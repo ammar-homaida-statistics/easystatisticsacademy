@@ -4,6 +4,8 @@ title: Time Series and Line Charts
 description: Learn how time series data are visualized with line charts and how statisticians identify trends, cycles, seasonality, and unusual changes over time.
 permalink: /descriptive/visualization/time-series-line-charts/
 sidebar: false
+learning_resource: true
+translation_pair: vis-time-series-line-charts
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Time Series and Line Charts</h1>
+    <p><a href="/ar/descriptive/visualization/time-series-line-charts/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Many datasets are collected over time.
@@ -558,7 +561,7 @@ sidebar: false
 
 </div>
 
- <div style="flex:1; min-width:300px;">
+ <div style="flex:1; min-width:min(300px, 100%);">
     <img src="{{ 'descriptive/images/spss_line_chart_output.png' | relative_url }}"
          alt="SPSS line chart output"
          style="width:100%; height:auto;">

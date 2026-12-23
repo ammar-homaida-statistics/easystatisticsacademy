@@ -429,8 +429,8 @@ for _ in range(5):
           Foundations Home
         </a>
 
-        <a class="btn" href="/foundations/parameters-vs-statistics/">
-          Next: Parameters vs Statistics →
+        <a class="btn" href="/foundations/parameters/">
+          Next: Parameters →
         </a>
 
       </div>

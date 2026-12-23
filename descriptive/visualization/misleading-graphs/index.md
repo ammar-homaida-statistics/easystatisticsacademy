@@ -4,6 +4,8 @@ title: Misleading Graphs
 description: Learn how graphs can unintentionally or intentionally mislead readers and how to critically evaluate statistical visualizations.
 permalink: /descriptive/visualization/misleading-graphs/
 sidebar: false
+learning_resource: true
+translation_pair: vis-misleading-graphs
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,7 @@ sidebar: false
 
     <h1>Misleading Graphs</h1>
 {% include lab-noscript.html %}
+    <p><a href="/ar/descriptive/visualization/misleading-graphs/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Graphs are powerful tools for communicating information,

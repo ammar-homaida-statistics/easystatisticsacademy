@@ -1,29 +1,17 @@
 ---
 layout: default
 title: "4. Examples of Parametric Models"
-description: "Study standard parametric models including Bernoulli, Poisson, Normal, and Exponential families."
+description: "Bernoulli, Poisson, normal and exponential models: possible values, means, variances, rate versus scale in software, and the exponential family form."
 permalink: /mathematical-statistics/statistical-models/examples-of-parametric-models/
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 introduces the most common parametric models used in estimation theory.
-        Later versions will include geometric interpretation and exponential family structure.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- ✅ Update continue-reading keys -->
 <script>
   (function () {
+    "use strict";
+    // Saving progress is optional; blocked storage never hides this lesson.
+    try {
 
     localStorage.setItem(
       "esa_continue_ms_statistical_models_last_lesson_v0",
@@ -42,7 +30,9 @@ sidebar: false
         ts: Date.now()
       })
     );
-
+    } catch (_) {
+      // The lesson remains readable when localStorage is unavailable.
+    }
   })();
 </script>
 
@@ -60,8 +50,7 @@ sidebar: false
       <h1>4. Examples of Parametric Models</h1>
 
       <p class="lead">
-        A parametric model specifies a family of probability distributions
-        indexed by a finite-dimensional parameter.
+        A parametric model describes the whole distribution of the data with a finite number of parameters. Four models appear again and again.
       </p>
 
       <div class="hero-actions">
@@ -70,7 +59,7 @@ sidebar: false
       </div>
 
       <p class="muted-mini">
-        These models form the foundation of classical estimation theory.
+        First check which values the data can take.
       </p>
     </div>
   </div>
@@ -80,114 +69,120 @@ sidebar: false
   <div class="section-head">
     <h2>Learning objective</h2>
     <p>
-      Understand concrete examples of parametric models
-      and how their parameters determine distributional structure.
+      Know four standard parametric models, their parameters, means and variances, and the family that connects them.
     </p>
   </div>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>1) Bernoulli model</h2>
+    <h2>1) Four models at a glance</h2>
   </div>
 
-  <div class="card">
-    If
-    \[
-    X_i \sim \text{Bernoulli}(p),
-    \quad 0 < p < 1,
-    \]
-    then the model is
-    \[
-    \{ \text{Bernoulli}(p) : p \in (0,1) \}.
-    \]
+  <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Support, mean and variance of four parametric models">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <thead><tr><th scope="col">Model</th><th scope="col">Possible values</th><th scope="col">Mean</th><th scope="col">Variance</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Bernoulli(p)</th><td>0, 1</td><td>p</td><td>p(1 − p)</td></tr>
+        <tr><th scope="row">Poisson(λ)</th><td>0, 1, 2, …</td><td>λ</td><td>λ</td></tr>
+        <tr><th scope="row">Normal(μ, σ²)</th><td>all real numbers</td><td>μ</td><td>σ²</td></tr>
+        <tr><th scope="row">Exponential(λ)</th><td>x ≥ 0</td><td>1/λ</td><td>1/λ²</td></tr>
+      </tbody>
+    </table>
   </div>
-
-  <p style="margin-top:.75rem;">
-    The parameter \(p\) represents the probability of success.
+  <p>
+    The possible values are the first check. Counts are never negative, and waiting times are not symmetric around 0.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>2) Poisson model</h2>
+    <h2>2) Bernoulli and Poisson: counts</h2>
   </div>
 
+  <p>
+    The <strong>Bernoulli</strong> model describes one result with two outcomes, with 0 &lt; p &lt; 1. The variance is largest at p = 0.5.
+  </p>
+  <p>
+    The <strong>Poisson</strong> model describes the number of events in a fixed period or area, with λ &gt; 0:
+  </p>
   <div class="card">
-    If
     \[
-    X_i \sim \text{Poisson}(\lambda),
-    \quad \lambda > 0,
-    \]
-    then the model is
-    \[
-    \{ \text{Poisson}(\lambda) : \lambda > 0 \}.
+    P(X=x;\,\lambda)=\frac{e^{-\lambda}\lambda^{x}}{x!}.
     \]
   </div>
+  <div class="card">
+    <strong>Example.</strong> With λ = 2 calls per hour, the probability of an hour without calls is e<sup>−2</sup> = 0.135. The model also says that the variance is 2. If the counts vary much more than their mean, the Poisson model does not fit.
+  </div>
+</section>
 
-  <p style="margin-top:.75rem;">
-    The parameter \( \lambda \) controls both mean and variance.
+<section class="section">
+  <div class="section-head">
+    <h2>3) Normal: location and spread</h2>
+  </div>
+
+  <p>
+    In the <strong>normal</strong> model μ moves the curve and σ² controls its width. The two can be chosen freely. In the other three models the mean fixes the variance.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>3) Normal model</h2>
+    <h2>4) Exponential: waiting times</h2>
   </div>
 
   <div class="card">
-    If
     \[
-    X_i \sim \mathcal{N}(\mu, \sigma^2),
-    \quad \mu \in \mathbb{R}, \ \sigma^2 > 0,
-    \]
-    then the model is
-    \[
-    \{ \mathcal{N}(\mu, \sigma^2) : \mu \in \mathbb{R}, \sigma^2 > 0 \}.
+    f(x;\,\lambda)=\lambda e^{-\lambda x},\quad x\ge 0.
     \]
   </div>
+  <p>
+    With a rate of λ = 0.5 per minute the mean waiting time is 2 minutes, and the probability of waiting longer than 5 minutes is e<sup>−2.5</sup> = 0.082.
+  </p>
+  <div class="card">
+    <strong>Rate or mean?</strong> Some books and programs use the mean 1/λ as the parameter. R’s <code>rexp</code> takes the rate, while NumPy’s <code>exponential</code> and SciPy’s <code>expon</code> take the scale, which is the mean. Check this before you compare results.
+  </div>
+</section>
 
-  <p style="margin-top:.75rem;">
-    The parameter \( \mu \) controls location,
-    and \( \sigma^2 \) controls spread.
+<section class="section">
+  <div class="section-head">
+    <h2>5) What makes a model parametric?</h2>
+  </div>
+
+  <p>
+    A finite number of parameters fixes the whole distribution. Nothing else is required. In particular, the likelihood need not be easy to compute: some parametric models have likelihoods that can only be approximated.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>4) Exponential model</h2>
+    <h2>6) The exponential family</h2>
   </div>
 
-  <div class="card">
-    If
-    \[
-    X_i \sim \text{Exponential}(\lambda),
-    \quad \lambda > 0,
-    \]
-    then the model is
-    \[
-    \{ \text{Exponential}(\lambda) : \lambda > 0 \}.
-    \]
-  </div>
-
-  <p style="margin-top:.75rem;">
-    The parameter \( \lambda \) controls the rate of decay.
+  <p>
+    Do not confuse the exponential <em>distribution</em> with an exponential <em>family</em>. A one-parameter exponential family has densities of the form
   </p>
-</section>
-
-<section class="section">
-  <div class="section-head">
-    <h2>5) What makes these parametric?</h2>
-  </div>
-
   <div class="card">
-    These models are parametric because:
-    <ul class="bullets">
-      <li>The parameter space is finite-dimensional.</li>
-      <li>The entire distribution is determined by the parameter.</li>
-      <li>Likelihood functions are explicitly computable.</li>
-    </ul>
+    \[
+    f(x;\,\theta)=h(x)\exp\{\eta(\theta)T(x)-A(\theta)\}.
+    \]
   </div>
+  <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Exponential family form of the Bernoulli, Poisson and exponential models">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <thead><tr><th scope="col">Model</th><th scope="col">T(x)</th><th scope="col">η(θ)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Bernoulli(p)</th><td>x</td><td>log(p/(1 − p))</td></tr>
+        <tr><th scope="row">Poisson(λ)</th><td>x</td><td>log λ</td></tr>
+        <tr><th scope="row">Exponential(λ)</th><td>x</td><td>−λ</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The normal model has two parameters and the pair x, x² in place of T(x). For n independent observations the sum of T(x) is a <a href="/mathematical-statistics/estimator-properties/sufficiency-preview/">sufficient statistic</a>, whatever n is.
+  </p>
+  <p>
+    Uniform(0, θ) is not an exponential family, because its possible values depend on θ. The family of t distributions with unknown degrees of freedom is not one either.
+  </p>
 </section>
 
 <section class="section section-slim">
@@ -195,10 +190,10 @@ sidebar: false
     <div class="callout-copy">
       <h2>Outcome of this lesson</h2>
       <ul class="bullets">
-        <li>Recognize standard parametric models</li>
-        <li>Understand parameter interpretation</li>
-        <li>See how parameters define distribution families</li>
-        <li>Prepare for likelihood construction</li>
+        <li>Match a model to the kind of data</li>
+        <li>Give the mean and variance of four models</li>
+        <li>Check whether software uses a rate or a scale</li>
+        <li>Recognize the exponential family form</li>
       </ul>
     </div>
   </div>
@@ -231,4 +226,4 @@ sidebar: false
       </div>
     </div>
   </div>
-</section> 
+</section>

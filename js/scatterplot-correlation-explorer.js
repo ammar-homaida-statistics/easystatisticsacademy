@@ -3,6 +3,23 @@
   "use strict";
   const root = document.getElementById("esa-scatter-correlation-lab");
   if (!root) return;
+  // Bilingual since Batch #129: a page may set data-locale="ar" on #esa-scatter-correlation-lab.
+  const AR=root.dataset.locale==="ar",iso=v=>AR?"\u2066"+v+"\u2069":v;
+  const TX=AR?{
+    undef:"غير معرَّف",desc:"المحور الأفقي x والمحور الرأسي y. تظهر قيم معامل الارتباط المضبوطة في النص.",
+    base:"مخطط الانتشار الأصلي لست مشاهدات",invalid:"أدخل قيمتين منتهيتين للمتغيرين x وy بين "+iso("−20")+" و20.",
+    badPoint:"النقاط الأصلية؛ لم تُرسم المشاهدة المضافة غير الصالحة",
+    added:(x,y)=>"مخطط انتشار مع نقطة إضافية عند "+iso("x="+x)+"، "+iso("y="+y),plain:"مخطط انتشار دون نقطة إضافية",
+    changed:(x,y,a,b)=>"تغيّر النقطة المميزة "+iso("("+x+", "+y+")")+" معامل بيرسون من "+iso(a)+" إلى "+iso(b)+". يصف معامل الارتباط العلاقة الخطية لا السببية.",
+    same:"حُذفت النقطة الإضافية؛ تتطابق الآن مجموعتا البيانات ومعاملا الارتباط."
+  }:{
+    undef:"Undefined",desc:"Horizontal axis: x; vertical axis: y. Exact correlations are shown in the text.",
+    base:"Original scatterplot of six observations",invalid:"Enter finite x and y values between −20 and 20.",
+    badPoint:"Original points; invalid added observation not plotted",
+    added:(x,y)=>"Scatterplot with an additional point at x="+x+", y="+y,plain:"Scatterplot without an additional point",
+    changed:(x,y,a,b)=>"The highlighted point ("+x+", "+y+") changes Pearson r from "+a+" to "+b+". Correlation describes linear association, not causation.",
+    same:"The extra point is removed; the two datasets and correlations now match."
+  };
   const NS = "http://www.w3.org/2000/svg";
   const original = [[1,2],[2,3],[3,4],[4,6],[5,7],[6,8]];
   const fieldX = document.getElementById("esa-scatter-outlier-x");
@@ -34,7 +51,7 @@
   // Pure function also permits independent browser tests of degenerate cases.
   window.esaScatterPearson = pearson;
   const r0=pearson(original);
-  const format = x => x===null ? "Undefined" : x.toFixed(4);
+  const format = x => x===null ? TX.undef : x.toFixed(4);
   baseline.textContent=format(r0);
 
   function svgNode(name,attrs,text) {
@@ -55,7 +72,7 @@
     svg.setAttribute("aria-label",description);
     svg.replaceChildren(
       svgNode("title",{},description),
-      svgNode("desc",{},"Horizontal axis: x; vertical axis: y. Exact correlations are shown in the text."),
+      svgNode("desc",{},TX.desc),
       svgNode("line",{x1:44,y1:202,x2:365,y2:202,stroke:"currentColor","stroke-width":1.5}),
       svgNode("line",{x1:44,y1:202,x2:44,y2:25,stroke:"currentColor","stroke-width":1.5}),
       svgNode("text",{x:377,y:206,"font-size":13,fill:"currentColor"},"x"),
@@ -77,27 +94,26 @@
     const validX=fieldX.value.trim()!==""&&Number.isFinite(x)&&x>=-20&&x<=20;
     const validY=fieldY.value.trim()!==""&&Number.isFinite(y)&&y>=-20&&y<=20;
     const valid=validX&&validY;
-    chart(chartBase,original,false,"Original scatterplot of six observations");
+    chart(chartBase,original,false,TX.base);
     const withPoint=include.checked;
     fieldX.disabled=!withPoint;fieldY.disabled=!withPoint;
     if (withPoint&&!valid) {
-      error.textContent="Enter finite x and y values between −20 and 20.";
+      error.textContent=TX.invalid;
       error.hidden=false;status.hidden=true;
       changed.textContent="—";difference.textContent="—";
-      chart(chartNew,original,false,"Original points; invalid added observation not plotted");
+      chart(chartNew,original,false,TX.badPoint);
       return;
     }
     error.hidden=true;status.hidden=false;
     const points=withPoint?original.concat([[x,y]]):original;
     const r=pearson(points);
     chart(chartNew,points,withPoint,
-      withPoint?"Scatterplot with an additional point at x="+x+", y="+y:"Scatterplot without an additional point");
+      withPoint?TX.added(x,y):TX.plain);
     changed.textContent=format(r);
-    difference.textContent=r===null?"Undefined":(r-r0).toFixed(4);
+    difference.textContent=r===null?TX.undef:(r-r0).toFixed(4);
     status.textContent=withPoint
-      ?"The highlighted point ("+x+", "+y+") changes Pearson r from "+
-       format(r0)+" to "+format(r)+". Correlation describes linear association, not causation."
-      :"The extra point is removed; the two datasets and correlations now match.";
+      ?TX.changed(x,y,format(r0),format(r))
+      :TX.same;
   }
   [fieldX,fieldY].forEach(node=>node.addEventListener("input",render));
   include.addEventListener("change",render);

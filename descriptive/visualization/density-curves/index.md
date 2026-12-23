@@ -4,6 +4,8 @@ title: Density Curves
 description: Learn what density curves are, how they represent distributions, and how they help statisticians think beyond individual observations.
 permalink: /descriptive/visualization/density-curves/
 sidebar: false
+learning_resource: true
+translation_pair: vis-density-curves
 ---
 
 <script>
@@ -38,6 +40,7 @@ sidebar: false
 
     <h1>Density Curves</h1>
 {% include lab-noscript.html %}
+    <p><a href="/ar/descriptive/visualization/density-curves/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Histograms show how data are distributed using bars.

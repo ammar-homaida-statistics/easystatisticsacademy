@@ -14,7 +14,7 @@ translation_pair: what-is-center
 <h1>ما مقياس المركز؟</h1>
 <p class="lead">من أكثر أهداف الإحصاء شيوعًا وصفُ ما هو نموذجي في مجموعة البيانات.</p>
 <p class="lead">فعندما تحتوي البيانات على مشاهدات كثيرة، نرغب غالبًا في قيمة واحدة تمثّل المشاهدة «الوسطى» أو «النموذجية». وتُسمّى هذه الفكرة <strong>المركز</strong> أو النزعة المركزية.</p>
-<p><a href="/descriptive/center/what-is-center/" lang="en" dir="ltr">English version</a> · <a href="/descriptive/visualization/choosing-the-right-graph/" hreflang="en" lang="en" dir="ltr">Previous lesson: Choosing the Right Graph (English)</a></p>
+<p><a href="/descriptive/center/what-is-center/" lang="en" dir="ltr">English version</a> · <a href="/ar/descriptive/visualization/choosing-the-right-graph/">الدرس السابق: اختيار الرسم الصحيح</a></p>
 </div></section>
 <section><div class="content-narrow">
 
@@ -185,7 +185,7 @@ table(scores)
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/descriptive/visualization/choosing-the-right-graph/" hreflang="en" lang="en" dir="ltr">← Previous: Choosing the Right Graph (English)</a>
+<a class="btn btn-outline" href="/ar/descriptive/visualization/choosing-the-right-graph/">→ السابق: اختيار الرسم الصحيح</a>
 <a class="btn" href="/ar/descriptive/center/arithmetic-mean/">التالي: المتوسط الحسابي ←</a>
 </div>
 </div></section>

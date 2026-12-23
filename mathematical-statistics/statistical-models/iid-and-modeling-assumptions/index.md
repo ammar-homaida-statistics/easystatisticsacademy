@@ -1,30 +1,17 @@
 ---
 layout: default
 title: "3. IID and Modeling Assumptions"
-description: "Understand the IID assumption, independence vs identical distribution, and why modeling assumptions drive likelihood and inference."
+description: "Independent and identically distributed data: the joint density, examples where one property fails, and the effect of clusters on the standard error."
 permalink: /mathematical-statistics/statistical-models/iid-and-modeling-assumptions/
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 establishes the IID framework formally.
-        Later versions will include time-series counterexamples,
-        dependence structures, and graphical demonstrations.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- ✅ Update continue-reading keys -->
 <script>
   (function () {
+    "use strict";
+    // Saving progress is optional; blocked storage never hides this lesson.
+    try {
 
     localStorage.setItem(
       "esa_continue_ms_statistical_models_last_lesson_v0",
@@ -43,7 +30,9 @@ sidebar: false
         ts: Date.now()
       })
     );
-
+    } catch (_) {
+      // The lesson remains readable when localStorage is unavailable.
+    }
   })();
 </script>
 
@@ -61,9 +50,7 @@ sidebar: false
       <h1>3. IID and Modeling Assumptions</h1>
 
       <p class="lead">
-        Most estimation theory begins with the IID assumption.
-        Understanding what it means — and what it does not mean —
-        is essential.
+        Many results of estimation theory assume independent observations from one distribution. The assumption is convenient, and the study design decides whether it is reasonable.
       </p>
 
       <div class="hero-actions">
@@ -72,7 +59,7 @@ sidebar: false
       </div>
 
       <p class="muted-mini">
-        Assumptions define the structure of likelihood.
+        Independent and identical are two different claims.
       </p>
     </div>
   </div>
@@ -82,117 +69,111 @@ sidebar: false
   <div class="section-head">
     <h2>Learning objective</h2>
     <p>
-      Understand independence, identical distribution, and how
-      modeling assumptions determine the joint distribution of the data.
+      Define independence and identical distribution, see how they shape the joint distribution, and recognize data that violate them.
     </p>
   </div>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>1) Independent and Identically Distributed (IID)</h2>
+    <h2>1) Definition</h2>
+  </div>
+
+  <p>
+    Observations X₁, …, X<sub>n</sub> are <strong>independent and identically distributed</strong> (IID) if they are independent and all have the same distribution. Their joint density is then
+  </p>
+  <div class="card">
+    \[
+    f(x_1,\dots,x_n;\,\theta)=\prod_{i=1}^{n} f(x_i;\,\theta).
+    \]
+  </div>
+  <p>
+    Independence gives the product. Identical distribution gives the same f and the same θ in every factor.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>2) Two separate properties</h2>
+  </div>
+
+  <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Examples with and without independence and identical distribution">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <thead><tr><th scope="col">Independent?</th><th scope="col">Identical?</th><th scope="col">Example</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">yes</th><td>yes</td><td>tosses of one coin</td></tr>
+        <tr><th scope="row">yes</th><td>no</td><td>regression: the mean changes with x</td></tr>
+        <tr><th scope="row">no</th><td>yes</td><td>several pupils from each randomly chosen class</td></tr>
+        <tr><th scope="row">no</th><td>no</td><td>daily sales with a trend and carry-over</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    In the third row every pupil, taken alone, has the same distribution. Pupils of one class share a teacher, so their results are related.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>3) What IID gives us</h2>
   </div>
 
   <div class="card">
-    The IID assumption states that
     \[
-    X_1, X_2, \dots, X_n
+    \ell(\theta)=\sum_{i=1}^{n}\log f(x_i;\,\theta).
     \]
-    are:
+  </div>
+  <p>
+    The log-likelihood is a sum of IID terms, so the law of large numbers and the central limit theorem apply to it when the needed moments exist. Independence alone also gives a sum, but each term then has its own density.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>4) When independence fails</h2>
+  </div>
+
+  <p>
+    <strong>Time series.</strong> If each value depends only on the one before it, the joint density is
+  </p>
+  <div class="card">
+    \[
+    f(x_1;\,\theta)\prod_{i=2}^{n} f(x_i\mid x_{i-1};\,\theta).
+    \]
+  </div>
+  <p>
+    <strong>Clusters.</strong> Let every cluster have m observations with correlation ρ inside the cluster. The variance of the overall mean is multiplied by the design effect
+  </p>
+  <div class="card">
+    \[
+    1+(m-1)\rho.
+    \]
+  </div>
+  <div class="card">
+    <strong>Example.</strong> With classes of 20 pupils and ρ = 0.05 the design effect is 1.95. The true standard error is √1.95 = 1.40 times the IID value. A small correlation matters when clusters are large, and 1,000 pupils carry about as much information about the mean as 513 independent ones.
+  </div>
+  <p>
+    Negative correlation has the opposite effect: the IID formula then overstates the standard error.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>5) Where does the assumption come from?</h2>
+  </div>
+
+  <div class="card">
     <ul class="bullets">
-      <li>Independent</li>
-      <li>Identically distributed</li>
+      <li>From the design: random sampling and random assignment support independence.</li>
+      <li>From knowledge of the process: repeated measurements, families, places and time create dependence.</li>
+      <li>Not from a large sample. More data from the same few clusters do not repair dependence.</li>
     </ul>
   </div>
-
-  <p style="margin-top:.75rem;">
-    Formally,
-    \[
-    P(X_1,\dots,X_n) = \prod_{i=1}^n P_\theta(X_i).
-    \]
+  <p>
+    Sampling without replacement from a finite population gives slightly dependent observations. If the sample is a small part of the population, the effect is usually ignored.
   </p>
-
-  <p class="muted-mini">
-    Independence allows factorization.
-    Identical distribution ensures a common parameter.
-  </p>
-</section>
-
-<section class="section">
-  <div class="section-head">
-    <h2>2) Independence vs identical distribution</h2>
-  </div>
-
-  <div class="grid grid-2">
-    <div class="card">
-      <h3>Independence</h3>
-      <p style="margin:0;">
-        The joint distribution factors into a product of marginals.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Identical distribution</h3>
-      <p style="margin:0;">
-        All observations share the same distribution and parameter.
-      </p>
-    </div>
-  </div>
-
-  <p class="muted-mini">
-    You can have independence without identical distribution,
-    and identical distribution without independence.
-  </p>
-</section>
-
-<section class="section">
-  <div class="section-head">
-    <h2>3) Why IID simplifies likelihood</h2>
-  </div>
-
-  <div class="card">
-    Under IID,
-    \[
-    L(\theta)
-    =
-    \prod_{i=1}^n f(X_i \mid \theta),
-    \]
-    and therefore
-    \[
-    \log L(\theta)
-    =
-    \sum_{i=1}^n \log f(X_i \mid \theta).
-    \]
-  </div>
-
-  <p style="margin-top:.75rem;">
-    This additive structure makes estimation mathematically tractable.
-  </p>
-</section>
-
-<section class="section">
-  <div class="section-head">
-    <h2>4) When IID fails</h2>
-  </div>
-
-  <div class="grid grid-2">
-    <div class="card">
-      <h3>Time series</h3>
-      <p style="margin:0;">
-        Observations depend on past values.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Clustered data</h3>
-      <p style="margin:0;">
-        Within-group dependence violates independence.
-      </p>
-    </div>
-  </div>
-
-  <p class="muted-mini">
-    In such cases, the joint distribution must be modeled differently.
+  <p>
+    When IID fails, the likelihood method still works, but the joint distribution must describe the dependence.
   </p>
 </section>
 
@@ -201,10 +182,10 @@ sidebar: false
     <div class="callout-copy">
       <h2>Outcome of this lesson</h2>
       <ul class="bullets">
-        <li>Understand independence formally</li>
-        <li>Distinguish independence from identical distribution</li>
-        <li>See how IID leads to product likelihood</li>
-        <li>Recognize situations where IID is unrealistic</li>
+        <li>Write the joint density of an IID sample</li>
+        <li>Separate independence from identical distribution</li>
+        <li>Compute a design effect</li>
+        <li>Recognize dependence from the study design</li>
       </ul>
     </div>
   </div>

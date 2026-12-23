@@ -255,16 +255,16 @@ sidebar: false
 
       <div class="hero-actions">
 
-        <a class="btn btn-outline" href="/foundations/why-probability-is-needed/">
-          ← Previous: Why Probability Is Needed
+        <a class="btn btn-outline" href="/foundations/why-statistical-literacy-matters/">
+          ← Previous: Why Statistical Literacy Matters
         </a>
 
         <a class="btn btn-outline" href="/foundations/">
           Foundations Home
         </a>
 
-        <a class="btn" href="/descriptive/">
-          Next: Descriptive Statistics →
+        <a class="btn" href="/foundations/what-comes-next-descriptive-statistics/">
+          Next: What Comes Next →
         </a>
 
       </div>

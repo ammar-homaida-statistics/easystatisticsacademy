@@ -155,6 +155,7 @@ for _ in range(5):
 <h2>التنقل</h2>
 <div class="hero-actions">
   <a class="btn btn-outline" href="/ar/">الصفحة العربية</a>
-  <a class="btn" href="/foundations/sampling-variability/" lang="en" dir="ltr">English lesson</a>
+  <a class="btn" href="/ar/foundations/parameters/">التالي: المعلمات ←</a>
+  <a class="btn btn-outline" href="/foundations/sampling-variability/" lang="en" dir="ltr">English lesson</a>
 </div>
 </div></div></section>

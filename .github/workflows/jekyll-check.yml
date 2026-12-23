@@ -154,6 +154,8 @@ jobs:
         run: python -m unittest discover -s .github/scripts -p 'test_batch127_math.py' -v
       - name: Verify Batch 128 Foundations lessons, regression lessons 2.7 and 2.8, coding and partial F explorers
         run: python -m unittest discover -s .github/scripts -p 'test_batch128_math.py' -v
+      - name: Verify Batch 129 likelihood, MLE and model lessons, likelihood explorer, long regression formulas, Arabic Visualization unit and lesson order
+        run: python -m unittest discover -s .github/scripts -p 'test_batch129_math.py' -v
       - name: Verify homepage Courses and Code Lab showcase links, counts and markup
         run: python -m unittest discover -s .github/scripts -p 'test_home_showcase.py' -v
       - name: Inventory mathematical placeholders and reject new damage
@@ -338,6 +340,8 @@ jobs:
         run: python .github/scripts/test_batch127_browser.py --site _site
       - name: Check Batch 128 coding and partial F explorers, Foundations lessons in both languages and regression lessons at 320/375 px
         run: python .github/scripts/test_batch128_browser.py --site _site
+      - name: Check Batch 129 likelihood explorer, finished lessons, regression lessons 2.2 to 2.6 and the Arabic Visualization unit at 320/375 px
+        run: python .github/scripts/test_batch129_browser.py --site _site
       - name: Check homepage Courses and Code Lab tabs, keyboard, no-JS fallback and widths
         run: python .github/scripts/test_home_showcase_browser.py --site _site
 

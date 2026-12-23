@@ -274,7 +274,7 @@ Participants are randomly assigned to groups, ensuring comparability.
     <h2>What Comes Next?</h2>
 
     <p>
-      Even experiments are not perfect.
+      Experiments change what happens to people, so they need ethical rules. And even experiments are not perfect.
     </p>
 
     <p>
@@ -282,6 +282,7 @@ Participants are randomly assigned to groups, ensuring comparability.
     </p>
 
     <ul class="bullets">
+      <li>Ethical considerations in data collection</li>
       <li>Bias</li>
       <li>Systematic errors</li>
       <li>Why results can still be wrong</li>
@@ -307,8 +308,8 @@ Participants are randomly assigned to groups, ensuring comparability.
           Foundations Home
         </a>
 
-        <a class="btn" href="/foundations/bias/">
-          Next: Bias →
+        <a class="btn" href="/foundations/ethical-considerations-in-data-collection/">
+          Next: Ethics in Data Collection →
         </a>
 
       </div>

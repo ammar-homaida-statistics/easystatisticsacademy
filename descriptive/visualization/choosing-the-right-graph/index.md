@@ -4,6 +4,8 @@ title: Choosing the Right Graph
 description: Learn a systematic approach for selecting the most appropriate graph for any dataset and statistical question.
 permalink: /descriptive/visualization/choosing-the-right-graph/
 sidebar: false
+learning_resource: true
+translation_pair: vis-choosing-the-right-graph
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Choosing the Right Graph</h1>
+    <p><a href="/ar/descriptive/visualization/choosing-the-right-graph/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       A graph is only useful if it helps answer a statistical question.

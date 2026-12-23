@@ -358,8 +358,8 @@ Simple fixes may make the data look complete, but they can hide important bias.
 
       <div class="hero-actions">
 
-        <a class="btn btn-outline" href="/foundations/bias/">
-          ← Previous: Bias
+        <a class="btn btn-outline" href="/foundations/random-error-vs-systematic-error/">
+          ← Previous: Random vs Systematic Error
         </a>
 
         <a class="btn btn-outline" href="/foundations/">

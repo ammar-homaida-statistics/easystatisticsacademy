@@ -317,8 +317,8 @@ sidebar: false
 
       <div class="hero-actions">
 
-        <a class="btn btn-outline" href="/foundations/measurement-scales/">
-          ← Previous: Measurement Scales
+        <a class="btn btn-outline" href="/foundations/what-you-can-and-cannot-do-with-each-scale/">
+          ← Previous: What You Can Do with Each Scale
         </a>
 
         <a class="btn btn-outline" href="/foundations/">

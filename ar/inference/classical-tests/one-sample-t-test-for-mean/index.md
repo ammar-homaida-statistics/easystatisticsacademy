@@ -18,7 +18,8 @@ learning_resource: true
 <section class="section"><div class="content-narrow" dir="rtl">
 <h2>1. صياغة الفرضيات</h2>
 <p>تحدد الفرضية الصفرية القيمة المرجعية لمتوسط المجتمع، ويُختار اتجاه الفرضية البديلة مسبقاً، لا بعد معرفة النتائج.</p>
-<div class="esa-st-math" dir="ltr" tabindex="0" role="region" aria-label="صيغ الفرضيات">\[H_0:\mu=\mu_0,\quad H_1:\mu\ne\mu_0\ \text{أو}\ \mu>\mu_0\ \text{أو}\ \mu<\mu_0.\]</div>
+<div class="esa-st-math" dir="ltr" tabindex="0" role="region" aria-label="صيغة الفرضية الصفرية">\[H_0:\mu=\mu_0\]</div>
+<p>أما الفرضية البديلة <span dir="ltr">H₁</span> فتأخذ صيغة واحدة من ثلاث: <span dir="ltr" style="white-space:nowrap">μ ≠ μ₀</span> (ثنائية الطرف)، أو <span dir="ltr" style="white-space:nowrap">μ &gt; μ₀</span>، أو <span dir="ltr" style="white-space:nowrap">μ &lt; μ₀</span>.</p>
 <h2>2. إحصائية t ودرجات الحرية</h2>
 <p>لمجموعة من \(n\ge2\) ملاحظات مستقلة، نحسب متوسط العينة \(\overline X\) والانحراف المعياري للعينة \(s\) باستخدام المقام \(n-1\):</p>
 <div class="esa-st-math" dir="ltr" tabindex="0" role="region" aria-label="صيغ الانحراف المعياري وإحصائية ستودنت">\[
