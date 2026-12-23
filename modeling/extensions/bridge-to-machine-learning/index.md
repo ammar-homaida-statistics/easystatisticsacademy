@@ -4,6 +4,8 @@ title: Bridge to Machine Learning
 description: Learn how statistical modeling connects to machine learning, what concepts they share, and how regression provides a foundation for modern predictive methods.
 permalink: /modeling/extensions/bridge-to-machine-learning/
 sidebar: false
+learning_resource: true
+translation_pair: ext-bridge-to-machine-learning
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Bridge to Machine Learning</h1>
+    <p><a href="/ar/modeling/extensions/bridge-to-machine-learning/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: جسر إلى تعلم الآلة</a></p>
 
     <p class="lead">
       Throughout this modeling pathway, you have learned how statistical models describe relationships, make predictions, and evaluate uncertainty.
@@ -215,8 +218,8 @@ sidebar: false
           </tr>
 
           <tr>
-            <td>Test data</td>
-            <td>Evaluation data</td>
+            <td>Coefficients</td>
+            <td>Weights</td>
           </tr>
 
         </tbody>
@@ -225,9 +228,9 @@ sidebar: false
 
     </div>
 
-    <p>
-      The terminology changes, but many underlying ideas remain familiar.
-    </p>
+    <p>The terminology changes, but many underlying ideas remain familiar.</p>
+
+    <p>One word needs care. In machine learning, inference often means applying a trained model to new cases. In statistics, inference means drawing conclusions about a population from a sample, with a statement of uncertainty. A confidence interval is inference in the second sense only.</p>
 
     <h2>Train-Test Thinking</h2>
 
@@ -317,9 +320,9 @@ sidebar: false
       Simpler models are often easier to explain.
     </p>
 
-    <p>
-      More complex models may produce stronger predictions but can become harder to interpret.
-    </p>
+    <p>More complex models may produce stronger predictions but can become harder to interpret.</p>
+
+    <p>Greater complexity does not guarantee better predictions. With few observations, or when the relationship is close to linear, a regression can predict as well or better. Compare the models on data that neither of them was fitted to.</p>
 
     <div class="concept-box">
 
@@ -367,7 +370,7 @@ sidebar: false
 
     <div class="table-wrap">
 
-      <table>
+      <table style="display:table;min-width:0;white-space:normal">
 
         <thead>
           <tr>
@@ -390,7 +393,7 @@ sidebar: false
 
           <tr>
             <td>Causal understanding</td>
-            <td>Carefully designed statistical models</td>
+            <td>Suitable study design and stated causal assumptions, with either kind of model</td>
           </tr>
 
           <tr>
@@ -404,9 +407,9 @@ sidebar: false
 
     </div>
 
-    <p>
-      The best approach depends on the problem being solved.
-    </p>
+    <p>The best approach depends on the problem being solved.</p>
+
+    <p>No algorithm turns an association into a cause. A variable that is important for prediction may only be related to the real cause, as the lesson on <a href="/modeling/multiple-regression/confounding/">confounding</a> explains.</p>
 
     <h2>The Analytical Continuum</h2>
 
@@ -521,6 +524,7 @@ sidebar: false
         <li>Machine learning often emphasizes predictive performance and automation</li>
 
         <li>Statistical thinking remains essential in machine learning applications</li>
+        <li>Inference has different meanings in statistics and in machine learning</li>
 
         <li>Overfitting and underfitting affect all predictive models</li>
 

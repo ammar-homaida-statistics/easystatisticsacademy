@@ -524,6 +524,42 @@
 - id: ext-odds
   en: /modeling/extensions/odds/
   ar: /ar/modeling/extensions/odds/
+- id: found-what-is-a-model
+  en: /modeling/foundations/what-is-a-model/
+  ar: /ar/modeling/foundations/what-is-a-model/
+- id: found-variables
+  en: /modeling/foundations/variables/
+  ar: /ar/modeling/foundations/variables/
+- id: found-signal-noise
+  en: /modeling/foundations/signal-noise/
+  ar: /ar/modeling/foundations/signal-noise/
+- id: found-parameters
+  en: /modeling/foundations/parameters/
+  ar: /ar/modeling/foundations/parameters/
+- id: found-prediction-vs-explanation
+  en: /modeling/foundations/prediction-vs-explanation/
+  ar: /ar/modeling/foundations/prediction-vs-explanation/
+- id: ext-interpreting-logistic-coefficients
+  en: /modeling/extensions/interpreting-logistic-coefficients/
+  ar: /ar/modeling/extensions/interpreting-logistic-coefficients/
+- id: ext-glm
+  en: /modeling/extensions/glm/
+  ar: /ar/modeling/extensions/glm/
+- id: ext-link-functions
+  en: /modeling/extensions/link-functions/
+  ar: /ar/modeling/extensions/link-functions/
+- id: ext-comparing-linear-and-logistic
+  en: /modeling/extensions/comparing-linear-and-logistic/
+  ar: /ar/modeling/extensions/comparing-linear-and-logistic/
+- id: ext-bridge-to-machine-learning
+  en: /modeling/extensions/bridge-to-machine-learning/
+  ar: /ar/modeling/extensions/bridge-to-machine-learning/
+- id: modeling-foundations-hub
+  en: /modeling/foundations/
+  ar: /ar/modeling/foundations/
+- id: extensions-hub
+  en: /modeling/extensions/
+  ar: /ar/modeling/extensions/
 - id: shape-hub
   en: /descriptive/shape/
   ar: /ar/descriptive/shape/

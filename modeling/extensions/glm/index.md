@@ -5,6 +5,8 @@ description: Learn what Generalized Linear Models are, why they were developed, 
 permalink: /modeling/extensions/glm/
 sidebar: false
 math: true
+learning_resource: true
+translation_pair: ext-glm
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -42,6 +44,7 @@ math: true
 
     <h1>Generalized Linear Models (GLMs)</h1>
 {% include lab-noscript.html %}
+    <p><a href="/ar/modeling/extensions/glm/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: النماذج الخطية المعمَّمة (GLMs)</a></p>
 
     <p class="lead">
       Linear regression and logistic regression may seem like completely different techniques.

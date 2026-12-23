@@ -4,6 +4,8 @@ title: Block 7 — Extensions
 description: Learn why statistical modeling extends beyond linear regression, including logistic regression, odds, generalized linear models, and the transition toward more advanced modeling frameworks.
 permalink: /modeling/extensions/
 sidebar: false
+learning_resource: true
+translation_pair: extensions-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -43,6 +45,7 @@ sidebar: false
       </div>
 
       <h1>Block 7 — Extensions</h1>
+    <p><a href="/ar/modeling/extensions/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: توسيعات الانحدار</a></p>
 
       <p class="lead">
         Linear regression is one of the most important statistical models,

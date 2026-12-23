@@ -4,6 +4,8 @@ title: Interpreting Logistic Coefficients
 description: Learn how to interpret logistic regression coefficients, understand their relationship to odds and odds ratios, and avoid common interpretation mistakes.
 permalink: /modeling/extensions/interpreting-logistic-coefficients/
 sidebar: false
+learning_resource: true
+translation_pair: ext-interpreting-logistic-coefficients
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Interpreting Logistic Coefficients</h1>
+    <p><a href="/ar/modeling/extensions/interpreting-logistic-coefficients/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: تفسير المعاملات اللوجستية</a></p>
 
     <p class="lead">
       Logistic regression coefficients are often more difficult to interpret than coefficients from ordinary linear regression.

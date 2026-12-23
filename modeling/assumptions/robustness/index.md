@@ -323,9 +323,9 @@ translation_pair: assumption-robustness
       Another powerful robustness tool is the bootstrap.
     </p>
 
-    <p>
-      Bootstrap procedures estimate uncertainty using repeated resampling rather than relying heavily on theoretical assumptions.
-    </p>
+    <p>Bootstrap procedures estimate uncertainty using repeated resampling rather than relying heavily on theoretical assumptions.</p>
+
+    <p>They are not free of assumptions. The ordinary bootstrap resamples single observations, so it assumes that the observations are independent. For clustered data or time series, resample whole clusters or blocks instead.</p>
 
     <p>
       These methods are widely used in modern statistics.

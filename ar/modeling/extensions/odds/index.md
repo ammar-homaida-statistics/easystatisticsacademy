@@ -137,7 +137,7 @@ translation_pair: ext-odds
 <h2>16. ما التالي؟</h2>
 <p>تُقدَّر معاملات الانحدار اللوجستي على مقياس اللوجيت، فيكون تفسيرها أقل مباشرة من معاملات الانحدار الاعتيادي.</p>
 <p>ويحوّل المحللون المعاملات غالبًا إلى نسب أرجحية لفهم معناها العملي.</p>
-<p>ويشرح الدرس التالي، المتاح بالإنجليزية، كيف تُفسَّر معاملات الانحدار اللوجستي وكيف تؤثر تغيرات المتنبئات في الأرجحية والاحتمالات.</p>
+<p>ويشرح الدرس التالي كيف تُفسَّر معاملات الانحدار اللوجستي وكيف تؤثر تغيرات المتنبئات في الأرجحية والاحتمالات.</p>
 
 <div class="summary-box">
 <h2>خلاصات الدرس</h2>
@@ -155,6 +155,6 @@ translation_pair: ext-odds
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/modeling/extensions/probability-vs-logit/">→ السابق: الاحتمال مقابل اللوجيت</a>
-<a class="btn" href="/modeling/extensions/interpreting-logistic-coefficients/" hreflang="en" lang="en" dir="ltr">Next: Interpreting Logistic Coefficients (English) →</a>
+<a class="btn" href="/ar/modeling/extensions/interpreting-logistic-coefficients/">التالي: تفسير المعاملات اللوجستية ←</a>
 </div>
 </div></section>
