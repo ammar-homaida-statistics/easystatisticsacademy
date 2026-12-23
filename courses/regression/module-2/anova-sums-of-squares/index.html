@@ -686,7 +686,7 @@ Solution
 <li>Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 3, Multiple Linear Regression.</li>
 <li>Langsrud, Ø. (2003). ANOVA for unbalanced data: Use Type II instead of Type III sums of squares. <em>Statistics and Computing</em>, 13(2), 163–167.</li>
 <li>Software documentation: SAS/STAT User’s Guide, The GLM Procedure; IBM SPSS Statistics, GLM Univariate; R package <em>car</em>, <code>Anova</code>; statsmodels, <code>anova_lm</code>.</li>
-<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5859H</li>
+<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</li>
 </ul>
 
 {% endraw %}
@@ -709,4 +709,6 @@ Solution
   .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
   .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
   .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
 </style>
