@@ -6,21 +6,6 @@ permalink: /mathematical-statistics/estimator-properties/sufficiency-preview/
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 introduces the idea of sufficiency conceptually.
-        Later versions will include the factorization theorem and formal proofs.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- ✅ Update continue-reading keys -->
 <script>
   (function () {
@@ -127,7 +112,7 @@ sidebar: false
   </p>
 
   <p class="muted-mini">
-    All information about \(p\) is contained in the sum.
+    All information about p is contained in the sum, if the model is correct.
   </p>
 </section>
 
@@ -148,54 +133,70 @@ sidebar: false
 
 <section class="section">
   <div class="section-head">
-    <h2>4) Why sufficiency matters</h2>
+    <h2>4) Formal definition</h2>
   </div>
 
-  <div class="grid grid-2">
-
-    <div class="card">
-      <h3>Data reduction</h3>
-      <p style="margin:0;">
-        Compress data without losing parameter information.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Efficiency</h3>
-      <p style="margin:0;">
-        Efficient estimators often depend only on sufficient statistics.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Likelihood structure</h3>
-      <p style="margin:0;">
-        Likelihood often depends on the data only through a sufficient statistic.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Foundation for MVUE</h3>
-      <p style="margin:0;">
-        Leads to Rao–Blackwell and Lehmann–Scheffé results.
-      </p>
-    </div>
-
+  <div class="card">
+    A statistic T(X) is sufficient for θ if the conditional distribution of the data X given T(X) does not depend on θ.
   </div>
+
+  <p>
+    Check it for three Bernoulli observations with a sum of 2. The possible samples are 110, 101 and 011.
+    Each has probability p²(1 − p), so given the sum each has conditional probability 1/3. The value of p has disappeared:
+    once the sum is known, the order carries no information about p.
+  </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>5) Formal definition (preview)</h2>
+    <h2>5) The factorization theorem</h2>
   </div>
 
   <div class="card">
-    A statistic \(T(X)\) is sufficient if the conditional distribution
-    of \(X\) given \(T(X)\) does not depend on \(\theta\).
+    T(X) is sufficient for θ if and only if the joint density (or probability) can be written as
+    \[
+    f(x;\theta) = g(T(x);\theta)\,h(x),
+    \]
+    where h does not depend on θ.
   </div>
 
-  <p class="muted-mini">
-    Full formal treatment appears later using the factorization theorem.
+  <div class="card">
+    <strong>Poisson example.</strong> With s the sum of the n observations,
+    \[
+    f(x;\lambda)
+    =
+    \underbrace{e^{-n\lambda}\lambda^{s}}_{g(s;\,\lambda)}
+    \cdot
+    \underbrace{\frac{1}{\prod x_i!}}_{h(x)}.
+    \]
+    So the sum is sufficient for λ.
+  </div>
+
+  <div class="card">
+    <strong>Normal example.</strong> If both μ and σ² are unknown, the pair (X̄, S²) is sufficient. X̄ alone is not enough.
+  </div>
+
+  <p>
+    <strong>Why it works (discrete case).</strong> Divide f(x; θ) by the probability of T = t, which is g(t; θ) times the sum of h over all samples with T = t.
+    The factor g cancels, and the conditional probability h(x)/Σh is free of θ.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>6) Why sufficiency matters</h2>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card"><h3>Data reduction</h3><p style="margin:0;">Keep T and drop the rest without losing information about θ.</p></div>
+    <div class="card"><h3>Likelihood structure</h3><p style="margin:0;">By the factorization theorem the likelihood always depends on the data only through T, up to a factor that does not involve θ. A unique MLE is therefore a function of T.</p></div>
+    <div class="card"><h3>Better estimators</h3><p style="margin:0;">Rao–Blackwell: replace an unbiased estimator by its conditional expectation given T. It stays unbiased, and its variance never increases.</p></div>
+    <div class="card"><h3>Dependence on the model</h3><p style="margin:0;">T is sufficient only if the model is right. Keep the raw data to check the model.</p></div>
+  </div>
+
+  <p>
+    <strong>Rao–Blackwell in action.</strong> For n Bernoulli observations, the first observation alone is unbiased for p, with variance p(1 − p).
+    Its conditional expectation given the sum T is T/n, the sample proportion, with variance p(1 − p)/n. One poor estimator becomes the best unbiased one.
   </p>
 </section>
 

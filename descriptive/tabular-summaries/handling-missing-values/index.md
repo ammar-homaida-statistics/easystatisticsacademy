@@ -4,6 +4,8 @@ title: Handling Missing Values
 description: Learn what missing data is, why it occurs, how it affects analysis, and how statisticians report and summarize missing values.
 permalink: /descriptive/tabular-summaries/handling-missing-values/
 sidebar: false
+learning_resource: true
+translation_pair: ts-handling-missing-values
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,7 @@ sidebar: false
     </div>
 
     <h1>Handling Missing Values</h1>
+    <p><a href="/ar/descriptive/tabular-summaries/handling-missing-values/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Real-world datasets are rarely complete.

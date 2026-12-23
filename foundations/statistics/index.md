@@ -5,6 +5,8 @@ description: Understanding what statistics are, why they vary, and how sample su
 permalink: /foundations/statistics/
 section: foundations
 lesson_order: 18
+learning_resource: true
+translation_pair: fnd-statistics
 ---
 
 <meta name="esa-section" content="foundations">
@@ -18,10 +20,7 @@ lesson_order: 18
 <section class="hero hero-lesson">
   <div class="hero-card">
     <h1>Statistics</h1>
-
-    <div style="background:#fff3cd; border:1px solid #ffeeba; padding:12px 14px; margin:14px 0; border-radius:8px;">
-      <strong>🚧 Under Construction</strong> — Repeated sampling demonstrations will be added.
-    </div>
+    <p><a href="/ar/foundations/statistics/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       A statistic is a numerical summary computed from a sample.
@@ -197,10 +196,57 @@ lesson_order: 18
 
 <section class="section">
   <div class="content-narrow">
+    <h2>Repeated sampling: a complete example</h2>
+
+    <p>
+      Take a tiny population of four values: 2, 4, 6 and 8. Its mean is μ = 5. There are only six different samples of size 2 without replacement,
+      so we can list them all:
+    </p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="All six samples of size two with their means and variances">
+      <table style="display:table;min-width:0;white-space:normal">
+        <caption>All samples of size 2 from the population 2, 4, 6, 8</caption>
+        <thead><tr><th scope="col">Sample</th><th scope="col">Sample mean x̄</th><th scope="col">Sample variance s²</th></tr></thead>
+        <tbody>
+          <tr><td>2, 4</td><td>3</td><td>2</td></tr>
+          <tr><td>2, 6</td><td>4</td><td>8</td></tr>
+          <tr><td>2, 8</td><td>5</td><td>18</td></tr>
+          <tr><td>4, 6</td><td>5</td><td>2</td></tr>
+          <tr><td>4, 8</td><td>6</td><td>8</td></tr>
+          <tr><td>6, 8</td><td>7</td><td>2</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      The table shows three facts that hold for much larger populations too:
+    </p>
+
+    <ul class="bullets">
+      <li><strong>The statistic varies.</strong> The sample mean takes the values 3, 4, 5, 6 and 7, depending on the sample.</li>
+      <li><strong>It is centered on the parameter.</strong> The average of the six sample means is 30 / 6 = 5, exactly μ. Random sampling guarantees this for the mean, but not for every statistic.</li>
+      <li><strong>It is often wrong.</strong> Only two of the six samples give x̄ = 5.</li>
+    </ul>
+
+    <p>
+      The list of all possible values of a statistic with their probabilities is its <strong>sampling distribution</strong>. Its standard deviation is the
+      <strong>standard error</strong>. Here it is √(10 / 6) = 1.29.
+    </p>
+
+    <p>
+      You can repeat this with a computer in the <a href="/foundations/sampling-variability/">Sampling Variability lab</a>.
+    </p>
+  </div>
+</section>
+
+
+
+<section class="section">
+  <div class="content-narrow">
     <h2>Statistics provide evidence</h2>
 
     <p>
-      A statistic does not equal the parameter.
+      A statistic usually does not equal the parameter exactly.
     </p>
 
     <p>

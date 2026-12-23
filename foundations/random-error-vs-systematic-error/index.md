@@ -5,6 +5,8 @@ description: Understanding the difference between random error and systematic er
 permalink: /foundations/random-error-vs-systematic-error/
 section: foundations
 lesson_order: 26
+learning_resource: true
+translation_pair: fnd-random-vs-systematic-error
 ---
 
 <meta name="esa-section" content="foundations">
@@ -18,10 +20,8 @@ lesson_order: 26
 <section class="hero hero-lesson">
   <div class="hero-card">
     <h1>Random Error vs Systematic Error</h1>
-
-    <div style="background:#fff3cd; border:1px solid #ffeeba; padding:12px 14px; margin:14px 0; border-radius:8px;">
-      <strong>🚧 Under Construction</strong> — Visual diagrams (target analogy, accuracy vs precision) will be added.
-    </div>
+{% include lab-noscript.html %}
+    <p><a href="/ar/foundations/random-error-vs-systematic-error/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Not all error behaves the same way.
@@ -96,7 +96,7 @@ lesson_order: 26
     </p>
 
     <p>
-      Over many observations, random error tends to cancel out.
+      When many independent observations are averaged, random errors largely cancel out.
     </p>
   </div>
 </section>
@@ -145,7 +145,7 @@ lesson_order: 26
     </p>
 
     <p style="font-weight:600;">
-      Noise makes results unstable.  
+      Noise makes results unstable.<br>
       Bias makes results wrong.
     </p>
   </div>
@@ -159,18 +159,32 @@ lesson_order: 26
 
     <p>
       Random error and systematic error relate closely
-      to two important ideas:
+      to three important ideas:
     </p>
 
     <ul class="bullets">
       <li><strong>Precision:</strong> how consistent results are</li>
-      <li><strong>Accuracy:</strong> how close results are to the truth</li>
+      <li><strong>Trueness:</strong> how close the long-run average of the results is to the truth</li>
+      <li><strong>Accuracy:</strong> how close the results are to the truth overall</li>
     </ul>
 
     <p>
       Random error reduces precision.
-      Systematic error reduces accuracy.
+      Systematic error reduces trueness.
+      Accuracy needs both, so each kind of error reduces it.
     </p>
+
+    <figure style="margin:1rem 0;max-width:420px">
+      <svg viewBox="0 0 280 300" role="img" aria-labelledby="esa-target-title" style="width:100%;height:auto;display:block">
+        <title id="esa-target-title">Four targets: small or large bias combined with small or large noise</title>
+        <g><circle cx="70" cy="66" r="56" fill="none" stroke="currentColor" stroke-opacity=".45"/><circle cx="70" cy="66" r="37" fill="none" stroke="currentColor" stroke-opacity=".45"/><circle cx="70" cy="66" r="18" fill="none" stroke="currentColor" stroke-opacity=".45"/><circle cx="70" cy="66" r="3" fill="#15803d"/><circle cx="66" cy="60" r="3.6" fill="#2563eb"/><circle cx="75" cy="63" r="3.6" fill="#2563eb"/><circle cx="70" cy="72" r="3.6" fill="#2563eb"/><circle cx="63" cy="69" r="3.6" fill="#2563eb"/><circle cx="77" cy="71" r="3.6" fill="#2563eb"/><circle cx="72" cy="57" r="3.6" fill="#2563eb"/></g>
+        <g><circle cx="210" cy="66" r="56" fill="none" stroke="currentColor" stroke-opacity=".45"/><circle cx="210" cy="66" r="37" fill="none" stroke="currentColor" stroke-opacity=".45"/><circle cx="210" cy="66" r="18" fill="none" stroke="currentColor" stroke-opacity=".45"/><circle cx="210" cy="66" r="3" fill="#15803d"/><circle cx="176" cy="46" r="3.6" fill="#2563eb"/><circle cx="240" cy="38" r="3.6" fill="#2563eb"/><circle cx="188" cy="98" r="3.6" fill="#2563eb"/><circle cx="248" cy="84" r="3.6" fill="#2563eb"/><circle cx="214" cy="24" r="3.6" fill="#2563eb"/><circle cx="194" cy="106" r="3.6" fill="#2563eb"/></g>
+        <g><circle cx="70" cy="214" r="56" fill="none" stroke="currentColor" stroke-opacity=".45"/><circle cx="70" cy="214" r="37" fill="none" stroke="currentColor" stroke-opacity=".45"/><circle cx="70" cy="214" r="18" fill="none" stroke="currentColor" stroke-opacity=".45"/><circle cx="70" cy="214" r="3" fill="#15803d"/><circle cx="96" cy="182" r="3.6" fill="#2563eb"/><circle cx="105" cy="185" r="3.6" fill="#2563eb"/><circle cx="100" cy="194" r="3.6" fill="#2563eb"/><circle cx="93" cy="191" r="3.6" fill="#2563eb"/><circle cx="107" cy="193" r="3.6" fill="#2563eb"/><circle cx="102" cy="179" r="3.6" fill="#2563eb"/></g>
+        <g><circle cx="210" cy="214" r="56" fill="none" stroke="currentColor" stroke-opacity=".45"/><circle cx="210" cy="214" r="37" fill="none" stroke="currentColor" stroke-opacity=".45"/><circle cx="210" cy="214" r="18" fill="none" stroke="currentColor" stroke-opacity=".45"/><circle cx="210" cy="214" r="3" fill="#15803d"/><circle cx="210" cy="166" r="3.6" fill="#2563eb"/><circle cx="254" cy="180" r="3.6" fill="#2563eb"/><circle cx="222" cy="216" r="3.6" fill="#2563eb"/><circle cx="260" cy="216" r="3.6" fill="#2563eb"/><circle cx="232" cy="194" r="3.6" fill="#2563eb"/><circle cx="244" cy="160" r="3.6" fill="#2563eb"/></g>
+        <g font-size="12" fill="currentColor" text-anchor="middle"><text x="70" y="142">A</text><text x="210" y="142">B</text><text x="70" y="290">C</text><text x="210" y="290">D</text></g>
+      </svg>
+      <figcaption>The green center is the truth. A: precise and true. B: true on average, but not precise. C: precise, but biased. D: neither.</figcaption>
+    </figure>
 
     <p>
       A result can be very precise but still inaccurate
@@ -209,6 +223,67 @@ lesson_order: 26
 
 <section class="section">
   <div class="content-narrow">
+    <h2>See it: more data against bias and noise</h2>
+
+    <p>
+      The true weight of an object is 70 kg. Each study averages n readings of the same scale. Every reading contains the same bias and its own random noise.
+      The explorer repeats the study 40 times.
+    </p>
+
+    <div class="concept-box" id="esa-error-lab" aria-labelledby="esa-error-title" style="min-width:0;overflow-wrap:anywhere">
+      <h3 id="esa-error-title">Interactive Explorer: Bias, Noise and Sample Size</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+        <label style="flex:1 1 110px">Bias (kg)
+          <input id="esa-error-bias" type="number" min="-5" max="5" step="0.5" value="1" style="display:block;width:100%;max-width:120px"></label>
+        <label style="flex:1 1 110px">Noise SD (kg)
+          <input id="esa-error-sigma" type="number" min="0" max="5" step="0.5" value="2" style="display:block;width:100%;max-width:120px"></label>
+        <label style="flex:1 1 110px">Readings n
+          <input id="esa-error-n" type="number" min="1" max="1000" step="1" value="4" style="display:block;width:100%;max-width:120px"></label>
+        <label style="flex:1 1 110px">Seed
+          <input id="esa-error-seed" type="number" min="1" max="999999" step="1" value="126" style="display:block;width:100%;max-width:120px"></label>
+        <button type="button" class="btn" id="esa-error-more">4 × more readings</button>
+        <button type="button" class="btn btn-outline" id="esa-error-new">New studies</button>
+        <button type="button" class="btn btn-outline" id="esa-error-reset">Reset</button>
+      </div>
+      <p id="esa-error-status" role="status" aria-live="polite"></p>
+      <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Systematic, random and total error in theory and in 40 studies">
+        <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+          <caption>Error of the average, in kg</caption>
+          <thead><tr><th scope="col">Error</th><th scope="col">Theory</th><th scope="col">40 studies</th></tr></thead>
+          <tbody id="esa-error-table"></tbody>
+        </table>
+      </div>
+      <figure style="margin:0;max-width:420px">
+        <svg id="esa-error-chart" viewBox="0 0 360 150" role="img" aria-label="Averages of 40 repeated studies around the true value 70" style="width:100%;height:auto"></svg>
+        <figcaption>Each dot is the average of one study. Solid green line: the true value. Dashed orange line: the average of all 40 studies.</figcaption>
+      </figure>
+      <p><strong>Try this:</strong></p>
+      <ul class="bullets">
+        <li>Press the first button three times. The dots move together, but around 71, not around 70.</li>
+        <li>Set the bias to 0 and repeat. Now the dots gather around the truth.</li>
+        <li>Set the bias to 1, the noise to 2 and n to 1000. The random error is only 0.06, and the total error is still 1.00.</li>
+      </ul>
+    </div>
+    <script src="/js/error-types-lab.js" defer></script>
+
+    <p>
+      For an average of n independent readings, the pieces combine like this:
+    </p>
+
+    <p>
+      total error (RMSE) = √(bias² + σ² / n)
+    </p>
+
+    <p>
+      With bias 1, σ = 2 and n = 4 this is √(1 + 1) = 1.41. With n = 400 it is √(1 + 0.01) = 1.00. The bias sets a floor that no sample size can break.
+    </p>
+  </div>
+</section>
+
+
+
+<section class="section">
+  <div class="content-narrow">
     <h2>Conceptual example</h2>
 
     <p>
@@ -221,8 +296,9 @@ lesson_order: 26
     </ul>
 
     <p>
-      Repeating measurements reduces random variation,
+      Averaging repeated measurements reduces random variation,
       but does not fix miscalibration.
+      To find a systematic error, compare the scale with a known reference weight.
     </p>
   </div>
 </section>

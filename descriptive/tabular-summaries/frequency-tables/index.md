@@ -4,6 +4,8 @@ title: Frequency Tables
 description: Learn how frequency tables summarize data distributions and why they are one of the most important tools in descriptive statistics.
 permalink: /descriptive/tabular-summaries/frequency-tables/
 sidebar: false
+learning_resource: true
+translation_pair: ts-frequency-tables
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,7 @@ sidebar: false
     </div>
 
     <h1>Frequency Tables</h1>
+    <p><a href="/ar/descriptive/tabular-summaries/frequency-tables/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       One of the first ways statisticians summarize data
@@ -551,7 +554,8 @@ This example creates a frequency table.
 table(drinks)
 </code></pre>
 
-<img src="{{ 'descriptive/images/R_Output_frequency tables_Coffee_Tea.png' | relative_url }}" 
+<img src="{{ 'descriptive/images/R_Output_frequency tables_Coffee_Tea.png' | relative_url }}"
+     alt="R output: a frequency table of coffee and tea counts"
      style="margin-top:15px; max-width:100%; height:auto;">
 
     <!-- TAKEAWAYS -->

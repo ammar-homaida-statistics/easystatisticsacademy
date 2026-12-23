@@ -4,6 +4,8 @@ title: Choosing the Right Percentage
 description: Learn the difference between overall, row, and column percentages and how choosing the wrong percentage can lead to incorrect conclusions.
 permalink: /descriptive/tabular-summaries/choosing-the-right-percentage/
 sidebar: false
+learning_resource: true
+translation_pair: ts-choosing-the-right-percentage
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,7 @@ sidebar: false
     </div>
 
     <h1>Choosing the Right Percentage</h1>
+    <p><a href="/ar/descriptive/tabular-summaries/choosing-the-right-percentage/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Percentages often make data easier to understand,
@@ -369,7 +372,7 @@ The same frequency can produce different percentages depending on the denominato
 
           <tr>
             <td>How do groups compare?</td>
-            <td>Row Percentage</td>
+            <td>Percentage Within Each Group</td>
           </tr>
 
           <tr>
@@ -387,7 +390,7 @@ The same frequency can produce different percentages depending on the denominato
       Choosing the denominator should always be driven by the question being asked.
     </p>
 
-    <h2>Why Row Percentages Are Often Preferred</h2>
+    <h2>Why Percentages Within Groups Are Often Preferred</h2>
 
     <p>
       In many applied studies,
@@ -405,13 +408,12 @@ The same frequency can produce different percentages depending on the denominato
     </ul>
 
     <p>
-      In such cases,
-      row percentages often provide the most useful comparison.
+      In such cases, calculate the percentages within each group. If the groups are the rows, these are row percentages. If the groups are the columns, they are column percentages.
     </p>
 
     <p>
   However, the correct percentage always depends on the research question.
-  Row percentages are common, but they are not universally appropriate.
+  Row and column percentages swap roles when the table is turned around, so look at which variable defines the groups, not at the name.
 </p>
 
     <h2>Common Mistake: Comparing Frequencies Instead of Percentages</h2>
@@ -535,7 +537,7 @@ Raw frequencies and percentages can lead to very different conclusions.
 
 <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;">
 
-  <div style="flex:1; min-width:300px;">
+  <div style="flex:1; min-width:min(300px,100%);">
     <img src="{{ 'descriptive/images/spss_percentage_options.png' | relative_url }}"
          alt="SPSS Crosstabs percentage options"
          style="width:100%; height:auto;">
@@ -544,7 +546,7 @@ Raw frequencies and percentages can lead to very different conclusions.
     </p>
   </div>
 
-  <div style="flex:1; min-width:300px;">
+  <div style="flex:1; min-width:min(300px,100%);">
     <img src="{{ 'descriptive/images/spss_percentage_output.png' | relative_url }}"
          alt="SPSS percentage output"
          style="width:100%; height:auto;">

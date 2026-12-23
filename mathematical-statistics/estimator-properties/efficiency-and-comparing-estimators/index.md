@@ -6,22 +6,6 @@ permalink: /mathematical-statistics/estimator-properties/efficiency-and-comparin
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 introduces estimator comparison via variance and MSE
-        and defines relative efficiency. Later versions will connect this
-        to the Cramér–Rao lower bound.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- ✅ Update continue-reading keys -->
 <script>
   (function () {
@@ -128,12 +112,28 @@ sidebar: false
   </div>
 
   <p>
-    An estimator with lower MSE is preferable,
-    even if it is slightly biased.
+    The MSE usually depends on the unknown parameter, so there is often no overall winner. Compare the sample mean X̄ with the shrunken estimator 0.8 X̄ for normal data with σ = 1 and n = 10:
+  </p>
+
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Mean squared error of the sample mean and a shrunken mean for four true means">
+    <table style="display:table;min-width:0;white-space:normal">
+      <caption>MSE = 0.064 + 0.04 μ² for 0.8 X̄</caption>
+      <thead><tr><th scope="col">True μ</th><th scope="col">MSE of X̄</th><th scope="col">MSE of 0.8 X̄</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>0.100</td><td>0.064</td></tr>
+        <tr><td>0.5</td><td>0.100</td><td>0.074</td></tr>
+        <tr><td>1</td><td>0.100</td><td>0.104</td></tr>
+        <tr><td>2</td><td>0.100</td><td>0.224</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    Shrinking toward 0 helps when |μ| is below 0.95 and hurts above that.
   </p>
 
   <p class="muted-mini">
-    This motivates shrinkage estimators.
+    This is the idea behind shrinkage estimators: they pay off when the target is a good guess.
   </p>
 </section>
 
@@ -152,8 +152,8 @@ sidebar: false
   </div>
 
   <p class="muted-mini">
-    If this ratio is greater than 1,
-    \(\hat{\theta}_1\) is more efficient.
+    If this ratio is greater than 1, the first estimator is more efficient.
+    The definition is meant for unbiased estimators. For biased ones, compare the MSE.
   </p>
 </section>
 
@@ -179,7 +179,7 @@ sidebar: false
   </div>
 
   <p class="muted-mini">
-    The sample mean is \(n\)-times more efficient.
+    The relative efficiency is n: one observation wastes the information in the other n − 1.
   </p>
 </section>
 
@@ -189,25 +189,60 @@ sidebar: false
   </div>
 
   <div class="grid grid-2">
-
-    <div class="card">
-      <h3>Finite-sample</h3>
-      <p style="margin:0;">
-        Compare exact variances.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Asymptotic</h3>
-      <p style="margin:0;">
-        Compare limiting variances as \(n \to \infty\).
-      </p>
-    </div>
-
+    <div class="card"><h3>Finite-sample</h3><p style="margin:0;">Compare the exact variances at the given n.</p></div>
+    <div class="card"><h3>Asymptotic</h3><p style="margin:0;">Compare the variances of the limiting distributions of √n (estimator − θ).</p></div>
   </div>
 
+  <p>
+    The scaling by √n is essential. The unscaled variances of two consistent estimators usually both go to 0, and comparing 0 with 0 says nothing.
+  </p>
+
+  <div class="card">
+    For the sample median, with f the density at the center θ,
+    \[
+    \sqrt{n}(\text{median}-\theta)
+    \xrightarrow{d}
+    N\left(0,\frac{1}{4f(\theta)^2}\right).
+    \]
+  </div>
+
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Asymptotic variance of mean and median for two distributions with variance 1">
+    <table style="display:table;min-width:0;white-space:normal">
+      <caption>Asymptotic variances after scaling by √n</caption>
+      <thead><tr><th scope="col">Data (σ² = 1)</th><th scope="col">Mean</th><th scope="col">Median</th><th scope="col">Efficiency of the median</th></tr></thead>
+      <tbody>
+        <tr><td>Normal</td><td>1</td><td>1.571</td><td>0.637</td></tr>
+        <tr><td>Laplace</td><td>1</td><td>0.5</td><td>2</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    For normal data the median needs about 57% more observations than the mean for the same precision. For Laplace data it needs only half as many.
+  </p>
+
   <p class="muted-mini">
-    Asymptotic efficiency becomes central in later blocks.
+    Efficiency is a property of an estimator and a model together.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>6) Is there a best possible value?</h2>
+  </div>
+
+  <div class="card">
+    For unbiased estimators in a regular model, no variance can be below the Cramér–Rao bound:
+    \[
+    \text{Var}(\hat{\theta})
+    \ge
+    \frac{1}{n I_1(\theta)}.
+    \]
+  </div>
+
+  <p>
+    For the mean of normal data the bound is σ²/n. The sample mean reaches it, so no unbiased estimator is better.
+    The proof is in <a href="/mathematical-statistics/fisher-information-and-efficiency/cramer-rao-lower-bound/">Block 5: Cramér–Rao Lower Bound</a>.
   </p>
 </section>
 

@@ -4,6 +4,8 @@ title: Why Tables Come First
 description: Learn why tabular summaries are one of the first and most important tools in descriptive statistics and exploratory data analysis.
 permalink: /descriptive/tabular-summaries/why-tables-come-first/
 sidebar: false
+learning_resource: true
+translation_pair: ts-why-tables-come-first
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,7 @@ sidebar: false
     </div>
 
     <h1>Why Tables Come First</h1>
+    <p><a href="/ar/descriptive/tabular-summaries/why-tables-come-first/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Before graphs, models, or advanced analysis,

@@ -4,6 +4,8 @@ title: Contingency Tables
 description: Learn how contingency tables summarize relationships between two categorical variables and form the foundation of categorical data analysis.
 permalink: /descriptive/tabular-summaries/contingency-tables/
 sidebar: false
+learning_resource: true
+translation_pair: ts-contingency-tables
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,7 @@ sidebar: false
     </div>
 
     <h1>Contingency Tables</h1>
+    <p><a href="/ar/descriptive/tabular-summaries/contingency-tables/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Frequency tables summarize one variable.
@@ -445,7 +448,7 @@ Percentages often reveal group differences more clearly than raw counts.
 
 <div style="display:flex; gap:20px; flex-wrap:wrap;">
 
-  <div style="flex:1; min-width:300px;">
+  <div style="flex:1; min-width:min(300px,100%);">
     <img src="{{ 'descriptive/images/spss_crosstab_data.png' | relative_url }}"
          alt="SPSS data view"
          style="width:100%; height:auto;">
@@ -454,7 +457,7 @@ Percentages often reveal group differences more clearly than raw counts.
     </p>
   </div>
 
-  <div style="flex:1; min-width:300px;">
+  <div style="flex:1; min-width:min(300px,100%);">
     <img src="{{ 'descriptive/images/spss_crosstabs_output.png' | relative_url }}"
          alt="SPSS crosstabs output"
          style="width:100%; height:auto;">

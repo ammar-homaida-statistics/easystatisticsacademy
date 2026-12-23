@@ -90,7 +90,7 @@ translation_pair: data-variables-hub
 <section class="section section-slim"><div class="callout">
 <div class="callout-copy"><h2>مخرجات الوحدة 1</h2><ul class="bullets"><li>تحديد أنواع المتغيرات ومقاييس القياس تحديدًا صحيحًا</li><li>فهم وحدات المشاهدة وبنية مجموعة البيانات</li><li>تجنّب الملخصات غير الصالحة والرسوم المضللة</li><li>الاستعداد للملخصات الجدولية والتحليل الاستكشافي</li></ul></div>
 <div class="callout-side">
-<div class="mini"><div class="mini-title">الوحدة التالية</div><div class="mini-body">الوحدة 2 متاحة بالإنجليزية: <a href="/descriptive/tabular-summaries/" hreflang="en" lang="en" dir="ltr"><strong>Tabular Summaries (English)</strong></a>. وتتابع الدروس العربية في <a href="/ar/descriptive/center/"><strong>الوحدة 4 — مقاييس المركز</strong></a>.</div></div>
+<div class="mini"><div class="mini-title">الوحدة التالية</div><div class="mini-body">تابع إلى <a href="/ar/descriptive/tabular-summaries/"><strong>الوحدة 2 — الملخصات الجدولية</strong></a>.</div></div>
 <div class="mini"><div class="mini-title">فكرة مهمة</div><div class="mini-body">تبدأ معظم الأخطاء الإحصائية بسوء فهم بنية البيانات نفسها.</div></div>
 </div>
 </div></section>

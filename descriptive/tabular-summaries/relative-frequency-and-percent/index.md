@@ -4,6 +4,8 @@ title: Relative Frequency and Percent
 description: Learn how relative frequencies and percentages standardize frequency counts and improve interpretation of statistical distributions.
 permalink: /descriptive/tabular-summaries/relative-frequency-and-percent/
 sidebar: false
+learning_resource: true
+translation_pair: ts-relative-frequency-and-percent
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,7 @@ sidebar: false
     </div>
 
     <h1>Relative Frequency and Percent</h1>
+    <p><a href="/ar/descriptive/tabular-summaries/relative-frequency-and-percent/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Raw counts alone are often not enough for interpretation.
@@ -454,6 +457,21 @@ Relative frequency converts raw counts into proportions of the total sample.
       Standardization allows fair comparison.
     </p>
 
+    <h2>Percent and Percentage Points</h2>
+
+    <p>
+      Suppose a pass rate rises from 40% to 50%. Two statements are correct, and they mean different things:
+    </p>
+
+    <ul class="bullets">
+      <li>The rate rose by 10 percentage points (50 − 40).</li>
+      <li>The rate rose by 25 percent (10 / 40).</li>
+    </ul>
+
+    <p>
+      “The rate rose by 10%” is ambiguous. Use percentage points for the difference between two percentages.
+    </p>
+
     <h2>Relative Frequency Connects to Probability</h2>
 
     <p>
@@ -564,7 +582,8 @@ total = sum(counts)
 percentages = [x / total * 100 for x in counts]
 </code></pre>
 
-<img src="{{ 'descriptive/images/Python_relative-frequency-and-percent.png' | relative_url }}" 
+<img src="{{ 'descriptive/images/Python_relative-frequency-and-percent.png' | relative_url }}"
+     alt="Python output: the percentages 60, 25 and 15"
      style="margin-top:15px; max-width:100%; height:auto;">
 
 <h3>R Example</h3>
@@ -578,7 +597,8 @@ This example converts frequencies into proportions.
 counts / sum(counts)
 </code></pre>
 
-<img src="{{ 'descriptive/images/R_relative-frequency-and-percent.png' | relative_url }}" 
+<img src="{{ 'descriptive/images/R_relative-frequency-and-percent.png' | relative_url }}"
+     alt="R output: the proportions 0.60, 0.25 and 0.15"
      style="margin-top:15px; max-width:100%; height:auto;"> 
 
     <!-- TAKEAWAYS -->

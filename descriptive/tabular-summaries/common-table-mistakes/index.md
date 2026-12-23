@@ -4,6 +4,8 @@ title: Common Table Mistakes
 description: Learn the most common mistakes made when creating and interpreting statistical tables and how to avoid them.
 permalink: /descriptive/tabular-summaries/common-table-mistakes/
 sidebar: false
+learning_resource: true
+translation_pair: ts-common-table-mistakes
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,7 @@ sidebar: false
     </div>
 
     <h1>Common Table Mistakes</h1>
+    <p><a href="/ar/descriptive/tabular-summaries/common-table-mistakes/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Tables are among the most powerful tools in descriptive statistics,
@@ -452,7 +455,7 @@ Together they support better interpretation.
 
       <li>Percentages sum appropriately</li>
 
-      <li>Cumulative percentages approach 100%</li>
+      <li>Cumulative percentages end at 100%</li>
 
       <li>Reported sample sizes match totals</li>
 

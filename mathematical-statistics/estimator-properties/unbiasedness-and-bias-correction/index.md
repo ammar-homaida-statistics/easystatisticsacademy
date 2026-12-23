@@ -6,21 +6,6 @@ permalink: /mathematical-statistics/estimator-properties/unbiasedness-and-bias-c
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 formalizes unbiasedness and introduces bias correction.
-        Later versions will include Rao–Blackwell and small-sample corrections.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- ✅ Update continue-reading keys -->
 <script>
   (function () {
@@ -61,6 +46,7 @@ sidebar: false
       </div>
 
       <h1>2. Unbiasedness and Bias Correction</h1>
+{% include lab-noscript.html %}
 
       <p class="lead">
         An estimator is unbiased if its expected value equals the true parameter.
@@ -173,7 +159,7 @@ sidebar: false
   </div>
 
   <p class="muted-mini">
-    This produces an unbiased estimator of variance.
+    This produces an unbiased estimator of the variance, for any distribution with a finite variance.
   </p>
 </section>
 
@@ -212,6 +198,79 @@ sidebar: false
       </p>
     </div>
 
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>6) Interactive explorer: which divisor is best?</h2>
+  </div>
+
+  <p>
+    All three estimators divide the same sum of squares, by n − 1, n or n + 1. The explorer compares their exact bias and mean squared error
+    with 4,000 simulated samples. All values are in units of σ² (bias) and σ⁴ (MSE).
+  </p>
+
+  <div class="card" id="esa-divisor-lab" aria-labelledby="esa-divisor-title" style="min-width:0;overflow-wrap:anywhere">
+    <h3 id="esa-divisor-title">Variance Divisor Explorer</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+      <label style="flex:1 1 170px">Distribution of the data
+        <select id="esa-divisor-dist" style="display:block;width:100%;max-width:220px">
+          <option value="normal">Normal</option>
+          <option value="uniform">Uniform</option>
+          <option value="laplace">Laplace</option>
+          <option value="exponential">Exponential</option>
+        </select></label>
+      <label style="flex:1 1 110px">Sample size n
+        <input id="esa-divisor-n" type="number" min="2" max="100" step="1" value="10" style="display:block;width:100%;max-width:120px"></label>
+      <label style="flex:1 1 110px">Seed
+        <input id="esa-divisor-seed" type="number" min="1" max="999999" step="1" value="126" style="display:block;width:100%;max-width:120px"></label>
+      <button type="button" class="btn" id="esa-divisor-new">New samples</button>
+      <button type="button" class="btn btn-outline" id="esa-divisor-reset">Reset</button>
+    </div>
+    <p id="esa-divisor-status" role="status" aria-live="polite"></p>
+    <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Exact and simulated bias and mean squared error for three divisors">
+      <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+        <caption>Exact value, with the simulated value in brackets</caption>
+        <thead><tr><th scope="col">Divisor</th><th scope="col">Bias</th><th scope="col">MSE</th></tr></thead>
+        <tbody id="esa-divisor-table"></tbody>
+      </table>
+    </div>
+    <figure style="margin:0;max-width:420px">
+      <svg id="esa-divisor-chart" viewBox="0 0 360 230" role="img" aria-label="Mean squared error by divisor" style="width:100%;height:auto"></svg>
+      <figcaption>Line: exact MSE for every divisor. Dots: n − 1, n and n + 1. Dashed vertical line: the divisor with the smallest MSE.</figcaption>
+    </figure>
+    <p><strong>Try this:</strong></p>
+    <ul class="bullets">
+      <li>Start with normal data and n = 10. The unbiased divisor has the largest MSE of the three, and n + 1 has the smallest.</li>
+      <li>Raise n to 100. The three estimators become almost equal, so the choice matters mainly in small samples.</li>
+      <li>Choose the exponential distribution with n = 10. The best divisor moves to 16.4, because heavy tails make the variance estimate less stable.</li>
+      <li>Choose the uniform distribution with n = 10. The best divisor is now 9.9, so n is better than n + 1.</li>
+    </ul>
+  </div>
+  <script src="/js/variance-divisor-lab.js" defer></script>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>7) Limits of unbiasedness</h2>
+  </div>
+
+  <div class="card">
+    <strong>It is lost under transformation.</strong> S² is unbiased for σ², but S is not unbiased for σ. For normal data with n = 10,
+    \[
+    \mathbb{E}[S] = 0.973\,\sigma.
+    \]
+  </div>
+
+  <div class="card">
+    <strong>It may be impossible.</strong> For n Bernoulli observations, the expectation of every estimator is a polynomial in p.
+    The function 1/p is not a polynomial, so it has no unbiased estimator.
+  </div>
+
+  <div class="card">
+    <strong>Smallest MSE is not a universal rule.</strong> The best divisor depends on the distribution. For normal data it is n + 1, but in practice
+    n − 1 stays the standard, because the usual t and F methods are built on S².
   </div>
 </section>
 

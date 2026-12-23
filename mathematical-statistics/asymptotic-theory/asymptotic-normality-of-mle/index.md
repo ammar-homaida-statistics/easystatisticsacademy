@@ -6,21 +6,6 @@ permalink: /mathematical-statistics/asymptotic-theory/asymptotic-normality-of-ml
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 introduces the asymptotic normality of the maximum likelihood estimator.
-        Later versions will include a full proof using Taylor expansion of the score.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- Continue-reading tracking -->
 <script>
 (function(){
@@ -130,77 +115,95 @@ The variance depends on Fisher information.
 </section>
 
 <section class="section">
-<div class="section-head">
-<h2>2) Intuition behind the result</h2>
-</div>
+  <div class="section-head">
+    <h2>2) Intuition behind the result</h2>
+  </div>
 
-<div class="card">
+  <div class="card">
+    Write δ = θ − θ₀ for the distance from the true value. A second-order expansion of the log-likelihood gives
+    \[
+    \ell(\theta_0+\delta)
+    \approx
+    \ell(\theta_0)
+    +
+    U(\theta_0)\,\delta
+    -
+    \frac{n I_1(\theta_0)}{2}\,\delta^2.
+    \]
+  </div>
 
-Near the true parameter, the log-likelihood can be approximated by
-a quadratic function:
+  <div class="card">
+    The slope at the true value is the score U(θ₀). It is random, with mean 0 and variance n I₁(θ₀).
+    The parabola has its maximum at
+    \[
+    \hat{\theta}-\theta_0
+    \approx
+    \frac{U(\theta_0)}{n I_1(\theta_0)}.
+    \]
+  </div>
 
-\[
-\ell(\theta)
-\approx
-\ell(\theta_0)
--
-\frac{n I_1(\theta_0)}{2}
-(\theta-\theta_0)^2
-\]
+  <p>
+    Both terms matter. The curvature sets the scale of the error, and the random slope moves the maximum away from the true value.
+    Without the slope term the parabola would always peak exactly at θ₀, and the estimator would have no error at all.
+  </p>
 
-</div>
-
-<p>
-The maximum of this quadratic approximation produces
-a normally distributed estimator.
-</p>
-
-<p class="muted-mini">
-Likelihood curvature determines estimator variance.
-</p>
-
+  <p class="muted-mini">
+    Random slope divided by curvature gives the estimation error.
+  </p>
 </section>
 
 <section class="section">
-<div class="section-head">
-<h2>3) Role of the score function</h2>
-</div>
+  <div class="section-head">
+    <h2>3) From the score to the normal limit</h2>
+  </div>
 
-<div class="card">
+  <div class="card">
+    <strong>Step 1.</strong> At an interior maximum the score is zero. A Taylor expansion around the true value gives
+    \[
+    0 = U(\hat{\theta})
+    \approx
+    U(\theta_0)
+    +
+    U'(\theta_0)(\hat{\theta}-\theta_0).
+    \]
+  </div>
 
-The MLE satisfies
+  <div class="card">
+    <strong>Step 2.</strong> Solve for the error and rescale:
+    \[
+    \sqrt{n}(\hat{\theta}-\theta_0)
+    \approx
+    \frac{U(\theta_0)/\sqrt{n}}{-U'(\theta_0)/n}.
+    \]
+  </div>
 
-\[
-U(\hat{\theta}) = 0
-\]
+  <div class="card">
+    <strong>Step 3.</strong> The numerator is a scaled sum of independent terms with mean 0 and variance I₁(θ₀). By the central limit theorem
+    \[
+    U(\theta_0)/\sqrt{n}
+    \xrightarrow{d}
+    N(0, I_1(\theta_0)).
+    \]
+  </div>
 
-where
+  <div class="card">
+    <strong>Step 4.</strong> The denominator is an average. By the law of large numbers
+    \[
+    -U'(\theta_0)/n
+    \xrightarrow{p}
+    I_1(\theta_0).
+    \]
+  </div>
 
-\[
-U(\theta) = \frac{\partial}{\partial\theta}\ell(\theta)
-\]
+  <p>
+    <strong>Step 5.</strong> Slutsky’s theorem combines the two. The limit is normal with variance I₁/I₁² = 1/I₁.
+    This is a sketch: a full proof must also show that the MLE is consistent and that the remainder of the expansion vanishes.
+    The regularity conditions are used for exactly these two points.
+  </p>
 
-is the score function.
-</div>
-
-<div class="card">
-
-A Taylor expansion around the true parameter gives
-
-\[
-0
-\approx
-U(\theta)
-+
-(\hat{\theta}-\theta)U'(\theta)
-\]
-
-</div>
-
-<p class="muted-mini">
-Combining this expansion with the central limit theorem leads to asymptotic normality.
-</p>
-
+  <p class="muted-mini">
+    Slutsky’s theorem is stated in the <a href="/mathematical-statistics/asymptotic-theory/slutsky-theorem-and-continuous-mapping/">next lesson</a>.
+  </p>
 </section>
 
 <section class="section">
@@ -220,7 +223,7 @@ MLE behaves approximately normally.
 <div class="card">
 <h3>Variance estimate</h3>
 <p style="margin:0;">
-Variance ≈ \(1/(nI_1(\theta))\)
+In practice, replace θ by its estimate, or use the observed information.
 </p>
 </div>
 
@@ -270,6 +273,47 @@ N(0,\sigma^2)
 <p class="muted-mini">
 This result is exact for the normal model.
 </p>
+
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>6) Example: how large must n be?</h2>
+  </div>
+
+  <div class="card">
+    For exponential data with rate λ, the MLE is
+    \[
+    \hat{\lambda} = 1/\bar{X},
+    \qquad
+    I_1(\lambda)=1/\lambda^2.
+    \]
+    So the theorem says that n·Var is close to λ² for large n.
+  </div>
+
+  <p>
+    Here the exact values are known: the mean of the estimator is nλ/(n − 1), and its variance is n²λ²/((n − 1)²(n − 2)) for n above 2.
+  </p>
+
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Exact mean and scaled variance of the exponential rate estimator">
+    <table style="display:table;min-width:0;white-space:normal">
+      <caption>MLE of the exponential rate</caption>
+      <thead><tr><th scope="col">n</th><th scope="col">Mean / λ</th><th scope="col">n · Var / λ²</th></tr></thead>
+      <tbody>
+        <tr><td>10</td><td>1.111</td><td>1.543</td></tr>
+        <tr><td>50</td><td>1.020</td><td>1.085</td></tr>
+        <tr><td>200</td><td>1.005</td><td>1.020</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    With n = 10 the true variance is 54% above the asymptotic value, and the estimator is 11% too large on average. With n = 200 both differences are 2% or less.
+  </p>
+
+  <p class="muted-mini">
+    The theorem is a limit statement. It does not say which sample size is large enough.
+  </p>
 
 </section>
 
