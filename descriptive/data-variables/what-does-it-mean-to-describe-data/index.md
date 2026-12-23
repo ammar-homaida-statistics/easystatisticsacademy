@@ -4,6 +4,8 @@ title: What Does It Mean to Describe Data?
 description: "Learn what descriptive statistics really does: turning raw data into understandable structure using center, spread, shape, comparisons, and visual summaries."
 permalink: /descriptive/data-variables/what-does-it-mean-to-describe-data/
 sidebar: false
+learning_resource: true
+translation_pair: dv-what-does-it-mean-to-describe-data
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,8 @@ sidebar: false
     </div>
 
     <h1>What Does It Mean to Describe Data?</h1>
+
+    <p><a href="/ar/descriptive/data-variables/what-does-it-mean-to-describe-data/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: ماذا يعني وصف البيانات؟</a></p>
 
     <p class="lead">
       Before calculating means, percentages, or graphs,
@@ -243,7 +247,7 @@ In SPSS, descriptive statistics are commonly explored using:
     <div class="example-box">
 
       <p>
-        “The average salary is \$80,000”
+        “The average salary is $80,000”
       </p>
 
       <p>

@@ -5,6 +5,8 @@ seo_title: Discrete vs Continuous Variables in Descriptive Statistics
 description: Learn the difference between discrete and continuous numerical variables and why this distinction matters in statistics and data analysis.
 permalink: /descriptive/data-variables/discrete-vs-continuous/
 sidebar: false
+learning_resource: true
+translation_pair: dv-discrete-vs-continuous
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Discrete vs Continuous Data</h1>
+
+    <p><a href="/ar/descriptive/data-variables/discrete-vs-continuous/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: البيانات المنفصلة مقابل البيانات المتصلة</a></p>
 
     <p class="lead">
       Numerical variables are not all the same.
@@ -184,6 +188,10 @@ sidebar: false
       <li>2.5 children → meaningless</li>
       <li>7.3 hospital visits → meaningless</li>
     </ul>
+
+    <p>
+      An average may still be a fraction. A mean of 2.5 children per family describes the group, not any single family.
+    </p>
 
     <h2>What Is Continuous Data?</h2>
 

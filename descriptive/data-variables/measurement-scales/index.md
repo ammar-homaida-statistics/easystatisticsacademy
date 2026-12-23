@@ -5,6 +5,8 @@ seo_title: Measurement Scales in Descriptive Statistics
 description: Learn the four classical measurement scales — nominal, ordinal, interval, and ratio — and why measurement level determines valid statistical analysis.
 permalink: /descriptive/data-variables/measurement-scales/
 sidebar: false
+learning_resource: true
+translation_pair: dv-measurement-scales
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Measurement Scales</h1>
+
+    <p><a href="/ar/descriptive/data-variables/measurement-scales/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: مقاييس القياس</a></p>
 
     <p class="lead">
       Not all data supports the same mathematical operations.
@@ -284,15 +288,19 @@ sidebar: false
       <li>Temperature in Celsius</li>
       <li>Temperature in Fahrenheit</li>
       <li>Calendar years</li>
-      <li>IQ scores</li>
     </ul>
+
+    <p>
+      Test scores such as IQ are often treated as interval data, but this is debated.
+      Nothing guarantees that the step from 90 to 100 measures the same change in ability as the step from 120 to 130.
+    </p>
 
     <p>
       Example:
     </p>
 
     <ul class="bullets">
-      <li>20°C − 10°C = 10°C difference → meaningful</li>
+      <li>20°C is 10 degrees warmer than 10°C → meaningful</li>
       <li>20°C is NOT “twice as hot” as 10°C</li>
     </ul>
 
@@ -495,9 +503,15 @@ These settings influence available summaries and visualizations.
     </p>
 
     <p>
-  Statistical methods are valid only when their mathematical assumptions
+  Statistical summaries are easiest to interpret when they
   match the measurement scale of the variable.
 </p>
+
+    <p>
+      The four scales come from Stevens (1946). They are a useful guide, not a strict rule:
+      Velleman and Wilkinson (1993) argue that choosing a method from the scale type alone can mislead,
+      because the right analysis also depends on the question.
+    </p>
 
     <div class="grid grid-2">
 
@@ -635,6 +649,9 @@ blood_type <- c("A", "B", "O")
 
 </div>
 
+    <p><small>References: Stevens, S. S. (1946). On the theory of scales of measurement. <em>Science</em>, 103(2684), 677–680.
+      Velleman, P. F., &amp; Wilkinson, L. (1993). Nominal, ordinal, interval, and ratio typologies are misleading. <em>The American Statistician</em>, 47(1), 65–72.</small></p>
+
     <!-- TAKEAWAYS -->
     <div class="summary-box">
 
@@ -652,7 +669,7 @@ blood_type <- c("A", "B", "O")
 
         <li>Ratio scales add a meaningful zero point</li>
 
-        <li>Measurement scale determines valid statistical analysis</li>
+        <li>Measurement scale guides which summaries are meaningful</li>
 
       </ul>
 

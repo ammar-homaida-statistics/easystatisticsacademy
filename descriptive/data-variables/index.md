@@ -4,6 +4,8 @@ title: Block 1 — Data & Variables
 description: "Conceptual foundations for descriptive statistics: variables, datasets, data types, structure, and measurement scales."
 permalink: /descriptive/data-variables/
 sidebar: false
+learning_resource: true
+translation_pair: data-variables-hub
 ---
 
 <!-- SAVE LAST VISITED BLOCK -->
@@ -41,6 +43,8 @@ sidebar: false
       </div>
 
       <h1>Block 1 — Data & Variables</h1>
+
+      <p><a href="/ar/descriptive/data-variables/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية من هذه الوحدة: البيانات والمتغيرات</a></p>
 
       <p class="lead">
         Before statistics can summarize data correctly,

@@ -4,6 +4,8 @@ title: Valid vs Invalid Operations
 description: Learn which mathematical and statistical operations are valid for different types of variables and measurement scales.
 permalink: /descriptive/data-variables/valid-vs-invalid-operations/
 sidebar: false
+learning_resource: true
+translation_pair: dv-valid-vs-invalid-operations
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,8 @@ sidebar: false
     </div>
 
     <h1>Valid vs Invalid Operations</h1>
+
+    <p><a href="/ar/descriptive/data-variables/valid-vs-invalid-operations/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: العمليات الصالحة وغير الصالحة</a></p>
 
     <p class="lead">
       Not every mathematical operation is meaningful for every variable.
@@ -208,7 +212,7 @@ and statistical operations.
 
           <tr>
             <td>Interval</td>
-            <td>Addition and subtraction</td>
+            <td>Differences and means</td>
           </tr>
 
           <tr>
@@ -267,8 +271,8 @@ Different measurement scales support different mathematical operations.
       </p>
 
       <p>
-        “Average smoker category = 1.7”
-        is meaningless.
+        With the codes 1 = non-smoker and 2 = smoker, “average smoker category = 1.6”
+        describes no patient. With the codes 0 and 1, the mean is 0.6, which is simply the proportion of smokers.
       </p>
 
     </div>
@@ -364,8 +368,7 @@ Different measurement scales support different mathematical operations.
     </p>
 
     <ul class="bullets">
-      <li>Addition</li>
-      <li>Subtraction</li>
+      <li>Differences</li>
       <li>Means</li>
       <li>Standard deviations</li>
     </ul>

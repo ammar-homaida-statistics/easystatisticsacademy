@@ -4,6 +4,8 @@ title: Data Structure and Datasets
 description: Learn how datasets are organized, how statistical data is structured, and why understanding dataset structure is essential for analysis.
 permalink: /descriptive/data-variables/data-structure-and-datasets/
 sidebar: false
+learning_resource: true
+translation_pair: dv-data-structure-and-datasets
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,8 @@ sidebar: false
     </div>
 
     <h1>Data Structure and Datasets</h1>
+
+    <p><a href="/ar/descriptive/data-variables/data-structure-and-datasets/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: بنية البيانات ومجموعات البيانات</a></p>
 
     <p class="lead">
       Statistical analysis begins with organized data.
@@ -447,7 +451,8 @@ data = pd.DataFrame({
 })
 </code></pre>
 
-<img src="{{ 'descriptive/images/Python_output_Create_dataset.png' | relative_url }}" 
+<img src="{{ 'descriptive/images/Python_output_Create_dataset.png' | relative_url }}"
+     alt="Python output showing the DataFrame" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
 <h3>R Example</h3>
@@ -462,7 +467,8 @@ This example creates a dataset using a data frame.
 )
 </code></pre>
 
-<img src="{{ 'descriptive/images/R_output_Create_dataset.png' | relative_url }}" 
+<img src="{{ 'descriptive/images/R_output_Create_dataset.png' | relative_url }}"
+     alt="R output showing the data frame" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
     <!-- TAKEAWAYS -->

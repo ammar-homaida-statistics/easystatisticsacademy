@@ -4,6 +4,8 @@ title: Categorical vs Numerical Data
 description: Learn the fundamental distinction between categorical and numerical variables and why this classification determines statistical analysis.
 permalink: /descriptive/data-variables/categorical-vs-numerical/
 sidebar: false
+learning_resource: true
+translation_pair: dv-categorical-vs-numerical
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,8 @@ sidebar: false
     </div>
 
     <h1>Categorical vs Numerical Data</h1>
+
+    <p><a href="/ar/descriptive/data-variables/categorical-vs-numerical/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: البيانات الفئوية مقابل البيانات العددية</a></p>
 
     <p class="lead">
       Not all variables behave the same way.
@@ -123,6 +127,7 @@ variables are classified using measurement types such as:
 </ul>
 
 <img src="{{ '/descriptive/images/SPSS_Variable_measurement_types.png' | relative_url }}"
+     alt="SPSS Variable View with the measure of each variable: nominal, ordinal or scale"
   style="margin-top:15px; max-width:100%; height:auto;">
 
 </div>

@@ -37,6 +37,7 @@ sidebar: false
     </div>
 
     <h1>Density Curves</h1>
+{% include lab-noscript.html %}
 
     <p class="lead">
       Histograms show how data are distributed using bars.
@@ -178,6 +179,112 @@ sidebar: false
 
     </div>
 
+    <h2>Two Kinds of Density Curve</h2>
+
+    <p>
+      The same name is used for two different things:
+    </p>
+
+    <ul class="bullets">
+
+      <li>A <strong>model</strong>, such as the normal curve. It is a formula for a population and does not change from sample to sample.</li>
+
+      <li>A <strong>density estimate</strong>, computed from the data. It changes with the sample and with a smoothing setting.</li>
+
+    </ul>
+
+    <p>
+      Areas under a model are exact probabilities if the model is right. Areas under an estimate only approximate them.
+    </p>
+
+    <h2>The Bandwidth Plays the Role of the Bin Width</h2>
+
+    <p>
+      The usual estimate places a small bell curve, called a kernel, on every observation and averages them.
+      The <strong>bandwidth</strong> h is the standard deviation of each small bell:
+    </p>
+
+    \[
+    \hat f(x) = \frac{1}{nh}\sum_{i=1}^{n} K\!\left(\frac{x-x_i}{h}\right)
+    \]
+
+    <p>
+      Here K is the standard normal curve. A small h follows every accident of the sample and shows false peaks.
+      A large h blurs real features. A density estimate has no bins, but it is not free of choices.
+    </p>
+
+    <p>
+      Software picks h by a rule of thumb. R's <code>density()</code> uses 0.9 × min(SD, IQR/1.34) × n<sup>−1/5</sup> by default
+      (Silverman's rule). SciPy's <code>gaussian_kde</code> uses SD × n<sup>−1/5</sup>, which is always larger, so
+      the two programs draw different curves for the same data.
+    </p>
+
+    <p>
+      The table shows samples of 200 values from a population with two equal groups centered at 55 and 80, each with SD 6.
+      The multiplier is applied to Silverman's rule. The <strong>misplaced area</strong> is half the total area between
+      the estimate and the true curve, so 0% is perfect.
+    </p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Average number of peaks and misplaced area for five bandwidth multipliers">
+      <table style="display:table;min-width:0;white-space:normal">
+        <caption>Averages over 4,000 simulated samples</caption>
+        <thead><tr><th scope="col">Multiplier</th><th scope="col">Peaks</th><th scope="col">Misplaced area</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0.2</th><td>11.6</td><td>11%</td></tr>
+          <tr><th scope="row">0.5</th><td>2.5</td><td>7%</td></tr>
+          <tr><th scope="row">1</th><td>2.0</td><td>10%</td></tr>
+          <tr><th scope="row">2</th><td>1.9</td><td>23%</td></tr>
+          <tr><th scope="row">4</th><td>1.0</td><td>34%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      The population has two peaks. At 0.2 the curve shows almost 12, and at 4 the two groups disappear.
+      Here half the rule of thumb has the smallest error, because the rule is tuned to a single normal curve and smooths two groups too much.
+      Try several bandwidths before you trust or dismiss a peak.
+    </p>
+
+    <div class="concept-box" id="esa-kde-lab" aria-labelledby="esa-kde-title" style="min-width:0;overflow-wrap:anywhere">
+      <h3 id="esa-kde-title">Interactive Explorer: Choose the Bandwidth</h3>
+      <p>The explorer draws a sample from a known population, so you can compare the estimate with the truth.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+        <label style="flex:1 1 200px">Population
+          <select id="esa-kde-shape" style="width:100%;max-width:240px">
+            <option value="normal">Normal scores</option>
+            <option value="groups" selected>Two groups</option>
+            <option value="waiting">Waiting times</option>
+          </select></label>
+        <label style="flex:1 1 130px">Bandwidth multiplier
+          <input id="esa-kde-mult" type="number" min="0.1" max="5" step="0.1" value="1" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 130px">Sample size n
+          <input id="esa-kde-n" type="number" min="20" max="1000" step="1" value="200" style="width:100%;max-width:130px"></label>
+        <label style="flex:1 1 130px">Seed
+          <input id="esa-kde-seed" type="number" min="1" max="999999" step="1" value="125" style="width:100%;max-width:130px"></label>
+        <button type="button" class="btn" id="esa-kde-new">New seed</button>
+        <button type="button" class="btn btn-outline" id="esa-kde-reset">Reset</button>
+      </div>
+      <p id="esa-kde-status" role="status" aria-live="polite"></p>
+      <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Results of the density estimate">
+        <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+          <caption>Results for this sample</caption>
+          <thead><tr><th scope="col">Result</th><th scope="col">Value</th></tr></thead>
+          <tbody id="esa-kde-table"></tbody>
+        </table>
+      </div>
+      <figure style="margin:0;max-width:420px">
+        <svg id="esa-kde-chart" viewBox="0 0 360 230" role="img" aria-label="Density estimate and true density" style="width:100%;height:auto"></svg>
+        <figcaption>Solid blue curve: estimate. Dashed orange curve: true density. The small ticks are the observations.</figcaption>
+      </figure>
+      <p><strong>Try this:</strong></p>
+      <ul class="bullets">
+        <li>Set the multiplier to 0.2, then to 4. The first invents peaks, the second hides a group. The total area stays 1.</li>
+        <li>Choose the waiting times. They cannot be negative, yet the estimate puts part of its area below zero. A larger bandwidth makes this worse.</li>
+        <li>Choose the normal scores and compare n = 20 with n = 1000 for several seeds. The misplaced area is usually much smaller in the large samples.</li>
+      </ul>
+    </div>
+    <script src="/js/density-bandwidth-lab.js" defer></script>
+
     <h2>The Area Under a Density Curve</h2>
 
     <p>
@@ -194,11 +301,8 @@ sidebar: false
          style="margin-top:15px; max-width:100%; height:auto;">
 
     <p>
-      This represents 100% of all observations.
-    </p>
-
-    <p>
-      Every observation is accounted for somewhere under the curve.
+      This represents 100% of the distribution. The height is not a proportion and can even be larger than 1,
+      for example when all values lie in an interval shorter than 1.
     </p>
 
     <h2>Area Represents Proportion</h2>
@@ -395,11 +499,11 @@ sidebar: false
 
           <tr>
             <td>Depends on bins</td>
-            <td>Less dependent on bins</td>
+            <td>Depends on the bandwidth</td>
           </tr>
 
           <tr>
-            <td>Shows frequencies</td>
+            <td>Shows frequencies or density</td>
             <td>Shows density</td>
           </tr>
 
@@ -529,8 +633,9 @@ sidebar: false
     <h2>Density Curves in Software</h2>
 
     <p>
-      Some statistical software can overlay a smooth curve on a histogram
-      to help compare observed data with an idealized distribution.
+      Some statistical software can overlay a smooth curve on a histogram.
+      Check which curve it is. A fitted normal curve is a model: it uses only the mean and SD
+      and stays bell-shaped even when the data are not. A density estimate follows the data.
     </p>
 
     <p>
@@ -538,7 +643,7 @@ sidebar: false
     </p>
 
     <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap; margin-bottom: 20px;">
-      <div style="flex:1; min-width:300px;">
+      <div style="flex:1; min-width:min(300px, 100%);">
         <img src="{{ 'descriptive/images/spss_histogram_normal_curve.png' | relative_url }}"
              alt="Histogram with normal curve"
              style="width:100%; height:auto;">
@@ -597,6 +702,8 @@ lines(density(x),
         <li>They help reveal the overall shape of data</li>
 
         <li>The total area under a density curve equals 1</li>
+
+        <li>A density estimate depends on its bandwidth, as a histogram depends on its bins</li>
 
         <li>Areas correspond to proportions and probabilities</li>
 
