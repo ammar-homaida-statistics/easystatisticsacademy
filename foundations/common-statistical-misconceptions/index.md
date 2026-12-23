@@ -5,6 +5,8 @@ description: A review of common statistical misconceptions, including misunderst
 permalink: /foundations/common-statistical-misconceptions/
 section: foundations
 lesson_order: 32
+learning_resource: true
+translation_pair: fnd-common-misconceptions
 ---
 
 <meta name="esa-section" content="foundations">
@@ -19,9 +21,7 @@ lesson_order: 32
   <div class="hero-card">
     <h1>Common Statistical Mis<wbr>conceptions</h1>
 
-    <div style="background:#fff3cd; border:1px solid #ffeeba; padding:12px 14px; margin:14px 0; border-radius:8px;">
-      <strong>🚧 Under Construction</strong> — Additional real-world examples will be added.
-    </div>
+    <p><a href="/ar/foundations/common-statistical-misconceptions/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Many errors in statistical reasoning are not technical,
@@ -87,12 +87,18 @@ lesson_order: 32
 
     <p>
       If the data are systematically flawed,
-      increasing the sample size only reinforces the error.
+      a larger sample only makes us more certain of a wrong value.
     </p>
 
     <p style="font-weight:600;">
       Large samples improve precision, not validity.
     </p>
+
+    <h3>Real example: 2.4 million ballots and the wrong winner</h3>
+
+    <p>Before the 1936 US presidential election, the magazine <em>Literary Digest</em> mailed about 10 million ballots. About 2.4 million came back: 1,293,669 for Landon and 972,897 for Roosevelt. Of these two, Landon had 57%. Roosevelt won the election with about 61% of the vote.</p>
+
+    <p>A random sample of that size would have a margin of error of about 0.07 percentage points. The real error was far larger, because the people on the mailing list and the people who chose to reply both differed from the electorate (Squire, 1988; Lohr and Brick, 2017).</p>
   </div>
 </section>
 
@@ -113,8 +119,14 @@ lesson_order: 32
     </p>
 
     <p style="font-weight:600;">
-      Association alone is not evidence of causation.
+      Association alone is not sufficient evidence of causation.
     </p>
+
+    <h3>Real example: hormone therapy and heart disease</h3>
+
+    <p>Observational studies had suggested that women who used hormone therapy after menopause had 40% to 50% less coronary heart disease. In 2002 a randomized trial of estrogen plus progestin with 16,608 women found the opposite direction: a hazard ratio of 1.29, with a 95% confidence interval from 1.02 to 1.63.</p>
+
+    <p>In the observational studies, women chose the therapy themselves, so users and non-users could differ in health, income and habits. Random assignment removes such differences on average. The example is about study design. It is not treatment advice.</p>
   </div>
 </section>
 
@@ -138,6 +150,12 @@ lesson_order: 32
       Software computes results.  
       It does not verify their validity.
     </p>
+
+    <h3>Real example: a spreadsheet that averaged the wrong rows</h3>
+
+    <p>A widely cited 2010 economics paper reported average growth of −0.1% for countries with public debt above 90% of national income. When other researchers repeated the calculation, they found 2.2%. A spreadsheet formula had left out some countries, some available data had been excluded, and the averages had been weighted in an unusual way (Herndon, Ash and Pollin, 2014).</p>
+
+    <p>The spreadsheet gave no warning. Every formula ran exactly as it was written.</p>
   </div>
 </section>
 
@@ -160,6 +178,25 @@ lesson_order: 32
     <p style="font-weight:600;">
       Method choice must match the data and the goal.
     </p>
+
+    <h3>Classic example: four data sets, one summary</h3>
+
+    <p>Anscombe (1973) built four data sets of 11 points. In all four, the mean of x is 9.0, the mean of y is 7.50, the correlation is 0.82 and the fitted line is y = 3.0 + 0.5x. The plots are completely different.</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="What a plot shows for each of the four Anscombe data sets">
+      <table style="display:table;min-width:0;white-space:normal">
+        <caption>Same numbers, different data</caption>
+        <thead><tr><th scope="col">Data set</th><th scope="col">What the plot shows</th><th scope="col">Is a straight line suitable?</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Points scattered around a line</td><td>Yes</td></tr>
+          <tr><td>2</td><td>A smooth curve</td><td>No</td></tr>
+          <tr><td>3</td><td>A line with one outlier</td><td>Only after checking the outlier</td></tr>
+          <tr><td>4</td><td>One point alone determines the slope</td><td>No</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>A correlation coefficient cannot tell these cases apart. A plot can.</p>
   </div>
 </section>
 
@@ -182,6 +219,22 @@ lesson_order: 32
     <p style="font-weight:600;">
       There are no universal shortcuts in statistics.
     </p>
+  </div>
+</section>
+
+
+
+<section class="section">
+  <div class="content-narrow">
+    <h2>References</h2>
+
+    <ul class="bullets">
+      <li>Anscombe, F. J. (1973). Graphs in statistical analysis. <em>The American Statistician</em>, 27(1), 17–21.</li>
+      <li>Herndon, T., Ash, M., &amp; Pollin, R. (2014). Does high public debt consistently stifle economic growth? A critique of Reinhart and Rogoff. <em>Cambridge Journal of Economics</em>, 38(2), 257–279.</li>
+      <li>Lohr, S. L., &amp; Brick, J. M. (2017). Roosevelt predicted to win: Revisiting the 1936 Literary Digest poll. <em>Statistics, Politics and Policy</em>, 8(1), 65–84.</li>
+      <li>Squire, P. (1988). Why the 1936 Literary Digest poll failed. <em>Public Opinion Quarterly</em>, 52(1), 125–133.</li>
+      <li>Writing Group for the Women’s Health Initiative Investigators (2002). Risks and benefits of estrogen plus progestin in healthy postmenopausal women. <em>JAMA</em>, 288(3), 321–333.</li>
+    </ul>
   </div>
 </section>
 

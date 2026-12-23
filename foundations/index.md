@@ -25,7 +25,7 @@ sidebar: true
       </p>
 
       <p class="muted-mini">
-        26 lessons • Concept-first • No prerequisites
+        35 lessons • Concept-first • No prerequisites
       </p>
 
       <div class="hero-actions">
@@ -86,6 +86,7 @@ sidebar: true
     <div class="card lesson-card"><h3><a href="/foundations/discrete-vs-continuous-data/">Discrete vs Continuous</a></h3></div>
     <div class="card lesson-card"><h3><a href="/foundations/binary-data/">Binary Data</a></h3></div>
     <div class="card lesson-card"><h3><a href="/foundations/measurement-scales/">Measurement Scales</a></h3></div>
+    <div class="card lesson-card"><h3><a href="/foundations/what-you-can-and-cannot-do-with-each-scale/">What You Can Do With Each Scale</a></h3></div>
   </div>
 
   <!-- GROUP 4 -->
@@ -94,21 +95,26 @@ sidebar: true
     <div class="card lesson-card"><h3><a href="/foundations/populations/">Populations</a></h3></div>
     <div class="card lesson-card"><h3><a href="/foundations/samples/">Samples</a></h3></div>
     <div class="card lesson-card"><h3><a href="/foundations/sampling-variability/">Sampling Variability</a></h3></div>
+    <div class="card lesson-card"><h3><a href="/foundations/parameters/">Parameters</a></h3></div>
+    <div class="card lesson-card"><h3><a href="/foundations/statistics/">Statistics</a></h3></div>
     <div class="card lesson-card"><h3><a href="/foundations/parameters-vs-statistics/">Parameters vs Statistics</a></h3></div>
   </div>
 
   <!-- GROUP 5 -->
   <h3>5. Data Collection</h3>
   <div class="grid grid-2">
+    <div class="card lesson-card"><h3><a href="/foundations/data-collection-vs-data-analysis/">Data Collection vs Data Analysis</a></h3></div>
     <div class="card lesson-card"><h3><a href="/foundations/surveys/">Surveys</a></h3></div>
     <div class="card lesson-card"><h3><a href="/foundations/observational-studies/">Observational Studies</a></h3></div>
     <div class="card lesson-card"><h3><a href="/foundations/experiments/">Experiments</a></h3></div>
+    <div class="card lesson-card"><h3><a href="/foundations/ethical-considerations-in-data-collection/">Ethical Considerations</a></h3></div>
   </div>
 
   <!-- GROUP 6 -->
   <h3>6. Errors and Issues</h3>
   <div class="grid grid-2">
     <div class="card lesson-card"><h3><a href="/foundations/bias/">Bias</a></h3></div>
+    <div class="card lesson-card"><h3><a href="/foundations/random-error-vs-systematic-error/">Random Error vs Systematic Error</a></h3></div>
     <div class="card lesson-card"><h3><a href="/foundations/missing-data/">Missing Data</a></h3></div>
     <div class="card lesson-card"><h3><a href="/foundations/outliers-conceptual-introduction/">Outliers</a></h3></div>
   </div>
@@ -119,7 +125,10 @@ sidebar: true
     <div class="card lesson-card"><h3><a href="/foundations/descriptive-statistics-conceptual-overview/">Descriptive Overview</a></h3></div>
     <div class="card lesson-card"><h3><a href="/foundations/inferential-statistics-conceptual-overview/">Inferential Overview</a></h3></div>
     <div class="card lesson-card"><h3><a href="/foundations/why-probability-is-needed/">Why Probability</a></h3></div>
+    <div class="card lesson-card"><h3><a href="/foundations/common-statistical-misconceptions/">Common Statistical Misconceptions</a></h3></div>
+    <div class="card lesson-card"><h3><a href="/foundations/why-statistical-literacy-matters/">Why Statistical Literacy Matters</a></h3></div>
     <div class="card lesson-card"><h3><a href="/foundations/how-all-of-this-fits-together/">How It All Fits Together</a></h3></div>
+    <div class="card lesson-card"><h3><a href="/foundations/what-comes-next-descriptive-statistics/">What Comes Next: Descriptive Statistics</a></h3></div>
   </div>
 
 </section>

@@ -23,7 +23,7 @@ def section():
 class Showcase(unittest.TestCase):
     def test_every_link_is_a_published_page(self):
         links=re.findall(r'href="(/[^"#?]*)"',section());pages=permalinks()
-        self.assertEqual(len(links),36)  # 3 + 3 actions, 9 + 6 regression lessons + 15 Code Lab exercises
+        self.assertEqual(len(links),38)  # 3 + 3 actions, 9 + 8 regression lessons + 15 Code Lab exercises
         for url in links:
             with self.subTest(url=url):self.assertIn(url,pages)
 
@@ -62,7 +62,9 @@ class Showcase(unittest.TestCase):
                            ("courses/regression/module-2/least-squares-matrix-form","Least Squares in Matrix Form"),
                            ("courses/regression/module-2/ols-estimator-properties","Properties of the OLS Estimator"),
                            ("courses/regression/module-2/interpreting-coefficients-multiple","Interpreting Coefficients in Multiple Regression"),
-                           ("courses/regression/module-2/inference-coefficients","Inference for Coefficients and Linear Combinations")):
+                           ("courses/regression/module-2/inference-coefficients","Inference for Coefficients and Linear Combinations"),
+                           ("courses/regression/module-2/hypothesis-tests-model-comparison","Hypothesis Tests and Model Comparison"),
+                           ("courses/regression/module-2/anova-sums-of-squares","The ANOVA Table and Sums of Squares")):
             self.assertIn(title,(ROOT/path/"index.html").read_text(encoding="utf-8"));self.assertIn(title,s)
         self.assertIn("Regression Analysis: From Foundations to Mastery",(ROOT/"courses/regression/index.md").read_text(encoding="utf-8"))
 

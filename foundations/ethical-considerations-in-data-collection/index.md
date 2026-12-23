@@ -5,6 +5,8 @@ description: Understanding consent, privacy, data misuse, and why ethics is a fu
 permalink: /foundations/ethical-considerations-in-data-collection/
 section: foundations
 lesson_order: 24
+learning_resource: true
+translation_pair: fnd-ethics-data-collection
 ---
 
 <meta name="esa-section" content="foundations">
@@ -19,9 +21,7 @@ lesson_order: 24
   <div class="hero-card">
     <h1>Ethical Consider<wbr>ations in Data Collection</h1>
 
-    <div style="background:#fff3cd; border:1px solid #ffeeba; padding:12px 14px; margin:14px 0; border-radius:8px;">
-      <strong>🚧 Under Construction</strong> — Real-world cases (privacy breaches, biased systems, misuse of data) will be added.
-    </div>
+    <p><a href="/ar/foundations/ethical-considerations-in-data-collection/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Statistics is not only about correct calculations.
@@ -87,6 +87,7 @@ lesson_order: 24
       <li>What data are being collected</li>
       <li>Why they are being collected</li>
       <li>How the data will be used</li>
+      <li>What risks they face, and that they may refuse or withdraw without penalty</li>
     </ul>
 
     <p>
@@ -97,6 +98,16 @@ lesson_order: 24
     <p>
       When participants lack real choice or understanding,
       consent becomes questionable.
+    </p>
+
+    <h3>Real case: the Untreated Syphilis Study at Tuskegee</h3>
+    <p>
+      From 1932 to 1972 the US Public Health Service observed 600 Black men, 399 with syphilis and 201 without.
+      Their informed consent was not collected, and they were told that they were being treated for “bad blood”.
+      Penicillin was the treatment of choice by 1943, but the men were not offered it.
+    </p>
+    <p>
+      A review panel called the study “ethically unjustified”. It led to major changes in research rules.
     </p>
   </div>
 </section>
@@ -118,12 +129,22 @@ lesson_order: 24
 
     <p>
       These are not the same.
-      Data can be anonymized and still pose privacy risks.
+      Removing names makes data de-identified. It does not guarantee anonymity.
     </p>
 
     <p>
       Combining datasets or using additional information
       can sometimes reveal identities indirectly.
+    </p>
+
+    <h3>Worked example: no name needed</h3>
+    <p>
+      A company of 60 people publishes an “anonymous” salary table with department, sex and age group.
+      Of the 60, 8 work in finance, 3 of these are women, and 1 of the women is over 60.
+      Anyone who knows these three facts about her can read her salary.
+    </p>
+    <p>
+      Each attribute alone describes many people. Together they describe one: 60 → 8 → 3 → 1.
     </p>
   </div>
 </section>
@@ -153,6 +174,16 @@ lesson_order: 24
     <p>
       Ethical responsibility continues after data are collected.
     </p>
+
+    <h3>Real case: the wrong target variable</h3>
+    <p>
+      A widely used US algorithm selected patients for extra medical help. It predicted health care costs, not illness.
+      Less money was spent on Black patients with the same needs, so at the same risk score they were sicker than White patients.
+      Correcting this would raise the share of Black patients among those who get extra help from 17.7% to 46.5% (Obermeyer and others, 2019).
+    </p>
+    <p>
+      The predictions of cost were not the problem. The choice of what to measure was.
+    </p>
   </div>
 </section>
 
@@ -170,6 +201,13 @@ lesson_order: 24
     <p>
       In reality, data can often be re-identified
       when combined with other sources.
+    </p>
+
+    <h3>Real case: movie ratings</h3>
+    <p>
+      For a prediction contest, Netflix released movie ratings of about 500,000 subscribers without names.
+      Two researchers compared them with public ratings on another website and identified the records of known users.
+      The records could suggest sensitive facts, such as political views (Narayanan and Shmatikov, 2008).
     </p>
 
     <p>
@@ -199,6 +237,39 @@ lesson_order: 24
       Responsible statistical practice requires both
       technical accuracy and ethical judgment.
     </p>
+  </div>
+</section>
+
+
+
+<section class="section">
+  <div class="content-narrow">
+    <h2>Questions to answer before collecting data</h2>
+
+    <ul class="bullets">
+      <li><strong>Need:</strong> is every variable necessary for the question?</li>
+      <li><strong>Consent:</strong> do people understand the study, and can they refuse?</li>
+      <li><strong>Risk:</strong> who could be harmed if the data were leaked or combined with other data?</li>
+      <li><strong>Small groups:</strong> does any table show groups so small that a person can be recognized?</li>
+      <li><strong>Proxies:</strong> does the variable measure what we care about, equally well in every group?</li>
+      <li><strong>Limits:</strong> who may use the data, for what purpose, and when will they be deleted?</li>
+    </ul>
+
+    <p>Laws and review rules differ between countries and institutions. Check the ones that apply to you before you start.</p>
+  </div>
+</section>
+
+
+
+<section class="section">
+  <div class="content-narrow">
+    <h2>References</h2>
+
+    <ul class="bullets">
+      <li>Centers for Disease Control and Prevention. <em>The Untreated Syphilis Study at Tuskegee Timeline</em>. cdc.gov/tuskegee</li>
+      <li>Narayanan, A., &amp; Shmatikov, V. (2008). Robust de-anonymization of large sparse datasets. <em>2008 IEEE Symposium on Security and Privacy</em>, 111–125.</li>
+      <li>Obermeyer, Z., Powers, B., Vogeli, C., &amp; Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. <em>Science</em>, 366(6464), 447–453.</li>
+    </ul>
   </div>
 </section>
 

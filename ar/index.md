@@ -170,9 +170,15 @@ lang: ar
 <p><a href="/ar/descriptive/shape/z-scores/">الدرجات المعيارية (Z) — درس عربي</a></p>
 <p><a href="/ar/descriptive/shape/standardization-when-and-when-not/">التوحيد المعياري: متى نستعمله ومتى لا؟ — درس عربي</a></p>
 <p><a href="/ar/descriptive/shape/shape-in-reporting/">عرض شكل التوزيع في التقارير — درس عربي ختامي لوحدة شكل التوزيع</a></p>
+<p><a href="/ar/foundations/what-you-can-and-cannot-do-with-each-scale/">ما الذي يمكنك فعله بكل مقياس قياس؟ — درس عربي ومستكشف تفاعلي لترميز الإجابات الرتبية</a></p>
 <p><a href="/ar/foundations/parameters/">المعلمات في أسس الإحصاء — درس عربي في الترميز مع مثال محلول</a></p>
 <p><a href="/ar/foundations/statistics/">الإحصاءات في أسس الإحصاء — درس عربي يسرد كل العيّنات الممكنة</a></p>
+<p><a href="/ar/foundations/data-collection-vs-data-analysis/">جمع البيانات مقابل تحليل البيانات — درس عربي عن عيوب لا يصلحها التحليل</a></p>
+<p><a href="/ar/foundations/ethical-considerations-in-data-collection/">الاعتبارات الأخلاقية في جمع البيانات — درس عربي بحالات واقعية وقائمة أسئلة</a></p>
 <p><a href="/ar/foundations/random-error-vs-systematic-error/">الخطأ العشوائي مقابل الخطأ المنهجي — درس عربي ومستكشف تفاعلي للتحيز والضجيج</a></p>
+<p><a href="/ar/foundations/common-statistical-misconceptions/">مفاهيم إحصائية خاطئة شائعة — درس عربي بأربعة أمثلة موثقة</a></p>
+<p><a href="/ar/foundations/why-statistical-literacy-matters/">لماذا تهمّ الثقافة الإحصائية؟ — درس عربي بثلاث حالات واقعية</a></p>
+<p><a href="/ar/foundations/what-comes-next-descriptive-statistics/">ما بعد الأساسيات: الإحصاء الوصفي — درس عربي ختامي مع أسئلة للتدرب</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-independence-test/">اختبار كاي تربيع للاستقلال — درس عربي ومختبر تفاعلي لجدول 2 × 2</a></p>
