@@ -1,0 +1,712 @@
+---
+layout: default
+title: "The ANOVA Table and Sums of Squares — Regression Course, Lesson 2.8"
+description: "University-level lesson on the regression ANOVA table: the overall F-test, sequential and partial sums of squares, Types I, II and III, and software defaults, with R and Python."
+permalink: /courses/regression/module-2/anova-sums-of-squares/
+sidebar: false
+math: true
+learning_resource: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Course</span>
+      <span class="badge">Regression Analysis</span>
+      <span class="badge">Module 2 · Multiple Regression</span>
+      <span class="badge">Lesson 2.8</span>
+    </div>
+    <h1>Lesson 2.8 — The ANOVA Table and Sums of Squares</h1>
+    <p class="lead">What the ANOVA table of a regression contains, why the line of one predictor can change from 14,433 to 3.3, and what Types I, II and III really test.</p>
+    <p class="muted-mini">Level: Intermediate · Study time: 50 min + exercises · Prerequisites: Lesson 2.7 · Data: Auto MPG (UCI, CC BY 4.0), a small invented data set and simulation</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/courses/regression/module-2/">Module 2 lessons</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-2-8.py">Python script</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-2-8.R">R script</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol><li><a href="#learning-objectives">Learning objectives</a></li><li><a href="#motivation">Motivation</a></li><li><a href="#notation-for-this-lesson">Notation for this lesson</a></li><li><a href="#theory">Theory</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#common-misconceptions">Common misconceptions</a></li><li><a href="#key-takeaways">Key takeaways</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#references">References</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> Learning objectives</h2>
+<p>By the end of this lesson you will be able to:</p>
+<ol type="1">
+<li>build the ANOVA table of a multiple regression and carry out the overall <span class="math inline">\(F\)</span>-test;</li>
+<li>compute sequential sums of squares and explain why they depend on the order of the terms;</li>
+<li>compute partial sums of squares and relate them to the <span class="math inline">\(t\)</span>-tests of the coefficients;</li>
+<li>state what Type I, Type II and Type III sums of squares test in an unbalanced design with an interaction;</li>
+<li>say which type your software prints by default, and why two programs can disagree about the same data.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> Motivation</h2>
+<p>Fit mpg on weight, model year and horsepower in R, and call <code>anova()</code>. The line for horsepower shows a sum of squares of 3.3. Write the same model with horsepower first, and the line shows 14,433. The coefficients, the fitted values and <span class="math inline">\(R^2\)</span> have not changed. Which number is right? Both are. They answer different questions, and <a href="/courses/regression/module-2/hypothesis-tests-model-comparison/">Lesson 2.7</a> provides the tool to say which: every line of an ANOVA table compares two nested models. The only question is <strong>which two</strong>.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> Notation for this lesson</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\mathrm{SST} = \sum(y_i - \bar y)^2\)</span></td>
+<td>total sum of squares, corrected for the mean, with <span class="math inline">\(n - 1\)</span> df</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathrm{SSR} = \sum(\hat y_i - \bar y)^2\)</span></td>
+<td>regression sum of squares, with <span class="math inline">\(p\)</span> df</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathrm{SSE} = \sum(y_i - \hat y_i)^2\)</span></td>
+<td>residual sum of squares, with <span class="math inline">\(m = n - p - 1\)</span> df</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathrm{SS}(A \mid B)\)</span></td>
+<td>reduction in SSE when the terms <span class="math inline">\(A\)</span> are added to a model with the intercept and the terms <span class="math inline">\(B\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{H}_j\)</span></td>
+<td>hat matrix of the model with the intercept and the first <span class="math inline">\(j\)</span> predictors; <span class="math inline">\(\mathbf{H}_0 = \mathbf{J}/n\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>Assumptions used in this lesson</strong>
+</p>
+<p>The model is <span class="math inline">\(\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\varepsilon\)</span> with an intercept. <strong>The decompositions need only A0. The <span class="math inline">\(F\)</span> distributions need A0–A4</strong>, as in <a href="/courses/regression/module-2/hypothesis-tests-model-comparison/">Lesson 2.7</a>.</p>
+</div>
+
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> Theory</h2>
+<h3 data-number="4.1" id="the-anova-table-and-the-overall-f-test"><span class="header-section-number">4.1</span> The ANOVA table and the overall F-test</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 2.8.1 (Analysis of variance)</strong>
+</p>
+<p>(a) For a model with an intercept, <span class="math inline">\(\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}\)</span> (uses A0). (b) Under A0–A4, <span class="math inline">\(\mathrm{SSR}\)</span> and <span class="math inline">\(\mathrm{SSE}\)</span> are independent, <span class="math inline">\(\mathrm{SSE}/\sigma^2 \sim \chi^2_m\)</span>, and if <span class="math inline">\(\beta_1 = \dots = \beta_p = 0\)</span> then <span class="math inline">\(\mathrm{SSR}/\sigma^2 \sim \chi^2_p\)</span> and <span class="math display">\[F = \frac{\mathrm{MSR}}{\mathrm{MSE}} = \frac{\mathrm{SSR}/p}{\mathrm{SSE}/m} \sim F_{p,m}.\]</span> (c) Let <span class="math inline">\(\mathbf{X}_c\)</span> hold the centred predictors and <span class="math inline">\(\boldsymbol\beta_*\)</span> the <span class="math inline">\(p\)</span> slopes. Under A0–A3, <span class="math inline">\(E(\mathrm{MSE}) = \sigma^2\)</span> and <span class="math inline">\(E(\mathrm{MSR}) = \sigma^2 + \boldsymbol\beta_*^\top\mathbf{X}_c^\top\mathbf{X}_c\boldsymbol\beta_*/p\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>(a) Write <span class="math display">\[\mathbf{y} - \bar y\mathbf{1} = (\mathbf{H} - \mathbf{H}_0)\mathbf{y} + (\mathbf{I} - \mathbf{H})\mathbf{y}.\]</span> Because <span class="math inline">\(\mathbf{1}\)</span> is a column of <span class="math inline">\(\mathbf{X}\)</span>, <span class="math inline">\(\mathbf{H}\mathbf{H}_0 = \mathbf{H}_0\)</span>, so the two parts are orthogonal and their squared lengths add.</p>
+<p>(b) This is Corollary 2.7.3 with <span class="math inline">\(q = p\)</span>: the reduced model has only the intercept, <span class="math inline">\(\mathrm{SSE}_R = \mathrm{SST}\)</span>, and <span class="math inline">\(\mathrm{SSE}_R - \mathrm{SSE}_F = \mathrm{SSR}\)</span>. Independence holds because <span class="math inline">\((\mathbf{H} - \mathbf{H}_0)(\mathbf{I} - \mathbf{H}) = \mathbf{0}\)</span> and the errors are normal.</p>
+<p>(c) <span class="math inline">\(E(\mathbf{y}^\top\mathbf{A}\mathbf{y}) = \sigma^2\operatorname{tr}(\mathbf{A}) + \boldsymbol\mu^\top\mathbf{A}\boldsymbol\mu\)</span> with <span class="math inline">\(\mathbf{A} = \mathbf{H} - \mathbf{H}_0\)</span>, whose trace is <span class="math inline">\(p\)</span>. Since <span class="math inline">\(\boldsymbol\mu\)</span> equals a constant vector plus <span class="math inline">\(\mathbf{X}_c\boldsymbol\beta_*\)</span>, <span class="math inline">\((\mathbf{H} - \mathbf{H}_0)\boldsymbol\mu = \mathbf{X}_c\boldsymbol\beta_*\)</span>. Divide by <span class="math inline">\(p\)</span>.</p>
+</details>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>df</th>
+<th>Sum of squares</th>
+<th>Mean square</th>
+<th><span class="math inline">\(F\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Regression</td>
+<td><span class="math inline">\(p\)</span></td>
+<td>SSR</td>
+<td><span class="math inline">\(\mathrm{MSR} = \mathrm{SSR}/p\)</span></td>
+<td>MSR/MSE</td>
+</tr>
+<tr class="even">
+<td>Error</td>
+<td><span class="math inline">\(m = n - p - 1\)</span></td>
+<td>SSE</td>
+<td><span class="math inline">\(\mathrm{MSE} = \hat\sigma^2 = \mathrm{SSE}/m\)</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td><span class="math inline">\(n - 1\)</span></td>
+<td>SST</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The overall test asks whether <strong>any</strong> slope differs from zero. A significant result does not say which one, how large the effect is, or whether the model is adequate. With a large <span class="math inline">\(n\)</span> it is almost always significant.</p>
+<h3 data-number="4.2" id="sequential-sums-of-squares"><span class="header-section-number">4.2</span> Sequential sums of squares</h3>
+<p>Add the predictors one at a time. The sequential sum of squares of <span class="math inline">\(x_j\)</span> is the drop in SSE at the moment it enters: <span class="math inline">\(\mathrm{SS}(x_j \mid x_1, \dots, x_{j-1})\)</span>.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 2.8.2 (Sequential decomposition)</strong>
+</p>
+<p>(a) For every order of the predictors (uses A0), <span class="math display">\[\mathrm{SSR} = \mathrm{SS}(x_1) + \mathrm{SS}(x_2 \mid x_1) + \dots + \mathrm{SS}(x_p \mid x_1, \dots, x_{p-1}).\]</span> (b) Under A0–A4 the <span class="math inline">\(p\)</span> terms and SSE are mutually independent.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Each term is a quadratic form, <span class="math display">\[\mathrm{SS}(x_j \mid x_1, \dots, x_{j-1}) = \mathbf{y}^\top(\mathbf{H}_j - \mathbf{H}_{j-1})\mathbf{y},\]</span> and the sum telescopes to <span class="math inline">\(\mathbf{y}^\top(\mathbf{H}_p - \mathbf{H}_0)\mathbf{y}\)</span>, which is SSR. Because the column spaces are nested, <span class="math inline">\(\mathbf{H}_i\mathbf{H}_j = \mathbf{H}_{\min(i,j)}\)</span>. So the matrices <span class="math inline">\(\mathbf{H}_j - \mathbf{H}_{j-1}\)</span> and <span class="math inline">\(\mathbf{I} - \mathbf{H}_p\)</span> are symmetric, idempotent, and have zero products with one another. For normal errors the corresponding projections of <span class="math inline">\(\mathbf{y}\)</span> are independent.</p>
+</details>
+<p>The total is fixed, but its division among the predictors depends on the order. If <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> are correlated, the part of the explained variation that they share goes to whichever enters first. A sequential test is meaningful when the order comes from the question: for example, does <span class="math inline">\(x_3\)</span> add anything after the known risk factors, or does a quadratic term add anything after the linear one?</p>
+<h3 data-number="4.3" id="partial-sums-of-squares"><span class="header-section-number">4.3</span> Partial sums of squares</h3>
+<p>The partial sum of squares of <span class="math inline">\(x_j\)</span> gives it the last place: <span class="math inline">\(\mathrm{SS}(x_j \mid \text{all others})\)</span>. By Corollary 2.7.3 with <span class="math inline">\(q = 1\)</span>, <span class="math display">\[\mathrm{SS}(x_j \mid \text{all others}) = \frac{\hat\beta_j^2}{c_{jj}} = \hat\sigma^2\,T_j^2.\]</span> So the partial <span class="math inline">\(F\)</span>-tests repeat the <span class="math inline">\(t\)</span>-tests of the coefficients. They do not depend on the order, but in general <strong>they do not add up to SSR</strong>. Their sum can be smaller than SSR, when predictors share explained variation, or larger, when a predictor becomes more useful in the presence of another. If the centred predictors are mutually orthogonal, as in a balanced designed experiment, sequential and partial sums of squares are equal, and the order does not matter.</p>
+<h3 data-number="4.4" id="type-i-type-ii-and-type-iii"><span class="header-section-number">4.4</span> Type I, Type II and Type III</h3>
+<p>The names come from SAS. They matter when a model has factors and interactions. For two factors <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> with interaction <span class="math inline">\(AB\)</span>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Line</th>
+<th>Type I (order <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(AB\)</span>)</th>
+<th>Type II</th>
+<th>Type III</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(A\)</span></td>
+<td><span class="math inline">\(\mathrm{SS}(A)\)</span></td>
+<td><span class="math inline">\(\mathrm{SS}(A \mid B)\)</span></td>
+<td><span class="math inline">\(\mathrm{SS}(A \mid B, AB)\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(B\)</span></td>
+<td><span class="math inline">\(\mathrm{SS}(B \mid A)\)</span></td>
+<td><span class="math inline">\(\mathrm{SS}(B \mid A)\)</span></td>
+<td><span class="math inline">\(\mathrm{SS}(B \mid A, AB)\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(AB\)</span></td>
+<td><span class="math inline">\(\mathrm{SS}(AB \mid A, B)\)</span></td>
+<td><span class="math inline">\(\mathrm{SS}(AB \mid A, B)\)</span></td>
+<td><span class="math inline">\(\mathrm{SS}(AB \mid A, B)\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Type I</strong> is sequential. The line for <span class="math inline">\(A\)</span> ignores <span class="math inline">\(B\)</span>.</li>
+<li><strong>Type II</strong> adjusts each term for all others that do not contain it. The line for <span class="math inline">\(A\)</span> is adjusted for <span class="math inline">\(B\)</span> but not for <span class="math inline">\(AB\)</span>, because <span class="math inline">\(AB\)</span> contains <span class="math inline">\(A\)</span>. This respects the <strong>principle of marginality</strong>: a main effect is not tested in a model that keeps its interaction.</li>
+<li><strong>Type III</strong> adjusts each term for all others, including interactions that contain it. For <span class="math inline">\(A\)</span> it tests that the <strong>unweighted</strong> averages of the cell means are equal across the levels of <span class="math inline">\(A\)</span>. This holds only with sum-to-zero coding of the factors (or another coding whose contrasts are orthogonal to the constant). With treatment (0/1) coding, the same calculation tests the effect of <span class="math inline">\(A\)</span> at the reference level of <span class="math inline">\(B\)</span>.</li>
+</ul>
+<p>All three always agree on the line for <span class="math inline">\(AB\)</span>. All three agree on every line if the design is balanced. In a model without interactions, Type II and Type III are the same: for a regression with numerical predictors, both are the partial sums of squares.</p>
+<p>Which type is best has been debated for decades. If there is no interaction, Type II tests of main effects are on average more powerful (Langsrud, 2003). If there is an interaction, first ask whether a single “main effect” is a useful summary at all.</p>
+<h3 data-number="4.5" id="software-defaults"><span class="header-section-number">4.5</span> Software defaults</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Software and command</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R, <code>anova(fit)</code></td>
+<td>Type I (order of the formula)</td>
+</tr>
+<tr class="even">
+<td>R, <code>car::Anova(fit)</code></td>
+<td>Type II</td>
+</tr>
+<tr class="odd">
+<td>Python, <code>statsmodels</code> <code>anova_lm(fit)</code></td>
+<td>Type I (<code>typ=1</code>)</td>
+</tr>
+<tr class="even">
+<td>SAS, PROC GLM</td>
+<td>Type I and Type III, both printed</td>
+</tr>
+<tr class="odd">
+<td>SPSS, GLM Univariate</td>
+<td>Type III</td>
+</tr>
+<tr class="even">
+<td>Stata, <code>anova</code></td>
+<td>partial (corresponds to Type III)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Defaults can change between versions, so check the documentation of the one you use. In a report, name the type, the software and, for Type III, the coding.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> Worked example</h2>
+<h3 data-number="5.1" id="the-overall-test-for-auto-mpg"><span class="header-section-number">5.1</span> The overall test for Auto MPG</h3>
+<p>The model is mpg ~ weight (1000 lb) + model year + horsepower (100 hp), as in Lesson 2.6.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>df</th>
+<th>Sum of squares</th>
+<th>Mean square</th>
+<th><span class="math inline">\(F\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Regression</td>
+<td>3</td>
+<td>19,253.34</td>
+<td>6417.78</td>
+<td>545.40</td>
+</tr>
+<tr class="even">
+<td>Error</td>
+<td>388</td>
+<td>4565.65</td>
+<td>11.767</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td>391</td>
+<td>23,818.99</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The regression explains <span class="math inline">\(19{,}253.34/23{,}818.99 = 80.8\%\)</span> of the variation in mpg. The hypothesis that all three slopes are zero is rejected at any usual level. This was expected; it is not a sign that the model is correct.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto &lt;- transform(auto, w = weight / 1000, hp = horsepower / 100, disp = displacement / 100)
+fit &lt;- lm(mpg ~ w + model_year + hp, data = auto)
+SST &lt;- sum((auto$mpg - mean(auto$mpg))^2); SSE &lt;- deviance(fit); m &lt;- df.residual(fit)
+MSR &lt;- (SST - SSE) / 3; MSE &lt;- SSE / m
+c(SSR = SST - SSE, SSE = SSE, SST = SST, MSR = MSR, MSE = MSE, F = MSR / MSE)
+summary(fit)$fstatistic</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+auto[&quot;w&quot;], auto[&quot;hp&quot;], auto[&quot;disp&quot;] = auto[&quot;weight&quot;] / 1000, auto[&quot;horsepower&quot;] / 100, auto[&quot;displacement&quot;] / 100
+y = auto[&quot;mpg&quot;].to_numpy(); n = len(y)
+
+def sse(names):
+    X = np.column_stack([np.ones(n)] + [auto[v] for v in names])
+    e = y - X @ np.linalg.lstsq(X, y, rcond=None)[0]
+    return e @ e
+
+names = [&quot;w&quot;, &quot;model_year&quot;, &quot;hp&quot;]; p = len(names); m = n - p - 1
+SST, SSE = sse([]), sse(names); SSR = SST - SSE; MSE = SSE / m
+F = SSR / p / MSE
+print(pd.DataFrame({&quot;df&quot;: [p, m, n - 1], &quot;SS&quot;: [SSR, SSE, SST], &quot;MS&quot;: [SSR / p, MSE, np.nan]},
+                   index=[&quot;regression&quot;, &quot;error&quot;, &quot;total&quot;]).round(3).to_string())
+print(f&quot;F = {F:.2f}, R2 = {SSR / SST:.4f}, F from R2 = {(SSR / SST / p) / ((1 - SSR / SST) / m):.2f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>             df         SS        MS
+regression    3  19253.343  6417.781
+error       388   4565.651    11.767
+total       391  23818.993       NaN
+F = 545.40, R2 = 0.8083, F from R2 = 545.40</code></pre>
+</details>
+</div>
+<h3 data-number="5.2" id="the-same-model-in-two-orders"><span class="header-section-number">5.2</span> The same model in two orders</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Predictor</th>
+<th>Sequential: weight, year, hp</th>
+<th>Sequential: hp, year, weight</th>
+<th>Partial</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Weight</td>
+<td>16,497.76</td>
+<td>2925.49</td>
+<td>2925.49</td>
+</tr>
+<tr class="even">
+<td>Model year</td>
+<td>2752.28</td>
+<td>1894.77</td>
+<td>2428.19</td>
+</tr>
+<tr class="odd">
+<td>Horsepower</td>
+<td>3.30</td>
+<td>14,433.08</td>
+<td>3.30</td>
+</tr>
+<tr class="even">
+<td>Sum</td>
+<td>19,253.34</td>
+<td>19,253.34</td>
+<td>5356.99</td>
+</tr>
+</tbody>
+</table></div>
+<p>Horsepower entered first explains 14,433, because on its own it stands in for weight. Entered last, it explains 3.3. Its partial <span class="math inline">\(F\)</span> is <span class="math inline">\(3.30/11.767 = 0.28\)</span>, the square of <span class="math inline">\(t = -0.53\)</span> from Lesson 2.6, with the same <span class="math inline">\(p\)</span>-value, 0.597. The partial sums of squares add up to only 5357, about 28% of SSR. The rest of the explained variation is shared, and no line of the partial table shows it.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code># Uses auto and fit from Section 5.1 (run that code first).
+anova(fit)                                        # sequential: weight, year, horsepower
+anova(lm(mpg ~ hp + model_year + w, data = auto)) # sequential: horsepower, year, weight
+drop1(fit, test = &quot;F&quot;)                            # partial: each term given the others</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code># Uses sse, stats, pd, MSE, SSR and m from Section 5.1 (run that code first).
+def sequential(order):
+    steps = [sse(order[:j]) for j in range(len(order) + 1)]
+    return pd.Series(-np.diff(steps), index=order)
+
+partial = pd.Series({v: sse([u for u in names if u != v]) - SSE for v in names})
+table = pd.DataFrame({&quot;weight first&quot;: sequential([&quot;w&quot;, &quot;model_year&quot;, &quot;hp&quot;]),
+                      &quot;horsepower first&quot;: sequential([&quot;hp&quot;, &quot;model_year&quot;, &quot;w&quot;]),
+                      &quot;partial&quot;: partial}).loc[names]
+print(table.round(2).to_string())
+print(&quot;column sums:&quot;, table.sum().round(2).to_dict(), &quot; SSR =&quot;, round(SSR, 2))
+print(&quot;partial F:&quot;, (partial / MSE).round(2).to_dict())
+print(&quot;partial p:&quot;, {v: float(f&quot;{stats.f.sf(f, 1, m):.2g}&quot;) for v, f in (partial / MSE).items()})
+
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(figsize=(6.8, 2.9))
+label = {&quot;w&quot;: &quot;weight&quot;, &quot;model_year&quot;: &quot;model year&quot;, &quot;hp&quot;: &quot;horsepower&quot;}
+colour = {&quot;w&quot;: &quot;#1d4ed8&quot;, &quot;model_year&quot;: &quot;#0d9488&quot;, &quot;hp&quot;: &quot;#c2410c&quot;}
+hatch = {&quot;w&quot;: &quot;&quot;, &quot;model_year&quot;: &quot;//&quot;, &quot;hp&quot;: &quot;..&quot;}
+for row, order in enumerate(([&quot;w&quot;, &quot;model_year&quot;, &quot;hp&quot;], [&quot;hp&quot;, &quot;model_year&quot;, &quot;w&quot;])):
+    left = 0
+    for v, ss in sequential(order).items():
+        ax.barh(1 - row, ss, left=left, color=colour[v], hatch=hatch[v], edgecolor=&quot;white&quot;,
+                label=label[v] if row == 0 else None)
+        left += ss
+ax.set_yticks([1, 0], [&quot;weight,\nyear, hp&quot;, &quot;hp, year,\nweight&quot;])
+ax.set_xlabel(&quot;sequential sum of squares (total = SSR)&quot;)
+ax.legend(frameon=False, ncol=3, loc=&quot;upper center&quot;, bbox_to_anchor=(0.5, 1.2))
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>            weight first  horsepower first  partial
+w               16497.76           2925.49  2925.49
+model_year       2752.28           1894.77  2428.19
+hp                  3.30          14433.08     3.30
+column sums: {&#x27;weight first&#x27;: 19253.34, &#x27;horsepower first&#x27;: 19253.34, &#x27;partial&#x27;: 5356.99}  SSR = 19253.34
+partial F: {&#x27;w&#x27;: 248.62, &#x27;model_year&#x27;: 206.35, &#x27;hp&#x27;: 0.28}
+partial p: {&#x27;w&#x27;: 1.2e-43, &#x27;model_year&#x27;: 8e-38, &#x27;hp&#x27;: 0.6}</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-2-8-fig1.png" alt="Sequential sums of squares of the same model in two orders. Both bars have length SSR = 19,253. Weight gets most of it when it enters first, and horsepower gets most of it when it enters first." loading="lazy" width="900">
+<figcaption>
+Sequential sums of squares of the same model in two orders. Both bars have length SSR = 19,253. Weight gets most of it when it enters first, and horsepower gets most of it when it enters first.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.3" id="an-unbalanced-two-factor-example"><span class="header-section-number">5.3</span> An unbalanced two-factor example</h3>
+<p>Twelve invented observations in a 2 × 2 layout with unequal cell sizes. Cell means, with cell sizes in parentheses:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th><span class="math inline">\(b_1\)</span></th>
+<th><span class="math inline">\(b_2\)</span></th>
+<th>Weighted mean</th>
+<th>Unweighted mean</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(a_1\)</span></td>
+<td>12 (4)</td>
+<td>20 (1)</td>
+<td>13.60</td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(a_2\)</span></td>
+<td>14 (2)</td>
+<td>18 (5)</td>
+<td>16.86</td>
+<td>16</td>
+</tr>
+</tbody>
+</table></div>
+<p>The line for <span class="math inline">\(A\)</span> now depends strongly on the type (MSE = 1.5 on 8 df):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Test of <span class="math inline">\(A\)</span></th>
+<th>SS</th>
+<th><span class="math inline">\(F\)</span></th>
+<th><span class="math inline">\(p\)</span>-value</th>
+<th>What is compared</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Type I, <span class="math inline">\(A\)</span> first</td>
+<td>30.943</td>
+<td>20.63</td>
+<td>0.0019</td>
+<td>weighted means 13.60 and 16.86</td>
+</tr>
+<tr class="even">
+<td>Type I, <span class="math inline">\(B\)</span> first</td>
+<td>0.462</td>
+<td>0.31</td>
+<td>0.594</td>
+<td>levels of <span class="math inline">\(A\)</span> after adjusting for <span class="math inline">\(B\)</span></td>
+</tr>
+<tr class="odd">
+<td>Type II</td>
+<td>0.462</td>
+<td>0.31</td>
+<td>0.594</td>
+<td>the same as the previous line</td>
+</tr>
+<tr class="even">
+<td>Type III, sum-to-zero coding</td>
+<td>0.000</td>
+<td>0.00</td>
+<td>1.000</td>
+<td>unweighted means 16 and 16</td>
+</tr>
+<tr class="odd">
+<td>The same command with 0/1 coding</td>
+<td>5.333</td>
+<td>3.56</td>
+<td>0.096</td>
+<td>12 and 14: only the cells with <span class="math inline">\(b_1\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The first line is highly significant only because <span class="math inline">\(a_2\)</span> was observed mostly with <span class="math inline">\(b_2\)</span>, and <span class="math inline">\(b_2\)</span> has higher values. The Type III test compares 16 with 16. The last line is a frequent mistake: a “Type III” table computed with the default coding of R or Python tests something else. The interaction has <span class="math inline">\(\mathrm{SS} = 8.205\)</span>, <span class="math inline">\(F = 5.47\)</span>, <span class="math inline">\(p = 0.048\)</span> in every table. The effect of <span class="math inline">\(A\)</span> is <span class="math inline">\(+2\)</span> at <span class="math inline">\(b_1\)</span> and <span class="math inline">\(-2\)</span> at <span class="math inline">\(b_2\)</span>, so a single main effect of <span class="math inline">\(A\)</span> would hide the pattern whichever type is chosen.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code># Self-contained: twelve observations in an unbalanced 2 x 2 layout.
+d &lt;- data.frame(A = factor(rep(c(&quot;a1&quot;, &quot;a1&quot;, &quot;a2&quot;, &quot;a2&quot;), c(4, 1, 2, 5))),
+                B = factor(rep(c(&quot;b1&quot;, &quot;b2&quot;, &quot;b1&quot;, &quot;b2&quot;), c(4, 1, 2, 5))),
+                y = c(10, 12, 14, 12,  20,  13, 15,  17, 19, 18, 18, 18))
+with(d, tapply(y, list(A, B), mean)); with(d, table(A, B))
+anova(lm(y ~ A * B, data = d))                                  # Type I, A first
+anova(lm(y ~ B * A, data = d))                                  # Type I, B first
+library(car)
+Anova(lm(y ~ A * B, data = d), type = 2)                        # Type II
+sum0 &lt;- list(A = &quot;contr.sum&quot;, B = &quot;contr.sum&quot;)
+Anova(lm(y ~ A * B, data = d, contrasts = sum0), type = 3)      # Type III, sum-to-zero coding
+Anova(lm(y ~ A * B, data = d), type = 3)                        # treatment coding: other hypotheses</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code># Self-contained: twelve observations in an unbalanced 2 x 2 layout.
+import pandas as pd
+import statsmodels.formula.api as smf
+from statsmodels.stats.anova import anova_lm
+
+d = pd.DataFrame({&quot;A&quot;: [&quot;a1&quot;] * 5 + [&quot;a2&quot;] * 7,
+                  &quot;B&quot;: [&quot;b1&quot;] * 4 + [&quot;b2&quot;] + [&quot;b1&quot;] * 2 + [&quot;b2&quot;] * 5,
+                  &quot;y&quot;: [10, 12, 14, 12, 20, 13, 15, 17, 19, 18, 18, 18]})
+print(d.groupby([&quot;A&quot;, &quot;B&quot;])[&quot;y&quot;].agg([&quot;size&quot;, &quot;mean&quot;]).to_string())
+AB, BA = smf.ols(&quot;y ~ A * B&quot;, d).fit(), smf.ols(&quot;y ~ B * A&quot;, d).fit()
+zero = smf.ols(&quot;y ~ C(A, Sum) * C(B, Sum)&quot;, d).fit()
+tables = {&quot;Type I, A first&quot;: anova_lm(AB), &quot;Type I, B first&quot;: anova_lm(BA),
+          &quot;Type II&quot;: anova_lm(AB, typ=2), &quot;Type III, sum-to-zero&quot;: anova_lm(zero, typ=3),
+          &quot;typ=3, treatment coding&quot;: anova_lm(AB, typ=3)}
+for name, t in tables.items():
+    t = t.rename(index={&quot;C(A, Sum)&quot;: &quot;A&quot;, &quot;C(B, Sum)&quot;: &quot;B&quot;, &quot;C(A, Sum):C(B, Sum)&quot;: &quot;A:B&quot;, &quot;B:A&quot;: &quot;A:B&quot;})
+    print(f&quot;{name:24s}&quot;, &quot;  &quot;.join(f&quot;{k}: SS {t.loc[k, &#x27;sum_sq&#x27;]:6.3f}, p {t.loc[k, &#x27;PR(&gt;F)&#x27;]:.4f}&quot; for k in (&quot;A&quot;, &quot;B&quot;, &quot;A:B&quot;)))</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>       size  mean
+A  B             
+a1 b1     4  12.0
+   b2     1  20.0
+a2 b1     2  14.0
+   b2     5  18.0
+Type I, A first          A: SS 30.943, p 0.0019  B: SS 65.852, p 0.0002  A:B: SS  8.205, p 0.0475
+Type I, B first          A: SS  0.462, p 0.5943  B: SS 96.333, p 0.0000  A:B: SS  8.205, p 0.0475
+Type II                  A: SS  0.462, p 0.5943  B: SS 65.852, p 0.0002  A:B: SS  8.205, p 0.0475
+Type III, sum-to-zero    A: SS  0.000, p 1.0000  B: SS 73.846, p 0.0001  A:B: SS  8.205, p 0.0475
+typ=3, treatment coding  A: SS  5.333, p 0.0961  B: SS 51.200, p 0.0004  A:B: SS  8.205, p 0.0475</code></pre>
+</details>
+</div>
+<h3 data-number="5.4" id="simulation-the-price-of-the-wrong-order"><span class="header-section-number">5.4</span> Simulation: the price of the wrong order</h3>
+<p>Take cells of size 16, 4, 8 and 20. Only <span class="math inline">\(B\)</span> has an effect (one standard deviation), and there is no interaction. Simulate 10,000 data sets and test <span class="math inline">\(A\)</span> in the main-effects model at the 5% level (Python, seed 2026).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Test of <span class="math inline">\(A\)</span></th>
+<th>Declared significant</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Entered first: <span class="math inline">\(\mathrm{SS}(A)\)</span></td>
+<td>0.408</td>
+</tr>
+<tr class="even">
+<td>After <span class="math inline">\(B\)</span>: <span class="math inline">\(\mathrm{SS}(A \mid B)\)</span></td>
+<td>0.049</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>When <span class="math inline">\(A\)</span> enters first, it receives credit for the effect of <span class="math inline">\(B\)</span>. The sequential test is not wrong: the average response does differ between the two groups of <span class="math inline">\(A\)</span> in this design. It is the wrong test for the question “does <span class="math inline">\(A\)</span> matter, given <span class="math inline">\(B\)</span>?”.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code># Self-contained: only B has an effect; how often is A declared significant?
+size &lt;- c(16, 4, 8, 20); A &lt;- rep(c(0, 0, 1, 1), size); B &lt;- rep(c(0, 1, 0, 1), size)
+n &lt;- length(A); R &lt;- 10000; crit &lt;- qf(0.95, 1, n - 3)
+sse &lt;- function(X, Y) colSums(qr.resid(qr(X), Y)^2)
+set.seed(2026)
+Y &lt;- 1.0 * B + matrix(rnorm(n * R), n, R)
+full &lt;- sse(cbind(1, A, B), Y); mse &lt;- full / (n - 3)
+first &lt;- (sse(matrix(1, n), Y) - sse(cbind(1, A), Y)) / mse      # SS(A)
+last  &lt;- (sse(cbind(1, B), Y) - full) / mse                      # SS(A | B)
+c(A_first = mean(first &gt; crit), A_after_B = mean(last &gt; crit))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code># Self-contained: only B has an effect; how often is A declared significant?
+import numpy as np
+from scipy import stats
+
+size = [16, 4, 8, 20]
+A, B = np.repeat([0, 0, 1, 1], size), np.repeat([0, 1, 0, 1], size)
+n, R = len(A), 10_000; crit = stats.f.ppf(0.95, 1, n - 3); one = np.ones(n)
+def sse(X, Y):
+    Q = np.linalg.qr(np.column_stack(X))[0]
+    return (Y**2).sum(axis=1) - ((Y @ Q)**2).sum(axis=1)
+rng = np.random.default_rng(2026)
+Y = 1.0 * B + rng.standard_normal((R, n))
+full = sse([one, A, B], Y); mse = full / (n - 3)
+first = (sse([one], Y) - sse([one, A], Y)) / mse                # SS(A)
+last = (sse([one, B], Y) - full) / mse                          # SS(A | B)
+print(f&quot;A declared significant: entered first {np.mean(first &gt; crit):.3f}, after B {np.mean(last &gt; crit):.3f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>A declared significant: entered first 0.408, after B 0.049</code></pre>
+</details>
+</div>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> Common misconceptions</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>Misconceptions</strong>
+</p>
+<ol type="1">
+<li><strong>“The ANOVA table of a model is unique.”</strong> — The SSE and SSR are. The lines for the single terms depend on the type and, for Type I, on the order.</li>
+<li><strong>“A large sum of squares for a predictor shows its importance.”</strong> — Horsepower had 14,433 or 3.3 in the same model.</li>
+<li><strong>“The partial sums of squares divide up the explained variation.”</strong> — They do not add up to SSR unless the predictors are orthogonal.</li>
+<li><strong>“Type III is the correct one because it is the default in SPSS.”</strong> — A default is not an argument. The types test different hypotheses.</li>
+<li><strong>“I asked for Type III, so I have the usual Type III tests.”</strong> — In R and Python, only with sum-to-zero coding.</li>
+</ol>
+</div>
+
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> Key takeaways</h2>
+<ul>
+<li><span class="math inline">\(\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}\)</span>, and the overall test compares the model with an intercept-only model.</li>
+<li>Every line of an ANOVA table is a comparison of two nested models.</li>
+<li>Sequential sums of squares add up to SSR and depend on the order. Partial sums of squares do not depend on the order and usually do not add up to SSR.</li>
+<li>For numerical predictors without interactions, Type II = Type III = the squared <span class="math inline">\(t\)</span>-statistics times <span class="math inline">\(\hat\sigma^2\)</span>.</li>
+<li>With unbalanced factors and an interaction, Types I, II and III test different hypotheses. Report which one you used.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> Exercises</h2>
+<h3 data-number="8.1" id="a.-conceptual"><span class="header-section-number">8.1</span> A. Conceptual</h3>
+<p><strong>A.1</strong> (★). In the output of <code>anova(lm(y ~ x1 + x2))</code> the line for <span class="math inline">\(x_1\)</span> has <span class="math inline">\(p = 0.001\)</span>, but the <span class="math inline">\(t\)</span>-test of <span class="math inline">\(x_1\)</span> in <code>summary()</code> has <span class="math inline">\(p = 0.40\)</span>. Explain.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The line for <span class="math inline">\(x_1\)</span> is <span class="math inline">\(\mathrm{SS}(x_1)\)</span>: <span class="math inline">\(x_1\)</span> entered first, so it is not adjusted for <span class="math inline">\(x_2\)</span>. The <span class="math inline">\(t\)</span>-test corresponds to <span class="math inline">\(\mathrm{SS}(x_1 \mid x_2)\)</span>. Here <span class="math inline">\(x_1\)</span> is related to <span class="math inline">\(y\)</span>, but adds little once <span class="math inline">\(x_2\)</span> is known. For the last term, <span class="math inline">\(x_2\)</span>, the two <span class="math inline">\(p\)</span>-values are equal.</p>
+</details>
+<p><strong>A.2</strong> (★★). A colleague gets <span class="math inline">\(p = 0.03\)</span> for a main effect in SPSS and <span class="math inline">\(p = 0.20\)</span> in R with <code>anova()</code>, for the same unbalanced two-factor data. Name two possible reasons.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>SPSS prints Type III by default, <code>anova()</code> prints Type I. The Type I line also depends on the order of the factors in the formula, so changing the order may change the value again. A further possibility is a factor stored as a number, which would be fitted as a single slope. The degrees of freedom show this.</p>
+</details>
+<h3 data-number="8.2" id="b.-mathematical"><span class="header-section-number">8.2</span> B. Mathematical</h3>
+<p><strong>B.1</strong> (★★). Let <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> be centred with <span class="math inline">\(\mathbf{x}_1^\top\mathbf{x}_2 = 0\)</span>. Show that <span class="math inline">\(\mathrm{SS}(x_1) = \mathrm{SS}(x_1 \mid x_2)\)</span>.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>With centred orthogonal predictors, <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> is diagonal, so <span class="math inline">\(\hat\beta_1 = \mathbf{x}_1^\top\mathbf{y}/\mathbf{x}_1^\top\mathbf{x}_1\)</span> in both models, and <span class="math inline">\(c_{11} = 1/\mathbf{x}_1^\top\mathbf{x}_1\)</span> in both. Hence <span class="math inline">\(\hat\beta_1^2/c_{11}\)</span> is the same in both, and it is the sum of squares of <span class="math inline">\(x_1\)</span> when <span class="math inline">\(x_1\)</span> enters last in the respective model.</p>
+</details>
+<p><strong>B.2</strong> (★★★). Give two centred predictors and a response for which the partial sums of squares add up to more than SSR.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Let <span class="math inline">\(\mathbf{x}_1 = (1, -1, 1, -1)^\top\)</span>, <span class="math inline">\(\mathbf{x}_2 = (2, -1, 0, -1)^\top\)</span> and <span class="math inline">\(\mathbf{y} = \mathbf{x}_2 - \mathbf{x}_1 = (1, 0, -1, 0)^\top\)</span>. Both are centred, <span class="math inline">\(\mathbf{x}_1^\top\mathbf{x}_1 = 4\)</span>, <span class="math inline">\(\mathbf{x}_2^\top\mathbf{x}_2 = 6\)</span>, <span class="math inline">\(\mathbf{x}_1^\top\mathbf{x}_2 = 4\)</span>. The fit is perfect: <span class="math inline">\(\mathrm{SSR} = \mathrm{SST} = 2\)</span>. Here <span class="math inline">\(\mathbf{x}_1^\top\mathbf{y} = 0\)</span>, so <span class="math inline">\(\mathrm{SS}(x_1) = 0\)</span> and <span class="math inline">\(\mathrm{SS}(x_2 \mid x_1) = 2\)</span>. Also <span class="math inline">\(\mathbf{x}_2^\top\mathbf{y} = 2\)</span>, so <span class="math inline">\(\mathrm{SS}(x_2) = 4/6 = 0.667\)</span> and <span class="math inline">\(\mathrm{SS}(x_1 \mid x_2) = 1.333\)</span>. The partial sums of squares add up to <span class="math inline">\(3.333 &gt; 2\)</span>. The predictor <span class="math inline">\(x_1\)</span> is unrelated to <span class="math inline">\(y\)</span> alone, but useful together with <span class="math inline">\(x_2\)</span>.</p>
+</details>
+<h3 data-number="8.3" id="c.-applied"><span class="header-section-number">8.3</span> C. Applied</h3>
+<p><strong>C.1</strong> (★★). From the table in Section 5.2, compute the test of “model year and horsepower add nothing to weight” without fitting another model.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>In the first order, weight enters first, so <span class="math display">\[\mathrm{SS}(\text{year, hp} \mid \text{weight}) = 2752.28 + 3.30 = 2755.58\]</span> with 2 degrees of freedom. Then <span class="math display">\[F = \frac{2755.58/2}{11.767} = 117.09\]</span> on 2 and 388 degrees of freedom, and <span class="math inline">\(p &lt; 10^{-39}\)</span>. Sequential sums of squares can be added for terms that follow one another. Partial ones cannot.</p>
+</details>
+<p><strong>C.2</strong> (★★). In the 2 × 2 example, replace the cell sizes by two observations per cell with the same cell means. What are the sums of squares for <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> and <span class="math inline">\(AB\)</span> of each type?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The design is balanced, so all types agree. The marginal means of <span class="math inline">\(A\)</span> are 16 and 16, so <span class="math inline">\(\mathrm{SS}(A) = 0\)</span>. The marginal means of <span class="math inline">\(B\)</span> are 13 and 19, so <span class="math inline">\(\mathrm{SS}(B) = 8\cdot3^2 = 72\)</span>. The interaction residuals of the cell means are <span class="math inline">\(\pm1\)</span>, so <span class="math inline">\(\mathrm{SS}(AB) = 8\cdot1^2 = 8\)</span>.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> References</h2>
+<ul>
+<li>Seber, G. A. F., &amp; Lee, A. J. (2003). <em>Linear Regression Analysis</em> (2nd ed.). Wiley. — Chapter 4, Hypothesis Testing, and Chapter 8, Analysis of Variance and Covariance.</li>
+<li>Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 7, Multiple Regression II (extra sums of squares).</li>
+<li>Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 3, Multiple Linear Regression.</li>
+<li>Langsrud, Ø. (2003). ANOVA for unbalanced data: Use Type II instead of Type III sums of squares. <em>Statistics and Computing</em>, 13(2), 163–167.</li>
+<li>Software documentation: SAS/STAT User’s Guide, The GLM Procedure; IBM SPSS Statistics, GLM Univariate; R package <em>car</em>, <code>Anova</code>; statsmodels, <code>anova_lm</code>.</li>
+<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5859H</li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/courses/regression/module-2/hypothesis-tests-model-comparison/">← Lesson 2.7: Hypothesis Tests and Model Comparison</a>
+      <a class="btn" href="/courses/regression/module-2/">Module 2 lessons →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+</style>

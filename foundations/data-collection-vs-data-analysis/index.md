@@ -5,6 +5,8 @@ description: Understanding why data collection comes before analysis, why analys
 permalink: /foundations/data-collection-vs-data-analysis/
 section: foundations
 lesson_order: 20
+learning_resource: true
+translation_pair: fnd-collection-vs-analysis
 ---
 
 <meta name="esa-section" content="foundations">
@@ -19,9 +21,7 @@ lesson_order: 20
   <div class="hero-card">
     <h1>Data Collection vs Data Analysis</h1>
 
-    <div style="background:#fff3cd; border:1px solid #ffeeba; padding:12px 14px; margin:14px 0; border-radius:8px;">
-      <strong>🚧 Under Construction</strong> — This lesson is being expanded with more examples and small visuals.
-    </div>
+    <p><a href="/ar/foundations/data-collection-vs-data-analysis/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Data analysis is powerful, but it cannot create information that was never collected.
@@ -140,7 +140,7 @@ lesson_order: 20
     </p>
 
     <p>
-      If key groups are missing from the data, no formula can reconstruct them.
+      If a key group was never observed, no formula can reconstruct it without outside information or strong assumptions.
       If measurements were poorly defined, no model can reinterpret them correctly.
     </p>
 
@@ -178,6 +178,19 @@ lesson_order: 20
       A device that always reads 2 units too high produces a biased dataset.
       Increasing sample size does not fix the bias because the measurement process is wrong.
     </p>
+
+    <h3>Case 5: A real instrument that erred more in one group</h3>
+    <p>
+      Pulse oximeters estimate the oxygen level in the blood through the skin.
+      A 2020 study in one US hospital compared them with laboratory blood tests.
+      Among readings that looked acceptable (92% to 96%), the laboratory value was in fact below 88%
+      in 88 of 749 measurements from Black patients (11.7%)
+      and in 99 of 2,778 measurements from White patients (3.6%).
+    </p>
+    <p>
+      An analyst who sees only the oximeter readings cannot discover this.
+      It became visible because a second, more accurate measurement was collected.
+    </p>
   </div>
 </section>
 
@@ -214,6 +227,74 @@ lesson_order: 20
     </p>
   </div>
 </section>
+
+<section class="section">
+  <div class="content-narrow">
+    <h2>A small picture: more data, same bias</h2>
+
+    <p>An instrument reads 2 units too high. The true value is 70, and single readings vary with a standard deviation of 10.</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Standard error and total error for three sample sizes when the bias is 2">
+      <table style="display:table;min-width:0;white-space:normal">
+        <caption>Error of the average reading</caption>
+        <thead><tr><th scope="col">Readings</th><th scope="col">Standard error</th><th scope="col">Bias</th><th scope="col">Total error</th></tr></thead>
+        <tbody>
+          <tr><td>25</td><td>2.00</td><td>2.00</td><td>2.83</td></tr>
+          <tr><td>100</td><td>1.00</td><td>2.00</td><td>2.24</td></tr>
+          <tr><td>2,500</td><td>0.20</td><td>2.00</td><td>2.01</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The total error is √(bias² + standard error²). It cannot fall below the bias.</p>
+
+    <figure style="margin:0;max-width:520px">
+      <svg viewBox="0 0 360 170" role="img" aria-label="95% intervals around 72 for three sample sizes. The interval gets narrower, but the true value 70 is outside it for 100 and 2,500 readings." style="width:100%;height:auto" direction="ltr">
+        <line x1="104" y1="12" x2="104" y2="132" stroke="#15803d" stroke-width="2"/>
+        <line x1="172" y1="12" x2="172" y2="132" stroke="#c2410c" stroke-width="2" stroke-dasharray="5 4"/>
+        <g stroke="currentColor" stroke-width="3"><line x1="38.7" y1="35" x2="305.3" y2="35"/><line x1="105.4" y1="72" x2="238.6" y2="72"/><line x1="158.7" y1="109" x2="185.3" y2="109"/></g>
+        <g fill="currentColor"><circle cx="172" cy="35" r="4.5"/><circle cx="172" cy="72" r="4.5"/><circle cx="172" cy="109" r="4.5"/></g>
+        <g fill="currentColor" font-size="12"><text x="312" y="39">25</text><text x="312" y="76">100</text><text x="312" y="113">2,500</text>
+        <text x="104" y="150" text-anchor="middle">70</text><text x="172" y="150" text-anchor="middle">72</text></g>
+      </svg>
+      <figcaption>Average reading with its 95% interval for 25, 100 and 2,500 readings. Solid green line: true value 70. Dashed orange line: the value 72 that the instrument gives on average.</figcaption>
+    </figure>
+
+    <p>With 2,500 readings the interval is narrow and wrong. A reader who sees only the interval has no way to notice.</p>
+  </div>
+</section>
+
+
+
+<section class="section">
+  <div class="content-narrow">
+    <h2>When analysis can help</h2>
+
+    <p>Some collection problems can be reduced later, but only with extra information:</p>
+
+    <ul class="bullets">
+      <li><strong>Unequal group shares:</strong> if every group was observed and the population shares are known, the groups can be weighted. This assumes that the people observed in each group represent their group.</li>
+      <li><strong>A biased instrument:</strong> if some units were also measured with an accurate method, the readings can be calibrated.</li>
+      <li><strong>Missing answers:</strong> methods for missing data can help if their assumptions about why answers are missing are reasonable.</li>
+    </ul>
+
+    <p>In each case the repair comes from information that somebody collected, not from the computation itself.</p>
+  </div>
+</section>
+
+
+
+<section class="section">
+  <div class="content-narrow">
+    <h2>References</h2>
+
+    <ul class="bullets">
+      <li>Sjoding, M. W., Dickson, R. P., Iwashyna, T. J., Gay, S. E., &amp; Valley, T. S. (2020). Racial bias in pulse oximetry measurement. <em>New England Journal of Medicine</em>, 383(25), 2477–2478.</li>
+    </ul>
+  </div>
+</section>
+
+
 
 <section class="section section-soft">
   <div class="content-narrow">

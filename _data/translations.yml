@@ -632,6 +632,24 @@
 - id: fnd-random-vs-systematic-error
   en: /foundations/random-error-vs-systematic-error/
   ar: /ar/foundations/random-error-vs-systematic-error/
+- id: fnd-scale-operations
+  en: /foundations/what-you-can-and-cannot-do-with-each-scale/
+  ar: /ar/foundations/what-you-can-and-cannot-do-with-each-scale/
+- id: fnd-collection-vs-analysis
+  en: /foundations/data-collection-vs-data-analysis/
+  ar: /ar/foundations/data-collection-vs-data-analysis/
+- id: fnd-ethics-data-collection
+  en: /foundations/ethical-considerations-in-data-collection/
+  ar: /ar/foundations/ethical-considerations-in-data-collection/
+- id: fnd-common-misconceptions
+  en: /foundations/common-statistical-misconceptions/
+  ar: /ar/foundations/common-statistical-misconceptions/
+- id: fnd-statistical-literacy
+  en: /foundations/why-statistical-literacy-matters/
+  ar: /ar/foundations/why-statistical-literacy-matters/
+- id: fnd-next-descriptive
+  en: /foundations/what-comes-next-descriptive-statistics/
+  ar: /ar/foundations/what-comes-next-descriptive-statistics/
 - id: sampling-distributions-hub
   en: /probability/sampling-distributions/
   ar: /ar/probability/sampling-distributions/

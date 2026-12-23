@@ -73,16 +73,18 @@ paths_styles: true
       <a class="card-foot" href="/courses/regression/module-2/inference-coefficients/">Open lesson →</a>
     </div>
 
-    <div class="card card-muted">
+    <div class="card">
       <h3>2.7 Hypothesis Tests and Model Comparison</h3>
       <p>The general linear hypothesis, nested models, partial F-tests and adjusted R².</p>
-      <p class="muted-mini">Status: In preparation</p>
+      <p class="muted-mini">Status: Available</p>
+      <a class="card-foot" href="/courses/regression/module-2/hypothesis-tests-model-comparison/">Open lesson →</a>
     </div>
 
-    <div class="card card-muted">
+    <div class="card">
       <h3>2.8 The ANOVA Table and Sums of Squares</h3>
       <p>The overall F-test, sequential and partial sums of squares, and software defaults.</p>
-      <p class="muted-mini">Status: In preparation</p>
+      <p class="muted-mini">Status: Available</p>
+      <a class="card-foot" href="/courses/regression/module-2/anova-sums-of-squares/">Open lesson →</a>
     </div>
 
     <div class="card card-muted">

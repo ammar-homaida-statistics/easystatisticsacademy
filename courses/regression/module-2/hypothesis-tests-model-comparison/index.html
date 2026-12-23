@@ -1,0 +1,643 @@
+---
+layout: default
+title: "Hypothesis Tests and Model Comparison — Regression Course, Lesson 2.7"
+description: "University-level lesson on testing in multiple regression: the general linear hypothesis, nested models, the partial F-test, adjusted R² and power, with R, Python and a lab."
+permalink: /courses/regression/module-2/hypothesis-tests-model-comparison/
+sidebar: false
+math: true
+learning_resource: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Course</span>
+      <span class="badge">Regression Analysis</span>
+      <span class="badge">Module 2 · Multiple Regression</span>
+      <span class="badge">Lesson 2.7</span>
+    </div>
+    <h1>Lesson 2.7 — Hypothesis Tests and Model Comparison</h1>
+    {% include lab-noscript.html %}
+    <p class="lead">One test for several coefficients at once: how a restriction changes the fit, when a group of predictors can be dropped, and what adjusted R² does and does not say.</p>
+    <p class="muted-mini">Level: Intermediate · Study time: 50 min + exercises · Prerequisites: Lessons 2.4 and 2.6 · Data: Auto MPG (UCI, CC BY 4.0) and simulation</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/courses/regression/module-2/">Module 2 lessons</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-2-7.py">Python script</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-2-7.R">R script</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol><li><a href="#learning-objectives">Learning objectives</a></li><li><a href="#motivation">Motivation</a></li><li><a href="#notation-for-this-lesson">Notation for this lesson</a></li><li><a href="#theory">Theory</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#common-misconceptions">Common misconceptions</a></li><li><a href="#key-takeaways">Key takeaways</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#references">References</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> Learning objectives</h2>
+<p>By the end of this lesson you will be able to:</p>
+<ol type="1">
+<li>write a hypothesis about several coefficients as <span class="math inline">\(H_0\colon \mathbf{L}\boldsymbol\beta = \boldsymbol\theta_0\)</span> and test it with an <span class="math inline">\(F\)</span>-statistic;</li>
+<li>show that this statistic compares the residual sums of squares of a restricted and a full model;</li>
+<li>carry out and interpret the partial <span class="math inline">\(F\)</span>-test for nested models, and recover the <span class="math inline">\(t\)</span>-test and the overall <span class="math inline">\(F\)</span>-test as special cases;</li>
+<li>explain what adjusted <span class="math inline">\(R^2\)</span> measures, and why it rises exactly when <span class="math inline">\(F &gt; 1\)</span>;</li>
+<li>recognise comparisons for which the <span class="math inline">\(F\)</span>-test is not valid: different observations, non-nested models, and hypotheses chosen from the same data.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> Motivation</h2>
+<p><a href="/courses/regression/module-2/inference-coefficients/">Lesson 2.6</a> found that, given weight and model year, horsepower adds little to the prediction of fuel economy. Displacement and acceleration are also in the data. Do the three variables <strong>together</strong> add anything? Three separate <span class="math inline">\(t\)</span>-tests do not answer this. Each asks about one variable given all the others, so three correlated predictors can hide behind one another: all three <span class="math inline">\(t\)</span>-tests can be non-significant although the group matters. We need one test for the whole group.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> Notation for this lesson</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(m = n - p - 1\)</span></td>
+<td>residual degrees of freedom of the full model</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{C} = (\mathbf{X}^\top\mathbf{X})^{-1}\)</span></td>
+<td>so that <span class="math inline">\(\operatorname{Cov}(\hat{\boldsymbol\beta}) = \sigma^2\mathbf{C}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{L}\)</span> (<span class="math inline">\(q\times(p+1)\)</span>, rank <span class="math inline">\(q\)</span>), <span class="math inline">\(\boldsymbol\theta_0\)</span></td>
+<td>the hypothesis <span class="math inline">\(H_0\colon\mathbf{L}\boldsymbol\beta = \boldsymbol\theta_0\)</span> has <span class="math inline">\(q\)</span> independent restrictions</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{W} = \mathbf{L}\mathbf{C}\mathbf{L}^\top\)</span></td>
+<td>so that <span class="math inline">\(\operatorname{Cov}(\mathbf{L}\hat{\boldsymbol\beta}) = \sigma^2\mathbf{W}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\hat{\boldsymbol\beta}_R\)</span>, <span class="math inline">\(\mathrm{SSE}_R\)</span></td>
+<td>least squares under the restriction <span class="math inline">\(\mathbf{L}\mathbf{b} = \boldsymbol\theta_0\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\hat{\boldsymbol\beta}\)</span>, <span class="math inline">\(\mathrm{SSE}_F\)</span>, <span class="math inline">\(\hat\sigma^2 = \mathrm{SSE}_F/m\)</span></td>
+<td>unrestricted least squares (the full model)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>Assumptions used in this lesson</strong>
+</p>
+<p>The full model is <span class="math inline">\(\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\varepsilon\)</span> with A0 (full rank), A1 (correct mean function), A2–A3 (constant variance, uncorrelated errors) and A4 (normality), as in <a href="/courses/regression/module-2/inference-coefficients/">Lesson 2.6</a>. <strong>The algebra of Theorem 2.7.2 and Proposition 2.7.4 needs only A0. The exact <span class="math inline">\(F\)</span> distribution needs A0–A4.</strong> For large <span class="math inline">\(n\)</span> the test is approximately valid without A4. It is not valid in general when the variance is not constant.</p>
+</div>
+
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> Theory</h2>
+<h3 data-number="4.1" id="the-general-linear-hypothesis"><span class="header-section-number">4.1</span> The general linear hypothesis</h3>
+<p>Many questions have the form <span class="math inline">\(H_0\colon\mathbf{L}\boldsymbol\beta = \boldsymbol\theta_0\)</span> against <span class="math inline">\(H_1\colon\mathbf{L}\boldsymbol\beta \ne \boldsymbol\theta_0\)</span>. With <span class="math inline">\(\boldsymbol\beta = (\beta_0, \beta_1, \beta_2, \beta_3)^\top\)</span>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th><span class="math inline">\(\mathbf{L}\)</span></th>
+<th><span class="math inline">\(\boldsymbol\theta_0\)</span></th>
+<th><span class="math inline">\(q\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Does <span class="math inline">\(x_2\)</span> add anything?</td>
+<td><span class="math inline">\((0\ \ 0\ \ 1\ \ 0)\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Do <span class="math inline">\(x_2\)</span> and <span class="math inline">\(x_3\)</span> add anything?</td>
+<td><span class="math inline">\(\begin{pmatrix}0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;1\end{pmatrix}\)</span></td>
+<td><span class="math inline">\(\begin{pmatrix}0\\0\end{pmatrix}\)</span></td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Do <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> have the same slope?</td>
+<td><span class="math inline">\((0\ \ 1\ \ {-1}\ \ 0)\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 2.7.1 (<span class="math inline">\(F\)</span>-test of a linear hypothesis) — uses A0–A4</strong>
+</p>
+<p>Let <span class="math display">\[F = \frac{(\mathbf{L}\hat{\boldsymbol\beta} - \boldsymbol\theta_0)^\top\mathbf{W}^{-1}(\mathbf{L}\hat{\boldsymbol\beta} - \boldsymbol\theta_0)}{q\,\hat\sigma^2}.\]</span> (a) Under <span class="math inline">\(H_0\)</span>, <span class="math inline">\(F \sim F_{q,m}\)</span>, so the test that rejects when <span class="math inline">\(F &gt; F_{q,m;\,1-\alpha}\)</span> has level <span class="math inline">\(\alpha\)</span>. (b) In general <span class="math inline">\(F\)</span> has the noncentral distribution <span class="math inline">\(F_{q,m}(\lambda)\)</span> with <span class="math display">\[\lambda = \frac{(\mathbf{L}\boldsymbol\beta - \boldsymbol\theta_0)^\top\mathbf{W}^{-1}(\mathbf{L}\boldsymbol\beta - \boldsymbol\theta_0)}{\sigma^2},\]</span> and the power increases with <span class="math inline">\(\lambda\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>(a) Under <span class="math inline">\(H_0\)</span> the statistic is the pivot of Theorem 2.6.3 with <span class="math inline">\(\mathbf{L}\boldsymbol\beta = \boldsymbol\theta_0\)</span>. (b) <span class="math inline">\(\mathbf{W}^{-1/2}(\mathbf{L}\hat{\boldsymbol\beta} - \boldsymbol\theta_0)/\sigma \sim N_q(\boldsymbol\mu, \mathbf{I}_q)\)</span> with <span class="math inline">\(\boldsymbol\mu = \mathbf{W}^{-1/2}(\mathbf{L}\boldsymbol\beta - \boldsymbol\theta_0)/\sigma\)</span>. The sum of squares of its entries is, by definition, noncentral <span class="math inline">\(\chi^2_q\)</span> with noncentrality <span class="math inline">\(\boldsymbol\mu^\top\boldsymbol\mu = \lambda\)</span>. It is independent of <span class="math inline">\(\mathrm{SSE}_F/\sigma^2 \sim \chi^2_m\)</span>, as in Theorem 2.6.3. The noncentral <span class="math inline">\(F\)</span> distribution is stochastically increasing in <span class="math inline">\(\lambda\)</span>, which gives the statement about power.</p>
+</details>
+<p>The test rejects <span class="math inline">\(\boldsymbol\theta_0\)</span> exactly when <span class="math inline">\(\boldsymbol\theta_0\)</span> lies outside the joint confidence region of Lesson 2.6. It is always two-sided: <span class="math inline">\(F\)</span> measures distance from <span class="math inline">\(\boldsymbol\theta_0\)</span>, not direction.</p>
+<h3 data-number="4.2" id="the-test-as-a-comparison-of-two-models"><span class="header-section-number">4.2</span> The test as a comparison of two models</h3>
+<p>The hypothesis restricts the model. If the restriction costs little fit, the data do not contradict it. The next theorem makes this precise.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 2.7.2 (Restricted least squares) — uses A0</strong>
+</p>
+<p>Let <span class="math inline">\(\boldsymbol\delta = \mathbf{L}\hat{\boldsymbol\beta} - \boldsymbol\theta_0\)</span>. The minimiser of <span class="math inline">\(\|\mathbf{y} - \mathbf{X}\mathbf{b}\|^2\)</span> subject to <span class="math inline">\(\mathbf{L}\mathbf{b} = \boldsymbol\theta_0\)</span> is <span class="math display">\[\hat{\boldsymbol\beta}_R = \hat{\boldsymbol\beta} - \mathbf{C}\mathbf{L}^\top\mathbf{W}^{-1}\boldsymbol\delta,\]</span> and <span class="math inline">\(\mathrm{SSE}_R - \mathrm{SSE}_F = \boldsymbol\delta^\top\mathbf{W}^{-1}\boldsymbol\delta\)</span>. Hence the statistic of Theorem 2.7.1 is <span class="math display">\[F = \frac{(\mathrm{SSE}_R - \mathrm{SSE}_F)/q}{\mathrm{SSE}_F/m}.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>For any <span class="math inline">\(\mathbf{b}\)</span>, the residual vector <span class="math inline">\(\mathbf{y} - \mathbf{X}\hat{\boldsymbol\beta}\)</span> is orthogonal to the columns of <span class="math inline">\(\mathbf{X}\)</span>, so <span class="math display">\[\|\mathbf{y} - \mathbf{X}\mathbf{b}\|^2 = \mathrm{SSE}_F + \mathbf{d}^\top\mathbf{X}^\top\mathbf{X}\mathbf{d}\]</span> with <span class="math inline">\(\mathbf{d} = \hat{\boldsymbol\beta} - \mathbf{b}\)</span>. The restriction <span class="math inline">\(\mathbf{L}\mathbf{b} = \boldsymbol\theta_0\)</span> becomes <span class="math inline">\(\mathbf{L}\mathbf{d} = \boldsymbol\delta\)</span>.</p>
+<p>Let <span class="math inline">\(\mathbf{d}_0 = \mathbf{C}\mathbf{L}^\top\mathbf{W}^{-1}\boldsymbol\delta\)</span>. Then <span class="math inline">\(\mathbf{L}\mathbf{d}_0 = \mathbf{W}\mathbf{W}^{-1}\boldsymbol\delta = \boldsymbol\delta\)</span>, so <span class="math inline">\(\mathbf{d}_0\)</span> satisfies the restriction. Any other solution is <span class="math inline">\(\mathbf{d}_0 + \mathbf{u}\)</span> with <span class="math inline">\(\mathbf{L}\mathbf{u} = \mathbf{0}\)</span>. The cross term vanishes: <span class="math display">\[\mathbf{u}^\top\mathbf{X}^\top\mathbf{X}\mathbf{d}_0 = \mathbf{u}^\top\mathbf{L}^\top\mathbf{W}^{-1}\boldsymbol\delta = (\mathbf{L}\mathbf{u})^\top\mathbf{W}^{-1}\boldsymbol\delta = 0.\]</span> So the quadratic form equals <span class="math inline">\(\mathbf{d}_0^\top\mathbf{X}^\top\mathbf{X}\mathbf{d}_0 + \mathbf{u}^\top\mathbf{X}^\top\mathbf{X}\mathbf{u}\)</span>, which is smallest only at <span class="math inline">\(\mathbf{u} = \mathbf{0}\)</span>, because <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> is positive definite.</p>
+<p>The minimum is <span class="math display">\[\mathbf{d}_0^\top\mathbf{X}^\top\mathbf{X}\mathbf{d}_0 = \boldsymbol\delta^\top\mathbf{W}^{-1}\mathbf{L}\mathbf{C}\mathbf{L}^\top\mathbf{W}^{-1}\boldsymbol\delta = \boldsymbol\delta^\top\mathbf{W}^{-1}\boldsymbol\delta.\]</span></p>
+</details>
+<p>The numerator is the <strong>extra sum of squares</strong> per restriction: the increase in the residual sum of squares when the restriction is imposed. The denominator is the noise level estimated from the full model. If <span class="math inline">\(H_0\)</span> holds, both estimate <span class="math inline">\(\sigma^2\)</span> and <span class="math inline">\(F\)</span> is around 1.</p>
+<h3 data-number="4.3" id="nested-models-and-the-partial-f-test"><span class="header-section-number">4.3</span> Nested models and the partial F-test</h3>
+<p>Two models are <strong>nested</strong> if one is a special case of the other. The most common case drops <span class="math inline">\(q\)</span> predictors, which means that their coefficients are zero.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Corollary 2.7.3 (Partial F-test) — uses A0–A4</strong>
+</p>
+<p>Let the reduced model omit <span class="math inline">\(q\)</span> of the <span class="math inline">\(p\)</span> predictors and keep the intercept. Under <span class="math inline">\(H_0\)</span>: “the <span class="math inline">\(q\)</span> omitted coefficients are zero”, <span class="math display">\[F = \frac{(\mathrm{SSE}_R - \mathrm{SSE}_F)/q}{\mathrm{SSE}_F/m} = \frac{(R_F^2 - R_R^2)/q}{(1 - R_F^2)/m} \sim F_{q,m}.\]</span></p>
+<ul>
+<li>For <span class="math inline">\(q = 1\)</span>: <span class="math inline">\(F = T^2\)</span>, the square of the <span class="math inline">\(t\)</span>-statistic of the omitted predictor in the full model, with the same <span class="math inline">\(p\)</span>-value as the two-sided <span class="math inline">\(t\)</span>-test.</li>
+<li>For <span class="math inline">\(q = p\)</span>: the reduced model contains only the intercept, <span class="math inline">\(\mathrm{SSE}_R = \mathrm{SST}\)</span>, and <span class="math inline">\(F = \dfrac{R^2/p}{(1 - R^2)/m}\)</span> is the <strong>overall <span class="math inline">\(F\)</span>-test</strong> (Lesson 2.8).</li>
+</ul>
+</div>
+<p>The second form follows from <span class="math inline">\(\mathrm{SSE} = (1 - R^2)\,\mathrm{SST}\)</span>, which has the same SST in both models. It is valid only if both models have an intercept and the same response.</p>
+<h3 data-number="4.4" id="adjusted-r-squared"><span class="header-section-number">4.4</span> Adjusted R²</h3>
+<p>Adding a predictor can never increase the SSE, so <span class="math inline">\(R^2\)</span> cannot fall, even if the new predictor is pure noise. It is therefore useless for comparing models of different size. <strong>Adjusted <span class="math inline">\(R^2\)</span></strong> replaces the sums of squares by variance estimates: <span class="math display">\[R_{\mathrm{adj}}^2 = 1 - \frac{\mathrm{SSE}/m}{\mathrm{SST}/(n-1)} = 1 - (1 - R^2)\,\frac{n-1}{m}.\]</span> For a fixed response, a higher <span class="math inline">\(R_{\mathrm{adj}}^2\)</span> is the same as a smaller <span class="math inline">\(\hat\sigma\)</span>. It can be negative.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Proposition 2.7.4 — uses A0</strong>
+</p>
+<p>When <span class="math inline">\(q\)</span> predictors are added to a model with an intercept, <span class="math inline">\(R_{\mathrm{adj}}^2\)</span> increases if and only if the partial <span class="math inline">\(F\)</span>-statistic is greater than 1. For one added predictor: if and only if <span class="math inline">\(|T| &gt; 1\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p><span class="math inline">\(R_{\mathrm{adj}}^2\)</span> increases if and only if <span class="math inline">\(\mathrm{SSE}_F/m &lt; \mathrm{SSE}_R/(m+q)\)</span>. By the definition of <span class="math inline">\(F\)</span>, <span class="math inline">\(\mathrm{SSE}_R = \mathrm{SSE}_F\,(1 + qF/m)\)</span>. The condition becomes <span class="math inline">\(m + q &lt; m + qF\)</span>, that is, <span class="math inline">\(F &gt; 1\)</span>.</p>
+</details>
+<p>This shows how weak the criterion is. If the added predictors are useless, <span class="math inline">\(F &gt; 1\)</span> still happens often: for <span class="math inline">\(q = 3\)</span> and <span class="math inline">\(m = 386\)</span> with probability 0.39. A rise in adjusted <span class="math inline">\(R^2\)</span> is not evidence that the predictors matter.</p>
+<h3 data-number="4.5" id="when-the-test-does-not-apply"><span class="header-section-number">4.5</span> When the test does not apply</h3>
+<ul>
+<li><strong>Different observations.</strong> Both models must be fitted to the same rows. Software drops rows with missing values, so a model without horsepower may silently use more cars than a model with it (Exercise C.2).</li>
+<li><strong>Models that are not nested.</strong> “Weight and year” against “horsepower and displacement” is not a hypothesis of the form <span class="math inline">\(\mathbf{L}\boldsymbol\beta = \boldsymbol\theta_0\)</span> within either model. Use the criteria of Module 4, or test each model against a larger model that contains both.</li>
+<li><strong>A hypothesis suggested by the same data.</strong> If the least significant predictors are chosen first and then tested as a group, <span class="math inline">\(F\)</span> does not have the <span class="math inline">\(F_{q,m}\)</span> distribution. Fix the group in advance, or use new data. See <a href="/modeling/multiple-regression/model-building/">Model Building</a> for a simulation.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> Worked example</h2>
+<h3 data-number="5.1" id="do-three-more-predictors-help"><span class="header-section-number">5.1</span> Do three more predictors help?</h3>
+<p>The reduced model is mpg ~ weight (1000 lb) + model year. The full model adds horsepower (100 hp), displacement (100 cubic inches) and acceleration (seconds from 0 to 60 mph). We treat this group as fixed in advance: it contains the remaining engine and performance variables measured on a continuous scale.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>SSE</th>
+<th>df</th>
+<th><span class="math inline">\(R^2\)</span></th>
+<th><span class="math inline">\(R_{\mathrm{adj}}^2\)</span></th>
+<th><span class="math inline">\(\hat\sigma\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reduced</td>
+<td>4568.95</td>
+<td>389</td>
+<td>0.8082</td>
+<td>0.8072</td>
+<td>3.427</td>
+</tr>
+<tr class="even">
+<td>Full</td>
+<td>4554.99</td>
+<td>386</td>
+<td>0.8088</td>
+<td>0.8063</td>
+<td>3.435</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="math display">\[F = \frac{(4568.95 - 4554.99)/3}{4554.99/386} = \frac{4.654}{11.800} = 0.394,\qquad p = 0.757.\]</span></p>
+<p>Three additional predictors reduce the SSE by only 0.3%. The data give no evidence that they improve a model that contains weight and model year. <span class="math inline">\(R^2\)</span> rises slightly, as it must. Adjusted <span class="math inline">\(R^2\)</span> falls, because <span class="math inline">\(F &lt; 1\)</span>. This does not prove that the three coefficients are zero. It says that this sample does not distinguish them from zero.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto &lt;- transform(auto, w = weight / 1000, hp = horsepower / 100, disp = displacement / 100)
+full &lt;- lm(mpg ~ w + model_year + hp + disp + acceleration, data = auto)
+reduced &lt;- lm(mpg ~ w + model_year, data = auto)
+round(summary(full)$coefficients, 4)
+anova(reduced, full)
+c(adj_reduced = summary(reduced)$adj.r.squared, adj_full = summary(full)$adj.r.squared)
+
+# The same F from the estimates of the full model only (Theorem 2.7.1)
+L &lt;- cbind(matrix(0, 3, 3), diag(3))
+d &lt;- drop(L %*% coef(full))
+drop(d %*% solve(L %*% vcov(full) %*% t(L)) %*% d) / 3</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+auto[&quot;w&quot;], auto[&quot;hp&quot;], auto[&quot;disp&quot;] = auto[&quot;weight&quot;] / 1000, auto[&quot;horsepower&quot;] / 100, auto[&quot;displacement&quot;] / 100
+y = auto[&quot;mpg&quot;].to_numpy(); n = len(y)
+
+def fit(data, names, response=&quot;mpg&quot;):
+    X = np.column_stack([np.ones(len(data))] + [data[v] for v in names])
+    C = np.linalg.inv(X.T @ X); b = C @ X.T @ data[response].to_numpy()
+    e = data[response].to_numpy() - X @ b
+    return b, C, e @ e, len(data) - X.shape[1]              # estimates, (X&#x27;X)^-1, SSE, df
+
+b, C, SSE_F, m = fit(auto, [&quot;w&quot;, &quot;model_year&quot;, &quot;hp&quot;, &quot;disp&quot;, &quot;acceleration&quot;])
+_, _, SSE_R, m_R = fit(auto, [&quot;w&quot;, &quot;model_year&quot;])
+se = np.sqrt(SSE_F / m * np.diag(C)); t = b / se
+print(pd.DataFrame({&quot;estimate&quot;: b, &quot;se&quot;: se, &quot;t&quot;: t, &quot;p&quot;: 2 * stats.t.sf(np.abs(t), m)},
+      index=[&quot;intercept&quot;, &quot;weight&quot;, &quot;year&quot;, &quot;horsepower&quot;, &quot;displacement&quot;, &quot;acceleration&quot;]).round(4).to_string())
+q = m_R - m
+F = (SSE_R - SSE_F) / q / (SSE_F / m)
+print(f&quot;SSE reduced = {SSE_R:.2f}, SSE full = {SSE_F:.2f}, F = {F:.4f} on {q} and {m} df, &quot;
+      f&quot;p = {stats.f.sf(F, q, m):.4f}, critical value = {stats.f.ppf(0.95, q, m):.3f}&quot;)
+SST = ((y - y.mean())**2).sum()
+adj = lambda SSE, df: 1 - (SSE / df) / (SST / (n - 1))
+print(f&quot;R2: {1 - SSE_R / SST:.5f} -&gt; {1 - SSE_F / SST:.5f}; adjusted R2: {adj(SSE_R, m_R):.5f} -&gt; {adj(SSE_F, m):.5f}&quot;)
+
+# The same F from the estimates of the full model only (Theorem 2.7.1)
+L = np.hstack([np.zeros((3, 3)), np.eye(3)])
+d = L @ b
+print(f&quot;F from Theorem 2.7.1 = {d @ np.linalg.solve(L @ C @ L.T, d) / q / (SSE_F / m):.4f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>              estimate      se        t       p
+intercept     -15.4353  4.6768  -3.3004  0.0011
+weight         -6.8738  0.6653 -10.3326  0.0000
+year            0.7541  0.0526  14.3336  0.0000
+horsepower      0.1020  1.3763   0.0741  0.9410
+displacement    0.2782  0.5462   0.5093  0.6108
+acceleration    0.0903  0.1019   0.8863  0.3760
+SSE reduced = 4568.95, SSE full = 4554.99, F = 0.3944 on 3 and 386 df, p = 0.7571, critical value = 2.628
+R2: 0.80818 -&gt; 0.80877; adjusted R2: 0.80719 -&gt; 0.80629
+F from Theorem 2.7.1 = 0.3944</code></pre>
+</details>
+</div>
+<h3 data-number="5.2" id="jointly-significant-individually-not"><span class="header-section-number">5.2</span> Jointly significant, individually not</h3>
+<p>Take only the 40 cars of model year 1973 and regress mpg on displacement and weight. Their correlation is 0.962.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Coefficient</th>
+<th>Estimate</th>
+<th>se</th>
+<th><span class="math inline">\(t\)</span></th>
+<th><span class="math inline">\(p\)</span>-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Displacement (100 cu in)</td>
+<td>−1.805</td>
+<td>1.039</td>
+<td>−1.74</td>
+<td>0.091</td>
+</tr>
+<tr class="even">
+<td>Weight (1000 lb)</td>
+<td>−2.105</td>
+<td>1.297</td>
+<td>−1.62</td>
+<td>0.113</td>
+</tr>
+</tbody>
+</table></div>
+<p>Neither slope is significant at the 5% level. Yet the test that <strong>both</strong> are zero gives <span class="math inline">\(F = 74.78\)</span> on 2 and 37 degrees of freedom, <span class="math inline">\(p \approx 10^{-13}\)</span>, with <span class="math inline">\(R^2 = 0.80\)</span>. There is no contradiction. Each <span class="math inline">\(t\)</span>-test asks whether one variable is needed when the other is present, and here either one can replace the other. On its own, weight has <span class="math inline">\(t = -11.8\)</span>. Removing both variables because “neither is significant” would discard almost all of the explained variation.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code># Uses auto from Section 5.1 (run that code first).
+cars73 &lt;- subset(auto, model_year == 73)
+fit73 &lt;- lm(mpg ~ disp + w, data = cars73)
+nrow(cars73); cor(cars73$disp, cars73$w)
+summary(fit73)
+summary(lm(mpg ~ w, data = cars73))$coefficients</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code># Uses auto, fit, np, pd and stats from Section 5.1 (run that code first).
+cars73 = auto[auto[&quot;model_year&quot;] == 73]
+b73, C73, SSE73, m73 = fit(cars73, [&quot;disp&quot;, &quot;w&quot;])
+se73 = np.sqrt(SSE73 / m73 * np.diag(C73)); t73 = b73 / se73
+y73 = cars73[&quot;mpg&quot;].to_numpy(); SST73 = ((y73 - y73.mean())**2).sum()
+print(f&quot;n = {len(y73)}, correlation of displacement and weight = {np.corrcoef(cars73[&#x27;disp&#x27;], cars73[&#x27;w&#x27;])[0, 1]:.3f}&quot;)
+print(pd.DataFrame({&quot;estimate&quot;: b73, &quot;se&quot;: se73, &quot;t&quot;: t73, &quot;p&quot;: 2 * stats.t.sf(np.abs(t73), m73)},
+      index=[&quot;intercept&quot;, &quot;displacement&quot;, &quot;weight&quot;]).round(4).to_string())
+F73 = (SST73 - SSE73) / 2 / (SSE73 / m73)
+print(f&quot;SST = {SST73:.2f}, SSE = {SSE73:.2f}, F = {F73:.2f} on 2 and {m73} df, p = {stats.f.sf(F73, 2, m73):.1e}&quot;)
+bw, Cw, SSEw, mw = fit(cars73, [&quot;w&quot;])
+print(f&quot;weight alone: slope = {bw[1]:.3f}, t = {bw[1] / np.sqrt(SSEw / mw * Cw[1, 1]):.2f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>n = 40, correlation of displacement and weight = 0.962
+              estimate      se        t       p
+intercept      28.9323  2.0319  14.2388  0.0000
+displacement   -1.8050  1.0387  -1.7377  0.0906
+weight         -2.1046  1.2970  -1.6226  0.1132
+SST = 861.60, SSE = 170.87, F = 74.78 on 2 and 37 df, p = 1.0e-13
+weight alone: slope = -4.273, t = -11.80</code></pre>
+</details>
+</div>
+<h3 data-number="5.3" id="a-hypothesis-with-values-other-than-zero"><span class="header-section-number">5.3</span> A hypothesis with values other than zero</h3>
+<p>Suppose an earlier study reported slopes of <span class="math inline">\(-6\)</span> mpg per 1000 lb and <span class="math inline">\(0.75\)</span> mpg per year. Here <span class="math inline">\(\mathbf{L}\)</span> selects the two slopes and <span class="math inline">\(\boldsymbol\theta_0 = (-6, 0.75)^\top\)</span>. Our estimates are <span class="math inline">\(-6.632\)</span> and <span class="math inline">\(0.757\)</span>, and <span class="math inline">\(F = 4.96\)</span> on 2 and 389 degrees of freedom, <span class="math inline">\(p = 0.0075\)</span>: the reported pair is not compatible with these data. The pair <span class="math inline">\((-6.5, 0.75)\)</span> is (<span class="math inline">\(F = 0.25\)</span>, <span class="math inline">\(p = 0.78\)</span>).</p>
+<p>The restricted model can also be fitted directly. Under <span class="math inline">\(H_0\)</span>, <span class="math inline">\(y + 6\,x_1 - 0.75\,x_2 = \beta_0 + \varepsilon\)</span>, a model with an intercept only. Comparing its SSE with that of the full model gives the same <span class="math inline">\(F\)</span>, as Theorem 2.7.2 says.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code># Uses auto from Section 5.1 (run that code first).
+fit2 &lt;- lm(mpg ~ w + model_year, data = auto); m2 &lt;- df.residual(fit2)
+glh &lt;- function(theta) {
+  d &lt;- coef(fit2)[-1] - theta
+  F &lt;- drop(d %*% solve(vcov(fit2)[-1, -1]) %*% d) / 2
+  c(F = F, p = pf(F, 2, m2, lower.tail = FALSE))
+}
+rbind(`(-6.5, 0.75)` = glh(c(-6.5, 0.75)), `(-6, 0.75)` = glh(c(-6, 0.75)))
+# The same test as a comparison of models: the restriction becomes an offset
+anova(lm(mpg ~ 1 + offset(-6 * w + 0.75 * model_year), data = auto), fit2)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code># Uses auto, y, n, fit, np and stats from Section 5.1 (run that code first).
+b2, C2, S2, m2 = fit(auto, [&quot;w&quot;, &quot;model_year&quot;])
+print(&quot;estimates:&quot;, b2[1:].round(4))
+for theta in ([-6.5, 0.75], [-6.0, 0.75]):
+    d = b2[1:] - theta
+    F2 = d @ np.linalg.solve(C2[1:, 1:], d) / 2 / (S2 / m2)
+    print(f&quot;H0: slopes = {theta}: F = {F2:.3f}, p = {stats.f.sf(F2, 2, m2):.4f}&quot;)
+# The same test as a comparison of models: subtract the hypothesised part and fit the intercept only
+r = y - (-6.0 * auto[&quot;w&quot;] + 0.75 * auto[&quot;model_year&quot;]).to_numpy()
+S_R = ((r - r.mean())**2).sum()
+print(f&quot;restricted SSE = {S_R:.2f}, F = {(S_R - S2) / 2 / (S2 / m2):.3f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>estimates: [-6.6321  0.7573]
+H0: slopes = [-6.5, 0.75]: F = 0.253, p = 0.7768
+H0: slopes = [-6.0, 0.75]: F = 4.959, p = 0.0075
+restricted SSE = 4685.44, F = 4.959</code></pre>
+</details>
+</div>
+<h3 data-number="5.4" id="simulation-level-and-power"><span class="header-section-number">5.4</span> Simulation: level and power</h3>
+<p>Keep the 392 predictor rows, set <span class="math inline">\(\sigma = 3.43\)</span>, and simulate 10,000 data sets twice: with all three added slopes equal to zero, and with slopes <span class="math inline">\((-2, -1, 0)\)</span> for horsepower, displacement and acceleration (Python, seed 2026).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Added slopes</th>
+<th><span class="math inline">\(\lambda\)</span></th>
+<th>Rejected at 5%</th>
+<th>Theory</th>
+<th><span class="math inline">\(F &gt; 1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\((0, 0, 0)\)</span></td>
+<td>0.00</td>
+<td>0.050</td>
+<td>0.050</td>
+<td>0.390</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\((-2, -1, 0)\)</span></td>
+<td>13.07</td>
+<td>0.865</td>
+<td>0.869</td>
+<td>0.988</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>The test has the stated level, and its power agrees with the noncentral <span class="math inline">\(F\)</span> distribution. Under <span class="math inline">\(H_0\)</span>, adjusted <span class="math inline">\(R^2\)</span> rose in about 39% of the samples. A rule that keeps predictors whenever adjusted <span class="math inline">\(R^2\)</span> rises would therefore keep three useless predictors about four times in ten.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code># Self-contained: reads the 392 predictor rows and needs nothing from earlier sections.
+cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto &lt;- transform(auto, w = weight / 1000, hp = horsepower / 100, disp = displacement / 100)
+X &lt;- model.matrix(~ w + model_year + hp + disp + acceleration, auto)
+X_R &lt;- X[, 1:3]; n &lt;- nrow(X); q &lt;- 3; m &lt;- n - 6; sigma &lt;- 3.43; R &lt;- 10000
+sse &lt;- function(X, Y) colSums(qr.resid(qr(X), Y)^2)
+W &lt;- solve(crossprod(X))[4:6, 4:6]; crit &lt;- qf(0.95, q, m)
+set.seed(2026)
+for (extra in list(c(0, 0, 0), c(-2, -1, 0))) {
+  mu &lt;- drop(X %*% c(-14.3, -6.63, 0.757, extra))
+  Y &lt;- mu + matrix(rnorm(n * R, 0, sigma), n, R)
+  sF &lt;- sse(X, Y); F &lt;- (sse(X_R, Y) - sF) / q / (sF / m)
+  lambda &lt;- drop(extra %*% solve(W, extra)) / sigma^2
+  print(c(lambda = lambda, rejected = mean(F &gt; crit),
+          theory = pf(crit, q, m, ncp = lambda, lower.tail = FALSE), F_above_1 = mean(F &gt; 1)))
+}
+pf(1, q, m, lower.tail = FALSE)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code># Self-contained: reads the 392 predictor rows and needs nothing from earlier sections.
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+auto[&quot;w&quot;], auto[&quot;hp&quot;], auto[&quot;disp&quot;] = auto[&quot;weight&quot;] / 1000, auto[&quot;horsepower&quot;] / 100, auto[&quot;displacement&quot;] / 100
+X = np.column_stack([np.ones(len(auto)), auto[&quot;w&quot;], auto[&quot;model_year&quot;], auto[&quot;hp&quot;], auto[&quot;disp&quot;], auto[&quot;acceleration&quot;]])
+n = len(X); q, m, sigma, R = 3, n - 6, 3.43, 10_000
+QF, QR = np.linalg.qr(X)[0], np.linalg.qr(X[:, :3])[0]
+sse = lambda Q, Y: (Y**2).sum(axis=1) - ((Y @ Q)**2).sum(axis=1)
+W = np.linalg.inv(X.T @ X)[3:, 3:]; crit = stats.f.ppf(0.95, q, m)
+rng = np.random.default_rng(2026)
+for extra in (np.zeros(3), np.array([-2.0, -1.0, 0.0])):
+    mu = X @ np.r_[-14.3, -6.63, 0.757, extra]
+    Y = mu + sigma * rng.standard_normal((R, n))
+    sF = sse(QF, Y); F = (sse(QR, Y) - sF) / q / (sF / m)
+    lam = extra @ np.linalg.solve(W, extra) / sigma**2
+    power = stats.ncf.sf(crit, q, m, lam) if lam &gt; 0 else 0.05
+    print(f&quot;lambda = {lam:.2f}: rejected {np.mean(F &gt; crit):.4f} (theory {power:.4f}), F &gt; 1 in {np.mean(F &gt; 1):.4f}&quot;)
+print(f&quot;P(F &gt; 1) under H0 = {stats.f.sf(1, q, m):.4f}&quot;)
+
+x = np.linspace(0.001, 12, 600)
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(figsize=(6.8, 3.8))
+ax.plot(x, stats.f.pdf(x, q, m), color=&quot;black&quot;, linewidth=2, label=&quot;all three slopes zero&quot;)
+ax.plot(x, stats.ncf.pdf(x, q, m, lam), color=&quot;#1d4ed8&quot;, linewidth=2, linestyle=&quot;--&quot;, label=&quot;slopes (-2, -1, 0)&quot;)
+ax.axvline(crit, color=&quot;#c2410c&quot;, linestyle=&quot;:&quot;, linewidth=2, label=f&quot;critical value {crit:.2f}&quot;)
+ax.set_xlabel(&quot;F statistic&quot;); ax.set_ylabel(&quot;density&quot;); ax.set_ylim(bottom=0); ax.legend(frameon=False)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>lambda = 0.00: rejected 0.0495 (theory 0.0500), F &gt; 1 in 0.3897
+lambda = 13.07: rejected 0.8649 (theory 0.8691), F &gt; 1 in 0.9880
+P(F &gt; 1) under H0 = 0.3928</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-2-7-fig1.png" alt="Distribution of the partial F-statistic with 3 and 386 degrees of freedom: when all three added slopes are zero (solid) and when they are (−2, −1, 0) (dashed). The dotted line is the 5% critical value 2.63." loading="lazy" width="900">
+<figcaption>
+Distribution of the partial F-statistic with 3 and 386 degrees of freedom: when all three added slopes are zero (solid) and when they are (−2, −1, 0) (dashed). The dotted line is the 5% critical value 2.63.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.5" id="try-it"><span class="header-section-number">5.5</span> Try it</h3>
+<div class="concept-box" id="esa-pf-lab" aria-labelledby="esa-pf-title" style="min-width:0;overflow-wrap:anywhere">
+<p class="esa-box-title" id="esa-pf-title"><strong>Interactive explorer: the partial F-test</strong></p>
+<p>Enter the sums of squares of two nested models with an intercept, fitted to the same observations.</p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+<label style="flex:1 1 130px">Observations n<input id="esa-pf-n" type="number" min="4" max="100000" step="1" value="392" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Predictors in the reduced model, r<input id="esa-pf-r" type="number" min="0" max="50" step="1" value="2" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Added predictors, q<input id="esa-pf-q" type="number" min="1" max="50" step="1" value="3" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">SST<input id="esa-pf-sst" type="number" min="0" step="any" value="23818.99" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">SSE, reduced model<input id="esa-pf-ssr" type="number" min="0" step="any" value="4568.95" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">SSE, full model<input id="esa-pf-ssf" type="number" min="0" step="any" value="4554.99" style="display:block;width:100%;max-width:150px"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-pf-auto">Auto MPG, three added</button>
+<button type="button" class="btn btn-outline" id="esa-pf-cars">Cars of 1973, overall test</button>
+<button type="button" class="btn btn-outline" id="esa-pf-border">F between 1 and critical</button>
+</div>
+<p id="esa-pf-status" role="status" aria-live="polite"></p>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Fit of the reduced and the full model">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>Fit of the two models</caption>
+<thead><tr><th scope="col">Measure</th><th scope="col">Reduced</th><th scope="col">Full</th></tr></thead>
+<tbody id="esa-pf-table"></tbody>
+</table>
+</div>
+<figure style="margin:0;max-width:460px"><svg id="esa-pf-chart" viewBox="0 0 360 200" role="img" aria-label="Density of the F distribution under the null hypothesis with the critical region and the observed F" style="width:100%;height:auto"></svg>
+<figcaption>Curve: distribution of F when all added coefficients are zero. Shaded: the 5% rejection region. Blue line: the observed F (dashed at the right edge if it lies beyond the plot).</figcaption>
+</figure>
+</div>
+<script src="/js/partial-f-lab.js" defer></script>
+
+<p>In the third example, <span class="math inline">\(F = 1.89\)</span> is above 1 but below the critical value 4.11. Adjusted <span class="math inline">\(R^2\)</span> rises although the test does not reject.</p>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> Common misconceptions</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>Misconceptions</strong>
+</p>
+<ol type="1">
+<li><strong>“No predictor is significant, so the model explains nothing.”</strong> — For the cars of 1973, neither slope is significant, but <span class="math inline">\(R^2 = 0.80\)</span> and the joint test rejects clearly.</li>
+<li><strong>“<span class="math inline">\(F\)</span> is not significant, so the reduced model is true.”</strong> — The test did not find evidence against it. Low power is another explanation; intervals for the omitted coefficients show which effects remain possible.</li>
+<li><strong>“Adjusted <span class="math inline">\(R^2\)</span> went up, so the predictor belongs in the model.”</strong> — It goes up whenever <span class="math inline">\(F &gt; 1\)</span>, which happens often for useless predictors.</li>
+<li><strong>“I can remove all non-significant predictors at once.”</strong> — Not on the basis of separate <span class="math inline">\(t\)</span>-tests. Test the group with a partial <span class="math inline">\(F\)</span>-test.</li>
+<li><strong>“Any two models can be compared with an <span class="math inline">\(F\)</span>-test.”</strong> — Only nested models fitted to the same observations.</li>
+</ol>
+</div>
+
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> Key takeaways</h2>
+<ul>
+<li><span class="math inline">\(H_0\colon\mathbf{L}\boldsymbol\beta = \boldsymbol\theta_0\)</span> covers single coefficients, groups of coefficients, equality of slopes and given values.</li>
+<li>The <span class="math inline">\(F\)</span>-statistic has two equal forms: a distance of <span class="math inline">\(\mathbf{L}\hat{\boldsymbol\beta}\)</span> from <span class="math inline">\(\boldsymbol\theta_0\)</span>, and the increase in SSE per restriction relative to <span class="math inline">\(\hat\sigma^2\)</span>.</li>
+<li><span class="math inline">\(q = 1\)</span> gives <span class="math inline">\(F = T^2\)</span>. <span class="math inline">\(q = p\)</span> gives the overall <span class="math inline">\(F\)</span>-test.</li>
+<li>Correlated predictors can be jointly significant while none is individually significant.</li>
+<li>Adjusted <span class="math inline">\(R^2\)</span> rises if and only if <span class="math inline">\(F &gt; 1\)</span>: a much weaker requirement than significance.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> Exercises</h2>
+<h3 data-number="8.1" id="a.-conceptual"><span class="header-section-number">8.1</span> A. Conceptual</h3>
+<p><strong>A.1</strong> (★). A model with <span class="math inline">\(n = 60\)</span> and five predictors is compared with a model that omits two of them. The partial <span class="math inline">\(F\)</span>-statistic is 0.8. Without further calculation, what happens to <span class="math inline">\(R^2\)</span>, to adjusted <span class="math inline">\(R^2\)</span> and to <span class="math inline">\(\hat\sigma\)</span> when the two predictors are removed?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p><span class="math inline">\(R^2\)</span> falls (it cannot rise). Since <span class="math inline">\(F &lt; 1\)</span>, adjusted <span class="math inline">\(R^2\)</span> rises and <span class="math inline">\(\hat\sigma\)</span> falls when the two predictors are removed (Proposition 2.7.4).</p>
+</details>
+<p><strong>A.2</strong> (★★). In Section 5.2 both <span class="math inline">\(t\)</span>-tests are non-significant, but the <span class="math inline">\(F\)</span>-test is highly significant. Describe the 95% joint confidence region of the two slopes and the position of the origin.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The estimates are strongly negatively correlated, because the predictors are strongly positively correlated. The ellipse is long and thin and runs from upper left to lower right. Each separate interval contains zero, so the ellipse reaches across both axes. The origin is nevertheless far outside it, along the short axis: the data exclude the possibility that both slopes are zero, but allow either one to be zero.</p>
+</details>
+<h3 data-number="8.2" id="b.-mathematical"><span class="header-section-number">8.2</span> B. Mathematical</h3>
+<p><strong>B.1</strong> (★★). Show that for <span class="math inline">\(q = 1\)</span> and <span class="math inline">\(\theta_0 = 0\)</span> the statistic of Theorem 2.7.1 equals <span class="math inline">\(T^2\)</span>.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Let <span class="math inline">\(\mathbf{L} = \mathbf{a}^\top\)</span> be the <span class="math inline">\(j\)</span>-th unit vector. Then <span class="math inline">\(\mathbf{L}\hat{\boldsymbol\beta} = \hat\beta_j\)</span> and <span class="math inline">\(\mathbf{W} = c_{jj}\)</span>, so <span class="math display">\[F = \frac{\hat\beta_j^2}{c_{jj}\,\hat\sigma^2} = \left(\frac{\hat\beta_j}{\operatorname{se}(\hat\beta_j)}\right)^2 = T^2.\]</span> Moreover <span class="math inline">\(T \sim t_m\)</span> implies <span class="math inline">\(T^2 \sim F_{1,m}\)</span>, so the <span class="math inline">\(p\)</span>-values agree.</p>
+</details>
+<p><strong>B.2</strong> (★★★). Show that under <span class="math inline">\(H_0\)</span> (and A0–A4) <span class="math inline">\(E(\mathrm{SSE}_R - \mathrm{SSE}_F) = q\sigma^2\)</span>, and that in general it equals <span class="math inline">\((q + \lambda)\,\sigma^2\)</span>.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p><span class="math inline">\(\mathrm{SSE}_R - \mathrm{SSE}_F = \boldsymbol\delta^\top\mathbf{W}^{-1}\boldsymbol\delta\)</span> with <span class="math inline">\(\boldsymbol\delta \sim N_q(\boldsymbol\Delta, \sigma^2\mathbf{W})\)</span> and <span class="math inline">\(\boldsymbol\Delta = \mathbf{L}\boldsymbol\beta - \boldsymbol\theta_0\)</span>. For a quadratic form, <span class="math display">\[E(\boldsymbol\delta^\top\mathbf{A}\boldsymbol\delta) = \operatorname{tr}(\mathbf{A}\operatorname{Cov}(\boldsymbol\delta)) + \boldsymbol\Delta^\top\mathbf{A}\boldsymbol\Delta.\]</span> With <span class="math inline">\(\mathbf{A} = \mathbf{W}^{-1}\)</span> this is <span class="math display">\[\sigma^2\operatorname{tr}(\mathbf{I}_q) + \boldsymbol\Delta^\top\mathbf{W}^{-1}\boldsymbol\Delta = q\sigma^2 + \lambda\sigma^2.\]</span> Under <span class="math inline">\(H_0\)</span>, <span class="math inline">\(\lambda = 0\)</span>. Normality is not needed for this result.</p>
+</details>
+<h3 data-number="8.3" id="c.-applied"><span class="header-section-number">8.3</span> C. Applied</h3>
+<p><strong>C.1</strong> (★★). Use the full model of Section 5.1. Test whether <strong>weight and model year</strong> can be removed from it. Compare the conclusion with Section 5.1.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The reduced model mpg ~ horsepower + displacement + acceleration has SSE 7744.26 on 388 degrees of freedom, so <span class="math inline">\(F = 135.1\)</span> on 2 and 386 degrees of freedom and <span class="math inline">\(p \approx 3\times10^{-45}\)</span>. Weight and model year cannot be removed. The two groups are not interchangeable: given weight and year, the other three add nothing detectable, but the reverse is not true.</p>
+</details>
+<p><strong>C.2</strong> (★★). The file has 398 cars, and horsepower is missing for 6 of them. A student fits mpg ~ weight + model year to all 398 cars and the full model of Section 5.1 to the 392 complete cars, and then computes the partial <span class="math inline">\(F\)</span>-statistic from the two printed SSE values. What goes wrong?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>On 398 cars the reduced model has SSE 4659.84 instead of 4568.95, because six more squared residuals are included. The student's <span class="math inline">\(F\)</span> is 2.96 instead of 0.394, with an apparent <span class="math inline">\(p\)</span>-value of 0.03. The difference in SSE mixes the effect of the three predictors with the effect of six extra cars, so the statistic does not have an <span class="math inline">\(F\)</span> distribution under <span class="math inline">\(H_0\)</span>. Remove the incomplete rows first and fit both models to the same 392 cars. The R function <code>anova()</code> stops with an error when the two models have different numbers of observations.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> References</h2>
+<ul>
+<li>Seber, G. A. F., &amp; Lee, A. J. (2003). <em>Linear Regression Analysis</em> (2nd ed.). Wiley. — Chapter 4, Hypothesis Testing.</li>
+<li>Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 3, Multiple Linear Regression.</li>
+<li>Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 7, Multiple Regression II (extra sums of squares).</li>
+<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5859H</li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/courses/regression/module-2/inference-coefficients/">← Lesson 2.6: Inference for Coefficients and Linear Combinations</a>
+      <a class="btn" href="/courses/regression/module-2/anova-sums-of-squares/">Next: Lesson 2.8 →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+</style>
