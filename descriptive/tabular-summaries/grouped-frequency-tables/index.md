@@ -4,6 +4,8 @@ title: Grouped Frequency Tables
 description: Learn how grouped frequency tables summarize large numerical datasets using intervals and class groupings.
 permalink: /descriptive/tabular-summaries/grouped-frequency-tables/
 sidebar: false
+learning_resource: true
+translation_pair: ts-grouped-frequency-tables
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,7 @@ sidebar: false
     </div>
 
     <h1>Grouped Frequency Tables</h1>
+    <p><a href="/ar/descriptive/tabular-summaries/grouped-frequency-tables/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Large numerical datasets are often difficult to summarize using individual values.
@@ -443,8 +446,7 @@ between 160 cm and 179 cm.
     </p>
 
     <p>
-      Each interval becomes a bar,
-      and bar height represents frequency.
+      Each interval becomes a bar. When all classes have the same width, bar height can represent frequency.
     </p>
 
     <p>
@@ -512,22 +514,36 @@ Spreadsheet software such as Excel can group numerical values into bins for hist
 <h3>Python Example</h3>
 
 <p>
-This example creates grouped intervals using a histogram.
+This example counts 14 exam scores in classes of width 10. With right=False each class includes its lower limit and excludes its upper limit.
 </p>
 
-<pre><code>import matplotlib.pyplot as plt
+<pre><code>import pandas as pd
 
-plt.hist(scores, bins=5)
+scores = [52, 58, 61, 64, 67, 70, 72, 75, 78, 79, 83, 85, 88, 94]
+classes = pd.cut(scores, bins=[50, 60, 70, 80, 90, 100], right=False)
+
+pd.Series(classes).value_counts(sort=False)
 </code></pre>
 
 <h3>R Example</h3>
 
 <p>
-This example creates grouped intervals using a histogram.
+This example builds the same table in R.
 </p>
 
-<pre><code>hist(scores, breaks = 5)
+<pre><code>scores &lt;- c(52, 58, 61, 64, 67, 70, 72, 75, 78, 79, 83, 85, 88, 94)
+
+table(cut(scores, breaks = seq(50, 100, by = 10), right = FALSE))
 </code></pre>
+
+<p>
+Both programs return the counts 2, 3, 5, 3 and 1.
+</p>
+
+<p>
+Choose the class limits yourself. In R, hist(scores, breaks = 5) treats 5 only as a suggestion and may use a different number of classes.
+In Python, plt.hist(scores, bins=5) makes exactly 5 classes, but their limits depend on the smallest and largest value.
+</p>
 
     <!-- TAKEAWAYS -->
     <div class="summary-box">
@@ -558,8 +574,8 @@ This example creates grouped intervals using a histogram.
     <div class="lesson-nav">
 
       <a class="btn btn-outline"
-         href="/descriptive/tabular-summaries/relative-frequency-and-percent/">
-         ← Previous: Relative Frequency and Percent
+         href="/descriptive/tabular-summaries/cumulative-frequency/">
+         ← Previous: Cumulative Frequency
       </a>
 
       <a class="btn"

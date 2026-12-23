@@ -133,6 +133,17 @@ lang: ar
 <p><a href="/ar/descriptive/data-variables/data-structure-and-datasets/">بنية البيانات ومجموعات البيانات — درس عربي في البيانات المرتبة</a></p>
 <p><a href="/ar/descriptive/data-variables/measurement-scales/">مقاييس القياس — درس عربي في المقاييس الأربعة وحدودها</a></p>
 <p><a href="/ar/descriptive/data-variables/valid-vs-invalid-operations/">العمليات الصالحة وغير الصالحة — درس عربي ختامي لوحدة البيانات والمتغيرات</a></p>
+<p><a href="/ar/descriptive/tabular-summaries/">الوحدة 2 — الملخصات الجدولية: صفحة الوحدة بعشرة دروس عربية</a></p>
+<p><a href="/ar/descriptive/tabular-summaries/why-tables-come-first/">لماذا تأتي الجداول أولًا؟ — درس عربي يفتتح وحدة الملخصات الجدولية</a></p>
+<p><a href="/ar/descriptive/tabular-summaries/frequency-tables/">جداول التكرار — درس عربي في عدّ القيم والفئات</a></p>
+<p><a href="/ar/descriptive/tabular-summaries/relative-frequency-and-percent/">التكرار النسبي والنسبة المئوية — درس عربي مع الفرق بين النسبة المئوية والنقطة المئوية</a></p>
+<p><a href="/ar/descriptive/tabular-summaries/cumulative-frequency/">التكرار التراكمي — درس عربي في المجاميع الجارية والمئينات</a></p>
+<p><a href="/ar/descriptive/tabular-summaries/grouped-frequency-tables/">جداول التكرار المجمّعة — درس عربي في الفترات وطول الفترة</a></p>
+<p><a href="/ar/descriptive/tabular-summaries/contingency-tables/">جداول التوافق — درس عربي في الجداول التقاطعية لمتغيرين</a></p>
+<p><a href="/ar/descriptive/tabular-summaries/choosing-the-right-percentage/">اختيار النسبة المئوية الصحيحة — درس عربي في نسب الصفوف والأعمدة والمقام المناسب</a></p>
+<p><a href="/ar/descriptive/tabular-summaries/handling-missing-values/">التعامل مع القيم المفقودة — درس عربي في آليات الفقدان والنسبة المئوية الصالحة</a></p>
+<p><a href="/ar/descriptive/tabular-summaries/standard-table-layout-and-reporting/">تصميم الجدول الإحصائي وعرضه — درس عربي في العناوين والوحدات والحواشي</a></p>
+<p><a href="/ar/descriptive/tabular-summaries/common-table-mistakes/">أخطاء شائعة في الجداول — درس عربي ختامي لوحدة الملخصات الجدولية</a></p>
 <p><a href="/ar/descriptive/spread/">الوحدة 5 — مقاييس التشتت: صفحة الوحدة العربية ودروسها بالترتيب</a></p>
 <p><a href="/ar/descriptive/spread/interquartile-range/">المدى الربيعي (IQR) — درس عربي في مقاومة القيم المتطرفة</a></p>
 <p><a href="/ar/descriptive/spread/variance/">التباين — درس عربي مع مثال محسوب خطوة بخطوة</a></p>
@@ -159,6 +170,9 @@ lang: ar
 <p><a href="/ar/descriptive/shape/z-scores/">الدرجات المعيارية (Z) — درس عربي</a></p>
 <p><a href="/ar/descriptive/shape/standardization-when-and-when-not/">التوحيد المعياري: متى نستعمله ومتى لا؟ — درس عربي</a></p>
 <p><a href="/ar/descriptive/shape/shape-in-reporting/">عرض شكل التوزيع في التقارير — درس عربي ختامي لوحدة شكل التوزيع</a></p>
+<p><a href="/ar/foundations/parameters/">المعلمات في أسس الإحصاء — درس عربي في الترميز مع مثال محلول</a></p>
+<p><a href="/ar/foundations/statistics/">الإحصاءات في أسس الإحصاء — درس عربي يسرد كل العيّنات الممكنة</a></p>
+<p><a href="/ar/foundations/random-error-vs-systematic-error/">الخطأ العشوائي مقابل الخطأ المنهجي — درس عربي ومستكشف تفاعلي للتحيز والضجيج</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-independence-test/">اختبار كاي تربيع للاستقلال — درس عربي ومختبر تفاعلي لجدول 2 × 2</a></p>

@@ -6,22 +6,6 @@ permalink: /mathematical-statistics/fisher-information-and-efficiency/informatio
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 previews the asymptotic link between Fisher information
-        and the variance of the maximum likelihood estimator.
-        Full proofs are developed in Block 6.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- ✅ Update continue-reading keys -->
 <script>
   (function () {
@@ -125,25 +109,34 @@ sidebar: false
   </div>
 
   <div class="card">
-    Near the true parameter,
-    the log-likelihood can be approximated by a quadratic expansion:
+    Write δ = θ − θ₀ for the distance from the true value. A second-order expansion of the log-likelihood gives
     \[
-    \ell(\theta)
+    \ell(\theta_0+\delta)
     \approx
     \ell(\theta_0)
+    +
+    U(\theta_0)\,\delta
     -
-    \frac{n I_1(\theta_0)}{2}
-    (\theta-\theta_0)^2.
+    \frac{n I_1(\theta_0)}{2}\,\delta^2.
+    \]
+  </div>
+
+  <div class="card">
+    The slope at the true value is the score U(θ₀). It is random, with mean 0 and variance n I₁(θ₀).
+    The parabola has its maximum at
+    \[
+    \hat{\theta}-\theta_0
+    \approx
+    \frac{U(\theta_0)}{n I_1(\theta_0)}.
     \]
   </div>
 
   <p>
-    The curvature coefficient \(n I_1(\theta_0)\)
-    determines how sharply peaked the likelihood is.
+    Dividing by the information turns the variance n I₁ of the score into the variance 1/(n I₁) of the estimator.
   </p>
 
   <p class="muted-mini">
-    Sharper peak → smaller variance.
+    Sharper peak → smaller variance. The random slope is what makes the estimate vary.
   </p>
 </section>
 
@@ -153,7 +146,7 @@ sidebar: false
   </div>
 
   <div class="card">
-    Recall the CRLB:
+    Recall the CRLB for unbiased estimators:
     \[
     \text{Var}(\hat{\theta})
     \ge
@@ -162,7 +155,8 @@ sidebar: false
   </div>
 
   <p>
-    The asymptotic variance of the MLE equals this lower bound.
+    The variance of the limiting normal distribution equals this lower bound.
+    For a finite sample the MLE can be biased, and then this form of the bound does not apply to it.
   </p>
 
   <p class="muted-mini">
@@ -187,7 +181,7 @@ sidebar: false
     <div class="card">
       <h3>Large sample</h3>
       <p style="margin:0;">
-        MLE variance approaches the lower bound.
+        The limiting distribution has the variance given by the bound.
       </p>
     </div>
 

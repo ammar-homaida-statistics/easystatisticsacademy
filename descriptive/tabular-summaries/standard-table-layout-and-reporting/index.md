@@ -4,6 +4,8 @@ title: Standard Table Layout and Reporting
 description: Learn how professional statistical tables are designed and reported for clarity, accuracy, and effective communication.
 permalink: /descriptive/tabular-summaries/standard-table-layout-and-reporting/
 sidebar: false
+learning_resource: true
+translation_pair: ts-standard-table-layout-and-reporting
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,7 @@ sidebar: false
     </div>
 
     <h1>Standard Table Layout and Reporting</h1>
+    <p><a href="/ar/descriptive/tabular-summaries/standard-table-layout-and-reporting/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Creating a table is only part of the job.

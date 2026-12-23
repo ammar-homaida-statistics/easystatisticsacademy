@@ -6,21 +6,6 @@ permalink: /mathematical-statistics/asymptotic-theory/slutsky-theorem-and-contin
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 introduces Slutsky’s theorem and the continuous mapping theorem.
-        Later versions will include formal proofs and additional examples.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- Continue-reading tracking -->
 <script>
 (function(){
@@ -143,6 +128,12 @@ and if \(c\neq 0\)
 
 </div>
 
+<p>
+The limit of \(Y_n\) must be a constant. If \(Y_n\) converges in distribution to a random variable, knowing the two separate limits is not enough.
+For example, take \(X_n = Z\) with Z standard normal. With \(Y_n = -Z\) the sum is always 0. With \(Y_n\) an independent standard normal variable the sum is N(0, 2).
+In both cases \(X_n\) and \(Y_n\) have the same separate limits.
+</p>
+
 <p class="muted-mini">
 Random quantities converging to constants behave like constants asymptotically.
 </p>
@@ -201,7 +192,7 @@ If
 X_n \xrightarrow{d} X
 \]
 
-and \(g(\cdot)\) is a continuous function, then
+and \(g(\cdot)\) is continuous (it is enough that X falls on a discontinuity of g with probability 0), then
 
 \[
 g(X_n) \xrightarrow{d} g(X).
@@ -220,65 +211,87 @@ This theorem allows transforming asymptotic distributions.
 </section>
 
 <section class="section">
-<div class="section-head">
-<h2>4) Example</h2>
-</div>
+  <div class="section-head">
+    <h2>4) Example: the squared error</h2>
+  </div>
 
-<div class="card">
+  <div class="card">
+    Suppose
+    \[
+    \sqrt{n}(\hat{\theta}-\theta)
+    \xrightarrow{d}
+    N(0,\sigma^2).
+    \]
+  </div>
 
-If
+  <div class="card">
+    The function g(x) = x² is continuous, so
+    \[
+    n(\hat{\theta}-\theta)^2
+    \xrightarrow{d}
+    \sigma^2 Z^2,
+    \]
+    where Z is standard normal. The variable Z² has a chi-square distribution with 1 degree of freedom.
+  </div>
 
-\[
-\sqrt{n}(\hat{\theta}-\theta)
-\xrightarrow{d}
-N(0,\sigma^2)
-\]
+  <p>
+    The factor n is essential. Without it, the squared error goes to zero:
+    \[
+    (\hat{\theta}-\theta)^2
+    \xrightarrow{p} 0.
+    \]
+  </p>
 
-then
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Average squared error of the sample mean with and without the factor n">
+    <table style="display:table;min-width:0;white-space:normal">
+      <caption>Sample mean, σ² = 1</caption>
+      <thead><tr><th scope="col">n</th><th scope="col">E(X̄ − μ)²</th><th scope="col">n · E(X̄ − μ)²</th></tr></thead>
+      <tbody>
+        <tr><td>10</td><td>0.1</td><td>1</td></tr>
+        <tr><td>100</td><td>0.01</td><td>1</td></tr>
+        <tr><td>1,000</td><td>0.001</td><td>1</td></tr>
+      </tbody>
+    </table>
+  </div>
 
-\[
-(\hat{\theta}-\theta)^2
-\]
-
-converges in distribution to
-
-\[
-\sigma^2 Z^2
-\]
-
-where \(Z\sim N(0,1)\).
-
-</div>
-
-<p class="muted-mini">
-This follows from the continuous mapping theorem.
-</p>
-
+  <p class="muted-mini">
+    Asymptotic distributions describe errors after they are rescaled. The raw error of a consistent estimator disappears.
+  </p>
 </section>
 
 <section class="section">
-<div class="section-head">
-<h2>5) Combined usage</h2>
-</div>
+  <div class="section-head">
+    <h2>5) Combined usage: the t-statistic</h2>
+  </div>
 
-<div class="card">
+  <div class="card">
+    By the central limit theorem,
+    \[
+    \frac{\sqrt{n}(\bar{X}-\mu)}{\sigma}
+    \xrightarrow{d} N(0,1).
+    \]
+  </div>
 
-Many asymptotic derivations combine:
+  <div class="card">
+    The sample standard deviation S is consistent: S² converges in probability to σ² by the law of large numbers,
+    and the square root is continuous. So σ/S converges in probability to 1, and by Slutsky’s theorem
+    \[
+    \frac{\sqrt{n}(\bar{X}-\mu)}{S}
+    =
+    \frac{\sqrt{n}(\bar{X}-\mu)}{\sigma}
+    \cdot
+    \frac{\sigma}{S}
+    \xrightarrow{d} N(0,1).
+    \]
+  </div>
 
-- asymptotic normality  
-- Slutsky’s theorem  
-- continuous mapping theorem  
+  <p>
+    This needs only independent and identically distributed observations with a finite, positive variance. The data do not have to be normal, but the result is for large samples.
+  </p>
 
-</div>
-
-<p>
-Together they allow deriving complex limiting distributions.
-</p>
-
-<p class="muted-mini">
-The delta method in the next lesson relies on these tools.
-</p>
-
+  <p class="muted-mini">
+    The delta method in the next lesson relies on the same tools.
+  </p>
 </section>
 
 <section class="section section-slim">

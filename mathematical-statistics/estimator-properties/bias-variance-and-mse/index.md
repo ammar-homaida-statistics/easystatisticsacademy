@@ -6,21 +6,6 @@ permalink: /mathematical-statistics/estimator-properties/bias-variance-and-mse/
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 defines bias, variance, and MSE and derives the bias–variance decomposition.
-        Later versions will include geometric interpretation and simulation illustrations.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- ✅ Update continue-reading keys -->
 <script>
   (function () {
@@ -167,7 +152,8 @@ sidebar: false
   </div>
 
   <div class="card">
-    Squaring and taking expectation yields:
+    Square both sides and take expectations. The cross term is zero, because the second bracket is a constant
+    and the first bracket has expectation 0. This leaves:
     \[
     \text{MSE}(\hat{\theta})
     =
@@ -188,7 +174,7 @@ sidebar: false
   </div>
 
   <div class="card">
-    The MLE of variance:
+    The MLE of the variance is
     \[
     \hat{\sigma}^2_{\text{MLE}}
     =
@@ -203,11 +189,46 @@ sidebar: false
     =
     \frac{n-1}{n}\sigma^2.
     \]
+    Dividing by n − 1 instead of n removes the bias and gives S².
   </div>
 
-  <p class="muted-mini">
-    Bias correction replaces \(n\) with \(n-1\).
+  <p>
+    Removing the bias has a price. For normal data with n = 10 (all values in units of σ² and σ⁴):
   </p>
+
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Bias, variance and mean squared error of two variance estimators for n = 10">
+    <table style="display:table;min-width:0;white-space:normal">
+      <caption>Two variance estimators</caption>
+      <thead><tr><th scope="col">Divisor</th><th scope="col">Bias</th><th scope="col">Variance</th><th scope="col">MSE</th></tr></thead>
+      <tbody>
+        <tr><td>n − 1 = 9</td><td>0</td><td>0.222</td><td>0.222</td></tr>
+        <tr><td>n = 10</td><td>−0.100</td><td>0.180</td><td>0.190</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    The biased estimator has the smaller mean squared error: 0.180 + 0.100² = 0.190.
+    <a href="/mathematical-statistics/estimator-properties/unbiasedness-and-bias-correction/">Lesson 2</a> has an interactive explorer for this trade-off.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>6) How to read an MSE</h2>
+  </div>
+
+  <div class="card">
+    <strong>Units.</strong> The MSE is in squared units. Its square root, the RMSE, is in the units of the parameter. Above, √0.190 = 0.436, so the typical error is about 44% of σ².
+  </div>
+
+  <div class="card">
+    <strong>It depends on the unknown parameter.</strong> Bias, variance and MSE are functions of θ. One estimator can be better for some values of θ and worse for others.
+  </div>
+
+  <div class="card">
+    <strong>It is an average over samples.</strong> The MSE describes the method, not the error of the one estimate you have.
+  </div>
 </section>
 
 <section class="section section-slim">

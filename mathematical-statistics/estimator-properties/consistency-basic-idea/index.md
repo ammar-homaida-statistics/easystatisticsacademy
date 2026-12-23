@@ -6,21 +6,6 @@ permalink: /mathematical-statistics/estimator-properties/consistency-basic-idea/
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 introduces consistency informally and formally.
-        Later versions will include different modes of convergence and asymptotic tools.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- ✅ Update continue-reading keys -->
 <script>
   (function () {
@@ -101,7 +86,7 @@ sidebar: false
   </div>
 
   <p class="muted-mini">
-    With enough data, we expect the estimator to stabilize near truth.
+    “Closer” is meant in probability. A single larger sample can still give a worse estimate.
   </p>
 </section>
 
@@ -146,55 +131,72 @@ sidebar: false
   </div>
 
   <p class="muted-mini">
-    The sample mean is consistent under mild assumptions.
+    For IID data a finite mean is enough. For Cauchy data, which have no mean, the sample mean is not consistent for anything.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>4) Bias and consistency</h2>
+    <h2>4) Bias and consistency are different properties</h2>
   </div>
 
   <div class="grid grid-2">
-
-    <div class="card">
-      <h3>Unbiased but inconsistent</h3>
-      <p style="margin:0;">
-        Possible if variance does not shrink with \(n\).
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Biased but consistent</h3>
-      <p style="margin:0;">
-        Bias may vanish as \(n \to \infty\).
-      </p>
-    </div>
-
+    <div class="card"><h3>Unbiased but inconsistent</h3><p style="margin:0;">Use only the first observation to estimate μ. It is unbiased, but its variance is σ² for every n.</p></div>
+    <div class="card"><h3>Biased but consistent</h3><p style="margin:0;">The variance estimator with divisor n has bias −σ²/n, which vanishes as n grows.</p></div>
   </div>
 
   <p class="muted-mini">
-    Consistency is a large-sample property.
+    Unbiasedness is a statement about one fixed n. Consistency is a statement about the limit.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>5) Variance and consistency</h2>
+    <h2>5) A sufficient condition</h2>
   </div>
 
   <div class="card">
-    If
+    By Markov’s inequality applied to the squared error,
     \[
-    \text{Var}(\hat{\theta}_n) \to 0
-    \quad \text{and} \quad
-    \text{Bias}(\hat{\theta}_n) \to 0,
+    \Pr(|\hat{\theta}_n-\theta|>\varepsilon)
+    \le
+    \frac{\text{MSE}(\hat{\theta}_n)}{\varepsilon^2}.
     \]
-    then the estimator is consistent.
   </div>
 
+  <p>
+    So if the bias and the variance both go to 0, the estimator is consistent.
+  </p>
+
+  <p>
+    Example: normal data with σ = 1, n = 1,000 and ε = 0.1. The MSE of the sample mean is 0.001, so the bound is 0.1.
+    The exact probability is 0.0016. The bound is crude, but it goes to 0.
+  </p>
+
   <p class="muted-mini">
-    Shrinking variability is essential.
+    Vanishing bias and variance are sufficient. The next section shows that they are not necessary.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>6) The condition is not necessary</h2>
+  </div>
+
+  <div class="card">
+    Suppose an estimator equals the true value θ with probability 1 − 1/n, and θ + n with probability 1/n.
+  </div>
+
+  <div class="card">
+    <ul class="bullets">
+      <li>The probability of any error is 1/n, which goes to 0. The estimator is <strong>consistent</strong>.</li>
+      <li>Its bias is n · (1/n) = 1 for every n.</li>
+      <li>Its variance is n − 1, which grows without limit.</li>
+    </ul>
+  </div>
+
+  <p>
+    Consistency says that large errors become rare. It does not say that they become small. Mean squared error reacts to rare huge errors, and consistency does not.
   </p>
 </section>
 

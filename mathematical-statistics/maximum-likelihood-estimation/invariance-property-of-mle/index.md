@@ -6,21 +6,6 @@ permalink: /mathematical-statistics/maximum-likelihood-estimation/invariance-pro
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 introduces the invariance property and its intuition.
-        Later versions will include multidimensional examples and geometric visualization.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- ✅ Update continue-reading keys -->
 <script>
   (function () {
@@ -124,26 +109,28 @@ sidebar: false
   </div>
 
   <div class="card">
-    The likelihood is maximized at \(\hat{\theta}\).
-    Any transformation of the parameter does not change
-    which value of \(\theta\) maximizes the likelihood.
+    <strong>One-to-one functions.</strong> If g is one-to-one, ψ is only a new name for θ. The likelihood of ψ = g(θ) is the likelihood of that θ,
+    so the highest point is reached at the same place: ψ̂ = g(θ̂).
   </div>
 
   <div class="card">
-    If
+    <strong>General functions.</strong> If several values of θ give the same ψ, “the likelihood of ψ” must first be defined.
+    The induced likelihood takes the best of them:
     \[
-    L(\hat{\theta}) \ge L(\theta)
-    \quad \forall \theta,
-    \]
-    then
-    \[
-    g(\hat{\theta})
-    \text{ corresponds to the maximizing parameter value.}
+    L^*(\psi) = \sup_{\theta:\, g(\theta)=\psi} L(\theta).
     \]
   </div>
 
+  <div class="card">
+    No value of the induced likelihood can exceed the overall maximum, and ψ̂ = g(θ̂) reaches it:
+    \[
+    L^*(\psi) \le L(\hat{\theta}) = L^*(g(\hat{\theta})).
+    \]
+    So g(θ̂) maximizes the induced likelihood.
+  </div>
+
   <p class="muted-mini">
-    The maximizer transforms consistently.
+    Reference: Zehna, P. W. (1966). Invariance of maximum likelihood estimators. <em>Annals of Mathematical Statistics</em>, 37, 744.
   </p>
 </section>
 
@@ -176,6 +163,11 @@ sidebar: false
     \bar{X}(1-\bar{X}).
     \]
   </div>
+
+  <p>
+    This function is not one-to-one: p = 0.3 and p = 0.7 both give ψ = 0.21. With 7 successes in 10 trials, the likelihood is
+    0.002224 at p = 0.7 and 0.000075 at p = 0.3. The induced likelihood of ψ = 0.21 is the larger value, and ψ̂ = 0.21 is the MLE.
+  </p>
 </section>
 
 <section class="section">
@@ -209,40 +201,20 @@ sidebar: false
 
 <section class="section">
   <div class="section-head">
-    <h2>5) Why this property is special</h2>
+    <h2>5) What invariance does and does not give</h2>
   </div>
 
   <div class="grid grid-2">
-
-    <div class="card">
-      <h3>Method of moments</h3>
-      <p style="margin:0;">
-        Does not generally satisfy invariance.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>MLE</h3>
-      <p style="margin:0;">
-        Automatically invariant under transformations.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Practical importance</h3>
-      <p style="margin:0;">
-        Simplifies estimation of derived parameters.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Theoretical importance</h3>
-      <p style="margin:0;">
-        Reflects optimization-based construction.
-      </p>
-    </div>
-
+    <div class="card"><h3>Practical importance</h3><p style="margin:0;">Estimates of derived parameters need no new maximization.</p></div>
+    <div class="card"><h3>Unbiasedness is not preserved</h3><p style="margin:0;">For ψ = p(1 − p), the expected value of ψ̂ is (n − 1)/n times ψ. With n = 10 and p = 0.7 it is 0.189, not 0.21.</p></div>
+    <div class="card"><h3>Posterior modes are not invariant</h3><p style="margin:0;">Changing the parameter of a density multiplies it by a Jacobian factor, which can move the peak. A likelihood has no such factor.</p></div>
+    <div class="card"><h3>Method of moments</h3><p style="margin:0;">You can always plug an estimate into g, but the result depends on which moment you matched.</p></div>
   </div>
+
+  <p>
+    An example for the last point: for exponential data 1, 2, 6 the first moment gives the rate 1/3 = 0.333,
+    and the second moment gives √(2/13.67) = 0.383. The MLE is 0.333, and the MLE of the mean is always one over the MLE of the rate.
+  </p>
 </section>
 
 <section class="section section-slim">

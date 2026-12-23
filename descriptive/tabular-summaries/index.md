@@ -4,6 +4,8 @@ title: Block 2 — Tabular Summaries
 description: Build correct frequency tables, relative frequencies, cumulative summaries, grouped tables, and cross-tabs with valid percentage interpretation.
 permalink: /descriptive/tabular-summaries/
 sidebar: false
+learning_resource: true
+translation_pair: tabular-summaries-hub
 ---
 
 <!-- SAVE LAST VISITED BLOCK -->
@@ -42,6 +44,7 @@ sidebar: false
       </div>
 
       <h1>Block 2 — Tabular Summaries</h1>
+    <p><a href="/ar/descriptive/tabular-summaries/" lang="ar" dir="rtl" hreflang="ar">افتح هذه الوحدة بالعربية</a></p>
 
       <p class="lead">
         Before graphs, before models, and before inference —
@@ -216,8 +219,8 @@ sidebar: false
       </h3>
 
       <p>
-        Why tables are the most honest statistical summary:
-        transparency, auditability, and reduced visual distortion.
+        Why analysis usually starts with a table:
+        exact values, easy checking, and no visual distortion.
       </p>
 
       <div class="lesson-card-tags">

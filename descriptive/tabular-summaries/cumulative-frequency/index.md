@@ -4,6 +4,8 @@ title: Cumulative Frequency
 description: Learn how cumulative frequencies summarize running totals and help analyze distributions, rankings, and percentiles.
 permalink: /descriptive/tabular-summaries/cumulative-frequency/
 sidebar: false
+learning_resource: true
+translation_pair: ts-cumulative-frequency
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,7 @@ sidebar: false
     </div>
 
     <h1>Cumulative Frequency</h1>
+    <p><a href="/ar/descriptive/tabular-summaries/cumulative-frequency/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Sometimes we are interested not only in individual frequencies,
@@ -329,8 +332,8 @@ Each cumulative frequency adds the next frequency to the running total.
     </p>
 
     <ul class="bullets">
-      <li>How many observations are below a threshold?</li>
-      <li>What proportion scored below 80?</li>
+      <li>How many observations are at or below a threshold?</li>
+      <li>What proportion scored 80 or below?</li>
       <li>Where are the middle observations located?</li>
       <li>How concentrated is the distribution?</li>
     </ul>
@@ -359,13 +362,14 @@ Each cumulative frequency adds the next frequency to the running total.
     <div class="example-box">
 
       <p>
-        The 75th percentile is the value below which 75% of observations fall.
+        The 75th percentile is a value with about 75% of the observations at or below it. In the exam table above, the cumulative percent first reaches 75% at a score of 80, so 80 is the 75th percentile.
       </p>
 
     </div>
 
     <p>
       Cumulative frequencies help identify such cutoff points.
+      Software may interpolate between values and give a slightly different answer.
     </p>
 
     <p>
@@ -517,7 +521,7 @@ An ogive shows how observations accumulate across a distribution.
 
 <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;">
 
-  <div style="flex:1; min-width:300px;">
+  <div style="flex:1; min-width:min(300px,100%);">
     <img src="{{ 'descriptive/images/spss_frequencies_data.png' | relative_url }}"
          alt="SPSS data view"
          style="width:100%; height:auto;">
@@ -527,7 +531,7 @@ An ogive shows how observations accumulate across a distribution.
     </p>
   </div>
 
-  <div style="flex:1; min-width:300px;">
+  <div style="flex:1; min-width:min(300px,100%);">
     <img src="{{ 'descriptive/images/spss_frequencies.png' | relative_url }}"
          alt="SPSS frequencies output"
          style="width:100%; height:auto;">

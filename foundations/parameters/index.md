@@ -6,6 +6,8 @@ description: Understanding what parameters are, why they are fixed but unknown, 
 permalink: /foundations/parameters/
 section: foundations
 lesson_order: 17
+learning_resource: true
+translation_pair: fnd-parameters
 ---
 
 <meta name="esa-section" content="foundations">
@@ -19,10 +21,7 @@ lesson_order: 17
 <section class="hero hero-lesson">
   <div class="hero-card">
     <h1>Parameters</h1>
-
-    <div style="background:#fff3cd; border:1px solid #ffeeba; padding:12px 14px; margin:14px 0; border-radius:8px;">
-      <strong>🚧 Under Construction</strong> — Formal notation examples will be added.
-    </div>
+    <p><a href="/ar/foundations/parameters/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       A parameter is a numerical characteristic of a population.
@@ -103,7 +102,7 @@ lesson_order: 17
     <h2>Fixed but unknown</h2>
 
     <p>
-      For a given population, a parameter has one true value.
+      For a given population at a given time, a parameter has one true value.
     </p>
 
     <p>
@@ -116,7 +115,7 @@ lesson_order: 17
     </p>
 
     <p style="font-weight:600;">
-      Parameter → Fixed  
+      Parameter → Fixed<br>
       Statistic → Variable
     </p>
   </div>
@@ -166,6 +165,68 @@ lesson_order: 17
 
 <section class="section">
   <div class="content-narrow">
+    <h2>Notation</h2>
+
+    <p>
+      Parameters usually have Greek letters. The matching statistics usually have Latin letters or a hat.
+    </p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Common parameters and the statistics that estimate them">
+      <table style="display:table;min-width:0;white-space:normal">
+        <caption>Parameters and matching statistics</caption>
+        <thead><tr><th scope="col">Quantity</th><th scope="col">Parameter</th><th scope="col">Statistic</th></tr></thead>
+        <tbody>
+          <tr><td>Mean</td><td>μ</td><td>x̄</td></tr>
+          <tr><td>Variance</td><td>σ²</td><td>s²</td></tr>
+          <tr><td>Standard deviation</td><td>σ</td><td>s</td></tr>
+          <tr><td>Proportion</td><td>p</td><td>p̂</td></tr>
+          <tr><td>Correlation</td><td>ρ</td><td>r</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Notation varies. Some books write π for the population proportion and p for the sample proportion, so always check the definitions.
+    </p>
+  </div>
+</section>
+
+
+
+<section class="section">
+  <div class="content-narrow">
+    <h2>Worked example</h2>
+
+    <p>
+      A town has 12,000 voters, and 6,600 of them support a new park. The parameter is the population proportion:
+    </p>
+
+    <p>
+      p = 6,600 / 12,000 = 0.55
+    </p>
+
+    <p>
+      A reporter does not know this number. She asks a random sample of 400 voters, and 212 support the park. The statistic is:
+    </p>
+
+    <p>
+      p̂ = 212 / 400 = 0.53
+    </p>
+
+    <p>
+      Another sample of 400 voters would probably give another p̂. The value p = 0.55 would stay the same.
+    </p>
+
+    <p>
+      If the population changes, the parameter can change too. The proportion among voters under 30, or among all voters next year, is a different parameter.
+    </p>
+  </div>
+</section>
+
+
+
+<section class="section">
+  <div class="content-narrow">
     <h2>Why parameters are not directly observed</h2>
 
     <p>
@@ -182,6 +243,19 @@ lesson_order: 17
       Therefore, parameters remain unknown
       and must be estimated using samples.
     </p>
+  </div>
+</section>
+
+
+
+<section class="section">
+  <div class="content-narrow">
+    <h2>Two kinds of parameters</h2>
+
+    <ul class="bullets">
+      <li><strong>Parameters of a real population:</strong> a full count of the population would reveal the value, as in the example above.</li>
+      <li><strong>Parameters of a model:</strong> the probability of heads for a coin, or the slope of a regression line. No full count exists, because the model describes a process that could go on forever.</li>
+    </ul>
   </div>
 </section>
 

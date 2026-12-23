@@ -6,21 +6,6 @@ permalink: /mathematical-statistics/likelihood-and-log-likelihood/regularity-con
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 introduces the intuition behind regularity conditions.
-        Later versions will include formal theorem statements and counterexamples.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- SAVE STUDY PROGRESS; keep existing storage keys and labels -->
 <script>
 (function(){
@@ -115,7 +100,7 @@ sidebar: false
     <div class="card">
       <h3>Smoothness</h3>
       <p style="margin:0;">
-        The likelihood must be differentiable with respect to the parameter.
+        The log-likelihood is smooth in the parameter near the true value.
       </p>
     </div>
 
@@ -136,7 +121,21 @@ sidebar: false
     <div class="card">
       <h3>Finite information</h3>
       <p style="margin:0;">
-        Fisher information must be finite.
+        Fisher information must be finite and greater than zero.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Fixed support</h3>
+      <p style="margin:0;">
+        The set of possible data values does not depend on the parameter.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Identifiability</h3>
+      <p style="margin:0;">
+        Different parameter values give different distributions.
       </p>
     </div>
 
@@ -149,23 +148,68 @@ sidebar: false
   </div>
 
   <div class="card">
-    Regularity conditions fail in:
+    Common causes are:
     <ul class="bullets">
-      <li>Boundary parameter problems</li>
-      <li>Mixture models</li>
-      <li>Heavy-tailed distributions</li>
-      <li>Discrete parameter spaces</li>
+      <li><strong>Support that depends on the parameter</strong>, such as Uniform(0, θ)</li>
+      <li><strong>A true value on the boundary</strong>, such as a variance component equal to 0</li>
+      <li><strong>Mixture models with too many components</strong>, where some parameters are not identifiable</li>
+      <li><strong>Discrete parameter spaces</strong>, where derivatives do not exist</li>
     </ul>
   </div>
 
+  <p>
+    Heavy tails alone are not on this list. The Cauchy distribution has no mean, but its location parameter satisfies the conditions,
+    with information 1/2 per observation at scale 1. Its MLE is asymptotically normal, while its sample mean is not even consistent.
+  </p>
+
   <p class="muted-mini">
-    In such cases, classical asymptotic results may not hold.
+    In the cases listed above, classical asymptotic results may not hold.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>4) Why this matters</h2>
+    <h2>4) Counterexample: Uniform(0, θ)</h2>
+  </div>
+
+  <div class="card">
+    The likelihood is θ⁻ⁿ for θ at or above the largest observation, and 0 below it. So the MLE is the maximum:
+    \[
+    \hat{\theta} = X_{(n)} = \max_i X_i.
+    \]
+    The score is not zero there. The likelihood jumps.
+  </div>
+
+  <div class="card">
+    The error has a different rate and a different limit:
+    \[
+    n(\theta - X_{(n)})/\theta
+    \xrightarrow{d}
+    \text{Exponential}(1).
+    \]
+  </div>
+
+  <p>
+    The error shrinks like 1/n instead of 1/√n, it is never positive for the estimate, and its limit is not normal. A confidence interval of the form “estimate ± 1.96 standard errors” makes no sense here.
+  </p>
+
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Probability that the scaled error is above 1">
+    <table style="display:table;min-width:0;white-space:normal">
+      <caption>Exact value (1 − 1/n)ⁿ and its limit 1/e</caption>
+      <thead><tr><th scope="col">n</th><th scope="col">P(n(θ − max)/θ &gt; 1)</th></tr></thead>
+      <tbody>
+        <tr><td>5</td><td>0.328</td></tr>
+        <tr><td>20</td><td>0.358</td></tr>
+        <tr><td>100</td><td>0.366</td></tr>
+        <tr><td>limit</td><td>0.368</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>5) Why this matters</h2>
   </div>
 
   <div class="card">
@@ -173,11 +217,16 @@ sidebar: false
     \[
     \sqrt{n}(\hat{\theta}-\theta)
     \xrightarrow{d}
-    N\left(0, I(\theta)^{-1}\right).
+    N\left(0, I_1(\theta)^{-1}\right).
     \]
   </div>
 
   <p style="margin-top:.75rem;">
+    Here I₁(θ) is the information in <strong>one</strong> observation. For IID data the total information of the previous lessons is
+    I(θ) = n I₁(θ), so the approximate variance of the estimator is 1/I(θ) = 1/(n I₁(θ)).
+  </p>
+
+  <p>
     This asymptotic normality result underlies confidence intervals
     and hypothesis testing.
   </p>

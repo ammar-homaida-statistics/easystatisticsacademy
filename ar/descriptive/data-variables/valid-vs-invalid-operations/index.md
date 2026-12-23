@@ -229,6 +229,6 @@ translation_pair: dv-valid-vs-invalid-operations
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/descriptive/data-variables/measurement-scales/">→ السابق: مقاييس القياس</a>
-<a class="btn" href="/descriptive/tabular-summaries/" hreflang="en" lang="en" dir="ltr">Next block: Tabular Summaries (English) →</a>
+<a class="btn" href="/ar/descriptive/tabular-summaries/">الوحدة التالية: الملخصات الجدولية ←</a>
 </div>
 </div></section>
