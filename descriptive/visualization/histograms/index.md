@@ -92,7 +92,7 @@ sidebar: false
     </p>
 
     <p>
-      The height of each bar represents the frequency
+      When all bins have the same width, the height of each bar can show the frequency
       of observations within that interval.
     </p>
 
@@ -421,6 +421,39 @@ Although both use bars, histograms display numerical distributions while bar cha
     })();
     </script>
 
+    <h2>When Bins Have Different Widths</h2>
+
+    <p>
+      Readers judge a bar by its area. With equal bins, height and area tell the same story.
+      With unequal bins, frequencies as heights mislead, so the height should be the density:
+    </p>
+
+    <div class="formula-box">
+      Density = proportion of observations ÷ bin width
+    </div>
+
+    <p>
+      Take the 50 exam scores from the table above and merge the last two intervals into one of width 20:
+    </p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Frequency and density of three exam score intervals">
+      <table style="display:table;min-width:0;white-space:normal">
+        <caption>Three of the intervals after merging</caption>
+        <thead><tr><th scope="col">Scores</th><th scope="col">Width</th><th scope="col">Frequency</th><th scope="col">Density</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">60–69</th><td>10</td><td>10</td><td>0.020</td></tr>
+          <tr><th scope="row">70–79</th><td>10</td><td>15</td><td>0.030</td></tr>
+          <tr><th scope="row">80–99</th><td>20</td><td>18</td><td>0.018</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      By frequency, 80–99 would be the tallest bar. By density it is lower than 70–79, because its 18 students
+      are spread over twice the width: 18 ÷ 50 ÷ 20 = 0.018. On the density scale the areas of all bars add up to 1,
+      which is what makes a histogram comparable with a <a href="/descriptive/visualization/density-curves/">density curve</a>.
+    </p>
+
     <h2>Too Few Bins</h2>
 
     <p>
@@ -723,6 +756,8 @@ hist(scores)
         <li>Histograms differ fundamentally from bar charts</li>
 
         <li>Bin selection affects interpretation</li>
+
+        <li>With unequal bin widths, bar height must show density, not frequency</li>
 
         <li>Histograms help identify skewness and multiple peaks</li>
 

@@ -563,3 +563,30 @@
 - id: shape-hub
   en: /descriptive/shape/
   ar: /ar/descriptive/shape/
+- id: data-variables-hub
+  en: /descriptive/data-variables/
+  ar: /ar/descriptive/data-variables/
+- id: dv-what-does-it-mean-to-describe-data
+  en: /descriptive/data-variables/what-does-it-mean-to-describe-data/
+  ar: /ar/descriptive/data-variables/what-does-it-mean-to-describe-data/
+- id: dv-units-observations-and-variables
+  en: /descriptive/data-variables/units-observations-and-variables/
+  ar: /ar/descriptive/data-variables/units-observations-and-variables/
+- id: dv-categorical-vs-numerical
+  en: /descriptive/data-variables/categorical-vs-numerical/
+  ar: /ar/descriptive/data-variables/categorical-vs-numerical/
+- id: dv-nominal-vs-ordinal
+  en: /descriptive/data-variables/nominal-vs-ordinal/
+  ar: /ar/descriptive/data-variables/nominal-vs-ordinal/
+- id: dv-discrete-vs-continuous
+  en: /descriptive/data-variables/discrete-vs-continuous/
+  ar: /ar/descriptive/data-variables/discrete-vs-continuous/
+- id: dv-data-structure-and-datasets
+  en: /descriptive/data-variables/data-structure-and-datasets/
+  ar: /ar/descriptive/data-variables/data-structure-and-datasets/
+- id: dv-measurement-scales
+  en: /descriptive/data-variables/measurement-scales/
+  ar: /ar/descriptive/data-variables/measurement-scales/
+- id: dv-valid-vs-invalid-operations
+  en: /descriptive/data-variables/valid-vs-invalid-operations/
+  ar: /ar/descriptive/data-variables/valid-vs-invalid-operations/

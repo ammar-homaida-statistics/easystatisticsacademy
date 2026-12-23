@@ -4,6 +4,8 @@ title: Units, Observations, and Variables
 description: Learn the fundamental structure of datasets using units, observations, and variables — the language of all statistical analysis.
 permalink: /descriptive/data-variables/units-observations-and-variables/
 sidebar: false
+learning_resource: true
+translation_pair: dv-units-observations-and-variables
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,8 @@ sidebar: false
     </div>
 
     <h1>Units, Observations, and Variables</h1>
+
+    <p><a href="/ar/descriptive/data-variables/units-observations-and-variables/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الوحدات والمشاهدات والمتغيرات</a></p>
 
     <p class="lead">
       Every dataset has a structure.
@@ -353,7 +357,7 @@ while columns represent variables.
 
     <div class="concept-box">
 
-<strong>In practice: </strong>Datasets are not just table
+<strong>In practice:</strong>
 
 <p>
 In SPSS Data View:

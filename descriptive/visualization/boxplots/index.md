@@ -126,12 +126,6 @@ sidebar: false
       These values describe the location and spread of the data.
     </p>
 
-    <p>
-  Because quartiles divide the data into four equal parts,
-  the interval from Q1 to Q3 always contains the middle 50%
-  of observations.
-</p>
-
     <div class="table-wrap">
 
       <table>
@@ -183,16 +177,16 @@ sidebar: false
     <h2>Understanding Quartiles</h2>
 
     <p>
-      Quartiles divide ordered data into four equal parts.
+      Quartiles divide ordered data into four parts of about equal size.
     </p>
 
     <ul class="bullets">
 
-      <li>25% of observations fall below Q1</li>
+      <li>About 25% of observations fall below Q1</li>
 
-      <li>50% fall below the median</li>
+      <li>About 50% fall below the median</li>
 
-      <li>75% fall below Q3</li>
+      <li>About 75% fall below Q3</li>
 
     </ul>
 
@@ -201,10 +195,10 @@ sidebar: false
     </p>
 
     <p>
-  Because quartiles divide the data into four equal parts,
-  the interval from Q1 to Q3 always contains the middle 50%
-  of observations.
-</p>
+      The shares are exact only in special cases. In a small sample they can be clearly different,
+      and values equal to a quartile also change the count. The interval from Q1 to Q3
+      therefore holds roughly the middle half of the data, not always exactly 50%.
+    </p>
 
     <h2>A Numerical Example</h2>
 
@@ -261,15 +255,56 @@ sidebar: false
     </p>
 
 
+    <p>
+      Here 5 of the 9 values lie between Q1 and Q3, which is 56%, and 2 of the 9 lie below Q1, which is 22%.
+      With nine observations no interval can hold exactly half of them.
+    </p>
+
+    <h2>Quartiles Depend on the Method</h2>
+
+    <p>
+      There is no single definition of a sample quartile. Hyndman and Fan (1996) compared the versions
+      used in statistical software. For the nine values above, four common methods give two different boxes:
+    </p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Quartiles and upper fence of the nine values under four methods">
+      <table style="display:table;min-width:0;white-space:normal">
+        <caption>Quartiles of the same nine values</caption>
+        <thead><tr><th scope="col">Method</th><th scope="col">Q1</th><th scope="col">Q3</th><th scope="col">Upper fence</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Halves without the median</th><td>7.5</td><td>16</td><td>28.75</td></tr>
+          <tr><th scope="row">Halves with the median (hinges)</th><td>8</td><td>15</td><td>25.5</td></tr>
+          <tr><th scope="row">Linear interpolation</th><td>8</td><td>15</td><td>25.5</td></tr>
+          <tr><th scope="row">Position (n + 1)p</th><td>7.5</td><td>16</td><td>28.75</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      This lesson uses the first method, which is common in textbooks. R's <code>boxplot()</code> draws the hinges.
+      Linear interpolation is the default of <code>numpy.percentile</code> in Python and of <code>quantile()</code> in R.
+      The gaps between methods shrink as the sample grows, but in a small sample they can decide
+      whether a value is flagged. State the method when exact quartiles matter.
+    </p>
+
+    <p><small>Reference: Hyndman, R. J., &amp; Fan, Y. (1996). Sample quantiles in statistical packages. <em>The American Statistician</em>, 50(4), 361–365.</small></p>
+
     <section class="example-box" id="esa-boxplot-lab" aria-labelledby="esa-boxplot-title">
       <h2 id="esa-boxplot-title">Interactive Boxplot and Outlier Explorer</h2>
       <p>Enter 4 to 60 numerical observations separated by commas, spaces or line breaks.
-         Quartiles use the <strong>median of each half, excluding the overall median for odd n</strong>.
+         By default, quartiles use the <strong>median of each half, excluding the overall median for odd n</strong>.
          Whiskers reach the most extreme observations inside the 1.5 × IQR fences;
          flagged values are plotted individually.</p>
       <label for="esa-boxplot-data"><strong>Observed data</strong></label>
       <textarea id="esa-boxplot-data" rows="3" style="box-sizing:border-box;width:100%;max-width:590px;font:inherit"
                 spellcheck="false">5, 7, 8, 10, 12, 13, 15, 17, 20</textarea>
+      <p><label for="esa-boxplot-method"><strong>Quartile method</strong></label><br>
+        <select id="esa-boxplot-method" style="width:100%;max-width:340px;font:inherit">
+          <option value="halves" selected>Halves without the median</option>
+          <option value="hinges">Halves with the median (hinges)</option>
+          <option value="linear">Linear interpolation</option>
+          <option value="weibull">Position (n + 1)p</option>
+        </select></p>
       <p id="esa-boxplot-error" role="alert" hidden></p>
       <svg id="esa-boxplot-figure" role="img" aria-label="Boxplot showing quartiles, whiskers, and outliers"
            viewBox="0 0 500 180" style="display:block;width:100%;max-width:590px;height:auto">
@@ -289,21 +324,23 @@ sidebar: false
            lower/upper fences = <output id="esa-boxplot-fences">−5.25 / 28.75</output>.</p>
         <p>Whisker endpoints = <output id="esa-boxplot-whiskers">5 / 20</output>;
            flagged outliers = <output id="esa-boxplot-outliers">none</output>.</p>
+        <p>Observations from Q1 to Q3 = <output id="esa-boxplot-inside">5 of 9 (56%)</output>.</p>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px">
         <button id="esa-boxplot-reset" type="button" class="btn btn-outline">Reset example</button>
         <button id="esa-boxplot-extreme" type="button" class="btn btn-outline">Add extreme observation (120)</button>
       </div>
       <p class="muted-mini">Tukey-style fences flag potentially unusual observations; they
-         do not prove mistakes or justify automatic removal. Quartile conventions vary by
-         software; this lesson's example gives Q1 = 7.5 and Q3 = 16 for the nine values above.
+         do not prove mistakes or justify automatic removal.
          These whiskers are <em>not</em> necessarily the overall minimum and maximum.</p>
+      <p><strong>Try this:</strong> change the last value from 20 to 27 and switch the method.
+         The hinges and linear interpolation flag 27, the other two methods do not.</p>
     </section>
     <script>
     (() => {
       "use strict";
       const root=document.getElementById("esa-boxplot-lab");if(!root)return;
-      const get=id=>root.querySelector("#esa-boxplot-"+id),data=get("data");
+      const get=id=>root.querySelector("#esa-boxplot-"+id),data=get("data"),method=get("method");
       const ns="http://www.w3.org/2000/svg";
       const make=(name,atts)=>{
         const e=document.createElementNS(ns,name);
@@ -316,7 +353,7 @@ sidebar: false
       function invalid(msg){
         get("error").hidden=false;get("error").textContent=msg;
         get("figure").setAttribute("hidden","");
-        for(const id of ["n","min","q1","median","q3","max","iqr","fences","whiskers","outliers"])
+        for(const id of ["n","min","q1","median","q3","max","iqr","fences","whiskers","outliers","inside"])
           get(id).textContent="—";
       }
       function render(){
@@ -329,9 +366,14 @@ sidebar: false
           return;
         }
         values.sort((a,b)=>a-b);
-        const n=values.length,k=Math.floor(n/2);
-        const low=values.slice(0,k),high=values.slice(n-k);
-        const q1=median(low),q2=median(values),q3=median(high);
+        const n=values.length,k=method.value==="hinges"?Math.ceil(n/2):Math.floor(n/2);
+        const at=h=>{const i=Math.floor(h);return i+1<n?values[i]+(h-i)*(values[i+1]-values[i]):values[n-1]};
+        const position=p=>method.value==="linear"?at((n-1)*p):at((n+1)*p-1);
+        const halves=method.value==="halves"||method.value==="hinges";
+        const q2=median(values);
+        const q1=halves?median(values.slice(0,k)):position(0.25);
+        const q3=halves?median(values.slice(n-k)):position(0.75);
+        const box=values.filter(v=>v>=q1-1e-10&&v<=q3+1e-10).length;
         const iqr=q3-q1,lower=q1-1.5*iqr,upper=q3+1.5*iqr;
         const inside=values.filter(v=>v>=lower-1e-10&&v<=upper+1e-10);
         if(!inside.length){invalid("There are no valid whisker endpoints.");return}
@@ -341,7 +383,8 @@ sidebar: false
         get("figure").removeAttribute("hidden");
         const list={n,min:vmin,q1,median:q2,q3,max:vmax,iqr,
           fences:fmt(lower)+" / "+fmt(upper),whiskers:fmt(wlo)+" / "+fmt(whi),
-          outliers:outliers.length?outliers.map(fmt).join(", "):"none"};
+          outliers:outliers.length?outliers.map(fmt).join(", "):"none",
+          inside:box+" of "+n+" ("+Math.round(100*box/n)+"%)"};
         for(const [key,val] of Object.entries(list))
           get(key).textContent=typeof val==="number"?fmt(val):String(val);
         const delta=vmax-vmin;
@@ -364,8 +407,9 @@ sidebar: false
           ", "+outliers.length+" flagged outliers.");
       }
       data.addEventListener("input",render);
+      method.addEventListener("change",render);
       get("reset").addEventListener("click",()=>{
-        data.value="5, 7, 8, 10, 12, 13, 15, 17, 20";render();
+        data.value="5, 7, 8, 10, 12, 13, 15, 17, 20";method.value="halves";render();
       });
       get("extreme").addEventListener("click",()=>{
         const parts=data.value.trim().split(/[\s,;]+/).filter(Boolean);
@@ -397,7 +441,7 @@ sidebar: false
     </ul>
 
     <p>
-      This region contains the middle 50% of observations.
+      This region contains about the middle 50% of observations.
     </p>
 
     <p>
@@ -447,12 +491,8 @@ sidebar: false
 
     <p>
   The IQR measures the distance between the first and third quartiles,
-  capturing the spread of the middle 50% of observations.
+  capturing the spread of roughly the middle 50% of observations.
 </p>
-
-    <p>
-      The IQR measures the spread of the middle 50% of observations.
-    </p>
 
     <p>
       It is resistant to extreme values and widely used in statistics.
@@ -772,7 +812,9 @@ boxplot(scores)
 
         <li>Boxplots summarize distributions using the five-number summary</li>
 
-        <li>The box contains the middle 50% of observations</li>
+        <li>The box contains about the middle 50% of observations</li>
+
+        <li>Software packages use different quartile methods, so small samples can give different boxes</li>
 
         <li>The median is displayed inside the box</li>
 

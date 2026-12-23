@@ -124,6 +124,15 @@ lang: ar
 <p><a href="/ar/modeling/extensions/link-functions/">دوال الربط — درس عربي في الفرق بين تحويل المتوسط وتحويل البيانات</a></p>
 <p><a href="/ar/modeling/extensions/comparing-linear-and-logistic/">مقارنة الانحدار الخطي بالانحدار اللوجستي — درس عربي مع مثال يلائم النموذجين على البيانات نفسها</a></p>
 <p><a href="/ar/modeling/extensions/bridge-to-machine-learning/">جسر إلى تعلم الآلة — درس عربي ختامي لوحدة التوسيعات</a></p>
+<p><a href="/ar/descriptive/data-variables/">الوحدة 1 — البيانات والمتغيرات: صفحة الوحدة بثمانية دروس عربية</a></p>
+<p><a href="/ar/descriptive/data-variables/what-does-it-mean-to-describe-data/">ماذا يعني وصف البيانات؟ — درس عربي يفتتح الإحصاء الوصفي</a></p>
+<p><a href="/ar/descriptive/data-variables/units-observations-and-variables/">الوحدات والمشاهدات والمتغيرات — درس عربي في بنية مجموعة البيانات</a></p>
+<p><a href="/ar/descriptive/data-variables/categorical-vs-numerical/">البيانات الفئوية مقابل العددية — درس عربي في أنواع المتغيرات</a></p>
+<p><a href="/ar/descriptive/data-variables/nominal-vs-ordinal/">البيانات الاسمية مقابل الرتبية — درس عربي مع مقياس ليكرت</a></p>
+<p><a href="/ar/descriptive/data-variables/discrete-vs-continuous/">البيانات المنفصلة مقابل المتصلة — درس عربي في العدّ والقياس</a></p>
+<p><a href="/ar/descriptive/data-variables/data-structure-and-datasets/">بنية البيانات ومجموعات البيانات — درس عربي في البيانات المرتبة</a></p>
+<p><a href="/ar/descriptive/data-variables/measurement-scales/">مقاييس القياس — درس عربي في المقاييس الأربعة وحدودها</a></p>
+<p><a href="/ar/descriptive/data-variables/valid-vs-invalid-operations/">العمليات الصالحة وغير الصالحة — درس عربي ختامي لوحدة البيانات والمتغيرات</a></p>
 <p><a href="/ar/descriptive/spread/">الوحدة 5 — مقاييس التشتت: صفحة الوحدة العربية ودروسها بالترتيب</a></p>
 <p><a href="/ar/descriptive/spread/interquartile-range/">المدى الربيعي (IQR) — درس عربي في مقاومة القيم المتطرفة</a></p>
 <p><a href="/ar/descriptive/spread/variance/">التباين — درس عربي مع مثال محسوب خطوة بخطوة</a></p>

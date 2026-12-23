@@ -4,6 +4,8 @@ title: Nominal vs Ordinal Data
 description: Learn the difference between nominal and ordinal categorical variables and why ordering changes interpretation and analysis.
 permalink: /descriptive/data-variables/nominal-vs-ordinal/
 sidebar: false
+learning_resource: true
+translation_pair: dv-nominal-vs-ordinal
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,8 @@ sidebar: false
     </div>
 
     <h1>Nominal vs Ordinal Data</h1>
+
+    <p><a href="/ar/descriptive/data-variables/nominal-vs-ordinal/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: البيانات الاسمية مقابل البيانات الرتبية</a></p>
 
     <p class="lead">
       Not all categorical variables behave the same way.
@@ -548,6 +552,7 @@ This example creates an ordinal satisfaction variable.
 
 ratings = pd.Categorical(
     ["Poor", "Good", "Excellent"],
+    categories=["Poor", "Fair", "Good", "Excellent"],
     ordered=True
 )
 </code></pre>
@@ -560,9 +565,15 @@ This example creates an ordered factor in R.
 
 <pre><code>ratings <- factor(
   c("Poor", "Good", "Excellent"),
+  levels = c("Poor", "Fair", "Good", "Excellent"),
   ordered = TRUE
 )
 </code></pre>
+
+<p>
+Always list the categories in order. Without the list, both programs sort them alphabetically,
+so Excellent would rank below Poor.
+</p>
 
     <!-- TAKEAWAYS -->
     <div class="summary-box">

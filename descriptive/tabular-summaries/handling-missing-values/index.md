@@ -330,7 +330,7 @@ A missing value indicates unknown information.
     </div>
 
     <p>
-      The mean should be calculated from the available values:
+      Most software drops the missing value and averages the rest:
     </p>
 
     <div class="formula-box">
@@ -338,7 +338,35 @@ Mean = (3000 + 3500 + 4000) / 3 = 3500
 </div>
 
     <p>
-      Treating the missing value as zero would create an incorrect result.
+      This is the mean of the three people who answered. Counting the missing income as zero gives
+      10500 / 4 = 2625, which is wrong, because the income is unknown and not zero.
+    </p>
+
+    <p>
+      Whether 3500 also describes all four people depends on <strong>why</strong> the value is missing.
+      If the fourth person skipped the question because the income is high, say 10000, the mean of all four is
+      20500 / 4 = 5125, and the available mean is far too low. Nothing in the three recorded values reveals this.
+    </p>
+
+    <h2>Why the Reason Matters</h2>
+
+    <p>
+      Statisticians distinguish three mechanisms:
+    </p>
+
+    <ul class="bullets">
+
+      <li><strong>Missing completely at random (MCAR):</strong> missingness is unrelated to any value, for example a lost page. The available mean is correct on average, only less precise.</li>
+
+      <li><strong>Missing at random (MAR):</strong> missingness depends only on values you did record, such as age. The available mean can be biased, but the recorded values can be used to correct it.</li>
+
+      <li><strong>Missing not at random (MNAR):</strong> missingness depends on the unknown value itself, as with high incomes above. The data alone cannot repair the bias.</li>
+
+    </ul>
+
+    <p>
+      The data at hand cannot prove which mechanism is at work, so report how many values are missing and what is known about the reason.
+      The lesson <a href="/foundations/missing-data/">Missing Data</a> has an interactive laboratory that compares the three.
     </p>
 
     <h2>Reporting Missing Values</h2>
@@ -418,30 +446,38 @@ Mean = (3000 + 3500 + 4000) / 3 = 3500
 
     <div class="table-wrap">
 
-      <table>
+      <table style="display:table;min-width:0;white-space:normal">
 
         <thead>
           <tr>
-            <th>Response</th>
-            <th>Frequency</th>
+            <th scope="col">Response</th>
+            <th scope="col">Frequency</th>
+            <th scope="col">Percent</th>
+            <th scope="col">Valid percent</th>
           </tr>
         </thead>
 
         <tbody>
 
           <tr>
-            <td>Yes</td>
+            <th scope="row">Yes</th>
             <td>120</td>
+            <td>60.0%</td>
+            <td>64.9%</td>
           </tr>
 
           <tr>
-            <td>No</td>
+            <th scope="row">No</th>
             <td>65</td>
+            <td>32.5%</td>
+            <td>35.1%</td>
           </tr>
 
           <tr>
-            <td>Missing</td>
+            <th scope="row">Missing</th>
             <td>15</td>
+            <td>7.5%</td>
+            <td>—</td>
           </tr>
 
         </tbody>
@@ -449,6 +485,16 @@ Mean = (3000 + 3500 + 4000) / 3 = 3500
       </table>
 
     </div>
+
+    <p>
+      The <strong>percent</strong> divides by all 200 people. The <strong>valid percent</strong> divides by the 185 who answered.
+      Always say which one you report.
+    </p>
+
+    <p>
+      The gap also shows how much is unknown. If all 15 missing people would have said No, the share of Yes is 120 / 200 = 60.0%.
+      If all would have said Yes, it is 135 / 200 = 67.5%. Without further assumptions, the share among all 200 people lies between these limits.
+    </p>
 
     <p>
       Including a missing category often helps assess data quality.
@@ -535,6 +581,12 @@ Mean = (3000 + 3500 + 4000) / 3 = 3500
       understanding the concept remains more important than knowing the software commands.
     </p>
 
+    <p>
+      Defaults also differ. <code>mean()</code> in R returns <code>NA</code> when a value is missing, unless you set <code>na.rm = TRUE</code>.
+      The <code>mean()</code> method in pandas skips missing values without a message.
+      A code such as −99 is worse: until it is declared as missing, every program averages it as a real number.
+    </p>
+
     <h2>Good Statistical Practice</h2>
 
     <p>
@@ -614,7 +666,9 @@ sum(is.na(x))
 
         <li>Good practice requires reporting missing values explicitly</li>
 
-        <li>Frequency tables can include missing values as a separate category</li>
+        <li>The mean of the available values can be biased when missingness is related to the value</li>
+
+        <li>Percent and valid percent use different denominators</li>
 
         <li>Examining missingness is an important part of descriptive analysis</li>
 
