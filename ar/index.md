@@ -200,5 +200,12 @@ lang: ar
 <p><a href="/ar/probability/distributions/bernoulli-distribution/">توزيع برنولي — شرح عربي ومختبر تفاعلي للاحتمالات والمتوسط والتباين</a></p>
 <p><a href="/ar/probability/conditional/what-is-conditional-probability/">ما الاحتمال الشرطي؟ شرح عربي مع مختبر تفاعلي لجدول الأحداث 2 × 2</a></p>
 <p><a href="/ar/probability/random-variables/variance-and-standard-deviation/">التباين والانحراف المعياري للمتغير العشوائي — شرح عربي وأمثلة محلولة</a></p>
+<p><a href="/ar/probability/sampling-distributions/">وحدة توزيعات المعاينة — ستة دروس عربية من الخطأ المعياري إلى توزيع F</a></p>
+<p><a href="/ar/probability/sampling-distributions/what-is-a-sampling-distribution/">ما توزيع المعاينة؟ — درس عربي في تغير الإحصاءات بين العيّنات</a></p>
+<p><a href="/ar/probability/sampling-distributions/standard-error-and-estimators/">الخطأ المعياري والمقدِّرات — درس عربي في قياس عدم يقين التقدير</a></p>
+<p><a href="/ar/probability/sampling-distributions/z-statistic-and-ci/">إحصاءة z وفترات الثقة — درس عربي بأمثلة محسوبة</a></p>
+<p><a href="/ar/probability/sampling-distributions/t-distribution-and-t-test/">توزيع t واختبار t — درس عربي مع مستكشف تفاعلي</a></p>
+<p><a href="/ar/probability/sampling-distributions/chi-square-and-variance/">توزيع كاي تربيع والتباين — درس عربي في فترة الثقة للتباين وحدودها</a></p>
+<p><a href="/ar/probability/sampling-distributions/f-distribution-and-anova-preview/">توزيع F ومدخل إلى تحليل التباين — درس عربي في مقارنة عدة مجموعات</a></p>
 <p><a href="/" lang="en" dir="ltr">English homepage</a></p>
 </div></section>

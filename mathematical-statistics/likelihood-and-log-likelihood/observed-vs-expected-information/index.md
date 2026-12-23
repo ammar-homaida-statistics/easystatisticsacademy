@@ -6,21 +6,6 @@ permalink: /mathematical-statistics/likelihood-and-log-likelihood/observed-vs-ex
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 introduces curvature and the distinction between observed
-        and expected information. Later versions will connect this to asymptotic normality.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- SAVE STUDY PROGRESS; keep existing storage keys and labels -->
 <script>
 (function(){
@@ -56,7 +41,7 @@ sidebar: false
       <h1>4. Observed vs Expected Information</h1>
 
       <p class="lead">
-        The curvature of the log-likelihood determines estimator precision.
+        The curvature of the log-likelihood is closely linked to the precision of the estimator.
         Information measures that curvature.
       </p>
 
@@ -95,7 +80,7 @@ sidebar: false
   </div>
 
   <p style="margin-top:.75rem;">
-    At a maximum, this quantity is negative.
+    At a smooth interior maximum this quantity is zero or negative, and usually negative.
   </p>
 
   <div class="card">
@@ -116,15 +101,24 @@ sidebar: false
   </div>
 
   <div class="card">
-    Observed information is defined as
+    The curvature function of the observed sample is
     \[
-    J(\theta)
-    =
-    -\frac{\partial^2}{\partial \theta^2} \ell(\theta).
+    J(\theta) = -\frac{\partial^2}{\partial \theta^2}\,\ell(\theta).
+    \]
+    The <strong>observed information</strong> is its value at the MLE, J(θ̂).
+  </div>
+
+  <p>
+    The point of evaluation matters. The standard error of the MLE uses the curvature at the peak of the log-likelihood, not at another value of θ:
+  </p>
+
+  <div class="card">
+    \[
+    \widehat{\operatorname{SE}}(\hat{\theta}) = \frac{1}{\sqrt{J(\hat{\theta})}}.
     \]
   </div>
 
-  <p style="margin-top:.75rem;">
+  <p class="muted-mini">
     It depends on the specific observed sample.
   </p>
 </section>
@@ -192,7 +186,7 @@ sidebar: false
     <div class="card">
       <h3>Variance link (preview)</h3>
       <p style="margin:0;">
-        Later: Var(θ̂) ≈ 1 / I(θ).
+        In large samples from a regular model, Var(θ̂) ≈ 1/I(θ), where I(θ) is the information in all n observations.
       </p>
     </div>
 
@@ -205,39 +199,44 @@ sidebar: false
   </div>
 
   <div class="card">
-    From previous lesson,
+    With s successes in n trials,
     \[
-    U(p)
-    =
-    \frac{\sum X_i}{p}
-    -
-    \frac{n-\sum X_i}{1-p}.
+    J(p) = \frac{s}{p^2} + \frac{n-s}{(1-p)^2}.
+    \]
+    \[
+    I(p) = \frac{n}{p(1-p)}.
     \]
   </div>
 
-  <div class="card">
-    Second derivative:
-    \[
-    -\frac{\partial^2}{\partial p^2} \ell(p)
-    =
-    \frac{\sum X_i}{p^2}
-    +
-    \frac{n-\sum X_i}{(1-p)^2}.
-    \]
-  </div>
-
-  <div class="card">
-    Expected information:
-    \[
-    I(p)
-    =
-    \frac{n}{p(1-p)}.
-    \]
-  </div>
-
-  <p class="muted-mini">
-    Information increases with sample size.
+  <p>
+    Take s = 7 and n = 10, so p̂ = 0.7. At p̂ the two are equal in this model. At other values of p they differ.
   </p>
+
+  <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Observed curvature and expected information for seven successes in ten trials">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <caption>s = 7, n = 10</caption>
+      <thead><tr><th scope="col">p</th><th scope="col">J(p)</th><th scope="col">I(p)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0.6</th><td>38.19</td><td>41.67</td></tr>
+        <tr><th scope="row">0.7</th><td>47.62</td><td>47.62</td></tr>
+        <tr><th scope="row">0.8</th><td>85.94</td><td>62.50</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    The estimated standard error is 1/√47.62 = 0.145.
+  </p>
+
+  <p>
+    In many models J(θ̂) and I(θ̂) are different numbers, for example for the location of a Cauchy distribution. Both give valid large-sample standard errors
+    when the model is correct. Software often reports the observed version.
+  </p>
+
+  <div class="card">
+    <strong>Limit of the approximation.</strong> If all ten observations are 0, then p̂ = 0 is on the boundary. The curvature formula cannot be used there,
+    and a standard error of zero would be misleading.
+  </div>
 </section>
 
 <section class="section section-slim">

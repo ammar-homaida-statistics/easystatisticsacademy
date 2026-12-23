@@ -5,6 +5,8 @@
   const root=document.getElementById("esa-t-normal-explorer");
   if(!root)return;
   const id=s=>document.getElementById(s);
+  // Batch #127: an Arabic page sets data-locale="ar" and reuses the same element IDs.
+  const AR=root.dataset.locale==="ar",iso=v=>"\u2066"+v+"\u2069";
   const nControl=id("esa-t-normal-n");
   const confidenceControl=id("esa-t-normal-confidence");
   const svg=id("esa-t-normal-plot");
@@ -97,11 +99,13 @@
   function draw(df,tStar,zStar,confidence){
     const plot=svg;
     plot.replaceChildren(
-      el("title",{},"Student t and standard normal probability densities"),
-      el("desc",{},"Blue solid curve: Student-t with degrees of freedom equal to n minus one. Green dashed curve: standard normal. The two-sided critical values are shown where they fit on the plot."),
+      el("title",{},AR?"كثافتا توزيع ستيودنت t والتوزيع الطبيعي المعياري":"Student t and standard normal probability densities"),
+      el("desc",{},AR
+        ?"المنحنى الأزرق المتصل: توزيع ستيودنت t بدرجات حرية تساوي حجم العيّنة ناقص واحد. المنحنى الأخضر المتقطع: التوزيع الطبيعي المعياري. تظهر القيم الحرجة ذات الطرفين عندما تقع داخل الرسم."
+        :"Blue solid curve: Student-t with degrees of freedom equal to n minus one. Green dashed curve: standard normal. The two-sided critical values are shown where they fit on the plot."),
       el("line",{x1:45,y1:237,x2:630,y2:237,stroke:"currentColor","stroke-width":1.3}),
       el("line",{x1:45,y1:237,x2:45,y2:22,stroke:"currentColor","stroke-width":1.3}),
-      el("text",{x:11,y:30,"font-size":12,fill:"currentColor"},"Density"),
+      el("text",{x:11,y:30,"font-size":12,fill:"currentColor"},AR?"الكثافة":"Density"),
       el("text",{x:622,y:260,"font-size":12,fill:"currentColor"},"x")
     );
     for(let x=-6;x<=6;x+=2){
@@ -126,8 +130,10 @@
           stroke:color,"stroke-dasharray":dash,"stroke-width":1.5,opacity:.75}));
       }
     }
-    svg.setAttribute("aria-label",
-      "Student-t distribution with "+df+" degrees of freedom and standard normal. "+
+    svg.setAttribute("aria-label",AR
+      ?"توزيع ستيودنت t بعدد "+df+" من درجات الحرية والتوزيع الطبيعي المعياري. مستوى الثقة "+confidence+
+        "%: قيمة t الحرجة "+iso("±"+fmt(tStar))+"، وقيمة z الحرجة "+iso("±"+fmt(zStar))+". قد تقع بعض الخطوط الحرجة خارج مدى الرسم."
+      :"Student-t distribution with "+df+" degrees of freedom and standard normal. "+
       confidence+" percent confidence: t critical ±"+fmt(tStar)+
       ", z critical ±"+fmt(zStar)+". Some critical lines may be outside plotted x range.");
   }
@@ -148,8 +154,12 @@
     id("esa-t-normal-zmargin").textContent=fmt(zStar*se);
     id("esa-t-normal-ratio").textContent=fmt(tStar/zStar);
     id("esa-t-normal-tail").textContent=(100-confidence)/2+"%";
-    id("esa-t-normal-note").textContent=
-      "Illustration assumes numerical values s = σ = 1, with one-sample df = n − 1. "+
+    id("esa-t-normal-note").textContent=AR
+      ?"يفترض التوضيح أن القيمتين العدديتين "+iso("s = σ = 1")+"، وأن درجات الحرية لعيّنة واحدة "+iso("df = n − 1")+". "+
+        "يستعمل هامش t الانحراف المعياري للعيّنة "+iso("s")+"، أما مقارنة z فتفترض أن "+iso("σ")+" معلوم. "+
+        (tStar>6?"تقع قيمة t الحرجة خارج مدى الرسم "+iso("±6")+". ":"")+
+        "يكون توزيع t المرجعي دقيقًا لمشاهدات مستقلة متماثلة التوزيع من مجتمع طبيعي عندما يكون "+iso("σ")+" مجهولًا، أما تقريب العيّنات الكبيرة فيحتاج إلى شروط إضافية."
+      :"Illustration assumes numerical values s = σ = 1, with one-sample df = n − 1. "+
       "The t margin uses the estimated sample SD s; the z comparison assumes known population σ. "+
       (tStar>6?"The t critical value lies outside the plotted ±6 range. ":"")+
       "The t reference law is exact for an iid normal population with unknown σ; "+

@@ -23,22 +23,6 @@ math: true
   }
 </style>
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 introduces the delta method as a tool for approximating
-        the distribution of transformed estimators using Taylor expansion.
-        Later versions will include multivariate forms and detailed proofs.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- Continue-reading tracking -->
 <script>
 (function(){
@@ -172,7 +156,7 @@ to be derived easily.
 
 <div class="card">
 
-If
+If \(g\) is differentiable at \(\theta\) with \(g'(\theta)\neq 0\), and
 
 \[
 \sqrt{n}(\hat{\theta}-\theta)
@@ -191,7 +175,7 @@ N(0,[g'(\theta)]^2\sigma^2).
 </div>
 
 <p class="muted-mini">
-The variance is scaled by the square of the derivative.
+The variance of the limit is scaled by the square of the derivative.
 </p>
 
 </section>
@@ -227,7 +211,7 @@ Confidence intervals for transformed parameters use this result.
 <div class="card">
 <h3>General applicability</h3>
 <p style="margin:0;">
-The method applies whenever the estimator is asymptotically normal.
+The method needs an asymptotically normal estimator and a function that is differentiable at the true value with a nonzero derivative.
 </p>
 </div>
 
@@ -236,61 +220,54 @@ The method applies whenever the estimator is asymptotically normal.
 </section>
 
 <section class="section">
-<div class="section-head">
-<h2>5) Example</h2>
-</div>
+  <div class="section-head">
+    <h2>5) Example: the logarithm of a proportion</h2>
+  </div>
 
-<div class="card">
+  <div class="card">
+    For the sample proportion of n Bernoulli(p) observations with 0 &lt; p &lt; 1,
+    \[
+    \sqrt{n}(\hat{p}-p) \xrightarrow{d} N(0,\,p(1-p)).
+    \]
+    Take g(p) = log(p), so g′(p) = 1/p. The delta method gives
+    \[
+    \sqrt{n}(\log\hat{p}-\log p) \xrightarrow{d} N\!\left(0,\,\frac{1-p}{p}\right).
+    \]
+  </div>
 
-Suppose
+  <p>
+    For large n this leads to the usual standard error
+  </p>
 
-\[
-\hat{p}
-\sim
-N\left(p,\frac{p(1-p)}{n}\right)
-\]
+  <div class="card">
+    \[
+    \operatorname{SE}(\log\hat{p}) \approx \sqrt{\frac{1-p}{np}}.
+    \]
+    With p = 0.3 and n = 100 it is √(0.7/30) = 0.153.
+  </div>
 
-for large \(n\).
+  <div class="card">
+    <strong>This is not the exact variance of log p̂.</strong> With probability (1 − p)ⁿ all observations are 0, and then log p̂ is minus infinity.
+    So log p̂ has no finite variance for any n. The formula is the variance of the limiting normal distribution, divided by n.
+    With p = 0.1 and n = 20 the probability of p̂ = 0 is 12.2%, and the approximation should not be used.
+  </div>
+</section>
 
-</div>
+<section class="section">
+  <div class="section-head">
+    <h2>6) When the derivative is zero</h2>
+  </div>
 
-<p>
-Consider the transformation
+  <div class="card">
+    If g′(θ) = 0, the first-order term vanishes and √n is the wrong scale. If g″(θ) exists and is not zero, then
+    \[
+    n\,(g(\hat{\theta})-g(\theta)) \xrightarrow{d} \frac{\sigma^2 g''(\theta)}{2}\,\chi^2_1.
+    \]
+  </div>
 
-\[
-g(p)=\log(p).
-\]
-
-</p>
-
-<div class="card">
-
-The derivative is
-
-\[
-g'(p)=\frac{1}{p}.
-\]
-
-</div>
-
-<div class="card">
-
-Therefore
-
-\[
-Var(\log(\hat{p}))
-\approx
-\frac{1}{p^2}
-\cdot
-\frac{p(1-p)}{n}.
-\]
-
-</div>
-
-<p class="muted-mini">
-The delta method approximates the variance of transformed estimators.
-</p>
-
+  <p>
+    For g(x) = x² and θ = 0 the limit is σ²χ²₁, which has variance 2σ⁴. This agrees with the exact variance 2v² of the explorer below, because v = σ²/n.
+  </p>
 </section>
 
 <section class="section" aria-labelledby="esa-delta-title">

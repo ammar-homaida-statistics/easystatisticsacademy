@@ -4,6 +4,8 @@ title: t Distribution and t Test
 description: Learn why the t-distribution is needed, how it differs from the normal distribution, and how t-tests are used for inference about means.
 permalink: /probability/sampling-distributions/t-distribution-and-t-test/
 sidebar: false
+learning_resource: true
+translation_pair: sd-t-distribution
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,8 @@ sidebar: false
 
     <h1>t Distribution and t Test</h1>
 {% include lab-noscript.html %}
+
+    <p><a href="/ar/probability/sampling-distributions/t-distribution-and-t-test/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       The z-distribution works well when population variability is known.

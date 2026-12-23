@@ -6,21 +6,6 @@ permalink: /mathematical-statistics/alternative-estimation-methods/robustness-pr
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 introduces robustness as a key concept when model assumptions fail.
-        Later versions will include robust estimators, influence functions, and breakdown points.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- Continue-reading tracking -->
 <script>
   (function () {
@@ -64,7 +49,7 @@ sidebar: false
       <h1>5. Robustness (Preview)</h1>
 
       <p class="lead">
-        Real data rarely satisfy ideal assumptions.
+        Real data rarely satisfy the model assumptions exactly.
         Robustness studies how estimation behaves when models are wrong.
       </p>
 
@@ -92,112 +77,116 @@ sidebar: false
 
 <section class="section">
   <div class="section-head">
-    <h2>1) Model assumptions vs reality</h2>
+    <h2>1) Models are approximations</h2>
   </div>
 
-  <div class="card">
-    Statistical models assume:
-    <ul class="bullets">
-      <li>Correct distribution form</li>
-      <li>Independence</li>
-      <li>No outliers</li>
-    </ul>
-  </div>
-
-  <p style="margin-top:.75rem;">
-    In practice, these assumptions are often violated.
+  <p>
+    Typical assumptions are a particular distribution, independent observations, and one common distribution for all of them. An outlier is not an assumption: it is an observation that fits the assumed model badly.
+  </p>
+  <p>
+    An estimator is <strong>robust</strong> if small departures from the model change its behavior only a little. Robustness always refers to a particular kind of departure.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>2) Sensitivity to violations</h2>
+    <h2>2) One bad value</h2>
+  </div>
+
+  <p>
+    Take the data 10, 11, 12, 13 and 14, and suppose that 14 is recorded as 140.
+  </p>
+  <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Mean and median before and after one recording error">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <caption>One of five values is wrong</caption>
+      <thead><tr><th scope="col">Estimator</th><th scope="col">Correct data</th><th scope="col">With 140</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Mean</th><td>12</td><td>37.2</td></tr>
+        <tr><th scope="row">Median</th><td>12</td><td>12</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>3) Three ways to measure robustness</h2>
   </div>
 
   <div class="grid grid-2">
 
     <div class="card">
-      <h3>Non-robust estimators</h3>
+      <h3>Influence function</h3>
       <p style="margin:0;">
-        Strongly affected by outliers or misspecification.
+        The effect of a tiny amount of contamination at the point x. For the mean it is x − μ, which has no limit. For the median it is bounded.
       </p>
     </div>
 
     <div class="card">
-      <h3>Robust estimators</h3>
+      <h3>Breakdown point</h3>
       <p style="margin:0;">
-        Remain stable under small deviations.
+        The smallest share of bad values that can move the estimate without limit. It is 1/n for the mean and about 50% for the median.
       </p>
     </div>
 
     <div class="card">
-      <h3>Example</h3>
+      <h3>Efficiency</h3>
       <p style="margin:0;">
-        Mean vs median under extreme values.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Goal</h3>
-      <p style="margin:0;">
-        Balance efficiency and stability.
+        The precision that is lost when the assumed model is true after all.
       </p>
     </div>
 
   </div>
-</section>
-
-<section class="section">
-  <div class="section-head">
-    <h2>3) Key robustness concepts</h2>
-  </div>
-
-  <div class="card">
-    Important ideas include:
-    <ul class="bullets">
-      <li>Influence of individual observations</li>
-      <li>Breakdown point</li>
-      <li>Resistance to outliers</li>
-    </ul>
-  </div>
-
-  <p class="muted-mini">
-    These measure how sensitive an estimator is.
+  <p style="margin-top:.75rem;">
+    A 10% trimmed mean removes 10% of the values at each end. It resists bad values up to about 10% of the sample.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>4) Tradeoff with efficiency</h2>
-  </div>
-
-  <div class="card">
-    Highly robust estimators may be less efficient
-    when assumptions are perfectly satisfied.
+    <h2>4) The price of robustness, and its reward</h2>
   </div>
 
   <p>
-    Choosing an estimator depends on the data context.
+    Suppose 90% of the observations are standard normal and 10% come from a normal distribution with the same mean but a larger standard deviation. The table gives n times the large-sample variance.
+  </p>
+  <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Large-sample variance of mean and median when ten percent of the data have a larger spread">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <caption>10% of the data with a larger SD</caption>
+      <thead><tr><th scope="col">SD of the 10%</th><th scope="col">Mean</th><th scope="col">Median</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1 (no contamination)</th><td>1.00</td><td>1.57</td></tr>
+        <tr><th scope="row">3</th><td>1.80</td><td>1.80</td></tr>
+        <tr><th scope="row">5</th><td>3.40</td><td>1.86</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    With clean normal data the median needs about 57% more observations than the mean for the same precision. With 10% contamination at SD 3 the two are equal, and at SD 5 the mean is much worse. Such contamination is hard to see in a plot of a small sample.
+  </p>
+  <p>
+    Huber (1964) proposed an estimator between the two: it treats central observations like the mean and limits the effect of distant ones.
+  </p>
+  <p class="muted-mini">
+    Huber, P. J. (1964). Robust estimation of a location parameter. The Annals of Mathematical Statistics, 35(1), 73–101.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>5) Why robustness matters</h2>
+    <h2>5) What robust estimators do not repair</h2>
   </div>
 
   <div class="card">
-    Robust methods are important in:
-
     <ul class="bullets">
-      <li>Real-world data analysis</li>
-      <li>Outlier-prone datasets</li>
-      <li>Model uncertainty</li>
+      <li><strong>Bias in the design.</strong> A median of a biased sample is still biased.</li>
+      <li><strong>Dependence.</strong> Independent-data standard errors are wrong for the median too.</li>
+      <li><strong>A different question.</strong> For a skewed population the mean and the median are different parameters. Switching estimators changes the target.</li>
+      <li><strong>Large contamination.</strong> No location estimator of this kind can be trusted when half of the data are wrong.</li>
     </ul>
   </div>
-
-  <p class="muted-mini">
-    Practical statistics requires robustness.
+  <p>
+    Report the usual and the robust estimate together. If they differ clearly, find out why before choosing one.
   </p>
 </section>
 
@@ -206,10 +195,10 @@ sidebar: false
     <div class="callout-copy">
       <h2>Outcome of this lesson</h2>
       <ul class="bullets">
-        <li>Understand robustness conceptually</li>
-        <li>Recognize assumption violations</li>
-        <li>Compare robust vs non-robust estimators</li>
-        <li>Prepare for applied statistical practice</li>
+        <li>Compare the mean and the median under a recording error</li>
+        <li>Explain influence, breakdown point and efficiency</li>
+        <li>Weigh the cost and the benefit of robust estimators</li>
+        <li>Know which problems robustness does not solve</li>
       </ul>
     </div>
   </div>

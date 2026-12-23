@@ -6,22 +6,6 @@ permalink: /mathematical-statistics/alternative-estimation-methods/method-of-mom
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 introduces the method of moments as an alternative
-        estimation approach. Later versions will include multi-parameter
-        examples and comparisons with maximum likelihood.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- Continue-reading tracking -->
 <script>
   (function () {
@@ -93,128 +77,137 @@ sidebar: false
 
 <section class="section">
   <div class="section-head">
-    <h2>1) Population moments</h2>
+    <h2>1) Population and sample moments</h2>
   </div>
 
+  <p>
+    The population moment of order k is the expectation of the k-th power, when it exists:
+  </p>
   <div class="card">
-    A moment of order \(k\) is
+    \[
+    \mu_k = \mathbb{E}[X^k].
+    \]
+  </div>
+  <p>
+    The sample moment of order k replaces the expectation by an average:
+  </p>
+  <div class="card">
+    \[
+    m_k = \frac{1}{n}\sum_{i=1}^{n} X_i^k.
+    \]
+  </div>
+  <p>
+    By the law of large numbers, a sample moment converges to the population moment whenever the population moment is finite.
+  </p>
+</section>
 
-\[
-\mathbb{E}[X^k].
-\]
-
+<section class="section">
+  <div class="section-head">
+    <h2>2) The method</h2>
   </div>
 
+  <p>
+    Write the population moments as functions of the parameters, set them equal to the sample moments, and solve for the parameters. A model with p parameters usually needs the first p moments.
+  </p>
+  <p>
+    For the mean μ, the first moment gives the sample mean. For the variance, the first two moments give
+  </p>
+  <div class="card">
+    \[
+    \hat{\sigma}^2 = m_2 - m_1^2 = \frac{1}{n}\sum_i (X_i-\bar{X})^2.
+    \]
+  </div>
+  <p class="muted-mini">
+    The divisor is n, not n − 1. The moment estimator of a variance is biased in small samples.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>3) Worked example with two parameters</h2>
+  </div>
+
+  <p>
+    A gamma distribution with shape α and scale β has mean αβ and variance αβ². Solving the two equations gives
+  </p>
+  <div class="card">
+    \[
+    \hat{\beta} = \frac{\hat{\sigma}^2}{\bar{X}},\quad \hat{\alpha} = \frac{\bar{X}^2}{\hat{\sigma}^2}.
+    \]
+  </div>
+  <p>
+    For the data 2, 4, 6, 8 and 10, the mean is 6 and the variance with divisor n is 8. So β̂ = 8/6 = 1.333 and α̂ = 36/8 = 4.5.
+  </p>
+  <p>
+    The maximum likelihood estimator of α has no closed form. This is where the method is most useful: it gives a quick estimate, which can also start a numerical maximization.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>4) When the answer is impossible</h2>
+  </div>
+
+  <p>
+    For Uniform(0, θ) the mean is θ/2, so the moment estimator is twice the sample mean.
+  </p>
+  <div class="card">
+    Observe 1, 2 and 9. The mean is 4, so θ̂ = 8. But an observation of 9 is impossible if θ = 8. The method uses only the mean and ignores the information in the largest value.
+  </div>
+  <p>
+    The estimator based on the maximum, (n + 1)/n times the largest observation, is also unbiased and far more precise:
+  </p>
+  <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Variances of two unbiased estimators of the uniform endpoint">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <caption>Variance divided by θ²</caption>
+      <thead><tr><th scope="col">n</th><th scope="col">Twice the mean, 1/(3n)</th><th scope="col">From the maximum, 1/(n(n + 2))</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">10</th><td>0.03333</td><td>0.00833</td></tr>
+        <tr><th scope="row">50</th><td>0.00667</td><td>0.00038</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>5) Strengths and limits</h2>
+  </div>
+
+  <div class="grid grid-2">
+
+    <div class="card">
+      <h3>Simple</h3>
+      <p style="margin:0;">
+        It often gives closed formulas and does not need the full likelihood.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Consistent</h3>
+      <p style="margin:0;">
+        The estimators are consistent if the moments exist and the solution depends continuously on them.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Not unique</h3>
+      <p style="margin:0;">
+        A Poisson rate equals both the mean and the variance, so different moments give different estimators.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Not always possible</h3>
+      <p style="margin:0;">
+        The Cauchy distribution has no mean, so there is no first moment to match.
+      </p>
+    </div>
+
+  </div>
   <p style="margin-top:.75rem;">
-    Moments describe key properties of a distribution,
-    such as mean and variance.
+    In large samples from a correct regular model, the MLE is at least as precise as a moment estimator. For the mean of a normal, Poisson or Bernoulli model the two coincide.
   </p>
-
-</section>
-
-<section class="section">
-  <div class="section-head">
-    <h2>2) Sample moments</h2>
-  </div>
-
-  <div class="card">
-
-The sample moment of order \(k\) is
-
-\[
-\frac{1}{n}\sum_{i=1}^{n} X_i^k .
-\]
-
-  </div>
-
-  <p class="muted-mini">
-    Sample moments estimate the corresponding population moments.
-  </p>
-
-</section>
-
-<section class="section">
-  <div class="section-head">
-    <h2>3) Method of moments idea</h2>
-  </div>
-
-  <div class="card">
-
-The method of moments sets
-
-\[
-\text{Sample moment}
-=
-\text{Population moment}.
-\]
-
-  </div>
-
-  <p>
-    Solving these equations provides parameter estimates.
-  </p>
-
-</section>
-
-<section class="section">
-  <div class="section-head">
-    <h2>4) Example: estimating the mean</h2>
-  </div>
-
-  <div class="card">
-
-Suppose
-
-\[
-\mathbb{E}[X] = \mu.
-\]
-
-  </div>
-
-  <div class="card">
-
-The sample moment is
-
-\[
-\bar{X}.
-\]
-
-  </div>
-
-  <div class="card">
-
-Setting them equal gives
-
-\[
-\hat{\mu} = \bar{X}.
-\]
-
-  </div>
-
-  <p class="muted-mini">
-    The sample mean is the method-of-moments estimator for the population mean.
-  </p>
-
-</section>
-
-<section class="section">
-  <div class="section-head">
-    <h2>5) Multiple parameters</h2>
-  </div>
-
-  <div class="card">
-
-If a model has \(p\) parameters,
-we match the first \(p\) sample moments
-to the first \(p\) theoretical moments.
-
-  </div>
-
-  <p>
-    This produces a system of equations
-    that can be solved for the parameters.
-  </p>
-
 </section>
 
 <section class="section section-slim">
@@ -222,10 +215,10 @@ to the first \(p\) theoretical moments.
     <div class="callout-copy">
       <h2>Outcome of this lesson</h2>
       <ul class="bullets">
-        <li>Understand what moments are</li>
         <li>Define sample and population moments</li>
-        <li>Construct estimators using moment matching</li>
-        <li>Prepare for estimating equations</li>
+        <li>Solve moment equations for one and two parameters</li>
+        <li>Recognize estimates that contradict the data</li>
+        <li>Compare moment estimators with maximum likelihood</li>
       </ul>
     </div>
   </div>

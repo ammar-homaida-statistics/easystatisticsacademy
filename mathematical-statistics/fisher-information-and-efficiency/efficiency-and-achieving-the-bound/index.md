@@ -6,21 +6,6 @@ permalink: /mathematical-statistics/fisher-information-and-efficiency/efficiency
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 defines efficiency and explains what it means to achieve the CRLB.
-        Later versions will include equality conditions and exponential-family examples.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- ✅ Update continue-reading keys -->
 <script>
   (function () {
@@ -138,20 +123,20 @@ sidebar: false
 
 <section class="section">
   <div class="section-head">
-    <h2>3) Equality case (preview)</h2>
+    <h2>3) When is the bound attained?</h2>
   </div>
 
   <div class="card">
-    In the proof of CRLB, equality happens when the estimator error is
-    perfectly aligned with the score function:
+    In the proof of the CRLB, equality holds exactly when the estimation error is proportional to the score:
     \[
     \hat{\theta}-\theta = a(\theta)\,U(\theta)
-    \quad \text{for some } a(\theta).
+    \quad \text{for every } \theta.
     \]
   </div>
 
-  <p class="muted-mini">
-    This is a strong condition and does not always hold.
+  <p>
+    In regular models this is possible only for exponential families, and only for particular parameters of them.
+    The mean of a Bernoulli, Poisson or normal distribution qualifies. The Bernoulli log-odds does not.
   </p>
 </section>
 
@@ -186,7 +171,28 @@ sidebar: false
 
 <section class="section">
   <div class="section-head">
-    <h2>5) Important limitation</h2>
+    <h2>5) Example: a best unbiased estimator below 100%</h2>
+  </div>
+
+  <div class="card">
+    For n normal observations with unknown mean, S² is unbiased for σ² and
+    \[
+    \operatorname{Var}(S^2) = \frac{2\sigma^4}{n-1}.
+    \]
+    \[
+    \text{CRLB} = \frac{2\sigma^4}{n}.
+    \]
+  </div>
+
+  <p>
+    The efficiency is (n − 1)/n: 90% for n = 10 and 99% for n = 100. Yet no unbiased estimator of σ² has a smaller variance than S²
+    (Lehmann–Scheffé theorem). The gap shows that the bound is not attainable here, not that S² is a poor estimator.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>6) Important limitation</h2>
   </div>
 
   <div class="grid grid-2">

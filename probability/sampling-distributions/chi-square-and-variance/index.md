@@ -4,6 +4,8 @@ title: Chi-Square and Variance
 description: Learn the chi-square distribution and how it is used to study population variance and variability.
 permalink: /probability/sampling-distributions/chi-square-and-variance/
 sidebar: false
+learning_resource: true
+translation_pair: sd-chi-square-and-variance
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Chi-Square and Variance</h1>
+
+    <p><a href="/ar/probability/sampling-distributions/chi-square-and-variance/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Means are important, but variability is equally important.
@@ -287,19 +291,99 @@ sidebar: false
     <h2>Confidence Intervals for Variance</h2>
 
     <p>
-      The chi-square distribution allows confidence intervals for:
+      Let a and b be the 2.5% and 97.5% quantiles of the chi-square distribution with n − 1 degrees of freedom. For normal data, a 95% confidence interval for σ² is:
     </p>
 
-    <ul class="bullets">
-
-      <li>Population variance</li>
-
-      <li>Population standard deviation</li>
-
-    </ul>
+    \[
+    \left[\frac{(n-1)s^2}{b},\ \frac{(n-1)s^2}{a}\right]
+    \]
 
     <p>
-      These intervals quantify uncertainty about variability.
+      The larger quantile gives the lower limit. Taking square roots of both limits gives an interval for σ.
+    </p>
+
+    <div class="example-box">
+
+      <p>
+        <strong>Example:</strong> n = 20 and s² = 25, so (n − 1)s² = 475.
+      </p>
+
+      <p>
+        Quantiles with 19 degrees of freedom: a = 8.907 and b = 32.852.
+      </p>
+
+      <p>
+        95% interval for σ²: 475/32.852 = 14.46 to 475/8.907 = 53.33.
+      </p>
+
+      <p>
+        95% interval for σ: 3.80 to 7.30.
+      </p>
+
+    </div>
+
+    <p>
+      The interval is not symmetric around s² = 25, because the chi-square distribution is skewed.
+    </p>
+
+    <h2>The Normality Assumption Is Essential Here</h2>
+
+    <p>
+      The t interval for a mean becomes more reliable as the sample grows, even when the data are not normal, provided the population variance is finite. The chi-square interval for a variance does not.
+    </p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Actual coverage of the 95% chi-square interval for the variance">
+
+      <table style="display:table;min-width:0;white-space:normal">
+        <caption>Actual coverage of the 95% interval for σ² (simulation, 400,000 samples per cell)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Population</th>
+            <th scope="col">n = 20</th>
+            <th scope="col">n = 100</th>
+            <th scope="col">Very large n</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Normal</td>
+            <td>95.0%</td>
+            <td>95.0%</td>
+            <td>95.0%</td>
+          </tr>
+          <tr>
+            <td>Uniform</td>
+            <td>99.6%</td>
+            <td>99.8%</td>
+            <td>99.8%</td>
+          </tr>
+          <tr>
+            <td>Laplace</td>
+            <td>81.8%</td>
+            <td>79.3%</td>
+            <td>78.5%</td>
+          </tr>
+          <tr>
+            <td>Exponential</td>
+            <td>73.1%</td>
+            <td>69.1%</td>
+            <td>67.3%</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+    <p>
+      The reason is that the variance of S² depends on the tails of the population. With heavy tails the interval is too short, and a larger sample does not repair it. Box (1953) showed the same problem for tests that compare variances.
+    </p>
+
+    <p>
+      If normality is doubtful, use a method that does not rely on it, such as a bootstrap interval, or a robust test such as Levene's test when groups are compared. Bootstrap intervals for a variance can also be too short in small samples from heavy-tailed populations.
+    </p>
+
+    <p class="muted-mini">
+      Box, G. E. P. (1953). Non-normality and tests on variances. Biometrika, 40(3–4), 318–335.
     </p>
 
     <h2>Variance Hypothesis Tests</h2>
@@ -325,7 +409,7 @@ sidebar: false
     </div>
 
     <p>
-      Chi-square tests provide a framework for evaluating such claims.
+      For normal data, the statistic (n − 1)s²/σ₀² is compared with the chi-square distribution with n − 1 degrees of freedom, where σ₀² is the claimed variance. This test depends on normality as strongly as the interval does.
     </p>
 
     <h2>Applications in Quality Control</h2>
@@ -481,7 +565,7 @@ sidebar: false
 
         <li>The chi-square distribution is built from sums of squared standard normal variables</li>
 
-        <li>It is always positive and usually right-skewed</li>
+        <li>It is never negative and is right-skewed</li>
 
         <li>Its shape depends on degrees of freedom</li>
 
@@ -489,7 +573,7 @@ sidebar: false
 
         <li>They are used to estimate and test population variance</li>
 
-        <li>Variance confidence intervals rely on chi-square methods</li>
+        <li>The chi-square interval for a variance requires normal data, even in large samples</li>
 
         <li>Chi-square procedures are important in quality control and measurement analysis</li>
 

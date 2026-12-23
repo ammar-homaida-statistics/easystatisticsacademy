@@ -4,6 +4,8 @@ title: Standard Error and Estimators
 description: Learn what estimators are, why they vary across samples, and how standard error measures estimation uncertainty.
 permalink: /probability/sampling-distributions/standard-error-and-estimators/
 sidebar: false
+learning_resource: true
+translation_pair: sd-standard-error-and-estimators
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Standard Error and Estimators</h1>
+
+    <p><a href="/ar/probability/sampling-distributions/standard-error-and-estimators/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Statistical inference begins with estimation.

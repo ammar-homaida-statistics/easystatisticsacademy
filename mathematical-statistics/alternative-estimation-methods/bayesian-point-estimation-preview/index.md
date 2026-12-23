@@ -6,21 +6,6 @@ permalink: /mathematical-statistics/alternative-estimation-methods/bayesian-poin
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 introduces Bayesian point estimation and contrasts it with frequentist methods.
-        Later versions will include conjugate priors and full posterior analysis.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- Continue-reading tracking -->
 <script>
   (function () {
@@ -64,7 +49,7 @@ sidebar: false
       <h1>3. Bayesian Point Estimation (Preview)</h1>
 
       <p class="lead">
-        Bayesian estimation treats parameters as random variables
+        Bayesian estimation describes uncertainty about parameters by probability distributions
         and combines prior information with data through the posterior distribution.
       </p>
 
@@ -96,100 +81,88 @@ sidebar: false
   </div>
 
   <div class="card">
-    Bayes’ rule:
-
-\[
-\text{Posterior} \propto \text{Likelihood} \times \text{Prior}.
-\]
+    \[
+    p(\theta\mid x) = \frac{p(x\mid\theta)\,p(\theta)}{p(x)}
+    \]
   </div>
-
-  <div class="card">
-    More explicitly:
-
-\[
-p(\theta \mid X)
-=
-\frac{p(X \mid \theta)p(\theta)}{p(X)}.
-\]
-  </div>
-
-  <p class="muted-mini">
-    The posterior distribution summarizes updated knowledge about the parameter.
+  <p>
+    The prior p(θ) describes the uncertainty about θ before the data, the likelihood p(x | θ) brings in the data, and the posterior p(θ | x) describes the uncertainty after them. The posterior is the full result. A point estimate is only a summary of it.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>2) Posterior mean estimator</h2>
-  </div>
-
-  <div class="card">
-    The posterior mean is
-
-\[
-\hat{\theta}_{\text{PM}} = \mathbb{E}[\theta \mid X].
-\]
+    <h2>2) Worked example: a proportion</h2>
   </div>
 
   <p>
-    It minimizes expected squared error under the posterior distribution.
+    Observe 7 successes in 10 trials and use a Beta(2, 2) prior, which is centered at 0.5. The beta prior is <strong>conjugate</strong> to the binomial likelihood: the posterior is again a beta distribution, and we only add the counts.
+  </p>
+  <div class="card">
+    \[
+    \text{Beta}(2+7,\;2+3) = \text{Beta}(9,\,5)
+    \]
+  </div>
+  <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Point estimates of a proportion from the same data">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <caption>7 successes in 10 trials</caption>
+      <thead><tr><th scope="col">Estimate</th><th scope="col">Formula</th><th scope="col">Value</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">MLE</th><td>7/10</td><td>0.700</td></tr>
+        <tr><th scope="row">Posterior mean</th><td>9/14</td><td>0.643</td></tr>
+        <tr><th scope="row">Posterior median</th><td>numerical</td><td>0.650</td></tr>
+        <tr><th scope="row">Posterior mode (MAP)</th><td>8/12</td><td>0.667</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The posterior mean is a weighted average of the prior mean and the sample proportion. The prior counts like 4 earlier trials:
+  </p>
+  <div class="card">
+    \[
+    \frac{9}{14} = \frac{4}{14}(0.5)+\frac{10}{14}(0.7).
+    \]
+  </div>
+  <p>
+    With more data the weight of the prior shrinks. With 700 successes in 1,000 trials the posterior mean is 702/1004 = 0.699.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>3) MAP estimator</h2>
-  </div>
-
-  <div class="card">
-    The MAP estimator is
-
-\[
-\hat{\theta}_{\text{MAP}} = \arg\max_\theta p(\theta \mid X).
-\]
+    <h2>3) Which point estimate?</h2>
   </div>
 
   <p>
-    It selects the most probable parameter value given the data.
+    The choice depends on how errors are penalized:
   </p>
-
-  <p class="muted-mini">
-    MAP resembles MLE but includes the prior.
-  </p>
-</section>
-
-<section class="section">
-  <div class="section-head">
-    <h2>4) Comparison with MLE</h2>
-  </div>
-
   <div class="grid grid-2">
 
     <div class="card">
-      <h3>MLE</h3>
+      <h3>Posterior mean</h3>
       <p style="margin:0;">
-        Uses only likelihood.
+        Minimizes the posterior expected squared error, if the posterior variance is finite.
       </p>
     </div>
 
     <div class="card">
-      <h3>Bayesian</h3>
+      <h3>Posterior median</h3>
       <p style="margin:0;">
-        Combines prior and likelihood.
+        Minimizes the posterior expected absolute error.
       </p>
     </div>
 
     <div class="card">
-      <h3>Interpretation</h3>
+      <h3>Posterior mode (MAP)</h3>
       <p style="margin:0;">
-        Bayesian treats parameters as random.
+        The point with the highest posterior density. With a flat prior it equals the MLE.
       </p>
     </div>
 
     <div class="card">
-      <h3>Flexibility</h3>
+      <h3>Whole posterior</h3>
       <p style="margin:0;">
-        Prior information can improve estimation.
+        A credible interval says more than any single number. Here the central 95% interval is 0.386 to 0.861.
       </p>
     </div>
 
@@ -198,21 +171,49 @@ p(\theta \mid X)
 
 <section class="section">
   <div class="section-head">
-    <h2>5) Why this matters</h2>
+    <h2>4) A caution about MAP</h2>
   </div>
 
   <div class="card">
-    Bayesian estimation is widely used in:
+    For a continuous parameter, the MAP value is not &ldquo;the most probable value&rdquo;: every single value has probability zero. It is the highest point of the density, and a density changes when the parameter is rescaled.
+  </div>
+  <p>
+    In the example the MAP estimate of p is 0.667. If the same posterior is written for the log-odds, its mode corresponds to p = 9/14 = 0.643. The probabilities are the same, but the peak has moved. The MLE and the posterior median do not change in this way.
+  </p>
+  <p>
+    For the same reason a &ldquo;flat&rdquo; prior is not automatically neutral: a prior that is flat for p is not flat for the log-odds.
+  </p>
+</section>
 
-    <ul class="bullets">
-      <li>Machine learning</li>
-      <li>Hierarchical models</li>
-      <li>Small-sample problems</li>
-    </ul>
+<section class="section">
+  <div class="section-head">
+    <h2>5) Is the Bayesian estimate more accurate?</h2>
   </div>
 
+  <p>
+    Over repeated samples from a fixed p, the posterior mean above can be judged like any other estimator. For n = 10 its exact mean squared error is
+  </p>
+  <div class="card">
+    \[
+    \frac{10\,p(1-p)+(2-4p)^2}{14^2}.
+    \]
+  </div>
+  <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Mean squared error of the sample proportion and the posterior mean for n = 10">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <caption>Mean squared error, n = 10</caption>
+      <thead><tr><th scope="col">True p</th><th scope="col">Sample proportion</th><th scope="col">Posterior mean</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0.5</th><td>0.0250</td><td>0.0128</td></tr>
+        <tr><th scope="row">0.3 or 0.7</th><td>0.0210</td><td>0.0140</td></tr>
+        <tr><th scope="row">0.1 or 0.9</th><td>0.0090</td><td>0.0177</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The prior helps when the truth is near its center and hurts when the truth is far away. This is the subject of the next lesson.
+  </p>
   <p class="muted-mini">
-    It provides a flexible alternative to classical estimation.
+    Results should be reported together with the prior, and checked with other reasonable priors.
   </p>
 </section>
 
@@ -221,10 +222,10 @@ p(\theta \mid X)
     <div class="callout-copy">
       <h2>Outcome of this lesson</h2>
       <ul class="bullets">
-        <li>Understand prior, likelihood, posterior</li>
-        <li>Define posterior mean estimator</li>
-        <li>Define MAP estimator</li>
-        <li>Compare Bayesian and MLE approaches</li>
+        <li>Update a beta prior with binomial data</li>
+        <li>Link the mean, median and mode to loss functions</li>
+        <li>Know that MAP depends on the parameter scale</li>
+        <li>Judge a prior by when it helps and when it hurts</li>
       </ul>
     </div>
   </div>

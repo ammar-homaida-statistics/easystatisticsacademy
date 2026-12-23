@@ -632,3 +632,24 @@
 - id: fnd-random-vs-systematic-error
   en: /foundations/random-error-vs-systematic-error/
   ar: /ar/foundations/random-error-vs-systematic-error/
+- id: sampling-distributions-hub
+  en: /probability/sampling-distributions/
+  ar: /ar/probability/sampling-distributions/
+- id: sd-what-is-sampling-distribution
+  en: /probability/sampling-distributions/what-is-a-sampling-distribution/
+  ar: /ar/probability/sampling-distributions/what-is-a-sampling-distribution/
+- id: sd-standard-error-and-estimators
+  en: /probability/sampling-distributions/standard-error-and-estimators/
+  ar: /ar/probability/sampling-distributions/standard-error-and-estimators/
+- id: sd-z-statistic-and-ci
+  en: /probability/sampling-distributions/z-statistic-and-ci/
+  ar: /ar/probability/sampling-distributions/z-statistic-and-ci/
+- id: sd-t-distribution
+  en: /probability/sampling-distributions/t-distribution-and-t-test/
+  ar: /ar/probability/sampling-distributions/t-distribution-and-t-test/
+- id: sd-chi-square-and-variance
+  en: /probability/sampling-distributions/chi-square-and-variance/
+  ar: /ar/probability/sampling-distributions/chi-square-and-variance/
+- id: sd-f-distribution
+  en: /probability/sampling-distributions/f-distribution-and-anova-preview/
+  ar: /ar/probability/sampling-distributions/f-distribution-and-anova-preview/

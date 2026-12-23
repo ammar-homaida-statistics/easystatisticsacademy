@@ -4,6 +4,8 @@ title: Z Statistic and Confidence Intervals
 description: Learn how z-statistics standardize estimates and how confidence intervals are constructed from sampling distributions.
 permalink: /probability/sampling-distributions/z-statistic-and-ci/
 sidebar: false
+learning_resource: true
+translation_pair: sd-z-statistic-and-ci
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Z Statistic and Confidence Intervals</h1>
+
+    <p><a href="/ar/probability/sampling-distributions/z-statistic-and-ci/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Estimators vary from sample to sample, but standard errors tell us how much variation to expect.
