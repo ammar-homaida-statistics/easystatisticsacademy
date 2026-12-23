@@ -1,30 +1,17 @@
 ---
 layout: default
 title: "1. What Is a Statistical Model?"
-description: "Define a statistical model formally as a family of probability distributions indexed by a parameter."
+description: "A statistical model is a family of probability distributions indexed by a parameter. Formal definition, kinds of models, and what misspecification means."
 permalink: /mathematical-statistics/statistical-models/what-is-a-statistical-model/
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 establishes the formal definition of a statistical model.
-        Later versions will include geometric intuition, graphical illustrations,
-        and applied modeling case studies.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- ✅ Update continue-reading keys -->
 <script>
   (function () {
+    "use strict";
+    // Saving progress is optional; blocked storage never hides this lesson.
+    try {
 
     /* Block key (Statistical Models block) */
     localStorage.setItem(
@@ -45,7 +32,9 @@ sidebar: false
         ts: Date.now()
       })
     );
-
+    } catch (_) {
+      // The lesson remains readable when localStorage is unavailable.
+    }
   })();
 </script>
 
@@ -63,8 +52,7 @@ sidebar: false
       <h1>1. What Is a Statistical Model?</h1>
 
       <p class="lead">
-        A statistical model is not a formula.
-        It is a structured mathematical description of how data are generated.
+        A statistical model is a family of probability distributions that could have produced the data.
       </p>
 
       <div class="hero-actions">
@@ -73,7 +61,7 @@ sidebar: false
       </div>
 
       <p class="muted-mini">
-        Every estimation procedure begins with a model.
+        Likelihood methods begin with a model.
       </p>
     </div>
   </div>
@@ -83,9 +71,7 @@ sidebar: false
   <div class="section-head">
     <h2>Learning objective</h2>
     <p>
-      Understand formally what a statistical model is,
-      how it relates to probability distributions,
-      and why parameters define families of possible worlds.
+      Define a statistical model as a family of distributions, and separate the model from the true distribution of the data.
     </p>
   </div>
 </section>
@@ -95,15 +81,8 @@ sidebar: false
     <h2>1) Informal idea</h2>
   </div>
 
-  <div class="card">
-    A statistical model describes
-    how data could have been generated.
-  </div>
-
-  <p style="margin-top:.75rem;">
-    Instead of assuming one fixed distribution,
-    we consider a <strong>family</strong> of possible distributions.
-    Each member of the family corresponds to a different parameter value.
+  <p>
+    A statistical model describes how the data could have been produced, including the random part. It does not name one distribution. It lists a family of candidates, one for each parameter value, and the data help us choose among them.
   </p>
 </section>
 
@@ -112,66 +91,90 @@ sidebar: false
     <h2>2) Formal definition</h2>
   </div>
 
+  <p>
+    A statistical model is a set of probability distributions for the data:
+  </p>
   <div class="card">
-    A statistical model is a collection of probability distributions
     \[
-    \mathcal{P} = \{ P_\theta : \theta \in \Theta \}
+    \mathcal{P}=\{P_\theta:\ \theta\in\Theta\}.
     \]
-    where:
+  </div>
+  <div class="card">
     <ul class="bullets">
-      <li>\(\Theta\) is the parameter space</li>
-      <li>\(\theta\) is an unknown parameter</li>
-      <li>\(P_\theta\) defines the distribution of the data</li>
+      <li>Θ is the parameter space, the set of allowed values.</li>
+      <li>θ is the unknown parameter. It may have several components.</li>
+      <li>P<sub>θ</sub> is the distribution of the data for this θ.</li>
     </ul>
   </div>
-
-  <p class="muted-mini">
-    The true data-generating process corresponds to one unknown parameter value.
-  </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>3) Example: Normal model</h2>
+    <h2>3) Example: the normal model</h2>
   </div>
 
+  <p>
+    For independent observations that all follow N(μ, σ²), the model for one observation is
+  </p>
   <div class="card">
-    If
     \[
-    X_1, \dots, X_n \sim \mathcal{N}(\mu, \sigma^2),
-    \]
-    then the model is:
-    \[
-    \{ \mathcal{N}(\mu, \sigma^2) : \mu \in \mathbb{R},\ \sigma^2 > 0 \}.
+    \{N(\mu,\sigma^2):\ \mu\in\mathbb{R},\ \sigma^2>0\}.
     \]
   </div>
-
-  <p style="margin-top:.75rem;">
-    Each pair \((\mu, \sigma^2)\) defines a different distribution.
-    The model is the entire family.
+  <p>
+    Each pair (μ, σ²) is one member. The model is the whole family, together with the assumption of independence.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>4) Why models matter</h2>
+    <h2>4) Three kinds of models</h2>
   </div>
 
-  <div class="grid grid-2">
-    <div class="card">
-      <h3>Estimation depends on the model</h3>
-      <p style="margin:0;">
-        The likelihood function comes directly from the assumed distribution.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Inference depends on assumptions</h3>
-      <p style="margin:0;">
-        If the model is wrong, conclusions may be misleading.
-      </p>
-    </div>
+  <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Parametric, semiparametric and nonparametric models">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <thead><tr><th scope="col">Kind</th><th scope="col">What is unknown</th><th scope="col">Example</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Parametric</th><td>finitely many numbers</td><td>normal model</td></tr>
+        <tr><th scope="row">Semiparametric</th><td>numbers and a function</td><td>linear regression with errors of unknown shape</td></tr>
+        <tr><th scope="row">Nonparametric</th><td>a whole distribution or function</td><td>all distributions with a density</td></tr>
+      </tbody>
+    </table>
   </div>
+  <p>
+    This course treats parametric models.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>5) The model is an assumption</h2>
+  </div>
+
+  <p>
+    If the true distribution belongs to the family, the model is <strong>correctly specified</strong>, and there is a true parameter value. If not, the model is <strong>misspecified</strong>, and no member is exactly right. Real data rarely follow a model exactly. The useful question is whether the difference matters for your purpose.
+  </p>
+  <div class="card">
+    <strong>Example.</strong> Waiting times follow an exponential distribution with mean 1, but we use a normal model with the same mean and variance, both equal to 1.
+  </div>
+  <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Probabilities under the true exponential distribution and a fitted normal model">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <thead><tr><th scope="col">Event</th><th scope="col">True</th><th scope="col">Normal model</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">negative time</th><td>0%</td><td>15.9%</td></tr>
+        <tr><th scope="row">longer than 3</th><td>4.98%</td><td>2.28%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The mean is described well, but the tails are not. The same model can be good for one question and poor for another.
+  </p>
+  <p>
+    Under misspecification the maximum likelihood estimator usually approaches the member of the family that is closest to the truth in the Kullback–Leibler sense, and the usual standard errors may be wrong (White, 1982).
+  </p>
+  <p class="muted-mini">
+    White, H. (1982). Maximum likelihood estimation of misspecified models. Econometrica, 50(1), 1–25.
+  </p>
 </section>
 
 <section class="section section-slim">
@@ -179,10 +182,10 @@ sidebar: false
     <div class="callout-copy">
       <h2>Outcome of this lesson</h2>
       <ul class="bullets">
-        <li>Understand model as a family of distributions</li>
-        <li>Recognize the role of the parameter space</li>
-        <li>See how likelihood emerges from the model</li>
-        <li>Prepare for identifiability and assumptions</li>
+        <li>Define a model as a family of distributions</li>
+        <li>Name the parameter and the parameter space</li>
+        <li>Separate parametric from other models</li>
+        <li>Explain correct specification and misspecification</li>
       </ul>
     </div>
   </div>

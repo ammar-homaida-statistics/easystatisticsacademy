@@ -248,7 +248,8 @@ sidebar: false
 
     <p>
       Now that we understand why probability is needed,
-      we can connect all ideas together into a complete picture.
+      we can look at common misconceptions and at the value of statistical literacy.
+      After that we connect all ideas into a complete picture.
     </p>
   </div>
 
@@ -271,8 +272,8 @@ sidebar: false
           Foundations Home
         </a>
 
-        <a class="btn" href="/foundations/how-all-of-this-fits-together/">
-          Next: How All of This Fits Together →
+        <a class="btn" href="/foundations/common-statistical-misconceptions/">
+          Next: Common Statistical Misconceptions →
         </a>
 
       </div>

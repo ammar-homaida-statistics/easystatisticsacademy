@@ -4,6 +4,8 @@ title: Matching Graph to Variable Type
 description: Learn how the type of variable determines which graph should be used and why choosing the wrong graph can mislead interpretation.
 permalink: /descriptive/visualization/matching-graph-to-variable-type/
 sidebar: false
+learning_resource: true
+translation_pair: vis-matching-graph-to-variable-type
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,7 @@ sidebar: false
     </div>
 
     <h1>Matching Graph to Variable Type</h1>
+    <p><a href="/ar/descriptive/visualization/matching-graph-to-variable-type/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       One of the most important decisions in data visualization

@@ -4,6 +4,8 @@ title: Block 3 — Visualization
 description: "Choose and interpret graphical summaries correctly: bar charts, histograms, boxplots, scatterplots, and ethical visualization principles."
 permalink: /descriptive/visualization/
 sidebar: false
+learning_resource: true
+translation_pair: visualization-hub
 ---
 
 <!-- SAVE LAST VISITED BLOCK -->
@@ -42,6 +44,7 @@ sidebar: false
       </div>
 
       <h1>Block 3 — Visualization</h1>
+    <p><a href="/ar/descriptive/visualization/" lang="ar" dir="rtl" hreflang="ar">افتح هذه الوحدة بالعربية</a></p>
 
       <p class="lead">
         Visualization transforms raw numbers into visible patterns.

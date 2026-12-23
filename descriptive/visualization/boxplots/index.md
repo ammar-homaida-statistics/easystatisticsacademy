@@ -4,6 +4,8 @@ title: Boxplots
 description: Learn how boxplots summarize distributions using the five-number summary and help identify spread, skewness, and outliers.
 permalink: /descriptive/visualization/boxplots/
 sidebar: false
+learning_resource: true
+translation_pair: vis-boxplots
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,7 @@ sidebar: false
 
     <h1>Boxplots</h1>
 {% include lab-noscript.html %}
+    <p><a href="/ar/descriptive/visualization/boxplots/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Histograms show the overall shape of a distribution.
@@ -336,89 +339,7 @@ sidebar: false
       <p><strong>Try this:</strong> change the last value from 20 to 27 and switch the method.
          The hinges and linear interpolation flag 27, the other two methods do not.</p>
     </section>
-    <script>
-    (() => {
-      "use strict";
-      const root=document.getElementById("esa-boxplot-lab");if(!root)return;
-      const get=id=>root.querySelector("#esa-boxplot-"+id),data=get("data"),method=get("method");
-      const ns="http://www.w3.org/2000/svg";
-      const make=(name,atts)=>{
-        const e=document.createElementNS(ns,name);
-        Object.entries(atts).forEach(([k,v])=>e.setAttribute(k,String(v)));
-        return e;
-      };
-      const median=a=>a.length%2?a[(a.length-1)/2]:
-        (a[a.length/2-1]+a[a.length/2])/2;
-      const fmt=v=>Number.isInteger(v)?String(v):Number(v.toFixed(6)).toString();
-      function invalid(msg){
-        get("error").hidden=false;get("error").textContent=msg;
-        get("figure").setAttribute("hidden","");
-        for(const id of ["n","min","q1","median","q3","max","iqr","fences","whiskers","outliers","inside"])
-          get(id).textContent="—";
-      }
-      function render(){
-        const input=data.value.trim();
-        const fields=input.split(/[\s,;]+/).filter(Boolean);
-        const values=fields.map(v=>Number(v));
-        if(fields.length<4||fields.length>60||fields.some(v=>v==="")||
-           values.some(v=>!Number.isFinite(v)||Math.abs(v)>1000000)){
-          invalid("Enter 4 to 60 finite numerical values (absolute value at most 1,000,000).");
-          return;
-        }
-        values.sort((a,b)=>a-b);
-        const n=values.length,k=method.value==="hinges"?Math.ceil(n/2):Math.floor(n/2);
-        const at=h=>{const i=Math.floor(h);return i+1<n?values[i]+(h-i)*(values[i+1]-values[i]):values[n-1]};
-        const position=p=>method.value==="linear"?at((n-1)*p):at((n+1)*p-1);
-        const halves=method.value==="halves"||method.value==="hinges";
-        const q2=median(values);
-        const q1=halves?median(values.slice(0,k)):position(0.25);
-        const q3=halves?median(values.slice(n-k)):position(0.75);
-        const box=values.filter(v=>v>=q1-1e-10&&v<=q3+1e-10).length;
-        const iqr=q3-q1,lower=q1-1.5*iqr,upper=q3+1.5*iqr;
-        const inside=values.filter(v=>v>=lower-1e-10&&v<=upper+1e-10);
-        if(!inside.length){invalid("There are no valid whisker endpoints.");return}
-        const outliers=values.filter(v=>v<lower-1e-10||v>upper+1e-10);
-        const vmin=values[0],vmax=values[n-1],wlo=inside[0],whi=inside[inside.length-1];
-        get("error").hidden=true;get("error").textContent="";
-        get("figure").removeAttribute("hidden");
-        const list={n,min:vmin,q1,median:q2,q3,max:vmax,iqr,
-          fences:fmt(lower)+" / "+fmt(upper),whiskers:fmt(wlo)+" / "+fmt(whi),
-          outliers:outliers.length?outliers.map(fmt).join(", "):"none",
-          inside:box+" of "+n+" ("+Math.round(100*box/n)+"%)"};
-        for(const [key,val] of Object.entries(list))
-          get(key).textContent=typeof val==="number"?fmt(val):String(val);
-        const delta=vmax-vmin;
-        const margin=delta>0?delta*0.1:1;
-        const x=v=>35+430*(v-(vmin-margin))/(delta+2*margin);
-        const line=(x1,y1,x2,y2,width=2)=>make("line",{x1,y1,x2,y2,stroke:"#0d9488","stroke-width":width});
-        const parts=[
-          line(x(wlo),75,x(q1),75),line(x(q3),75,x(whi),75),
-          line(x(wlo),57,x(wlo),93),line(x(whi),57,x(whi),93),
-          make("rect",{x:x(q1),y:48,width:Math.max(0.8,x(q3)-x(q1)),height:54,
-            stroke:"#0d9488","stroke-width":2,fill:"#0d9488","fill-opacity":0.18}),
-          line(x(q2),48,x(q2),102,3)
-        ];
-        outliers.forEach((v,i)=>parts.push(make("circle",{
-          cx:x(v),cy:75+(i%3-1)*6,r:5,fill:"#b45309",stroke:"currentColor","stroke-width":0.6
-        })));
-        get("marks").replaceChildren(...parts);
-        get("figure").setAttribute("aria-label","Boxplot of "+n+" values. Q1 "+fmt(q1)+
-          ", median "+fmt(q2)+", Q3 "+fmt(q3)+", whiskers "+fmt(wlo)+" to "+fmt(whi)+
-          ", "+outliers.length+" flagged outliers.");
-      }
-      data.addEventListener("input",render);
-      method.addEventListener("change",render);
-      get("reset").addEventListener("click",()=>{
-        data.value="5, 7, 8, 10, 12, 13, 15, 17, 20";method.value="halves";render();
-      });
-      get("extreme").addEventListener("click",()=>{
-        const parts=data.value.trim().split(/[\s,;]+/).filter(Boolean);
-        if(parts.length>=60){invalid("Maximum 60 observations; remove one before adding.");return;}
-        data.value=data.value.trim().replace(/[,\s;]+$/,"")+", 120";render();
-      });
-      render();
-    })();
-    </script>
+    <script src="/js/boxplot-quartile-lab.js" defer></script>
     <style>
       #esa-boxplot-lab[hidden],#esa-boxplot-lab [hidden]{display:none!important}
       #esa-boxplot-lab button{max-width:100%;white-space:normal}

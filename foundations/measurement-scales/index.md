@@ -283,15 +283,15 @@ sidebar: false
     <h2>What Comes Next?</h2>
 
     <p>
-      Now we move to a central concept:
+      Now we use the scales in practice:
     </p>
 
     <ul class="bullets">
-      <li>Populations</li>
+      <li>What you can and cannot do with each scale</li>
     </ul>
 
     <p>
-      This will introduce the idea of what we are trying to study.
+      The next lesson shows which summaries make sense for each scale. After it we turn to populations.
     </p>
   </div>
 
@@ -359,8 +359,8 @@ sidebar: false
           Foundations Home
         </a>
 
-        <a class="btn" href="/foundations/populations/">
-          Next: Populations →
+        <a class="btn" href="/foundations/what-you-can-and-cannot-do-with-each-scale/">
+          Next: What You Can Do with Each Scale →
         </a>
 
       </div>

@@ -257,6 +257,7 @@ sidebar: false
     </p>
 
     <ul class="bullets">
+      <li>Data collection and data analysis as two separate steps</li>
       <li>Surveys</li>
       <li>Sampling methods</li>
       <li>Data collection quality</li>
@@ -274,16 +275,16 @@ sidebar: false
 
       <div class="hero-actions">
 
-        <a class="btn btn-outline" href="/foundations/sampling-variability/">
-          ← Previous: Sampling Variability
+        <a class="btn btn-outline" href="/foundations/statistics/">
+          ← Previous: Statistics
         </a>
 
         <a class="btn btn-outline" href="/foundations/">
           Foundations Home
         </a>
 
-        <a class="btn" href="/foundations/surveys/">
-          Next: Surveys →
+        <a class="btn" href="/foundations/data-collection-vs-data-analysis/">
+          Next: Data Collection vs Data Analysis →
         </a>
 
       </div>

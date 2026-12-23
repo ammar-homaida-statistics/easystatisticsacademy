@@ -4,6 +4,8 @@ title: Scatterplots
 description: Learn how scatterplots visualize relationships between two numerical variables and help identify associations, trends, clusters, and outliers.
 permalink: /descriptive/visualization/scatterplots/
 sidebar: false
+learning_resource: true
+translation_pair: vis-scatterplots
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,7 @@ sidebar: false
 
     <h1>Scatterplots</h1>
 {% include lab-noscript.html %}
+    <p><a href="/ar/descriptive/visualization/scatterplots/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Many statistical questions involve understanding relationships between variables.
@@ -608,7 +611,7 @@ sidebar: false
 
 </div>
 
- <div style="flex:1; min-width:300px;">
+ <div style="flex:1; min-width:min(300px, 100%);">
     <img src="{{ '/descriptive/images/spss_scatterplot_output.png' | relative_url }}"
          alt="SPSS scatterplot output"
          style="width:100%; height:auto;">

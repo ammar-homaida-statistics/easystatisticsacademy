@@ -215,6 +215,6 @@ translation_pair: ts-common-table-mistakes
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/descriptive/tabular-summaries/standard-table-layout-and-reporting/">→ السابق: تصميم الجدول الإحصائي وعرضه</a>
-<a class="btn" href="/descriptive/visualization/" hreflang="en" lang="en" dir="ltr">Next block: Visualization (English) →</a>
+<a class="btn" href="/ar/descriptive/visualization/">الوحدة التالية: التمثيل البياني ←</a>
 </div>
 </div></section>

@@ -4,6 +4,8 @@ title: Bar Charts
 description: Learn what bar charts are, when to use them, how to interpret them, and common mistakes to avoid.
 permalink: /descriptive/visualization/bar-charts/
 sidebar: false
+learning_resource: true
+translation_pair: vis-bar-charts
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Bar Charts</h1>
+    <p><a href="/ar/descriptive/visualization/bar-charts/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Bar charts are one of the most common and useful

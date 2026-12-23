@@ -242,6 +242,7 @@ sidebar: false
     </p>
 
     <ul class="bullets">
+      <li>Random error and systematic error</li>
       <li>Missing data</li>
       <li>Incomplete observations</li>
       <li>Why ignoring missingness leads to errors</li>
@@ -259,16 +260,16 @@ sidebar: false
 
       <div class="hero-actions">
 
-        <a class="btn btn-outline" href="/foundations/experiments/">
-          ← Previous: Experiments
+        <a class="btn btn-outline" href="/foundations/ethical-considerations-in-data-collection/">
+          ← Previous: Ethics in Data Collection
         </a>
 
         <a class="btn btn-outline" href="/foundations/">
           Foundations Home
         </a>
 
-        <a class="btn" href="/foundations/missing-data/">
-          Next: Missing Data →
+        <a class="btn" href="/foundations/random-error-vs-systematic-error/">
+          Next: Random vs Systematic Error →
         </a>
 
       </div>

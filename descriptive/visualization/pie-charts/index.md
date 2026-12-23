@@ -4,6 +4,8 @@ title: Pie Charts
 description: Learn what pie charts are, when they should be used, their limitations, and why statisticians often prefer bar charts.
 permalink: /descriptive/visualization/pie-charts/
 sidebar: false
+learning_resource: true
+translation_pair: vis-pie-charts
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Pie Charts</h1>
+    <p><a href="/ar/descriptive/visualization/pie-charts/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Pie charts are designed to show how a whole is divided into parts.

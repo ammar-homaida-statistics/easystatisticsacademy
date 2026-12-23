@@ -4,6 +4,8 @@ title: Why Visualization Matters
 description: Learn why data visualization is one of the most powerful tools in statistics and how graphs help reveal patterns that tables alone may hide.
 permalink: /descriptive/visualization/why-visualization-matters/
 sidebar: false
+learning_resource: true
+translation_pair: vis-why-visualization-matters
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -39,6 +41,7 @@ sidebar: false
     </div>
 
     <h1>Why Visualization Matters</h1>
+    <p><a href="/ar/descriptive/visualization/why-visualization-matters/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Tables organize data. Visualizations help us see it.
@@ -571,7 +574,7 @@ plt.bar(departments, employees)
 plt.show()
 </code></pre>
 
-<div style="flex:1; min-width:300px;">
+<div style="flex:1; min-width:min(300px, 100%);">
     <img src="{{ 'descriptive/images/python_bar_chart_output.png' | relative_url }}"
          alt="Python chart output"
          style="width:100%; height:auto;">

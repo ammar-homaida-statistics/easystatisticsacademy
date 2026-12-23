@@ -1,25 +1,10 @@
 ---
 layout: default
 title: "2. Likelihood and Log-Likelihood"
-description: "Formal definition of likelihood and log-likelihood, and why the log transformation is central in estimation."
+description: "Likelihood of a sample and its logarithm: products become sums, underflow is avoided and the maximizer stays the same. Bernoulli example with worked numbers."
 permalink: /mathematical-statistics/likelihood-and-log-likelihood/likelihood-and-log-likelihood/
 sidebar: false
 ---
-
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 introduces likelihood and log-likelihood formally.
-        Later versions will include geometric visualizations and numerical optimization examples.
-      </p>
-    </div>
-  </div>
-</section>
 
 <!-- SAVE STUDY PROGRESS; keep existing storage keys and labels -->
 <script>
@@ -56,8 +41,7 @@ sidebar: false
       <h1>2. Likelihood and Log-Likelihood</h1>
 
       <p class="lead">
-        The likelihood function is the core object of estimation.
-        The log-likelihood is its practical and mathematical working form.
+        The likelihood is the central object of parametric estimation. The log-likelihood carries the same information in a form that is easier to use.
       </p>
 
       <div class="hero-actions">
@@ -66,7 +50,7 @@ sidebar: false
       </div>
 
       <p class="muted-mini">
-        Maximizing likelihood is equivalent to maximizing log-likelihood.
+        L and ℓ have the same maximizer.
       </p>
     </div>
   </div>
@@ -76,104 +60,74 @@ sidebar: false
   <div class="section-head">
     <h2>Learning objective</h2>
     <p>
-      Define the likelihood function formally and understand
-      why log-likelihood simplifies estimation and theory.
+      Write the likelihood of a sample, take its logarithm, and explain why almost all calculations use the logarithm.
     </p>
   </div>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>1) Likelihood function</h2>
+    <h2>1) The likelihood of a sample</h2>
   </div>
 
+  <p>
+    The likelihood is the joint probability or density of the whole sample, read as a function of θ. If the observations are independent with the same density f(x; θ), it is a product:
+  </p>
   <div class="card">
-    Suppose
     \[
-    X_1, \dots, X_n \sim f(x \mid \theta)
-    \]
-    independently.
-  </div>
-
-  <div class="card">
-    The likelihood function is
-    \[
-    L(\theta)
-    =
-    \prod_{i=1}^n f(X_i \mid \theta).
+    L(\theta)=\prod_{i=1}^{n} f(x_i;\,\theta).
     \]
   </div>
-
-  <p class="muted-mini">
-    This is a function of the parameter θ with observed data fixed.
+  <p>
+    Without independence the likelihood still exists, but it is not this product. It must come from the joint distribution.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>2) Log-likelihood</h2>
+    <h2>2) The log-likelihood</h2>
   </div>
 
   <div class="card">
-    The log-likelihood is defined as
     \[
-    \ell(\theta)
-    =
-    \log L(\theta).
+    \ell(\theta)=\log L(\theta)=\sum_{i=1}^{n}\log f(x_i;\,\theta).
     \]
   </div>
-
-  <div class="card">
-    Under IID assumptions,
-    \[
-    \ell(\theta)
-    =
-    \sum_{i=1}^n \log f(X_i \mid \theta).
-    \]
-  </div>
-
-  <p class="muted-mini">
-    Products become sums — which are easier to differentiate and analyze.
+  <p>
+    The logarithm is the natural one. The product becomes a sum with one term for each observation. If L(θ) = 0, we set ℓ(θ) = −∞.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>3) Why use log-likelihood?</h2>
+    <h2>3) Why use the logarithm?</h2>
   </div>
 
   <div class="grid grid-2">
-
-    <div class="card">
-      <h3>Mathematical convenience</h3>
-      <p style="margin:0;">
-        Sums are easier than products when taking derivatives.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Numerical stability</h3>
-      <p style="margin:0;">
-        Avoids underflow when multiplying many small probabilities.
-      </p>
-    </div>
-
     <div class="card">
       <h3>Same maximizer</h3>
-      <p style="margin:0;">
-        Since log is monotone increasing,
-        maximizing \(L(\theta)\) is equivalent to maximizing \(\ell(\theta)\).
-      </p>
+      <p style="margin:0;">The logarithm is strictly increasing, so L and ℓ are largest at the same θ.</p>
     </div>
-
     <div class="card">
-      <h3>Curvature interpretation</h3>
-      <p style="margin:0;">
-        The second derivative relates to estimator precision.
-      </p>
+      <h3>Simple derivatives</h3>
+      <p style="margin:0;">The derivative of a sum is the sum of the derivatives.</p>
     </div>
-
+    <div class="card">
+      <h3>Numerical stability</h3>
+      <p style="margin:0;">A product of many small numbers becomes 0 in the computer. A sum does not.</p>
+    </div>
+    <div class="card">
+      <h3>Precision</h3>
+      <p style="margin:0;">The curvature of ℓ at its maximum tells how precisely θ is estimated.</p>
+    </div>
   </div>
+  <p>
+    <strong>Underflow in practice.</strong> For 2,000 tosses of a fair coin the likelihood at p = 0.5 is about 10<sup>−602</sup>. The smallest positive number in double precision is about 5 × 10<sup>−324</sup>, so the product is stored as 0. The log-likelihood is −1386.3 and causes no problem.
+  </p>
+  <pre style="max-width:100%;overflow-x:auto" tabindex="0"><code>import numpy as np
+f = np.full(2000, 0.5)      # P(x_i) for each toss
+print(np.prod(f))           # 0.0
+print(np.sum(np.log(f)))    # -1386.29...</code></pre>
 </section>
 
 <section class="section">
@@ -181,29 +135,45 @@ sidebar: false
     <h2>4) Example: Bernoulli model</h2>
   </div>
 
+  <p>
+    Let s be the number of successes in n independent trials. Then
+  </p>
   <div class="card">
-    If \( X_i \sim \text{Bernoulli}(p) \),
-    then
     \[
-    L(p)
-    =
-    p^{\sum X_i}(1-p)^{n-\sum X_i}.
+    \ell(p)=s\log p+(n-s)\log(1-p).
     \]
+  </div>
+  <p>
+    For s = 7 and n = 10:
+  </p>
+  <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Log-likelihood of three values of p for seven successes in ten trials">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <thead><tr><th scope="col">p</th><th scope="col">ℓ(p)</th><th scope="col">ℓ(p) − ℓ(0.7)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0.5</th><td>−6.931</td><td>−0.823</td></tr>
+        <tr><th scope="row">0.7</th><td>−6.109</td><td>0.000</td></tr>
+        <tr><th scope="row">0.9</th><td>−7.645</td><td>−1.537</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    A difference of log-likelihoods is the logarithm of a likelihood ratio. Since e<sup>0.823</sup> = 2.28, the data support p = 0.7 about 2.28 times as strongly as p = 0.5.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>5) Two practical points</h2>
   </div>
 
   <div class="card">
-    The log-likelihood is
-    \[
-    \ell(p)
-    =
-    \left(\sum X_i\right)\log p
-    +
-    \left(n-\sum X_i\right)\log(1-p).
-    \]
+    <ul class="bullets">
+      <li><strong>Constants.</strong> Terms without θ can be dropped when you look for the maximum or compare values of θ in one model. Keep them when you compare different models, for example with AIC, because the dropped constants may differ.</li>
+      <li><strong>Zero counts.</strong> If s = 0, the term s log p is 0 even at p = 0. If s &gt; 0, then ℓ(0) = −∞: a success is impossible when p = 0.</li>
+    </ul>
   </div>
-
-  <p class="muted-mini">
-    The additive structure makes differentiation straightforward.
+  <p>
+    A log-likelihood is usually negative for discrete data. For continuous data it can be positive, because a density can exceed 1. The sign has no meaning on its own.
   </p>
 </section>
 
@@ -212,10 +182,10 @@ sidebar: false
     <div class="callout-copy">
       <h2>Outcome of this lesson</h2>
       <ul class="bullets">
-        <li>Define likelihood formally</li>
-        <li>Understand log-likelihood structure</li>
-        <li>See why log transformation is essential</li>
-        <li>Prepare for derivative-based estimation</li>
+        <li>Write the likelihood of an independent sample</li>
+        <li>Turn the product into a sum</li>
+        <li>Explain underflow and how the logarithm avoids it</li>
+        <li>Read differences of log-likelihoods as likelihood ratios</li>
       </ul>
     </div>
   </div>

@@ -104,7 +104,7 @@ translation_pair: tabular-summaries-hub
 <section class="section section-slim"><div class="callout">
 <div class="callout-copy"><h2>مخرجات الوحدة 2</h2><ul class="bullets"><li>إنشاء جداول صحيحة للتكرار والتكرار النسبي</li><li>استعمال الملخصات التراكمية لوصف التوزيعات</li><li>تفسير نسب الصفوف والأعمدة والنسب الكلية تفسيرًا صحيحًا</li><li>بناء جداول التكرار المجمّعة بمسؤولية</li><li>عرض الجداول الإحصائية بوضوح وشفافية</li></ul></div>
 <div class="callout-side">
-<div class="mini"><div class="mini-title">الوحدة التالية</div><div class="mini-body">الوحدة 3 متاحة بالإنجليزية: <a href="/descriptive/visualization/" hreflang="en" lang="en" dir="ltr"><strong>Visualization (English)</strong></a>. وتتابع الدروس العربية في <a href="/ar/descriptive/center/"><strong>الوحدة 4 — مقاييس المركز</strong></a>.</div></div>
+<div class="mini"><div class="mini-title">الوحدة التالية</div><div class="mini-body">تابع إلى <a href="/ar/descriptive/visualization/"><strong>الوحدة 3 — التمثيل البياني</strong></a></div></div>
 <div class="mini"><div class="mini-title">خطأ شائع</div><div class="mini-body">استعمال النسب المئوية بمقام خاطئ من أكثر أخطاء التفسير شيوعًا في الإحصاء التطبيقي.</div></div>
 </div>
 </div></section>

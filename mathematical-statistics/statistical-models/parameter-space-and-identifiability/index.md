@@ -1,29 +1,17 @@
 ---
 layout: default
 title: "2. Parameter Space and Identifiability"
-description: "Understand the parameter space, why identifiability is required, and when different parameters represent the same distribution."
+description: "Parameter space and identifiability with worked examples: when different parameter values give the same distribution, how to repair it and what is still estimable."
 permalink: /mathematical-statistics/statistical-models/parameter-space-and-identifiability/
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 establishes formal identifiability conditions.
-        Later versions will include geometric visualizations and applied counterexamples.
-      </p>
-    </div>
-  </div>
-</section>
-
 <!-- ✅ Update continue-reading keys -->
 <script>
   (function () {
+    "use strict";
+    // Saving progress is optional; blocked storage never hides this lesson.
+    try {
 
     localStorage.setItem(
       "esa_continue_ms_statistical_models_last_lesson_v0",
@@ -42,7 +30,9 @@ sidebar: false
         ts: Date.now()
       })
     );
-
+    } catch (_) {
+      // The lesson remains readable when localStorage is unavailable.
+    }
   })();
 </script>
 
@@ -60,8 +50,7 @@ sidebar: false
       <h1>2. Parameter Space and Identifi<wbr>ability</h1>
 
       <p class="lead">
-        A statistical model must allow us to uniquely recover the parameter
-        from the distribution it defines.
+        A parameter is identifiable if different values lead to different distributions of the data. Otherwise the data cannot tell these values apart.
       </p>
 
       <div class="hero-actions">
@@ -70,7 +59,7 @@ sidebar: false
       </div>
 
       <p class="muted-mini">
-        Without identifiability, estimation is meaningless.
+        More data do not repair a parameter that is not identifiable.
       </p>
     </div>
   </div>
@@ -80,8 +69,7 @@ sidebar: false
   <div class="section-head">
     <h2>Learning objective</h2>
     <p>
-      Understand the structure of the parameter space and why
-      different parameter values must correspond to different distributions.
+      Describe the parameter space, check whether a parameter is identifiable, and know what can still be estimated when it is not.
     </p>
   </div>
 </section>
@@ -91,26 +79,18 @@ sidebar: false
     <h2>1) Parameter space</h2>
   </div>
 
-  <div class="card">
-    The parameter space is the set
-    \[
-    \Theta
-    \]
-    containing all admissible parameter values.
-  </div>
-
-  <p style="margin-top:.75rem;">
-    Examples:
+  <p>
+    The parameter space Θ contains all allowed parameter values:
   </p>
-
-  <ul class="bullets">
-    <li>Bernoulli model: \( \Theta = (0,1) \)</li>
-    <li>Normal mean known variance: \( \Theta = \mathbb{R} \)</li>
-    <li>Normal model: \( \Theta = \{(\mu, \sigma^2) : \mu \in \mathbb{R}, \sigma^2 > 0\} \)</li>
-  </ul>
-
-  <p class="muted-mini">
-    The parameter space must reflect mathematical and logical constraints.
+  <div class="card">
+    <ul class="bullets">
+      <li>Bernoulli: 0 &lt; p &lt; 1, or 0 ≤ p ≤ 1 if the end points are allowed</li>
+      <li>Normal, known variance: every real μ</li>
+      <li>Normal, both unknown: every real μ and every σ² &gt; 0</li>
+    </ul>
+  </div>
+  <p>
+    The choice matters. With 10 successes in 10 trials, the maximum likelihood estimate is 1 if Θ = [0, 1] and does not exist if Θ = (0, 1).
   </p>
 </section>
 
@@ -119,65 +99,77 @@ sidebar: false
     <h2>2) Identifiability</h2>
   </div>
 
+  <p>
+    A model is identifiable if different parameter values always give different distributions:
+  </p>
   <div class="card">
-    A model is identifiable if:
     \[
-    P_{\theta_1} = P_{\theta_2}
-    \quad \Rightarrow \quad
-    \theta_1 = \theta_2.
+    P_{\theta_1}=P_{\theta_2}\ \Rightarrow\ \theta_1=\theta_2.
     \]
   </div>
-
-  <p style="margin-top:.75rem;">
-    This means different parameter values produce different probability distributions.
-  </p>
-
-  <p class="muted-mini">
-    If two parameters generate the same distribution,
-    the model cannot distinguish them.
+  <p>
+    This is a property of the model, not of the sample. If two values give the same distribution, no amount of data can separate them.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>3) Non-identifiable example</h2>
+    <h2>3) Example 1: only the square matters</h2>
   </div>
 
-  <div class="card">
-    Suppose a model depends on \( \theta^2 \) instead of \( \theta \).
-    Then:
-    \[
-    \theta \text{ and } -\theta
-    \]
-    produce identical distributions.
-  </div>
-
-  <p style="margin-top:.75rem;">
-    The parameter is not identifiable because
-    two distinct parameter values describe the same distribution.
+  <p>
+    Let X follow N(θ², 1), with any real θ. The values 2 and −2 both give N(4, 1), so θ is not identifiable. The function θ² is identifiable, and so is the size |θ|. The sign is lost.
+  </p>
+  <p>
+    <strong>Repair:</strong> restrict the space to θ ≥ 0.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>4) Why identifiability matters</h2>
+    <h2>4) Example 2: only the sum matters</h2>
   </div>
 
-  <div class="grid grid-2">
-    <div class="card">
-      <h3>Estimation</h3>
-      <p style="margin:0;">
-        Without identifiability, no estimator can consistently recover the true parameter.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Interpretation</h3>
-      <p style="margin:0;">
-        Ambiguous parameters make scientific conclusions unreliable.
-      </p>
-    </div>
+  <p>
+    Let X follow N(a + b, 1). For one observation x = 3 the log-likelihood, up to a constant, is −(3 − a − b)²/2:
+  </p>
+  <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Log-likelihood of four parameter pairs for one observation equal to three">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <thead><tr><th scope="col">a</th><th scope="col">b</th><th scope="col">a + b</th><th scope="col">Log-likelihood</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td>2</td><td>3</td><td>0</td></tr>
+        <tr><th scope="row">0</th><td>3</td><td>3</td><td>0</td></tr>
+        <tr><th scope="row">5</th><td>−2</td><td>3</td><td>0</td></tr>
+        <tr><th scope="row">1</th><td>1</td><td>2</td><td>−0.5</td></tr>
+      </tbody>
+    </table>
   </div>
+  <p>
+    The first three pairs are equally good, and so is every pair with a + b = 3. The likelihood has a ridge instead of a peak.
+  </p>
+  <p>
+    The same happens in regression with an intercept and an indicator for <strong>every</strong> group. The usual repair is to drop one indicator, see <a href="/modeling/multiple-regression/dummy-variables/">Dummy Variables</a>.
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>5) What non-identifiability means for estimation</h2>
+  </div>
+
+  <div class="card">
+    <ul class="bullets">
+      <li>No estimator can be consistent for θ at every value in Θ, because the data have the same distribution for two different values.</li>
+      <li>Identifiable functions can still be estimated: θ² in Example 1 and a + b in Example 2. Predictions often depend only on such functions.</li>
+      <li>Software may still print an answer. It depends on the starting value or on a hidden constraint, not on the data.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <strong>Label switching.</strong> In a mixture of two normal distributions, exchanging the names of the components gives the same distribution. The components are identifiable only up to their order. This is harmless if you fix an order, for example μ₁ &lt; μ₂, and the two components really differ.
+  </div>
+  <p>
+    Identifiability is necessary for consistent estimation of θ, but not sufficient. The lesson on <a href="/mathematical-statistics/asymptotic-theory/consistency-of-mle-idea/">consistency of the MLE</a> gives the other conditions.
+  </p>
 </section>
 
 <section class="section section-slim">
@@ -185,10 +177,10 @@ sidebar: false
     <div class="callout-copy">
       <h2>Outcome of this lesson</h2>
       <ul class="bullets">
-        <li>Understand parameter space constraints</li>
-        <li>Define identifiability formally</li>
-        <li>Recognize non-identifiable structures</li>
-        <li>See why identifiability is foundational</li>
+        <li>Write the parameter space of a model</li>
+        <li>Check identifiability from the definition</li>
+        <li>Repair a model with a restriction</li>
+        <li>Say what can be estimated without identifiability</li>
       </ul>
     </div>
   </div>

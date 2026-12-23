@@ -1,25 +1,10 @@
 ---
 layout: default
 title: "2. Finding the MLE by Optimization"
-description: "Compute maximum likelihood estimators using likelihood equations and optimization techniques."
+description: "Find the MLE by solving the likelihood equation, check second derivatives and boundaries, handle the uniform model, and follow Newton's method step by step."
 permalink: /mathematical-statistics/maximum-likelihood-estimation/finding-mle-by-optimization/
 sidebar: false
 ---
-
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 derives MLEs using derivatives and likelihood equations.
-        Later versions will include numerical optimization and multidimensional cases.
-      </p>
-    </div>
-  </div>
-</section>
 
 <!-- ✅ Update continue-reading keys -->
 <script>
@@ -64,8 +49,7 @@ sidebar: false
       <h1>2. Finding the MLE by Optimization</h1>
 
       <p class="lead">
-        To compute the MLE, we differentiate the log-likelihood,
-        set the derivative equal to zero, and solve.
+        For many models the MLE solves the equation “score = 0”. This works for interior maxima, and every solution must be checked.
       </p>
 
       <div class="hero-actions">
@@ -74,7 +58,7 @@ sidebar: false
       </div>
 
       <p class="muted-mini">
-        MLE is typically found by solving likelihood equations.
+        Solve, then check.
       </p>
     </div>
   </div>
@@ -84,8 +68,7 @@ sidebar: false
   <div class="section-head">
     <h2>Learning objective</h2>
     <p>
-      Compute maximum likelihood estimators by differentiating the log-likelihood
-      and solving the resulting likelihood equations.
+      Find maximum likelihood estimates with derivatives, check that the solution is a maximum, and know when derivatives are not enough.
     </p>
   </div>
 </section>
@@ -95,23 +78,20 @@ sidebar: false
     <h2>1) The likelihood equation</h2>
   </div>
 
-  <div class="card">
-    Let
-    \[
-    \ell(\theta) = \log L(\theta).
-    \]
-  </div>
-
-  <div class="card">
-    The MLE satisfies
-    \[
-    \frac{\partial}{\partial \theta} \ell(\theta) = 0.
-    \]
-  </div>
-
-  <p class="muted-mini">
-    This derivative is called the score function.
+  <p>
+    If ℓ is differentiable and its maximum lies <strong>inside</strong> Θ, then the MLE solves the likelihood equation
   </p>
+  <div class="card">
+    \[
+    \ell'(\theta)=0.
+    \]
+  </div>
+  <p>
+    The derivative ℓ′ is the <a href="/mathematical-statistics/likelihood-and-log-likelihood/score-function/">score</a>. The equation is necessary for an interior maximum, but not sufficient: a minimum or a flat point solves it too, and a maximum on the boundary need not solve it.
+  </p>
+  <div class="card">
+    <strong>Steps.</strong> (1) Write ℓ(θ). (2) Solve ℓ′(θ) = 0. (3) Check that the solution is the global maximum, for example by ℓ″(θ) &lt; 0 for all θ in an interval Θ. (4) Compare with the boundary of Θ.
+  </div>
 </section>
 
 <section class="section">
@@ -119,137 +99,119 @@ sidebar: false
     <h2>2) Example: Bernoulli model</h2>
   </div>
 
+  <p>
+    Let s be the number of successes in n trials, with 0 &lt; s &lt; n.
+  </p>
   <div class="card">
-    For \(X_i \sim \text{Bernoulli}(p)\),
     \[
-    \ell(p)
-    =
-    \sum X_i \log p
-    +
-    (n-\sum X_i)\log(1-p).
+    \ell'(p)=\frac{s}{p}-\frac{n-s}{1-p}=0
     \]
   </div>
-
+  <p>
+    gives s(1 − p) = (n − s)p, so the solution is s/n. The second derivative is
+  </p>
   <div class="card">
-    Differentiate:
     \[
-    \frac{d}{dp} \ell(p)
-    =
-    \frac{\sum X_i}{p}
-    -
-    \frac{n-\sum X_i}{1-p}.
+    \ell''(p)=-\frac{s}{p^2}-\frac{n-s}{(1-p)^2}<0,
     \]
   </div>
-
-  <div class="card">
-    Set equal to zero:
-    \[
-    \frac{\sum X_i}{p}
-    =
-    \frac{n-\sum X_i}{1-p}.
-    \]
-  </div>
-
-  <div class="card">
-    Solving gives:
-    \[
-    \hat{p}
-    =
-    \frac{1}{n}\sum X_i.
-    \]
-  </div>
-</section>
-
-<section class="section">
-  <div class="section-head">
-    <h2>3) Example: Normal mean (σ² known)</h2>
-  </div>
-
-  <div class="card">
-    If \(X_i \sim N(\mu,\sigma^2)\) with known variance,
-    \[
-    \ell(\mu)
-    =
-    -\frac{1}{2\sigma^2}\sum (X_i-\mu)^2 + C.
-    \]
-  </div>
-
-  <div class="card">
-    Differentiating:
-    \[
-    \frac{d}{d\mu}\ell(\mu)
-    =
-    \frac{1}{\sigma^2}\sum (X_i-\mu).
-    \]
-  </div>
-
-  <div class="card">
-    Setting to zero:
-    \[
-    \hat{\mu}
-    =
-    \bar{X}.
-    \]
-  </div>
-
-  <p class="muted-mini">
-    The MLE equals the sample mean.
+  <p>
+    so ℓ is strictly concave and s/n is the only maximum. If s = 0 or s = n, the likelihood equation has no solution. The maximum is then at p = 0 or p = 1, on the boundary, and the MLE is still s/n if Θ = [0, 1].
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>4) Multidimensional parameters</h2>
+    <h2>3) Example: normal mean, known variance</h2>
   </div>
 
   <div class="card">
-    If \(\theta = (\theta_1,\dots,\theta_k)\),
-    we solve the system
     \[
-    \nabla \ell(\theta) = 0.
+    \ell'(\mu)=\frac{1}{\sigma^2}\sum_{i=1}^{n}(x_i-\mu)=0
     \]
   </div>
-
-  <p style="margin-top:.75rem;">
-    This produces a system of likelihood equations.
+  <p>
+    gives the sample mean. The second derivative is −n/σ², which is negative everywhere, so this is the maximum.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>5) When closed forms do not exist</h2>
+    <h2>4) When the derivative does not help</h2>
   </div>
 
-  <div class="grid grid-2">
+  <p>
+    For data from Uniform(0, θ) the likelihood is
+  </p>
+  <div class="card">
+    \[
+    L(\theta)=\theta^{-n}\quad\text{for }\theta\ge x_{(n)},
+    \]
+  </div>
+  <p>
+    and 0 for smaller θ, where x<sub>(n)</sub> is the largest observation. The score is −n/θ, which is never 0. The likelihood falls as θ grows, so the MLE is the smallest allowed value, x<sub>(n)</sub>. For the data 2, 5, 9 the MLE is 9.
+  </p>
+</section>
 
-    <div class="card">
-      <h3>Numerical methods</h3>
-      <p style="margin:0;">
-        Newton–Raphson and gradient methods.
-      </p>
-    </div>
+<section class="section">
+  <div class="section-head">
+    <h2>5) Several parameters</h2>
+  </div>
 
-    <div class="card">
-      <h3>Concavity matters</h3>
-      <p style="margin:0;">
-        Log-likelihood concavity guarantees uniqueness.
-      </p>
-    </div>
+  <p>
+    For θ = (θ₁, …, θ<sub>k</sub>) an interior maximum solves k equations at once:
+  </p>
+  <div class="card">
+    \[
+    \nabla\ell(\theta)=0.
+    \]
+  </div>
+  <p>
+    If the matrix of second derivatives is negative definite at the solution, the solution is a <strong>local</strong> maximum. A global maximum needs more, such as concavity of ℓ.
+  </p>
+</section>
 
-    <div class="card">
-      <h3>Boundary solutions</h3>
-      <p style="margin:0;">
-        Sometimes maximum occurs at parameter boundary.
-      </p>
-    </div>
+<section class="section">
+  <div class="section-head">
+    <h2>6) Numerical solution</h2>
+  </div>
 
-    <div class="card">
-      <h3>Multiple maxima</h3>
-      <p style="margin:0;">
-        Mixture models may produce local maxima.
-      </p>
-    </div>
-
+  <p>
+    Often there is no closed formula. Newton’s method improves a starting value step by step:
+  </p>
+  <div class="card">
+    \[
+    \theta_{\text{new}}=\theta-\frac{\ell'(\theta)}{\ell''(\theta)}.
+    \]
+  </div>
+  <p>
+    <strong>Example.</strong> Counts that can never be 0, such as the number of people in a car, may follow a zero-truncated Poisson distribution. With sample mean 2, the likelihood equation is
+  </p>
+  <div class="card">
+    \[
+    \frac{\lambda}{1-e^{-\lambda}}=2,
+    \]
+  </div>
+  <p>
+    which has no simple solution. Newton’s method for n = 5, starting at λ = 2:
+  </p>
+  <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Newton iterations for a zero-truncated Poisson sample with mean two">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <thead><tr><th scope="col">Step</th><th scope="col">λ</th><th scope="col">Score</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0</th><td>2.0000</td><td>−0.7826</td></tr>
+        <tr><th scope="row">1</th><td>1.5093</td><td>0.2065</td></tr>
+        <tr><th scope="row">2</th><td>1.5897</td><td>0.0091</td></tr>
+        <tr><th scope="row">3</th><td>1.5936</td><td>0.0000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <ul class="bullets">
+      <li>If ℓ is <strong>strictly</strong> concave, there is at most one maximum. Concavity alone allows a flat top with many maximizers, and neither property guarantees that a maximum exists.</li>
+      <li>Newton’s method can move away from the maximum when it starts too far from it. Good software checks that ℓ rises at each step.</li>
+      <li>With several local maxima, as in mixture models, use several starting values and keep the solution with the largest likelihood.</li>
+    </ul>
   </div>
 </section>
 
@@ -258,10 +220,10 @@ sidebar: false
     <div class="callout-copy">
       <h2>Outcome of this lesson</h2>
       <ul class="bullets">
-        <li>Derive likelihood equations</li>
-        <li>Solve for MLE in simple models</li>
-        <li>Understand multidimensional optimization</li>
-        <li>Recognize need for numerical methods</li>
+        <li>Solve a likelihood equation</li>
+        <li>Check second derivative and boundary</li>
+        <li>Find an MLE that is not a zero of the score</li>
+        <li>Follow a Newton iteration</li>
       </ul>
     </div>
   </div>

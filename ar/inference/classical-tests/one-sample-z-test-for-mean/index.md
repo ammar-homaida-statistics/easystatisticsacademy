@@ -18,10 +18,10 @@ learning_resource: true
 <section class="section"><div class="content-narrow" dir="rtl">
 <h2>1. الفرضيتان الصفرية والبديلة</h2>
 <p>نحدد القيمة المرجعية \(\mu_0\) قبل تحليل البيانات. ويمكن أن يكون الاختبار ثنائي الطرف أو ذا طرف واحد حسب سؤال البحث:</p>
-<div class="esa-z-math" dir="ltr" tabindex="0" role="region" aria-label="صيغ الفرضيات الإحصائية">\[
-H_0:\mu=\mu_0,\qquad
-H_1:\mu\ne\mu_0\ \text{ أو }\ \mu>\mu_0\ \text{ أو }\ \mu<\mu_0.
+<div class="esa-z-math" dir="ltr" tabindex="0" role="region" aria-label="صيغة الفرضية الصفرية">\[
+H_0:\mu=\mu_0
 \]</div>
+<p>أما الفرضية البديلة <span dir="ltr">H₁</span> فتأخذ صيغة واحدة من ثلاث: <span dir="ltr" style="white-space:nowrap">μ ≠ μ₀</span> (ثنائية الطرف)، أو <span dir="ltr" style="white-space:nowrap">μ &gt; μ₀</span>، أو <span dir="ltr" style="white-space:nowrap">μ &lt; μ₀</span>.</p>
 <h2>2. متى يصح استخدام اختبار Z؟</h2>
 <p>يشترط معرفة <strong>الانحراف المعياري السكاني</strong> \(\sigma>0\)، وليس مجرد تقدير الانحراف المعياري للعينة \(s\). مع ملاحظات مستقلة مأخوذة بتصميم مناسب، يكون الاختبار دقيقاً عند السحب من مجتمع طبيعي ذي \(\sigma\) معلوم. وعند غياب الطبيعية قد يكون تقريبياً لعينات كبيرة تستوفي شروط نظرية الحد المركزي. معرفة \(\sigma\) وحدها لا تضمن صحة التقريب للعينات الصغيرة، ولا يعالج حجم العينة الكبير انحياز اختيار العينة.</p>
 <h2>3. إحصائية الاختبار وخطؤها المعياري</h2>

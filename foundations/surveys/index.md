@@ -308,8 +308,8 @@ sidebar: false
 
       <div class="hero-actions">
 
-        <a class="btn btn-outline" href="/foundations/parameters-vs-statistics/">
-          ← Previous: Parameters vs Statistics
+        <a class="btn btn-outline" href="/foundations/data-collection-vs-data-analysis/">
+          ← Previous: Data Collection vs Data Analysis
         </a>
 
         <a class="btn btn-outline" href="/foundations/">

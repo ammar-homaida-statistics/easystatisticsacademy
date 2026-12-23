@@ -122,7 +122,7 @@ translation_pair: missing-data
 </section>
 <section class="section section-slim"><div class="callout"><div class="callout-copy">
 <h2>المتابعة</h2><div class="hero-actions">
-<a class="btn btn-outline" href="/foundations/bias/" lang="en" dir="ltr">Previous: Bias (English)</a>
+<a class="btn btn-outline" href="/ar/foundations/random-error-vs-systematic-error/">→ السابق: الخطأ العشوائي والخطأ المنهجي</a>
 <a class="btn btn-outline" href="/ar/">الصفحة العربية</a>
 <a class="btn" href="/foundations/outliers-conceptual-introduction/" lang="en" dir="ltr">Next: Outliers (English)</a>
 </div></div></div></section>
