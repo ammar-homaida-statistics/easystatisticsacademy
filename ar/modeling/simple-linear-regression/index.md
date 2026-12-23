@@ -115,6 +115,6 @@ translation_pair: simple-linear-regression-hub
 </div></section>
 
 <section class="section section-slim"><div class="lesson-nav">
-<a class="btn btn-outline" href="/modeling/foundations/" hreflang="en" lang="en" dir="ltr">← Previous Block: Modeling Foundations (English)</a>
+<a class="btn btn-outline" href="/ar/modeling/foundations/">→ الوحدة السابقة: أسس النمذجة</a>
 <a class="btn" href="/ar/modeling/multiple-regression/">الوحدة التالية: الانحدار المتعدد ←</a>
 </div></section>

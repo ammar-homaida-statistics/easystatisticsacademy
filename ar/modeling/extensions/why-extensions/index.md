@@ -172,7 +172,7 @@ translation_pair: ext-why-extensions
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/modeling/extensions/" hreflang="en" lang="en" dir="ltr">← Back to the Extensions unit (English)</a>
+<a class="btn btn-outline" href="/ar/modeling/extensions/">→ العودة إلى وحدة توسيعات الانحدار</a>
 <a class="btn" href="/ar/modeling/extensions/logistic-regression/">التالي: الانحدار اللوجستي ←</a>
 </div>
 </div></section>

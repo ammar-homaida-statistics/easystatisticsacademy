@@ -5,6 +5,8 @@ seo_title: Parameters in Statistical Modeling
 description: Learn what parameters are, how they describe models, and why estimating unknown parameters is one of the central goals of statistical modeling.
 permalink: /modeling/foundations/parameters/
 sidebar: false
+learning_resource: true
+translation_pair: found-parameters
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -37,6 +39,7 @@ sidebar: false
     </div>
 
     <h1>Parameters</h1>
+    <p><a href="/ar/modeling/foundations/parameters/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: المعلمات</a></p>
 
     <p class="lead">
       Models use parameters to describe important characteristics of relationships, populations, and processes.
@@ -232,9 +235,7 @@ sidebar: false
       The intercept parameter describes the expected outcome when the predictor equals zero.
     </p>
 
-    <p>
-      It establishes the baseline level of the model.
-    </p>
+    <p>It sets the level of the line. It has a useful meaning only when a predictor value of zero is possible and lies within the range of the data.</p>
 
     <h2>The Slope Parameter</h2>
 
@@ -284,9 +285,9 @@ sidebar: false
       The value exists, but we do not know it exactly.
     </p>
 
-    <p>
-      Data provide information that helps us estimate it.
-    </p>
+    <p>Data provide information that helps us estimate it.</p>
+
+    <p>Bayesian statistics describes the uncertainty about a parameter with a probability distribution. That distribution expresses what we know about the value. It does not say that the population itself keeps changing.</p>
 
     <div class="concept-box">
 
@@ -372,9 +373,7 @@ sidebar: false
 
     </ul>
 
-    <p>
-      Parameters transform raw data into interpretable quantities.
-    </p>
+    <p>Parameters turn a question about the population into a number that data can estimate.</p>
 
     <h2>Parameters and Prediction</h2>
 
@@ -386,9 +385,9 @@ sidebar: false
       Once parameters are estimated, the model can generate expected outcomes for new observations.
     </p>
 
-    <p>
-      Prediction therefore depends heavily on accurate parameter estimation.
-    </p>
+    <p>Good predictions do not require that every single parameter is estimated well. Suppose two predictors are almost equal, X₁ ≈ X₂. Then 3X₁ + X₂ and X₁ + 3X₂ are both close to 4X₁, so they predict nearly the same outcome although their coefficients are very different.</p>
+
+    <p>The data can then support the prediction while saying little about each coefficient. This works only for new cases in which the two predictors stay almost equal. The lesson on <a href="/modeling/multiple-regression/multicollinearity/">multicollinearity</a> covers this case.</p>
 
     <h2>Parameter Estimation Is Never Perfect</h2>
 
@@ -420,9 +419,7 @@ sidebar: false
       The model structure defines what parameters exist.
     </p>
 
-    <p>
-      The data help determine their likely values.
-    </p>
+    <p>The data show which values are plausible.</p>
 
     <h2>The Bigger Picture</h2>
 
@@ -482,7 +479,7 @@ sidebar: false
 
         <li>Parameters often have meaningful interpretations</li>
 
-        <li>Prediction depends on estimated parameter values</li>
+        <li>Predictions use estimated parameters, but they can be good even when single coefficients are uncertain</li>
 
         <li>Estimating parameters is a central goal of statistical modeling</li>
 

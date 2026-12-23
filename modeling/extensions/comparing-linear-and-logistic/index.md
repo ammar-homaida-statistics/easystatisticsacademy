@@ -4,6 +4,8 @@ title: Comparing Linear and Logistic Regression
 description: Learn the similarities and differences between linear and logistic regression, including outcomes, interpretation, assumptions, predictions, and applications.
 permalink: /modeling/extensions/comparing-linear-and-logistic/
 sidebar: false
+learning_resource: true
+translation_pair: ext-comparing-linear-and-logistic
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Comparing Linear and Logistic Regression</h1>
+    <p><a href="/ar/modeling/extensions/comparing-linear-and-logistic/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: مقارنة الانحدار الخطي بالانحدار اللوجستي</a></p>
 
     <p class="lead">
       Linear regression and logistic regression are two of the most important statistical models.
@@ -274,7 +277,7 @@ sidebar: false
     <div class="example-box">
 
       <p>
-        Income increases by $2,000 for each additional year of education.
+        Expected income is $2,000 higher for each additional year of education.
       </p>
     </div>
 
@@ -291,7 +294,7 @@ sidebar: false
     <div class="example-box">
 
       <p>
-        Odds of purchase increase by 30% for each additional advertisement viewed.
+        The odds of purchase are 30% higher for each additional advertisement viewed.
       </p>
     </div>
 
@@ -300,24 +303,41 @@ sidebar: false
       <strong>Key insight:</strong>
 
       <p>
-        Linear regression coefficients affect the outcome directly, while logistic regression coefficients affect odds and probabilities indirectly.
+        Linear regression coefficients describe differences in the expected outcome. Logistic regression coefficients describe differences in log-odds, so the matching difference in probability depends on the starting point.
       </p>
 
     </div>
 
     <h2>Shapes of the Relationships</h2>
 
-    <p>
-      Linear regression assumes a straight-line relationship between predictors and the expected outcome.
-    </p>
+    <p>With one predictor entered as it is, linear regression gives a straight line for the expected outcome. The model is linear in its coefficients, so adding a term such as x² lets it follow a curve.</p>
 
     <p>
       Logistic regression produces an S-shaped relationship between predictors and predicted probabilities.
     </p>
 
-    <p>
-      This shape helps keep predictions within valid probability limits.
-    </p>
+    <p>This shape keeps every predicted probability between 0 and 1.</p>
+
+    <h3>The Same Data, Two Models</h3>
+
+    <p>Ten students studied for 1 to 10 hours. Those with 4, 6, 8, 9 and 10 hours passed. Code a pass as 1 and a fail as 0, then fit both models to the same data. The least-squares line is −0.133 + 0.115x. The logistic model has log-odds −3.722 + 0.677x.</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Predicted probability of passing from a straight line and from logistic regression">
+      <table style="display:table;min-width:0;white-space:normal">
+        <caption>Predicted probability of passing</caption>
+        <thead><tr><th scope="col">Hours</th><th scope="col">Straight line</th><th scope="col">Logistic</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1</th><td>−0.018</td><td>0.045</td></tr>
+          <tr><th scope="row">5</th><td>0.442</td><td>0.416</td></tr>
+          <tr><th scope="row">10</th><td>1.018</td><td>0.955</td></tr>
+          <tr><th scope="row">12</th><td>1.248</td><td>0.988</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>In the middle the two models nearly agree. At the ends the line gives values below 0 and above 1, which cannot be probabilities. The value at 12 hours is also an extrapolation, because no student studied that long.</p>
+
+    <p>A straight line for a 0/1 outcome is called a linear probability model. Some analysts use it on purpose, because its slope is a difference in probability. It then needs robust standard errors, since the variance p(1 − p) changes with p, and it works best when the probabilities stay away from 0 and 1.</p>
 
     <h2>Error Structure</h2>
 
@@ -366,7 +386,7 @@ sidebar: false
 
     <div class="table-wrap">
 
-      <table>
+      <table style="display:table;min-width:0;white-space:normal">
 
         <thead>
           <tr>
@@ -391,8 +411,14 @@ sidebar: false
           </tr>
 
           <tr>
+            <td>Constant error variance</td>
+            <td>Yes, for the usual standard errors</td>
+            <td>No, the variance is p(1 − p)</td>
+          </tr>
+
+          <tr>
             <td>Normally distributed errors</td>
-            <td>Yes</td>
+            <td>Only for exact small-sample tests and intervals</td>
             <td>No</td>
           </tr>
 
@@ -407,6 +433,8 @@ sidebar: false
       </table>
 
     </div>
+
+    <p>Least squares does not need normal errors to estimate the coefficients without bias. For logistic regression, the usual tests and intervals rely on large samples, so they can mislead when one of the two outcomes is rare.</p>
 
     <h2>Common Applications</h2>
 
@@ -533,7 +561,7 @@ sidebar: false
       <strong>Core message:</strong>
 
       <p>
-        Linear regression models continuous outcomes, while logistic regression models binary outcomes. Although they differ in prediction scales, interpretation, and assumptions, both share the same underlying regression framework.
+        Linear regression models continuous outcomes, while logistic regression models binary outcomes. They differ in prediction scale, interpretation, and assumptions, but share the same underlying regression framework.
       </p>
 
     </div>
@@ -566,9 +594,10 @@ sidebar: false
 
         <li>Linear regression predicts values directly, while logistic regression predicts probabilities</li>
 
-        <li>Linear coefficients affect outcomes directly</li>
+        <li>Linear coefficients describe differences in the expected outcome</li>
 
-        <li>Logistic coefficients affect log-odds and odds ratios</li>
+        <li>Logistic coefficients describe differences in log-odds, and exponentiating them gives odds ratios</li>
+        <li>A straight line fitted to a 0/1 outcome can predict values below 0 or above 1</li>
 
         <li>The models use different distributions and link functions</li>
 

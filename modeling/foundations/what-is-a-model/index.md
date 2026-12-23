@@ -4,6 +4,8 @@ title: What Is a Model?
 description: Learn what statistical models are, why they are useful, and how models help us understand, explain, and predict real-world phenomena.
 permalink: /modeling/foundations/what-is-a-model/
 sidebar: false
+learning_resource: true
+translation_pair: found-what-is-a-model
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +38,7 @@ sidebar: false
     </div>
 
     <h1>What Is a Model?</h1>
+    <p><a href="/ar/modeling/foundations/what-is-a-model/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: ما النموذج؟</a></p>
 
     <p class="lead">
       Models are simplified representations of reality that help us understand patterns, explain relationships, and make predictions.
@@ -205,7 +208,7 @@ sidebar: false
 
     </div>
 
-    <h2>Descriptive vs Predictive Models</h2>
+    <h2>Descriptive, Explanatory, and Predictive Models</h2>
 
     <p>
       Models can serve different purposes.
@@ -226,7 +229,12 @@ sidebar: false
 
           <tr>
             <td>Descriptive</td>
-            <td>Summarize and explain patterns</td>
+            <td>Summarize patterns in the data</td>
+          </tr>
+
+          <tr>
+            <td>Explanatory</td>
+            <td>Learn why an outcome occurs</td>
           </tr>
 
           <tr>
@@ -446,7 +454,7 @@ sidebar: false
 
         <li>All models simplify reality by ignoring some details</li>
 
-        <li>Models can be descriptive or predictive</li>
+        <li>Models can be descriptive, explanatory, or predictive</li>
 
         <li>Most models connect inputs to outputs</li>
 

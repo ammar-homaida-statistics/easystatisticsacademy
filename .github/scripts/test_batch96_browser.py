@@ -102,9 +102,9 @@ class Browser96(unittest.TestCase):
             # Model Comparison in Batch #114, Weighted Mean in Batch #115 and Diagnostics
             # Residuals in Batch #118, Cook's Distance in Batch #119 and Diagnostic Workflow in
             # Batch #120, and Model Building in
-            # Batch #122, and Why Extensions in Batch #123, so use Bridge to Machine
-            # Learning, which is still English-only.)
-            self.visit("/modeling/extensions/bridge-to-machine-learning/")
+            # Batch #122, Why Extensions in Batch #123 and Bridge to Machine Learning in
+            # Batch #124, so use Learning Paths, which is still English-only.)
+            self.visit("/learning-paths/")
             expect(self.page.locator('[role="group"][aria-label="Language selection"]').locator("a")).to_have_count(1)
 
     def test_arabic_toc_and_search_messages(self):

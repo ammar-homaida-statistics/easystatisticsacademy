@@ -4,6 +4,8 @@ title: Block 1 — Modeling Foundations
 description: Learn what statistical models are, how they represent relationships, distinguish signal from noise, define parameters, and clarify the goals of modeling.
 permalink: /modeling/foundations/
 sidebar: false
+learning_resource: true
+translation_pair: modeling-foundations-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
       </div>
 
       <h1>Block 1 — Modeling Foundations</h1>
+    <p><a href="/ar/modeling/foundations/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: أسس النمذجة</a></p>
 
       <p class="lead">
         Statistical models help us describe, explain, and predict
@@ -431,7 +434,7 @@ sidebar: false
 
         <li>Interpret model parameters conceptually</li>
 
-        <li>Understand estimation as a source of uncertainty</li>
+        <li>Understand why estimates are uncertain</li>
 
         <li>Differentiate prediction from explanation</li>
 

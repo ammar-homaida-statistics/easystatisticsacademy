@@ -4,6 +4,8 @@ title: Signal and Noise
 description: Learn the difference between signal and noise in data and why separating meaningful patterns from random variation is the central challenge of statistical modeling.
 permalink: /modeling/foundations/signal-noise/
 sidebar: false
+learning_resource: true
+translation_pair: found-signal-noise
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +38,7 @@ sidebar: false
     </div>
 
     <h1>Signal and Noise</h1>
+    <p><a href="/ar/modeling/foundations/signal-noise/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الإشارة والضجيج</a></p>
 
     <p class="lead">
       Real-world data contain both meaningful patterns and random variation.
@@ -109,25 +112,21 @@ sidebar: false
 
     <ul class="bullets">
 
-      <li>Higher education tending to increase income</li>
+      <li>Income tending to be higher among people with more education</li>
 
       <li>Larger homes tending to cost more</li>
 
-      <li>Advertising tending to increase sales</li>
+      <li>Sales tending to be higher in weeks with more advertising</li>
 
-      <li>Study time tending to improve exam performance</li>
+      <li>Exam scores tending to be higher among students who study more</li>
 
     </ul>
 
-    <p>
-      These patterns represent systematic relationships rather than random fluctuations.
-    </p>
+    <p>These patterns represent systematic relationships rather than random fluctuations. A repeatable pattern is still not proof that one variable causes the other.</p>
 
     <h2>What Is Noise?</h2>
 
-    <p>
-      Noise refers to random variation that cannot be explained by the variables included in a model.
-    </p>
+    <p>Noise is the variation that the variables in a model do not explain.</p>
 
     <p>
       Noise may arise from:
@@ -147,9 +146,9 @@ sidebar: false
 
     </ul>
 
-    <p>
-      Noise makes real-world data messy and unpredictable.
-    </p>
+    <p>Noise makes real-world data messy and hard to predict.</p>
+
+    <p>Noise therefore depends on the model. Part of it comes from factors that could be measured. If a model of exam scores leaves out sleep, the effect of sleep is noise in that model, and it becomes signal once sleep is added. The rest remains whatever we measure.</p>
 
     <h2>A Simple Example</h2>
 
@@ -251,7 +250,7 @@ sidebar: false
 
     <div class="table-wrap">
 
-      <table>
+      <table style="display:table;min-width:0;white-space:normal">
 
         <thead>
           <tr>
@@ -269,7 +268,7 @@ sidebar: false
 
           <tr>
             <td>Coin flip outcomes predicting future coin flips</td>
-            <td>Very weak</td>
+            <td>None, if the flips are independent</td>
           </tr>
 
           <tr>
@@ -293,9 +292,9 @@ sidebar: false
       Analysts often think about the balance between useful information and random variation.
     </p>
 
-    <p>
-      A high signal-to-noise ratio means:
-    </p>
+    <p>One common definition divides the variance of the signal by the variance of the noise. If the two variances are equal, the ratio is 1 and the signal accounts for 50% of the variance of the outcome. If the ratio is 3, it accounts for 75%.</p>
+
+    <p>A high signal-to-noise ratio means:</p>
 
     <ul class="bullets">
 
@@ -341,9 +340,25 @@ sidebar: false
 
     </ul>
 
-    <p>
-      Larger datasets often reveal patterns that small datasets cannot.
-    </p>
+    <p>Larger datasets often reveal patterns that small datasets cannot.</p>
+
+    <h3>What Large Samples Cannot Do</h3>
+
+    <p>A larger sample makes estimates more precise. It does not make individual outcomes less noisy. Suppose exam scores vary around their mean with standard deviation 10, and we predict a new student’s score with the sample mean:</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Standard error of the mean and typical error for a new score at three sample sizes">
+      <table style="display:table;min-width:0;white-space:normal">
+        <caption>More data, same noise</caption>
+        <thead><tr><th scope="col">n</th><th scope="col">Error of the mean</th><th scope="col">Error for a new score</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">25</th><td>2.00</td><td>10.20</td></tr>
+          <tr><th scope="row">100</th><td>1.00</td><td>10.05</td></tr>
+          <tr><th scope="row">400</th><td>0.50</td><td>10.01</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The error of the mean is 10 / √n and shrinks towards 0. The error for one new score is 10 √(1 + 1/n) and never falls below 10. Only better predictors can reduce it further.</p>
 
     <h2>Noise and Overfitting</h2>
 
@@ -493,7 +508,8 @@ sidebar: false
 
         <li>Strong signal makes relationships easier to detect and predict</li>
 
-        <li>Large samples help reveal signal by averaging out random fluctuations</li>
+        <li>Large samples make estimates more precise, but they do not reduce the noise in individual outcomes</li>
+        <li>Noise depends on the model: a factor that is left out counts as noise</li>
 
         <li>Overfitting occurs when models learn noise instead of signal</li>
 

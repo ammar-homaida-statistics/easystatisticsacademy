@@ -155,6 +155,6 @@ translation_pair: model-selection-thinking
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/modeling/model-fit-comparison/aic-bic/">→ السابق: معيارا AIC وBIC</a>
-<a class="btn" href="/modeling/extensions/" hreflang="en" lang="en" dir="ltr">Continue to Extensions (English) →</a>
+<a class="btn" href="/ar/modeling/extensions/">الوحدة التالية: توسيعات الانحدار ←</a>
 </div>
 </div></section>

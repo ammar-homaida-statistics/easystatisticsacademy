@@ -5,6 +5,8 @@ seo_title: Variables in Statistical Modeling
 description: Learn what variables are, why they are fundamental to statistical models, and how different types of variables are used in analysis.
 permalink: /modeling/foundations/variables/
 sidebar: false
+learning_resource: true
+translation_pair: found-variables
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -37,6 +39,7 @@ sidebar: false
     </div>
 
     <h1>Variables</h1>
+    <p><a href="/ar/modeling/foundations/variables/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: المتغيرات</a></p>
 
     <p class="lead">
       Variables are the building blocks of statistical models.
@@ -182,9 +185,7 @@ sidebar: false
       Quantitative variables represent numerical measurements.
     </p>
 
-    <p>
-      Arithmetic operations on these values are meaningful.
-    </p>
+    <p>Differences and averages of these values are meaningful. Ratios also need a true zero: 20 kg is twice 10 kg, but 20 °C is not twice as hot as 10 °C.</p>
 
     <p>
       Examples include:
@@ -228,9 +229,11 @@ sidebar: false
 
     </ul>
 
-    <p>
-      The values identify categories rather than numerical amounts.
-    </p>
+    <p>The values identify categories rather than numerical amounts.</p>
+
+    <p>Some categories have a natural order. Education level is ordinal: primary, secondary, university. Country is nominal: its categories have no order.</p>
+
+    <p>Digits alone do not make a variable quantitative. A postal code is written with digits, but the average of two postal codes means nothing.</p>
 
     <h2>Continuous Variables</h2>
 
@@ -527,6 +530,7 @@ sidebar: false
         <li>Variables can be quantitative or categorical</li>
 
         <li>Quantitative variables may be continuous or discrete</li>
+        <li>Categorical variables may be nominal or ordinal</li>
 
         <li>Models use predictors to explain or predict outcomes</li>
 
