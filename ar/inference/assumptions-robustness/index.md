@@ -16,7 +16,7 @@ translation_pair: assumptions-robustness-hub
 <p class="lead">لا تستحق الطرق الإحصائية من الثقة إلا بقدر ما تستحقه الافتراضات التي تقوم عليها.</p>
 <p class="lead">تطوّر هذه الوحدة عقلية الحصانة: فهم الافتراضات التي يعتمد عليها الاستدلال، وتشخيص المخالفات المحتملة، واختيار بدائل مناسبة عندما تصبح الطرق المعتادة غير موثوقة.</p>
 <p class="muted-mini">10 دروس • الصلاحية والتشخيص • تبني على التفسير وإعداد التقارير • تُكمل الاستدلال الإحصائي</p>
-<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/inference/">قسم الاستدلال الإحصائي</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">🛡️</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>كثيرًا ما تعمل الإجراءات الإحصائية جيدًا عندما تتحقق الافتراضات تقريبًا، لكنها قد تفشل عندما تُخالَف بشدة. ومعرفة كيفية تشخيص المشكلات وتقييم الحصانة ضرورية لاستدلال جدير بالثقة.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

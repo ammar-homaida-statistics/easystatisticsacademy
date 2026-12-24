@@ -16,7 +16,7 @@ translation_pair: interpretation-reporting-hub
 <p class="lead">يحتاج التحليل الإحصائي الصحيح إلى تفسير صحيح.</p>
 <p class="lead">تركز هذه الوحدة على نقل الأدلة بدقة، وفهم ما تعنيه النتائج الإحصائية فعلًا، وتجنب أكثر أخطاء التقارير شيوعًا في البحث التطبيقي.</p>
 <p class="muted-mini">8 دروس • التواصل العلمي • تبني على القوة وحجم العيّنة • تمهّد للافتراضات والحصانة</p>
-<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/inference/">قسم الاستدلال الإحصائي</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">📝</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>يمكن لتحليل متقن التنفيذ أن ينتج استنتاجات مضللة إذا فُسّرت القيم الاحتمالية وفترات الثقة وأحجام الأثر تفسيرًا غير صحيح. وإعداد التقارير الجيد ضروري للمصداقية العلمية واتخاذ القرار.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

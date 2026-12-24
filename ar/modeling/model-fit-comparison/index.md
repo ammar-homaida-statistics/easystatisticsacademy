@@ -16,7 +16,7 @@ translation_pair: model-fit-comparison-hub
 <p class="lead">بناء النموذج لا يكفي، بل يجب تقييمه.</p>
 <p class="lead">تقدّم هذه الوحدة المفاهيم والأدوات المستخدمة لتقييم جودة النموذج ومقارنة النماذج المتنافسة والموازنة بين التعقيد والأداء واختيار نماذج تعمّم جيدًا خارج البيانات التي بُنيت بها.</p>
 <p class="muted-mini">9 دروس • تقييم النماذج • تبني على التشخيص • تمهّد للتوسيعات</p>
-<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/modeling/">قسم النمذجة الإحصائية</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">🎯</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>النموذج الذي يلائم البيانات الحالية تمامًا ليس مفيدًا بالضرورة. وتحتاج النمذجة الجيدة إلى موازنة الملاءمة والتعقيد وقابلية الفهم والأداء على بيانات مستقبلية.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

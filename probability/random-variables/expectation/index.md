@@ -390,16 +390,32 @@ math: true
       The calculation uses probability densities rather than probability masses.
     </p>
 
+    \[
+E[X]=\int_{-\infty}^{\infty}x\,f(x)\,dx
+\]
+
     <p>
-      Although the mathematical details differ,
-      the interpretation remains the same:
-      a probability-weighted average.
+      The interpretation remains the same: a probability-weighted average. For a uniform variable on the interval from 0 to 4 the mean is 2.
+    </p>
+
+    <h2>When the Expected Value Does Not Exist</h2>
+
+    <p>
+      The sum or integral must converge absolutely, that is, E|X| must be finite. This holds for every variable with bounded values, but not always.
+    </p>
+
+    <p>
+      <strong>Example.</strong> A fair coin is tossed until the first head. If this happens at toss k, the game pays 2<sup>k</sup> dollars. The probability is 1/2<sup>k</sup>, so every possible k adds 1 to the sum, and the expected payout is infinite.
+    </p>
+
+    <p>
+      The Cauchy distribution has no expected value at all, not even an infinite one. Averages of its samples do not settle down, however large the sample is. See <a href="/probability/lln-clt/law-of-large-numbers/">the Law of Large Numbers</a>.
     </p>
 
     <h2>Properties of Expectation</h2>
 
     <p>
-      Expectation has several useful mathematical properties.
+      Expectation has several useful mathematical properties. They hold when the expected values exist.
     </p>
 
     <h3>Adding a Constant</h3>
@@ -532,6 +548,8 @@ math: true
         <li>Expected value describes average behavior, not guaranteed outcomes</li>
 
         <li>Expectation alone does not describe variability</li>
+
+        <li>Some distributions have an infinite expected value or none</li>
 
       </ul>
 

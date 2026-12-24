@@ -14,7 +14,7 @@ translation_pair: shape-hub
 <h1>الوحدة 6 — شكل التوزيع والتوحيد المعياري</h1>
 <p class="lead">المركز والتشتت لا يكفيان.</p><p class="lead">قد تتطابق مجموعتان من البيانات في المتوسط والانحراف المعياري وتختلفان تمامًا في سلوكهما. تشرح هذه الوحدة شكل التوزيع (التماثل والالتواء والذيول والقيم الشاذة)، وتقدّم الدرجات المعيارية والتوحيد المعياري أداتين للمقارنة.</p>
 <p><a href="/descriptive/shape/" lang="en" dir="ltr">English version</a></p>
-<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/descriptive/">قسم الإحصاء الوصفي</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">📈</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>شكل التوزيع يغيّر التفسير؛ فالبيانات الملتوية قد تجعل المتوسطات مضللة، وتشوّه مقاييس التشتت، وتبطل الاستنتاجات المتسرعة.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

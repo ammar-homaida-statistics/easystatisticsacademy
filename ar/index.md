@@ -9,9 +9,15 @@ lang: ar
 <h1>أكاديمية الإحصاء المبسط — العربية</h1>
 <p class="lead">دروس إحصائية باللغة العربية بلغة أكاديمية واضحة. تُضاف الدروس المترجمة تدريجيًا بعد التحقق من محتواها الرياضي.</p>
 <h2>الدروس المتاحة</h2>
+<p><a href="/ar/foundations/"><strong>قسم أسس الإحصاء — صفحة القسم بخمسة وثلاثين درسًا</strong></a></p>
+<p><a href="/ar/descriptive/"><strong>قسم الإحصاء الوصفي — صفحة القسم بسبع وحدات</strong></a></p>
+<p><a href="/ar/probability/"><strong>قسم الاحتمالات — صفحة القسم بسبع وحدات</strong></a></p>
+<p><a href="/ar/inference/"><strong>قسم الاستدلال الإحصائي — صفحة القسم بسبع وحدات</strong></a></p>
+<p><a href="/ar/modeling/"><strong>قسم النمذجة الإحصائية — صفحة القسم بسبع وحدات</strong></a></p>
 <p><a href="/ar/inference/classical-tests/"><strong>قسم الاختبارات الإحصائية الكلاسيكية — جميع الدروس وأداة اختيار الاختبار</strong></a></p>
 <p><a href="/ar/inference/classical-tests/post-hoc-tests-and-multiple-comparisons-preview/">الاختبارات اللاحقة والمقارنات المتعددة — توكي–كريمر وبونفيروني وهولم مع مختبرين تفاعليين</a></p>
 <p><a href="/ar/inference/classical-tests/one-way-anova-f-test/">تحليل التباين الأحادي واختبار F — مع تحليل ويلش ومختبر تفاعلي</a></p>
+<p><a href="/ar/inference/classical-tests/welch-pooled-monte-carlo/">ويلش مقابل التباين المشترك — محاكاة مونت كارلو تفاعلية</a></p>
 <p><a href="/ar/inference/classical-tests/cohens-kappa/">معامل كوهين كابا لاتفاق المقيّمين — مع كابا الموزونة ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/fisher-exact-vs-chi-square/">اختبار فيشر الدقيق مقابل كاي تربيع لجداول 2 × 2 — مع تصحيح ييتس ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/exact-binomial-vs-z-test/">الاختبار الحدّاني الدقيق مقابل اختبار Z لنسبة واحدة — مع مختبر تفاعلي</a></p>
@@ -281,6 +287,18 @@ lang: ar
 <p><a href="/ar/inference/classical-tests/one-sample-z-test-for-mean/">اختبار Z لعينة واحدة لمتوسط المجتمع — مع مختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/decision-framework-and-assumptions/">إطار اتخاذ القرار والافتراضات في الاختبارات الإحصائية — درس عربي</a></p>
 <p><a href="/ar/probability/conditional/">وحدة الاحتمال الشرطي ونظرية بايز — صفحة الوحدة بستة دروس</a></p>
+<p><a href="/ar/mathematical-statistics/statistical-models/">الإحصاء الرياضي، الوحدة 1 — النماذج الإحصائية — صفحة الوحدة بخمسة دروس</a></p>
+<p><a href="/ar/mathematical-statistics/statistical-models/what-is-a-statistical-model/">ما النموذج الإحصائي؟ — درس عربي</a></p>
+<p><a href="/ar/mathematical-statistics/statistical-models/parameter-space-and-identifiability/">فضاء المعلمة وقابلية التحديد — درس عربي</a></p>
+<p><a href="/ar/mathematical-statistics/statistical-models/iid-and-modeling-assumptions/">الاستقلال وتماثل التوزيع وافتراضات النموذج — درس عربي</a></p>
+<p><a href="/ar/mathematical-statistics/statistical-models/examples-of-parametric-models/">أمثلة على النماذج المعلمية — درس عربي</a></p>
+<p><a href="/ar/mathematical-statistics/statistical-models/likelihood-preview-why-models-matter/">تمهيد للإمكان: لماذا تهمّ النماذج؟ — درس عربي</a></p>
+<p><a href="/ar/mathematical-statistics/likelihood-and-log-likelihood/">الإحصاء الرياضي، الوحدة 2 — الإمكان ولوغاريتم الإمكان — صفحة الوحدة بخمسة دروس</a></p>
+<p><a href="/ar/mathematical-statistics/likelihood-and-log-likelihood/probability-vs-likelihood/">الاحتمال مقابل الإمكان — درس عربي مع مستكشف تفاعلي</a></p>
+<p><a href="/ar/mathematical-statistics/likelihood-and-log-likelihood/likelihood-and-log-likelihood/">الإمكان ولوغاريتم الإمكان — درس عربي</a></p>
+<p><a href="/ar/mathematical-statistics/likelihood-and-log-likelihood/score-function/">دالة الدرجة — درس عربي</a></p>
+<p><a href="/ar/mathematical-statistics/likelihood-and-log-likelihood/observed-vs-expected-information/">المعلومات المشاهدة مقابل المعلومات المتوقعة — درس عربي</a></p>
+<p><a href="/ar/mathematical-statistics/likelihood-and-log-likelihood/regularity-conditions-preview/">شروط الانتظام (تمهيد) — درس عربي</a></p>
 <p><a href="/ar/probability/random-variables/">وحدة المتغيرات العشوائية — صفحة الوحدة بستة دروس</a></p>
 <ul><li><a href="/ar/probability/random-variables/expectation/">القيمة المتوقعة والتباين — درس عربي ومختبر تفاعلي</a></li><li><a href="/ar/probability/random-variables/cumulative-distribution-function/">دالة التوزيع التراكمي (CDF) — شرح عربي ومختبر برنولي والتوزيع المنتظم</a></li><li><a href="/ar/probability/random-variables/continuous-random-variables/">المتغيرات العشوائية المتصلة ودالة الكثافة — درس ومختبر تفاعلي</a></li><li><a href="/ar/probability/random-variables/discrete-random-variables/">المتغيرات العشوائية المنفصلة ودالة الكتلة الاحتمالية — مع مختبر تفاعلي</a></li><li><a href="/ar/probability/random-variables/what-is-a-random-variable/">ما المتغير العشوائي؟ — شرح عربي ومختبر رمي قطعتين</a></li><li><a href="/ar/probability/conditional/base-rate-neglect-and-fallacies/">إهمال المعدل الأساسي والمغالطات الاحتمالية — درس عربي مع مختبر بايز</a></li><li><a href="/ar/probability/conditional/tree-diagrams/">مخططات الشجرة الاحتمالية — شرح عربي ومختبر تفاعلي</a></li><li><a href="/ar/probability/conditional/multiplication-rule/">قاعدة الضرب في الاحتمالات — مع شجرة احتمالات تفاعلية</a></li><li><a href="/ar/probability/conditional/law-of-total-probability/">قانون الاحتمال الكلي — ثلاث مجموعات ومختبر تفاعلي</a></li><li><a href="/ar/inference/assumptions-robustness/bootstrap-as-robust-tool/">بوتستراب: إعادة المعاينة لتقدير عدم اليقين — مع مختبر تفاعلي</a></li><li><a href="/ar/foundations/sampling-variability/">تباين المعاينة — مع مختبر المحاكاة التفاعلي</a></li><li><a href="/ar/foundations/missing-data/">البيانات المفقودة — مع مختبر تفاعلي لآليات الفقد والانحياز</a></li><li><a href="/ar/descriptive/spread/standard-deviation/">الانحراف المعياري — مع مختبر تفاعلي للتباين والانحراف المعياري</a></li><li><a href="/ar/probability/lln-clt/central-limit-theorem/">نظرية الحد المركزي — مع مختبر محاكاة تفاعلي</a></li><li><a href="/ar/probability/conditional/bayes-theorem/">نظرية بايز — مع مختبر تفاعلي للاحتمالات اللاحقة</a></li><li><a href="/ar/inference/hypothesis-testing/type1-type2-errors/">أخطاء النوع الأول والثاني في اختبار الفرضيات — مع مختبر تفاعلي</a></li><li><a href="/ar/descriptive/spread/coefficient-of-variation/">معامل الاختلاف — درس ومختبر تفاعلي لمقارنة التشتت النسبي</a></li><li><a href="/ar/mathematical-statistics/fisher-information-and-efficiency/cramer-rao-lower-bound/">حد كرامر–راو الأدنى للتباين ومعلومات فيشر — مع مختبر تفاعلي</a></li><li><a href="/ar/inference/confidence-intervals/what-is-a-confidence-interval/">ما فترة الثقة؟ — مع مختبر تفاعلي لتغطية فترات الثقة</a></li></ul>
 <p><a href="/ar/descriptive/center/mean-vs-median/">المتوسط الحسابي والوسيط — مقارنة ومختبر تفاعلي</a></p>

@@ -16,7 +16,7 @@ translation_pair: lln-clt-hub
 <p class="lead">لماذا تستقر المتوسطات؟</p>
 <p class="lead">ولماذا يظهر التوزيع الطبيعي في كل مكان تقريبًا؟ تقدم هذه الوحدة أهم أفكار التقارب في الاحتمالات، وتشرح لماذا ينجح الاستدلال الإحصائي في التطبيق.</p>
 <p class="muted-mini">6 دروس • أساسيات نظرية الاحتمالات • تبني على التوزيعات الشائعة • تمهّد لتوزيعات المعاينة</p>
-<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/probability/">قسم الاحتمالات</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">🎯</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>قانون الأعداد الكبيرة ونظرية الحد المركزي من الأسس النظرية للإحصاء الحديث. وتعتمد عليهما كثير من فترات الثقة واختبارات الفرضيات، ولا سيما في العيّنات الكبيرة.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

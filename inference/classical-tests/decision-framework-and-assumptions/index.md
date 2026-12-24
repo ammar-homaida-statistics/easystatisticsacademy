@@ -97,7 +97,7 @@ learning_resource: true
       <strong>Key idea:</strong>
 
       <p>
-        Classical hypothesis tests differ mainly in their formulas. Their decision process is largely the same.
+        Classical hypothesis tests differ in their questions, assumptions and formulas. Their decision process is largely the same.
       </p>
 
     </div>
@@ -178,6 +178,10 @@ learning_resource: true
 
     <p>
       The hypotheses translate the research question into statistical language.
+    </p>
+
+    <p>
+      Choose the significance level α and the direction of the alternative now, <strong>before</strong> you look at the results. A level chosen afterwards no longer limits the Type I error rate.
     </p>
 
     <h2>Example</h2>
@@ -312,7 +316,7 @@ learning_resource: true
     </p>
 
     <p>
-      Most test statistics follow:
+      Z and t statistics follow:
     </p>
 
     
@@ -323,6 +327,10 @@ learning_resource: true
 
     <p>
       The statistic measures how far the data depart from the null hypothesis.
+    </p>
+
+    <p>
+      Chi-square and F statistics have another form. A chi-square statistic adds up squared differences between observed and expected counts, and an F statistic is a ratio of two mean squares. Both are never negative, and large values speak against the null hypothesis.
     </p>
 
     <h2>Step 5: Compute a p-Value</h2>
@@ -567,7 +575,7 @@ learning_resource: true
 
         <li>Test statistics measure departure from the null hypothesis</li>
 
-        <li>p-values quantify evidence against H₀</li>
+        <li>A p-value measures how unusual the data are if H₀ and the assumptions hold</li>
 
         <li>Decisions are based on comparing p-values to α</li>
 

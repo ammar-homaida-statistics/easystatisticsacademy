@@ -4,6 +4,8 @@ title: "1. Probability vs Likelihood"
 description: "Probability fixes the parameter and describes possible data; likelihood fixes the data and compares parameter values. Worked coin example and interactive explorer."
 permalink: /mathematical-statistics/likelihood-and-log-likelihood/probability-vs-likelihood/
 sidebar: false
+learning_resource: true
+translation_pair: probability-vs-likelihood
 ---
 
 <!-- SAVE STUDY PROGRESS; keep existing storage keys and labels -->
@@ -40,6 +42,7 @@ sidebar: false
 
       <h1>1. Probability vs Likelihood</h1>
 {% include lab-noscript.html %}
+      <p><a href="/ar/mathematical-statistics/likelihood-and-log-likelihood/probability-vs-likelihood/" lang="ar" dir="rtl">اقرأ بالعربية: الاحتمال مقابل الإمكان</a></p>
 
       <p class="lead">
         Probability treats the parameter as fixed and describes possible data. Likelihood treats the observed data as fixed and compares parameter values.

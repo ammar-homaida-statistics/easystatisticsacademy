@@ -173,6 +173,6 @@ translation_pair: fnd-next-descriptive
 <p>لقد أكملت قسم الأساسيات.</p>
 <p>أصبحت تفهم كيف يعمل التفكير الإحصائي، بما في ذلك البيانات والتشتت وعدم اليقين وحدود الاستنتاجات.</p>
 <p style="font-weight:600;">أصبحت مستعدًا لتعلّم الطرق الإحصائية بالفهم، لا بالحفظ.</p>
-<a class="btn btn-primary" href="/foundations/" hreflang="en" lang="en" dir="ltr">Back to Foundations Overview (English)</a>
+<a class="btn btn-primary" href="/ar/foundations/">العودة إلى قسم أسس الإحصاء</a>
 </div>
 </section>

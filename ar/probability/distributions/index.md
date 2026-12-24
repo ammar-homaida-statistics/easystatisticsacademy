@@ -17,7 +17,7 @@ translation_pair: distributions-hub
 <p class="lead">التوزيعات الاحتمالية نماذج لعدم اليقين يمكن استخدامها مرارًا.</p>
 <p class="lead">تقدّم هذه الوحدة أهم التوزيعات الاحتمالية المنفصلة والمتصلة المستخدمة في الإحصاء وتعلّم الآلة والهندسة والاقتصاد والعلوم.</p>
 <p class="muted-mini">12 درسًا • نمذجة احتمالية تطبيقية • تبني على التوقع والتباين • تمهّد لقانون الأعداد الكبيرة ومبرهنة النهاية المركزية</p>
-<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/probability/">قسم الاحتمالات</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">📊</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>تُحل معظم مسائل الاحتمالات الواقعية باستخدام التوزيعات الاحتمالية. والتعرّف على التوزيع المناسب من أكثر المهارات قيمة في الاحتمالات والإحصاء.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

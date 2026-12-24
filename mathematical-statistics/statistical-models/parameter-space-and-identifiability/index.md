@@ -4,6 +4,8 @@ title: "2. Parameter Space and Identifiability"
 description: "Parameter space and identifiability with worked examples: when different parameter values give the same distribution, how to repair it and what is still estimable."
 permalink: /mathematical-statistics/statistical-models/parameter-space-and-identifiability/
 sidebar: false
+learning_resource: true
+translation_pair: parameter-space-and-identifiability
 ---
 
 <!-- ✅ Update continue-reading keys -->
@@ -48,6 +50,7 @@ sidebar: false
       </div>
 
       <h1>2. Parameter Space and Identifi<wbr>ability</h1>
+      <p><a href="/ar/mathematical-statistics/statistical-models/parameter-space-and-identifiability/" lang="ar" dir="rtl">اقرأ بالعربية: فضاء المعلمة وقابلية التحديد</a></p>
 
       <p class="lead">
         A parameter is identifiable if different values lead to different distributions of the data. Otherwise the data cannot tell these values apart.

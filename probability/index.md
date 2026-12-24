@@ -4,6 +4,8 @@ title: Probability & Theory
 description: Build correct probability intuition using events, random variables, distributions, and the theory behind statistical inference.
 permalink: /probability/
 sidebar: false
+learning_resource: true
+translation_pair: probability-section
 ---
 
 <!-- HERO -->
@@ -22,6 +24,7 @@ sidebar: false
       </div>
 
       <h1>Probability & Theory</h1>
+      <p><a href="/ar/probability/" lang="ar" dir="rtl">اقرأ بالعربية: الاحتمالات ونظريتها</a></p>
 
       <p class="lead">
         Learn how uncertainty works.

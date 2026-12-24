@@ -46,7 +46,7 @@ translation_pair: inference-foundations-hub
 
       <a class="btn" href="#lessons">افتح الدروس</a>
 
-      <a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a>
+      <a class="btn btn-outline" href="/ar/inference/">قسم الاستدلال الإحصائي</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a>
 
       </div>
 

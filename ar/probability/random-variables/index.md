@@ -16,7 +16,7 @@ translation_pair: random-variables-hub
 <p class="lead">تحوّل المتغيرات العشوائية عدم اليقين إلى أرقام.</p>
 <p class="lead">تنقل هذه الوحدة الاحتمالات من الأحداث والمجموعات إلى نماذج كمية. وتقدّم التوزيعات الاحتمالية والتوقع والتباين واللغة الرياضية المستخدمة في الإحصاء الحديث كله.</p>
 <p class="muted-mini">6 دروس • نظرية الاحتمالات الأساسية • تبني على الاحتمال الشرطي • تمهّد للتوقع والتباين</p>
-<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/probability/">قسم الاحتمالات</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">📈</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>يعتمد الاستدلال الإحصائي وتعلّم الآلة والتنبؤ وعلم البيانات على التوزيعات الاحتمالية. وتوفر المتغيرات العشوائية الإطار الذي يجعل هذه الأفكار ممكنة.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

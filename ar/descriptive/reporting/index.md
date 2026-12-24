@@ -15,7 +15,7 @@ translation_pair: reporting-hub
 <p class="lead">لا تفيد الإحصاءات إلا إذا أمكن نقلها نقلًا صحيحًا.</p>
 <p class="lead">تجمع هذه الوحدة كل ما في الإحصاء الوصفي: المركز والتشتت والشكل والتمثيل البياني والتفسير. وتحوّل الملخصات الخام إلى تواصل مهني في البحث والأعمال ولوحات المعلومات والتقارير الواقعية.</p>
 <p><a href="/descriptive/reporting/" lang="en" dir="ltr">English version</a></p>
-<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/descriptive/">قسم الإحصاء الوصفي</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">🧾</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>تحدث أخطاء إحصائية كثيرة عند التواصل لا عند الحساب. ويمنع التقرير الجيد الاستنتاجات المضللة والادعاءات المبالغ فيها والقرارات السيئة.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">
@@ -99,7 +99,7 @@ translation_pair: reporting-hub
 <div class="callout-copy"><h2>مخرجات الوحدة 7</h2><ul class="bullets"><li>كتابة ملخصات واضحة وصحيحة إحصائيًا</li><li>الجمع بين المركز والتشتت والشكل في تفسير كامل</li><li>عرض الجداول والرسوم بمهنية</li><li>تجنب المقارنات المضللة والصياغة السببية</li><li>نقل النتائج الوصفية بمسؤولية وأخلاق</li><li>إتمام وحدات الإحصاء الوصفي بمهارات تقرير عملية</li></ul></div>
 <div class="callout-side">
 <div class="mini"><div class="mini-title">الوحدة السابقة</div><div class="mini-body"><a href="/ar/descriptive/shape/"><strong>الوحدة 6 — شكل التوزيع</strong></a></div></div>
-<div class="mini"><div class="mini-title">الخطوة التالية</div><div class="mini-body">تابع إلى <a href="/probability/" hreflang="en" lang="en" dir="ltr"><strong>Probability (English)</strong></a></div></div>
+<div class="mini"><div class="mini-title">الخطوة التالية</div><div class="mini-body">تابع إلى <a href="/ar/probability/"><strong>قسم الاحتمالات</strong></a></div></div>
 <div class="mini"><div class="mini-title">مبدأ ختامي</div><div class="mini-body">لا يكتمل العمل الإحصائي قبل أن يُفسَّر ويُنقل نقلًا صحيحًا.</div></div>
 </div>
 </div></section>

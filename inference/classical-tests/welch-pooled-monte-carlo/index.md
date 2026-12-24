@@ -6,10 +6,12 @@ permalink: /inference/classical-tests/welch-pooled-monte-carlo/
 sidebar: false
 math: true
 learning_resource: true
+translation_pair: welch-pooled-monte-carlo
 ---
 <section class="hero hero-section"><div class="hero-card">
 <h1>Welch vs Pooled t Tests — Monte Carlo Simulation</h1>
 {% include lab-noscript.html %}
+      <p><a href="/ar/inference/classical-tests/welch-pooled-monte-carlo/" lang="ar" dir="rtl">اقرأ بالعربية: ويلش مقابل التباين المشترك: محاكاة مونت كارلو</a></p>
 <p class="lead">Investigate how unequal sample sizes and population variances affect the rejection rates of independent-sample Welch and pooled t tests.</p>
 <p><a href="/inference/classical-tests/two-sample-t-test-independent/">Read the independent two-sample t-test lesson</a>.</p>
 </div></section>
@@ -48,6 +50,8 @@ learning_resource: true
 <p><a href="/inference/classical-tests/two-sample-t-test-independent/">Return to Welch vs pooled comparison</a></p>
 </div></section>
 <style>
+/* Hidden MathML copy for screen readers: keep it from widening the page on phones. */
+#main-content mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
 #esa-t89-simulation{box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere}
 #esa-t89-simulation .esa-sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
 #esa-t89-simulation label{display:block;font-weight:650;margin-bottom:6px}

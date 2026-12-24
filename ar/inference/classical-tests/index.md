@@ -11,7 +11,7 @@ translation_pair: classical-tests-hub
 <section class="hero hero-section"><div class="hero-card">
 <h1>الاختبارات الإحصائية الكلاسيكية</h1>
 <p class="lead">الاختبارات الكلاسيكية هي الأدوات المعيارية لتقييم الفرضيات حول المتوسطات والنسب وتوزيعات الفئات. يجمع هذا القسم الدروس العربية المتاحة بترتيب التعلّم المقترح، مع أداة تساعدك على اختيار الاختبار المناسب لسؤالك البحثي.</p>
-<p><a href="/inference/classical-tests/" lang="en" dir="ltr">English version</a> · <a href="/ar/">الصفحة العربية الرئيسية</a></p>
+<p><a href="/inference/classical-tests/" lang="en" dir="ltr">English version</a> · <a href="/ar/inference/">قسم الاستدلال الإحصائي</a> · <a href="/ar/">الصفحة العربية الرئيسية</a></p>
 </div></section>
 <section class="section" id="ar-test-guide-section" aria-labelledby="ar-test-guide-heading"><div class="content-narrow">
 <h2 id="ar-test-guide-heading">اختر الاختبار الإحصائي المناسب</h2>
@@ -63,7 +63,7 @@ translation_pair: classical-tests-hub
   <li><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة</a></li>
   <li><a href="/ar/inference/classical-tests/fisher-exact-vs-chi-square/">اختبار فيشر الدقيق مقابل كاي تربيع</a></li>
   <li><a href="/ar/inference/classical-tests/exact-binomial-vs-z-test/">اختبار ذات الحدين الدقيق مقابل اختبار Z</a></li>
-  <li><a href="/inference/classical-tests/welch-pooled-monte-carlo/" hreflang="en">مختبر مونت كارلو: ويلش مقابل التباين المشترك</a> <span class="muted-mini">(بالإنجليزية)</span></li>
+  <li><a href="/ar/inference/classical-tests/welch-pooled-monte-carlo/">مختبر مونت كارلو: ويلش مقابل التباين المشترك</a></li>
   <li><a href="/ar/inference/classical-tests/cohens-kappa/">معامل كوهين كابا لاتفاق المقيّمين</a></li>
 </ul>
 <p class="muted-mini">الروابط المشار إليها بـ(بالإنجليزية) تنقلك إلى الدرس الإنجليزي حتى تتوفر نسخته العربية.</p>

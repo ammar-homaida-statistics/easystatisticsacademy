@@ -16,7 +16,7 @@ translation_pair: sampling-distributions-hub
 <p class="lead">الإحصاءة متغير عشوائي.</p>
 <p class="lead">تشرح هذه الوحدة لماذا لإحصاءات العيّنات توزيعات، وكيف يقيس الخطأ المعياري عدم يقين المقدِّر، وكيف تصبح توزيعات <span dir="ltr">z</span> و<span dir="ltr">t</span> وكاي تربيع و<span dir="ltr">F</span> أساس الاستدلال الإحصائي.</p>
 <p class="muted-mini">6 دروس • آخر وحدات الاحتمالات • تبني على قانون الأعداد الكبيرة ونظرية الحد المركزي • تمهّد للاستدلال الإحصائي</p>
-<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/probability/">قسم الاحتمالات</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">🧪</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>تشرح توزيعات المعاينة كيف تتغير نتائج العيّنات من عيّنة إلى أخرى. وهي الجسر الرياضي بين نظرية الاحتمالات وفترات الثقة واختبارات الفرضيات والانحدار وتحليل التباين واتخاذ القرار الإحصائي.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

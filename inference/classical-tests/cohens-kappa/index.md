@@ -31,7 +31,7 @@ p_e=\sum_{i=1}^{k}r_i\,c_i=0.5\times0.6+0.5\times0.4=0.50 .
 \[
 \kappa=\frac{p_o-p_e}{1-p_e}=\frac{0.70-0.50}{1-0.50}=0.40 .
 \]</div>
-<p>Kappa is the share of the <em>possible</em> improvement over chance that the raters actually achieve: \(\kappa=1\) is perfect agreement, \(\kappa=0\) is agreement no better than chance, and \(\kappa&lt;0\) is systematic disagreement. Kappa is undefined when \(p_e=1\), which happens only if both raters always use the same single category.</p>
+<p>Kappa is the share of the <em>possible</em> improvement over chance that the raters actually achieve: \(\kappa=1\) is perfect agreement, \(\kappa=0\) is agreement no better than chance, and \(\kappa&lt;0\) is less agreement than expected by chance. A small negative value can itself be due to chance, so it does not show systematic disagreement. Kappa is undefined when \(p_e=1\), which happens only if both raters always use the same single category.</p>
 <h2>The maximum attainable kappa</h2>
 <p>If the two raters' marginal proportions differ, even the best possible arrangement of cases cannot reach \(\kappa=1\):</p>
 <div class="esa-long-math" dir="ltr" tabindex="0" role="region" aria-label="Maximum kappa">
@@ -100,6 +100,8 @@ w_{ij}^{\text{quad}}=1-\frac{(i-j)^2}{(k-1)^2},\qquad
 <div class="summary-box"><h2>Lesson takeaways</h2><ul class="bullets"><li>\(\kappa=(p_o-p_e)/(1-p_e)\) measures agreement beyond chance.</li><li>Different marginal tendencies cap the attainable \(\kappa\) below 1.</li><li>Dominant categories can make high agreement produce low \(\kappa\) (the kappa paradox).</li><li>Report the table, \(p_o\), \(\hat\kappa\) and its interval rather than a verbal label alone.</li></ul></div>
 </div></section>
 <style>
+/* Hidden MathML copy for screen readers: keep it from widening the page on phones. */
+#main-content mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
 #esa-kappa-lab{box-sizing:border-box;max-width:100%;min-width:0;overflow-wrap:anywhere}
 #esa-kappa-lab label{display:block;font-weight:650;margin-bottom:8px}
 #esa-kappa-lab select{display:block;box-sizing:border-box;width:100%;max-width:100%;padding:8px;margin-bottom:8px;font:inherit}

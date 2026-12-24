@@ -16,7 +16,7 @@ translation_pair: conditional-hub
 <p class="lead">يتغير الاحتمال عندما تتغير المعلومات.</p>
 <p class="lead">تقدّم هذه الوحدة الاحتمال الشرطي ورياضيات تحديث الاعتقادات. وتشكّل هذه الأفكار أساس التفكير البايزي والاستدلال الإحصائي وتعلّم الآلة والاختبارات الطبية واتخاذ القرار في ظل عدم اليقين.</p>
 <p class="muted-mini">6 دروس • أساس متوسط المستوى • تبني على أساسيات الاحتمالات • تمهّد للمتغيرات العشوائية</p>
-<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/probability/">قسم الاحتمالات</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">🔄</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>في الاحتمال الشرطي تصبح الاحتمالات مفيدة حقًا. تُتخذ معظم القرارات في الواقع بعد تلقي معلومات جديدة. وتعلّم هذه الوحدة كيف ينبغي أن تتغير الاحتمالات عندما يصل دليل.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

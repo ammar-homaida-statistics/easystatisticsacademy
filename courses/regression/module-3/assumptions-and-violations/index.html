@@ -1,0 +1,647 @@
+---
+layout: default
+title: "What Each Assumption Does — Regression Course, Lesson 3.1"
+description: "University-level lesson on regression assumptions: what a wrong mean, unequal variances, serial correlation and skewed errors do to estimates and intervals, with R and Python."
+permalink: /courses/regression/module-3/assumptions-and-violations/
+sidebar: false
+math: true
+learning_resource: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Course</span>
+      <span class="badge">Regression Analysis</span>
+      <span class="badge">Module 3 · Diagnostics</span>
+      <span class="badge">Lesson 3.1</span>
+    </div>
+    <h1>Lesson 3.1 — What Each Assumption Does</h1>
+    {% include lab-noscript.html %}
+    <p class="lead">Which results depend on which assumption, and what a violation does to estimates, standard errors and predictions.</p>
+    <p class="muted-mini">Level: Intermediate · Study time: 50 min + exercises · Prerequisites: Lessons 2.4 to 2.6 and 2.12 · Data: simulation and Auto MPG (UCI, CC BY 4.0)</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/courses/regression/module-3/">Module 3 lessons</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-3-1.py">Python script</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-3-1.R">R script</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol><li><a href="#learning-objectives">Learning objectives</a></li><li><a href="#motivation">Motivation</a></li><li><a href="#notation-for-this-lesson">Notation for this lesson</a></li><li><a href="#theory">Theory</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#common-misconceptions">Common misconceptions</a></li><li><a href="#key-takeaways">Key takeaways</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#references">References</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> Learning objectives</h2>
+<p>By the end of this lesson you will be able to:</p>
+<ol type="1">
+<li>say which result of Module 2 needs which assumption;</li>
+<li>calculate bias, true standard deviation and reported standard error when an assumption fails;</li>
+<li>explain why a large sample helps with non-normal errors, but not with a wrong mean function, unequal variances or correlated errors;</li>
+<li>separate the consequences for a slope, for a mean and for the prediction of a new case;</li>
+<li>choose which assumption to check first for a given question.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> Motivation</h2>
+<p>“Check the assumptions” sounds like a list to tick off. But the assumptions are not equally important, and they do not protect the same results. With 40 observations and strongly correlated errors, a 95% interval for a slope covers the true value in only 57% of all samples. With 40 observations and exponential errors, it still covers it in 95%.</p>
+<p>This lesson calculates such consequences. Lesson 3.2 then builds the tools that find violations in data.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> Notation for this lesson</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\boldsymbol\mu\)</span></td>
+<td>true mean of <span class="math inline">\(\mathbf{y}\)</span>; under A1, <span class="math inline">\(\boldsymbol\mu = \mathbf{X}\boldsymbol\beta\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\sigma^2\mathbf{V}\)</span></td>
+<td>true covariance matrix of the errors, with average variance <span class="math inline">\(\sigma^2\)</span>; under A2–A3, <span class="math inline">\(\mathbf{V} = \mathbf{I}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{C}\)</span></td>
+<td><span class="math inline">\((\mathbf{X}^\top\mathbf{X})^{-1}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{M}\)</span></td>
+<td>residual maker: <span class="math inline">\(\mathbf{M}\mathbf{y} = \mathbf{e}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(h_{ii}\)</span></td>
+<td>leverage of observation <span class="math inline">\(i\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>Assumptions of the course</strong>
+</p>
+<p>A0: full rank. A1: correct mean function. A2: constant error variance. A3: uncorrelated errors. A4: normal errors. In this lesson <span class="math inline">\(\mathbf{X}\)</span> is fixed and A0 always holds. The other assumptions are given up one at a time.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> Theory</h2>
+<h3 data-number="4.1" id="which-result-needs-which-assumption"><span class="header-section-number">4.1</span> Which result needs which assumption?</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Result</th>
+<th>A1</th>
+<th>A2–A3</th>
+<th>A4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>least-squares estimate can be computed</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr class="even">
+<td>estimates are unbiased</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr class="odd">
+<td>usual standard errors are correct</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr class="even">
+<td>best linear unbiased (Gauss–Markov)</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(t\)</span> and <span class="math inline">\(F\)</span> tests are exact</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(t\)</span> and <span class="math inline">\(F\)</span> tests hold approximately for large <span class="math inline">\(n\)</span></td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr class="odd">
+<td>prediction interval for a new case</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last row is the only one in which normality stays essential for large <span class="math inline">\(n\)</span>. The new case has one error of its own, and no averaging makes that error normal.</p>
+<h3 data-number="4.2" id="the-true-mean-and-variance"><span class="header-section-number">4.2</span> The true mean and variance of the estimates</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 3.1.1 (Least squares under any mean and covariance)</strong>
+</p>
+<p>Let <span class="math inline">\(E(\mathbf{y}) = \boldsymbol\mu\)</span> and <span class="math inline">\(\operatorname{Cov}(\mathbf{y}) = \sigma^2\mathbf{V}\)</span>. Then <span class="math display">\[E(\hat{\boldsymbol\beta}) = \mathbf{C}\mathbf{X}^\top\boldsymbol\mu,\]</span> <span class="math display">\[\operatorname{Cov}(\hat{\boldsymbol\beta}) = \sigma^2\,\mathbf{C}\mathbf{X}^\top\mathbf{V}\mathbf{X}\mathbf{C}.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p><span class="math inline">\(\hat{\boldsymbol\beta} = \mathbf{C}\mathbf{X}^\top\mathbf{y}\)</span> is a fixed matrix times <span class="math inline">\(\mathbf{y}\)</span>. Apply the rules for the mean and the covariance of a linear transformation (Lesson 2.2).</p>
+</details>
+<p>If A1 holds, the first line gives <span class="math inline">\(\boldsymbol\beta\)</span> whatever <span class="math inline">\(\mathbf{V}\)</span> is. So <strong>unequal variances and correlation do not bias the estimates</strong>. If <span class="math inline">\(\mathbf{V} = \mathbf{I}\)</span>, the second line gives the familiar <span class="math inline">\(\sigma^2\mathbf{C}\)</span>.</p>
+<h3 data-number="4.3" id="what-the-software-reports"><span class="header-section-number">4.3</span> What the software reports</h3>
+<p>Software does not know <span class="math inline">\(\mathbf{V}\)</span>. It reports <span class="math inline">\(\hat\sigma^2\mathbf{C}\)</span>. The question is what <span class="math inline">\(\hat\sigma^2\)</span> estimates.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 3.1.2 (Mean of the residual variance)</strong>
+</p>
+<p>In the same situation <span class="math display">\[E(\hat\sigma^2) = \frac{\sigma^2\operatorname{tr}(\mathbf{M}\mathbf{V}) + \boldsymbol\mu^\top\mathbf{M}\boldsymbol\mu}{n - p - 1}.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>For a random vector with mean <span class="math inline">\(\boldsymbol\mu\)</span> and covariance <span class="math inline">\(\sigma^2\mathbf{V}\)</span>, <span class="math display">\[E(\mathbf{y}^\top\mathbf{M}\mathbf{y}) = \sigma^2\operatorname{tr}(\mathbf{M}\mathbf{V}) + \boldsymbol\mu^\top\mathbf{M}\boldsymbol\mu.\]</span> The left side is the mean of SSE, because <span class="math inline">\(\mathbf{M}\)</span> is symmetric and idempotent. Divide by the degrees of freedom.</p>
+</details>
+<p>The two theorems together say what goes wrong:</p>
+<ul>
+<li><strong>Wrong mean (A1).</strong> The estimates can be biased, and the second term makes <span class="math inline">\(\hat\sigma^2\)</span> too large. More data reduce the standard error, but not the bias.</li>
+<li><strong>Unequal variances (A2).</strong> No bias. One number <span class="math inline">\(\hat\sigma^2\)</span> replaces many variances. The reported standard error is too small if the variance is large where the leverage is large, and too large in the opposite case.</li>
+<li><strong>Correlated errors (A3).</strong> No bias. Positive correlation between neighbours usually makes the true variance larger, and at the same time makes <span class="math inline">\(\hat\sigma^2\)</span> smaller. Both effects work in the same wrong direction.</li>
+</ul>
+<h3 data-number="4.4" id="when-normality-matters"><span class="header-section-number">4.4</span> When normality matters</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 3.1.3 (Normal estimates without normal errors)</strong>
+</p>
+<p>Let the errors be independent with the same distribution, mean 0 and a finite variance <span class="math inline">\(\sigma^2\)</span>, and let A1 hold. If the largest leverage tends to 0 as <span class="math inline">\(n\)</span> grows, then every fixed combination <span class="math inline">\(\mathbf{a}^\top\hat{\boldsymbol\beta}\)</span>, standardized, tends to a standard normal distribution.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Write <span class="math display">\[\mathbf{a}^\top\hat{\boldsymbol\beta} - \mathbf{a}^\top\boldsymbol\beta = \sum_{i=1}^{n} w_i\varepsilon_i,\quad w_i = \mathbf{x}_i^\top\mathbf{C}\mathbf{a}.\]</span> Here <span class="math inline">\(\sum w_i^2 = \mathbf{a}^\top\mathbf{C}\mathbf{a}\)</span>.</p>
+<p>By the Cauchy–Schwarz inequality for the matrix <span class="math inline">\(\mathbf{C}\)</span>, <span class="math display">\[w_i^2 \le (\mathbf{x}_i^\top\mathbf{C}\mathbf{x}_i)(\mathbf{a}^\top\mathbf{C}\mathbf{a}) = h_{ii}\sum_j w_j^2.\]</span> So if <span class="math inline">\(\max h_{ii}\)</span> tends to 0, no single error dominates the sum. This is Lindeberg's condition for independent errors with the same distribution, and the central limit theorem applies.</p>
+</details>
+<p>The condition was studied by Huber (1973). It is about the <strong>design</strong>, not the sample size alone. If one case keeps a leverage near 1, its own error stays visible in the estimates, however many other cases there are.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> Worked example</h2>
+<h3 data-number="5.1" id="exact-consequences"><span class="header-section-number">5.1</span> Exact consequences</h3>
+<p>We take a simple regression with mean <span class="math inline">\(1 + 2x\)</span>, 40 equally spaced <span class="math inline">\(x\)</span> from −1 to 1, and average error variance 1. We violate one assumption at a time:</p>
+<ul>
+<li><strong>curve:</strong> the true mean contains an extra term <span class="math inline">\(1.6x^2\)</span>;</li>
+<li><strong>spread:</strong> the error SD is proportional to <span class="math inline">\(1 + 0.72x\)</span>;</li>
+<li><strong>serial:</strong> errors <span class="math inline">\(k\)</span> steps apart have the correlation <span class="math inline">\(0.72^k\)</span>.</li>
+</ul>
+<p>The targets are the slope and the mean at the edge, <span class="math inline">\(x_0 = 1\)</span>. For the curve, the target slope is 2, the average slope over the range. All numbers are exact.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Violation</th>
+<th>Slope: true SD</th>
+<th>Slope: reported</th>
+<th>Mean at 1: true SD</th>
+<th>Mean at 1: reported</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>none</td>
+<td>0.267</td>
+<td>0.267</td>
+<td>0.310</td>
+<td>0.310</td>
+</tr>
+<tr class="even">
+<td>curve</td>
+<td>0.267</td>
+<td>0.300</td>
+<td>0.310</td>
+<td>0.349</td>
+</tr>
+<tr class="odd">
+<td>spread</td>
+<td>0.283</td>
+<td>0.267</td>
+<td>0.407</td>
+<td>0.310</td>
+</tr>
+<tr class="even">
+<td>serial</td>
+<td>0.585</td>
+<td>0.235</td>
+<td>0.696</td>
+<td>0.274</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only the curve gives a bias: 0 for the slope, but −1.039 for the mean at the edge. The slope escapes because the <span class="math inline">\(x\)</span> values are symmetric around 0. With another design it would be biased too.</p>
+<p>The serial correlation is the worst case for the standard errors. The true SD of the slope is about 2.5 times the reported one.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>n &lt;- 40
+x &lt;- seq(-1, 1, length.out = n)
+X &lt;- cbind(1, x)
+C &lt;- solve(crossprod(X))
+M &lt;- diag(n) - X %*% C %*% t(X)
+a &lt;- c(1, 1)                                              # the mean at x0 = 1
+lag &lt;- abs(outer(1:n, 1:n, &quot;-&quot;))
+spread &lt;- 1 + 0.72 * x; spread &lt;- spread / sqrt(mean(spread^2))
+line &lt;- 1 + 2 * x
+cases &lt;- list(none   = list(mu = line, V = diag(n), target = 3),
+              curve  = list(mu = line + 1.6 * x^2, V = diag(n), target = 4.6),
+              spread = list(mu = line, V = diag(spread^2), target = 3),
+              serial = list(mu = line, V = 0.72^lag, target = 3))
+exact &lt;- sapply(cases, function(s) {
+  b &lt;- C %*% t(X) %*% s$mu
+  covb &lt;- C %*% t(X) %*% s$V %*% X %*% C                  # Theorem 3.1.1
+  s2 &lt;- (sum(diag(M %*% s$V)) + t(s$mu) %*% M %*% s$mu) / (n - 2)   # Theorem 3.1.2
+  c(slope_bias = b[2] - 2, slope_SD = sqrt(covb[2, 2]), slope_SE = sqrt(s2 * C[2, 2]),
+    mean_bias = sum(a * b) - s$target, mean_SD = sqrt(t(a) %*% covb %*% a), mean_SE = sqrt(s2 * t(a) %*% C %*% a))
+})
+abs(round(exact, 3))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+n = 40
+x = np.linspace(-1, 1, n)
+X = np.column_stack([np.ones(n), x])
+C = np.linalg.inv(X.T @ X)
+M = np.eye(n) - X @ C @ X.T
+a = np.array([1.0, 1.0])                                  # the mean at x0 = 1
+lag = np.abs(np.subtract.outer(np.arange(n), np.arange(n)))
+spread = 1 + 0.72 * x; spread = spread / np.sqrt(np.mean(spread**2))
+line = 1 + 2 * x
+cases = {&quot;none&quot;:   (line, np.eye(n), 3.0),                # mean of y, covariance of errors, true mean at x0
+         &quot;curve&quot;:  (line + 1.6 * x**2, np.eye(n), 4.6),
+         &quot;spread&quot;: (line, np.diag(spread**2), 3.0),
+         &quot;serial&quot;: (line, 0.72**lag, 3.0)}
+rows = {}
+for name, (mu, V, target) in cases.items():
+    b = C @ X.T @ mu
+    cov = C @ X.T @ V @ X @ C                             # Theorem 3.1.1
+    s2 = (np.trace(M @ V) + mu @ M @ mu) / (n - 2)        # Theorem 3.1.2
+    rows[name] = [b[1] - 2, np.sqrt(cov[1, 1]), np.sqrt(s2 * C[1, 1]),
+                  a @ b - target, np.sqrt(a @ cov @ a), np.sqrt(s2 * a @ C @ a)]
+print(pd.DataFrame(rows, index=[&quot;slope: bias&quot;, &quot;slope: true SD&quot;, &quot;slope: reported SE&quot;,
+                                &quot;mean at 1: bias&quot;, &quot;mean at 1: true SD&quot;, &quot;mean at 1: reported SE&quot;]).round(3).abs().to_string())</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>                         none  curve  spread  serial
+slope: bias             0.000  0.000   0.000   0.000
+slope: true SD          0.267  0.267   0.283   0.585
+slope: reported SE      0.267  0.300   0.267   0.235
+mean at 1: bias         0.000  1.039   0.000   0.000
+mean at 1: true SD      0.310  0.310   0.407   0.696
+mean at 1: reported SE  0.310  0.349   0.310   0.274</code></pre>
+</details>
+</div>
+<h3 data-number="5.2" id="coverage"><span class="header-section-number">5.2</span> Coverage</h3>
+<p>What do these numbers mean for 95% intervals? We simulate 100,000 samples for each case and add exponential errors, shifted to mean 0, as a violation of A4.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Coverage in %</th>
+<th>none</th>
+<th>curve</th>
+<th>spread</th>
+<th>serial</th>
+<th>skewed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>slope</td>
+<td>95.0</td>
+<td>97.2</td>
+<td>93.5</td>
+<td>57.1</td>
+<td>95.1</td>
+</tr>
+<tr class="even">
+<td>mean at 1</td>
+<td>95.0</td>
+<td>14.7</td>
+<td>86.4</td>
+<td>55.9</td>
+<td>94.6</td>
+</tr>
+<tr class="odd">
+<td>new case at 1</td>
+<td>95.0</td>
+<td>89.0</td>
+<td>79.0</td>
+<td>85.3</td>
+<td>94.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>The same violation can be harmless for one question and serious for another. Unequal variances hardly touch the slope here, but the prediction interval at the edge covers only 79% of the new cases, because the errors there are larger than average.</p>
+<p>The strong skewness has almost no effect with 40 cases. For the new case the total is close to 95%, but the misses are not balanced: the errors are cut off on the left and have a long tail on the right.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>set.seed(2026)
+reps &lt;- 20000
+q &lt;- qt(0.975, n - 2); h &lt;- c(t(a) %*% C %*% a)
+coverage &lt;- function(name) {
+  s &lt;- if (name == &quot;skewed&quot;) cases$none else cases[[name]]
+  eps &lt;- if (name == &quot;skewed&quot;) matrix(rexp(reps * n) - 1, reps) else matrix(rnorm(reps * n), reps) %*% chol(s$V)
+  new &lt;- if (name == &quot;skewed&quot;) rexp(reps) - 1 else rnorm(reps)
+  y &lt;- sweep(eps, 2, s$mu, &quot;+&quot;)
+  b &lt;- y %*% X %*% C
+  s2 &lt;- rowSums((y - b %*% t(X))^2) / (n - 2)
+  fit &lt;- c(b %*% a); fresh &lt;- s$target + new * (if (name == &quot;spread&quot;) spread[n] else 1)
+  c(slope = mean(abs(b[, 2] - 2) &lt;= q * sqrt(s2 * C[2, 2])),
+    mean = mean(abs(fit - s$target) &lt;= q * sqrt(s2 * h)),
+    new_case = mean(abs(fit - fresh) &lt;= q * sqrt(s2 * (1 + h))))
+}
+round(100 * sapply(c(&quot;none&quot;, &quot;curve&quot;, &quot;spread&quot;, &quot;serial&quot;, &quot;skewed&quot;), coverage), 1)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>rng = np.random.default_rng(2026)
+reps = 100_000
+q = stats.t.ppf(0.975, n - 2)
+
+def coverage(name):
+    mu, V, target = cases.get(name, cases[&quot;none&quot;])
+    if name == &quot;skewed&quot;:
+        eps = rng.exponential(size=(reps, n)) - 1; new = rng.exponential(size=reps) - 1
+    else:
+        eps = rng.standard_normal((reps, n)) @ np.linalg.cholesky(V).T; new = rng.standard_normal(reps)
+    y = mu + eps
+    b = y @ X @ C
+    s2 = np.sum((y - b @ X.T)**2, axis=1) / (n - 2)
+    fit, h = b @ a, a @ C @ a
+    fresh = target + new * (spread[-1] if name == &quot;spread&quot; else 1)
+    return [np.mean(np.abs(b[:, 1] - 2) &lt;= q * np.sqrt(s2 * C[1, 1])),
+            np.mean(np.abs(fit - target) &lt;= q * np.sqrt(s2 * h)),
+            np.mean(np.abs(fit - fresh) &lt;= q * np.sqrt(s2 * (1 + h)))]
+
+table = {name: coverage(name) for name in [&quot;none&quot;, &quot;curve&quot;, &quot;spread&quot;, &quot;serial&quot;, &quot;skewed&quot;]}
+print((100 * pd.DataFrame(table, index=[&quot;slope&quot;, &quot;mean at 1&quot;, &quot;new case at 1&quot;])).round(1).to_string())
+
+import matplotlib.pyplot as plt
+draw = np.random.default_rng(31)
+fig, axes = plt.subplots(2, 2, figsize=(6.8, 5.0), sharex=True)
+for ax, (name, title) in zip(axes.flat, [(&quot;curve&quot;, &quot;curved mean (A1)&quot;), (&quot;spread&quot;, &quot;unequal variances (A2)&quot;),
+                                         (&quot;serial&quot;, &quot;serial correlation (A3)&quot;), (&quot;skewed&quot;, &quot;skewed errors (A4)&quot;)]):
+    mu, V, _ = cases.get(name, cases[&quot;none&quot;])
+    eps = draw.exponential(size=n) - 1 if name == &quot;skewed&quot; else np.linalg.cholesky(V) @ draw.standard_normal(n)
+    y = mu + (0.4 if name == &quot;curve&quot; else 1) * eps
+    b = C @ X.T @ y
+    ax.axhline(0, color=&quot;#475569&quot;, linewidth=1)
+    ax.plot(x, y - X @ b, &quot;o-&quot; if name == &quot;serial&quot; else &quot;o&quot;, color=&quot;#1d4ed8&quot;, markersize=4, linewidth=0.8)
+    ax.set_title(title, fontsize=10)
+for ax in axes[1]: ax.set_xlabel(&quot;x&quot;)
+for ax in axes[:, 0]: ax.set_ylabel(&quot;residual&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>               none  curve  spread  serial  skewed
+slope          95.0   97.2    93.5    57.1    95.1
+mean at 1      95.0   14.7    86.4    55.9    94.6
+new case at 1  95.0   89.0    79.0    85.3    94.5</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-3-1-fig1.png" alt="Residuals against x for one sample with each violation. The curved mean gives a U shape, unequal variances give a funnel, serial correlation gives long runs on one side of zero, and skewed errors give a few large positive residuals." loading="lazy" width="900">
+<figcaption>
+Residuals against x for one sample with each violation. The curved mean gives a U shape, unequal variances give a funnel, serial correlation gives long runs on one side of zero, and skewed errors give a few large positive residuals.
+</figcaption>
+</figure>
+</details>
+</div>
+<div class="concept-box" id="esa-viol-lab" aria-labelledby="esa-viol-title" style="min-width:0;overflow-wrap:anywhere">
+<p class="esa-box-title" id="esa-viol-title"><strong>Interactive lab: violate one assumption</strong></p>
+<p>Simple regression with equally spaced <em>x</em> from −1 to 1 and mean 1 + 2<em>x</em>. Bias and standard deviations are exact. The coverage of the 95% intervals comes from 4000 simulated samples.</p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+<label style="flex:1 1 200px">Violation<select id="esa-viol-kind" style="display:block;width:100%;max-width:260px"><option value="none">None</option><option value="curve">Curved mean (A1)</option><option value="spread" selected>Unequal variances (A2)</option><option value="serial">Serial correlation (A3)</option><option value="skew">Skewed errors (A4)</option></select></label>
+<label style="flex:1 1 130px">Strength (0 to 1)<input id="esa-viol-strength" type="number" min="0" max="1" step="any" value="0.8" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Observations (10 to 200)<input id="esa-viol-n" type="number" min="10" max="200" step="1" value="40" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">x₀ (−1 to 1)<input id="esa-viol-x0" type="number" min="-1" max="1" step="any" value="1" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Random seed<input id="esa-viol-seed" type="number" min="1" max="2147483646" step="1" value="135" style="display:block;width:100%;max-width:150px"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-viol-new">New samples</button>
+<button type="button" class="btn btn-outline" id="esa-viol-reset">Reset</button>
+</div>
+<p id="esa-viol-status" role="status" aria-live="polite"></p>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Consequences of the violation">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>Consequences of the violation</caption>
+<thead><tr><th scope="col">Target</th><th scope="col">Bias</th><th scope="col">SD</th><th scope="col">SE</th><th scope="col">Cover</th></tr></thead>
+<tbody id="esa-viol-table"></tbody>
+</table>
+</div>
+<figure style="margin:0;max-width:460px"><svg id="esa-viol-chart" viewBox="0 0 360 134" role="img" aria-label="Simulated coverage of the 95% intervals" style="width:100%;height:auto"></svg>
+<figcaption>Coverage of the three intervals. The dashed line marks 95%. In the table, SD is the true standard deviation and SE the average reported standard error (from the mean of the estimated variance). For the new case, both refer to the prediction error.</figcaption>
+</figure>
+</div>
+<script src="/js/assumption-violation-lab.js" defer></script>
+<p>Set the violation to “Serial correlation” and raise <em>n</em> from 40 to 200. The coverage of the slope stays far below 95%. Then choose “Skewed errors” with strength 1 and compare <em>n</em> = 10 with <em>n</em> = 200.</p>
+<h3 data-number="5.3" id="the-car-model"><span class="header-section-number">5.3</span> The car model</h3>
+<p>We return to the final model of Lesson 2.12: gallons per 100 miles on weight, horsepower, model year and region, 392 cars. Which results can we trust?</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Assumption</th>
+<th>Evidence</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>RESET <span class="math inline">\(F = 1.29\)</span>, <span class="math inline">\(p = 0.28\)</span></td>
+<td>no sign of a wrong form</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>Breusch–Pagan 41.6 on 5 df</td>
+<td>use HC3 standard errors; no single prediction interval fits all cars</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>correlation 0.27 between neighbours in the file; 0.08 within makers</td>
+<td>standard errors probably somewhat too small</td>
+</tr>
+<tr class="even">
+<td>A4</td>
+<td>skewness 0.86, largest leverage 0.10</td>
+<td>little effect on coefficients, some on prediction intervals</td>
+</tr>
+</tbody>
+</table></div>
+<p>The file is sorted by model year, and cars of the same maker often stand next to each other. Such cars share engines and parts, so A3 is doubtful. HC3 does not repair this. It allows unequal variances, but still assumes uncorrelated errors. Correlation is treated later in this module.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+model &lt;- lm(I(100 / mpg) ~ I(weight / 1000) + I(horsepower / 100) + I(model_year - 76) + factor(origin), data = auto)
+e &lt;- residuals(model); s &lt;- sqrt(mean(e^2))
+c(cars = length(e), max_leverage = max(hatvalues(model)), average = mean(hatvalues(model)))
+c(skewness = mean(e^3) / s^3, excess_kurtosis = mean(e^4) / s^4 - 3)
+cor(e[-1], e[-length(e)])
+maker &lt;- sub(&quot; .*&quot;, &quot;&quot;, auto$car_name)
+keep &lt;- maker %in% names(which(table(maker) &gt;= 5))
+g &lt;- factor(maker[keep]); tab &lt;- anova(lm(e[keep] ~ g)); m &lt;- table(g)
+m0 &lt;- (sum(m) - sum(m^2) / sum(m)) / (nlevels(g) - 1)
+c(makers = nlevels(g), cars = sum(m),
+  icc = (tab[1, 3] - tab[2, 3]) / (tab[1, 3] + (m0 - 1) * tab[2, 3]))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+Z = np.column_stack([np.ones(len(auto)), auto[&quot;weight&quot;] / 1000, auto[&quot;horsepower&quot;] / 100, auto[&quot;model_year&quot;] - 76,
+                     auto[&quot;origin&quot;] == 2, auto[&quot;origin&quot;] == 3]).astype(float)
+u = 100 / auto[&quot;mpg&quot;].to_numpy()
+D = np.linalg.inv(Z.T @ Z)
+e = u - Z @ (D @ Z.T @ u)
+lev = np.sum((Z @ D) * Z, axis=1)
+print(f&quot;cars {len(u)}, largest leverage {lev.max():.3f}, average leverage {lev.mean():.3f}&quot;)
+print(f&quot;skewness {stats.skew(e):.2f}, excess kurtosis {stats.kurtosis(e):.2f}&quot;)
+print(f&quot;correlation of neighbouring residuals in the file: {np.corrcoef(e[1:], e[:-1])[0, 1]:.2f}&quot;)
+maker = auto[&quot;car_name&quot;].str.split().str[0]
+sizes = maker.value_counts()
+keep = maker.isin(sizes[sizes &gt;= 5].index).to_numpy()
+g, r = maker[keep].to_numpy(), pd.Series(e[keep])
+N, k = len(g), len(set(g))
+means, m = r.groupby(g).mean(), r.groupby(g).size()
+msb = np.sum(m * (means - r.mean())**2) / (k - 1)
+msw = np.sum((r - means.loc[g].to_numpy())**2) / (N - k)
+m0 = (N - np.sum(m**2) / N) / (k - 1)
+print(f&quot;{k} makers with 5 or more cars, {N} cars: intraclass correlation {(msb - msw) / (msb + (m0 - 1) * msw):.2f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>cars 392, largest leverage 0.101, average leverage 0.015
+skewness 0.86, excess kurtosis 2.78
+correlation of neighbouring residuals in the file: 0.27
+20 makers with 5 or more cars, 358 cars: intraclass correlation 0.08</code></pre>
+</details>
+</div>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> Common misconceptions</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>Misconceptions</strong>
+</p>
+<ol type="1">
+<li><strong>“The data must be normal.”</strong> — A4 is about the errors, not about <span class="math inline">\(y\)</span> or the predictors. For coefficients and large <span class="math inline">\(n\)</span> it is the least important assumption.</li>
+<li><strong>“Unequal variances bias the coefficients.”</strong> — They do not. They make the usual standard errors wrong and least squares less efficient.</li>
+<li><strong>“With a large sample the assumptions do not matter.”</strong> — This is true for A4 if no leverage stays large. A wrong mean function and correlated errors do not disappear with <span class="math inline">\(n\)</span>.</li>
+<li><strong>“A violation always makes intervals too short.”</strong> — The curve made the interval for the slope too long, with a coverage of 97%.</li>
+<li><strong>“Robust standard errors repair everything.”</strong> — HC3 repairs A2 only.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> Key takeaways</h2>
+<ul>
+<li>A1 protects the estimates, A2 and A3 the standard errors, and A4 the exact small-sample tests and the prediction of new cases.</li>
+<li><span class="math inline">\(\operatorname{Cov}(\hat{\boldsymbol\beta}) = \sigma^2\,\mathbf{C}\mathbf{X}^\top\mathbf{V}\mathbf{X}\mathbf{C}\)</span> holds for every error covariance. The usual formula is the case <span class="math inline">\(\mathbf{V} = \mathbf{I}\)</span>.</li>
+<li>Positive serial correlation is dangerous twice: the true SD grows and the reported one shrinks.</li>
+<li>Non-normal errors matter little for coefficients if all leverages are small.</li>
+<li>Ask first which quantity you need: a slope, a mean or a new case. Then check the assumption that protects it.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> Exercises</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> A. Conceptual</h3>
+<p><strong>A.1</strong> (★). A study reports a slope from a time series with positively correlated errors. The estimate is 0.8 with standard error 0.2. What can you say about the bias, and what about the <span class="math inline">\(p\)</span>-value?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The correlation does not bias the slope if the mean function is correct. The reported standard error is probably too small, so the <span class="math inline">\(p\)</span>-value is probably too small as well. The evidence is weaker than it looks.</p>
+</details>
+<p><strong>A.2</strong> (★★). The error variance is largest in the middle of the <span class="math inline">\(x\)</span> range and small at both ends. Is the usual standard error of the slope too small or too large?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Too large. The slope gives most weight to cases far from the mean of <span class="math inline">\(x\)</span>, and these have small errors here. The average variance <span class="math inline">\(\hat\sigma^2\)</span> overstates the variance that matters for the slope.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> B. Mathematical</h3>
+<p><strong>B.1</strong> (★★). Show that for equal variances and equal correlation <span class="math inline">\(\rho\)</span> between all pairs of errors, the usual standard error of a slope in simple regression is correct.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Here <span class="math inline">\(\mathbf{V} = (1 - \rho)\mathbf{I} + \rho\mathbf{1}\mathbf{1}^\top\)</span>. The slope weights <span class="math inline">\(w_i = (x_i - \bar x)/S_{xx}\)</span> sum to 0, so the second part drops out: <span class="math display">\[\operatorname{Var}(\hat\beta_1) = \sigma^2(1 - \rho)/S_{xx}.\]</span> Because <span class="math inline">\(\mathbf{M}\mathbf{1} = \mathbf{0}\)</span>, Theorem 3.1.2 gives <span class="math inline">\(E(\hat\sigma^2) = \sigma^2(1 - \rho)\)</span>. Both contain the same factor. The common part of the errors only moves the intercept.</p>
+</details>
+<p><strong>B.2</strong> (★★). In a design with an intercept, <span class="math inline">\(n - 1\)</span> cases have <span class="math inline">\(x = 0\)</span> and one case has <span class="math inline">\(x = 1\)</span>. Find the leverage of the last case. Does Theorem 3.1.3 apply?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The mean of <span class="math inline">\(x\)</span> is <span class="math inline">\(1/n\)</span> and <span class="math inline">\(S_{xx} = 1 - 1/n\)</span>. The leverage is <span class="math display">\[\frac{1}{n} + \frac{(1 - 1/n)^2}{1 - 1/n} = 1.\]</span> It is 1 for every <span class="math inline">\(n\)</span>, so the theorem does not apply. The slope is the difference between one observation and a mean, and it keeps the shape of a single error.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> C. Applied</h3>
+<p><strong>C.1</strong> (★★). Use the table of Section 5.1. For the serial case, how large is the true variance of the slope compared with the reported one? How many times more data would you need to make up for this factor if the errors were independent?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p><span class="math inline">\((0.585/0.235)^2 = 6.2\)</span>. The variance falls like <span class="math inline">\(1/n\)</span> for independent errors, so the report claims a precision that would need about 6.2 times as many independent cases.</p>
+</details>
+<p><strong>C.2</strong> (★★). In the lab, choose “Unequal variances” with strength 0.8 and move <span class="math inline">\(x_0\)</span> from 1 to −1. What happens to the prediction interval, and why?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Its coverage changes from about 80% to nearly 100%. At <span class="math inline">\(x_0 = -1\)</span> the errors are small, but the interval uses the average <span class="math inline">\(\hat\sigma\)</span>. It is too short on one side of the data and too long on the other.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> References</h2>
+<ul>
+<li>Huber, P. J. (1973). Robust regression: Asymptotics, conjectures and Monte Carlo. <em>The Annals of Statistics</em>, 1(5), 799–821.</li>
+<li>Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley.</li>
+<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/courses/regression/module-2/case-study/">← Lesson 2.12: Case Study</a>
+      <a class="btn" href="/courses/regression/module-3/residuals-leverage-hat-matrix/">Lesson 3.2: Residuals and Leverage →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+</style>

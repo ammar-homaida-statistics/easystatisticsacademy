@@ -26,6 +26,10 @@ learning_resource: true
 <p>عندما يكون للمتغير كثافة احتمالية \(f(x)\)، ويكون \(E(|X|)\) منتهياً، نحسب متوسطه بالتكامل:</p>
 <div class="esa-ar-expectation-math" dir="ltr">\[E(X)=\int_{-\infty}^{\infty}xf(x)\,dx.\]</div>
 <p>إذا كان المتغير منتظماً على الفترة \([a,b]\)، فإن \(E(X)=(a+b)/2\).</p>
+<h2>عندما لا توجد القيمة المتوقعة</h2>
+<p>يجب أن يتقارب المجموع أو التكامل تقاربًا مطلقًا، أي أن تكون <span dir="ltr" style="white-space:nowrap">E|X|</span> منتهية. يصح ذلك لكل متغير قيمه محدودة، لكنه لا يصح دائمًا.</p>
+<p><strong>مثال.</strong> تُرمى قطعة نقود عادلة حتى أول صورة. إذا حدث ذلك في الرمية <span dir="ltr" style="white-space:nowrap">k</span> تدفع اللعبة <span dir="ltr" style="white-space:nowrap">2<sup>k</sup></span> دولارًا. الاحتمال <span dir="ltr" style="white-space:nowrap">1/2<sup>k</sup></span>، فتضيف كل قيمة ممكنة من <span dir="ltr" style="white-space:nowrap">k</span> العدد 1 إلى المجموع، والدفعة المتوقعة لا نهائية.</p>
+<p>وليس لتوزيع كوشي قيمة متوقعة أصلًا، ولا حتى لا نهائية. ولا تستقر متوسطات عيّناته مهما كبرت العيّنة. انظر <a href="/ar/probability/lln-clt/law-of-large-numbers/">قانون الأعداد الكبيرة</a>.</p>
 <h2>خاصية الخطية</h2>
 <p>إذا كانت التوقعات موجودة ومنتهية، فإن:</p>
 <div class="esa-ar-expectation-math" dir="ltr">\[E(aX+b)=aE(X)+b,\qquad E(X+Y)=E(X)+E(Y).\]</div>

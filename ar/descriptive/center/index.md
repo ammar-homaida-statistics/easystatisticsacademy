@@ -14,7 +14,7 @@ translation_pair: center-hub
 <h1>الوحدة 4 — مقاييس المركز</h1>
 <p class="lead">تحاول مقاييس المركز وصف قيمة «نموذجية» في مجموعة البيانات.</p><p class="lead">تعلّمك هذه الوحدة كيف تختار مقياس المركز المناسب وتفسّره: المتوسط الحسابي، والوسيط، والمنوال، والمتوسط المرجّح، والمتوسط المشذَّب، وبدائل حصينة أخرى، مع فهم كيف يغيّر الالتواء والقيم المتطرفة التفسير.</p>
 <p><a href="/descriptive/center/" lang="en" dir="ltr">English version</a></p>
-<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/descriptive/">قسم الإحصاء الوصفي</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">📍</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>«المتوسط» من أكثر الأفكار الإحصائية التي يُساء فهمها، وقد تروي مقاييس المركز المختلفة قصصًا مختلفة تمامًا عن البيانات نفسها.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">
