@@ -370,14 +370,14 @@ sidebar: false
 
     </div>
 
-    <h2>Every Estimator Has a Standard Error</h2>
+    <h2>Which Estimators Have a Standard Error?</h2>
 
     <p>
       Standard errors are not limited to sample means.
     </p>
 
     <p>
-      They exist for:
+      They are used for:
     </p>
 
     <ul class="bullets">
@@ -388,21 +388,29 @@ sidebar: false
 
       <li>Regression coefficients</li>
 
-      <li>Odds ratios</li>
+      <li>Log odds ratios (as a large-sample approximation)</li>
 
       <li>Many other estimators</li>
 
     </ul>
 
     <p>
-      Every estimator has a sampling distribution,
-      and therefore a standard error.
+      Every estimator has a sampling distribution. It has a standard error only if that distribution has a finite variance.
+    </p>
+
+    <ul class="bullets">
+    <li><strong>Mean of Cauchy data:</strong> the mean of n observations has the same distribution as one observation, for every n. Its variance does not exist, so σ/√n has no meaning here.</li>
+    <li><strong>Sample odds ratio:</strong> an empty cell in the table is always possible, and then the ratio can be infinite or undefined. Its exact variance is not finite. Software reports an approximate standard error, usually for the logarithm of the ratio.</li>
+    </ul>
+
+    <p>
+      You can watch the first case in the explorer of <a href="/probability/lln-clt/law-of-large-numbers/">Law of Large Numbers</a>.
     </p>
 
     <h2>Standard Error and Confidence Intervals</h2>
 
     <p>
-      Confidence intervals are built directly from standard errors.
+      Many confidence intervals are built directly from standard errors.
     </p>
 
     <p>
@@ -544,7 +552,7 @@ sidebar: false
 
         <li>Standard error decreases as sample size increases</li>
 
-        <li>Every estimator has a standard error</li>
+        <li>An estimator has a standard error when its sampling distribution has a finite variance</li>
 
         <li>Confidence intervals and hypothesis tests rely on standard errors</li>
 

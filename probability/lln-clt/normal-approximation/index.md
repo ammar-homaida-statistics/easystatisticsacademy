@@ -4,6 +4,8 @@ title: Normal Approximation
 description: Learn how the Central Limit Theorem allows normal distributions to approximate many probability distributions in practice.
 permalink: /probability/lln-clt/normal-approximation/
 sidebar: false
+learning_resource: true
+translation_pair: lln-normal-approximation
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Normal Approximation</h1>
+
+    <p><a href="/ar/probability/lln-clt/normal-approximation/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       The Central Limit Theorem is powerful because it allows complicated probability distributions to be approximated by a normal distribution.
@@ -136,7 +140,7 @@ sidebar: false
     </p>
 
     <p>
-      This approximation becomes better as sample size increases.
+      The approximation generally becomes better as the sample size increases.
     </p>
 
     <h2>Approximating Sample Means</h2>
@@ -354,29 +358,36 @@ sidebar: false
     <h2>The Continuity Correction</h2>
 
     <p>
-      Binomial distributions are discrete,
-      while normal distributions are continuous.
+      Binomial distributions are discrete, while normal distributions are continuous.
+      The continuity correction treats each whole number k as the interval from k − 0.5 to k + 0.5.
+      The value to use depends on the event:
     </p>
 
-    <p>
-      To improve accuracy,
-      statisticians often use a continuity correction.
-    </p>
-
-    <div class="example-box">
-
-      <p>
-        Replace 10 with 10.5
-      </p>
-
-      <p>
-        Replace 20 with 19.5
-      </p>
-
+    <div class="table-wrap">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+    <thead><tr><th scope="col">Event</th><th scope="col">Normal area</th></tr></thead>
+    <tbody>
+    <tr><td>P(X ≤ 10)</td><td>below 10.5</td></tr>
+    <tr><td>P(X &lt; 10)</td><td>below 9.5</td></tr>
+    <tr><td>P(X ≥ 20)</td><td>above 19.5</td></tr>
+    <tr><td>P(X &gt; 20)</td><td>above 20.5</td></tr>
+    <tr><td>P(X = 10)</td><td>between 9.5 and 10.5</td></tr>
+    </tbody>
+    </table>
     </div>
 
     <p>
-      This adjustment helps align discrete and continuous probabilities.
+      Example: X has a Binomial(40, 0.3) distribution, with mean 12 and standard deviation √8.4 = 2.898. We want P(X ≤ 10).
+    </p>
+
+    <ul class="bullets">
+    <li>Exact: 0.309</li>
+    <li>Without correction: z = (10 − 12)/2.898 = −0.69, probability 0.245</li>
+    <li>With correction: z = (10.5 − 12)/2.898 = −0.52, probability 0.302</li>
+    </ul>
+
+    <p>
+      When software is available, use the exact binomial probability.
     </p>
 
     <h2>When Normal Approximation Works Well</h2>
@@ -394,8 +405,7 @@ sidebar: false
     </ul>
 
     <p>
-      Under these conditions,
-      approximations are often extremely accurate.
+      Under these conditions, approximations are often good. For a binomial count, a common check is that np and n(1 − p) are both at least 10.
     </p>
 
     <h2>When Caution Is Needed</h2>
@@ -436,7 +446,7 @@ sidebar: false
     <h2>Connection to Statistical Inference</h2>
 
     <p>
-      Most inferential methods rely on normal approximations.
+      Many inferential methods rely on normal approximations.
     </p>
 
     <ul class="bullets">
@@ -452,8 +462,7 @@ sidebar: false
     </ul>
 
     <p>
-      Without normal approximation,
-      many standard statistical procedures would not exist.
+      Exact methods also exist, for example the t interval for normal data and the exact binomial test.
     </p>
 
     <h2>The Bridge to Inference</h2>

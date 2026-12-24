@@ -73,6 +73,11 @@ sidebar: false
 
   <div class="content-narrow">
 
+    <style>
+      /* Batch #131: the hidden screen-reader copy of a formula must not widen the page on phones. */
+      .content-narrow mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+    </style>
+
     <h2>What Is Estimation?</h2>
 
     <p>
@@ -364,11 +369,11 @@ sidebar: false
     <h2>How Confidence Intervals Are Built</h2>
 
     <p>
-      Most interval estimates are confidence intervals.
+      Confidence intervals are the most common interval estimates in introductory statistics.
     </p>
 
     <p>
-      They combine:
+      Many of them combine:
     </p>
 
     <ul class="bullets">
@@ -453,8 +458,8 @@ sidebar: false
     </p>
 
     <p>
-      In fact,
-      every confidence interval is centered around a point estimate.
+      Many intervals are built as an estimate plus and minus a margin, so the point estimate lies in the middle.
+      This is not true of every interval.
     </p>
 
     <div class="concept-box">
@@ -462,10 +467,26 @@ sidebar: false
       <strong>Relationship:</strong>
 
       <p>
-        Point estimate = Center of the interval estimate.
+        For intervals of the form estimate ± margin, the point estimate is the center. Other methods give intervals that are not symmetric around it.
       </p>
 
     </div>
+
+    <div class="table-wrap">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+    <caption>95% intervals that are not centered on the estimate</caption>
+    <thead><tr><th scope="col">Quantity</th><th scope="col">Estimate</th><th scope="col">Interval</th><th scope="col">Middle</th></tr></thead>
+    <tbody>
+    <tr><td>Proportion, 2 of 20 (Wilson)</td><td>0.10</td><td>0.03 to 0.30</td><td>0.16</td></tr>
+    <tr><td>Variance, n = 20, s² = 100 (chi-square)</td><td>100</td><td>57.8 to 213.3</td><td>135.6</td></tr>
+    </tbody>
+    </table>
+    </div>
+
+    <p>
+      The variance interval assumes normal data. Try the Wilson interval in
+      <a href="/inference/confidence-intervals/ci-for-proportion/">Confidence Interval for a Proportion</a>.
+    </p>
 
     <h2>Which Is Better?</h2>
 
@@ -607,7 +628,7 @@ sidebar: false
 
         <li>Wide intervals indicate greater uncertainty</li>
 
-        <li>Every confidence interval is centered on a point estimate</li>
+        <li>Intervals of the form estimate ± margin are centered on the estimate; Wilson, variance and ratio intervals usually are not</li>
 
         <li>Modern statistical reporting often includes both point and interval estimates</li>
 

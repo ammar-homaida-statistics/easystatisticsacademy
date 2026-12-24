@@ -41,7 +41,7 @@ permalink: /learning-paths/advanced/
     <div class="card">
       <div class="pill">Step 1</div>
       <h3>Mathematical Statistics</h3>
-      <p class="muted-mini">Theory curriculum overview; several blocks are under construction.</p>
+      <p class="muted-mini">Curriculum overview: seven theory blocks with 35 published lessons.</p>
       <p>Understand the theory behind statistical methods.</p>
 
       <ul class="bullets">

@@ -4,6 +4,8 @@ title: Correlation
 description: Learn how correlation standardizes covariance and provides a clear measure of the strength and direction of linear relationships.
 permalink: /probability/expectation-variance/correlation/
 sidebar: false
+learning_resource: true
+translation_pair: ev-correlation
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Correlation</h1>
+
+    <p><a href="/ar/probability/expectation-variance/correlation/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Covariance tells us whether variables move together, but its magnitude depends on measurement units.
@@ -280,13 +284,18 @@ sidebar: false
           </tr>
 
           <tr>
-            <td>0.7 to 0.9</td>
+            <td>0.7 up to 1</td>
             <td>Strong positive relationship</td>
           </tr>
 
           <tr>
-            <td>0.3 to 0.7</td>
+            <td>0.3 up to 0.7</td>
             <td>Moderate positive relationship</td>
+          </tr>
+
+          <tr>
+            <td>Between 0 and 0.3</td>
+            <td>Weak positive relationship</td>
           </tr>
 
           <tr>
@@ -295,17 +304,22 @@ sidebar: false
           </tr>
 
           <tr>
-            <td>-0.3 to -0.7</td>
+            <td>Between 0 and −0.3</td>
+            <td>Weak negative relationship</td>
+          </tr>
+
+          <tr>
+            <td>−0.3 down to −0.7</td>
             <td>Moderate negative relationship</td>
           </tr>
 
           <tr>
-            <td>-0.7 to -0.9</td>
+            <td>−0.7 down to −1</td>
             <td>Strong negative relationship</td>
           </tr>
 
           <tr>
-            <td>-1</td>
+            <td>−1</td>
             <td>Perfect negative linear relationship</td>
           </tr>
 
@@ -316,7 +330,7 @@ sidebar: false
     </div>
 
     <p>
-      These ranges are rough guidelines rather than strict rules.
+      These ranges are rough guidelines rather than strict rules. What counts as strong depends on the field and on the question.
     </p>
 
     <h2>Perfect Positive Correlation</h2>
@@ -332,7 +346,7 @@ sidebar: false
 
 
     <p>
-      all observations lie exactly on an increasing straight line.
+      all values lie on one increasing straight line (with probability 1).
     </p>
 
     <div class="example-box">
@@ -360,7 +374,7 @@ sidebar: false
 
 
     <p>
-      all observations lie exactly on a decreasing straight line.
+      all values lie on one decreasing straight line (with probability 1).
     </p>
 
     <div class="example-box">
@@ -414,14 +428,13 @@ sidebar: false
     </p>
 
     <p>
-      Yet under some symmetric settings,
-      correlation may be close to zero because the relationship is not linear.
+      Yet the correlation can be exactly zero. Let X take the values −1, 0 and 1 with probability 1/3 each. Then E[X] = 0 and E[XY] = E[X³] = 0, so the covariance and the correlation are 0, although X determines Y completely.
     </p>
 
     <h2>Correlation and Independence</h2>
 
     <p>
-      Independent variables always have zero correlation.
+      Independent variables with finite, nonzero variances always have zero correlation.
     </p>
 
     <div class="example-box">

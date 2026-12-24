@@ -4,6 +4,8 @@ title: Convergence Intuition
 description: Build intuition for convergence, one of the most important ideas in probability and statistics.
 permalink: /probability/lln-clt/convergence-intuition/
 sidebar: false
+learning_resource: true
+translation_pair: lln-convergence-intuition
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Convergence Intuition</h1>
+
+    <p><a href="/ar/probability/lln-clt/convergence-intuition/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Probability theory often studies what happens as the number of observations becomes very large.
@@ -91,7 +95,7 @@ sidebar: false
       </p>
 
       <p>
-        One thousand coin tosses produce a stable proportion of heads.
+        The proportion of heads in one thousand tosses is usually close to 0.5.
       </p>
 
     </div>
@@ -181,8 +185,7 @@ sidebar: false
     <h2>What Does "Converge" Mean?</h2>
 
     <p>
-      Informally,
-      convergence means getting closer and closer to some target value.
+      Informally, convergence means that large distances from a target become less and less likely as n grows. It does not mean that every step brings the value closer.
     </p>
 
     <div class="example-box">
@@ -236,12 +239,7 @@ sidebar: false
     <h2>Convergence Is Not Perfection</h2>
 
     <p>
-      Convergence does not mean exact equality.
-    </p>
-
-    <p>
-      Instead,
-      it means the difference becomes smaller and smaller.
+      Convergence does not mean exact equality, and it does not mean that the difference shrinks at every step. It means that a difference larger than any fixed size becomes unlikely when n is large.
     </p>
 
     <div class="example-box">
@@ -265,7 +263,8 @@ sidebar: false
     </div>
 
     <p>
-      Values fluctuate but move closer to the target.
+      These values fluctuate around 0.5. A later value can be farther from the target than an earlier one, but large deviations become rare.
+      For a fair coin, the standard deviation of the proportion of heads is 0.5/√n: 0.158 after 10 tosses and 0.005 after 10,000.
     </p>
 
     <h2>Averages Become Stable</h2>
@@ -358,7 +357,7 @@ sidebar: false
 
     <p>
       For now,
-      the intuitive idea of "getting closer" is sufficient.
+      the idea that “large deviations become unlikely” is sufficient. The formal definitions are compared in <a href="/mathematical-statistics/asymptotic-theory/modes-of-convergence-review/">Modes of Convergence</a>.
     </p>
 
     <h2>The Big Picture</h2>

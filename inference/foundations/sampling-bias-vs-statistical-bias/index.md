@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Sampling Bias vs Statistical Bias
-description: Learn the difference between sampling bias and statistical bias, two concepts that share a name but arise from completely different sources.
+description: Sampling bias comes from how data are collected, statistical bias is a property of an estimator, and the first usually causes the second. With an interactive lab.
 permalink: /inference/foundations/sampling-bias-vs-statistical-bias/
 sidebar: false
 ---
@@ -40,13 +40,14 @@ sidebar: false
     </div>
 
     <h1>Sampling Bias vs Statistical Bias</h1>
+    {% include lab-noscript.html %}
 
     <p class="lead">
       The word "bias" appears throughout statistics, but it does not always mean the same thing.
     </p>
 
     <p class="lead">
-      Sampling bias and statistical bias are fundamentally different concepts. One originates from data collection, while the other originates from estimator behavior.
+      Sampling bias describes how data are collected. Statistical bias describes how an estimator behaves on average. They are different ideas, and the first usually causes the second.
     </p>
 
     <div class="hero-actions">
@@ -81,7 +82,7 @@ sidebar: false
 
     <p>
       In reality,
-      two very different ideas share the same name.
+      two related ideas share the same name.
     </p>
 
     <p>
@@ -93,7 +94,7 @@ sidebar: false
       <strong>Key idea:</strong>
 
       <p>
-        Sampling bias concerns how data are collected. Statistical bias concerns how estimators behave.
+        Sampling bias concerns how data are collected. Statistical bias concerns the average error of an estimator, and a biased way of sampling is one of its main causes.
       </p>
 
     </div>
@@ -122,7 +123,7 @@ sidebar: false
 
           <tr>
             <td>Statistical Bias</td>
-            <td>Estimator properties</td>
+            <td>The estimator, or the way of sampling</td>
           </tr>
 
         </tbody>
@@ -132,8 +133,7 @@ sidebar: false
     </div>
 
     <p>
-      Although both can produce misleading conclusions,
-      they arise for different reasons and require different solutions.
+      Both can produce misleading conclusions, but they call for different solutions.
     </p>
 
     <h2>What Is Sampling Bias?</h2>
@@ -209,7 +209,7 @@ sidebar: false
     </p>
 
     <p>
-      Even perfect statistical methods cannot fully repair severely biased samples.
+      A better formula alone cannot repair a biased sample. Weighting can help, but only with outside information about the population and with reasonable assumptions.
     </p>
 
     <div class="concept-box">
@@ -217,7 +217,7 @@ sidebar: false
       <strong>Important principle:</strong>
 
       <p>
-        Better analysis cannot compensate for fundamentally unrepresentative data.
+        The data alone usually cannot show who is missing. Repairing a biased sample needs information from outside the sample.
       </p>
 
     </div>
@@ -225,7 +225,7 @@ sidebar: false
     <h2>What Is Statistical Bias?</h2>
 
     <p>
-      Statistical bias refers to something entirely different.
+      Statistical bias describes the long-run average of an estimator.
     </p>
 
     <div class="concept-box">
@@ -239,8 +239,8 @@ sidebar: false
     </div>
 
     <p>
-      Here the concern is not the sample itself,
-      but the estimator used to analyze it.
+      The average is taken over all samples that the sampling process could produce.
+      Statistical bias therefore depends on three things: the estimator, the parameter and the way of sampling.
     </p>
 
     <h2>Mathematical Definition</h2>
@@ -337,18 +337,18 @@ sidebar: false
           <tr>
             <td>Source of problem</td>
             <td>Data collection</td>
-            <td>Estimation procedure</td>
+            <td>Formula or sampling process</td>
           </tr>
 
           <tr>
             <td>Can random sampling help?</td>
             <td>Yes</td>
-            <td>Not necessarily</td>
+            <td>Only the part caused by the sampling</td>
           </tr>
 
           <tr>
             <td>Can a good estimator fix it?</td>
-            <td>Usually no</td>
+            <td>Only with outside information, such as known population shares</td>
             <td>Possibly</td>
           </tr>
 
@@ -381,37 +381,85 @@ sidebar: false
     </ul>
 
     <p>
-      These problems are separate and can coexist.
+      The two are not independent of each other. If the sampling favors some groups and the outcome differs between the groups,
+      the sample mean is a statistically biased estimator of the population mean.
     </p>
 
-    <h2>A Useful Thought Experiment</h2>
+    <h2>Bias from the Formula</h2>
 
     <p>
-      Suppose we collect a perfectly random sample.
-    </p>
-
-    <p>
-      If we use a biased estimator,
-      statistical bias can still occur.
+      Suppose we collect a perfectly random sample. An estimator can still be biased because of its formula.
     </p>
 
     <p>
-      Good sampling does not automatically guarantee unbiased estimation.
+      The variance with divisor n has expected value (n − 1)σ²/n. With n = 10 it is 10% too small on average, and with n = 100 it is 1% too small.
+      This kind of bias shrinks as the sample grows.
     </p>
 
-    <h2>The Reverse Situation</h2>
+    <h2>Bias from the Sampling</h2>
 
     <p>
-      Suppose we use an unbiased estimator.
-    </p>
-
-    <p>
-      If the sample itself is systematically distorted,
-      conclusions may still be misleading.
+      The sample mean is unbiased under simple random sampling. Under distorted sampling the same formula is usually biased.
     </p>
 
     <p>
-      Good estimators cannot completely overcome poor sampling.
+      Example: 30% of a city lives in area A, where the mean income is 70 (thousand). The other 70% lives in area B, with mean 40.
+      The true mean is 0.3 × 70 + 0.7 × 40 = 49. A survey reaches people in A twice as easily as people in B:
+    </p>
+
+    <ul class="bullets">
+    <li>Share of A in the sample: 0.6/(0.6 + 0.7) = 46.2%</li>
+    <li>Average estimate: 0.462 × 70 + 0.538 × 40 = 53.8</li>
+    <li>Bias: +4.8, for every sample size</li>
+    </ul>
+
+    <p>
+      A larger survey does not help. It gives a narrower interval around the wrong value.
+    </p>
+
+    <div class="concept-box" id="esa-sampbias-lab" aria-labelledby="esa-sampbias-title" style="min-width:0;overflow-wrap:anywhere">
+    <h3 id="esa-sampbias-title">Interactive Lab: More Data, Same Bias</h3>
+    <p>The city from the example, with a standard deviation of 15 inside each area. Choose how much more easily area A is reached, and the sample size.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:1rem">
+    <label>How easily A is reached compared with B (1 = equally)
+    <input id="esa-sampbias-k" type="number" min="0.1" max="10" step="any" value="2" style="display:block;width:100%"></label>
+    <label>Sample size n
+    <input id="esa-sampbias-n" type="number" min="20" max="2000" step="1" value="100" style="display:block;width:100%"></label>
+    <label>Random seed
+    <input id="esa-sampbias-seed" type="number" min="1" max="2147483646" step="1" value="131" style="display:block;width:100%"></label>
+    </div>
+    <p style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+    <button type="button" class="btn btn-outline" id="esa-sampbias-large">n = 1000</button>
+    <button type="button" class="btn btn-outline" id="esa-sampbias-fair">Reach both equally</button>
+    <button type="button" class="btn btn-outline" id="esa-sampbias-new">New samples</button>
+    <button type="button" class="btn btn-outline" id="esa-sampbias-reset">Reset</button>
+    </p>
+    <p id="esa-sampbias-status" role="status" aria-live="polite"></p>
+    <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Bias, standard error and coverage">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+    <caption>Theory and 1,000 simulated surveys</caption>
+    <thead><tr><th scope="col">Quantity</th><th scope="col">Theory</th><th scope="col">Simulated</th></tr></thead>
+    <tbody id="esa-sampbias-table"></tbody>
+    </table>
+    </div>
+    <figure style="margin:0;max-width:520px">
+    <svg id="esa-sampbias-chart" viewBox="0 0 360 230" role="img" aria-label="The first twenty 95% intervals and the true mean 49" style="width:100%;height:auto"></svg>
+    <figcaption>The first 20 surveys. Vertical line: true mean 49. Solid blue intervals contain it; dashed red intervals miss it.</figcaption>
+    </figure>
+    <p>The interval is mean ± 1.96 standard errors. The theoretical coverage uses a normal approximation, so small samples can differ by one or two percentage points.</p>
+    </div>
+    <script src="/js/sampling-bias-lab.js" defer></script>
+
+    <p>
+      With the default values only about 37% of the intervals contain 49, instead of 95%. With n = 1000 almost none do.
+    </p>
+
+    <h2>Weighting Can Help</h2>
+
+    <p>
+      If the population shares are known, each area can receive its correct weight: 0.3 times the sample mean of A plus 0.7 times the sample mean of B.
+      In this example the weighted estimate has no bias, because the people reached inside each area are a random sample of that area.
+      If they are not, the weights leave some bias behind.
     </p>
 
     <h2>Which Problem Is More Serious?</h2>
@@ -422,11 +470,11 @@ sidebar: false
     </p>
 
     <p>
-      Statistical bias can sometimes be quantified and corrected.
+      Bias from a formula can often be calculated and corrected, and it usually shrinks as n grows.
     </p>
 
     <p>
-      Sampling bias often contaminates the entire foundation of the analysis.
+      Bias from the sampling does not shrink with n, and its size is usually unknown.
     </p>
 
     <h2>Where These Ideas Appear</h2>
@@ -505,7 +553,7 @@ sidebar: false
       </p>
 
       <p>
-        If the issue concerns how a parameter is estimated, think statistical bias.
+        If the issue concerns where the estimates are centered over repeated samples, think statistical bias, and check both the formula and the sampling.
       </p>
 
     </div>
@@ -541,7 +589,7 @@ sidebar: false
       <strong>Core message:</strong>
 
       <p>
-        Sampling bias is a data collection problem. Statistical bias is an estimation problem. Both can distort conclusions, but they arise from different stages of the inferential process.
+        Sampling bias is a data collection problem. Statistical bias is the average error that results, from the sampling, from the formula, or from both. More data reduce the random error, not the bias from the sampling.
       </p>
 
     </div>
@@ -575,15 +623,15 @@ sidebar: false
 
         <li>Sampling bias originates from the data collection process</li>
 
-        <li>Statistical bias originates from estimator behavior</li>
+        <li>Statistical bias is the average error of an estimator under the actual way of sampling</li>
 
         <li>Sampling bias affects representativeness</li>
 
         <li>Statistical bias affects estimator accuracy</li>
 
-        <li>Good estimators cannot fully fix severely biased samples</li>
+        <li>A larger biased sample gives a narrower interval around the wrong value</li>
 
-        <li>Both forms of bias can occur simultaneously</li>
+        <li>Sampling bias usually makes the sample mean statistically biased; weighting needs outside information</li>
 
         <li>Understanding the distinction is essential for evaluating statistical conclusions</li>
 

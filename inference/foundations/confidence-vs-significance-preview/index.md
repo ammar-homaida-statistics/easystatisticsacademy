@@ -153,7 +153,12 @@ sidebar: false
 
     <p>
       Rather than providing a range,
-      they evaluate evidence for or against a stated claim.
+      they measure evidence against a stated claim.
+    </p>
+
+    <p>
+      A non-significant result is not evidence for the claim. The data may simply be too few to contradict it.
+      Below, the interval −4 to 10 contains 0, but it also contains 8: neither value is ruled out.
     </p>
 
     <h2>Different Questions, Same Foundation</h2>

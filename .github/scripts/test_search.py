@@ -787,7 +787,6 @@ class SearchTests(unittest.TestCase):
     def test_planned_lesson_overviews_have_no_broken_links(self):
         """Keep lesson descriptions and progress status, but never link to a 404."""
         areas = {
-            "common-mistakes": "wrong-test",
             "practice": "results-to-decisions",
             "reporting": "statements",
         }
@@ -1617,25 +1616,27 @@ class SearchTests(unittest.TestCase):
         self.assertNotIn("A sample must reflect the population.", text)
 
     def test_mathematical_statistics_previews_and_resume(self):
-        """Every theory block is explicitly marked as an unfinished preview."""
+        """Every theory block is marked as available (Batch #131: all 35 lessons are finished)."""
         self.page.goto(self.origin + "/mathematical-statistics/",
                        wait_until="networkidle")
         cards = self.page.locator("#blocks .lesson-card")
         expect(cards).to_have_count(7)
         expect(self.page.locator("#blocks .section-head")).to_contain_text(
-            "All seven published block pages are currently under construction")
+            "All seven blocks are available, with five lessons in each")
         for index in range(7):
             with self.subTest(block=index + 1):
                 card = cards.nth(index)
                 expect(card.locator(".muted-mini")).to_contain_text(
-                    "Under construction")
+                    "Available · 5 lessons")
                 title_link = card.locator("h3 a")
                 url = title_link.get_attribute("href")
-                expect(card.locator("a.btn")).to_have_text("Preview block")
+                expect(card.locator("a.btn")).to_have_text("Open block")
                 expect(card.locator("a.btn")).to_have_attribute("href", url)
                 file = SITE / url.lstrip("/") / "index.html"
                 self.assertTrue(file.is_file(), url)
-                self.assertIn("under construction", file.read_text().lower())
+                text = file.read_text()
+                self.assertNotIn("under construction", text.lower())
+                self.assertEqual(text.count('class="card lesson-card"') + text.count('class="card lesson-card '), 5)
         first_url = cards.first.locator("h3 a").get_attribute("href")
         # Existing click handler keeps the saved progress key and destination.
         self.page.locator("a[href='" + first_url + "']").first.click()

@@ -4,6 +4,8 @@ title: Linearity of Expectation
 description: "Learn one of the most powerful results in probability: the expectation of a sum equals the sum of expectations."
 permalink: /probability/expectation-variance/linearity-of-expectation/
 sidebar: false
+learning_resource: true
+translation_pair: ev-linearity
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Linearity of Expectation</h1>
+
+    <p><a href="/ar/probability/expectation-variance/linearity-of-expectation/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Expectation has a remarkable property that makes many probability problems surprisingly simple.

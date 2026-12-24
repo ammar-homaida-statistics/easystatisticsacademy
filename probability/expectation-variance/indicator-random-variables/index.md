@@ -4,6 +4,8 @@ title: Indicator Random Variables
 description: Learn how indicator random variables simplify counting problems and become one of the most powerful tools in probability theory.
 permalink: /probability/expectation-variance/indicator-random-variables/
 sidebar: false
+learning_resource: true
+translation_pair: ev-indicators
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Indicator Random Variables</h1>
+
+    <p><a href="/ar/probability/expectation-variance/indicator-random-variables/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Some of the most difficult probability problems become surprisingly simple when converted into counting problems.

@@ -4,6 +4,8 @@ title: Covariance
 description: Learn how covariance measures whether two random variables tend to move together and why it plays a central role in variance calculations.
 permalink: /probability/expectation-variance/covariance/
 sidebar: false
+learning_resource: true
+translation_pair: ev-covariance
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Covariance</h1>
+
+    <p><a href="/ar/probability/expectation-variance/covariance/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Variance measures how a single random variable varies around its mean.
@@ -364,11 +368,11 @@ sidebar: false
     </p>
 
     <p>
-      Investors often combine assets that do not move together.
+      Investors often combine assets that do not move together perfectly.
     </p>
 
     <p>
-      Negative covariance can reduce overall portfolio risk.
+      The lower the covariance, the lower the risk of the combination. It does not have to be negative.
     </p>
 
     <p>
