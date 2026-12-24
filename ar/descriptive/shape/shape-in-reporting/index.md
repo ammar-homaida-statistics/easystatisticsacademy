@@ -138,6 +138,6 @@ translation_pair: shape-in-reporting
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/descriptive/shape/standardization-when-and-when-not/">→ السابق: التوحيد المعياري: متى نستعمله ومتى لا؟</a>
-<a class="btn" href="/descriptive/reporting/" hreflang="en" lang="en" dir="ltr">Next block: Reporting (English) →</a>
+<a class="btn" href="/ar/descriptive/reporting/">الوحدة التالية: إعداد التقارير ←</a>
 </div>
 </div></section>

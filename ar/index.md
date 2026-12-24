@@ -182,6 +182,16 @@ lang: ar
 <p><a href="/ar/descriptive/shape/z-scores/">الدرجات المعيارية (Z) — درس عربي</a></p>
 <p><a href="/ar/descriptive/shape/standardization-when-and-when-not/">التوحيد المعياري: متى نستعمله ومتى لا؟ — درس عربي</a></p>
 <p><a href="/ar/descriptive/shape/shape-in-reporting/">عرض شكل التوزيع في التقارير — درس عربي ختامي لوحدة شكل التوزيع</a></p>
+<p><a href="/ar/descriptive/reporting/">الوحدة 7 — إعداد التقارير والتطبيق العملي: صفحة الوحدة العربية ودروسها بالترتيب</a></p>
+<p><a href="/ar/descriptive/reporting/from-numbers-to-message/">من الأعداد إلى الرسالة — درس عربي في تحويل الإحصاءات إلى رسائل يدعمها الدليل</a></p>
+<p><a href="/ar/descriptive/reporting/complete-description-checklist/">قائمة التحقق للوصف الكامل — درس عربي في السياق والمركز والتشتت والشكل</a></p>
+<p><a href="/ar/descriptive/reporting/how-to-write-a-summary-paragraph/">كيف تكتب فقرة ملخص؟ — درس عربي مع قالب وأمثلة</a></p>
+<p><a href="/ar/descriptive/reporting/reporting-tables-properly/">عرض الجداول عرضًا صحيحًا — درس عربي في العناوين والوحدات والتقريب والنسب</a></p>
+<p><a href="/ar/descriptive/reporting/reporting-graphs-properly/">عرض الرسوم عرضًا صحيحًا — درس عربي في المحاور والمقاييس والعرض الأمين</a></p>
+<p><a href="/ar/descriptive/reporting/comparing-groups-responsibly/">مقارنة المجموعات بمسؤولية — درس عربي مع مستكشف تفاعلي للمعدلات المعيارية</a></p>
+<p><a href="/ar/descriptive/reporting/association-not-causation/">الارتباط ليس سببية — درس عربي في الإرباك والسببية العكسية ولغة التقرير</a></p>
+<p><a href="/ar/descriptive/reporting/outliers-and-exclusions/">القيم الشاذة والاستبعادات — درس عربي في الفحص والتوثيق والشفافية</a></p>
+<p><a href="/ar/descriptive/reporting/mini-case-study-end-to-end/">دراسة حالة مصغّرة من البداية إلى النهاية — درس عربي يطبّق خطوات الوصف كلها على مثال واحد</a></p>
 <p><a href="/ar/foundations/what-you-can-and-cannot-do-with-each-scale/">ما الذي يمكنك فعله بكل مقياس قياس؟ — درس عربي ومستكشف تفاعلي لترميز الإجابات الرتبية</a></p>
 <p><a href="/ar/foundations/parameters/">المعلمات في أسس الإحصاء — درس عربي في الترميز مع مثال محلول</a></p>
 <p><a href="/ar/foundations/statistics/">الإحصاءات في أسس الإحصاء — درس عربي يسرد كل العيّنات الممكنة</a></p>

@@ -4,6 +4,8 @@ title: From Numbers to Message
 description: Learn how to move beyond calculations and transform statistical results into meaningful interpretations and clear messages.
 permalink: /descriptive/reporting/from-numbers-to-message/
 sidebar: false
+learning_resource: true
+translation_pair: rep-from-numbers-to-message
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>From Numbers to Message</h1>
+    <p><a href="/ar/descriptive/reporting/from-numbers-to-message/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Statistics are not collected merely to produce numbers.
@@ -119,7 +122,7 @@ sidebar: false
     <div class="example-box">
 
       <p>
-        Mean age = 42.3 years
+        Median age = 42 years. Middle 50% of the sample: 35 to 51 years.
       </p>
 
     </div>
@@ -131,13 +134,17 @@ sidebar: false
     <div class="example-box">
 
       <p>
-        "The population consists primarily of middle-aged adults."
+        "At least half of the people in the sample are between 35 and 51 years old."
       </p>
 
     </div>
 
     <p>
       This is an interpretation.
+    </p>
+
+    <p>
+      It needs the quartiles. A mean of 42 alone would not support it: a group with equal numbers of people aged 20 and 64 also has mean 42, and nobody in it is middle-aged.
     </p>
 
     <h2>The Three Levels of Reporting</h2>
@@ -163,17 +170,17 @@ sidebar: false
 
           <tr>
             <td>Number</td>
-            <td>Mean = 42.3</td>
+            <td>Median = 42, Q1 = 35, Q3 = 51</td>
           </tr>
 
           <tr>
             <td>Description</td>
-            <td>Average age is 42.3 years</td>
+            <td>The median age is 42 years</td>
           </tr>
 
           <tr>
             <td>Message</td>
-            <td>Population is primarily middle-aged</td>
+            <td>Half of the sample is aged about 35 to 51</td>
           </tr>
 
         </tbody>
@@ -200,7 +207,7 @@ sidebar: false
       Context transforms statistics into meaningful information.
     </p>
 
-    <h2>Example: Average Income</h2>
+    <h2>Example: Median Income</h2>
 
     <div class="example-box">
 
@@ -221,7 +228,7 @@ sidebar: false
     <div class="example-box">
 
       <p>
-        "Half of households earn less than $52,000 and half earn more."
+        "About half of the households earn less than $52,000 and about half earn more."
       </p>
 
     </div>
@@ -361,7 +368,7 @@ sidebar: false
       </p>
 
       <p>
-        "Values typically differ from the average by about 12 units."
+        "Scores vary around the mean, with a standard deviation of about 12 points."
       </p>
 
     </div>

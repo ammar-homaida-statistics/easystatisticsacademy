@@ -4,6 +4,8 @@ title: Outliers and Exclusions
 description: Learn how to identify outliers, when exclusions may be appropriate, and how to report data-cleaning decisions responsibly.
 permalink: /descriptive/reporting/outliers-and-exclusions/
 sidebar: false
+learning_resource: true
+translation_pair: rep-outliers-and-exclusions
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Outliers and Exclusions</h1>
+    <p><a href="/ar/descriptive/reporting/outliers-and-exclusions/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Real-world datasets often contain unusual observations.
@@ -254,7 +257,7 @@ sidebar: false
 
       <li>Equipment malfunctions</li>
 
-      <li>Missing critical information</li>
+      <li>Missing critical information, after checking whether the incomplete cases differ from the others</li>
 
       <li>Failure to meet predefined study criteria</li>
 

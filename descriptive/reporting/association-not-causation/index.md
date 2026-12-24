@@ -4,6 +4,8 @@ title: Association Is Not Causation
 description: Learn the difference between association and causation, why relationships between variables can be misleading, and how to avoid one of the most common statistical errors.
 permalink: /descriptive/reporting/association-not-causation/
 sidebar: false
+learning_resource: true
+translation_pair: rep-association-not-causation
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Association Is Not Causation</h1>
+    <p><a href="/ar/descriptive/reporting/association-not-causation/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       One of the most important principles in statistics is that a relationship between two variables does not automatically imply that one causes the other.
@@ -54,7 +57,7 @@ sidebar: false
     <div class="hero-actions">
 
       <a class="btn"
-         href="/descriptive/reporting/reporting-graphs-properly/">
+         href="/descriptive/reporting/comparing-groups-responsibly/">
          ← Previous Lesson
       </a>
 
@@ -102,7 +105,7 @@ sidebar: false
     <h2>What Is Causation?</h2>
 
     <p>
-      <strong>Causation</strong> means that changes in one variable directly produce changes in another variable.
+      <strong>Causation</strong> means that changing one variable would change another variable, directly or through intermediate steps.
     </p>
 
     <p>
@@ -361,11 +364,15 @@ sidebar: false
     <h2>Why Experiments Matter</h2>
 
     <p>
-      Establishing causation often requires carefully designed experiments.
+      Randomized experiments give the clearest evidence of causation.
     </p>
 
     <p>
-      Experiments attempt to control confounding variables and isolate causal effects.
+      Random assignment balances confounding variables on average, including variables that nobody measured.
+    </p>
+
+    <p>
+      When an experiment is impossible or unethical, causal claims need a careful observational design and explicit assumptions.
     </p>
 
     <p>
@@ -519,7 +526,7 @@ sidebar: false
 
         <li>Association means variables are related</li>
 
-        <li>Causation means one variable directly influences another</li>
+        <li>Causation means that changing one variable would change another, directly or through intermediate steps</li>
 
         <li>Association does not automatically imply causation</li>
 
@@ -540,8 +547,8 @@ sidebar: false
     <div class="lesson-nav">
 
       <a class="btn btn-outline"
-         href="/descriptive/reporting/reporting-graphs-properly/">
-         ← Previous: Reporting Graphs Properly
+         href="/descriptive/reporting/comparing-groups-responsibly/">
+         ← Previous: Comparing Groups Responsibly
       </a>
 
       <a class="btn"

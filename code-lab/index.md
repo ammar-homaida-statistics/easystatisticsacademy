@@ -38,7 +38,7 @@ paths_styles: true
       <span class="clab-level-badge">Level 1</span>
       <h3>Beginner</h3>
       <p>Vectors and arrays, data types, data frames, summaries and plots. The behaviours of R and Python that surprise new users most often.</p>
-      <p class="muted-mini">Status: In preparation</p>
+      <p class="muted-mini">Status: Available · 15 exercises</p>
       <a class="card-foot" href="/code-lab/beginner/">Open Beginner →</a>
     </div>
 

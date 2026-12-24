@@ -4,6 +4,8 @@ title: Complete Description Checklist
 description: Learn a practical checklist for describing data completely and ensuring that important characteristics are not overlooked.
 permalink: /descriptive/reporting/complete-description-checklist/
 sidebar: false
+learning_resource: true
+translation_pair: rep-complete-description-checklist
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Complete Description Checklist</h1>
+    <p><a href="/ar/descriptive/reporting/complete-description-checklist/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       One of the most common mistakes in descriptive statistics is reporting only part of the story.

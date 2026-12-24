@@ -4,6 +4,8 @@ title: Reporting Graphs Properly
 description: Learn how to create, present, and interpret graphs professionally while avoiding common visualization mistakes.
 permalink: /descriptive/reporting/reporting-graphs-properly/
 sidebar: false
+learning_resource: true
+translation_pair: rep-reporting-graphs-properly
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Reporting Graphs Properly</h1>
+    <p><a href="/ar/descriptive/reporting/reporting-graphs-properly/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Graphs are among the most powerful tools in statistics.
@@ -58,8 +61,8 @@ sidebar: false
       </a>
 
       <a class="btn btn-outline"
-         href="/descriptive/reporting/association-not-causation/">
-         Next: Association Is Not Causation →
+         href="/descriptive/reporting/comparing-groups-responsibly/">
+         Next: Comparing Groups Responsibly →
       </a>
 
     </div>
@@ -313,6 +316,14 @@ sidebar: false
       </p>
 
     </div>
+
+    <p>
+      In a bar chart the reader compares bar lengths, so the axis should start at 0. In the example the second bar would be drawn twice as long as the first, although the value is only about 5% larger.
+    </p>
+
+    <p>
+      Line charts and scatterplots show position, not length. Their axes may start elsewhere, if the scale is clearly labeled.
+    </p>
 
     <p>
       Readers should be able to trust the graph's visual representation.
@@ -578,17 +589,16 @@ sidebar: false
     <h2>Looking Ahead</h2>
 
     <p>
-      Graphs often reveal relationships between variables.
+      Graphs often place several groups side by side.
     </p>
 
     <p>
       However,
-      an observed relationship does not necessarily imply that one variable causes another.
+      a visible difference between groups can come from how the groups are made up.
     </p>
 
     <p>
-      The next lesson introduces one of the most important principles in statistics:
-      association does not imply causation.
+      The next lesson shows how to compare groups responsibly.
     </p>
 
     <!-- TAKEAWAYS -->
@@ -627,8 +637,8 @@ sidebar: false
       </a>
 
       <a class="btn"
-         href="/descriptive/reporting/association-not-causation/">
-         Next: Association Is Not Causation →
+         href="/descriptive/reporting/comparing-groups-responsibly/">
+         Next: Comparing Groups Responsibly →
       </a>
 
     </div>

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: حد كرامر–راو الأدنى ومعلومات فيشر
-description: شرح عربي لحد كرامر–راو الأدنى للمقدّرات غير المتحيزة مع برهان قائم على التغاير ومختبر تفاعلي لنموذج برنولي.
+description: "حد كرامر–راو الأدنى بالعربية: الشروط، والبرهان الكامل، والمقدِّرات المتحيزة، وعدة معلمات، وأمثلة محلولة، وحالة لا ينطبق فيها الحد، مع مختبر تفاعلي."
 permalink: /ar/mathematical-statistics/fisher-information-and-efficiency/cramer-rao-lower-bound/
 lang: ar
 sidebar: false
@@ -22,73 +22,111 @@ math: true
 <h1>حد كرامر–راو الأدنى للتباين</h1>
 {% include lab-noscript.html %}
 <p><a href="/mathematical-statistics/fisher-information-and-efficiency/cramer-rao-lower-bound/" lang="en" dir="ltr">English — Cramér–Rao Lower Bound</a></p>
-<p class="lead">هل يمكن الحصول على مقدّر غير متحيّز بتباين صغير كيفما شئنا؟ يقدّم حد كرامر–راو الأدنى (<span dir="ltr">Cramér–Rao Lower Bound, CRLB</span>) حدّاً نظرياً لدقّة التقدير عندما تتحقق شروط الانتظام المناسبة. يرتبط هذا الحد بمعلومات فيشر المستخلصة من العينة.</p>
+<p class="lead">في النموذج المنتظم يضع حد كرامر–راو الأدنى (<span dir="ltr">Cramér–Rao Lower Bound, CRLB</span>) قيمة لا يمكن أن يقل عنها تباين أي مقدِّر غير متحيز. يحتاج الحد إلى شروط انتظام، وقد لا يصح دونها.</p>
 <div class="hero-actions"><a class="btn btn-outline" href="/mathematical-statistics/fisher-information-and-efficiency/" lang="en" dir="ltr">Fisher Information block (English)</a><a class="btn" href="/mathematical-statistics/fisher-information-and-efficiency/cramer-rao-lower-bound/" lang="en" dir="ltr">English version</a></div>
 </div></section>
 <section class="section"><div class="content-narrow">
-<h2>الأهداف التعليمية</h2>
-<ul class="bullets"><li>تفسير معلومات فيشر وعلاقتها بدقّة التقدير.</li><li>فهم الحد الأدنى لتباين المقدّرات غير المتحيّزة.</li><li>تتبّع فكرة البرهان باستخدام التغاير ومتباينة كوشي–شفارتس.</li><li>التمييز بين المقدّر الذي يحقق الحد وغيره من المقدّرات غير المتحيّزة.</li><li>فحص تأثير حجم العينة واحتمال النجاح باستخدام نموذج برنولي.</li></ul>
-<h2>1. معلومات فيشر: ما المقصود بها؟</h2>
-<p>لنفترض وجود نموذج إحصائي ذي معلمة عددية <span dir="ltr">θ</span>، ولدينا دالة الإمكان <span dir="ltr">L(θ)</span> ودالة لوغاريتم الإمكان <span dir="ltr">ℓ(θ)</span>. تُعرف <strong>دالة الدرجة</strong> (<span dir="ltr">score</span>) بأنها مشتقة لوغاريتم الإمكان بالنسبة إلى المعلمة:</p>
+<h2>الهدف التعليمي</h2>
+<p>صياغة الحد مع شروطه، وبرهانه، وتوسيعه إلى المقدِّرات المتحيزة وإلى عدة معلمات، والتعرف على نموذج لا ينطبق عليه.</p>
+<h2>1. نص الحد وشروطه</h2>
+<p>ليكن <span dir="ltr" style="white-space:nowrap">T</span> مقدِّرًا غير متحيز للمعلمة <span dir="ltr" style="white-space:nowrap">θ</span> ذا تباين منتهٍ، ولتكن <span dir="ltr" style="white-space:nowrap">I(θ)</span> معلومات فيشر في العيّنة كلها. عندئذٍ:</p>
 <div class="esa-math-ltr" dir="ltr">\[
-U(\theta)=\frac{\partial}{\partial\theta}\ell(\theta).
+\operatorname{Var}_\theta(T) \ge \frac{1}{I(\theta)}.
 \]</div>
-<p>في النماذج المنتظمة، يكون متوسط الدرجة صفراً، وتُعرَّف معلومات فيشر — في الصيغة القائمة على تباين الدرجة — كما يأتي:</p>
+<p>يصح الحد بهذه الشروط:</p>
+<ul class="bullets">
+<li>مجموعة القيم الممكنة للبيانات لا تعتمد على <span dir="ltr" style="white-space:nowrap">θ</span>.</li>
+<li>لوغاريتم الإمكان قابل للاشتقاق بالنسبة إلى <span dir="ltr" style="white-space:nowrap">θ</span>، و<span dir="ltr" style="white-space:nowrap">θ</span> نقطة داخلية في فضاء المعلمة.</li>
+<li>المعلومات <span dir="ltr" style="white-space:nowrap">I(θ)</span> موجبة ومنتهية.</li>
+<li>يجوز إدخال الاشتقاق بالنسبة إلى <span dir="ltr" style="white-space:nowrap">θ</span> تحت إشارة التكامل، للكثافة <span dir="ltr" style="white-space:nowrap">f</span> وللجداء <span dir="ltr" style="white-space:nowrap">T f</span> معًا.</li>
+<li><span dir="ltr" style="white-space:nowrap">T</span> غير متحيز لكل <span dir="ltr" style="white-space:nowrap">θ</span> في جوار القيمة المدروسة، لا عند قيمة واحدة فقط.</li>
+</ul>
+<p>لمناقشة هذه الشروط انظر <a href="/mathematical-statistics/likelihood-and-log-likelihood/regularity-conditions-preview/" hreflang="en" lang="en" dir="ltr">Regularity Conditions (English)</a>.</p>
+<h2>2. البرهان</h2>
+<p>لتكن <span dir="ltr" style="white-space:nowrap">f(x; θ)</span> كثافة العيّنة كلها. دالة الدرجة (<span dir="ltr" style="white-space:nowrap">score</span>) هي:</p>
 <div class="esa-math-ltr" dir="ltr">\[
-\mathbb{E}_{\theta}[U(\theta)]=0,\qquad I(\theta)=\mathbb{E}_{\theta}[U(\theta)^2].
+U(\theta) = \frac{\partial}{\partial\theta}\log f(x;\theta).
 \]</div>
-<p>عند تحقق الشروط الإضافية الملائمة، تتساوى هذه الصيغة مع سالب متوسط المشتقة الثانية للوْغاريتم الإمكان. وتعبّر معلومات فيشر الأكبر عن قدرة العينة على التمييز بين قيم متقاربة من المعلمة في الإطار النموذجي المعتمد.</p>
-<h2>2. صيغة حد كرامر–راو الأدنى</h2>
-<p>إذا كان المقدّر <span dir="ltr">T</span> غير متحيّز للمعلمة <span dir="ltr">θ</span> في جوار القيمة قيد الدراسة، وكانت معلومات فيشر موجبة ومنتهية، وتحققت شروط الانتظام اللازمة، فإن:</p>
+<p><strong>الخطوة 1: متوسط الدرجة صفر.</strong> تكامل الكثافة يساوي 1 لكل <span dir="ltr" style="white-space:nowrap">θ</span>، إذن تكامل مشتقتها يساوي 0:</p>
 <div class="esa-math-ltr" dir="ltr">\[
-\operatorname{Var}_{\theta}(T)\ \geq\ \frac{1}{I(\theta)}.
+E_\theta[U] = \int \frac{\partial f}{\partial\theta}\,dx = \frac{\partial}{\partial\theta} 1 = 0.
 \]</div>
-<p>بعبارة أخرى، لا يمكن لمقدّر منتظم وغير متحيّز لهذه المعلمة أن يملك تبايناً أقل من مقلوب معلومات فيشر. **هذا ليس حكماً عاماً على المقدّرات المتحيّزة**؛ فقد يقل التباين عند السماح بالتحيّز، لكن عندها يجب فحص متوسط مربعات الخطأ، لا التباين وحده.</p>
-<p>إذا كان المقدّر غير متحيّز لدالة قابلة للاشتقاق من المعلمة <span dir="ltr">g(θ)</span>، فإن الصيغة العددية العامة للحد، وفق الشروط المناسبة، هي:</p>
+<p>ومن ثم <span dir="ltr" style="white-space:nowrap">Var(U) = E[U²] = I(θ)</span>.</p>
+<p><strong>الخطوة 2: التغاير مع الدرجة.</strong> ليكن <span dir="ltr" style="white-space:nowrap">m(θ) = E[T]</span>. وبما أن متوسط الدرجة صفر:</p>
 <div class="esa-math-ltr" dir="ltr">\[
-\operatorname{Var}_{\theta}(T)\ \geq\ \frac{[g'(\theta)]^2}{I(\theta)}.
+\operatorname{Cov}_\theta(T,U) = E_\theta[TU] = \int T\,\frac{\partial f}{\partial\theta}\,dx = m'(\theta).
 \]</div>
-<h2>3. فكرة البرهان: التغاير وليس التعامد</h2>
-<p>لتكن <span dir="ltr">m(θ)=Eθ[T]</span>. عند السماح بتبادل الاشتقاق والتكامل، تُعطي هوية الدرجة:</p>
+<p>هذه هي متطابقة الدرجة في النماذج المنتظمة. إذا كان المقدِّر غير متحيز للمعلمة فإن <span dir="ltr" style="white-space:nowrap">m(θ) = θ</span>، فيكون التغاير 1 وليس صفرًا.</p>
+<p><strong>الخطوة 3: متباينة كوشي–شفارتس.</strong></p>
 <div class="esa-math-ltr" dir="ltr">\[
-\operatorname{Cov}_{\theta}(T,U(\theta))=m'(\theta).
+[m'(\theta)]^2 \le \operatorname{Var}_\theta(T)\,I(\theta).
 \]</div>
-<p>في حالة عدم التحيّز للمعلمة <span dir="ltr">θ</span>، تكون <span dir="ltr">m(θ)=θ</span>، ولذلك:</p>
+<p>بوضع <span dir="ltr" style="white-space:nowrap">m′(θ) = 1</span> والقسمة على <span dir="ltr" style="white-space:nowrap">I(θ)</span> نحصل على الحد.</p>
+<p>تتحقق المساواة في كوشي–شفارتس عندما يكون <span dir="ltr" style="white-space:nowrap">T − θ</span> مضاعفًا للدرجة. يستخدم <a href="/mathematical-statistics/fisher-information-and-efficiency/efficiency-and-achieving-the-bound/" hreflang="en" lang="en" dir="ltr">Lesson 3 (English)</a> ذلك لبيان متى يتحقق الحد.</p>
+<h2>3. المقدِّرات المتحيزة ودوال <span dir="ltr" style="white-space:nowrap">θ</span></h2>
+<p>لم تستخدم الخطوات 1 إلى 3 عدم التحيز إلا في السطر الأخير. فلأي مقدِّر متوسطه <span dir="ltr" style="white-space:nowrap">m(θ)</span>:</p>
 <div class="esa-math-ltr" dir="ltr">\[
-\operatorname{Cov}_{\theta}(T,U(\theta))=1.
+\operatorname{Var}_\theta(T) \ge \frac{[m'(\theta)]^2}{I(\theta)}.
 \]</div>
-<p>إذن ليس خطأ التقدير متعامداً مع دالة الدرجة؛ <strong>التغاير يساوي واحداً</strong> في هذه الحالة المنتظمة. وتُعطي متباينة كوشي–شفارتس:</p>
+<p><strong>مقدِّر متحيز.</strong> نقلّص نسبة العيّنة: <span dir="ltr" style="white-space:nowrap">T = w p̂</span>. متوسطه <span dir="ltr" style="white-space:nowrap">wp</span>، إذن <span dir="ltr" style="white-space:nowrap">m′(p) = w</span> والحد هو <span dir="ltr" style="white-space:nowrap">w² p(1 − p)/n</span>. عند <span dir="ltr" style="white-space:nowrap">w = 0.9</span> و<span dir="ltr" style="white-space:nowrap">p = 0.30</span> و<span dir="ltr" style="white-space:nowrap">n = 20</span>:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="مقارنة النسبة غير المتحيزة والنسبة المقلَّصة">
+<table style="display:table;min-width:0;white-space:normal">
+<caption><span dir="ltr" style="white-space:nowrap">p = 0.30, n = 20</span></caption>
+<thead><tr><th scope="col">المقدِّر</th><th scope="col">التباين</th><th scope="col">مربع التحيز</th><th scope="col">متوسط مربع الخطأ</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span dir="ltr" style="white-space:nowrap">p̂</span></th><td dir="ltr">0.010500</td><td dir="ltr">0</td><td dir="ltr">0.010500</td></tr>
+<tr><th scope="row"><span dir="ltr" style="white-space:nowrap">0.9 p̂</span></th><td dir="ltr">0.008505</td><td dir="ltr">0.000900</td><td dir="ltr">0.009405</td></tr>
+</tbody></table></div>
+<p>التباين <span dir="ltr" style="white-space:nowrap">0.008505</span> أقل من <span dir="ltr" style="white-space:nowrap">1/I = 0.0105</span>، ومتوسط مربع الخطأ أصغر أيضًا. لا يناقض هذا المبرهنة، لأن <span dir="ltr" style="white-space:nowrap">0.9 p̂</span> متحيز. وقد تنعكس المقارنة عند قيم أخرى للاحتمال <span dir="ltr" style="white-space:nowrap">p</span>.</p>
+<p><strong>دالة في المعلمة.</strong> لتقدير <span dir="ltr" style="white-space:nowrap">g(p) = p(1 − p)</span> دون تحيز نضع <span dir="ltr" style="white-space:nowrap">m(p) = g(p)</span> و<span dir="ltr" style="white-space:nowrap">g′(p) = 1 − 2p</span>. الحد هو:</p>
 <div class="esa-math-ltr" dir="ltr">\[
-\{\operatorname{Cov}_{\theta}(T,U)\}^{2}
-\leq \operatorname{Var}_{\theta}(T)\operatorname{Var}_{\theta}(U)
-=\operatorname{Var}_{\theta}(T)\,I(\theta).
+\frac{(1-2p)^2\,p(1-p)}{n} = 0.00168.
 \]</div>
-<p>بالتعويض عن التغاير بالقيمة واحد نحصل مباشرة على حد كرامر–راو. ويتطلب هذا الاستدلال اشتقاقاً صحيحاً، وتوقعات وتباينات موجودة، وانتظاماً مناسباً لدعم التبادل بين الاشتقاق والتوقع.</p>
-<h2>4. كيف نُفسِّر الحد؟</h2>
+<p>تباين المقدِّر غير المتحيز <span dir="ltr" style="white-space:nowrap">n p̂(1 − p̂)/(n − 1)</span> هنا <span dir="ltr" style="white-space:nowrap">0.00191</span>، فهو لا يحقق الحد. وعند <span dir="ltr" style="white-space:nowrap">p = 0.5</span> يساوي الحد 0 بينما التباين <span dir="ltr" style="white-space:nowrap">0.00033</span>. الحد صحيح هناك، لكنه لا يفيد شيئًا.</p>
+<h2>4. عدة معلمات</h2>
+<p>إذا كانت المعلمة متجهًا فالمعلومات مصفوفة عناصرها:</p>
+<div class="esa-math-ltr" dir="ltr">\[
+I_{jk}(\theta) = \operatorname{Cov}_\theta(U_j, U_k).
+\]</div>
+<p>إذا كانت هذه المصفوفة قابلة للعكس، وكان <span dir="ltr" style="white-space:nowrap">T</span> غير متحيز للمتجه <span dir="ltr" style="white-space:nowrap">θ</span>، فإن المصفوفة الآتية شبه موجبة التحديد:</p>
+<div class="esa-math-ltr" dir="ltr">\[
+\operatorname{Cov}_\theta(T) - I(\theta)^{-1}.
+\]</div>
+<p>وبوجه خاص، لا يقل تباين مقدِّر <span dir="ltr" style="white-space:nowrap">θ<sub>j</sub></span> عن العنصر القطري رقم <span dir="ltr" style="white-space:nowrap">j</span> في <em>معكوس</em> المصفوفة. ولا يقل هذا العنصر أبدًا عن 1 مقسومًا على <span dir="ltr" style="white-space:nowrap">I<sub>jj</sub></span>: فعدم معرفة المعلمات الأخرى لا يمكن إلا أن يُنقص الدقة أو يبقيها كما هي.</p>
+<p><strong>مثال.</strong> في النموذج <span dir="ltr" style="white-space:nowrap">y = β₀ + β₁x + ε</span> بأخطاء طبيعية، مع <span dir="ltr" style="white-space:nowrap">σ = 1</span> و<span dir="ltr" style="white-space:nowrap">x = 1, 2, 3, 4, 5</span>، مصفوفة المعلومات هي:</p>
+<div class="esa-math-ltr" dir="ltr">\[
+I = \begin{pmatrix} 5 & 15 \\ 15 & 55 \end{pmatrix}.
+\]</div>
+<ul class="bullets">
+<li>الحد الثابت معلوم: حد تباين الميل <span dir="ltr" style="white-space:nowrap">1/55 = 0.018</span>.</li>
+<li>الحد الثابت مجهول: الحد <span dir="ltr" style="white-space:nowrap">5/(5 × 55 − 15²) = 0.100</span>، وهو يساوي <span dir="ltr" style="white-space:nowrap">σ²/S<sub>xx</sub></span>، أي تباين ميل المربعات الصغرى.</li>
+</ul>
+<p>عدم معرفة الحد الثابت يجعل الحد هنا أكبر <span dir="ltr" style="white-space:nowrap">5.5</span> مرات.</p>
+<h2>5. مثال: نموذج برنولي</h2>
+<p>لعدد <span dir="ltr" style="white-space:nowrap">n</span> من مشاهدات برنولي المستقلة باحتمال <span dir="ltr" style="white-space:nowrap">p</span>، حيث <span dir="ltr" style="white-space:nowrap">0 &lt; p &lt; 1</span>:</p>
+<div class="esa-math-ltr" dir="ltr">\[
+I(p) = \frac{n}{p(1-p)}, \qquad \operatorname{Var}(\hat p) \ge \frac{p(1-p)}{n}.
+\]</div>
+<p>كُتب الحد هنا لأي مقدِّر <span dir="ltr" style="white-space:nowrap">p̂</span> غير متحيز للاحتمال <span dir="ltr" style="white-space:nowrap">p</span>. ونسبة العيّنة تحققه تمامًا.</p>
+<h2>6. متى لا ينطبق الحد؟</h2>
+<p>لتكن <span dir="ltr" style="white-space:nowrap">X₁, …, Xₙ</span> منتظمة التوزيع على <span dir="ltr" style="white-space:nowrap">(0, θ)</span>. تعتمد القيم الممكنة على <span dir="ltr" style="white-space:nowrap">θ</span>، فالشرط الأول غير متحقق. لوغاريتم الإمكان على القيم الممكنة هو <span dir="ltr" style="white-space:nowrap">−n log θ</span>، ومشتقته <span dir="ltr" style="white-space:nowrap">−n/θ</span>:</p>
+<ul class="bullets">
+<li>المشتقة ثابتة، فمتوسطها <span dir="ltr" style="white-space:nowrap">−n/θ</span> وليس 0. تنهار الخطوة 1 من البرهان.</li>
+<li>لو استُخدم <span dir="ltr" style="white-space:nowrap">E[U²] = n²/θ²</span> على أنه «معلومات» لأعطى الحد <span dir="ltr" style="white-space:nowrap">θ²/n²</span>.</li>
+</ul>
+<p>المقدِّر <span dir="ltr" style="white-space:nowrap">T = (n + 1) max(Xᵢ)/n</span> غير متحيز، وتباينه:</p>
+<div class="esa-math-ltr" dir="ltr">\[
+\operatorname{Var}(T) = \frac{\theta^2}{n(n+2)} < \frac{\theta^2}{n^2}.
+\]</div>
+<p>عند <span dir="ltr" style="white-space:nowrap">n = 10</span> و<span dir="ltr" style="white-space:nowrap">θ = 1</span> يكون التباين <span dir="ltr" style="white-space:nowrap">0.00833</span>، أي أقل من الحد الخاطئ <span dir="ltr" style="white-space:nowrap">0.01000</span>. لا خلل في المبرهنة، فشروطها غير متحققة. افحص دائمًا مجموعة القيم الممكنة قبل استخدام <span dir="ltr" style="white-space:nowrap">1/I(θ)</span>.</p>
+<h2>7. التفسير</h2>
 <div class="grid grid-2">
-<div class="card"><h3>حدّ للدقة</h3><p>تباين المقدّر غير المتحيّز لا يقل عن الحد، في ظل الافتراضات اللازمة.</p></div>
-<div class="card"><h3>يعتمد على النموذج</h3><p>تختلف معلومات فيشر باختلاف توزيع البيانات وبنيته الاحتمالية.</p></div>
-<div class="card"><h3>حجم العينة</h3><p>تُجمع معلومات المشاهدات المستقلة والمتماثلة التوزيع؛ لذلك يتقلص الحد عادةً مع زيادة حجم العينة.</p></div>
-<div class="card"><h3>الكفاءة</h3><p>يُسمى المقدّر غير المتحيّز كفؤاً من حيث هذا الحد عندما يحقق الحد الأدنى المسموح للتباين.</p></div>
+<div class="card"><h3>حدّ وليس وعدًا</h3><p style="margin:0;">قد يكون الحد أقل من أصغر تباين يمكن أن يبلغه أي مقدِّر غير متحيز.</p></div>
+<div class="card"><h3>يعتمد على النموذج</h3><p style="margin:0;">نموذج آخر للبيانات نفسها له معلومات أخرى وحد آخر.</p></div>
+<div class="card"><h3>أثر حجم العيّنة</h3><p style="margin:0;">في البيانات المستقلة المتماثلة التوزيع تساوي المعلومات <span dir="ltr" style="white-space:nowrap">n</span> مرة معلومات مشاهدة واحدة، فيتناقص الحد مثل <span dir="ltr" style="white-space:nowrap">1/n</span>.</p></div>
+<div class="card"><h3>التباين وليس متوسط مربع الخطأ</h3><p style="margin:0;">للمقدِّرات المتحيزة استخدم الصيغة العامة، وقارن متوسطات مربع الخطأ.</p></div>
 </div>
-<h2>5. مثال برنولي</h2>
-<p>لنفرض أن المشاهدات <span dir="ltr">X₁,…,Xₙ</span> مستقلة ومتماثلة التوزيع وتتبع توزيع برنولي بمعلمة احتمالية <span dir="ltr">p</span>، حيث <span dir="ltr">0&lt;p&lt;1</span>. في هذه الحالة:</p>
-<div class="esa-math-ltr" dir="ltr">\[
-X_i\sim\operatorname{Bernoulli}(p),\qquad
-I_n(p)=\frac{n}{p(1-p)},\qquad
-\operatorname{CRLB}=\frac{p(1-p)}{n}.
-\]</div>
-<p>متوسط العينة <span dir="ltr">X̄</span> مقدّر غير متحيّز لاحتمال النجاح، وله التباين:</p>
-<div class="esa-math-ltr" dir="ltr">\[
-\mathbb E[\bar X]=p,\qquad
-\operatorname{Var}(\bar X)=\frac{p(1-p)}{n}.
-\]</div>
-<p>وبذلك يحقق متوسط العينة الحد تماماً في هذا النموذج. أما المقدّر <span dir="ltr">X₁</span> الذي يعتمد على المشاهدة الأولى فقط، فهو أيضاً غير متحيّز، لكن تباينه أكبر عندما يزيد حجم العينة على مشاهدة واحدة:</p>
-<div class="esa-math-ltr" dir="ltr">\[
-\mathbb E[X_1]=p,\qquad
-\operatorname{Var}(X_1)=p(1-p).
-\]</div>
-<h2>6. مختبر تفاعلي: معلومات فيشر وحد كرامر–راو</h2>
+<h2>8. مختبر تفاعلي: حد كرامر–راو في نموذج برنولي</h2>
 <section class="concept-box" id="esa-crlb-lab" aria-labelledby="esa-crlb-title" style="max-width:100%;min-width:0;overflow-x:clip;overflow-wrap:anywhere">
 <h3 id="esa-crlb-title">استكشاف دقّة التقدير في نموذج برنولي</h3>
 <p>غيّر احتمال النجاح وحجم العينة. تُحسب المعلومات والحد والتباينان مباشرة وفق الصيغ الدقيقة، دون محاكاة عشوائية، حتى تكون المقارنة قابلة للتكرار.</p>
@@ -113,16 +151,11 @@ I_n(p)=\frac{n}{p(1-p)},\qquad
 <p>عند <span dir="ltr">p=0.30</span> و<span dir="ltr">n=20</span> تكون معلومات فيشر نحو <span dir="ltr">95.238095</span>، وحد التباين <span dir="ltr">0.010500</span>، وتباين المشاهدة الأولى <span dir="ltr">0.210000</span>، وكفاءتها <span dir="ltr">5%</span>. وعند <span dir="ltr">n=1</span> يتطابق المقدّران ويحقق كلاهما الحد.</p>
 <p><strong>تنبيه:</strong> تُستبعد القيمتان <span dir="ltr">p=0</span> و<span dir="ltr">p=1</span> من تطبيق صيغة حد كرامر–راو المنتظمة. جميع النتائج هنا مشروطة بفرض استقلال المشاهدات وتماثل توزيعها. تُعرض نسب الكفاءة للمقدّرات غير المتحيّزة فقط.</p>
 </section>
-<h2>7. حدود النظرية</h2>
-<p>يتطلب الحد المألوف شروط انتظام تضمن صحة هوية الدرجة ووجود معلومات فيشر موجبة ومنتهية. لا تطبّق الصيغة ذاتها دون تحقق عند وجود حدود للمعلمة، أو دعم يعتمد على المعلمة، أو تقدير متحيّز، أو عندما لا تُستوفى شروط تبادل الاشتقاق مع التكامل. الحد خاص بتباين المقدّر غير المتحيّز ولا يساوي بالضرورة أقل متوسط مربعات خطأ بين جميع المقدّرات الممكنة.</p>
-<h2>8. ماذا نتعلّم بعد ذلك؟</h2>
-<p>يمكن استكمال المفاهيم عبر <a href="/mathematical-statistics/fisher-information-and-efficiency/efficiency-and-achieving-the-bound/" lang="en" dir="ltr">Efficiency and Achieving the Bound (English)</a>. للمزيد من الأسس النظرية، يُنصح بمراجعة مفهوم الإمكان ودالة الدرجة وشروط الانتظام.</p>
 <div class="summary-box"><h2>الخلاصة</h2><ul class="bullets">
-<li>حد كرامر–راو الأدنى يربط تباين المقدّر المنتظم غير المتحيّز بمعلومات فيشر.</li>
-<li>هوية الدرجة تعطي تغايراً مقداره واحد بين المقدّر غير المتحيّز للمعلمة والدرجة، وليس تعامداً.</li>
-<li>في نموذج برنولي المستقل يساوي الحد <span dir="ltr">p(1−p)/n</span> ويحققه متوسط العينة تماماً.</li>
-<li>قد يكون مقدّران غير متحيّزين لكن بكفاءتين مختلفتين نتيجة استعمال معلومات مختلفة من العينة.</li>
-<li>تنطبق النتائج ضمن شروطها، ولا تبرّر تطبيق الحد نفسه على مقدّرات متحيّزة دون تعديل.</li>
+<li>صياغة حد كرامر–راو مع شروطه.</li>
+<li>برهانه بالدرجة ومتباينة كوشي–شفارتس.</li>
+<li>استخدام صيغتي المقدِّرات المتحيزة وعدة معلمات.</li>
+<li>التعرف على نموذج لا ينطبق عليه الحد.</li>
 </ul></div>
 <div class="lesson-nav"><a class="btn btn-outline" href="/ar/">الصفحة العربية الرئيسية</a><a class="btn" href="/mathematical-statistics/fisher-information-and-efficiency/cramer-rao-lower-bound/" lang="en" dir="ltr">English version</a></div>
 </div></section>

@@ -1,28 +1,13 @@
 ---
 layout: default
 title: "2. Cramér–Rao Lower Bound"
-description: "Derive and interpret the Cramér–Rao lower bound for unbiased estimators."
+description: "Cramér–Rao lower bound: conditions, full proof, biased estimators, several parameters, worked examples and a case where the bound fails."
 permalink: /mathematical-statistics/fisher-information-and-efficiency/cramer-rao-lower-bound/
 sidebar: false
 math: true
 learning_resource: true
 translation_pair: cramer-rao-lower-bound
 ---
-
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#eef5ff; border:2px solid #3f51b5; padding:2rem; border-radius:12px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.8rem; letter-spacing:0.5px;">
-        🚧 Lesson Under Construction
-      </h2>
-      <p style="margin:0; font-size:1.05rem; color:#283593; line-height:1.6;">
-        Version 0 derives the scalar Cramér–Rao lower bound (CRLB).
-        Later versions will include the multivariate matrix form.
-      </p>
-    </div>
-  </div>
-</section>
 
 <!-- ✅ Update continue-reading keys -->
 <script>
@@ -68,8 +53,8 @@ translation_pair: cramer-rao-lower-bound
       <p><a href="/ar/mathematical-statistics/fisher-information-and-efficiency/cramer-rao-lower-bound/" lang="ar" dir="rtl">اقرأ الدرس بالعربية — حد كرامر–راو الأدنى</a></p>
 
       <p class="lead">
-        The Cramér–Rao lower bound gives a fundamental lower limit
-        on the variance of unbiased estimators.
+        In a regular model, the Cramér–Rao lower bound limits how small
+        the variance of an unbiased estimator can be.
       </p>
 
       <div class="hero-actions">
@@ -78,7 +63,7 @@ translation_pair: cramer-rao-lower-bound
       </div>
 
       <p class="muted-mini">
-        No unbiased estimator can beat this bound.
+        The bound needs regularity conditions. Without them it can fail.
       </p>
     </div>
   </div>
@@ -88,130 +73,222 @@ translation_pair: cramer-rao-lower-bound
   <div class="section-head">
     <h2>Learning objective</h2>
     <p>
-      Derive the Cramér–Rao lower bound and understand its interpretation
-      as a theoretical precision limit.
+      State the bound with its conditions, prove it, extend it to biased estimators and to several parameters,
+      and recognize a model where it does not apply.
     </p>
   </div>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>1) Statement of the bound</h2>
+    <h2>1) Statement and conditions</h2>
   </div>
 
-  <div class="card">
-    If \(\hat{\theta}\) is an unbiased estimator of \(\theta\),
-    then
+<div class="card">
+    Let \(T\) be an unbiased estimator of \(\theta\) with finite variance, and let \(I(\theta)\) be the Fisher information in the whole sample. Then
     \[
-    \text{Var}(\hat{\theta})
-    \ge
-    \frac{1}{I(\theta)}.
+    \operatorname{Var}_\theta(T) \ge \frac{1}{I(\theta)}.
     \]
   </div>
 
-  <p class="muted-mini">
-    \(I(\theta)\) is the Fisher information.
+  <p>The bound holds under these conditions:</p>
+  <ul class="bullets">
+    <li>The set of possible data values does not depend on θ.</li>
+    <li>The log-likelihood is differentiable in θ, and θ is an interior point of the parameter space.</li>
+    <li>The information I(θ) is positive and finite.</li>
+    <li>The derivative in θ may be taken inside the integral, both for the density f and for T times f.</li>
+    <li>T is unbiased for every θ in a neighborhood, not only at one value.</li>
+  </ul>
+  <p class="muted-mini">Conditions of this kind are discussed in <a href="/mathematical-statistics/likelihood-and-log-likelihood/regularity-conditions-preview/">Regularity Conditions</a>.</p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>2) Proof</h2>
+  </div>
+
+<p>Write \(f(x;\theta)\) for the density of the whole sample. The score is</p>
+  <div class="card">
+    \[
+    U(\theta) = \frac{\partial}{\partial\theta}\log f(x;\theta).
+    \]
+  </div>
+  <p><strong>Step 1: the score has mean zero.</strong> The density integrates to 1 for every θ, so its derivative integrates to 0:</p>
+  <div class="card">
+    \[
+    E_\theta[U] = \int \frac{\partial f}{\partial\theta}\,dx = \frac{\partial}{\partial\theta} 1 = 0.
+    \]
+    Therefore \(\operatorname{Var}_\theta(U) = E_\theta[U^2] = I(\theta)\).
+  </div>
+  <p><strong>Step 2: the covariance with the score.</strong> Let \(m(\theta)=E_\theta[T]\). Because the score has mean zero,</p>
+  <div class="card">
+    \[
+    \operatorname{Cov}_\theta(T,U) = E_\theta[TU] = \int T\,\frac{\partial f}{\partial\theta}\,dx = m'(\theta).
+    \]
+  </div>
+  <p>This is the regular score identity. For an estimator unbiased for θ, m(θ) = θ, so the covariance is 1, not zero.</p>
+  <p><strong>Step 3: the Cauchy–Schwarz inequality.</strong></p>
+  <div class="card">
+    \[
+    [m'(\theta)]^2 \le \operatorname{Var}_\theta(T)\,I(\theta).
+    \]
+    With \(m'(\theta)=1\), dividing by \(I(\theta)\) gives the bound.
+  </div>
+  <p>
+    Equality in Cauchy–Schwarz requires T − θ to be a multiple of the score.
+    <a href="/mathematical-statistics/fisher-information-and-efficiency/efficiency-and-achieving-the-bound/">Lesson 3</a> uses this to show when the bound is attained.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>2) Idea of the proof</h2>
+    <h2>3) Biased estimators and functions of θ</h2>
   </div>
 
+<p>Steps 1 to 3 never used unbiasedness until the last line. For any estimator with mean m(θ),</p>
   <div class="card">
-    Start from the score:
     \[
-    U(\theta)
-    =
-    \frac{\partial}{\partial \theta}\ell(\theta).
+    \operatorname{Var}_\theta(T) \ge \frac{[m'(\theta)]^2}{I(\theta)}.
     \]
   </div>
-
+  <p>
+    <strong>A biased estimator.</strong> Shrink the sample proportion: T = w p̂. Its mean is wp, so m′(p) = w and the bound is w² p(1 − p)/n.
+    With w = 0.9, p = 0.30 and n = 20:
+  </p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Unbiased and shrunken proportion compared">
+    <table style="display:table;min-width:0;white-space:normal">
+      <caption>p = 0.30, n = 20</caption>
+      <thead><tr><th scope="col">Estimator</th><th scope="col">Variance</th><th scope="col">Bias²</th><th scope="col">MSE</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">p̂</th><td>0.010500</td><td>0</td><td>0.010500</td></tr>
+      <tr><th scope="row">0.9 p̂</th><td>0.008505</td><td>0.000900</td><td>0.009405</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    The variance 0.008505 is below 1/I = 0.0105, and the MSE is smaller too. This does not contradict the theorem, because 0.9 p̂ is biased.
+    At other values of p the comparison can reverse.
+  </p>
+  <p>
+    <strong>A function of the parameter.</strong> To estimate g(p) = p(1 − p) without bias, use m(p) = g(p) and g′(p) = 1 − 2p. The bound is
+  </p>
   <div class="card">
-    Under regularity conditions:
     \[
-    \mathbb{E}[U(\theta)] = 0.
+    \frac{(1-2p)^2\,p(1-p)}{n} = 0.00168.
     \]
   </div>
-
-  <div class="card">
-    Use covariance and Cauchy–Schwarz inequality
-    to derive the variance bound.
-  </div>
-
-  <p class="muted-mini">
-    For a statistic \(T\) with mean \(m(\theta)=\mathbb E_\theta[T]\), the regular score identity gives
-    \(\operatorname{Cov}_\theta(T,U)=m'(\theta)\). For an estimator unbiased for \(\theta\) throughout a neighborhood,
-    \(m'(\theta)=1\), not zero. Cauchy–Schwarz then implies
-    \(\operatorname{Var}_\theta(T)\ge 1/I(\theta)\).
+  <p>
+    The unbiased estimator n p̂(1 − p̂)/(n − 1) has variance 0.00191 here, so it does not attain the bound. At p = 0.5 the bound is 0,
+    while the variance is 0.00033. The bound is true there but says nothing.
   </p>
 </section>
 
 <section class="section">
   <div class="section-head">
-    <h2>3) Interpretation</h2>
+    <h2>4) Several parameters</h2>
   </div>
 
-  <div class="grid grid-2">
+<p>For a parameter vector, the information is a matrix with entries</p>
+  <div class="card">
+    \[
+    I_{jk}(\theta) = \operatorname{Cov}_\theta(U_j, U_k).
+    \]
+  </div>
+  <p>If this matrix is invertible and T is unbiased for the vector θ, then</p>
+  <div class="card">
+    \[
+    \operatorname{Cov}_\theta(T) - I(\theta)^{-1} \ \text{is positive semidefinite.}
+    \]
+  </div>
+  <p>
+    In particular, the variance of the estimator of θ<sub>j</sub> is at least the j-th diagonal entry of the <em>inverse</em> matrix.
+    That entry is never smaller than 1 divided by I<sub>jj</sub>: not knowing the other parameters can only cost precision.
+  </p>
+  <p><strong>Example.</strong> In the model y = β₀ + β₁x + ε with normal errors, σ = 1 and x = 1, 2, 3, 4, 5, the information matrix is</p>
+  <div class="card">
+    \[
+    I = \begin{pmatrix} 5 & 15 \\ 15 & 55 \end{pmatrix}.
+    \]
+  </div>
+  <ul class="bullets">
+    <li>Intercept known: the bound for the slope is 1/55 = 0.018.</li>
+    <li>Intercept unknown: the bound is 5/(5 × 55 − 15²) = 0.100, which equals σ²/S<sub>xx</sub>, the variance of the least-squares slope.</li>
+  </ul>
+  <p>Here the unknown intercept makes the bound 5.5 times larger.</p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>5) Example: Bernoulli model</h2>
+  </div>
+
+<p>For n independent Bernoulli(p) observations with 0 &lt; p &lt; 1,</p>
+  <div class="card">
+    \[
+    I(p) = \frac{n}{p(1-p)}, \qquad \operatorname{Var}(\hat p) \ge \frac{p(1-p)}{n}.
+    \]
+  </div>
+  <p>The bound is written for \(\hat p\), any unbiased estimator of p. The sample proportion attains it exactly.</p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>6) When the bound does not apply</h2>
+  </div>
+
+<p>Let X₁, …, Xₙ be uniform on (0, θ). The possible values depend on θ, so the first condition fails. On the possible values the log-likelihood is −n log θ, and its derivative is −n/θ:</p>
+  <ul class="bullets">
+    <li>The derivative is a constant, so its mean is −n/θ and not 0. Step 1 of the proof breaks down.</li>
+    <li>Using E[U²] = n²/θ² as “information” would give the bound θ²/n².</li>
+  </ul>
+  <p>The estimator T = (n + 1) max(Xᵢ)/n is unbiased, and its variance is</p>
+  <div class="card">
+    \[
+    \operatorname{Var}(T) = \frac{\theta^2}{n(n+2)} < \frac{\theta^2}{n^2}.
+    \]
+  </div>
+  <p>
+    For n = 10 and θ = 1 the variance is 0.00833, below the false bound 0.01000. Nothing is wrong with the theorem: its conditions do not hold.
+    Always check the support before you use 1/I(θ).
+  </p>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>7) Interpretation</h2>
+  </div>
+
+<div class="grid grid-2">
 
     <div class="card">
-      <h3>Precision limit</h3>
+      <h3>A limit, not a promise</h3>
       <p style="margin:0;">
-        Variance cannot be smaller than \(1/I(\theta)\).
+        The bound may be below the smallest variance that any unbiased estimator can reach.
       </p>
     </div>
 
     <div class="card">
       <h3>Model-dependent</h3>
       <p style="margin:0;">
-        The bound depends on the statistical model.
+        A different model for the same data has a different information and a different bound.
       </p>
     </div>
 
     <div class="card">
       <h3>Sample size effect</h3>
       <p style="margin:0;">
-        For IID data, bound shrinks as \(n\) increases.
+        For IID data the information is n times that of one observation, so the bound shrinks like 1/n.
       </p>
     </div>
 
     <div class="card">
-      <h3>Unbiasedness requirement</h3>
+      <h3>Variance, not MSE</h3>
       <p style="margin:0;">
-        The bound applies to unbiased estimators.
+        For biased estimators use the general form, and compare mean squared errors.
       </p>
     </div>
 
   </div>
-</section>
-
-<section class="section">
-  <div class="section-head">
-    <h2>4) Example: Bernoulli model</h2>
-  </div>
-
-  <div class="card">
-    For \(X_i \sim \text{Bernoulli}(p)\):
-    \[
-    I(p)
-    =
-    \frac{n}{p(1-p)}.
-    \]
-  </div>
-
-  <div class="card">
-    Therefore,
-    \[
-    \text{Var}(\hat{p})
-    \ge
-    \frac{p(1-p)}{n}.
-    \]
-  </div>
-
-  <p class="muted-mini">
-    The sample proportion achieves this bound.
-  </p>
 </section>
 
 <section class="section" aria-labelledby="esa-crlb-title">
@@ -271,10 +348,10 @@ translation_pair: cramer-rao-lower-bound
     <div class="callout-copy">
       <h2>Outcome of this lesson</h2>
       <ul class="bullets">
-        <li>State the Cramér–Rao bound</li>
-        <li>Understand its proof idea</li>
-        <li>Interpret it as a precision limit</li>
-        <li>Prepare for efficiency concept</li>
+        <li>State the Cramér–Rao bound with its conditions</li>
+        <li>Prove it with the score and the Cauchy–Schwarz inequality</li>
+        <li>Use the forms for biased estimators and for several parameters</li>
+        <li>Recognize a model where the bound does not apply</li>
       </ul>
     </div>
   </div>

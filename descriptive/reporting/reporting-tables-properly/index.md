@@ -4,6 +4,8 @@ title: Reporting Tables Properly
 description: Learn how to design, format, interpret, and present statistical tables clearly and professionally.
 permalink: /descriptive/reporting/reporting-tables-properly/
 sidebar: false
+learning_resource: true
+translation_pair: rep-reporting-tables-properly
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Reporting Tables Properly</h1>
+    <p><a href="/ar/descriptive/reporting/reporting-tables-properly/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Tables are among the most important tools in statistical communication.
@@ -451,7 +454,7 @@ sidebar: false
 
       <p>
         Accompanying text:
-        "Average performance was relatively high."
+        "The mean score was 82.4 points, 7 points above last year."
       </p>
 
     </div>
