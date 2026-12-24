@@ -986,6 +986,30 @@
 - id: regularity-conditions-preview
   en: /mathematical-statistics/likelihood-and-log-likelihood/regularity-conditions-preview/
   ar: /ar/mathematical-statistics/likelihood-and-log-likelihood/regularity-conditions-preview/
+- id: maximum-likelihood-estimation-hub
+  en: /mathematical-statistics/maximum-likelihood-estimation/
+  ar: /ar/mathematical-statistics/maximum-likelihood-estimation/
+- id: definition-of-mle
+  en: /mathematical-statistics/maximum-likelihood-estimation/definition-of-mle/
+  ar: /ar/mathematical-statistics/maximum-likelihood-estimation/definition-of-mle/
+- id: finding-mle-by-optimization
+  en: /mathematical-statistics/maximum-likelihood-estimation/finding-mle-by-optimization/
+  ar: /ar/mathematical-statistics/maximum-likelihood-estimation/finding-mle-by-optimization/
+- id: invariance-property-of-mle
+  en: /mathematical-statistics/maximum-likelihood-estimation/invariance-property-of-mle/
+  ar: /ar/mathematical-statistics/maximum-likelihood-estimation/invariance-property-of-mle/
+- id: existence-and-uniqueness
+  en: /mathematical-statistics/maximum-likelihood-estimation/existence-and-uniqueness/
+  ar: /ar/mathematical-statistics/maximum-likelihood-estimation/existence-and-uniqueness/
+- id: mle-examples-bernoulli-poisson-normal
+  en: /mathematical-statistics/maximum-likelihood-estimation/mle-examples-bernoulli-poisson-normal/
+  ar: /ar/mathematical-statistics/maximum-likelihood-estimation/mle-examples-bernoulli-poisson-normal/
+- id: software-import-to-description
+  en: /software/import-to-description/
+  ar: /ar/software/import-to-description/
+- id: glossary
+  en: /glossary/
+  ar: /ar/glossary/
 - id: probability-section
   en: /probability/
   ar: /ar/probability/

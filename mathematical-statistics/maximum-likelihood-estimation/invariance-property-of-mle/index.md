@@ -4,6 +4,8 @@ title: "3. Invariance Property of MLE"
 description: "Understand the invariance property of maximum likelihood estimators under transformations."
 permalink: /mathematical-statistics/maximum-likelihood-estimation/invariance-property-of-mle/
 sidebar: false
+learning_resource: true
+translation_pair: invariance-property-of-mle
 ---
 
 <!-- ✅ Update continue-reading keys -->
@@ -47,6 +49,7 @@ sidebar: false
       </div>
 
       <h1>3. Invariance Property of MLE</h1>
+      <p><a href="/ar/mathematical-statistics/maximum-likelihood-estimation/invariance-property-of-mle/" lang="ar" dir="rtl">اقرأ بالعربية: خاصية الثبات لتقدير الإمكان الأعظم</a></p>
 
       <p class="lead">
         If \(\hat{\theta}\) is the MLE of \(\theta\),

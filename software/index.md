@@ -103,7 +103,8 @@ sidebar: false
         <li>Statistical modeling</li>
       </ul>
 
-      <span class="pill">Coming soon</span>
+      <p><a class="btn btn-outline" href="/software/import-to-description/">Guide 1: from a CSV file to a description</a></p>
+      <span class="pill">1 guide available · more planned</span>
     </div>
 
     <!-- PYTHON -->
@@ -121,7 +122,8 @@ sidebar: false
         <li>Modeling (statsmodels / sklearn)</li>
       </ul>
 
-      <span class="pill">Coming soon</span>
+      <p><a class="btn btn-outline" href="/software/import-to-description/">Guide 1: from a CSV file to a description</a></p>
+      <span class="pill">1 guide available · more planned</span>
     </div>
 
     <!-- EXCEL -->

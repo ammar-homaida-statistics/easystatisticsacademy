@@ -13,11 +13,15 @@ sidebar: false
   const KEY =
     "esa_continue_applied_statistics_study_design_lesson_v0";
 
-  localStorage.setItem(KEY, JSON.stringify({
-    url: "/applied-statistics/study-design/common-designs/",
-    label: "Common Study Designs",
-    ts: Date.now()
-  }));
+  try {
+    localStorage.setItem(KEY, JSON.stringify({
+      url: "/applied-statistics/study-design/common-designs/",
+      label: "Common Study Designs",
+      ts: Date.now()
+    }));
+  } catch (_) {
+    // Saving progress is optional; the lesson works without storage.
+  }
 
 })();
 </script>
@@ -118,7 +122,7 @@ sidebar: false
     <h2>Cross-Sectional Studies</h2>
 
     <p>
-      A cross-sectional study collects data at a single point in time.
+      A cross-sectional study observes each unit once, at one point in time or within a short period.
     </p>
 
     <p>
@@ -158,7 +162,7 @@ sidebar: false
     </ul>
 
     <p>
-      However, they provide limited information about changes over time.
+      However, exposure and outcome are measured together, so the data often cannot show which came first.
     </p>
 
     <h2>Longitudinal Studies</h2>
@@ -202,11 +206,11 @@ sidebar: false
     <h2>Cohort Studies</h2>
 
     <p>
-      A cohort study follows a group of individuals who share a common characteristic.
+      A cohort study starts with people who do not yet have the outcome and records their exposures.
     </p>
 
     <p>
-      Researchers track outcomes over time and compare different exposures or experiences.
+      It then compares how often the outcome occurs in people with different exposures. A cohort study is therefore one kind of longitudinal study.
     </p>
 
     <p>
@@ -288,7 +292,27 @@ sidebar: false
     </ul>
 
     <p>
-      However, they can be vulnerable to recall and selection biases.
+      However, they can be vulnerable to recall and selection biases, and they do not show how common the outcome is.
+    </p>
+
+    <h2>What a Case-Control Study Can Estimate</h2>
+
+    <p>
+      The researcher decides how many cases and controls to include. The share of cases among exposed people is therefore a product of the design. The <a href="/modeling/extensions/odds/">odds ratio</a> does not depend on this choice.
+    </p>
+
+    <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="The same exposure pattern with 100 and with 400 controls">
+      <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+        <thead><tr><th scope="col">Controls</th><th scope="col">Exposed cases</th><th scope="col">Exposed controls</th><th scope="col">Cases among exposed</th><th scope="col">Odds ratio</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">100</th><td>40 of 100</td><td>20 of 100</td><td>67%</td><td>2.67</td></tr>
+          <tr><th scope="row">400</th><td>40 of 100</td><td>80 of 400</td><td>33%</td><td>2.67</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      For this reason case-control studies report odds ratios and not risks. When the outcome is rare in the population, the odds ratio is close to the risk ratio.
     </p>
 
     <h2>Randomized Controlled Trials</h2>
@@ -313,7 +337,7 @@ sidebar: false
     </div>
 
     <p>
-      Randomization helps balance confounding variables between groups.
+      Randomization balances measured and unmeasured characteristics on average. Differences that remain in one trial are due to chance.
     </p>
 
     <h2>Why RCTs Are Powerful</h2>
@@ -323,11 +347,11 @@ sidebar: false
     </p>
 
     <p>
-      Because researchers control treatment assignment, alternative explanations become less likely.
+      The reason is the random assignment, not control alone. A study in which the researcher or the patient chooses the treatment can be confounded.
     </p>
 
     <p>
-      For this reason, RCTs are often considered the gold standard for evaluating interventions.
+      RCTs are often called the gold standard for evaluating interventions. A trial with much dropout, poor adherence or biased outcome measurement can still mislead.
     </p>
 
     <h2>Quasi-Experimental Designs</h2>
@@ -341,11 +365,11 @@ sidebar: false
     </p>
 
     <p>
-      These studies resemble experiments but lack full randomization.
+      These studies evaluate an intervention without random assignment. Examples are interrupted time series, difference-in-differences and regression discontinuity designs.
     </p>
 
     <p>
-      Although useful, they generally provide weaker causal evidence than randomized trials.
+      Their causal conclusions rest on extra assumptions, which should be stated and checked as far as possible.
     </p>
 
     <h2>A Comparison of Common Designs</h2>
@@ -504,13 +528,13 @@ sidebar: false
 
         <li>Longitudinal studies track change over time</li>
 
-        <li>Cohort studies follow groups with shared characteristics</li>
+        <li>Cohort studies start before the outcome and compare exposures</li>
 
         <li>Case-control studies begin with outcomes and examine prior exposures</li>
 
         <li>Randomized controlled trials provide strong causal evidence</li>
 
-        <li>Quasi-experimental designs lack full randomization</li>
+        <li>Quasi-experimental designs evaluate interventions without random assignment</li>
 
         <li>Study design influences the strength and interpretation of evidence</li>
 

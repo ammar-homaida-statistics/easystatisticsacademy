@@ -92,9 +92,9 @@ class Wiring(unittest.TestCase):
         self.assertEqual([int(k) for k in re.findall(r'id="esa-fit-y(\d+)" checked',t)],[4,6,8,9,10])
     def test_ci_jobs(self):
         y=(ROOT/".github/workflows/jekyll-check.yml").read_text(encoding="utf-8");gate=y[y.index("\n  build:\n"):]
-        self.assertIn("    name: Validate YAML and build GitHub Pages\n    if: ${{ always() }}\n    needs: [checks, site, browser-1, browser-2, search]\n",gate)
-        jobs=re.findall(r"(?m)^  ([a-z0-9-]+):\n    name:",y);self.assertEqual(jobs,["checks","site","browser-1","browser-2","search","build"])
-        self.assertIn('test "$RESULTS" = "%s"'%" ".join(["success"]*5),gate);self.assertNotIn("continue-on-error",y)
+        self.assertIn("    name: Validate YAML and build GitHub Pages\n    if: ${{ always() }}\n    needs: [checks, site, browser-1, browser-2, browser-3, search]\n",gate)
+        jobs=re.findall(r"(?m)^  ([a-z0-9-]+):\n    name:",y);self.assertEqual(jobs,["checks","site","browser-1","browser-2","browser-3","search","build"])
+        self.assertIn('test "$RESULTS" = "%s"'%" ".join(["success"]*6),gate);self.assertNotIn("continue-on-error",y)
         for p in (ROOT/".github/scripts").glob("test_batch*_*.py"):
             if re.fullmatch(r"test_batch\d+_(math|browser)\.py",p.name):self.assertEqual(y.count(p.name),1,p.name)
 

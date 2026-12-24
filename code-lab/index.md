@@ -99,7 +99,7 @@ paths_styles: true
     </div>
     <div class="card card-muted">
       <h3>Want a step-by-step guide?</h3>
-      <p>The Software section explains each tool in detail, like a book: SPSS, R, Python and Excel workflows from start to finish. Code Lab is the practice room: short exercises you solve yourself.</p>
+      <p>The Software section is being built step by step. Its first guide goes from a CSV file to a description in R and Python. Code Lab is the practice room: short exercises you solve yourself.</p>
       <a class="card-foot" href="/software/">Go to Software →</a>
     </div>
     <div class="card card-muted">

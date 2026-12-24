@@ -4,6 +4,8 @@ title: "2. Finding the MLE by Optimization"
 description: "Find the MLE by solving the likelihood equation, check second derivatives and boundaries, handle the uniform model, and follow Newton's method step by step."
 permalink: /mathematical-statistics/maximum-likelihood-estimation/finding-mle-by-optimization/
 sidebar: false
+learning_resource: true
+translation_pair: finding-mle-by-optimization
 ---
 
 <!-- ✅ Update continue-reading keys -->
@@ -47,6 +49,7 @@ sidebar: false
       </div>
 
       <h1>2. Finding the MLE by Optimization</h1>
+      <p><a href="/ar/mathematical-statistics/maximum-likelihood-estimation/finding-mle-by-optimization/" lang="ar" dir="rtl">اقرأ بالعربية: إيجاد تقدير الإمكان الأعظم بالتعظيم</a></p>
 
       <p class="lead">
         For many models the MLE solves the equation “score = 0”. This works for interior maxima, and every solution must be checked.

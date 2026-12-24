@@ -4,6 +4,8 @@ title: "5. MLE Examples: Bernoulli, Poisson, Normal"
 description: "Maximum likelihood estimators in the Bernoulli, Poisson, normal and exponential models, with derivations, numbers, bias and samples that have no MLE."
 permalink: /mathematical-statistics/maximum-likelihood-estimation/mle-examples-bernoulli-poisson-normal/
 sidebar: false
+learning_resource: true
+translation_pair: mle-examples-bernoulli-poisson-normal
 ---
 
 <!-- ✅ Update continue-reading keys -->
@@ -47,6 +49,7 @@ sidebar: false
       </div>
 
       <h1>5. MLE Examples: Bernoulli, Poisson, Normal</h1>
+      <p><a href="/ar/mathematical-statistics/maximum-likelihood-estimation/mle-examples-bernoulli-poisson-normal/" lang="ar" dir="rtl">اقرأ بالعربية: أمثلة على تقدير الإمكان الأعظم</a></p>
 
       <p class="lead">
         We derive the MLE in the Bernoulli, Poisson, normal and exponential models and look at the samples for which it does not exist.

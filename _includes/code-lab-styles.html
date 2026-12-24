@@ -107,7 +107,7 @@
 .clab-stars { color: #b7791f; letter-spacing: .1em; }
 
 /* ---------- RTL (Arabic pages) ---------- */
-html[dir="rtl"] .clab-copy { right: auto; left: 6px; }
+/* Code is left-to-right on Arabic pages too, so the copy button stays on the right, clear of the first letters. */
 html[dir="rtl"] .clab-box { border-left: 1px solid var(--clab-border); border-right: 5px solid var(--clab-teal); }
 html[dir="rtl"] .clab pre, html[dir="rtl"] .clab code { direction: ltr; text-align: left; }
 

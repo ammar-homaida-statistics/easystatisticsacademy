@@ -4,6 +4,8 @@ title: Maximum Likelihood Estimation
 description: "Maximum likelihood estimation: building the likelihood, finding the maximum, and the properties of maximum likelihood estimators."
 permalink: /mathematical-statistics/maximum-likelihood-estimation/
 sidebar: false
+learning_resource: true
+translation_pair: maximum-likelihood-estimation-hub
 ---
 
 <section class="hero hero-lesson">
@@ -17,6 +19,7 @@ sidebar: false
       </div>
 
       <h1>Block 3 — Maximum Likelihood Estimation</h1>
+      <p><a href="/ar/mathematical-statistics/maximum-likelihood-estimation/" lang="ar" dir="rtl">اقرأ بالعربية: الوحدة 3 — التقدير بالإمكان الأعظم</a></p>
       <p class="lead">
         Learn how MLE is defined, how it is computed, and why it has strong theoretical justification.
       </p>

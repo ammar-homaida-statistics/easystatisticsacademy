@@ -13,11 +13,15 @@ sidebar: false
   const KEY =
     "esa_continue_applied_statistics_study_design_lesson_v0";
 
-  localStorage.setItem(KEY, JSON.stringify({
-    url: "/applied-statistics/study-design/sampling-representativeness/",
-    label: "Sampling and Representativeness",
-    ts: Date.now()
-  }));
+  try {
+    localStorage.setItem(KEY, JSON.stringify({
+      url: "/applied-statistics/study-design/sampling-representativeness/",
+      label: "Sampling and Representativeness",
+      ts: Date.now()
+    }));
+  } catch (_) {
+    // Saving progress is optional; the lesson works without storage.
+  }
 
 })();
 </script>
@@ -193,11 +197,11 @@ sidebar: false
     </p>
 
     <p>
-      In a simple random sample, every member of the population has an equal chance of being selected.
+      In a simple random sample, every possible sample of the chosen size has the same probability of being selected. It follows that every member has the same chance.
     </p>
 
     <p>
-      Random selection helps reduce systematic differences between the sample and population.
+      The reverse is not true. Take four people A, B, C and D and toss a coin: heads selects A and B, tails selects C and D. Everyone has a chance of 1/2, but only 2 of the 6 possible pairs can occur. This is a random sample, but not a simple random sample.
     </p>
 
     <h2>Why Random Sampling Helps</h2>
@@ -211,7 +215,7 @@ sidebar: false
     </p>
 
     <p>
-      Over many samples, random selection tends to produce more representative results.
+      Its advantage is that the remaining differences are due to chance. They have no preferred direction, they shrink as the sample grows, and the standard error measures their typical size.
     </p>
 
     <h2>Convenience Samples</h2>
@@ -288,7 +292,7 @@ sidebar: false
     </p>
 
     <p>
-      However, increasing sample size cannot fix a fundamentally biased sampling process.
+      For a proportion near 50%, the standard error is 5 percentage points with n = 100 and 2.5 with n = 400: four times the data halve it. However, increasing sample size cannot fix a fundamentally biased sampling process.
     </p>
 
     <div class="concept-box">
@@ -304,11 +308,11 @@ sidebar: false
     <h2>Sampling Bias</h2>
 
     <p>
-      Sampling bias occurs when some members of the population are systematically more likely to be included than others.
+      Sampling bias occurs when some members of the population are more likely to be included than others and the analysis does not correct for it.
     </p>
 
     <p>
-      This can produce samples that differ substantially from the target population.
+      Unequal chances alone are not a mistake. Many surveys select small groups more often on purpose and correct this with weights. That works only if the selection probabilities are known.
     </p>
 
     <p>
@@ -327,6 +331,10 @@ sidebar: false
 
     <p>
       These issues can threaten the validity of statistical conclusions.
+    </p>
+
+    <p>
+      <strong>Example.</strong> Half of all students are satisfied. Of the satisfied students 60% answer the survey, of the others 30%. Then 30% of all students are satisfied and answer, 15% are not satisfied and answer, and the survey shows 30/45 = 67% satisfied. Inviting ten times as many students gives the same 67%.
     </p>
 
     <h2>Generalizability</h2>
@@ -350,7 +358,7 @@ sidebar: false
     </p>
 
     <p>
-      Strong sampling procedures improve external validity by making the sample more reflective of the population.
+      Random sampling supports the step from the sample to the population that was sampled. The step to other populations, settings or times needs further arguments.
     </p>
 
     <h2>Real-World Challenges</h2>
@@ -430,7 +438,7 @@ sidebar: false
       <strong>Core message:</strong>
 
       <p>
-        Samples are used to learn about populations. Representative sampling improves generalizability, reduces bias, and strengthens the validity of statistical conclusions.
+        Samples are used to learn about populations. Random selection protects against systematic differences between sample and population, and sample size controls the size of the chance differences.
       </p>
 
     </div>
