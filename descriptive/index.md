@@ -5,6 +5,8 @@ seo_title: Descriptive Statistics Course Overview
 description: Summarize and explore data correctly using tables, plots, and clear numerical summaries.
 permalink: /descriptive/
 sidebar: false
+learning_resource: true
+translation_pair: descriptive-section
 ---
 
 <!-- HERO -->
@@ -23,6 +25,7 @@ sidebar: false
       </div>
 
       <h1>Descriptive Statistics</h1>
+      <p><a href="/ar/descriptive/" lang="ar" dir="rtl">اقرأ بالعربية: الإحصاء الوصفي</a></p>
 
       <p class="lead">
         Learn how to organize, summarize, visualize, and interpret data correctly using

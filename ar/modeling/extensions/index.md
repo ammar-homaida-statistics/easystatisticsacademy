@@ -16,7 +16,7 @@ translation_pair: extensions-hub
 <p class="lead">تقدّم هذه الوحدة منطق توسيع النماذج، وتركز على النتائج الثنائية والانحدار اللوجستي والنماذج الخطية المعمَّمة، وعلى الإطار الأوسع الذي يصل الإحصاء التقليدي بالنمذجة التنبؤية الحديثة.</p>
 <p class="muted-mini">9 دروس • ما بعد الانحدار الخطي • تبني على ملاءمة النماذج ومقارنتها • تمهّد للإحصاء التطبيقي</p>
 <p><a href="/modeling/extensions/" lang="en" dir="ltr">English version</a></p>
-<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/modeling/">قسم النمذجة الإحصائية</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">🚀</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>تتضمن مسائل إحصائية مهمة كثيرة نتائج غير متصلة. ويوفر الانحدار اللوجستي والنماذج الخطية المعمَّمة الأدوات اللازمة لنمذجة الاحتمالات والمخاطر والأعداد وأنواع أخرى من النتائج لا يناسبها الانحدار الخطي الاعتيادي.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

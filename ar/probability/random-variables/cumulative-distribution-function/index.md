@@ -67,6 +67,54 @@ learning_resource: true
 @media(max-width:600px){#esa-cdf-explorer .esa-cdf-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script defer src="/js/cdf-bernoulli-uniform-explorer.js"></script>
+<h2>توزيعات مختلطة</h2>
+<p>بعض المتغيرات ليس منفصلًا ولا متصلًا. يصل زبون فلا يجد طابورًا باحتمال 0.3، فينتظر 0 دقيقة. وإلا فزمن الانتظار أسي متوسطه 5 دقائق. عندما يكون <span dir="ltr" style="white-space:nowrap">x ≥ 0</span> تكون دالة التوزيع التراكمي</p>
+<div class="esa-math-ltr" dir="ltr" style="max-width:100%;overflow-x:auto">\[
+F_X(x)=1-0.7\,e^{-x/5}
+\]</div>
+<p>و<span dir="ltr" style="white-space:nowrap">F(x) = 0</span> عندما يكون <span dir="ltr" style="white-space:nowrap">x &lt; 0</span>. تقفز الدالة من 0 إلى 0.3 عند <span dir="ltr" style="white-space:nowrap">x = 0</span> ثم ترتفع باتصال. ليس لهذا المتغير دالة كتلة ولا دالة كثافة تصفه كله، لكن له دالة توزيع تراكمي. ومتوسطه <span dir="ltr" style="white-space:nowrap">0.7 × 5 = 3.5</span> دقيقة.</p>
+<h2>المئينات: قراءة الدالة بالعكس</h2>
+<p>تبدأ دالة التوزيع التراكمي من قيمة وتعطي احتمالًا. ويبدأ المئين من احتمال <span dir="ltr" style="white-space:nowrap">u</span> ويعطي قيمة:</p>
+<div class="esa-math-ltr" dir="ltr" style="max-width:100%;overflow-x:auto">\[
+Q(u)=\min\{x:\ F_X(x)\ge u\},\qquad 0&lt;u&lt;1
+\]</div>
+<p>الوسيط هو <span dir="ltr" style="white-space:nowrap">Q(0.5)</span>. ولزمن الانتظار يساوي <span dir="ltr" style="white-space:nowrap">5 × log(0.7/0.5) = 1.68</span> دقيقة، و<span dir="ltr" style="white-space:nowrap">Q(0.2) = 0</span>.</p>
+<ul class="bullets">
+<li>إذا كانت الدالة متصلة فإن <span dir="ltr" style="white-space:nowrap">F(Q(u)) = u</span>.</li>
+<li>إذا كان للدالة قفزة فقد تكون <span dir="ltr" style="white-space:nowrap">F(Q(u))</span> أكبر من <span dir="ltr" style="white-space:nowrap">u</span>. وهنا <span dir="ltr" style="white-space:nowrap">F(Q(0.2)) = 0.3</span>.</li>
+<li>إذا كان <span dir="ltr" style="white-space:nowrap">U</span> منتظمًا بين 0 و1، فإن دالة التوزيع التراكمي للمتغير <span dir="ltr" style="white-space:nowrap">Q(U)</span> هي <span dir="ltr" style="white-space:nowrap">F</span>. وتستخدم البرامج هذه القاعدة لتوليد أعداد عشوائية.</li>
+</ul>
+<div class="concept-box" id="esa-quant-lab" data-locale="ar" aria-labelledby="esa-quant-title" style="min-width:0;overflow-wrap:anywhere">
+<h3 id="esa-quant-title">مختبر تفاعلي: القفزات والمئينات</h3>
+<p>اختر توزيعًا وقيمة <span dir="ltr" style="white-space:nowrap">x</span> واحتمالًا <span dir="ltr" style="white-space:nowrap">u</span>. يولّد المختبر أيضًا 5000 قيمة بالقاعدة <span dir="ltr" style="white-space:nowrap">X = Q(U)</span>، حيث <span dir="ltr" style="white-space:nowrap">U</span> منتظم بين 0 و1.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:1rem">
+<label>التوزيع
+<select id="esa-quant-dist" style="display:block;width:100%;max-width:100%"><option value="die">حجر نرد عادل (منفصل)</option><option value="wait">زمن انتظار أسي متوسطه 5 (متصل)</option><option value="mixed" selected>انتظار مختلط: صفر باحتمال 0.3</option></select></label>
+<label>القيمة <span dir="ltr" style="white-space:nowrap">x</span>
+<input id="esa-quant-x" type="number" dir="ltr" min="-100" max="100" step="any" value="0" style="display:block;width:100%"></label>
+<label>الاحتمال <span dir="ltr" style="white-space:nowrap">u</span>
+<input id="esa-quant-u" type="number" dir="ltr" min="0.001" max="0.999" step="any" value="0.5" style="display:block;width:100%"></label>
+<label>البذرة العشوائية
+<input id="esa-quant-seed" type="number" dir="ltr" min="1" max="2147483646" step="1" value="135" style="display:block;width:100%"></label>
+</div>
+<p style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-quant-low">احتمال أصغر من القفزة</button>
+<button type="button" class="btn btn-outline" id="esa-quant-reset">إعادة</button>
+</p>
+<p id="esa-quant-status" role="status" aria-live="polite"></p>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="القيم المختارة">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>القيم عند <span dir="ltr" style="white-space:nowrap">x</span> و<span dir="ltr" style="white-space:nowrap">u</span></caption>
+<thead><tr><th scope="col">الكمية</th><th scope="col">القيمة</th></tr></thead>
+<tbody id="esa-quant-table"></tbody>
+</table>
+</div>
+<figure style="margin:0;max-width:460px">
+<svg id="esa-quant-chart" viewBox="0 0 360 204" role="img" dir="ltr" aria-label="دالة التوزيع التراكمي" style="width:100%;height:auto"></svg>
+<figcaption>الخط الأزرق: دالة التوزيع التراكمي. الخط المتقطع: من الاحتمال <span dir="ltr" style="white-space:nowrap">u</span> إلى المئين <span dir="ltr" style="white-space:nowrap">Q(u)</span>.</figcaption>
+</figure>
+</div>
+<script src="/js/quantile-cdf-lab.js" defer></script>
 <h2>متى نستخدم دالة التوزيع التراكمي؟</h2>
 <p>تُستخدم لحساب احتمالات المجالات والقيم المئينية، وتحديد التوزيعات الاحتمالية، وصياغة مسائل الموثوقية والمخاطر والاستدلال الإحصائي.</p>
 <div class="summary-box"><h2>الخلاصة</h2><p>يوحّد تعريف \(F_X(x)=P(X\leq x)\) المتغيرات المنفصلة والمتصلة. الفرق بين قيمتين للدالة يعطي احتمال الفترة المفتوحة يساراً والمغلقة يميناً، مع ضرورة مراعاة القفزات في الحالة المنفصلة.</p></div>

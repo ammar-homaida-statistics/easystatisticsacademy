@@ -346,6 +346,12 @@ math: true
 
     </div>
 
+    <h3>Property 5: The CDF Is Continuous from the Right</h3>
+
+    <p>
+      At a jump, F(x) already includes the probability of x itself, because the definition uses X ≤ x. The size of the jump is P(X = x). These properties are also sufficient: every function that has all of them is the CDF of some random variable.
+    </p>
+
     <h2>What a CDF Graph Looks Like</h2>
 
     <p>
@@ -382,8 +388,7 @@ math: true
     <h2>Continuous CDFs</h2>
 
     <p>
-      For continuous variables,
-      the CDF is usually smooth.
+      For continuous variables, the CDF has no jumps. It can have corners: the CDF of a uniform variable is made of straight lines.
     </p>
 
     <p>
@@ -511,6 +516,59 @@ math: true
       The probability that X is greater than 5 and at most 10 is 0.45. For a continuous variable, including the lower endpoint does not change the probability; for a discrete variable it can.
     </p>
 
+    <h2>Mixed Distributions</h2>
+<p>Some variables are neither discrete nor continuous. A customer finds no queue with probability 0.3 and then waits 0 minutes. Otherwise the waiting time is exponential with mean 5 minutes. For x ≥ 0 the CDF is</p>
+<div class="esa-cdf-equation" role="region" tabindex="0" aria-label="CDF of the mixed waiting time">
+\[
+F_X(x)=1-0.7\,e^{-x/5}
+\]
+</div>
+<p>and F(x) = 0 for x &lt; 0. The CDF jumps from 0 to 0.3 at x = 0 and then rises continuously. This variable has neither a PMF nor a PDF that describes all of it, but it has a CDF. Its mean is 0.7 × 5 = 3.5 minutes.</p>
+<h2>Quantiles: Reading the CDF Backwards</h2>
+<p>The CDF starts with a value and gives a probability. A quantile starts with a probability u and gives a value:</p>
+<div class="esa-cdf-equation" role="region" tabindex="0" aria-label="Definition of the quantile">
+\[
+Q(u)=\min\{x:\ F_X(x)\ge u\},\qquad 0&lt;u&lt;1
+\]
+</div>
+<p>The median is Q(0.5). For the waiting time it is 5 × log(0.7/0.5) = 1.68 minutes, and Q(0.2) = 0.</p>
+<ul class="bullets">
+<li>If the CDF is continuous, then F(Q(u)) = u.</li>
+<li>If the CDF has a jump, F(Q(u)) can be larger than u. Here F(Q(0.2)) = 0.3.</li>
+<li>If U is uniform between 0 and 1, then Q(U) has the CDF F. Software uses this rule to generate random numbers.</li>
+</ul>
+<div class="concept-box" id="esa-quant-lab" aria-labelledby="esa-quant-title" style="min-width:0;overflow-wrap:anywhere">
+<h3 id="esa-quant-title">Interactive Lab: Jumps and Quantiles</h3>
+<p>Choose a distribution, a value x and a probability u. The lab also generates 5000 values with the rule X = Q(U), where U is uniform between 0 and 1.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:1rem">
+<label>Distribution
+<select id="esa-quant-dist" style="display:block;width:100%;max-width:100%"><option value="die">Fair die (discrete)</option><option value="wait">Exponential waiting time, mean 5 (continuous)</option><option value="mixed" selected>Mixed waiting time: zero with probability 0.3</option></select></label>
+<label>Value x
+<input id="esa-quant-x" type="number" min="-100" max="100" step="any" value="0" style="display:block;width:100%"></label>
+<label>Probability u
+<input id="esa-quant-u" type="number" min="0.001" max="0.999" step="any" value="0.5" style="display:block;width:100%"></label>
+<label>Random seed
+<input id="esa-quant-seed" type="number" min="1" max="2147483646" step="1" value="135" style="display:block;width:100%"></label>
+</div>
+<p style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-quant-low">Probability below the jump</button>
+<button type="button" class="btn btn-outline" id="esa-quant-reset">Reset</button>
+</p>
+<p id="esa-quant-status" role="status" aria-live="polite"></p>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Values at x and u">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>Values at x and u</caption>
+<thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+<tbody id="esa-quant-table"></tbody>
+</table>
+</div>
+<figure style="margin:0;max-width:460px">
+<svg id="esa-quant-chart" viewBox="0 0 360 204" role="img" aria-label="Cumulative distribution function" style="width:100%;height:auto"></svg>
+<figcaption>Blue line: the CDF. Dashed line: from the probability u to the quantile Q(u).</figcaption>
+</figure>
+</div>
+<script src="/js/quantile-cdf-lab.js" defer></script>
+
     <h2>Why the CDF Is Important</h2>
 
     <p>
@@ -599,7 +657,7 @@ math: true
 
         <li>For continuous variables, the CDF represents accumulated area under the PDF</li>
 
-        <li>Every CDF is nondecreasing and ranges from 0 to 1</li>
+        <li>Every CDF is nondecreasing, continuous from the right and ranges from 0 to 1</li>
 
         <li>Interval probabilities can be found using differences of CDF values</li>
 

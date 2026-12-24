@@ -23,7 +23,7 @@ def section():
 class Showcase(unittest.TestCase):
     def test_every_link_is_a_published_page(self):
         links=re.findall(r'href="(/[^"#?]*)"',section());pages=permalinks()
-        self.assertEqual(len(links),42)  # 3 + 3 actions, 9 + 12 regression lessons + 15 Code Lab exercises
+        self.assertEqual(len(links),44)  # 3 + 3 actions, 9 + 12 + 2 regression lessons + 15 Code Lab exercises
         for url in links:
             with self.subTest(url=url):self.assertIn(url,pages)
 
@@ -42,6 +42,10 @@ class Showcase(unittest.TestCase):
         self.assertEqual(len(lessons2),12)
         self.assertIn("%d of %d available"%(lessons2.count("Available"),len(lessons2)),s)
         self.assertEqual(len(re.findall(r'href="/courses/regression/module-2/[a-z-]+/"><span>2\.\d+</span>',s)),lessons2.count("Available"))
+        module3=(ROOT/"courses/regression/module-3/index.md").read_text(encoding="utf-8")
+        available3=len(re.findall(r'Status:\s*Available',module3))
+        self.assertIn("Module 3: Diagnostics — %d lessons available"%available3,s)
+        self.assertEqual(len(re.findall(r'href="/courses/regression/module-3/[a-z-]+/"><span>3\.\d+</span>',s)),available3)
         beginner=(ROOT/"code-lab/beginner/index.md").read_text(encoding="utf-8")
         available=re.findall(r'Available · (\d+) exercises',beginner)
         self.assertEqual(sum(map(int,available)),len(re.findall(r'href="/code-lab/beginner/[a-z-]+/[a-z-]+/"><span>\d\.\d</span>',s)))

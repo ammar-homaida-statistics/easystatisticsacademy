@@ -16,7 +16,7 @@ translation_pair: diagnostics-hub
 <p class="lead">يساعد التشخيص على معرفة هل النموذج جدير بالثقة، إذ يكشف مخالفات الافتراضات والمشاهدات غير المعتادة والحالات المؤثرة ومشكلات أخرى قد تؤثر في التفسير والتنبؤ.</p>
 <p class="muted-mini">9 دروس • تقييم النموذج • تبني على افتراضات النموذج • تمهّد لملاءمة النماذج ومقارنتها</p>
 <p><a href="/modeling/diagnostics/" lang="en" dir="ltr">English version</a></p>
-<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/modeling/">قسم النمذجة الإحصائية</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">🔍</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>لا يمكن تقييم الافتراضات بالنظرية وحدها. فالتشخيص يوفر الأدوات العملية التي يستعملها الإحصائيون وعلماء البيانات لتقييم جودة النموذج وكشف المشكلات وتحسين النماذج بمسؤولية.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

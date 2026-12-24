@@ -16,7 +16,7 @@ translation_pair: multiple-regression-hub
 <p class="lead">يوسّع الانحدار المتعدد الانحدار البسيط بالنظر في عدة متنبئات معًا، فيمكن تقدير الآثار المعدَّلة ومعالجة الإرباك وبناء نماذج إحصائية أكثر واقعية.</p>
 <p class="muted-mini">9 دروس • نمذجة متعددة المتغيرات • تبني على الانحدار الخطي البسيط • تمهّد لافتراضات النموذج</p>
 <p><a href="/modeling/multiple-regression/" lang="en" dir="ltr">English version</a></p>
-<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/modeling/">قسم النمذجة الإحصائية</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">📊</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>تتضمن معظم التحليلات الإحصائية العملية عدة متغيرات. وفهم الآثار المعدَّلة والإرباك والمتنبئات الفئوية والتفاعلات ضروري لتفسير النماذج الواقعية تفسيرًا صحيحًا.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

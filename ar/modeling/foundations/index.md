@@ -16,7 +16,7 @@ translation_pair: modeling-foundations-hub
 <p class="lead">تقدّم هذه الوحدة الأسس المفاهيمية للنمذجة: ما الذي تمثله النماذج، وكيف ترتبط المتغيرات، وكيف تختلف الإشارة عن الضجيج، ولماذا تحتاج أهداف النمذجة المختلفة إلى أساليب مختلفة.</p>
 <p class="muted-mini">5 دروس • أساسيات النمذجة • تبني على الاستدلال • تمهّد للانحدار الخطي البسيط</p>
 <p><a href="/modeling/foundations/" lang="en" dir="ltr">English version</a></p>
-<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/modeling/">قسم النمذجة الإحصائية</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">📈</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>قبل ملاءمة نماذج الانحدار يجب أن يفهم المحللون ما الذي تمثله النماذج فعلًا. وتبدأ النمذجة الجيدة بفهم العلاقات وعدم اليقين والتمييز بين التفسير والتنبؤ.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

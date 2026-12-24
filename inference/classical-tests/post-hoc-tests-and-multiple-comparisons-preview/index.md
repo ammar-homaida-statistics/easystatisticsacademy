@@ -128,7 +128,7 @@ H_0:\ \mu_A=\mu_B=\mu_C=\mu_D
     </p>
 
     <p>
-      We now know that at least one mean differs, but we do not know whether:
+      This is evidence, not proof, that at least one mean differs. It does not tell us whether:
     </p>
 
     <div class="example-box">
@@ -256,13 +256,21 @@ P(\text{at least one false positive})
       <strong>Definition:</strong>
 
       <p>
-        Post-hoc tests are follow-up procedures performed after a significant omnibus test such as ANOVA.
+        Post-hoc tests compare specific groups after the data have been collected, while controlling the error rate over all these comparisons.
       </p>
 
     </div>
 
     <p>
-      They identify which specific comparisons are statistically significant while controlling overall error rates.
+      <strong>Is a significant ANOVA required first?</strong> Not for the Tukey, Bonferroni or Holm procedures. Each of them controls the family-wise error rate on its own. Requiring a significant F test as well can only remove rejections, so it costs power. The two results can also disagree: F may be significant although no pair is, and a pair may be significant although F is not.
+    </p>
+
+    <p>
+      Fisher's least significant difference (LSD) is different. It uses ordinary t tests after a significant F test. For exactly three groups this protects the family-wise error rate, but with four or more groups it does not (Hayter, 1986).
+    </p>
+
+    <p>
+      They show which specific comparisons are statistically significant.
     </p>
 
     <h2>Common Post-Hoc Procedures</h2>
@@ -609,7 +617,7 @@ p_{ij}=P\!\left(Q_{k,\,N-k}\ge q_{ij}\right),\qquad
       <strong>Core message:</strong>
 
       <p>
-        Post-hoc tests are follow-up procedures used after significant omnibus tests such as ANOVA. They identify specific group differences while controlling the increased risk of Type I errors caused by multiple comparisons.
+        Post-hoc tests compare specific groups while controlling the increased risk of Type I errors caused by multiple comparisons. Tukey, Bonferroni and Holm do not need a significant ANOVA first.
       </p>
 
     </div>
@@ -626,13 +634,17 @@ p_{ij}=P\!\left(Q_{k,\,N-k}\ge q_{ij}\right),\qquad
 
     <!-- TAKEAWAYS -->
 
+    <p class="muted-mini">
+      Hayter, A. J. (1986). The maximum familywise error rate of Fisher's least significant difference test. Journal of the American Statistical Association, 81(396), 1000–1004.
+    </p>
+
     <div class="summary-box">
 
       <h2>Lesson Takeaways</h2>
 
       <ul class="bullets">
 
-        <li>ANOVA identifies whether any group differences exist but not which groups differ</li>
+        <li>ANOVA tests whether all means are equal, but does not show which groups differ</li>
 
         <li>Multiple comparisons increase the risk of Type I errors</li>
 

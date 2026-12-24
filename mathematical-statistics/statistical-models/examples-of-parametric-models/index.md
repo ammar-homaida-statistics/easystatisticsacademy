@@ -4,6 +4,8 @@ title: "4. Examples of Parametric Models"
 description: "Bernoulli, Poisson, normal and exponential models: possible values, means, variances, rate versus scale in software, and the exponential family form."
 permalink: /mathematical-statistics/statistical-models/examples-of-parametric-models/
 sidebar: false
+learning_resource: true
+translation_pair: examples-of-parametric-models
 ---
 
 <!-- ✅ Update continue-reading keys -->
@@ -48,6 +50,7 @@ sidebar: false
       </div>
 
       <h1>4. Examples of Parametric Models</h1>
+      <p><a href="/ar/mathematical-statistics/statistical-models/examples-of-parametric-models/" lang="ar" dir="rtl">اقرأ بالعربية: أمثلة على النماذج المعلمية</a></p>
 
       <p class="lead">
         A parametric model describes the whole distribution of the data with a finite number of parameters. Four models appear again and again.

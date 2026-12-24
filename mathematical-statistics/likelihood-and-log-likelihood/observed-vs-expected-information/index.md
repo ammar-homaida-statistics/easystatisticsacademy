@@ -4,6 +4,8 @@ title: "4. Observed vs Expected Information"
 description: "Define observed and expected information and understand curvature of the log-likelihood."
 permalink: /mathematical-statistics/likelihood-and-log-likelihood/observed-vs-expected-information/
 sidebar: false
+learning_resource: true
+translation_pair: observed-vs-expected-information
 ---
 
 <!-- SAVE STUDY PROGRESS; keep existing storage keys and labels -->
@@ -39,6 +41,7 @@ sidebar: false
       </div>
 
       <h1>4. Observed vs Expected Information</h1>
+      <p><a href="/ar/mathematical-statistics/likelihood-and-log-likelihood/observed-vs-expected-information/" lang="ar" dir="rtl">اقرأ بالعربية: المعلومات المشاهدة مقابل المعلومات المتوقعة</a></p>
 
       <p class="lead">
         The curvature of the log-likelihood is closely linked to the precision of the estimator.

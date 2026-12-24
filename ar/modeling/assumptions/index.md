@@ -16,7 +16,7 @@ translation_pair: assumptions-hub
 <p class="lead">تشرح هذه الوحدة لماذا توجد الافتراضات، وكيف تؤثر في التفسير، وماذا يحدث حين تختل، وكيف يقيّم الإحصائيون صحة النموذج في الممارسة.</p>
 <p class="muted-mini">8 دروس • صحة النموذج • تبني على الانحدار المتعدد • تمهّد للتشخيص</p>
 <p><a href="/modeling/assumptions/" lang="en" dir="ltr">English version</a></p>
-<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/modeling/">قسم النمذجة الإحصائية</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">⚙️</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>قد يعطي نموذج الانحدار نتائج تبدو مبهرة وهو يخالف افتراضات تجعل هذه النتائج غير موثوقة. وفهم الافتراضات ضروري لتفسير النماذج بمسؤولية.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

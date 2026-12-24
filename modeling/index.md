@@ -4,6 +4,8 @@ title: Statistical Modeling
 description: "Learn statistical modeling correctly: regression, assumptions, diagnostics, interpretation, model comparison, and responsible modeling practice."
 permalink: /modeling/
 sidebar: false
+learning_resource: true
+translation_pair: modeling-section
 ---
 
 <!-- HERO -->
@@ -22,6 +24,7 @@ sidebar: false
       </div>
 
       <h1>Statistical Modeling</h1>
+      <p><a href="/ar/modeling/" lang="ar" dir="rtl">اقرأ بالعربية: النمذجة الإحصائية</a></p>
 
       <p class="lead">
         Learn how statistical models represent relationships in data.

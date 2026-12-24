@@ -47,6 +47,22 @@ function simulate(o){
 window.esaT89Simulation={simulate,rng,normal};
 const root=document.getElementById("esa-t89-simulation");
 if(!root)return;
+const AR=root.dataset.locale==="ar",iso=v=>AR?"\u2066"+v+"\u2069":String(v);
+const TX=AR?{
+ title:"نسب الرفض في محاكاة مونت كارلو لاختباري t لويلش وذي التباين المشترك",desc:"أربعة أعمدة أفقية تعرض نسب الرفض المقدَّرة عند صحة الفرضية الصفرية وعند الفرق المحدد. النسب تقديرات من المحاكاة.",
+ names:["صفرية · ويلش","صفرية · مشترك","بديلة · ويلش","بديلة · مشترك"],pct:v=>v+"%",
+ invalid:"أدخل قيمًا صالحة ضمن الحدود في كل الحقول. التكرارات: 100–1200؛ حجما العيّنتين: 5–100؛ الانحرافان المعياريان: 0.2–5؛ البذرة: 1–2147483647.",
+ busy:"يجري حساب تقديرات مونت كارلو بالبذرة المحددة…",fail:"تعذر حساب إحصاءات اختبار منتهية. غيّر المدخلات.",
+ done:n=>"اكتمل "+iso(n)+" تكرارًا بالبذرة المحددة. القيم تقديرات وليست احتمالات دقيقة.",
+ cell:(a,b,c,n)=>iso(a+"%")+" (الخطأ المعياري للمحاكاة "+iso(b)+" نقطة مئوية؛ "+iso(c+"/"+n)+")"
+}:{
+ title:"Monte Carlo rejection proportions for Welch and pooled t tests",desc:"Four horizontal bars show estimated rejection rates under the null and under the specified effect. Rates are Monte Carlo estimates.",
+ names:["Null · Welch","Null · pooled","Alternative · Welch","Alternative · pooled"],pct:v=>v+" percent",
+ invalid:"Enter valid bounded values for every field. Replications: 100–1200; sample sizes: 5–100; standard deviations: 0.2–5; seed: 1–2147483647.",
+ busy:"Calculating seeded Monte Carlo estimates…",fail:"The simulation could not calculate finite test statistics. Change the inputs.",
+ done:n=>"Completed "+n+" seeded replications. Values are estimates, not exact probabilities.",
+ cell:(a,b,c,n)=>a+"% (MC SE "+b+" pp; "+c+"/"+n+")"
+};
 const field=id=>root.querySelector("#esa-sim-"+id);
 const ids=["n1","n2","sd1","sd2","effect","reps","seed"];
 const status=field("status"),results=field("results"),chart=field("chart");
@@ -64,9 +80,9 @@ function draw(r){
   if(label!==undefined)e.textContent=label;
   chart.append(e);
  }
- add("title",{},"Monte Carlo rejection proportions for Welch and pooled t tests");
- add("desc",{},"Four horizontal bars show estimated rejection rates under the null and under the specified effect. Rates are Monte Carlo estimates.");
- const specs=[["nullWelch","Null · Welch"],["nullPooled","Null · pooled"],["altWelch","Alternative · Welch"],["altPooled","Alternative · pooled"]];
+ add("title",{},TX.title);
+ add("desc",{},TX.desc);
+ const specs=["nullWelch","nullPooled","altWelch","altPooled"].map((k,i)=>[k,TX.names[i]]);
  specs.forEach(([key,name],i)=>{
   const y=20+i*42,rate=r[key].rate;
   add("text",{x:8,y:y+12,fill:"currentColor","font-size":12},name);
@@ -74,19 +90,19 @@ function draw(r){
   add("text",{x:530,y:y+12,fill:"currentColor","font-size":12},(100*rate).toFixed(1)+"%");
  });
  add("line",{x1:187+335*.05,x2:187+335*.05,y1:7,y2:177,stroke:"currentColor","stroke-dasharray":"3 3"});
- chart.setAttribute("aria-label",specs.map(([k,name])=>name+": "+(100*r[k].rate).toFixed(1)+" percent").join("; "));
+ chart.setAttribute("aria-label",specs.map(([k,name])=>name+": "+TX.pct((100*r[k].rate).toFixed(1))).join("; "));
 }
 function render(){
  const o=read();
  for(const id of ids)field(id).setAttribute("aria-invalid",o?"false":"true");
- if(!o){results.hidden=true;status.hidden=false;status.textContent="Enter valid bounded values for every field. Replications: 100–1200; sample sizes: 5–100; standard deviations: 0.2–5; seed: 1–2147483647.";return;}
- status.hidden=false;status.textContent="Calculating seeded Monte Carlo estimates…";
+ if(!o){results.hidden=true;status.hidden=false;status.textContent=TX.invalid;return;}
+ status.hidden=false;status.textContent=TX.busy;
  const r=simulate(o);
- if(!r){results.hidden=true;status.textContent="The simulation could not calculate finite test statistics. Change the inputs.";return;}
+ if(!r){results.hidden=true;status.textContent=TX.fail;return;}
  results.hidden=false;
- status.textContent="Completed "+r.reps+" seeded replications. Values are estimates, not exact probabilities.";
+ status.textContent=TX.done(r.reps);
  for(const key of ["nullWelch","nullPooled","altWelch","altPooled"]){
-  const x=r[key];field(key).textContent=(100*x.rate).toFixed(2)+"% (MC SE "+(100*x.mcse).toFixed(2)+" pp; "+x.count+"/"+r.reps+")";
+  const x=r[key];field(key).textContent=TX.cell((100*x.rate).toFixed(2),(100*x.mcse).toFixed(2),x.count,r.reps);
  }
  draw(r);
 }

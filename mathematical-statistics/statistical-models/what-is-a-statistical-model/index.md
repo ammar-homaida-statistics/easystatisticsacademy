@@ -4,6 +4,8 @@ title: "1. What Is a Statistical Model?"
 description: "A statistical model is a family of probability distributions indexed by a parameter. Formal definition, kinds of models, and what misspecification means."
 permalink: /mathematical-statistics/statistical-models/what-is-a-statistical-model/
 sidebar: false
+learning_resource: true
+translation_pair: what-is-a-statistical-model
 ---
 
 <!-- ✅ Update continue-reading keys -->
@@ -50,6 +52,7 @@ sidebar: false
       </div>
 
       <h1>1. What Is a Statistical Model?</h1>
+      <p><a href="/ar/mathematical-statistics/statistical-models/what-is-a-statistical-model/" lang="ar" dir="rtl">اقرأ بالعربية: ما النموذج الإحصائي؟</a></p>
 
       <p class="lead">
         A statistical model is a family of probability distributions that could have produced the data.

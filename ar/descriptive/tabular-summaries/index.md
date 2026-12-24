@@ -14,7 +14,7 @@ translation_pair: tabular-summaries-hub
 <h1>الوحدة 2 — الملخصات الجدولية</h1>
 <p class="lead">قبل الرسوم والنماذج والاستدلال يبدأ الإحصاء بملخصات منظّمة.</p><p class="lead">تعلّمك هذه الوحدة كيف تحوّل المشاهدات الخام إلى جداول إحصائية موثوقة: التكرارات والنسب والملخصات المجمّعة والتوزيعات التراكمية وجداول التوافق مع تفسير صحيح للنسب المئوية.</p>
 <p><a href="/descriptive/tabular-summaries/" lang="en" dir="ltr">English version</a></p>
-<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/descriptive/">قسم الإحصاء الوصفي</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">📊</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>تبدأ الملخصات المضللة غالبًا بجداول غير صحيحة أو مقامات مخفية أو بيانات مجمّعة تجميعًا سيئًا. ويبدأ التفكير الإحصائي الجيد بملخصات شفافة.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

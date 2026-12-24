@@ -23,6 +23,7 @@ math: true
 <p>احتمال أن يقع X في الفترة من c إلى d يساوي المساحة تحت الكثافة فوق هذه الفترة:</p>
 <div class="esa-updf-ar-math" dir="ltr">\[P(c\leq X\leq d)=\int_c^d f(x)\,dx,\qquad c\leq d.\]</div>
 <p>في أي نموذج متصل ذي دالة كثافة، يكون <span dir="ltr">P(X=c)=0</span>. هذا لا يعني أن القيمة مستحيلة عملياً، بل أن النقطة وحدها لا تملك مساحة.</p>
+<p>وليس السبب أن القيم الممكنة لا نهائية العدد. فعدد المحاولات حتى أول نجاح قد يكون <span dir="ltr" style="white-space:nowrap">1, 2, 3, …</span> بلا نهاية، ومع ذلك لكل قيمة منها احتمال موجب.</p>
 <h2>مثال: التوزيع المنتظم المتصل</h2>
 <p>إذا كان X يتبع التوزيع المنتظم على الفترة من a إلى b، حيث <span dir="ltr">a&lt;b</span>، فإن ارتفاع الكثافة ثابت داخل الفترة، ويساوي مقلوب طولها:</p>
 <div class="esa-updf-ar-math" dir="ltr">\[f(x)=\begin{cases}\frac{1}{b-a},&a\leq x\leq b,\\0,&\text{otherwise.}\end{cases}\]</div>

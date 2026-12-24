@@ -16,7 +16,7 @@ translation_pair: basics-hub
 <p class="lead">تبدأ الاحتمالات بتعريفات واضحة.</p>
 <p class="lead">تتعلم في هذه الوحدة كيف تعرّف النتائج وفضاء العيّنة والأحداث تعريفًا صحيحًا، ثم كيف تستخدم القواعد الأساسية للاحتمال من دون الوقوع في أخطاء التفكير الشائعة.</p>
 <p class="muted-mini">8 دروس • مستوى المبتدئين • المفهوم أولًا • تمهّد للاحتمال الشرطي ونظرية بايز</p>
-<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/probability/">قسم الاحتمالات</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">🎲</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>تبدأ معظم أخطاء الاحتمالات بأحداث غير واضحة، أو فضاء عيّنة غامض، أو افتراضات خاطئة. تبني هذه الوحدة اللغة والمنطق المستخدمين في كل موضوعات الاحتمالات والاستدلال اللاحقة.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

@@ -16,7 +16,7 @@ translation_pair: power-sample-size-hub
 <p class="lead">تحدد القوة الإحصائية هل تستطيع الدراسة أن تكشف بصورة موثوقة الآثار الموجودة فعلًا.</p>
 <p class="lead">تطوّر هذه الوحدة العلاقة بين القوة وحجم الأثر وحجم العيّنة والدلالة الإحصائية، وتحوّل الاستدلال من عملية لاحقة إلى أداة تخطيط.</p>
 <p class="muted-mini">8 دروس • تخطيط الدراسات • تبني على الاختبارات الكلاسيكية • تمهّد للتفسير وإعداد التقارير</p>
-<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/inference/">قسم الاستدلال الإحصائي</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">🎯</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>تكون النتيجة الدالة إحصائيًا أكثر فائدة عندما تكون للدراسة فرصة معقولة لكشف الآثار المهمة أصلًا. ويساعد تحليل القوة على ضمان أن يكون البحث مفيدًا قبل بدء جمع البيانات.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

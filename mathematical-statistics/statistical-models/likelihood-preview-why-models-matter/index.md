@@ -4,6 +4,8 @@ title: "5. Likelihood Preview: Why Models Matter"
 description: "How a statistical model and observed data give the likelihood, a Poisson and geometric comparison on one data set, and methods that need no full model."
 permalink: /mathematical-statistics/statistical-models/likelihood-preview-why-models-matter/
 sidebar: false
+learning_resource: true
+translation_pair: likelihood-preview-why-models-matter
 ---
 
 <!-- ✅ Update continue-reading keys -->
@@ -48,6 +50,7 @@ sidebar: false
       </div>
 
       <h1>5. Likelihood Preview: Why Models Matter</h1>
+      <p><a href="/ar/mathematical-statistics/statistical-models/likelihood-preview-why-models-matter/" lang="ar" dir="rtl">اقرأ بالعربية: تمهيد للإمكان: لماذا تهمّ النماذج؟</a></p>
 
       <p class="lead">
         The model and the observed data together determine the likelihood. A different model gives a different likelihood for the same data.

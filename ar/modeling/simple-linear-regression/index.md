@@ -16,7 +16,7 @@ translation_pair: simple-linear-regression-hub
 <p class="lead">تبيّن هذه الوحدة كيف تُمثَّل العلاقات بين المتغيرات، وكيف تُفسَّر خطوط الانحدار، وكيف تُولَّد التنبؤات، وكيف يُفسَّر التغير بنموذج إحصائي.</p>
 <p class="muted-mini">9 دروس • أول نموذج انحدار • تبني على أسس النمذجة • تمهّد للانحدار المتعدد</p>
 <p><a href="/modeling/simple-linear-regression/" lang="en" dir="ltr">English version</a></p>
-<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/modeling/">قسم النمذجة الإحصائية</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">📉</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>الانحدار الخطي من أكثر الأدوات استعمالًا في الإحصاء وعلم البيانات والاقتصاد والعلوم الاجتماعية وتعلم الآلة. وفهمه فهمًا صحيحًا ضروري قبل الانتقال إلى نماذج أعقد.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

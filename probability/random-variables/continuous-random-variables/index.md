@@ -104,8 +104,7 @@ math: true
     </p>
 
     <p>
-      Unlike discrete variables,
-      the possible values cannot be listed individually because infinitely many values exist.
+      Unlike the values of a discrete variable, these values cannot be written as a list, not even as an infinite list.
     </p>
 
     <div class="concept-box">
@@ -263,16 +262,11 @@ math: true
     <h2>Why Is the Probability Zero?</h2>
 
     <p>
-      A continuous variable has infinitely many possible values.
+      Infinitely many possible values are not the reason. The number of trials until the first success can be 1, 2, 3, and so on without end, and each of these values has a positive probability.
     </p>
 
     <p>
-      Probability must be spread across the entire continuum.
-    </p>
-
-    <p>
-      As a result,
-      no single point receives positive probability.
+      The reason is the density. The probability of an interval is the area above it. If the interval around 170 cm becomes shorter and shorter, this area shrinks to zero, and a single point has no width at all.
     </p>
 
     <p>
@@ -514,7 +508,7 @@ math: true
     <h2>Looking Ahead</h2>
 
     <p>
-      We now understand the two major categories of random variables.
+      We now understand the two major categories of random variables. Some variables combine both, and the next lesson shows an example.
     </p>
 
     <p>

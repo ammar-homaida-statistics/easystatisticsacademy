@@ -460,10 +460,10 @@ t=\frac{\bar D-0}{s_D/\sqrt n}
       where n represents the number of pairs.
     </p>
 
-    <h2>Why Pairing Helps</h2>
+    <h2>When Pairing Helps</h2>
 
     <p>
-      Pairing often removes subject-to-subject variability.
+      Taking differences removes what the two measurements of a pair have in common, such as stable differences between subjects.
     </p>
 
     <p>
@@ -475,10 +475,52 @@ t=\frac{\bar D-0}{s_D/\sqrt n}
       <strong>Benefit:</strong>
 
       <p>
-        Paired designs often produce smaller variability and greater statistical power than independent-sample designs.
+        With a positive correlation within pairs, a paired design has a smaller standard error than two independent groups of the same size.
       </p>
 
     </div>
+
+<p>Let σ be the standard deviation in each condition and ρ the correlation of the two measurements of one pair. Then</p>
+\[
+\operatorname{Var}(D_i)=2\sigma^2(1-\rho)
+\]
+<p>Two independent groups of the same size n correspond to ρ = 0. So pairing makes the estimate of the difference more precise <strong>only if the correlation is positive</strong>. Subjects who score high before usually score high after, and this is why before-and-after designs often gain a lot.</p>
+<p><strong>Example.</strong> With σ = 10, n = 12 and ρ = 0.7, the standard error is 2.24 for pairs and 4.08 for independent groups.</p>
+<p>Pairing also has a price: n − 1 degrees of freedom instead of 2n − 2. With 12 pairs and ρ = 0 the standard errors are equal, but the critical value is 2.201 instead of 2.074. A weak criterion for matching can therefore lose precision, and a negative correlation always does.</p>
+<p>The choice belongs to the design. Data collected in pairs are analysed as pairs, whatever the observed correlation is.</p>
+<div class="concept-box" id="esa-pair-lab" aria-labelledby="esa-pair-title" style="min-width:0;overflow-wrap:anywhere">
+<h3 id="esa-pair-title">Interactive Lab: How Much Does Pairing Help?</h3>
+<p>Both designs use the same number of measurements: n people measured twice, or two independent groups of n people. Power is computed exactly from the noncentral t distribution, for a two-sided test with α = 0.05.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:1rem">
+<label>Number of pairs n
+<input id="esa-pair-n" type="number" min="3" max="200" step="1" value="12" style="display:block;width:100%"></label>
+<label>Standard deviation in each condition
+<input id="esa-pair-sd" type="number" min="0.1" max="1000" step="any" value="10" style="display:block;width:100%"></label>
+<label>True difference of the means
+<input id="esa-pair-effect" type="number" min="-10000" max="10000" step="any" value="6" style="display:block;width:100%"></label>
+<label>Correlation within pairs
+<input id="esa-pair-rho" type="number" min="-0.9" max="0.95" step="any" value="0.7" style="display:block;width:100%"></label>
+</div>
+<p style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-pair-zero">Zero correlation</button>
+<button type="button" class="btn btn-outline" id="esa-pair-negative">Negative correlation</button>
+<button type="button" class="btn btn-outline" id="esa-pair-reset">Reset</button>
+</p>
+<p id="esa-pair-status" role="status" aria-live="polite"></p>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Paired design and two independent groups">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>Paired design and two independent groups</caption>
+<thead><tr><th scope="col">Result</th><th scope="col">Paired</th><th scope="col">Two groups</th></tr></thead>
+<tbody id="esa-pair-table"></tbody>
+</table>
+</div>
+<figure style="margin:0;max-width:460px">
+<svg id="esa-pair-chart" viewBox="0 0 360 216" role="img" aria-label="Power by the correlation within pairs" style="width:100%;height:auto"></svg>
+<figcaption>Blue line: power of the paired design. Dashed line: power of two independent groups, which does not depend on the correlation.</figcaption>
+</figure>
+</div>
+<script src="/js/pairing-gain-lab.js" defer></script>
+
 
     <h2>When Should a Paired t Test Be Used?</h2>
 
@@ -654,7 +696,7 @@ t=\frac{\bar D-0}{s_D/\sqrt n}
     </p>
 
     <p>
-      By controlling for pair-specific variation, paired designs often achieve more precise and powerful inference.
+      When the two measurements of a pair are positively correlated, the paired design gives more precise and more powerful inference.
     </p>
 
     <div class="concept-box">
@@ -701,7 +743,7 @@ t=\frac{\bar D-0}{s_D/\sqrt n}
 
         <li>Degrees of freedom equal n − 1 where n is the number of pairs</li>
 
-        <li>Pairing often reduces variability and increases power</li>
+        <li>Pairing increases precision when the measurements within pairs are positively correlated</li>
 
         <li>The paired t test should only be used when observations are genuinely linked</li>
 

@@ -4,6 +4,8 @@ title: Statistics Foundations
 description: "Core concepts: data types, variables, populations vs samples, and the basic logic behind statistical reasoning."
 permalink: /foundations/
 sidebar: true
+learning_resource: true
+translation_pair: foundations-section
 ---
 
 <section class="hero hero-section">
@@ -18,6 +20,7 @@ sidebar: true
       </div>
 
       <h1>Statistics Foundations</h1>
+      <p><a href="/ar/foundations/" lang="ar" dir="rtl">اقرأ بالعربية: أسس الإحصاء</a></p>
 
       <p class="lead">
         Build the core mental model of statistics: data, variables, sampling,

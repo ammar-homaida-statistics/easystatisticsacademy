@@ -4,6 +4,8 @@ title: Statistical Models
 description: Parametric models, parameter spaces, identifiability, and modeling assumptions.
 permalink: /mathematical-statistics/statistical-models/
 sidebar: false
+learning_resource: true
+translation_pair: statistical-models-hub
 ---
 
 <section class="hero hero-lesson">
@@ -17,6 +19,8 @@ sidebar: false
       </div>
 
       <h1>Block 1 — Statistical Models</h1>
+      <p><a href="/ar/mathematical-statistics/statistical-models/" lang="ar" dir="rtl">اقرأ بالعربية: النماذج الإحصائية</a></p>
+      <p><a href="/ar/mathematical-statistics/statistical-models/" lang="ar" dir="rtl">اقرأ بالعربية: الوحدة 1 — النماذج الإحصائية</a></p>
       <p class="lead">
         Learn what a statistical model is, how parameters are defined, and why identifiability and assumptions matter.
       </p>

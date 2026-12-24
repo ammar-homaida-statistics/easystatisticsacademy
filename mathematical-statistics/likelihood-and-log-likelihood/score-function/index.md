@@ -4,6 +4,8 @@ title: "3. Score Function"
 description: "Define the score function as the derivative of the log-likelihood and understand its role in estimation."
 permalink: /mathematical-statistics/likelihood-and-log-likelihood/score-function/
 sidebar: false
+learning_resource: true
+translation_pair: score-function
 ---
 
 <!-- SAVE STUDY PROGRESS; keep existing storage keys and labels -->
@@ -39,6 +41,7 @@ sidebar: false
       </div>
 
       <h1>3. Score Function</h1>
+      <p><a href="/ar/mathematical-statistics/likelihood-and-log-likelihood/score-function/" lang="ar" dir="rtl">اقرأ بالعربية: دالة الدرجة</a></p>
 
       <p class="lead">
         The score function is the derivative of the log-likelihood.

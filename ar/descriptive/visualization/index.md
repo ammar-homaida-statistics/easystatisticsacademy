@@ -14,7 +14,7 @@ translation_pair: visualization-hub
 <h1>الوحدة 3 — التمثيل البياني</h1>
 <p class="lead">يحوّل التمثيل البياني الأعداد الخام إلى أنماط مرئية.</p><p class="lead">تعلّمك هذه الوحدة كيف تختار الرسوم وتبنيها وتفسّرها تفسيرًا صحيحًا: مخططات الأعمدة والمدرّجات التكرارية والمخططات الصندوقية ومخططات الانتشار وغيرها، مع تجنب التشويه والعرض المضلل.</p>
 <p><a href="/descriptive/visualization/" lang="en" dir="ltr">English version</a></p>
-<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/descriptive/">قسم الإحصاء الوصفي</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">📈</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>تكشف الرسوم الجيدة البنية بوضوح. أما الرسوم السيئة فتشوّه التفسير وتبالغ في الفروق وتؤدي إلى استنتاجات خاطئة.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

@@ -4,6 +4,8 @@ title: "2. Likelihood and Log-Likelihood"
 description: "Likelihood of a sample and its logarithm: products become sums, underflow is avoided and the maximizer stays the same. Bernoulli example with worked numbers."
 permalink: /mathematical-statistics/likelihood-and-log-likelihood/likelihood-and-log-likelihood/
 sidebar: false
+learning_resource: true
+translation_pair: likelihood-log-likelihood-lesson
 ---
 
 <!-- SAVE STUDY PROGRESS; keep existing storage keys and labels -->
@@ -39,6 +41,7 @@ sidebar: false
       </div>
 
       <h1>2. Likelihood and Log-Likelihood</h1>
+      <p><a href="/ar/mathematical-statistics/likelihood-and-log-likelihood/likelihood-and-log-likelihood/" lang="ar" dir="rtl">اقرأ بالعربية: الإمكان ولوغاريتم الإمكان</a></p>
 
       <p class="lead">
         The likelihood is the central object of parametric estimation. The log-likelihood carries the same information in a form that is easier to use.

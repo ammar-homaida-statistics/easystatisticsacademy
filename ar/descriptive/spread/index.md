@@ -14,7 +14,7 @@ translation_pair: spread-hub
 <h1>الوحدة 5 — مقاييس التشتت</h1>
 <p class="lead">تصف مقاييس المركز القيم النموذجية، وتصف مقاييس التشتت مقدار التباين.</p><p class="lead">تشرح هذه الوحدة مدى تبعثر البيانات أو استقرارها أو تقلّبها فعلًا، باستعمال المدى، والمدى الربيعي (IQR)، والتباين، والانحراف المعياري، ومعامل الاختلاف، والمقاربات الحصينة للتشتت.</p>
 <p><a href="/descriptive/spread/" lang="en" dir="ltr">English version</a></p>
-<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/descriptive/">قسم الإحصاء الوصفي</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">📊</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>قد تتساوى مجموعتان من البيانات في المتوسط وتختلفان تمامًا في سلوكهما؛ فالتشتت يكشف الاستقرار والاتساق وعدم اليقين والمخاطرة.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

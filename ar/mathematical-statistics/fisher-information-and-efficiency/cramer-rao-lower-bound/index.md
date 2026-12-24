@@ -41,7 +41,7 @@ math: true
 <li>يجوز إدخال الاشتقاق بالنسبة إلى <span dir="ltr" style="white-space:nowrap">θ</span> تحت إشارة التكامل، للكثافة <span dir="ltr" style="white-space:nowrap">f</span> وللجداء <span dir="ltr" style="white-space:nowrap">T f</span> معًا.</li>
 <li><span dir="ltr" style="white-space:nowrap">T</span> غير متحيز لكل <span dir="ltr" style="white-space:nowrap">θ</span> في جوار القيمة المدروسة، لا عند قيمة واحدة فقط.</li>
 </ul>
-<p>لمناقشة هذه الشروط انظر <a href="/mathematical-statistics/likelihood-and-log-likelihood/regularity-conditions-preview/" hreflang="en" lang="en" dir="ltr">Regularity Conditions (English)</a>.</p>
+<p>لمناقشة هذه الشروط انظر <a href="/ar/mathematical-statistics/likelihood-and-log-likelihood/regularity-conditions-preview/">شروط الانتظام</a>.</p>
 <h2>2. البرهان</h2>
 <p>لتكن <span dir="ltr" style="white-space:nowrap">f(x; θ)</span> كثافة العيّنة كلها. دالة الدرجة (<span dir="ltr" style="white-space:nowrap">score</span>) هي:</p>
 <div class="esa-math-ltr" dir="ltr">\[

@@ -1,0 +1,543 @@
+---
+layout: default
+title: "Residuals, Leverage and the Hat Matrix — Regression Course, Lesson 3.2"
+description: "University-level lesson on regression diagnostics: leverage as a distance, standardized and studentized residuals, deletion formulas, PRESS and the outlier test, with R and Python."
+permalink: /courses/regression/module-3/residuals-leverage-hat-matrix/
+sidebar: false
+math: true
+learning_resource: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Course</span>
+      <span class="badge">Regression Analysis</span>
+      <span class="badge">Module 3 · Diagnostics</span>
+      <span class="badge">Lesson 3.2</span>
+    </div>
+    <h1>Lesson 3.2 — Residuals, Leverage and the Hat Matrix</h1>
+    <p class="lead">How to find cases with unusual predictors or unusual responses, and what a deleted case would change.</p>
+    <p class="muted-mini">Level: Intermediate · Study time: 50 min + exercises · Prerequisites: Lessons 2.3, 2.4, 2.6 and 3.1 · Data: Auto MPG (UCI, CC BY 4.0)</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/courses/regression/module-3/">Module 3 lessons</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-3-2.py">Python script</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-3-2.R">R script</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol><li><a href="#learning-objectives">Learning objectives</a></li><li><a href="#motivation">Motivation</a></li><li><a href="#notation-for-this-lesson">Notation for this lesson</a></li><li><a href="#theory">Theory</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#common-misconceptions">Common misconceptions</a></li><li><a href="#key-takeaways">Key takeaways</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#references">References</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> Learning objectives</h2>
+<p>By the end of this lesson you will be able to:</p>
+<ol type="1">
+<li>read leverage as a distance, and name the values that are unusual;</li>
+<li>explain why residuals have unequal variances even if the errors do not;</li>
+<li>tell raw, standardized and studentized residuals apart, and find them in R;</li>
+<li>calculate the effect of deleting a case without fitting the model again;</li>
+<li>test for an outlier with a correct error rate, and say what an outlier does not tell you.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> Motivation</h2>
+<p>In the car model of Lesson 2.12 one car has a leverage of 0.10, more than six times the average. It is a station wagon that is fitted well. Another car, a pickup truck, uses 2.7 gallons per 100 miles more than the model says. Its leverage is close to the average.</p>
+<p>The two cars are unusual in different ways. Leverage is about the predictors, residuals are about the response, and neither replaces the other. Both come from one matrix.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> Notation for this lesson</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{H}\)</span></td>
+<td>hat matrix, <span class="math inline">\(\hat{\mathbf{y}} = \mathbf{H}\mathbf{y}\)</span>, with elements <span class="math inline">\(h_{ij}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(h_{ii}\)</span></td>
+<td>leverage of case <span class="math inline">\(i\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(m\)</span></td>
+<td>residual degrees of freedom, <span class="math inline">\(n - p - 1\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(r_i\)</span></td>
+<td>standardized residual (internal)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(t_i\)</span></td>
+<td>studentized residual (external)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\hat\sigma_{(i)},\ \hat y_{(i)}\)</span></td>
+<td>estimate and fitted value from the data without case <span class="math inline">\(i\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>Assumptions used in this lesson</strong>
+</p>
+<p>Section 4.1 and Theorem 3.2.3 need only A0. The variances in Section 4.2 need A1–A3. The exact distribution in Section 4.4 needs A4 as well.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> Theory</h2>
+<h3 data-number="4.1" id="leverage-is-a-distance"><span class="header-section-number">4.1</span> Leverage is a distance</h3>
+<p>Each fitted value is a weighted sum of all observations: <span class="math display">\[\hat y_i = h_{ii}y_i + \sum_{j\ne i} h_{ij}y_j.\]</span> The leverage <span class="math inline">\(h_{ii}\)</span> is the weight that a case has in its own fitted value.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 3.2.1 (Leverage)</strong>
+</p>
+<p>For a model with an intercept:</p>
+<ul>
+<li>the leverages add up to <span class="math inline">\(p + 1\)</span>, so their average is <span class="math inline">\((p + 1)/n\)</span>;</li>
+<li><span class="math inline">\(1/n \le h_{ii} \le 1\)</span>, and <span class="math inline">\(h_{ii} \le 1/c\)</span> if <span class="math inline">\(c\)</span> cases have the same predictor values;</li>
+<li><span class="math inline">\(h_{ii} = \dfrac1n + \dfrac{d_i^2}{n - 1}\)</span>, where <span class="math inline">\(d_i\)</span> is the Mahalanobis distance of case <span class="math inline">\(i\)</span> from the mean of the predictors.</li>
+</ul>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p><strong>Sum.</strong> <span class="math inline">\(\operatorname{tr}\mathbf{H} = \operatorname{tr}(\mathbf{X}^\top\mathbf{X}\mathbf{C}) = p + 1\)</span>.</p>
+<p><strong>Upper bound.</strong> <span class="math inline">\(\mathbf{H}\)</span> is symmetric and idempotent, so <span class="math inline">\(h_{ii} = \sum_j h_{ij}^2\)</span>. Cases with the same predictors have <span class="math inline">\(h_{ij} = h_{ii}\)</span>. With <span class="math inline">\(c\)</span> of them, <span class="math inline">\(h_{ii} \ge c\,h_{ii}^2\)</span>.</p>
+<p><strong>Distance.</strong> Centre the predictors. The intercept column is then orthogonal to the others, and <span class="math display">\[h_{ii} = \frac1n + (\mathbf{x}_i - \bar{\mathbf{x}})^\top[(n - 1)\mathbf{S}]^{-1}(\mathbf{x}_i - \bar{\mathbf{x}}),\]</span> where <span class="math inline">\(\mathbf{x}_i\)</span> contains the predictors only and <span class="math inline">\(\mathbf{S}\)</span> is their covariance matrix. The second term is not negative, which gives the lower bound.</p>
+</details>
+<p>The distance takes the correlation of the predictors into account. A car can have an ordinary weight and a common horsepower, and still be unusual as a <strong>combination</strong>. Common limits for a closer look are <span class="math inline">\(2(p + 1)/n\)</span> and <span class="math inline">\(3(p + 1)/n\)</span>. They are rules of thumb, not tests (Hoaglin and Welsch 1978).</p>
+<h3 data-number="4.2" id="residuals-are-not-errors"><span class="header-section-number">4.2</span> Residuals are not errors</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 3.2.2 (Covariance of the residuals)</strong>
+</p>
+<p>Under A0–A3, <span class="math inline">\(\mathbf{e} = (\mathbf{I} - \mathbf{H})\boldsymbol\varepsilon\)</span>. So <span class="math inline">\(E(\mathbf{e}) = \mathbf{0}\)</span> and <span class="math display">\[\operatorname{Var}(e_i) = \sigma^2(1 - h_{ii}),\]</span> <span class="math display">\[\operatorname{Cov}(e_i, e_j) = -\sigma^2 h_{ij}\quad (i \ne j).\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p><span class="math inline">\(\mathbf{e} = (\mathbf{I} - \mathbf{H})\mathbf{y}\)</span> and <span class="math inline">\((\mathbf{I} - \mathbf{H})\mathbf{X} = \mathbf{0}\)</span>. The covariance matrix is <span class="math display">\[\sigma^2(\mathbf{I} - \mathbf{H})(\mathbf{I} - \mathbf{H})^\top = \sigma^2(\mathbf{I} - \mathbf{H}).\]</span></p>
+</details>
+<p>A case with high leverage pulls the fit towards itself, so its residual tends to be small. <strong>The most dangerous cases can have the smallest residuals.</strong> Dividing by the estimated standard deviation gives the standardized residual <span class="math display">\[r_i = \frac{e_i}{\hat\sigma\sqrt{1 - h_{ii}}}.\]</span></p>
+<p>Plot residuals against fitted values, not against <span class="math inline">\(y\)</span>. With an intercept, the correlation of <span class="math inline">\(\mathbf{e}\)</span> with <span class="math inline">\(\hat{\mathbf{y}}\)</span> is exactly 0, but with <span class="math inline">\(\mathbf{y}\)</span> it is <span class="math inline">\(\sqrt{1 - R^2}\)</span>. A plot against <span class="math inline">\(y\)</span> always shows a slope, even for a perfect model.</p>
+<h3 data-number="4.3" id="deleting-a-case"><span class="header-section-number">4.3</span> Deleting a case</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 3.2.3 (Deletion without refitting)</strong>
+</p>
+<p>If <span class="math inline">\(h_{ii} &lt; 1\)</span>, the error of predicting case <span class="math inline">\(i\)</span> from the other cases is <span class="math display">\[y_i - \hat y_{(i)} = \frac{e_i}{1 - h_{ii}}.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Replace <span class="math inline">\(y_i\)</span> by <span class="math inline">\(\hat y_{(i)}\)</span> and fit all <span class="math inline">\(n\)</span> cases. The coefficients from the data without case <span class="math inline">\(i\)</span> still minimise the sum of squares, because the changed case adds 0 to it. So the fitted value at case <span class="math inline">\(i\)</span> is <span class="math inline">\(\hat y_{(i)}\)</span>.</p>
+<p>Only <span class="math inline">\(y_i\)</span> has changed, so the fitted value also equals <span class="math inline">\(\hat y_i + h_{ii}(\hat y_{(i)} - y_i)\)</span>. Setting the two equal gives <span class="math display">\[(y_i - \hat y_{(i)})(1 - h_{ii}) = y_i - \hat y_i.\]</span></p>
+</details>
+<p>The sum of the squared errors <span class="math inline">\(e_i/(1 - h_{ii})\)</span> is called PRESS. It is the leave-one-out cross-validation error, from a single fit. Module 4 uses it to compare models.</p>
+<h3 data-number="4.4" id="studentized-residuals"><span class="header-section-number">4.4</span> Studentized residuals and the outlier test</h3>
+<p>In <span class="math inline">\(r_i\)</span> an outlier is also part of <span class="math inline">\(\hat\sigma\)</span> and hides itself. The studentized residual uses the estimate without case <span class="math inline">\(i\)</span>: <span class="math display">\[t_i = \frac{e_i}{\hat\sigma_{(i)}\sqrt{1 - h_{ii}}}.\]</span></p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 3.2.4 (Distribution)</strong>
+</p>
+<p>With <span class="math inline">\(m = n - p - 1\)</span>, <span class="math display">\[t_i = r_i\sqrt{\frac{m - 1}{m - r_i^2}}.\]</span> Under A0–A4, <span class="math inline">\(t_i\)</span> has exactly the <span class="math inline">\(t\)</span>-distribution with <span class="math inline">\(m - 1\)</span> degrees of freedom.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Add a column to the model that is 1 for case <span class="math inline">\(i\)</span> and 0 otherwise. This column fits case <span class="math inline">\(i\)</span> perfectly, so the other coefficients are those without case <span class="math inline">\(i\)</span>, and the coefficient of the new column is <span class="math inline">\(e_i/(1 - h_{ii})\)</span> by Theorem 3.2.3.</p>
+<p>The new SSE is <span class="math inline">\(\mathrm{SSE} - e_i^2/(1 - h_{ii})\)</span>, with <span class="math inline">\(m - 1\)</span> degrees of freedom. The <span class="math inline">\(t\)</span>-statistic of the new column is <span class="math inline">\(t_i\)</span>, and its distribution follows from Lesson 2.6. Inserting <span class="math inline">\(\hat\sigma^2 = \mathrm{SSE}/m\)</span> gives the formula.</p>
+</details>
+<p>One <span class="math inline">\(t_i\)</span> chosen in advance can be compared with the <span class="math inline">\(t\)</span>-distribution. But we look at the <strong>largest of <span class="math inline">\(n\)</span></strong> values, and about 5% of all cases lie beyond ±2 in a perfect model. The Bonferroni limit uses <span class="math inline">\(\alpha/n\)</span> instead of <span class="math inline">\(\alpha\)</span>. It keeps the probability of any false alarm at or below <span class="math inline">\(\alpha\)</span>, and it does not need independent residuals.</p>
+<p>The test looks at one case at a time. Two similar outliers can hide each other, because each of them stays in the data when the other is deleted. This is called <strong>masking</strong>.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> Worked example</h2>
+<h3 data-number="5.1" id="leverage-in-the-car-model"><span class="header-section-number">5.1</span> Leverage in the car model</h3>
+<p>The model has 6 coefficients and 392 cars, so the average leverage is 0.0153 and twice the average is 0.0306. Nine cars lie above it. The first four are:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Car</th>
+<th>Year</th>
+<th>Weight (lb)</th>
+<th>Horsepower</th>
+<th>Leverage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Buick Estate Wagon</td>
+<td>1970</td>
+<td>3086</td>
+<td>225</td>
+<td>0.101</td>
+</tr>
+<tr class="even">
+<td>Pontiac Grand Prix</td>
+<td>1973</td>
+<td>4278</td>
+<td>230</td>
+<td>0.049</td>
+</tr>
+<tr class="odd">
+<td>Mercedes-Benz 300D</td>
+<td>1979</td>
+<td>3530</td>
+<td>77</td>
+<td>0.039</td>
+</tr>
+<tr class="even">
+<td>Pontiac Catalina</td>
+<td>1970</td>
+<td>4425</td>
+<td>225</td>
+<td>0.038</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Buick is not extreme in weight, and other cars have 225 hp as well. But all others with so much power are much heavier. A combination like this should be checked against the source, because it may be an error in the data file. The Mercedes is unusual in the opposite direction: a heavy diesel car with little power.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto &lt;- transform(auto, use = 100 / mpg, w = weight / 1000, hp = horsepower / 100,
+                  year = model_year - 76, region = factor(origin))
+model &lt;- lm(use ~ w + hp + year + region, data = auto)
+h &lt;- hatvalues(model); n &lt;- nrow(auto); k &lt;- length(coef(model))
+c(sum = sum(h), average = mean(h), limit = 2 * k / n, above = sum(h &gt; 2 * k / n))
+head(cbind(auto[c(&quot;car_name&quot;, &quot;model_year&quot;, &quot;weight&quot;, &quot;horsepower&quot;)], leverage = round(h, 3))[order(-h), ], 4)
+P &lt;- model.matrix(model)[, -1]
+max(abs(h - 1 / n - mahalanobis(P, colMeans(P), cov(P)) / (n - 1)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+X = np.column_stack([np.ones(len(auto)), auto[&quot;weight&quot;] / 1000, auto[&quot;horsepower&quot;] / 100, auto[&quot;model_year&quot;] - 76,
+                     auto[&quot;origin&quot;] == 2, auto[&quot;origin&quot;] == 3]).astype(float)
+y = 100 / auto[&quot;mpg&quot;].to_numpy()                          # gallons per 100 miles
+n, k = X.shape                                            # k = p + 1
+Q, _ = np.linalg.qr(X)
+h = np.sum(Q**2, axis=1)                                  # leverage without the n x n matrix H
+print(f&quot;sum {h.sum():.4f}, average {h.mean():.4f}, 2k/n = {2 * k / n:.4f}: {np.sum(h &gt; 2 * k / n)} cars above it&quot;)
+show = auto[[&quot;car_name&quot;, &quot;model_year&quot;, &quot;weight&quot;, &quot;horsepower&quot;]].assign(leverage=h.round(3))
+print(show.sort_values(&quot;leverage&quot;, ascending=False).head(4).to_string(index=False))
+P = X[:, 1:]; dev = P - P.mean(axis=0)
+d2 = np.sum(dev @ np.linalg.inv(np.cov(P.T)) * dev, axis=1)
+print(f&quot;largest difference from 1/n + d^2/(n - 1): {np.max(np.abs(h - 1 / n - d2 / (n - 1))):.1e}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>sum 6.0000, average 0.0153, 2k/n = 0.0306: 9 cars above it
+               car_name  model_year  weight  horsepower  leverage
+buick estate wagon (sw)          70    3086       225.0     0.101
+     pontiac grand prix          73    4278       230.0     0.049
+     mercedes benz 300d          79    3530        77.0     0.039
+       pontiac catalina          70    4425       225.0     0.038
+largest difference from 1/n + d^2/(n - 1): 1.4e-16</code></pre>
+</details>
+</div>
+<h3 data-number="5.2" id="residuals-in-the-car-model"><span class="header-section-number">5.2</span> Residuals and outliers</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Car</th>
+<th>mpg</th>
+<th>Fitted</th>
+<th><span class="math inline">\(e\)</span></th>
+<th>Leverage</th>
+<th><span class="math inline">\(r\)</span></th>
+<th><span class="math inline">\(t\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hi 1200D</td>
+<td>9</td>
+<td>11.9</td>
+<td>2.69</td>
+<td>0.018</td>
+<td>4.74</td>
+<td>4.88</td>
+</tr>
+<tr class="even">
+<td>Oldsmobile Omega</td>
+<td>11</td>
+<td>15.0</td>
+<td>2.43</td>
+<td>0.022</td>
+<td>4.29</td>
+<td>4.39</td>
+</tr>
+<tr class="odd">
+<td>Ford Mustang II</td>
+<td>13</td>
+<td>18.5</td>
+<td>2.29</td>
+<td>0.007</td>
+<td>4.01</td>
+<td>4.09</td>
+</tr>
+<tr class="even">
+<td>Chevy C20</td>
+<td>10</td>
+<td>12.4</td>
+<td>1.94</td>
+<td>0.022</td>
+<td>3.43</td>
+<td>3.48</td>
+</tr>
+</tbody>
+</table></div>
+<p>The residuals are in gallons per 100 miles; the fitted values are transformed back to mpg. The Bonferroni limit is 3.87, so three cars lie above it. For the largest, the adjusted <span class="math inline">\(p\)</span>-value is 0.0006.</p>
+<p>What follows? The Hi 1200D and the Chevy C20 are trucks, and the data contain only a few. The model may simply not hold for them. The test also assumes normal errors with equal variances, and Lesson 2.12 rejected equal variances. Large residuals are more common in such data, so the <span class="math inline">\(p\)</span>-value is not exact. <strong>An outlier is a question to the data, not a reason for deleting a case.</strong></p>
+<p>In total, 22 cars lie beyond ±2, while 18 are expected in a perfect model. This count alone would not be alarming. The size of the largest values is.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>e &lt;- residuals(model); r &lt;- rstandard(model); t_i &lt;- rstudent(model); df &lt;- df.residual(model)
+out &lt;- data.frame(car = auto$car_name, mpg = auto$mpg, fitted_mpg = 100 / fitted(model), e, h, r, t = t_i)
+head(transform(out[order(-abs(t_i)), ], fitted_mpg = round(fitted_mpg, 1), e = round(e, 2), h = round(h, 3),
+               r = round(r, 2), t = round(t, 2)), 4)
+p_one &lt;- 2 * pt(-max(abs(t_i)), df - 1)
+c(p = p_one, bonferroni_p = min(1, n * p_one), limit = qt(1 - 0.025 / n, df - 1))
+c(above_2 = sum(abs(t_i) &gt; 2), expected = n * 2 * pt(-2, df - 1))
+c(with_fitted = cor(e, fitted(model)), with_y = cor(e, auto$use))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>e = y - Q @ (Q.T @ y)
+df = n - k
+s2 = e @ e / df
+r = e / np.sqrt(s2 * (1 - h))                             # standardized (internal)
+t = r * np.sqrt((df - 1) / (df - r**2))                   # studentized (external)
+out = auto[[&quot;car_name&quot;, &quot;mpg&quot;]].assign(fitted_mpg=(100 / (y - e)).round(1), e=e.round(2), leverage=h.round(3),
+                                       r=r.round(2), t=t.round(2))
+print(out.iloc[np.argsort(-np.abs(t))[:4]].to_string(index=False))
+i = np.argmax(np.abs(t))
+p_one = 2 * stats.t.sf(abs(t[i]), df - 1)
+print(f&quot;largest |t| = {abs(t[i]):.2f}: p = {p_one:.1e}, Bonferroni p = {min(1, n * p_one):.1e}&quot;)
+print(f&quot;Bonferroni limit {stats.t.ppf(1 - 0.025 / n, df - 1):.2f}; |t| &gt; 2: {np.sum(np.abs(t) &gt; 2)} cars, expected {n * 2 * stats.t.sf(2, df - 1):.0f}&quot;)
+print(f&quot;correlation of e with fitted values {abs(np.corrcoef(e, y - e)[0, 1]):.2f}, with y {np.corrcoef(e, y)[0, 1]:.2f}&quot;)
+
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(figsize=(6.8, 4.0))
+ax.scatter(h, t, s=12, alpha=0.45, color=&quot;#475569&quot;)
+limit = stats.t.ppf(1 - 0.025 / n, df - 1)
+for v in (-limit, limit): ax.axhline(v, color=&quot;#c2410c&quot;, linestyle=&quot;--&quot;, linewidth=1.5)
+ax.axvline(2 * k / n, color=&quot;#1d4ed8&quot;, linestyle=&quot;:&quot;, linewidth=1.5)
+for j, name, dx in [(np.argmax(h), &quot;buick estate wagon&quot;, -6), (i, &quot;hi 1200d&quot;, 6)]:
+    ax.scatter(h[j], t[j], s=40, color=&quot;#c2410c&quot;)
+    ax.annotate(name, (h[j], t[j]), xytext=(dx, 8), textcoords=&quot;offset points&quot;, ha=&quot;right&quot; if dx &lt; 0 else &quot;left&quot;)
+ax.set_ylim(-4.6, 6); ax.set_xlabel(&quot;leverage&quot;); ax.set_ylabel(&quot;studentized residual&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>        car_name  mpg  fitted_mpg    e  leverage    r    t
+        hi 1200d  9.0        11.9 2.69     0.018 4.74 4.88
+oldsmobile omega 11.0        15.0 2.43     0.022 4.29 4.39
+ ford mustang ii 13.0        18.5 2.29     0.007 4.01 4.09
+       chevy c20 10.0        12.4 1.94     0.022 3.43 3.48
+largest |t| = 4.88: p = 1.6e-06, Bonferroni p = 6.1e-04
+Bonferroni limit 3.87; |t| &gt; 2: 22 cars, expected 18
+correlation of e with fitted values 0.00, with y 0.34</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-3-2-fig1.png" alt="Studentized residuals against leverage for 392 cars. Three cars lie above the dashed Bonferroni limit, all with low leverage. The Buick Estate Wagon has the highest leverage and an ordinary residual." loading="lazy" width="900">
+<figcaption>
+Studentized residuals against leverage for 392 cars. Three cars lie above the dashed Bonferroni limit, all with low leverage. The Buick Estate Wagon has the highest leverage and an ordinary residual.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.3" id="leaving-one-car-out"><span class="header-section-number">5.3</span> Leaving one car out</h3>
+<p>We check Theorem 3.2.3 by really fitting the model again:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Car</th>
+<th><span class="math inline">\(e\)</span></th>
+<th><span class="math inline">\(e/(1 - h)\)</span></th>
+<th>Refitted</th>
+<th>Weight coefficient</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hi 1200D</td>
+<td>2.690</td>
+<td>2.740</td>
+<td>2.740</td>
+<td>1.184 → 1.176</td>
+</tr>
+<tr class="even">
+<td>Buick Estate Wagon</td>
+<td>0.413</td>
+<td>0.459</td>
+<td>0.459</td>
+<td>1.184 → 1.200</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Buick changes the weight coefficient twice as much as the largest outlier, although its residual is small. Influence needs both leverage and a residual. The next lessons of this module will combine them in one measure.</p>
+<p>PRESS is 131.2, compared with an SSE of 126.6. The typical error for a car that was left out is 0.578 gallons per 100 miles, compared with 0.568 for the cars in the fit. The difference is small, because 6 coefficients are few for 392 cars.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>for (j in c(which.max(abs(t_i)), which.max(h))) {
+  small &lt;- update(model, data = auto[-j, ])
+  error &lt;- auto$use[j] - predict(small, auto[j, ])
+  print(c(e = unname(e[j]), shortcut = unname(e[j] / (1 - h[j])), refitted = unname(error),
+          weight_all = unname(coef(model)[2]), weight_without = unname(coef(small)[2])))
+}
+press &lt;- sum((e / (1 - h))^2)
+c(SSE = sum(e^2), PRESS = press, error_data = sqrt(mean(e^2)), error_left_out = sqrt(press / n))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>def without(j):
+    keep = np.arange(n) != j
+    b = np.linalg.lstsq(X[keep], y[keep], rcond=None)[0]
+    res = y[keep] - X[keep] @ b
+    return b, y[j] - X[j] @ b, np.sqrt(res @ res / (df - 1))
+
+b_all = np.linalg.lstsq(X, y, rcond=None)[0]
+for j in (i, np.argmax(h)):
+    b, error, s = without(j)
+    print(f&quot;{auto[&#x27;car_name&#x27;][j]}: e = {e[j]:.3f}, e/(1 - h) = {e[j] / (1 - h[j]):.3f}, refitted {error:.3f}, &quot;
+          f&quot;t = {t[j]:.3f}, refitted {e[j] / (s * np.sqrt(1 - h[j])):.3f}&quot;)
+    print(f&quot;   weight coefficient {b_all[1]:.3f} -&gt; {b[1]:.3f}, horsepower {b_all[2]:.3f} -&gt; {b[2]:.3f}&quot;)
+press = np.sum((e / (1 - h))**2)
+print(f&quot;SSE {e @ e:.1f}, PRESS {press:.1f}; error for the data {np.sqrt(e @ e / n):.3f}, for left-out cars {np.sqrt(press / n):.3f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>hi 1200d: e = 2.690, e/(1 - h) = 2.740, refitted 2.740, t = 4.879, refitted 4.879
+   weight coefficient 1.184 -&gt; 1.176, horsepower 0.805 -&gt; 0.779
+buick estate wagon (sw): e = 0.413, e/(1 - h) = 0.459, refitted 0.459, t = 0.760, refitted 0.760
+   weight coefficient 1.184 -&gt; 1.200, horsepower 0.805 -&gt; 0.767
+SSE 126.6, PRESS 131.2; error for the data 0.568, for left-out cars 0.578</code></pre>
+</details>
+</div>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> Common misconceptions</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>Misconceptions</strong>
+</p>
+<ol type="1">
+<li><strong>“High leverage means a bad case.”</strong> — It means unusual predictors. If the case follows the model, it makes the estimates more precise.</li>
+<li><strong>“A small residual means that a case is harmless.”</strong> — A case with leverage near 1 always has a small residual.</li>
+<li><strong>“Beyond ±2 is an outlier.”</strong> — In a perfect model about 5% of the cases are there. With 392 cases this is 18 or so.</li>
+<li><strong>“Unequal residual variances prove unequal error variances.”</strong> — Raw residuals have unequal variances whenever the leverages differ. Use standardized or studentized residuals in plots.</li>
+<li><strong>“Delete outliers until none is left.”</strong> — Each deletion makes <span class="math inline">\(\hat\sigma\)</span> smaller and creates new outliers. The final standard errors are then too small.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> Key takeaways</h2>
+<ul>
+<li>Leverage measures the distance of a case from the centre of the predictors. It does not use the response.</li>
+<li>Residuals have the variance <span class="math inline">\(\sigma^2(1 - h_{ii})\)</span> and are correlated, even if the errors are not.</li>
+<li>Dividing by <span class="math inline">\(1 - h_{ii}\)</span> gives the prediction error without the case; no second fit is needed.</li>
+<li>In R, <code>rstandard</code> gives <span class="math inline">\(r_i\)</span> and <code>rstudent</code> gives <span class="math inline">\(t_i\)</span>. Only <span class="math inline">\(t_i\)</span> has an exact <span class="math inline">\(t\)</span>-distribution.</li>
+<li>Compare the largest <span class="math inline">\(|t_i|\)</span> with the Bonferroni limit, then look for the reason.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> Exercises</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> A. Conceptual</h3>
+<p><strong>A.1</strong> (★). A model with an intercept and 3 predictors is fitted to 80 cases. What is the average leverage? A case has leverage 0.12. Is this unusual?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The average is <span class="math inline">\(4/80 = 0.05\)</span>, and twice the average is 0.10. The case is above it and deserves a look, but 0.12 is below three times the average, 0.15.</p>
+</details>
+<p><strong>A.2</strong> (★★). Why does a plot of the residuals against <span class="math inline">\(y\)</span> show a rising pattern in every regression with <span class="math inline">\(R^2 &lt; 1\)</span>?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Because <span class="math inline">\(\mathbf{y} = \hat{\mathbf{y}} + \mathbf{e}\)</span> contains the residuals. The correlation is <span class="math inline">\(\sqrt{1 - R^2}\)</span>, here 0.34. The pattern says nothing about the assumptions.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> B. Mathematical</h3>
+<p><strong>B.1</strong> (★★). Show that <span class="math inline">\(|r_i| \le \sqrt{m}\)</span>, and find <span class="math inline">\(t_i\)</span> when the bound is reached.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The SSE without case <span class="math inline">\(i\)</span> is <span class="math display">\[\mathrm{SSE} - \frac{e_i^2}{1 - h_{ii}} = \hat\sigma^2(m - r_i^2),\]</span> and it cannot be negative. If <span class="math inline">\(r_i^2 = m\)</span>, the other cases are fitted perfectly, and <span class="math inline">\(|t_i|\)</span> is infinite. So standardized residuals are bounded in small samples: with <span class="math inline">\(m = 3\)</span>, no <span class="math inline">\(|r_i|\)</span> exceeds 1.73.</p>
+</details>
+<p><strong>B.2</strong> (★★). For the mean of <span class="math inline">\(n\)</span> values (a model with an intercept only), find the leverages and the leave-one-out error.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>All <span class="math inline">\(h_{ii} = 1/n\)</span>. The leave-one-out error is <span class="math display">\[\frac{y_i - \bar y}{1 - 1/n} = \frac{n}{n - 1}(y_i - \bar y).\]</span> This is the distance of <span class="math inline">\(y_i\)</span> from the mean of the other <span class="math inline">\(n - 1\)</span> values.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> C. Applied</h3>
+<p><strong>C.1</strong> (★). For the Pontiac Grand Prix, <span class="math inline">\(e = -1.539\)</span>, <span class="math inline">\(h = 0.049\)</span> and <span class="math inline">\(\hat\sigma = 0.5727\)</span>. Calculate <span class="math inline">\(r\)</span> and <span class="math inline">\(t\)</span> with <span class="math inline">\(m = 386\)</span>.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p><span class="math display">\[r = \frac{-1.539}{0.5727\sqrt{0.951}} = -2.76,\]</span> <span class="math display">\[t = -2.76\sqrt{\frac{385}{386 - 7.6}} = -2.78.\]</span> With so many degrees of freedom the two hardly differ.</p>
+</details>
+<p><strong>C.2</strong> (★★). Six values are 1, 2, 3, 2, 1 and 50, and we fit only a mean. Calculate <span class="math inline">\(r\)</span> and <span class="math inline">\(t\)</span> for the last value.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The mean is 9.83 and <span class="math inline">\(\hat\sigma = 19.69\)</span>. With <span class="math inline">\(h = 1/6\)</span>, <span class="math display">\[r = \frac{40.17}{19.69\cdot0.9129} = 2.23,\]</span> close to its bound <span class="math inline">\(\sqrt5 = 2.24\)</span>. The other values have mean 1.8 and standard deviation 0.837, so <span class="math display">\[t = \frac{50 - 1.8}{0.837\sqrt{1 + 1/5}} = 52.6.\]</span> The internal version hides the outlier, the external one shows it.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> References</h2>
+<ul>
+<li>Hoaglin, D. C., &amp; Welsch, R. E. (1978). The hat matrix in regression and ANOVA. <em>The American Statistician</em>, 32(1), 17–22.</li>
+<li>Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley.</li>
+<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/courses/regression/module-3/assumptions-and-violations/">← Lesson 3.1: What Each Assumption Does</a>
+      <a class="btn" href="/courses/regression/module-3/">Module 3 lessons →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+</style>

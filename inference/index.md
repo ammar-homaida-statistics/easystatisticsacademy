@@ -4,6 +4,8 @@ title: Statistical Inference
 description: Learn how sample data are used to estimate population characteristics, quantify uncertainty, and evaluate evidence.
 permalink: /inference/
 sidebar: false
+learning_resource: true
+translation_pair: inference-section
 ---
 
 <!-- HERO -->
@@ -22,6 +24,7 @@ sidebar: false
       </div>
 
       <h1>Statistical Inference</h1>
+      <p><a href="/ar/inference/" lang="ar" dir="rtl">اقرأ بالعربية: الاستدلال الإحصائي</a></p>
 
       <p class="lead">
         Learn how sample data are used to draw conclusions about larger populations.

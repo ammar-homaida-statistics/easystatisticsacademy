@@ -16,7 +16,7 @@ translation_pair: expectation-variance-hub
 <p class="lead">تصف التوزيعات الاحتمالية عدم اليقين.</p>
 <p class="lead">تطوّر هذه الوحدة الأدوات الرياضية المستعملة لتلخيص المتغيرات العشوائية ومقارنتها وتحليلها. وهي أفكار أساسية للاستدلال الإحصائي والانحدار وتعلم الآلة واتخاذ القرارات الكمية.</p>
 <p class="muted-mini">6 دروس • أسس رياضية • تبني على المتغيرات العشوائية • تمهّد للتوزيعات الشائعة</p>
-<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/probability/">قسم الاحتمالات</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">📐</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>التوقع والتباين من أهم المفاهيم في الاحتمالات والإحصاء. وهما يتيحان لنا قياس السلوك النموذجي وعدم اليقين والاعتماد والنتائج على المدى الطويل.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

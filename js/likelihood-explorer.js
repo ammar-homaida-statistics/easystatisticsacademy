@@ -29,11 +29,11 @@ if(!root)return;
 const AR=root.dataset.locale==="ar",iso=v=>AR?"\u2066"+v+"\u2069":v;
 const TX=AR?{
  invalid:"أدخل عددًا صحيحًا من المحاولات من 1 إلى 200، وعددًا صحيحًا من النجاحات من 0 إلى n.",
- prob:"احتمال العدد المشاهد",rel:"الإمكان النسبي",ll:"لوغاريتم الإمكان",score:"دالة النقاط",none:"غير معرَّفة",
+ prob:"احتمال العدد المشاهد",rel:"الإمكان النسبي",ll:"لوغاريتم الإمكان",score:"الدرجة",none:"غير معرَّفة",
  pc:"احتمال كل عدد ممكن من النجاحات",lc:"الإمكان النسبي بحسب p",
  sum:(a)=>"مجموع الاحتمالات على كل الأعداد الممكنة 1. أما المساحة تحت دالة الإمكان فهي "+iso(a)+".",
  inner:(m)=>" تقدير الإمكان الأعظم هو "+iso(m)+".",
- edge:(m,s)=>" تقدير الإمكان الأعظم هو "+iso(m)+"، وهو على الحد، ودالة النقاط هناك "+iso(s)+" وليست صفرًا."
+ edge:(m,s)=>" تقدير الإمكان الأعظم هو "+iso(m)+"، وهو على الحد، والدرجة هناك "+iso(s)+" وليست صفرًا."
 }:{
  invalid:"Enter a whole number of trials from 1 to 200 and a whole number of successes from 0 to n.",
  prob:"Probability of the observed count",rel:"Relative likelihood",ll:"Log-likelihood",score:"Score",none:"not defined",

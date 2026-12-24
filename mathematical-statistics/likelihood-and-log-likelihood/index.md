@@ -4,6 +4,8 @@ title: Likelihood & Log-Likelihood
 description: Likelihood functions, log-likelihood, score function, and interpretation.
 permalink: /mathematical-statistics/likelihood-and-log-likelihood/
 sidebar: false
+learning_resource: true
+translation_pair: likelihood-and-log-likelihood-hub
 ---
 
 <section class="hero hero-lesson">
@@ -17,6 +19,8 @@ sidebar: false
       </div>
 
       <h1>Block 2 — Likelihood & Log-Likelihood</h1>
+      <p><a href="/ar/mathematical-statistics/likelihood-and-log-likelihood/" lang="ar" dir="rtl">اقرأ بالعربية: الإمكان ولوغاريتم الإمكان</a></p>
+      <p><a href="/ar/mathematical-statistics/likelihood-and-log-likelihood/" lang="ar" dir="rtl">اقرأ بالعربية: الوحدة 2 — الإمكان ولوغاريتم الإمكان</a></p>
       <p class="lead">
         Learn likelihood as a function of parameters, and why log-likelihood, score, and information appear naturally.
       </p>

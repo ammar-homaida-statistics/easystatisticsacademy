@@ -17,7 +17,7 @@ translation_pair: confidence-intervals-hub
 <p class="lead">توفر فترات الثقة طريقة منظمة لقياس عدم اليقين حول التقديرات الإحصائية.</p>
 <p class="lead">تطوّر هذه الوحدة التقدير بفترة من المبادئ الأولى، وتبيّن كيف تجتمع التقديرات والأخطاء المعيارية والقيم الحرجة لإنتاج عبارات مفيدة عن عدم اليقين.</p>
 <p class="muted-mini">12 درسًا • أدوات الاستدلال الجوهرية • تبني على أسس الاستدلال • تمهّد لاختبار الفرضيات</p>
-<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/inference/">قسم الاستدلال الإحصائي</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">📏</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>التقديرات النقطية وحدها ناقصة. وتوفر فترات الثقة سياق عدم اليقين اللازم لاستنتاجات إحصائية مسؤولة وقرارات مبنية على الأدلة.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

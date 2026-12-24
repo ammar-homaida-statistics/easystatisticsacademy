@@ -14,7 +14,7 @@ translation_pair: data-variables-hub
 <h1>الوحدة 1 — البيانات والمتغيرات</h1>
 <p class="lead">قبل أن يلخّص الإحصاء البيانات تلخيصًا صحيحًا، علينا أن نفهم ما الذي تمثّله البيانات فعلًا.</p><p class="lead">تبني هذه الوحدة الأساس المفاهيمي لكل عمل إحصائي لاحق: المتغيرات، ووحدات المشاهدة، ومجموعات البيانات، والمقاييس، والعمليات الصالحة.</p>
 <p><a href="/descriptive/data-variables/" lang="en" dir="ltr">English version</a></p>
-<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">ابدأ الوحدة</a><a class="btn btn-outline" href="/ar/descriptive/">قسم الإحصاء الوصفي</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">🧩</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>تحدث معظم أخطاء المبتدئين في الإحصاء لأن بنية البيانات فُهمت خطأً قبل أن يبدأ التحليل.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

@@ -4,6 +4,8 @@ title: "5. Regularity Conditions (Preview)"
 description: "Understand why likelihood theory requires assumptions and what regularity conditions guarantee."
 permalink: /mathematical-statistics/likelihood-and-log-likelihood/regularity-conditions-preview/
 sidebar: false
+learning_resource: true
+translation_pair: regularity-conditions-preview
 ---
 
 <!-- SAVE STUDY PROGRESS; keep existing storage keys and labels -->
@@ -39,6 +41,7 @@ sidebar: false
       </div>
 
       <h1>5. Regularity Conditions (Preview)</h1>
+      <p><a href="/ar/mathematical-statistics/likelihood-and-log-likelihood/regularity-conditions-preview/" lang="ar" dir="rtl">اقرأ بالعربية: شروط الانتظام (تمهيد)</a></p>
 
       <p class="lead">
         The powerful results of likelihood theory hold under specific assumptions.

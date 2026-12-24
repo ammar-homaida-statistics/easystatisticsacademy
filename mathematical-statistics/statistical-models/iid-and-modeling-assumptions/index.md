@@ -4,6 +4,8 @@ title: "3. IID and Modeling Assumptions"
 description: "Independent and identically distributed data: the joint density, examples where one property fails, and the effect of clusters on the standard error."
 permalink: /mathematical-statistics/statistical-models/iid-and-modeling-assumptions/
 sidebar: false
+learning_resource: true
+translation_pair: iid-and-modeling-assumptions
 ---
 
 <!-- ✅ Update continue-reading keys -->
@@ -48,6 +50,7 @@ sidebar: false
       </div>
 
       <h1>3. IID and Modeling Assumptions</h1>
+      <p><a href="/ar/mathematical-statistics/statistical-models/iid-and-modeling-assumptions/" lang="ar" dir="rtl">اقرأ بالعربية: الاستقلال وتماثل التوزيع وافتراضات النموذج</a></p>
 
       <p class="lead">
         Many results of estimation theory assume independent observations from one distribution. The assumption is convenient, and the study design decides whether it is reasonable.

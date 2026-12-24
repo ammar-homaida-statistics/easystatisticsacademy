@@ -107,7 +107,7 @@ translation_pair: one-way-anova
       <strong>Key motivation:</strong>
 
       <p>
-        ANOVA allows comparison of multiple means while controlling the overall false-positive rate.
+        ANOVA tests the equality of all means with one test, so the Type I error rate for this overall question stays at α.
       </p>
 
     </div>
@@ -501,7 +501,7 @@ translation_pair: one-way-anova
 
     <ul class="bullets">
 
-      <li>Is always positive</li>
+      <li>Takes no negative values</li>
 
       <li>Is right-skewed</li>
 
@@ -716,7 +716,7 @@ translation_pair: one-way-anova
 
         <li>Large F values indicate stronger evidence against equal means</li>
 
-        <li>A significant result implies at least one mean differs</li>
+        <li>A significant result is evidence that at least one mean differs, not proof</li>
 
         <li>ANOVA does not identify which groups differ</li>
 
