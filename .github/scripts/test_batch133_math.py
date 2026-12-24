@@ -117,7 +117,7 @@ class Course(unittest.TestCase):
         self.assertEqual(f"{f(7321.2337,7097.0971,2,388):.2f}","6.13");self.assertAlmostEqual((1+2*6.1268/388)**-194,.0024,delta=5e-5);self.assertEqual(f"{f(7098.9881,7097.0971,1,388):.2f}","0.10")
         self.assertAlmostEqual(27.603-20.033,7.57,delta=.002);self.assertAlmostEqual(30.451-20.033,10.417,delta=.002);self.assertAlmostEqual(2.3271-.9709,1.3562,places=3)
         s=6.396*math.sqrt(1/79+1/68);self.assertEqual((f"{s:.3f}",f"{(10.4172-7.5695)/s:.2f}"),("1.058","2.69"))
-        for v in ("F = 6.13 on 2 and 388 df, p = 0.0024","7098.99; with codes 1, 3, 2: 7267.05","Japan - Europe: 1.3562, SE 0.7107, t = 1.9082","0.1802","0.0498","18.0% of the samples","6.396\\sqrt{1/79 + 1/68} = 1.058"):self.assertIn(v,x)
+        for v in ("F = 6.13 on 2 and 388 df, p = 0.0024","7098.99; with codes 1, 3, 2: 7267.05","Japan - Europe: 1.3562, SE 0.7107, t = 1.9082","0.1802","0.0498","18.0% of the samples","\\sqrt{\\frac1{79} + \\frac1{68}} = 1.058"):self.assertIn(v,x)
     def test_interaction_lesson(self):
         x=text(page(CR+"interaction-terms/"));F=(7097.0971-6982.7557)/2/(6982.7557/386);self.assertEqual(f"{F:.2f}","3.16");self.assertAlmostEqual((1+2*F/386)**-193,.0435,delta=1e-4)
         self.assertAlmostEqual(2140.501183+1972.344605+2869.909943,6982.7557,places=3);self.assertAlmostEqual(43.14846852+1.124746899,44.27321542,places=6);self.assertAlmostEqual(43.14846852+11.111681542,54.26015006,places=6)

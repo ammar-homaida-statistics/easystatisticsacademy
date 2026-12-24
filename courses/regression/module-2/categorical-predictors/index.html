@@ -471,12 +471,12 @@ Solution
 <p>No. The clearest difference is between Japan and the USA, with <span class="math inline">\(p = 0.0005\)</span>. Europe lies between them and is not clearly different from either. “Not significantly different” is not transitive: it can hold for Europe–USA and Europe–Japan and fail for Japan–USA.</p>
 </details>
 <h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> B. Mathematical</h3>
-<p><strong>B.1</strong> (★★). Use Theorem 2.9.1 to show that <span class="math inline">\(\operatorname{Var}(\hat\beta_j - \hat\beta_l) = \sigma^2(1/n_j + 1/n_l)\)</span> for two levels that are not the reference.</p>
+<p><strong>B.1</strong> (★★). For two levels that are not the reference, use Theorem 2.9.1 to show that <span class="math display">\[\operatorname{Var}(\hat\beta_j - \hat\beta_l) = \sigma^2\Bigl(\frac1{n_j} + \frac1{n_l}\Bigr).\]</span></p>
 <details class="esa-solution">
 <summary>
 Solution
 </summary>
-<p>The variance of the difference is <span class="math inline">\(\operatorname{Var}(\hat\beta_j) + \operatorname{Var}(\hat\beta_l) - 2\operatorname{Cov}(\hat\beta_j, \hat\beta_l)\)</span>. Inserting the theorem gives <span class="math display">\[\sigma^2\Bigl(\frac1{n_1} + \frac1{n_j} + \frac1{n_1} + \frac1{n_l} - \frac2{n_1}\Bigr),\]</span> and the terms with <span class="math inline">\(n_1\)</span> cancel. Without the covariance the standard error would be too large.</p>
+<p>The variance of the difference is the sum of the two variances minus twice their covariance. Inserting the theorem gives <span class="math display">\[\sigma^2\Bigl(\frac1{n_1} + \frac1{n_j} + \frac1{n_1} + \frac1{n_l} - \frac2{n_1}\Bigr),\]</span> and the terms with <span class="math inline">\(n_1\)</span> cancel. Without the covariance the standard error would be too large.</p>
 </details>
 <p><strong>B.2</strong> (★★). Fit a model with all <span class="math inline">\(k\)</span> indicators and no intercept. Show that the coefficients are the group means and that the SSE is the same as with reference coding.</p>
 <details class="esa-solution">
@@ -491,7 +491,7 @@ Solution
 <summary>
 Solution
 </summary>
-<p>The difference is <span class="math inline">\(10.4172 - 7.5695 = 2.848\)</span>. By B.1 its standard error is <span class="math inline">\(6.396\sqrt{1/79 + 1/68} = 1.058\)</span>, so <span class="math inline">\(t = 2.69\)</span> on 389 degrees of freedom. The three comparisons need an adjustment; with Bonferroni the two-sided critical value is about 2.40, and the difference remains significant.</p>
+<p>The difference is 10.4172 − 7.5695 = 2.848. By B.1 its standard error is <span class="math display">\[6.396\sqrt{\frac1{79} + \frac1{68}} = 1.058,\]</span> so <span class="math inline">\(t = 2.69\)</span> on 389 degrees of freedom. The three comparisons need an adjustment; with Bonferroni the two-sided critical value is about 2.40, and the difference remains significant.</p>
 </details>
 <p><strong>C.2</strong> (★). The model with weight alone has <span class="math inline">\(\mathrm{SSE} = 7321.23\)</span>; with origin it is <span class="math inline">\(7097.10\)</span> on 388 degrees of freedom. Confirm the <span class="math inline">\(F\)</span> of Section 5.3.</p>
 <details class="esa-solution">
