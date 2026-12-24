@@ -164,6 +164,10 @@ class Arabic(unittest.TestCase):
                 if h!=u:self.assertIn('lang="en" dir="ltr"',rest,(u,h));self.assertFalse((ROOT/"ar"/h.strip("/")/"index.md").is_file(),(u,h))
         order=[index.index('href="/ar%s"'%u) for u in PAIRS];self.assertEqual(order,sorted(order))
         for u in ("maximum-likelihood-estimation","maximum-likelihood-estimation/mle-examples-bernoulli-poisson-normal"):self.assertIn('href="/ar%s"'%EP,page("/ar/mathematical-statistics/"+u))
+    def test_wording(self):
+        """A statement "about" something is not "عبارة عن", which means "consists of"."""
+        for u in ["/ar"+p for p in PAIRS]+["/ar"+IN+u for u in QUIZ]:self.assertNotIn("عبارة عن",page(u),u)
+        self.assertIn("يتعلق عدم التحيز بحجم عيّنة واحد ثابت",page("/ar"+LESSONS[2]))
     def test_numbers(self):
         self.assertAlmostEqual(2*9/100+.01,.19);self.assertEqual(f"{math.sqrt(2/9)*math.exp(math.lgamma(5)-math.lgamma(4.5)):.3f}","0.973");self.assertEqual(f"{math.sqrt(.9):.2f}","0.95")
         self.assertEqual((f"{math.pi/2:.3f}",f"{2/math.pi:.3f}",f"{2*phi(-.1*math.sqrt(1000)):.4f}"),("1.571","0.637","0.0016"))

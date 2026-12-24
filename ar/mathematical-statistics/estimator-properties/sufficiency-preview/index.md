@@ -157,7 +157,7 @@ math: true
 
   <div class="grid grid-2">
     <div class="card"><h3>اختزال البيانات</h3><p style="margin:0;">احتفظ بالإحصاءة <span dir="ltr" style="white-space:nowrap">T</span> واترك الباقي دون فقد معلومات عن <span dir="ltr" style="white-space:nowrap">θ</span>.</p></div>
-    <div class="card"><h3>بنية الإمكان</h3><p style="margin:0;">بحسب نظرية التحليل إلى عوامل لا يعتمد الإمكان على البيانات إلا من خلال <span dir="ltr" style="white-space:nowrap">T</span>، عدا عاملًا لا يحتوي على <span dir="ltr" style="white-space:nowrap">θ</span>. ولذلك يكون تقدير الإمكان الأعظم الوحيد دالة في <span dir="ltr" style="white-space:nowrap">T</span>.</p></div>
+    <div class="card"><h3>بنية الإمكان</h3><p style="margin:0;">بحسب نظرية التحليل إلى عوامل لا يعتمد الإمكان على البيانات إلا من خلال <span dir="ltr" style="white-space:nowrap">T</span>، عدا عاملًا لا يحتوي على <span dir="ltr" style="white-space:nowrap">θ</span>. ولذلك يكون تقدير الإمكان الأعظم، إذا كان وحيدًا، دالة في <span dir="ltr" style="white-space:nowrap">T</span>.</p></div>
     <div class="card"><h3>مقدِّرات أفضل</h3><p style="margin:0;">راو–بلاكويل: استبدل بالمقدِّر غير المتحيز توقعه الشرطي بشرط <span dir="ltr" style="white-space:nowrap">T</span>. يبقى غير متحيز، ولا يزداد تباينه أبدًا.</p></div>
     <div class="card"><h3>الاعتماد على النموذج</h3><p style="margin:0;">تكون <span dir="ltr" style="white-space:nowrap">T</span> كافية فقط إذا كان النموذج صحيحًا. فاحتفظ بالبيانات الأصلية لفحص النموذج.</p></div>
   </div>
