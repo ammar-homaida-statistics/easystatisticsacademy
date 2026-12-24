@@ -118,7 +118,7 @@ translation_pair: cramer-rao-lower-bound
     \[
     E_\theta[U] = \int \frac{\partial f}{\partial\theta}\,dx = \frac{\partial}{\partial\theta} 1 = 0.
     \]
-    Therefore \(\operatorname{Var}_\theta(U) = E_\theta[U^2] = I(\theta)\).
+    Therefore Var(U) = E[U²] = I(θ).
   </div>
   <p><strong>Step 2: the covariance with the score.</strong> Let \(m(\theta)=E_\theta[T]\). Because the score has mean zero,</p>
   <div class="card">
