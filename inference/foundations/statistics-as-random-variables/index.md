@@ -4,6 +4,8 @@ title: Statistics as Random Variables
 description: Learn why statistics are random variables and why this idea is the foundation of statistical inference.
 permalink: /inference/foundations/statistics-as-random-variables/
 sidebar: false
+learning_resource: true
+translation_pair: inf-statistics-as-random-variables
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Statistics as Random Variables</h1>
+
+    <p><a href="/ar/inference/foundations/statistics-as-random-variables/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Population parameters are fixed but unknown.

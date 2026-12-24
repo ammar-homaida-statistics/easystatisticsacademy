@@ -215,7 +215,7 @@ translation_pair: power-and-effect-size
     <div class="example-box">
 
       <p>
-        If a real effect exists, the study will detect it about 80% of the time.
+        If the true effect has the size assumed in the design, about 80% of such studies will reject H₀. For a smaller true effect, the power is lower.
       </p>
     </div>
 

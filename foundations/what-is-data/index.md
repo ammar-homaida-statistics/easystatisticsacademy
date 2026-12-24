@@ -4,6 +4,8 @@ title: What Is Data?
 description: Understand what data is, where it comes from, and how it is used in statistics.
 permalink: /foundations/what-is-data/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-what-is-data
 ---
 
 <!-- HERO -->
@@ -17,6 +19,8 @@ sidebar: false
     </div>
 
     <h1>What Is Data?</h1>
+
+    <p><a href="/ar/foundations/what-is-data/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Learn what data actually is, how it represents real-world information,

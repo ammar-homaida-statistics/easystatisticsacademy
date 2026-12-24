@@ -4,6 +4,8 @@ title: Standard Error — Unit of Uncertainty
 description: Learn what standard error measures and why it is the fundamental unit of uncertainty in statistical inference.
 permalink: /inference/foundations/standard-error-unit-of-uncertainty/
 sidebar: false
+learning_resource: true
+translation_pair: inf-standard-error-unit-of-uncertainty
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Standard Error — Unit of Uncertainty</h1>
+
+    <p><a href="/ar/inference/foundations/standard-error-unit-of-uncertainty/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Statistical inference is fundamentally about uncertainty.

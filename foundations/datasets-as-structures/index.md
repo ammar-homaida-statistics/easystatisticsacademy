@@ -4,6 +4,8 @@ title: Datasets as Structures
 description: Understand how datasets are structured using rows and columns, and why structure determines analysis.
 permalink: /foundations/datasets-as-structures/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-datasets-as-structures
 ---
 
 <!-- HERO -->
@@ -17,6 +19,8 @@ sidebar: false
     </div>
 
     <h1>Datasets as Structures</h1>
+
+    <p><a href="/ar/foundations/datasets-as-structures/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Learn how datasets are organized into rows and columns — and why this structure

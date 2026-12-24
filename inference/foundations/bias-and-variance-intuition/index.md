@@ -4,6 +4,8 @@ title: Bias and Variance Intuition
 description: Learn the concepts of bias and variance and understand the two major sources of estimation error in statistical inference.
 permalink: /inference/foundations/bias-and-variance-intuition/
 sidebar: false
+learning_resource: true
+translation_pair: inf-bias-and-variance-intuition
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Bias and Variance Intuition</h1>
+
+    <p><a href="/ar/inference/foundations/bias-and-variance-intuition/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Not all estimators are equally good.

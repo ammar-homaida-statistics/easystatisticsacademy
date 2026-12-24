@@ -4,6 +4,8 @@ title: What Is Statistics?
 description: Understand what statistics is, why it exists, and how it differs from simple data description or calculation.
 permalink: /foundations/what-is-statistics/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-what-is-statistics
 ---
 
 <!-- HERO -->
@@ -17,6 +19,10 @@ sidebar: false
     </div>
 
     <h1>What Is Statistics?</h1>
+
+    {% include lab-noscript.html %}
+
+    <p><a href="/ar/foundations/what-is-statistics/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Statistics is the science of learning from data in the presence of uncertainty.

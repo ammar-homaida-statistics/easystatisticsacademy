@@ -4,6 +4,8 @@ title: Confidence vs Significance Preview
 description: Learn how confidence intervals and statistical significance are related and why they represent two perspectives on the same inferential framework.
 permalink: /inference/foundations/confidence-vs-significance-preview/
 sidebar: false
+learning_resource: true
+translation_pair: inf-confidence-vs-significance-preview
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Confidence vs Significance Preview</h1>
+
+    <p><a href="/ar/inference/foundations/confidence-vs-significance-preview/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Confidence intervals and hypothesis tests are often taught as separate statistical tools.

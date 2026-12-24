@@ -58,7 +58,7 @@ sidebar: false
       </p>
 
       <p class="muted-mini">
-        5 planned lessons • Applied decision-making • Builds on Reporting Results • Completes Applied Statistics
+        5 lessons • Applied decision-making • Builds on Reporting Results • Completes Applied Statistics
       </p>
 
       <div class="hero-actions">
@@ -107,7 +107,7 @@ sidebar: false
 
         <div class="mini">
           <div class="mini-title">Lessons</div>
-          <div class="mini-body">5 planned lessons</div>
+          <div class="mini-body">5 structured lessons</div>
         </div>
 
         <div class="mini">
@@ -185,8 +185,6 @@ sidebar: false
 
   </div>
 
-  <p class="planned-lessons-note">These lesson topics are planned; the individual pages are not published yet.</p>
-
   <div class="grid grid-2">
 
     <!-- LESSON 1 -->
@@ -194,9 +192,9 @@ sidebar: false
     <div class="card lesson-card lesson-block-card">
 
       <h3>
-        <span class="planned-lesson-title">
+        <a href="/applied-statistics/practice/from-results-to-decisions/">
           From Results to Decisions
-        </span>
+        </a>
       </h3>
 
       <p>
@@ -210,7 +208,9 @@ sidebar: false
         <span class="pill">Application</span>
       </div>
 
-      <span class="planned-lesson-status" aria-label="Lesson not yet available">Planned lesson</span>
+      <a class="btn btn-outline" href="/applied-statistics/practice/from-results-to-decisions/">
+        Open lesson
+      </a>
 
     </div>
 
@@ -219,9 +219,9 @@ sidebar: false
     <div class="card lesson-card lesson-block-card">
 
       <h3>
-        <span class="planned-lesson-title">
+        <a href="/applied-statistics/practice/practical-vs-statistical-significance/">
           Practical vs Statistical Significance
-        </span>
+        </a>
       </h3>
 
       <p>
@@ -235,7 +235,9 @@ sidebar: false
         <span class="pill">Interpretation</span>
       </div>
 
-      <span class="planned-lesson-status" aria-label="Lesson not yet available">Planned lesson</span>
+      <a class="btn btn-outline" href="/applied-statistics/practice/practical-vs-statistical-significance/">
+        Open lesson
+      </a>
 
     </div>
 
@@ -244,9 +246,9 @@ sidebar: false
     <div class="card lesson-card lesson-block-card">
 
       <h3>
-        <span class="planned-lesson-title">
+        <a href="/applied-statistics/practice/decisions-under-uncertainty/">
           Decisions Under Uncertainty
-        </span>
+        </a>
       </h3>
 
       <p>
@@ -260,7 +262,9 @@ sidebar: false
         <span class="pill">Decision-Making</span>
       </div>
 
-      <span class="planned-lesson-status" aria-label="Lesson not yet available">Planned lesson</span>
+      <a class="btn btn-outline" href="/applied-statistics/practice/decisions-under-uncertainty/">
+        Open lesson
+      </a>
 
     </div>
 
@@ -269,9 +273,9 @@ sidebar: false
     <div class="card lesson-card lesson-block-card">
 
       <h3>
-        <span class="planned-lesson-title">
+        <a href="/applied-statistics/practice/understanding-limitations/">
           Understanding Limitations
-        </span>
+        </a>
       </h3>
 
       <p>
@@ -285,7 +289,9 @@ sidebar: false
         <span class="pill">Scope</span>
       </div>
 
-      <span class="planned-lesson-status" aria-label="Lesson not yet available">Planned lesson</span>
+      <a class="btn btn-outline" href="/applied-statistics/practice/understanding-limitations/">
+        Open lesson
+      </a>
 
     </div>
 
@@ -294,9 +300,9 @@ sidebar: false
     <div class="card lesson-card lesson-block-card">
 
       <h3>
-        <span class="planned-lesson-title">
+        <a href="/applied-statistics/practice/context-and-domain-knowledge/">
           Context and Domain Knowledge
-        </span>
+        </a>
       </h3>
 
       <p>
@@ -310,7 +316,9 @@ sidebar: false
         <span class="pill">Application</span>
       </div>
 
-      <span class="planned-lesson-status" aria-label="Lesson not yet available">Planned lesson</span>
+      <a class="btn btn-outline" href="/applied-statistics/practice/context-and-domain-knowledge/">
+        Open lesson
+      </a>
 
     </div>
 
@@ -480,12 +488,17 @@ sidebar: false
 
 <script>
 (function () {
-  // Batch #94: saved progress is untrusted. This section has no published
-  // lessons yet, so the allowlist is intentionally empty. When a lesson is
-  // published, add its exact route and exact title here; nothing else
+  // Batch #94: saved progress is untrusted. Only the exact routes and titles of the
+  // published lessons (Batch #133) are accepted; nothing else
   // (forged routes, javascript: links, HTML labels, bad timestamps) is shown.
   const KEY = "esa_continue_applied_practice_lesson_v0";
-  const ALLOWED = {};
+  const ALLOWED = {
+    "/applied-statistics/practice/from-results-to-decisions/": "From Results to Decisions",
+    "/applied-statistics/practice/practical-vs-statistical-significance/": "Practical vs Statistical Significance",
+    "/applied-statistics/practice/decisions-under-uncertainty/": "Decisions Under Uncertainty",
+    "/applied-statistics/practice/understanding-limitations/": "Understanding Limitations",
+    "/applied-statistics/practice/context-and-domain-knowledge/": "Context and Domain Knowledge"
+  };
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return;

@@ -785,9 +785,11 @@ class SearchTests(unittest.TestCase):
                 expect(self.page.locator(".esa-lesson-toc")).to_have_count(0)
 
     def test_planned_lesson_overviews_have_no_broken_links(self):
-        """Keep lesson descriptions and progress status, but never link to a 404."""
+        """Batch #133 published the last planned block: every card links to a page that exists,
+        no planned notice is left, and stale or forged progress is still ignored."""
         areas = {
-            "practice": "results-to-decisions",  # Batch #132 published reporting
+            "practice": "results-to-decisions",
+            "reporting": "statements",
         }
         for area, stale in areas.items():
             with self.subTest(area=area):
@@ -795,13 +797,16 @@ class SearchTests(unittest.TestCase):
                 self.page.goto(self.origin + route, wait_until="networkidle")
                 cards = self.page.locator("#lessons .lesson-card")
                 expect(cards).to_have_count(5)
-                expect(cards.locator("h3 .planned-lesson-title")).to_have_count(5)
-                expect(cards.locator(".planned-lesson-status")).to_have_count(5)
-                expect(cards.locator("a[href]")).to_have_count(0)
-                expect(self.page.locator(".planned-lessons-note")).to_contain_text(
-                    "not published yet"
-                )
+                expect(cards.locator("h3 a[href]")).to_have_count(5)
+                expect(self.page.locator(
+                    ".planned-lesson-title, .planned-lesson-status, .planned-lessons-note"
+                )).to_have_count(0)
                 expect(cards.locator("p")).to_have_count(5)
+                for url in cards.locator("a[href]").evaluate_all(
+                        "links => links.map(a => a.getAttribute('href'))"):
+                    self.assertTrue(url.startswith(route), url)
+                    self.assertTrue(
+                        (SITE / url.lstrip("/") / "index.html").is_file(), url)
                 # A visitor's stale local progress must not resurrect a missing
                 # destination or insert HTML from untrusted localStorage data.
                 key = "esa_continue_applied_" + area + "_lesson_v0"
@@ -811,7 +816,6 @@ class SearchTests(unittest.TestCase):
                     })
                 )""", [key, route + stale + "/"])
                 self.page.reload(wait_until="networkidle")
-                expect(cards.locator("a[href]")).to_have_count(0)
                 expect(self.page.locator("#continue-reading-" + area)).to_be_hidden()
                 self.assertIsNone(self.page.evaluate("window.esaInjected"))
 

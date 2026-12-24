@@ -5,6 +5,8 @@ seo_title: Measurement Scales in Statistical Foundations
 description: Understand nominal, ordinal, interval, and ratio scales and why they determine valid statistical operations and analysis.
 permalink: /foundations/measurement-scales/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-measurement-scales
 ---
 
 <!-- HERO -->
@@ -18,6 +20,10 @@ sidebar: false
     </div>
 
     <h1>Measurement Scales</h1>
+
+    {% include lab-noscript.html %}
+
+    <p><a href="/ar/foundations/measurement-scales/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Learn the four measurement scales — nominal, ordinal, interval, and ratio —

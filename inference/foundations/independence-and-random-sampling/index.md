@@ -4,6 +4,8 @@ title: Independence and Random Sampling
 description: Learn why independence and random sampling are fundamental assumptions behind nearly every statistical inference procedure.
 permalink: /inference/foundations/independence-and-random-sampling/
 sidebar: false
+learning_resource: true
+translation_pair: inf-independence-and-random-sampling
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Independence and Random Sampling</h1>
+
+    <p><a href="/ar/inference/foundations/independence-and-random-sampling/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Statistical inference relies on more than formulas and calculations.

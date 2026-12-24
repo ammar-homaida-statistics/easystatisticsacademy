@@ -4,6 +4,8 @@ title: Observational Units
 description: Understand what observational units are and how they define the structure of your data.
 permalink: /foundations/observational-units/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-observational-units
 ---
 
 <!-- HERO -->
@@ -17,6 +19,8 @@ sidebar: false
     </div>
 
     <h1>Observational Units</h1>
+
+    <p><a href="/ar/foundations/observational-units/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Learn what observational units are and how they define what each row in your dataset represents.

@@ -4,6 +4,8 @@ title: What Statistics Is Not
 description: Clarify common misconceptions about statistics and understand what statistics cannot do.
 permalink: /foundations/what-statistics-is-not/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-what-statistics-is-not
 ---
 
 <!-- HERO -->
@@ -17,6 +19,8 @@ sidebar: false
     </div>
 
     <h1>What Statistics Is Not</h1>
+
+    <p><a href="/ar/foundations/what-statistics-is-not/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Statistics is often misunderstood. Knowing what it is not is essential to using it correctly.
@@ -104,7 +108,7 @@ sidebar: false
 
     <ul class="bullets">
       <li>We do not say “this is true”</li>
-      <li>We say “this is likely given the data”</li>
+      <li>We say “the data support this, with this much uncertainty”</li>
     </ul>
 
     <p>
@@ -145,7 +149,7 @@ sidebar: false
 
     <p>
       If the data is biased, incomplete, or poorly collected,
-      statistical methods cannot correct it.
+      the analysis alone cannot repair it. Adjustments such as weighting help only if their assumptions hold.
     </p>
 
     <p>

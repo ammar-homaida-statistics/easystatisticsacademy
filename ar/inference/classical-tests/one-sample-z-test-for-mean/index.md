@@ -54,9 +54,9 @@ Z=\frac{492-500}{2}=-4.
 <div><label for="esa-omz-sigma">الانحراف المعياري السكاني المعلوم \(\sigma\)</label><input id="esa-omz-sigma" type="number" min="0" step="any" value="20" aria-describedby="esa-omz-error"></div>
 <div><label for="esa-omz-mu0">المتوسط المفترض \(\mu_0\)</label><input id="esa-omz-mu0" type="number" step="any" value="500" aria-describedby="esa-omz-error"></div>
 <div><label for="esa-omz-side">الفرضية البديلة</label><select id="esa-omz-side">
-<option value="two-sided">ثنائي الطرف: \(\mu\ne\mu_0\)</option>
-<option value="greater">الطرف الأيمن: \(\mu>\mu_0\)</option>
-<option value="less">الطرف الأيسر: \(\mu<\mu_0\)</option></select></div>
+<option value="two-sided">ثنائي الطرف: ⁦μ ≠ μ₀⁩</option>
+<option value="greater">الطرف الأيمن: ⁦μ &gt; μ₀⁩</option>
+<option value="less">الطرف الأيسر: ⁦μ &lt; μ₀⁩</option></select></div>
 </div>
 <button type="button" class="btn btn-outline" id="esa-omz-reset">استعادة قيم المثال</button>
 <p id="esa-omz-error" role="alert" hidden></p>

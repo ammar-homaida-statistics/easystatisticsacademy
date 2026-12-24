@@ -4,6 +4,8 @@ title: Sampling Bias vs Statistical Bias
 description: Sampling bias comes from how data are collected, statistical bias is a property of an estimator, and the first usually causes the second. With an interactive lab.
 permalink: /inference/foundations/sampling-bias-vs-statistical-bias/
 sidebar: false
+learning_resource: true
+translation_pair: inf-sampling-bias-vs-statistical-bias
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,8 @@ sidebar: false
 
     <h1>Sampling Bias vs Statistical Bias</h1>
     {% include lab-noscript.html %}
+
+    <p><a href="/ar/inference/foundations/sampling-bias-vs-statistical-bias/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       The word "bias" appears throughout statistics, but it does not always mean the same thing.

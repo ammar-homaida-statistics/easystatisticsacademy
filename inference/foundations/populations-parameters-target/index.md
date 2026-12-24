@@ -4,6 +4,8 @@ title: Populations, Parameters, and Targets
 description: Learn the fundamental inferential concepts of populations, parameters, samples, and statistical targets.
 permalink: /inference/foundations/populations-parameters-target/
 sidebar: false
+learning_resource: true
+translation_pair: inf-populations-parameters-target
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Populations, Parameters, and Targets</h1>
+
+    <p><a href="/ar/inference/foundations/populations-parameters-target/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Statistical inference begins with a simple question: what exactly are we trying to learn?

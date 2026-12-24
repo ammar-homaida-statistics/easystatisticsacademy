@@ -4,6 +4,8 @@ title: Sampling Distributions Bridge
 description: Learn how sampling distributions connect estimators, standard errors, confidence intervals, and hypothesis testing.
 permalink: /inference/foundations/sampling-distributions-bridge/
 sidebar: false
+learning_resource: true
+translation_pair: inf-sampling-distributions-bridge
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -42,6 +44,8 @@ sidebar: false
     <h1>Sampling Distributions Bridge</h1>
 
     {% include lab-noscript.html %}
+
+    <p><a href="/ar/inference/foundations/sampling-distributions-bridge/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Statistical inference is built on a single powerful idea: estimators vary from sample to sample in predictable ways.

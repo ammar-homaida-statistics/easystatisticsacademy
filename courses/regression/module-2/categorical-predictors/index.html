@@ -1,0 +1,532 @@
+---
+layout: default
+title: "Categorical Predictors — Regression Course, Lesson 2.9"
+description: "University-level lesson on categorical predictors in regression: indicator variables, the dummy-variable trap, reference categories and the F-test of a factor, with R and Python."
+permalink: /courses/regression/module-2/categorical-predictors/
+sidebar: false
+math: true
+learning_resource: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Course</span>
+      <span class="badge">Regression Analysis</span>
+      <span class="badge">Module 2 · Multiple Regression</span>
+      <span class="badge">Lesson 2.9</span>
+    </div>
+    <h1>Lesson 2.9 — Categorical Predictors</h1>
+    <p class="lead">How categories enter a regression, why one of them has to stay out, and why 1, 2, 3 are usually the wrong way to code them.</p>
+    <p class="muted-mini">Level: Intermediate · Study time: 45 min + exercises · Prerequisites: Lessons 2.7 and 2.8 · Data: Auto MPG (UCI, CC BY 4.0) and simulation</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/courses/regression/module-2/">Module 2 lessons</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-2-9.py">Python script</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-2-9.R">R script</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol><li><a href="#learning-objectives">Learning objectives</a></li><li><a href="#motivation">Motivation</a></li><li><a href="#notation-for-this-lesson">Notation for this lesson</a></li><li><a href="#theory">Theory</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#common-misconceptions">Common misconceptions</a></li><li><a href="#key-takeaways">Key takeaways</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#references">References</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> Learning objectives</h2>
+<p>By the end of this lesson you will be able to:</p>
+<ol type="1">
+<li>code a categorical predictor with indicator variables and interpret every coefficient;</li>
+<li>explain the dummy-variable trap as a failure of assumption A0;</li>
+<li>change the reference category, and say what changes and what does not;</li>
+<li>test a factor as a whole with a partial <span class="math inline">\(F\)</span>-test;</li>
+<li>recognize what a model assumes when category codes are used as numbers.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> Motivation</h2>
+<p>The Auto MPG file has a column <code>origin</code> with the values 1, 2 and 3. They stand for the USA, Europe and Japan. If the column goes into a regression as it is, the model runs without any warning. It then claims that the step from the USA to Europe has exactly the same effect as the step from Europe to Japan. Nothing in the data says so. The numbers are only names.</p>
+<p>This lesson shows how to use categories correctly, and how to test whether they matter at all.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> Notation for this lesson</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(k\)</span></td>
+<td>number of categories (levels) of a factor</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(n_j,\ \bar y_j\)</span></td>
+<td>number of observations and mean response in level <span class="math inline">\(j\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(d_j\)</span></td>
+<td>indicator (dummy) variable: 1 in level <span class="math inline">\(j\)</span>, otherwise 0</td>
+</tr>
+<tr class="even">
+<td>level 1</td>
+<td>the reference category: the level without an indicator</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(m = n - p - 1\)</span></td>
+<td>residual degrees of freedom of the full model</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathrm{SSE}_R,\ \mathrm{SSE}_F\)</span></td>
+<td>residual sums of squares of the reduced and the full model</td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>Assumptions used in this lesson</strong>
+</p>
+<p>The model is <span class="math inline">\(\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\varepsilon\)</span> with A0–A4 as in <a href="/courses/regression/module-2/matrix-formulation/">Lesson 2.2</a>. Statements about estimates and fitted values need only A0. Variances need A0–A3. Tests need A0–A4. In particular, A2 now requires the same error variance in every category.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> Theory</h2>
+<h3 data-number="4.1" id="indicator-variables"><span class="header-section-number">4.1</span> Indicator variables</h3>
+<p>A factor with <span class="math inline">\(k\)</span> levels enters the model through <span class="math inline">\(k - 1\)</span> indicators:</p>
+<p><span class="math display">\[y_i = \beta_0 + \beta_2 d_{i2} + \dots + \beta_k d_{ik} + \varepsilon_i.\]</span></p>
+<p>For an observation in level 1 all indicators are 0, so its mean is <span class="math inline">\(\beta_0\)</span>. In level <span class="math inline">\(j\)</span> the mean is <span class="math inline">\(\beta_0 + \beta_j\)</span>. Each coefficient is a <strong>difference from the reference category</strong>.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 2.9.1 (Reference coding of one factor)</strong>
+</p>
+<p>(a) If every level has at least one observation, the least-squares estimates are <span class="math display">\[\hat\beta_0 = \bar y_1, \qquad \hat\beta_j = \bar y_j - \bar y_1.\]</span> (b) Under A0–A3, <span class="math display">\[\operatorname{Var}(\hat\beta_j) = \sigma^2\Bigl(\frac1{n_1} + \frac1{n_j}\Bigr),\]</span> <span class="math display">\[\operatorname{Cov}(\hat\beta_j, \hat\beta_l) = \frac{\sigma^2}{n_1} \quad (j \ne l).\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>(a) The model gives every level its own mean and places no restriction on these means. The SSE is therefore a sum of <span class="math inline">\(k\)</span> separate terms, and the term of level <span class="math inline">\(j\)</span> is smallest at <span class="math inline">\(\bar y_j\)</span>. Solve <span class="math inline">\(\hat\beta_0 = \bar y_1\)</span> and <span class="math inline">\(\hat\beta_0 + \hat\beta_j = \bar y_j\)</span>.</p>
+<p>(b) The group means are uncorrelated with variances <span class="math inline">\(\sigma^2/n_j\)</span>. For <span class="math inline">\(j \ne l\)</span>, the two differences share only <span class="math inline">\(\bar y_1\)</span>, whose variance is <span class="math inline">\(\sigma^2/n_1\)</span>.</p>
+</details>
+<p>All the standard errors contain <span class="math inline">\(1/n_1\)</span>. A very small reference category makes every comparison imprecise. It is one reason to choose a large and natural reference, such as a control group.</p>
+<p>With further predictors in the model, <span class="math inline">\(\beta_j\)</span> is the difference between level <span class="math inline">\(j\)</span> and level 1 <strong>at equal values of the other predictors</strong>. For one numerical predictor the model describes parallel lines: one slope, and <span class="math inline">\(k\)</span> intercepts. Lesson 2.10 allows different slopes.</p>
+<h3 data-number="4.2" id="the-dummy-variable-trap"><span class="header-section-number">4.2</span> The dummy-variable trap</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Proposition 2.9.2</strong>
+</p>
+<p>If the model has an intercept and all <span class="math inline">\(k\)</span> indicators, A0 fails. The least-squares solution is not unique, but the fitted values and all differences <span class="math inline">\(\beta_j - \beta_l\)</span> are.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Every observation belongs to exactly one level, so <span class="math inline">\(d_1 + \dots + d_k = 1\)</span>, which is the intercept column. The <span class="math inline">\(k + 1\)</span> columns have rank <span class="math inline">\(k\)</span>. If <span class="math inline">\(\mathbf{b}\)</span> is a solution, so is the vector with <span class="math inline">\(c\)</span> added to the intercept and <span class="math inline">\(c\)</span> subtracted from every indicator coefficient, for any <span class="math inline">\(c\)</span>. The means <span class="math inline">\(\beta_0 + \beta_j\)</span> do not change, and neither do the differences.</p>
+</details>
+<p>There are three ways out: leave out one indicator (reference coding), leave out the intercept (the coefficients are then the group means), or require <span class="math inline">\(\sum_j \beta_j = 0\)</span> (sum-to-zero coding, used for Type III tests in <a href="/courses/regression/module-2/anova-sums-of-squares/">Lesson 2.8</a>). Software for formulas applies the first one automatically. With a design matrix built by hand, you have to do it yourself.</p>
+<h3 data-number="4.3" id="changing-the-reference-category"><span class="header-section-number">4.3</span> Changing the reference category</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 2.9.3 (Change of coding)</strong>
+</p>
+<p>Let <span class="math inline">\(\mathbf{X}^* = \mathbf{X}\mathbf{A}\)</span> with a nonsingular matrix <span class="math inline">\(\mathbf{A}\)</span>. Then (uses A0) <span class="math inline">\(\hat{\boldsymbol\beta}^* = \mathbf{A}^{-1}\hat{\boldsymbol\beta}\)</span>, and the hat matrix, fitted values, residuals, SSE and <span class="math inline">\(\hat\sigma^2\)</span> are the same for both matrices.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Insert <span class="math inline">\(\mathbf{X}\mathbf{A}\)</span> into the hat matrix: <span class="math display">\[\mathbf{X}\mathbf{A}(\mathbf{A}^\top\mathbf{X}^\top\mathbf{X}\mathbf{A})^{-1}\mathbf{A}^\top\mathbf{X}^\top = \mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top.\]</span> So <span class="math inline">\(\mathbf{X}\mathbf{A}\hat{\boldsymbol\beta}^* = \mathbf{X}\hat{\boldsymbol\beta}\)</span>, and because <span class="math inline">\(\mathbf{X}\)</span> has full column rank, <span class="math inline">\(\mathbf{A}\hat{\boldsymbol\beta}^* = \hat{\boldsymbol\beta}\)</span>.</p>
+</details>
+<p>A new reference category is such a change. The model is the same. The <strong>coefficients, standard errors and <span class="math inline">\(t\)</span>-tests of the indicators do change</strong>, because they now answer other questions: differences from another category.</p>
+<h3 data-number="4.4" id="testing-the-factor-as-a-whole"><span class="header-section-number">4.4</span> Testing the factor as a whole</h3>
+<p>“Does the factor matter, given the other predictors?” is one hypothesis about <span class="math inline">\(k - 1\)</span> coefficients: <span class="math inline">\(H_0\colon \beta_2 = \dots = \beta_k = 0\)</span>. By Corollary 2.7.3 the test compares the models with and without the factor: <span class="math display">\[F = \frac{(\mathrm{SSE}_R - \mathrm{SSE}_F)/(k - 1)}{\mathrm{SSE}_F/m} \sim F_{k-1,\,m}.\]</span></p>
+<p>By Theorem 2.9.3 this <span class="math inline">\(F\)</span> does not depend on the reference category. The separate <span class="math inline">\(t\)</span>-tests do, and looking for the smallest <span class="math inline">\(p\)</span>-value among them does not keep the 5% level. If the <span class="math inline">\(F\)</span>-test is followed by pairwise comparisons, there are <span class="math inline">\(k(k - 1)/2\)</span> of them, and they need an adjustment such as Bonferroni (<a href="/courses/regression/module-2/inference-coefficients/">Lesson 2.6</a>). For a model that contains only the factor, the <span class="math inline">\(F\)</span>-test is the one-way analysis of variance.</p>
+<h3 data-number="4.5" id="category-codes-used-as-numbers"><span class="header-section-number">4.5</span> Category codes used as numbers</h3>
+<p>With the codes <span class="math inline">\(1, \dots, k\)</span> as a numerical predictor, the model has a single slope <span class="math inline">\(\gamma\)</span>. This is the factor model with the restriction <span class="math inline">\(\beta_j = (j - 1)\gamma\)</span>: equal steps between neighbouring codes. The number model is nested in the factor model, so the restriction can be tested with <span class="math inline">\(k - 2\)</span> and <span class="math inline">\(m\)</span> degrees of freedom.</p>
+<ul>
+<li>For <strong>nominal</strong> categories the order of the codes is arbitrary, and another order gives another model. Do not use codes as numbers, even if the test does not reject.</li>
+<li>For <strong>ordered</strong> categories a single slope can be a reasonable and simple description. The test shows whether equal steps fit the data.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> Worked example</h2>
+<h3 data-number="5.1" id="origin-and-fuel-consumption"><span class="header-section-number">5.1</span> Origin and fuel consumption</h3>
+<p>First the groups alone, then the groups at the same weight (in 1000 lb). The reference category is the USA.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Coefficient</th>
+<th>Origin only</th>
+<th>With weight</th>
+<th>SE</th>
+<th><span class="math inline">\(p\)</span>-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Intercept</td>
+<td>20.03</td>
+<td>43.73</td>
+<td>1.11</td>
+<td>&lt; 0.0001</td>
+</tr>
+<tr class="even">
+<td>Weight</td>
+<td></td>
+<td>−7.03</td>
+<td>0.32</td>
+<td>&lt; 0.0001</td>
+</tr>
+<tr class="odd">
+<td>Europe</td>
+<td>7.57</td>
+<td>0.97</td>
+<td>0.66</td>
+<td>0.141</td>
+</tr>
+<tr class="even">
+<td>Japan</td>
+<td>10.42</td>
+<td>2.33</td>
+<td>0.66</td>
+<td>0.0005</td>
+</tr>
+</tbody>
+</table></div>
+<p>Japanese cars travel 10.4 more miles per gallon than American cars on average. At the same weight, the difference is 2.3. Most of the first number reflects weight: the American cars are on average more than 1000 lb heavier than the Japanese ones. Neither number shows an effect of the country itself; the cars also differ in other ways.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto &lt;- transform(auto, w = weight / 1000, hp = horsepower / 100,
+                  region = factor(origin, levels = 1:3, labels = c(&quot;USA&quot;, &quot;Europe&quot;, &quot;Japan&quot;)))
+aggregate(cbind(mpg, w) ~ region, data = auto, FUN = mean); table(auto$region)
+summary(lm(mpg ~ region, data = auto))        # differences between group means
+summary(lm(mpg ~ w + region, data = auto))    # differences at the same weight</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+auto[&quot;w&quot;], auto[&quot;hp&quot;] = auto[&quot;weight&quot;] / 1000, auto[&quot;horsepower&quot;] / 100
+auto[&quot;region&quot;] = auto[&quot;origin&quot;].map({1: &quot;USA&quot;, 2: &quot;Europe&quot;, 3: &quot;Japan&quot;})
+y = auto[&quot;mpg&quot;].to_numpy()
+
+def ols(columns, y=y):
+    X = np.column_stack([np.ones(len(y))] + list(columns.values()))
+    C = np.linalg.inv(X.T @ X); b = C @ X.T @ y; e = y - X @ b
+    m = len(y) - X.shape[1]; s2 = e @ e / m; se = np.sqrt(s2 * np.diag(C))
+    table = pd.DataFrame({&quot;estimate&quot;: b, &quot;SE&quot;: se, &quot;t&quot;: b / se, &quot;p&quot;: 2 * stats.t.sf(abs(b / se), m)},
+                         index=[&quot;(intercept)&quot;] + list(columns))
+    return {&quot;table&quot;: table.round(4), &quot;b&quot;: b, &quot;cov&quot;: s2 * C, &quot;sse&quot;: e @ e, &quot;m&quot;: m, &quot;fit&quot;: X @ b}
+
+def partial_f(reduced, full):
+    q = reduced[&quot;m&quot;] - full[&quot;m&quot;]; F = (reduced[&quot;sse&quot;] - full[&quot;sse&quot;]) / q / (full[&quot;sse&quot;] / full[&quot;m&quot;])
+    return f&quot;F = {F:.2f} on {q} and {full[&#x27;m&#x27;]} df, p = {stats.f.sf(F, q, full[&#x27;m&#x27;]):.2g}&quot;
+
+def dummies(reference):
+    return {g: (auto[&quot;region&quot;] == g).astype(float) for g in [&quot;USA&quot;, &quot;Europe&quot;, &quot;Japan&quot;] if g != reference}
+
+print(auto.groupby(&quot;region&quot;).agg(n=(&quot;mpg&quot;, &quot;size&quot;), mpg=(&quot;mpg&quot;, &quot;mean&quot;), w=(&quot;w&quot;, &quot;mean&quot;)).round(3).to_string())
+print(ols(dummies(&quot;USA&quot;))[&quot;table&quot;].to_string())
+usa = ols({&quot;w&quot;: auto[&quot;w&quot;], **dummies(&quot;USA&quot;)})
+print(usa[&quot;table&quot;].to_string())
+
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(figsize=(6.8, 3.8))
+style = {&quot;USA&quot;: (&quot;#1d4ed8&quot;, &quot;o&quot;, &quot;-&quot;), &quot;Europe&quot;: (&quot;#0d9488&quot;, &quot;s&quot;, &quot;--&quot;), &quot;Japan&quot;: (&quot;#c2410c&quot;, &quot;^&quot;, &quot;:&quot;)}
+for g, (colour, marker, line) in style.items():
+    d = auto[auto[&quot;region&quot;] == g]; x = np.array([d[&quot;w&quot;].min(), d[&quot;w&quot;].max()])
+    shift = {&quot;USA&quot;: 0, &quot;Europe&quot;: usa[&quot;b&quot;][2], &quot;Japan&quot;: usa[&quot;b&quot;][3]}[g]
+    ax.scatter(d[&quot;w&quot;], d[&quot;mpg&quot;], s=12, alpha=0.35, color=colour, marker=marker)
+    ax.plot(x, usa[&quot;b&quot;][0] + shift + usa[&quot;b&quot;][1] * x, line, color=colour, linewidth=2.5, label=g)
+ax.set_xlabel(&quot;weight (1000 lb)&quot;); ax.set_ylabel(&quot;mpg&quot;); ax.legend(frameon=False)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>          n     mpg      w
+region                    
+Europe   68  27.603  2.433
+Japan    79  30.451  2.221
+USA     245  20.033  3.372
+             estimate      SE        t    p
+(intercept)   20.0335  0.4086  49.0247  0.0
+Europe         7.5695  0.8767   8.6339  0.0
+Japan         10.4172  0.8276  12.5878  0.0
+             estimate      SE        t       p
+(intercept)   43.7322  1.1134  39.2771  0.0000
+w             -7.0271  0.3201 -21.9559  0.0000
+Europe         0.9709  0.6588   1.4738  0.1413
+Japan          2.3271  0.6648   3.5005  0.0005</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-2-9-fig1.png" alt="Miles per gallon against weight for 392 cars, with three parallel fitted lines for the USA, Europe and Japan. The lines differ by at most 2.3 miles per gallon." loading="lazy" width="900">
+<figcaption>
+Miles per gallon against weight for 392 cars, with three parallel fitted lines for the USA, Europe and Japan. The lines differ by at most 2.3 miles per gallon.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.2" id="another-reference-category"><span class="header-section-number">5.2</span> Another reference category</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Coefficient</th>
+<th>Estimate</th>
+<th>SE</th>
+<th><span class="math inline">\(t\)</span></th>
+<th><span class="math inline">\(p\)</span>-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Intercept (Japan)</td>
+<td>46.06</td>
+<td>0.86</td>
+<td>53.65</td>
+<td>&lt; 0.0001</td>
+</tr>
+<tr class="even">
+<td>Weight</td>
+<td>−7.03</td>
+<td>0.32</td>
+<td>−21.96</td>
+<td>&lt; 0.0001</td>
+</tr>
+<tr class="odd">
+<td>USA</td>
+<td>−2.33</td>
+<td>0.66</td>
+<td>−3.50</td>
+<td>0.0005</td>
+</tr>
+<tr class="even">
+<td>Europe</td>
+<td>−1.36</td>
+<td>0.71</td>
+<td>−1.91</td>
+<td>0.057</td>
+</tr>
+</tbody>
+</table></div>
+<p>The slope of weight and all fitted values are unchanged. The line for Europe is not the same test as before: it compares Europe with Japan, not with the USA. The first fit contains this comparison as well, but it needs the covariance of the two estimates.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code># Uses auto from Section 5.1 (run that code first).
+usa   &lt;- lm(mpg ~ w + region, data = auto)
+japan &lt;- lm(mpg ~ w + relevel(region, ref = &quot;Japan&quot;), data = auto)
+summary(japan)$coefficients
+max(abs(fitted(usa) - fitted(japan)))         # the fit has not changed
+c(deviance(usa), deviance(japan))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code># Uses auto, ols, dummies and usa from Section 5.1 (run that code first).
+japan = ols({&quot;w&quot;: auto[&quot;w&quot;], **dummies(&quot;Japan&quot;)})
+print(japan[&quot;table&quot;].to_string())
+print(f&quot;largest change of a fitted value: {abs(usa[&#x27;fit&#x27;] - japan[&#x27;fit&#x27;]).max():.1e}&quot;)
+print(f&quot;SSE: {usa[&#x27;sse&#x27;]:.2f} and {japan[&#x27;sse&#x27;]:.2f}&quot;)
+
+# Japan - Europe from the first fit: difference, SE and t
+L = np.array([0, 0, -1, 1]); d = L @ usa[&quot;b&quot;]; se = np.sqrt(L @ usa[&quot;cov&quot;] @ L)
+print(f&quot;Japan - Europe: {d:.4f}, SE {se:.4f}, t = {d / se:.4f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>             estimate      SE        t       p
+(intercept)   46.0594  0.8585  53.6541  0.0000
+w             -7.0271  0.3201 -21.9559  0.0000
+USA           -2.3271  0.6648  -3.5005  0.0005
+Europe        -1.3562  0.7107  -1.9082  0.0571
+largest change of a fitted value: 1.5e-13
+SSE: 7097.10 and 7097.10
+Japan - Europe: 1.3562, SE 0.7107, t = 1.9082</code></pre>
+</details>
+</div>
+<h3 data-number="5.3" id="testing-the-factor-and-the-codes-1-2-3"><span class="header-section-number">5.3</span> Testing the factor, and the codes 1, 2, 3</h3>
+<p>Given weight, origin has <span class="math inline">\(F = 6.13\)</span> on 2 and 388 degrees of freedom, <span class="math inline">\(p = 0.0024\)</span>. This one test replaces the search among the <span class="math inline">\(t\)</span>-tests.</p>
+<p>With the codes 1, 2, 3 as a number, the slope is 1.15 per step, and the test against the factor model gives <span class="math inline">\(F = 0.10\)</span>, <span class="math inline">\(p = 0.75\)</span>. The equal steps fit well here, but only by accident of the coding. If Europe had the code 3 and Japan the code 2, the SSE would be 7267.05 instead of 7098.99, from the same data. A result that depends on arbitrary labels describes the labels.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code># Uses auto and usa from Sections 5.1 and 5.2 (run that code first).
+anova(lm(mpg ~ w, data = auto), usa)                       # does region add anything to weight?
+anova(lm(mpg ~ w + origin, data = auto), usa)              # codes 1, 2, 3 as a number
+other &lt;- c(1, 3, 2)[auto$origin]                           # the same groups, other codes
+c(deviance(lm(mpg ~ w + origin, data = auto)), deviance(lm(mpg ~ w + other, data = auto)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code># Uses auto, ols, partial_f and usa from Section 5.1 (run that code first).
+print(&quot;region given weight: &quot;, partial_f(ols({&quot;w&quot;: auto[&quot;w&quot;]}), usa))
+code = auto[&quot;origin&quot;].astype(float)
+number = ols({&quot;w&quot;: auto[&quot;w&quot;], &quot;code&quot;: code})
+print(number[&quot;table&quot;].to_string())
+print(&quot;factor against codes:&quot;, partial_f(number, usa))
+other = ols({&quot;w&quot;: auto[&quot;w&quot;], &quot;code&quot;: code.map({1: 1.0, 2: 3.0, 3: 2.0})})
+print(f&quot;SSE with codes 1, 2, 3: {number[&#x27;sse&#x27;]:.2f}; with codes 1, 3, 2: {other[&#x27;sse&#x27;]:.2f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>region given weight:  F = 6.13 on 2 and 388 df, p = 0.0024
+             estimate      SE        t       p
+(intercept)   42.4908  1.3266  32.0295  0.0000
+w             -7.0071  0.3136 -22.3436  0.0000
+code           1.1540  0.3307   3.4897  0.0005
+factor against codes: F = 0.10 on 1 and 388 df, p = 0.75
+SSE with codes 1, 2, 3: 7098.99; with codes 1, 3, 2: 7267.05</code></pre>
+</details>
+</div>
+<h3 data-number="5.4" id="many-t-tests-instead-of-one-f-test"><span class="header-section-number">5.4</span> Many t-tests instead of one F-test</h3>
+<p>Six groups of ten observations have exactly the same mean. There are five indicators. How often is at least one of them significant at the 5% level?</p>
+<p>In the simulation it happens in 18.0% of the samples. The partial <span class="math inline">\(F\)</span>-test of the factor rejects in 5.0%.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code># Self-contained: six groups with equal means; how often is something declared significant?
+k &lt;- 6; size &lt;- 10; R &lt;- 10000; g &lt;- factor(rep(1:k, each = size))
+set.seed(2026)
+one &lt;- function() {
+  s &lt;- summary(lm(rnorm(k * size) ~ g)); f &lt;- s$fstatistic
+  c(any_t = min(s$coefficients[-1, 4]) &lt; 0.05, F = pf(f[1], f[2], f[3], lower.tail = FALSE) &lt; 0.05)
+}
+rowMeans(replicate(R, one()))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code># Self-contained: six groups with equal means; how often is something declared significant?
+import numpy as np
+from scipy import stats
+
+k, size, R = 6, 10, 100_000; m = k * (size - 1)
+rng = np.random.default_rng(2026)
+Y = rng.standard_normal((R, k, size))
+means = Y.mean(axis=2); mse = Y.var(axis=2, ddof=1).mean(axis=1)
+t = (means[:, 1:] - means[:, :1]) / np.sqrt(mse * 2 / size)[:, None]     # five dummies, group 1 is the reference
+F = size * means.var(axis=1, ddof=1) / mse
+print(f&quot;at least one of the {k - 1} t-tests: {np.mean((abs(t) &gt; stats.t.ppf(0.975, m)).any(axis=1)):.4f}&quot;)
+print(f&quot;partial F-test of the factor:    {np.mean(F &gt; stats.f.ppf(0.95, k - 1, m)):.4f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>at least one of the 5 t-tests: 0.1802
+partial F-test of the factor:    0.0498</code></pre>
+</details>
+</div>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> Common misconceptions</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>Misconceptions</strong>
+</p>
+<ol type="1">
+<li><strong>“The indicator for Europe is not significant, so I can drop it.”</strong> — Dropping it merges Europe with the reference category. With Japan as the reference, the same data would suggest another merger. Test the factor, and merge levels only for reasons known in advance.</li>
+<li><strong>“Each coefficient is the mean of its group.”</strong> — It is the difference from the reference category, at equal values of the other predictors.</li>
+<li><strong>“The choice of the reference category influences the results.”</strong> — It influences which comparisons are printed. The fitted model is the same.</li>
+<li><strong>“The software accepted the variable, so its type is right.”</strong> — A column of codes is a number to the software. Declare it as a factor, and check the degrees of freedom: a factor with <span class="math inline">\(k\)</span> levels must use <span class="math inline">\(k - 1\)</span>.</li>
+<li><strong>“I need an indicator for every category.”</strong> — Not together with an intercept.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> Key takeaways</h2>
+<ul>
+<li>A factor with <span class="math inline">\(k\)</span> levels needs <span class="math inline">\(k - 1\)</span> indicators and an intercept.</li>
+<li>Coefficients of indicators are differences from the reference category.</li>
+<li>An intercept and all <span class="math inline">\(k\)</span> indicators violate A0. Differences between levels can still be estimated.</li>
+<li>Changing the reference changes coefficients and their <span class="math inline">\(t\)</span>-tests, but not the fit, the SSE or the test of the factor.</li>
+<li>Test the factor with a partial <span class="math inline">\(F\)</span>-test on <span class="math inline">\(k - 1\)</span> degrees of freedom.</li>
+<li>Category codes used as numbers assume equal steps in the order of the codes.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> Exercises</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> A. Conceptual</h3>
+<p><strong>A.1</strong> (★). A model has an intercept, two numerical predictors and a factor with five levels. How many coefficients does it have, and how many degrees of freedom does the test of the factor use in the numerator?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>There are <span class="math inline">\(1 + 2 + 4 = 7\)</span> coefficients. The test of the factor has 4 numerator degrees of freedom.</p>
+</details>
+<p><strong>A.2</strong> (★★). In Section 5.1 the comparison of Europe with the USA has <span class="math inline">\(p = 0.141\)</span>, and in Section 5.2 Europe with Japan has <span class="math inline">\(p = 0.057\)</span>. The <span class="math inline">\(F\)</span>-test has <span class="math inline">\(p = 0.0024\)</span>. Is this a contradiction?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>No. The clearest difference is between Japan and the USA, with <span class="math inline">\(p = 0.0005\)</span>. Europe lies between them and is not clearly different from either. “Not significantly different” is not transitive: it can hold for Europe–USA and Europe–Japan and fail for Japan–USA.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> B. Mathematical</h3>
+<p><strong>B.1</strong> (★★). For two levels that are not the reference, use Theorem 2.9.1 to show that <span class="math display">\[\operatorname{Var}(\hat\beta_j - \hat\beta_l) = \sigma^2\Bigl(\frac1{n_j} + \frac1{n_l}\Bigr).\]</span></p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The variance of the difference is the sum of the two variances minus twice their covariance. Inserting the theorem gives <span class="math display">\[\sigma^2\Bigl(\frac1{n_1} + \frac1{n_j} + \frac1{n_1} + \frac1{n_l} - \frac2{n_1}\Bigr),\]</span> and the terms with <span class="math inline">\(n_1\)</span> cancel. Without the covariance the standard error would be too large.</p>
+</details>
+<p><strong>B.2</strong> (★★). Fit a model with all <span class="math inline">\(k\)</span> indicators and no intercept. Show that the coefficients are the group means and that the SSE is the same as with reference coding.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The columns <span class="math inline">\(d_1, \dots, d_k\)</span> are orthogonal, with <span class="math inline">\(\mathbf{d}_j^\top\mathbf{d}_j = n_j\)</span> and <span class="math inline">\(\mathbf{d}_j^\top\mathbf{y} = n_j\bar y_j\)</span>, so each coefficient is <span class="math inline">\(\bar y_j\)</span>. The intercept column is the sum of the <span class="math inline">\(d_j\)</span>. Both matrices therefore have the same column space, the same hat matrix and the same SSE. Many programs compute <span class="math inline">\(R^2\)</span> differently for models without an intercept, so do not compare that number.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> C. Applied</h3>
+<p><strong>C.1</strong> (★★). In the model with origin only, <span class="math inline">\(\hat\sigma = 6.396\)</span>, and the group sizes are 245 (USA), 68 (Europe) and 79 (Japan). Compare Japan with Europe.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The difference is 10.4172 − 7.5695 = 2.848. By B.1 its standard error is <span class="math display">\[6.396\sqrt{\frac1{79} + \frac1{68}} = 1.058,\]</span> so <span class="math inline">\(t = 2.69\)</span> on 389 degrees of freedom. The three comparisons need an adjustment; with Bonferroni the two-sided critical value is about 2.40, and the difference remains significant.</p>
+</details>
+<p><strong>C.2</strong> (★). The model with weight alone has <span class="math inline">\(\mathrm{SSE} = 7321.23\)</span>; with origin it is <span class="math inline">\(7097.10\)</span> on 388 degrees of freedom. Confirm the <span class="math inline">\(F\)</span> of Section 5.3.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p><span class="math display">\[F = \frac{(7321.23 - 7097.10)/2}{7097.10/388} = \frac{112.07}{18.29} = 6.13.\]</span></p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> References</h2>
+<ul>
+<li>Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 8, Regression Models for Quantitative and Qualitative Predictors.</li>
+<li>Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 8, Indicator Variables.</li>
+<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/courses/regression/module-2/anova-sums-of-squares/">← Lesson 2.8: The ANOVA Table and Sums of Squares</a>
+      <a class="btn" href="/courses/regression/module-2/interaction-terms/">Next: Lesson 2.10 →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+</style>

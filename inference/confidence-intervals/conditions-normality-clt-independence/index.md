@@ -272,7 +272,7 @@ translation_pair: conditions-normality-clt-independence
       <strong>CLT:</strong>
 
       <p>
-        As sample size increases, the sampling distribution of the sample mean becomes approximately normal, regardless of the population shape.
+        For independent, identically distributed observations with finite variance, the distribution of the standardized sample mean approaches a normal distribution as the sample size increases, whatever the shape of the population.
       </p>
 
     </div>
@@ -333,7 +333,7 @@ translation_pair: conditions-normality-clt-independence
 <!-- Batch #105: CLT and t-interval coverage laboratory -->
 <section class="concept-box" id="esa-clt-lab" aria-labelledby="esa-clt-heading">
   <h3 id="esa-clt-heading">Interactive lab: does the CLT rescue the t interval?</h3>
-  <p>The lab draws 20,000 samples of size n from the chosen population, builds the usual interval \(\bar x\pm t_{n-1,\,1-\alpha/2}\,s/\sqrt n\) from each, and counts how often it contains the true mean μ. It also reports how often the whole interval misses on each side, and shows a histogram of the 20,000 sample means.</p>
+  <p>The lab draws 20,000 samples of size n from the chosen population, builds the usual interval x̄ ± t* · s/√n (t* is the t critical value with n − 1 degrees of freedom) from each, and counts how often it contains the true mean μ. It also reports how often the whole interval misses on each side, and shows a histogram of the 20,000 sample means.</p>
   <div class="esa-clt-grid">
     <label for="esa-clt-pop">Population<select id="esa-clt-pop"><option value="normal">Normal (symmetric)</option><option value="uniform">Uniform (symmetric, light tails)</option><option value="exponential" selected>Exponential (right-skewed)</option><option value="lognormal">Lognormal (strongly right-skewed)</option></select></label>
     <label for="esa-clt-n">Sample size n<input id="esa-clt-n" type="number" min="2" max="200" step="1" inputmode="numeric" value="10" aria-describedby="esa-clt-error"></label>

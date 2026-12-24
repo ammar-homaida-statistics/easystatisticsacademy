@@ -38,12 +38,12 @@ translation_pair: test-statistic-standardization
       <span class="badge">Inference</span>
       <span class="badge">Block 3</span>
       <span class="badge">Hypothesis Testing</span>
-      <span class="badge">Core Mech
-    <p><a href="/ar/inference/hypothesis-testing/test-statistic-standardization/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: إحصائية الاختبار والمعايرة</a></p>
-anics</span>
+      <span class="badge">Core Mechanics</span>
     </div>
 
     <h1>Test Statistic and Standard<wbr>ization</h1>
+
+    <p><a href="/ar/inference/hypothesis-testing/test-statistic-standardization/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: إحصائية الاختبار والمعايرة</a></p>
 
     <p class="lead">
       Once hypotheses are defined, we need a way to measure how far the observed data depart from the null hypothesis.

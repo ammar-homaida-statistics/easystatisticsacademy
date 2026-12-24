@@ -4,6 +4,8 @@ title: Populations
 description: Understand what a population is in statistics, including target vs accessible populations and why populations are usually unreachable.
 permalink: /foundations/populations/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-populations
 ---
 
 <!-- HERO -->
@@ -17,6 +19,8 @@ sidebar: false
     </div>
 
     <h1>Populations</h1>
+
+    <p><a href="/ar/foundations/populations/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Learn what a population is in statistics — the complete set of units we want to understand,
@@ -171,7 +175,7 @@ sidebar: false
     </ul>
 
     <p>
-      These are often not the same — and this creates bias.
+      These are often not the same — and this can create bias.
     </p>
 
     <p>

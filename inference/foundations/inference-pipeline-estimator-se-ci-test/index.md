@@ -4,6 +4,8 @@ title: Inference Pipeline — Estimator, SE, CI, Test
 description: Learn the complete statistical inference workflow from estimators and standard errors to confidence intervals and hypothesis tests.
 permalink: /inference/foundations/inference-pipeline-estimator-se-ci-test/
 sidebar: false
+learning_resource: true
+translation_pair: inf-inference-pipeline-estimator-se-ci-test
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Inference Pipeline — Estimator, SE, CI, Test</h1>
+
+    <p><a href="/ar/inference/foundations/inference-pipeline-estimator-se-ci-test/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Statistical inference may seem like a collection of separate techniques.

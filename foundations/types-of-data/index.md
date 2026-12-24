@@ -4,6 +4,8 @@ title: Types of Data
 description: Understand categorical vs numerical data and why data type determines analysis, visualization, and interpretation.
 permalink: /foundations/types-of-data/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-types-of-data
 ---
 
 <!-- HERO -->
@@ -17,6 +19,8 @@ sidebar: false
     </div>
 
     <h1>Types of Data</h1>
+
+    <p><a href="/ar/foundations/types-of-data/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Learn how to classify data correctly — because data type determines

@@ -5,6 +5,8 @@ seo_title: Discrete vs Continuous Data in Foundations
 description: Understand the difference between discrete and continuous data and why it matters for probability, modeling, and analysis.
 permalink: /foundations/discrete-vs-continuous-data/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-discrete-vs-continuous-data
 ---
 
 <!-- HERO -->
@@ -18,6 +20,8 @@ sidebar: false
     </div>
 
     <h1>Discrete vs Continuous Data</h1>
+
+    <p><a href="/ar/foundations/discrete-vs-continuous-data/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Learn the difference between countable and measurable data —
