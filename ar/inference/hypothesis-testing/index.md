@@ -129,6 +129,62 @@ translation_pair: hypothesis-testing-hub
 <div class="mini"><div class="mini-title">الانتقال الكبير</div><div class="mini-body">يصبح إطار الاختبار المطوَّر هنا أساس اختبارات <span dir="ltr" style="white-space:nowrap">t</span> ومربع كاي وغيرها من الإجراءات الكلاسيكية.</div></div>
 </div></div></section>
 
+
+
+<!-- SELF-CHECK -->
+<section class="section" id="self-check" aria-labelledby="esa-ht-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-ht-check" data-self-check>
+    <h2 id="esa-ht-check-heading">اختبر فهمك لاختبار الفرضيات</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح، وعلى رابط الدرس لمراجعته. لا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="b" data-lesson="/ar/inference/hypothesis-testing/p-value-meaning/" data-title="معنى القيمة الاحتمالية">
+      <legend>1. تذكر دراسة أن ⁦p = 0.03⁩. ماذا يعني هذا الرقم؟</legend>
+      <label><input type="radio" name="esa-ht-check-1" value="a" data-why="تُحسب القيمة الاحتمالية على افتراض أن الفرضية الصفرية صحيحة، فلا يمكن أن تكون احتمال هذه الفرضية."> <span>احتمال أن تكون الفرضية الصفرية صحيحة هو 3%.</span></label>
+      <label><input type="radio" name="esa-ht-check-1" value="b" data-why="تصف القيمة الاحتمالية مدى غرابة البيانات في ظل النموذج الصفري."> <span>إذا كانت الفرضية الصفرية وبقية الافتراضات صحيحة، ظهرت نتيجة بهذا التطرف أو أشد في نحو 3% من العيّنات.</span></label>
+      <label><input type="radio" name="esa-ht-check-1" value="c" data-why="القيمة الاحتمالية الصغيرة دليل ضد النموذج الصفري، لكنها لا تعطي احتمال أي فرضية."> <span>احتمال أن يكون الأثر حقيقيًا هو 97%.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/inference/hypothesis-testing/what-is-a-hypothesis-test/" data-title="ما اختبار الفرضية؟">
+      <legend>2. يعطي اختبار مع ⁦α = 0.05⁩ القيمة ⁦p = 0.20⁩. أي استنتاج صحيح؟</legend>
+      <label><input type="radio" name="esa-ht-check-2" value="a" data-why="قد لا يجد الاختبار دليلًا ضد فرضية صفرية خاطئة، وخاصة في عيّنة صغيرة."> <span>الفرضية الصفرية صحيحة.</span></label>
+      <label><input type="radio" name="esa-ht-check-2" value="b" data-why="القيمة الاحتمالية ليست احتمال فرضية."> <span>الفرضية الصفرية صحيحة باحتمال 0.20.</span></label>
+      <label><input type="radio" name="esa-ht-check-2" value="c" data-why="عدم الرفض عبارة عن الدليل المتاح، وليس برهانًا على غياب الأثر."> <span>لا تقدم البيانات دليلًا كافيًا ضد الفرضية الصفرية، وقد تكون خاطئة مع ذلك.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/inference/hypothesis-testing/significance-level-alpha/" data-title="مستوى الدلالة">
+      <legend>3. الفرضية الصفرية صحيحة في 1,000 دراسة مستقلة، وتستخدم كل منها اختبارًا صالحًا مع ⁦α = 0.05⁩. كم دراسة ترفضها تقريبًا؟</legend>
+      <label><input type="radio" name="esa-ht-check-3" value="a" data-why="العدد المتوقع لحالات الرفض الخاطئ هو ⁦1,000 × 0.05 = 50⁩."> <span>50</span></label>
+      <label><input type="radio" name="esa-ht-check-3" value="b" data-why="هذه هي النتيجة عند ⁦α = 0.005⁩."> <span>5</span></label>
+      <label><input type="radio" name="esa-ht-check-3" value="c" data-why="تُرفض الفرضية الصفرية الصحيحة أيضًا باحتمال يساوي ⁦α⁩."> <span>0، لأن الفرضية الصفرية صحيحة</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/inference/hypothesis-testing/type1-type2-errors/" data-title="أخطاء النوع الأول والنوع الثاني">
+      <legend>4. قوة اختبار ضد أثر معين هي 0.80. ما احتمال خطأ النوع الثاني إذا كان هذا الأثر حقيقيًا؟</legend>
+      <label><input type="radio" name="esa-ht-check-4" value="a" data-why="هذه قيمة شائعة لاحتمال خطأ النوع الأول ⁦α⁩."> <span>0.05</span></label>
+      <label><input type="radio" name="esa-ht-check-4" value="b" data-why="خطأ النوع الثاني هو عدم كشف أثر موجود، واحتماله ⁦1 − 0.80 = 0.20⁩."> <span>0.20</span></label>
+      <label><input type="radio" name="esa-ht-check-4" value="c" data-why="هذا احتمال كشف الأثر، لا احتمال عدم كشفه."> <span>0.80</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/inference/hypothesis-testing/one-sided-vs-two-sided/" data-title="الاختبارات أحادية الطرف وثنائية الطرف">
+      <legend>5. يعطي اختبار ⁦z⁩ القيمة ⁦z = 1.80⁩، والقيمة الاحتمالية ثنائية الطرف هي 0.072. ما القيمة الاحتمالية لاختبار أحادي الطرف للزيادة خُطط له قبل رؤية البيانات؟</legend>
+      <label><input type="radio" name="esa-ht-check-5" value="a" data-why="الأثر المشاهد في الاتجاه المخطط له، فيُحسب ذيل واحد فقط: ⁦0.072 / 2 = 0.036⁩."> <span>0.036</span></label>
+      <label><input type="radio" name="esa-ht-check-5" value="b" data-why="تحسب هذه القيمة الذيلين معًا."> <span>0.072</span></label>
+      <label><input type="radio" name="esa-ht-check-5" value="c" data-why="القيمة الاحتمالية أحادية الطرف في الاتجاه المخطط له نصف القيمة ثنائية الطرف، لا ضعفها."> <span>0.144</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/inference/hypothesis-testing/practical-significance/" data-title="الأهمية العملية">
+      <legend>6. تجد دراسة حمية شملت 10,000 شخص أن متوسط فقدان الوزن 0.5 كغ، مع فترة ثقة 95% من 0.2 إلى 0.8 كغ. ويعد الخبراء ما هو أقل من 2 كغ غير مهم. ماذا ينتج عن ذلك؟</legend>
+      <label><input type="radio" name="esa-ht-check-6" value="a" data-why="لا تتضمن الفترة القيمة 0، ولذلك يرفض الاختبار ثنائي الطرف عند المستوى 5% فرضية عدم وجود أثر."> <span>الأثر ليس دالًا إحصائيًا.</span></label>
+      <label><input type="radio" name="esa-ht-check-6" value="b" data-why="العيّنة الكبيرة تجعل التقدير دقيقًا، ولا تجعل الأثر كبيرًا."> <span>الأثر مهم لأن العيّنة كبيرة.</span></label>
+      <label><input type="radio" name="esa-ht-check-6" value="c" data-why="لا تتضمن الفترة القيمة 0، وكل قيمها أقل من 2 كغ."> <span>الأثر دال إحصائيًا، لكنه أصغر من أن يكون مهمًا عمليًا.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">ابدأ من جديد</button>
+    <noscript><p class="esa-noscript" role="note">تتطلب التغذية الراجعة تفعيل JavaScript. الإجابات الصحيحة: 1: الخيار الثاني؛ 2: الخيار الثالث؛ 3: الخيار الأول؛ 4: الخيار الثاني؛ 5: الخيار الأول؛ 6: الخيار الثالث.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <section class="section section-slim"><div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/inference/confidence-intervals/">→ الوحدة السابقة: فترات الثقة</a>
 <a class="btn" href="/ar/inference/classical-tests/">الوحدة التالية: الاختبارات الكلاسيكية ←</a>

@@ -151,7 +151,7 @@ math: true
     </table>
   </div>
   <p>
-    للنموذج الطبيعي معلمتان، ويحل الزوج <span dir="ltr" style="white-space:nowrap">x, x²</span> محل <span dir="ltr" style="white-space:nowrap">T(x)</span>. ومع <span dir="ltr" style="white-space:nowrap">n</span> مشاهدة مستقلة يكون مجموع <span dir="ltr" style="white-space:nowrap">T(x)</span> إحصاءة كافية، انظر <a href="/mathematical-statistics/estimator-properties/sufficiency-preview/" hreflang="en" lang="en" dir="ltr">Sufficiency (English)</a>، وذلك مهما كان <span dir="ltr" style="white-space:nowrap">n</span>.
+    للنموذج الطبيعي معلمتان، ويحل الزوج <span dir="ltr" style="white-space:nowrap">x, x²</span> محل <span dir="ltr" style="white-space:nowrap">T(x)</span>. ومع <span dir="ltr" style="white-space:nowrap">n</span> مشاهدة مستقلة يكون مجموع <span dir="ltr" style="white-space:nowrap">T(x)</span> إحصاءة كافية، انظر <a href="/ar/mathematical-statistics/estimator-properties/sufficiency-preview/">درس الكفاية</a>، وذلك مهما كان <span dir="ltr" style="white-space:nowrap">n</span>.
   </p>
   <p>
     التوزيع المنتظم على <span dir="ltr" style="white-space:nowrap">(0, θ)</span> ليس عائلة أسية، لأن قيمه الممكنة تعتمد على <span dir="ltr" style="white-space:nowrap">θ</span>. وكذلك عائلة توزيعات <span dir="ltr" style="white-space:nowrap">t</span> بدرجات حرية مجهولة ليست عائلة أسية.

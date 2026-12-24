@@ -26,7 +26,7 @@ translation_pair: maximum-likelihood-estimation-hub
 
       <div class="hero-actions">
         <a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a>
-        <a class="btn" href="/mathematical-statistics/estimator-properties/" hreflang="en" lang="en" dir="ltr">Next block: Estimator Properties (English)</a>
+        <a class="btn" href="/ar/mathematical-statistics/estimator-properties/">الوحدة التالية: خصائص المقدِّرات</a>
       </div>
     </div>
 

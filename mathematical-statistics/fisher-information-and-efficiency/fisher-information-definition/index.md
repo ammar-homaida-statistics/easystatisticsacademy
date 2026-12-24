@@ -10,23 +10,27 @@ sidebar: false
 <script>
   (function () {
 
-    localStorage.setItem(
-      "esa_continue_ms_information_last_lesson_v0",
-      JSON.stringify({
-        url: "/mathematical-statistics/fisher-information-and-efficiency/fisher-information-definition/",
-        label: "Lesson 1 — Fisher Information",
-        ts: Date.now()
-      })
-    );
+    try {
+      localStorage.setItem(
+        "esa_continue_ms_information_last_lesson_v0",
+        JSON.stringify({
+          url: "/mathematical-statistics/fisher-information-and-efficiency/fisher-information-definition/",
+          label: "Lesson 1 — Fisher Information",
+          ts: Date.now()
+        })
+      );
 
-    localStorage.setItem(
-      "esa_continue_ms_last_block_v0",
-      JSON.stringify({
-        url: "/mathematical-statistics/fisher-information-and-efficiency/",
-        label: "Block 5 — Fisher Information & Efficiency",
-        ts: Date.now()
-      })
-    );
+      localStorage.setItem(
+        "esa_continue_ms_last_block_v0",
+        JSON.stringify({
+          url: "/mathematical-statistics/fisher-information-and-efficiency/",
+          label: "Block 5 — Fisher Information & Efficiency",
+          ts: Date.now()
+        })
+      );
+    } catch (_) {
+      // Saving progress is optional; the lesson works without storage.
+    }
 
   })();
 </script>

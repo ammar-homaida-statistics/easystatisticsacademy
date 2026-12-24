@@ -14,11 +14,15 @@ sidebar: false
   const KEY =
     "esa_continue_applied_statistics_assumptions_lesson_v0";
 
-  localStorage.setItem(KEY, JSON.stringify({
-    url: "/applied-statistics/assumptions/why-assumptions-matter/",
-    label: "Why Assumptions Matter",
-    ts: Date.now()
-  }));
+  try {
+    localStorage.setItem(KEY, JSON.stringify({
+      url: "/applied-statistics/assumptions/why-assumptions-matter/",
+      label: "Why Assumptions Matter",
+      ts: Date.now()
+    }));
+  } catch (_) {
+    // Saving progress is optional; the lesson works without storage.
+  }
 
 })();
 </script>
@@ -187,11 +191,11 @@ sidebar: false
 
     <ul class="bullets">
 
-      <li>Biased estimates</li>
+      <li>Biased estimates, for example from a wrong form of the mean or a selective sample</li>
 
       <li>Misleading p-values</li>
 
-      <li>Incorrect confidence intervals</li>
+      <li>Confidence intervals that contain the true value more or less often than they claim</li>
 
       <li>Poor predictions</li>
 
@@ -232,19 +236,19 @@ sidebar: false
     <h2>Robust Methods</h2>
 
     <p>
-      Some statistical procedures are relatively robust.
+      A procedure is robust to a violation if its results stay reliable when that condition fails.
     </p>
 
     <p>
-      Robust methods continue to perform reasonably well even when assumptions are not perfectly satisfied.
+      Robustness always refers to a particular condition. No procedure is robust to everything.
     </p>
 
     <p>
-      For example, many common procedures tolerate moderate departures from normality.
+      For example, the usual t-interval for a mean tolerates moderate departures from normality, but it does not tolerate dependent observations.
     </p>
 
     <p>
-      Robustness reduces sensitivity to minor imperfections in real-world data.
+      The next lessons show which conditions can be relaxed and which cannot.
     </p>
 
     <h2>Why Analysts Check Assumptions</h2>
@@ -353,23 +357,23 @@ sidebar: false
         <tbody>
 
           <tr>
-            <td>t-Test</td>
-            <td>Misleading significance tests</td>
+            <td>Pooled t-test</td>
+            <td>With unequal variances and unequal group sizes, the test rejects a true null hypothesis too often or too rarely</td>
           </tr>
 
           <tr>
             <td>ANOVA</td>
-            <td>Incorrect group comparisons</td>
+            <td>The same problem for several groups; dependent observations make the F-test reject too often in most designs</td>
           </tr>
 
           <tr>
             <td>Regression</td>
-            <td>Biased estimates or inaccurate uncertainty measures</td>
+            <td>A wrong form of the mean biases the estimates; unequal variances or dependence make the standard errors wrong</td>
           </tr>
 
           <tr>
-            <td>Prediction Models</td>
-            <td>Poor performance on new data</td>
+            <td>Prediction models</td>
+            <td>Poor performance on new data from a different population</td>
           </tr>
 
         </tbody>

@@ -1,0 +1,640 @@
+---
+layout: default
+title: "Unequal Variances: Robust Standard Errors and Weighted Least Squares — Regression Course, Lesson 3.4"
+description: "University-level lesson on heteroscedasticity: the Koenker test, HC0 and HC3 standard errors, weighted least squares and wrong weights, with proofs, a lab, R and Python."
+permalink: /courses/regression/module-3/unequal-variances/
+sidebar: false
+math: true
+learning_resource: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Course</span>
+      <span class="badge">Regression Analysis</span>
+      <span class="badge">Module 3 · Diagnostics</span>
+      <span class="badge">Lesson 3.4</span>
+    </div>
+    <h1>Lesson 3.4 — Unequal Variances</h1>
+    {% include lab-noscript.html %}
+    <p class="lead">What unequal error variances do to least squares, and two ways to deal with them.</p>
+    <p class="muted-mini">Level: Intermediate · Study time: 50 min + exercises · Prerequisites: Lessons 2.4, 2.12, 3.1 and 3.3 · Data: Auto MPG (UCI, CC BY 4.0)</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/courses/regression/module-3/">Module 3 lessons</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-3-4.py">Python script</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-3-4.R">R script</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol><li><a href="#learning-objectives">Learning objectives</a></li><li><a href="#motivation">Motivation</a></li><li><a href="#notation-for-this-lesson">Notation for this lesson</a></li><li><a href="#theory">Theory</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#common-misconceptions">Common misconceptions</a></li><li><a href="#key-takeaways">Key takeaways</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#references">References</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> Learning objectives</h2>
+<p>By the end of this lesson you will be able to:</p>
+<ol type="1">
+<li>say what unequal variances do to least squares, and in which direction the standard errors are wrong;</li>
+<li>find the pattern of the variances, and know the limits of a test;</li>
+<li>calculate and explain robust standard errors;</li>
+<li>derive weighted least squares and choose weights;</li>
+<li>say what happens if the weights are wrong.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> Motivation</h2>
+<p>The final model of Lesson 2.12 has one problem that is still open. Cars with high fuel use have larger errors than economical cars. We reported HC3 standard errors and noted that no single prediction interval fits all cars.</p>
+<p>This lesson gives the reasons and a better answer. For horsepower the usual standard error is 0.160, but the robust one is 0.235. And with suitable weights, one formula gives good prediction intervals for small and large cars alike.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> Notation for this lesson</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Symbol</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\sigma_i^2\)</span></td>
+<td>variance of the error <span class="math inline">\(\varepsilon_i\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{C}\)</span></td>
+<td><span class="math inline">\((\mathbf{X}^\top\mathbf{X})^{-1}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(a_{ij}\)</span></td>
+<td>weight of <span class="math inline">\(y_i\)</span> in <span class="math inline">\(\hat\beta_j\)</span>, so <span class="math inline">\(\hat\beta_j = \sum_i a_{ij}y_i\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(w_i,\ \mathbf{W}\)</span></td>
+<td>weights, and the diagonal matrix that contains them</td>
+</tr>
+<tr class="odd">
+<td>HC0, HC3</td>
+<td>two robust standard errors</td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>Assumptions used in this lesson</strong>
+</p>
+<p>A0, A1 and A3 hold: the mean function is right and the errors are uncorrelated. A2 is given up. Exact <span class="math inline">\(t\)</span>-intervals after weighting also need A4.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> Theory</h2>
+<h3 data-number="4.1" id="what-goes-wrong"><span class="header-section-number">4.1</span> What goes wrong</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 3.4.1 (Least squares with unequal variances)</strong>
+</p>
+<p>Under A0, A1 and A3, <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> is unbiased, and its covariance matrix is <span class="math display">\[\mathbf{C}\Big(\sum_{i=1}^n \sigma_i^2\,\mathbf{x}_i\mathbf{x}_i^\top\Big)\mathbf{C}.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p><span class="math inline">\(\hat{\boldsymbol\beta} = \boldsymbol\beta + \mathbf{C}\mathbf{X}^\top\boldsymbol\varepsilon\)</span>. The mean of <span class="math inline">\(\boldsymbol\varepsilon\)</span> is <span class="math inline">\(\mathbf{0}\)</span>, which gives unbiasedness. The covariance matrix of <span class="math inline">\(\mathbf{X}^\top\boldsymbol\varepsilon\)</span> is <span class="math inline">\(\sum_i \sigma_i^2\mathbf{x}_i\mathbf{x}_i^\top\)</span>, because the errors are uncorrelated.</p>
+</details>
+<p>So the estimates are not the problem. The usual standard error is. For one coefficient the true variance is <span class="math inline">\(\sum_i a_{ij}^2\sigma_i^2\)</span>. The usual formula replaces every <span class="math inline">\(\sigma_i^2\)</span> by one average value.</p>
+<p>The direction of the error follows from this. If the large variances belong to the cases with large <span class="math inline">\(a_{ij}^2\)</span>, the usual standard error is <strong>too small</strong>. If they belong to cases with small <span class="math inline">\(a_{ij}^2\)</span>, it is <strong>too large</strong>. If the two are unrelated, it is about right, even though A2 is false. A larger sample does not remove the error.</p>
+<h3 data-number="4.2" id="finding-the-pattern"><span class="header-section-number">4.2</span> Finding the pattern</h3>
+<p>Start with a plot of the residuals against the fitted values and against each predictor. Look for a change of the width, not of the centre.</p>
+<p>The studentized Breusch–Pagan test (Koenker 1981) regresses <span class="math inline">\(e_i^2\)</span> on the predictors or on the fitted values. Under A2, <span class="math inline">\(n\)</span> times the <span class="math inline">\(R^2\)</span> of this regression is approximately <span class="math inline">\(\chi^2\)</span> distributed.</p>
+<p>Three limits of such a test:</p>
+<ul>
+<li>It sees only patterns that are linear in the variables you give it.</li>
+<li>A wrong mean function (A1) also makes the squared residuals change with the predictors. Check the form of the model first.</li>
+<li>A small sample hides a serious pattern, and a large sample reports a harmless one.</li>
+</ul>
+<p>So the test should not decide which standard error is used. Long and Ervin (2000) studied this in simulations and advise against it. If unequal variances are plausible, use robust standard errors from the start.</p>
+<h3 data-number="4.3" id="robust-standard-errors"><span class="header-section-number">4.3</span> Robust standard errors</h3>
+<p>White (1980) replaced the unknown <span class="math inline">\(\sigma_i^2\)</span> in Theorem 3.4.1 by <span class="math inline">\(e_i^2\)</span>. This estimator is called HC0. One squared residual is a poor estimate of one variance, but we only need the sum over all cases, and that sum is estimated well if <span class="math inline">\(n\)</span> is large.</p>
+<p>In small samples HC0 is too small. Residuals are smaller than errors: under equal variances, <span class="math inline">\(E(e_i^2) = \sigma^2(1 - h_{ii})\)</span>. HC3 (MacKinnon and White 1985) uses <span class="math inline">\(e_i^2/(1 - h_{ii})^2\)</span> instead.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 3.4.2 (HC3 and deletion)</strong>
+</p>
+<p>The HC3 variance of <span class="math inline">\(\hat\beta_j\)</span> is the sum of its squared deletion changes: <span class="math display">\[\sum_{i=1}^n\big(\hat\beta_j - \hat\beta_{j(i)}\big)^2.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>The weight of <span class="math inline">\(y_i\)</span> in <span class="math inline">\(\hat\beta_j\)</span> is element <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{C}\mathbf{x}_i\)</span>. By Theorem 3.3.1, the deletion change is <span class="math inline">\(a_{ij}\,e_i/(1 - h_{ii})\)</span>. Its square is the contribution of case <span class="math inline">\(i\)</span> to the HC3 variance.</p>
+</details>
+<p>This connects the two lessons. If the results depend on a few influential cases, HC3 is large. It also shows a weakness: with one dominant case, HC3 rests on that case alone and is unreliable itself.</p>
+<h3 data-number="4.4" id="weighted-least-squares"><span class="header-section-number">4.4</span> Weighted least squares</h3>
+<p>Robust standard errors repair the inference but keep the estimator. Least squares gives a precise and an imprecise case the same influence, and this wastes information.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 3.4.3 (Weighted least squares)</strong>
+</p>
+<p>Let <span class="math inline">\(\sigma_i^2 = \sigma^2/w_i\)</span> with known <span class="math inline">\(w_i &gt; 0\)</span>. Under A0, A1 and A3, <span class="math display">\[\hat{\boldsymbol\beta}_w = (\mathbf{X}^\top\mathbf{W}\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{W}\mathbf{y}\]</span> is the best linear unbiased estimator. Its covariance matrix is <span class="math inline">\(\sigma^2(\mathbf{X}^\top\mathbf{W}\mathbf{X})^{-1}\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Multiply every row of the model, response and predictors, by <span class="math inline">\(\sqrt{w_i}\)</span>. The new errors <span class="math inline">\(\sqrt{w_i}\,\varepsilon_i\)</span> all have variance <span class="math inline">\(\sigma^2\)</span>. So the transformed model satisfies A0–A3, and least squares is best there by the Gauss–Markov theorem (Lesson 2.4). Written in the original variables, it is <span class="math inline">\(\hat{\boldsymbol\beta}_w\)</span>. Every linear unbiased estimator of one model is one of the other, so it is best in both.</p>
+</details>
+<p>Where do weights come from?</p>
+<ul>
+<li>If <span class="math inline">\(y_i\)</span> is a <strong>mean of <span class="math inline">\(n_i\)</span></strong> values with the same variance, <span class="math inline">\(w_i = n_i\)</span>.</li>
+<li>If the measurement error is known, <span class="math inline">\(w_i = 1/\sigma_i^2\)</span>.</li>
+<li>If the standard deviation is <strong>proportional to the mean</strong>, <span class="math inline">\(w_i = 1/\hat y_i^2\)</span>, with fitted values from a first fit.</li>
+</ul>
+<p>These are precision weights. Survey weights have another purpose, and the usual standard errors of a weighted regression are not valid for them.</p>
+<h3 data-number="4.5" id="wrong-weights"><span class="header-section-number">4.5</span> If the weights are wrong</h3>
+<p>Weights that depend only on the predictors do not cause bias, right or wrong, as long as A1 holds. But two things can fail. The usual standard errors after weighting assume that the weights are right. And badly wrong weights can make the estimator <strong>less</strong> precise than no weights at all.</p>
+<p>The first problem has a simple solution: use HC3 standard errors after weighting as well. Weights from fitted values are estimated, and Theorem 3.4.3 then holds only approximately, for large samples.</p>
+<p>There is also a useful check. If A1 is true, weighted and unweighted estimates differ only by chance. A large difference suggests a wrong mean function, because the two methods then describe different parts of the curve.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> Worked example</h2>
+<h3 data-number="5.1" id="the-pattern"><span class="header-section-number">5.1</span> The pattern in the car model</h3>
+<p>We divide the 392 cars into four groups of 98 by their fitted fuel use:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Quarter</th>
+<th scope="col">Mean fitted value</th>
+<th scope="col">Typical residual</th>
+<th scope="col">Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>3.01</td>
+<td>0.32</td>
+<td>0.107</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>4.02</td>
+<td>0.50</td>
+<td>0.124</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>5.07</td>
+<td>0.59</td>
+<td>0.117</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>7.03</td>
+<td>0.77</td>
+<td>0.109</td>
+</tr>
+</tbody>
+</table></div>
+<p>The typical residual (the root of the mean square) more than doubles. The ratio in the last column is nearly constant. This is the pattern “standard deviation proportional to the mean”: errors of about 11% of the fuel use, for small and large cars.</p>
+<p>Two other results agree. The Koenker statistic is 41.6 on 5 degrees of freedom for the predictors, and 31.6 on 1 for the fitted values. In a regression of <span class="math inline">\(\log e^2\)</span> on the logarithm of the fitted values the slope is 1.99, and a variance proportional to the squared mean corresponds to 2.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto &lt;- transform(auto, use = 100 / mpg, w = weight / 1000, hp = horsepower / 100,
+                  year = model_year - 76, region = factor(origin))
+model &lt;- lm(use ~ w + hp + year + region, data = auto)
+n &lt;- nrow(auto); k &lt;- length(coef(model)); e &lt;- residuals(model); f &lt;- fitted(model); X &lt;- model.matrix(model)
+koenker &lt;- function(Z, u) {
+  stat &lt;- n * summary(lm(u ~ Z))$r.squared
+  c(statistic = stat, p = pchisq(stat, NCOL(Z), lower.tail = FALSE))
+}
+rbind(all_predictors = koenker(X[, -1], e^2), fitted_values = koenker(f, e^2))
+quarter &lt;- cut(f, quantile(f), include.lowest = TRUE, labels = 1:4)
+rms &lt;- sqrt(tapply(e^2, quarter, mean)); mean_f &lt;- tapply(f, quarter, mean)
+round(cbind(fitted = mean_f, rms, ratio = rms / mean_f), 3)
+coef(lm(log(e^2) ~ log(f)))[2]</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+names = [&quot;intercept&quot;, &quot;weight&quot;, &quot;horsepower&quot;, &quot;year&quot;, &quot;Europe&quot;, &quot;Japan&quot;]
+X = np.column_stack([np.ones(len(auto)), auto[&quot;weight&quot;] / 1000, auto[&quot;horsepower&quot;] / 100, auto[&quot;model_year&quot;] - 76,
+                     auto[&quot;origin&quot;] == 2, auto[&quot;origin&quot;] == 3]).astype(float)
+y = 100 / auto[&quot;mpg&quot;].to_numpy()                          # gallons per 100 miles
+n, k = X.shape                                            # k = p + 1
+C = np.linalg.inv(X.T @ X)
+b = C @ X.T @ y
+fit, e = X @ b, y - X @ b
+def koenker(Z, u):                                        # Z contains a column of ones
+    g = np.linalg.lstsq(Z, u, rcond=None)[0]
+    stat = n * (1 - np.sum((u - Z @ g)**2) / np.sum((u - u.mean())**2))
+    return stat, stats.chi2.sf(stat, Z.shape[1] - 1)
+print(&quot;Koenker test, all predictors: %.1f, p = %.0e&quot; % koenker(X, e**2))
+print(&quot;Koenker test, fitted values:  %.1f, p = %.0e&quot; % koenker(np.column_stack([np.ones(n), fit]), e**2))
+quarter = pd.qcut(fit, 4, labels=False)
+spread = pd.DataFrame({&quot;fitted&quot;: fit, &quot;e2&quot;: e**2}).groupby(quarter).mean()
+spread[&quot;rms&quot;] = np.sqrt(spread[&quot;e2&quot;]); spread[&quot;rms/fitted&quot;] = spread[&quot;rms&quot;] / spread[&quot;fitted&quot;]
+print(spread.drop(columns=&quot;e2&quot;).round(3).to_string())
+power = np.polyfit(np.log(fit), np.log(e**2), 1)[0]
+print(f&quot;variance grows like fitted^{power:.2f}&quot;)
+
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(figsize=(6.8, 4.0))
+ax.scatter(fit, e, s=12, alpha=0.45, color=&quot;#475569&quot;)
+grid = np.array([fit.min(), fit.max()])
+ratio = np.sqrt(np.mean((e / fit)**2))
+for sign in (-2, 2):
+    ax.plot(grid, sign * ratio * grid, color=&quot;#c2410c&quot;, linestyle=&quot;--&quot;, linewidth=1.5)
+    ax.axhline(sign * np.sqrt(e @ e / (n - k)), color=&quot;#1d4ed8&quot;, linestyle=&quot;:&quot;, linewidth=1.5)
+ax.set_xlabel(&quot;fitted fuel use (gallons per 100 miles)&quot;); ax.set_ylabel(&quot;residual&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>Koenker test, all predictors: 41.6, p = 7e-08
+Koenker test, fitted values:  31.6, p = 2e-08
+   fitted    rms  rms/fitted
+0   3.013  0.323       0.107
+1   4.016  0.499       0.124
+2   5.072  0.591       0.117
+3   7.029  0.767       0.109
+variance grows like fitted^1.99</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-3-4-fig1.png" alt="Residuals against fitted fuel use for 392 cars. The cloud becomes wider from left to right. The dotted lines assume one standard deviation for all cars. The dashed lines assume a standard deviation proportional to the fitted value and follow the cloud." loading="lazy" width="900">
+<figcaption>
+Residuals against fitted fuel use for 392 cars. The cloud becomes wider from left to right. The dotted lines assume one standard deviation for all cars. The dashed lines assume a standard deviation proportional to the fitted value and follow the cloud.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.2" id="robust-errors-example"><span class="header-section-number">5.2</span> Robust standard errors</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Term</th>
+<th scope="col">Estimate</th>
+<th scope="col">Usual SE</th>
+<th scope="col">HC3</th>
+<th scope="col">Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Weight</td>
+<td>1.184</td>
+<td>0.076</td>
+<td>0.090</td>
+<td>1.19</td>
+</tr>
+<tr class="even">
+<td>Horse&shy;power</td>
+<td>0.805</td>
+<td>0.160</td>
+<td>0.235</td>
+<td>1.47</td>
+</tr>
+<tr class="odd">
+<td>Year</td>
+<td>−0.131</td>
+<td>0.009</td>
+<td>0.008</td>
+<td>0.93</td>
+</tr>
+<tr class="even">
+<td>Europe</td>
+<td>−0.231</td>
+<td>0.089</td>
+<td>0.081</td>
+<td>0.91</td>
+</tr>
+<tr class="odd">
+<td>Japan</td>
+<td>−0.137</td>
+<td>0.090</td>
+<td>0.072</td>
+<td>0.80</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both directions occur in one model. Heavy and powerful cars have large errors and large weights <span class="math inline">\(a_{ij}^2\)</span>, so the usual standard error for horsepower is much too small. The European and Japanese cars are small and have small errors, so for them it is too large. The program also confirms Theorem 3.4.2.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>h &lt;- hatvalues(model); C &lt;- solve(crossprod(X))
+sandwich_se &lt;- function(v) sqrt(diag(C %*% crossprod(X * sqrt(v)) %*% C))
+usual &lt;- sqrt(diag(vcov(model))); hc0 &lt;- sandwich_se(e^2); hc3 &lt;- sandwich_se((e / (1 - h))^2)
+round(cbind(estimate = coef(model), usual, HC0 = hc0, HC3 = hc3, ratio = hc3 / usual), 3)
+all.equal(hc3^2, colSums(dfbeta(model)^2))                # deletion changes from Lesson 3.3
+# With the sandwich package: sqrt(diag(sandwich::vcovHC(model, type = &quot;HC3&quot;)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>h = np.sum(X @ C * X, axis=1)
+usual = np.sqrt(e @ e / (n - k) * np.diag(C))
+def sandwich(v):
+    return np.sqrt(np.diag(C @ (X.T * v) @ X @ C))
+hc0, hc3 = sandwich(e**2), sandwich((e / (1 - h))**2)
+print(pd.DataFrame({&quot;estimate&quot;: b, &quot;usual&quot;: usual, &quot;HC0&quot;: hc0, &quot;HC3&quot;: hc3, &quot;HC3/usual&quot;: hc3 / usual}, index=names).round(3).to_string())
+change = X @ C * (e / (1 - h))[:, None]                   # deletion changes from Lesson 3.3
+print(f&quot;HC3 equals the sum of squared deletion changes: {np.allclose(hc3**2, np.sum(change**2, axis=0))}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>            estimate  usual    HC0    HC3  HC3/usual
+intercept      0.481  0.155  0.141  0.143      0.926
+weight         1.184  0.076  0.087  0.090      1.187
+horsepower     0.805  0.160  0.229  0.235      1.469
+year          -0.131  0.009  0.008  0.008      0.931
+Europe        -0.231  0.089  0.079  0.081      0.906
+Japan         -0.137  0.090  0.071  0.072      0.801
+HC3 equals the sum of squared deletion changes: True</code></pre>
+</details>
+</div>
+<h3 data-number="5.3" id="wls-example"><span class="header-section-number">5.3</span> Weighted least squares</h3>
+<p>We use <span class="math inline">\(w_i = 1/\hat y_i^2\)</span>. After weighting, the Koenker statistic for the fitted values falls from 31.6 to 0.2 (<span class="math inline">\(p = 0.65\)</span>). No pattern is left in this direction.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Term</th>
+<th scope="col">OLS</th>
+<th scope="col">HC3</th>
+<th scope="col">WLS</th>
+<th scope="col">HC3 (WLS)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Weight</td>
+<td>1.184</td>
+<td>0.090</td>
+<td>1.098</td>
+<td>0.087</td>
+</tr>
+<tr class="even">
+<td>Horse&shy;power</td>
+<td>0.805</td>
+<td>0.235</td>
+<td>0.975</td>
+<td>0.215</td>
+</tr>
+<tr class="odd">
+<td>Year</td>
+<td>−0.131</td>
+<td>0.008</td>
+<td>−0.124</td>
+<td>0.008</td>
+</tr>
+<tr class="even">
+<td>Europe</td>
+<td>−0.231</td>
+<td>0.081</td>
+<td>−0.198</td>
+<td>0.074</td>
+</tr>
+<tr class="odd">
+<td>Japan</td>
+<td>−0.137</td>
+<td>0.072</td>
+<td>−0.109</td>
+<td>0.061</td>
+</tr>
+</tbody>
+</table></div>
+<p>No estimate changes by more than one HC3 standard error, and the robust standard errors do not become larger, up to rounding. For the coefficients, the gain is modest. For <strong>predictions</strong> it is large:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Quarter</th>
+<th scope="col">Half-width, OLS</th>
+<th scope="col">Inside</th>
+<th scope="col">Half-width, WLS</th>
+<th scope="col">Inside</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>1.14</td>
+<td>100.0%</td>
+<td>0.69</td>
+<td>94.9%</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>1.14</td>
+<td>96.9%</td>
+<td>0.92</td>
+<td>94.9%</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>1.13</td>
+<td>92.9%</td>
+<td>1.16</td>
+<td>92.9%</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>1.13</td>
+<td>87.8%</td>
+<td>1.60</td>
+<td>94.9%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The table shows 95% prediction intervals and the share of cars inside them. The unweighted intervals have almost the same width for all cars. They are too wide for economical cars and too narrow for thirsty ones. The errors cancel in the total, where 94.4% of the cars lie inside, and this hides the problem. The weighted intervals grow with the prediction and fit in all four quarters. The shares are for the data used in the fit, so they are slightly optimistic.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>auto$weights_f &lt;- 1 / f^2                                 # standard deviation proportional to the mean
+weighted &lt;- update(model, weights = weights_f)
+ew &lt;- residuals(weighted); hw &lt;- hatvalues(weighted); Cw &lt;- summary(weighted)$cov.unscaled
+robust_w &lt;- sqrt(diag(Cw %*% crossprod(X * (auto$weights_f * ew / (1 - hw))) %*% Cw))
+round(cbind(OLS = coef(model), HC3 = hc3, WLS = coef(weighted),
+            WLS_usual = sqrt(diag(vcov(weighted))), WLS_HC3 = robust_w), 3)
+koenker(f, auto$weights_f * ew^2)
+half &lt;- function(fit, extra) qt(0.975, n - k) * sqrt(fit$se.fit^2 + extra)
+half_ols &lt;- half(predict(model, se.fit = TRUE), sigma(model)^2)
+half_wls &lt;- half(predict(weighted, se.fit = TRUE), sigma(weighted)^2 * f^2)
+round(cbind(half_OLS = tapply(half_ols, quarter, mean), inside_OLS = tapply(abs(e) &lt;= half_ols, quarter, mean),
+            half_WLS = tapply(half_wls, quarter, mean), inside_WLS = tapply(abs(ew) &lt;= half_wls, quarter, mean)), 3)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>w = 1 / fit**2                                            # standard deviation proportional to the mean
+Cw = np.linalg.inv((X.T * w) @ X)
+bw = Cw @ (X.T * w) @ y
+ew = y - X @ bw
+s2w = np.sum(w * ew**2) / (n - k)
+hw = w * np.sum(X @ Cw * X, axis=1)
+model_se = np.sqrt(s2w * np.diag(Cw))
+robust_se = np.sqrt(np.diag(Cw @ (X.T * (w * ew / (1 - hw))**2) @ X @ Cw))
+print(pd.DataFrame({&quot;OLS&quot;: b, &quot;HC3&quot;: hc3, &quot;WLS&quot;: bw, &quot;WLS_usual&quot;: model_se, &quot;WLS_HC3&quot;: robust_se}, index=names).round(3).to_string())
+print(&quot;Koenker test after weighting: %.1f, p = %.2f&quot; % koenker(np.column_stack([np.ones(n), fit]), w * ew**2))
+q = stats.t.ppf(0.975, n - k)
+half_ols = q * np.sqrt(e @ e / (n - k) * (1 + h))
+half_wls = q * np.sqrt(s2w * (1 / w + np.sum(X @ Cw * X, axis=1)))
+inside = pd.DataFrame({&quot;half_OLS&quot;: half_ols, &quot;inside_OLS&quot;: np.abs(e) &lt;= half_ols,
+                       &quot;half_WLS&quot;: half_wls, &quot;inside_WLS&quot;: np.abs(ew) &lt;= half_wls}).groupby(quarter).mean()
+print(inside.round(3).to_string())</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>              OLS    HC3    WLS  WLS_usual  WLS_HC3
+intercept   0.481  0.143  0.542      0.137    0.127
+weight      1.184  0.090  1.098      0.075    0.087
+horsepower  0.805  0.235  0.975      0.171    0.215
+year       -0.131  0.008 -0.124      0.007    0.008
+Europe     -0.231  0.081 -0.198      0.069    0.074
+Japan      -0.137  0.072 -0.109      0.066    0.061
+Koenker test after weighting: 0.2, p = 0.65
+   half_OLS  inside_OLS  half_WLS  inside_WLS
+0     1.135       1.000     0.692       0.949
+1     1.135       0.969     0.919       0.949
+2     1.133       0.929     1.158       0.929
+3     1.135       0.878     1.605       0.949</code></pre>
+</details>
+</div>
+<h3 data-number="5.4" id="wrong-weights-lab"><span class="header-section-number">5.4</span> When the weights are wrong</h3>
+<div class="concept-box" id="esa-wls-lab" aria-labelledby="esa-wls-title" style="min-width:0;overflow-wrap:anywhere">
+<p class="esa-box-title" id="esa-wls-title"><strong>Interactive lab: right, wrong and missing weights</strong></p>
+<p>Simple regression with equally spaced <em>x</em> from 1 to 5 and mean 1 + 2<em>x</em>. The error variance is proportional to <em>x</em><sup>g</sup>, and you choose the weights <em>x</em><sup>−a</sup>. The weights are correct if a = g. All results are for the slope.</p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+<label style="flex:1 1 130px">True power g (0 to 4)<input id="esa-wls-g" type="number" min="0" max="4" step="any" value="2" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Your power a (0 to 4)<input id="esa-wls-a" type="number" min="0" max="4" step="any" value="4" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Observations (10 to 200)<input id="esa-wls-n" type="number" min="10" max="200" step="1" value="40" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Random seed<input id="esa-wls-seed" type="number" min="1" max="2147483646" step="1" value="137" style="display:block;width:100%;max-width:150px"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-wls-new">New samples</button>
+<button type="button" class="btn btn-outline" id="esa-wls-reset">Reset</button>
+</div>
+<p id="esa-wls-status" role="status" aria-live="polite"></p>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Precision and coverage for three sets of weights">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>Precision and coverage for the slope</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">SD</th><th scope="col">Usual SE</th><th scope="col">Cover, usual</th><th scope="col">Cover, HC3</th></tr></thead>
+<tbody id="esa-wls-table"></tbody>
+</table>
+</div>
+<figure style="margin:0;max-width:460px"><svg id="esa-wls-chart" viewBox="0 0 360 210" role="img" aria-label="True standard deviation of the slope by weight power" style="width:100%;height:auto"></svg>
+<figcaption>True standard deviation of the slope for every power of the weights. Filled dot: correct weights. Open circle: your weights. In the table, SD is the true standard deviation and the usual SE comes from the mean of the estimated variance; both are exact. Coverage comes from 4000 simulated samples.</figcaption>
+</figure>
+</div>
+<script src="/js/variance-weights-lab.js" defer></script>
+<p>At the start, the true power is 2 and the weights use 4. These weights go in the right direction but too far. The variance of the slope is 22% larger than with no weights, and the usual interval covers only about 90%. Now set your power to 1. Half of the right correction already gives most of the gain. Then set the true power to 0 and see what unnecessary weights cost.</p>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> Common misconceptions</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>Misconceptions</strong>
+</p>
+<ol type="1">
+<li><strong>“Unequal variances bias the coefficients.”</strong> — They do not, if A1 holds. They affect the standard errors, the precision and the prediction intervals.</li>
+<li><strong>“Robust standard errors are always larger.”</strong> — For three of the five terms in the car model they are smaller.</li>
+<li><strong>“The test is not significant, so the usual standard errors are safe.”</strong> — The test can miss the pattern. It should not choose the method.</li>
+<li><strong>“HC3 also repairs prediction intervals.”</strong> — It repairs the standard errors of coefficients and mean responses. A new case needs its own <span class="math inline">\(\sigma_i\)</span>.</li>
+<li><strong>“Any reasonable weights are better than none.”</strong> — Weights that go too far can increase the variance.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> Key takeaways</h2>
+<ul>
+<li>Least squares stays unbiased. The usual standard errors can be too small or too large.</li>
+<li>Use robust standard errors whenever unequal variances are plausible. HC3 is the usual choice in small and medium samples.</li>
+<li>The HC3 variance is the sum of the squared deletion changes.</li>
+<li>Weighted least squares with weights <span class="math inline">\(1/\sigma_i^2\)</span> is best. It also gives prediction intervals of the right width.</li>
+<li>Weights are a model for the variances. Check them, and use HC3 after weighting too.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> Exercises</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> A. Conceptual</h3>
+<p><strong>A.1</strong> (★★). In a simple regression the error variance is largest in the middle of the range of <span class="math inline">\(x\)</span>. Is the usual standard error of the slope too small or too large?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Too large. The weight of <span class="math inline">\(y_i\)</span> in the slope is proportional to <span class="math inline">\(x_i - \bar x\)</span>, which is small in the middle. The large variances belong to cases that hardly affect the slope, but they raise the average variance that the usual formula uses.</p>
+</details>
+<p><strong>A.2</strong> (★). With 25 cases, the Koenker test gives <span class="math inline">\(p = 0.40\)</span>. A colleague concludes that A2 holds. What do you answer?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The test did not find a pattern, which is not evidence that there is none. With 25 cases its power is low. Look at the plot, think about how the errors arise, and use HC3 if unequal variances are plausible.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> B. Mathematical</h3>
+<p><strong>B.1</strong> (★★). For the mean of <span class="math inline">\(n\)</span> values, compare HC0 and HC3 with the usual variance <span class="math inline">\(s^2/n\)</span>.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Here <span class="math inline">\(a_i = 1/n\)</span> and <span class="math inline">\(h_{ii} = 1/n\)</span>, and <span class="math inline">\(\sum e_i^2 = (n - 1)s^2\)</span>. So HC0 gives <span class="math display">\[\frac{\sum e_i^2}{n^2} = \frac{n - 1}{n}\cdot\frac{s^2}{n},\]</span> and HC3 divides this by <span class="math inline">\((1 - 1/n)^2\)</span>: <span class="math display">\[\frac{n}{n - 1}\cdot\frac{s^2}{n}.\]</span> HC0 is slightly too small and HC3 slightly too large.</p>
+</details>
+<p><strong>B.2</strong> (★★). The data are group means <span class="math inline">\(\bar y_i\)</span> of <span class="math inline">\(n_i\)</span> values. Show that weighted least squares with <span class="math inline">\(w_i = n_i\)</span> and an intercept only gives the mean of all single values.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>With an intercept only, <span class="math display">\[\hat\beta_w = \frac{\sum n_i\bar y_i}{\sum n_i}.\]</span> The product <span class="math inline">\(n_i\bar y_i\)</span> is the sum of group <span class="math inline">\(i\)</span>, so this is the sum of all values divided by their number.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> C. Applied</h3>
+<p><strong>C.1</strong> (★). Two laboratories measure the same quantity: 10.2 with standard deviation 0.1, and 10.8 with standard deviation 0.3. Calculate the weighted mean and its standard error, and compare with the simple mean.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The weights are 100 and 11.11. The weighted mean is <span class="math display">\[\frac{1020 + 120}{111.11} = 10.26,\]</span> with standard error <span class="math inline">\(1/\sqrt{111.11} = 0.095\)</span>. The simple mean is 10.50, with standard error <span class="math inline">\(\tfrac12\sqrt{0.01 + 0.09} = 0.158\)</span>. It is less precise than the first laboratory alone.</p>
+</details>
+<p><strong>C.2</strong> (★★). A car has a fitted fuel use of 3.0 gallons per 100 miles, another one 8.0. The weighted fit has <span class="math inline">\(\hat\sigma_w = 0.115\)</span>. Give rough 95% prediction intervals. Ignore the uncertainty of the coefficients.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The standard deviations are <span class="math inline">\(0.115\cdot3 = 0.35\)</span> and <span class="math inline">\(0.115\cdot8 = 0.92\)</span>. With the factor 1.97 the intervals are <span class="math inline">\(3.0 \pm 0.7\)</span> and <span class="math inline">\(8.0 \pm 1.8\)</span>. In miles per gallon this is about 27 to 43, and 10 to 16.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> References</h2>
+<ul>
+<li>Koenker, R. (1981). A note on studentizing a test for heteroscedasticity. <em>Journal of Econometrics</em>, 17(1), 107–112.</li>
+<li>Long, J. S., &amp; Ervin, L. H. (2000). Using heteroscedasticity consistent standard errors in the linear regression model. <em>The American Statistician</em>, 54(3), 217–224.</li>
+<li>MacKinnon, J. G., &amp; White, H. (1985). Some heteroskedasticity-<wbr>consistent covariance matrix estimators with improved finite sample properties. <em>Journal of Econometrics</em>, 29(3), 305–325.</li>
+<li>White, H. (1980). A heteroskedasticity-<wbr>consistent covariance matrix estimator and a direct test for heteroskedasticity. <em>Econometrica</em>, 48(4), 817–838.</li>
+<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/courses/regression/module-3/influential-cases/">← Lesson 3.3: Influential Cases</a>
+      <a class="btn" href="/courses/regression/module-3/">Module 3 lessons →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+</style>

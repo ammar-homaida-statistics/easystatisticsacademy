@@ -1,0 +1,527 @@
+---
+layout: default
+title: "Influential Cases: Cook’s Distance, DFFITS and DFBETAS — Regression Course, Lesson 3.3"
+description: "University-level lesson on influence in regression: DFBETAS, DFFITS, Cook’s distance, deletion of groups and masking, with proofs, a worked example, R and Python."
+permalink: /courses/regression/module-3/influential-cases/
+sidebar: false
+math: true
+learning_resource: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Course</span>
+      <span class="badge">Regression Analysis</span>
+      <span class="badge">Module 3 · Diagnostics</span>
+      <span class="badge">Lesson 3.3</span>
+    </div>
+    <h1>Lesson 3.3 — Influential Cases</h1>
+    <p class="lead">How much one case, or a group of cases, changes the results, and what to do about it.</p>
+    <p class="muted-mini">Level: Intermediate · Study time: 50 min + exercises · Prerequisites: Lessons 2.5, 2.12 and 3.2 · Data: Auto MPG (UCI, CC BY 4.0)</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/courses/regression/module-3/">Module 3 lessons</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-3-3.py">Python script</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-3-3.R">R script</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol><li><a href="#learning-objectives">Learning objectives</a></li><li><a href="#motivation">Motivation</a></li><li><a href="#notation-for-this-lesson">Notation for this lesson</a></li><li><a href="#theory">Theory</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#common-misconceptions">Common misconceptions</a></li><li><a href="#key-takeaways">Key takeaways</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#references">References</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> Learning objectives</h2>
+<p>By the end of this lesson you will be able to:</p>
+<ol type="1">
+<li>calculate how one case changes each coefficient, without a second fit;</li>
+<li>read DFBETAS, DFFITS and Cook’s distance, and say how they are related;</li>
+<li>explain why Cook’s distance is not a test statistic;</li>
+<li>find a group of cases that hide each other;</li>
+<li>decide what to do with an influential case.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> Motivation</h2>
+<p>Lesson 3.2 found unusual cases in two directions. The Buick Estate Wagon has a high leverage, the Hi 1200D has a large residual. Neither fact alone says what we want to know: <strong>would the conclusions change without this case?</strong></p>
+<p>This lesson measures that change directly. It also shows the limit of looking at one case at a time. In the car data, four trucks look harmless one by one, but together they move the horsepower coefficient by more than one standard error.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> Notation for this lesson</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Symbol</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{C}\)</span></td>
+<td><span class="math inline">\((\mathbf{X}^\top\mathbf{X})^{-1}\)</span>, with diagonal elements <span class="math inline">\(c_{jj}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(h_{ii},\ r_i,\ t_i\)</span></td>
+<td>leverage, standardized and studentized residual (Lesson 3.2)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(m\)</span></td>
+<td>residual degrees of freedom, <span class="math inline">\(n - p - 1\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\hat{\boldsymbol\beta}_{(i)},\ \hat\sigma_{(i)}\)</span></td>
+<td>estimates from the data without case <span class="math inline">\(i\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(G\)</span></td>
+<td>a group of cases; <span class="math inline">\(\mathbf{X}_G\)</span> and <span class="math inline">\(\mathbf{e}_G\)</span> are their rows and residuals</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(D_i\)</span></td>
+<td>Cook’s distance of case <span class="math inline">\(i\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>Assumptions used in this lesson</strong>
+</p>
+<p>All formulas for deleted cases are algebra and need only A0. The comparison of <span class="math inline">\(D_i\)</span> with a confidence region in Section 4.3 uses A1–A4.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> Theory</h2>
+<h3 data-number="4.1" id="change-in-the-coefficients"><span class="header-section-number">4.1</span> The change in the coefficients</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 3.3.1 (Deleting one case)</strong>
+</p>
+<p>If <span class="math inline">\(h_{ii} &lt; 1\)</span>, <span class="math display">\[\hat{\boldsymbol\beta} - \hat{\boldsymbol\beta}_{(i)} = \frac{e_i}{1 - h_{ii}}\,\mathbf{C}\mathbf{x}_i.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Lesson 3.2 showed that replacing <span class="math inline">\(y_i\)</span> by <span class="math inline">\(\hat y_{(i)}\)</span> and fitting all cases gives <span class="math inline">\(\hat{\boldsymbol\beta}_{(i)}\)</span>. The estimator <span class="math inline">\(\mathbf{C}\mathbf{X}^\top\mathbf{y}\)</span> is linear in <span class="math inline">\(\mathbf{y}\)</span>, and <span class="math inline">\(y_i\)</span> enters through <span class="math inline">\(\mathbf{C}\mathbf{x}_i\)</span>. The difference is therefore <span class="math display">\[\mathbf{C}\mathbf{x}_i\,(y_i - \hat y_{(i)}),\]</span> and <span class="math inline">\(y_i - \hat y_{(i)} = e_i/(1 - h_{ii})\)</span>.</p>
+</details>
+<p>The change is a residual times a direction. A case with <span class="math inline">\(e_i = 0\)</span> changes no coefficient, however large its leverage is. To compare coefficients with different units, divide by a standard error: <span class="math display">\[\mathrm{DFBETAS}_{ij} = \frac{\hat\beta_j - \hat\beta_{j(i)}}{\hat\sigma_{(i)}\sqrt{c_{jj}}}.\]</span> A value of 0.5 means that the case moves the coefficient by about half a standard error. There is one value for every case and every coefficient.</p>
+<h3 data-number="4.2" id="change-in-the-fit"><span class="header-section-number">4.2</span> The change in the fitted value</h3>
+<p>Multiplying Theorem 3.3.1 by <span class="math inline">\(\mathbf{x}_i^\top\)</span> gives the change in the fitted value of the case itself, <span class="math inline">\(h_{ii}e_i/(1 - h_{ii})\)</span>. In units of its standard error this is <span class="math display">\[\mathrm{DFFITS}_i = t_i\sqrt{\frac{h_{ii}}{1 - h_{ii}}}.\]</span> The formula shows both ingredients of influence: an unusual response (<span class="math inline">\(t_i\)</span>) and unusual predictors (<span class="math inline">\(h_{ii}\)</span>). If one of them is near zero, so is the product.</p>
+<h3 data-number="4.3" id="cooks-distance"><span class="header-section-number">4.3</span> Cook’s distance</h3>
+<p>Cook (1977) combined the changes in all coefficients in one number: <span class="math display">\[D_i = \frac{\mathbf{d}_i^\top(\mathbf{X}^\top\mathbf{X})\,\mathbf{d}_i}{(p + 1)\,\hat\sigma^2},\]</span> where <span class="math inline">\(\mathbf{d}_i = \hat{\boldsymbol\beta} - \hat{\boldsymbol\beta}_{(i)}\)</span>.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 3.3.2 (Cook’s distance from a single fit)</strong>
+</p>
+<p><span class="math display">\[D_i = \frac{r_i^2}{p + 1}\cdot\frac{h_{ii}}{1 - h_{ii}}.\]</span> It is also the sum of the squared changes of all <span class="math inline">\(n\)</span> fitted values, divided by <span class="math inline">\((p + 1)\hat\sigma^2\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>By Theorem 3.3.1, <span class="math display">\[\mathbf{d}_i^\top\mathbf{X}^\top\mathbf{X}\,\mathbf{d}_i = \frac{e_i^2\,\mathbf{x}_i^\top\mathbf{C}\mathbf{x}_i}{(1 - h_{ii})^2} = \frac{e_i^2\,h_{ii}}{(1 - h_{ii})^2}.\]</span> Insert <span class="math inline">\(e_i^2 = r_i^2\,\hat\sigma^2(1 - h_{ii})\)</span>. The second statement holds because the left side is <span class="math inline">\(\lVert\mathbf{X}\mathbf{d}_i\rVert^2\)</span>.</p>
+</details>
+<p><span class="math inline">\(D_i\)</span> and DFFITS contain almost the same information: <span class="math inline">\(D_i\)</span> is <span class="math inline">\(\mathrm{DFFITS}_i^2/(p + 1)\)</span>, except that it uses <span class="math inline">\(\hat\sigma\)</span> instead of <span class="math inline">\(\hat\sigma_{(i)}\)</span>. <span class="math inline">\(D_i\)</span> has no sign.</p>
+<p><strong>How large is large?</strong> The joint confidence region for <span class="math inline">\(\boldsymbol\beta\)</span> contains all <span class="math inline">\(\boldsymbol\beta\)</span> whose distance, measured in the same way, is at most a quantile of <span class="math inline">\(F_{p+1,\,m}\)</span>. If <span class="math inline">\(D_i\)</span> equals the median of this distribution, deleting the case moves the estimate to the edge of the 50% region. With three or more coefficients the median lies roughly between 0.8 and 1, so <span class="math inline">\(D_i &gt; 1\)</span> is a common sign of a serious problem.</p>
+<p>This is a scale, not a test. <span class="math inline">\(D_i\)</span> does not have an <span class="math inline">\(F\)</span>-distribution, and no <span class="math inline">\(p\)</span>-value belongs to it. Other limits are <span class="math inline">\(4/n\)</span> for <span class="math inline">\(D_i\)</span>, and <span class="math inline">\(2\sqrt{(p + 1)/n}\)</span> for DFFITS and <span class="math inline">\(2/\sqrt n\)</span> for DFBETAS (Belsley, Kuh and Welsch 1980). They become smaller as <span class="math inline">\(n\)</span> grows, so that they always select a part of the data for a closer look. They do not say that these cases are a problem.</p>
+<h3 data-number="4.4" id="groups-of-cases"><span class="header-section-number">4.4</span> Groups of cases</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 3.3.3 (Deleting a group)</strong>
+</p>
+<p>Let <span class="math inline">\(\mathbf{H}_G\)</span> be the part of the hat matrix that belongs to the cases in <span class="math inline">\(G\)</span>. If <span class="math inline">\(\mathbf{I} - \mathbf{H}_G\)</span> is invertible, the change in the coefficients is <span class="math display">\[\mathbf{C}\mathbf{X}_G^\top(\mathbf{I} - \mathbf{H}_G)^{-1}\mathbf{e}_G.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Use the argument of Theorem 3.3.1 for all cases in <span class="math inline">\(G\)</span> at once. If <span class="math inline">\(\mathbf{u}\)</span> contains the errors of predicting them from the other cases, then <span class="math inline">\(\mathbf{u} - \mathbf{H}_G\mathbf{u} = \mathbf{e}_G\)</span>. Solve for <span class="math inline">\(\mathbf{u}\)</span> and multiply by <span class="math inline">\(\mathbf{C}\mathbf{X}_G^\top\)</span>.</p>
+</details>
+<p>The change is <strong>not</strong> the sum of the single changes. Similar cases support each other: when one is deleted, the others hold the fit in place. Each has a small <span class="math inline">\(D_i\)</span>, and the group has a large one. This is <strong>masking</strong> again, as in Lesson 3.2.</p>
+<p>With 392 cars there are already 76,636 pairs, and trying all groups is impossible. In practice a group comes from knowledge of the data: the same source, the same day, the same type of vehicle.</p>
+<h3 data-number="4.5" id="what-to-do"><span class="header-section-number">4.5</span> What to do with an influential case</h3>
+<ul>
+<li>Check it. A data error is corrected or, if this is impossible, removed and reported.</li>
+<li>If the value is right, ask whether the model applies to this case. Perhaps a predictor is missing.</li>
+<li>If there is no reason to remove it, keep it. Report how the conclusion changes without it.</li>
+<li>Do not delete cases because they weaken a result. The standard errors of the reduced data do not know about the selection.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> Worked example</h2>
+<h3 data-number="5.1" id="three-measures"><span class="header-section-number">5.1</span> Three measures for the car model</h3>
+<p>We use the model of Lesson 2.12 again: gallons per 100 miles on weight, horsepower, model year and region.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Car</th>
+<th scope="col">Leverage</th>
+<th scope="col"><span class="math inline">\(t\)</span></th>
+<th scope="col"><span class="math inline">\(D\)</span></th>
+<th scope="col">DFFITS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Hi 1200D</td>
+<td>0.018</td>
+<td>4.88</td>
+<td>0.070</td>
+<td>0.67</td>
+</tr>
+<tr class="even">
+<td>Oldsmobile Omega</td>
+<td>0.022</td>
+<td>4.39</td>
+<td>0.067</td>
+<td>0.65</td>
+</tr>
+<tr class="odd">
+<td>Pontiac Grand Prix</td>
+<td>0.049</td>
+<td>−2.78</td>
+<td>0.066</td>
+<td>−0.63</td>
+</tr>
+<tr class="even">
+<td>Chevy C20</td>
+<td>0.022</td>
+<td>3.48</td>
+<td>0.043</td>
+<td>0.52</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Pontiac is not an outlier by the Bonferroni limit of Lesson 3.2, but its leverage makes it as influential as the Omega. The Buick with the highest leverage is not in the list, because its residual is small.</p>
+<p>The largest <span class="math inline">\(D\)</span> is 0.070, far below the median of <span class="math inline">\(F_{6,386}\)</span>, which is 0.89. No single car moves the whole coefficient vector far. The limit <span class="math inline">\(4/n = 0.0102\)</span> still selects 27 cars. With 392 cars, that is a reading list, not a list of errors.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto &lt;- transform(auto, use = 100 / mpg, w = weight / 1000, hp = horsepower / 100,
+                  year = model_year - 76, region = factor(origin))
+model &lt;- lm(use ~ w + hp + year + region, data = auto)
+n &lt;- nrow(auto); k &lt;- length(coef(model))
+D &lt;- cooks.distance(model); dff &lt;- dffits(model)
+out &lt;- data.frame(car = auto$car_name, leverage = round(hatvalues(model), 3), t = round(rstudent(model), 2),
+                  cook = round(D, 3), dffits = round(dff, 2))
+head(out[order(-D), ], 4)
+c(median_F = qf(0.5, k, n - k), above_4_n = sum(D &gt; 4 / n), above_dffits = sum(abs(dff) &gt; 2 * sqrt(k / n)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+names = [&quot;intercept&quot;, &quot;weight&quot;, &quot;horsepower&quot;, &quot;year&quot;, &quot;Europe&quot;, &quot;Japan&quot;]
+X = np.column_stack([np.ones(len(auto)), auto[&quot;weight&quot;] / 1000, auto[&quot;horsepower&quot;] / 100, auto[&quot;model_year&quot;] - 76,
+                     auto[&quot;origin&quot;] == 2, auto[&quot;origin&quot;] == 3]).astype(float)
+y = 100 / auto[&quot;mpg&quot;].to_numpy()                          # gallons per 100 miles
+n, k = X.shape                                            # k = p + 1
+m = n - k
+C = np.linalg.inv(X.T @ X)
+b = C @ X.T @ y
+e = y - X @ b
+h = np.sum(X @ C * X, axis=1)
+s2 = e @ e / m
+r = e / np.sqrt(s2 * (1 - h))
+t = r * np.sqrt((m - 1) / (m - r**2))
+cook = r**2 / k * h / (1 - h)
+dffits = t * np.sqrt(h / (1 - h))
+out = auto[[&quot;car_name&quot;]].assign(leverage=h.round(3), t=t.round(2), cook=cook.round(3), dffits=dffits.round(2))
+print(out.iloc[np.argsort(-cook)[:4]].to_string(index=False))
+print(f&quot;median of F({k}, {m}): {stats.f.ppf(0.5, k, m):.2f}&quot;)
+print(f&quot;above 4/n = {4 / n:.4f}: {np.sum(cook &gt; 4 / n)} cars; |DFFITS| above {2 * np.sqrt(k / n):.3f}: {np.sum(np.abs(dffits) &gt; 2 * np.sqrt(k / n))} cars&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>          car_name  leverage     t  cook  dffits
+          hi 1200d     0.018  4.88 0.070    0.67
+  oldsmobile omega     0.022  4.39 0.067    0.65
+pontiac grand prix     0.049 -2.78 0.066   -0.63
+         chevy c20     0.022  3.48 0.043    0.52
+median of F(6, 386): 0.89
+above 4/n = 0.0102: 27 cars; |DFFITS| above 0.247: 27 cars</code></pre>
+</details>
+</div>
+<h3 data-number="5.2" id="which-coefficient"><span class="header-section-number">5.2</span> Which coefficient changes?</h3>
+<p>One small number for the whole model can hide a change in the one coefficient we care about. For horsepower, the four largest DFBETAS are:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Car</th>
+<th scope="col">Weight</th>
+<th scope="col">Horse&shy;power</th>
+<th scope="col">Coefficient without it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pontiac Grand Prix</td>
+<td>0.36</td>
+<td>−0.57</td>
+<td>0.896</td>
+</tr>
+<tr class="even">
+<td>Oldsmobile Omega</td>
+<td>−0.42</td>
+<td>0.56</td>
+<td>0.717</td>
+</tr>
+<tr class="odd">
+<td>Mercury Monarch</td>
+<td>0.29</td>
+<td>−0.36</td>
+<td>0.862</td>
+</tr>
+<tr class="even">
+<td>Ford Maverick</td>
+<td>0.25</td>
+<td>−0.35</td>
+<td>0.860</td>
+</tr>
+</tbody>
+</table></div>
+<p>With all cars the coefficient is 0.805, with a standard error of 0.160. The Pontiac pulls it down and the Omega pulls it up, each by about 0.09. In all four rows weight and horsepower move in opposite directions, because the two predictors are strongly correlated: what one of them loses, the other gains.</p>
+<p>The added-variable plot of Lesson 2.5 shows the same thing. Its slope is the horsepower coefficient, and the two cars pull the line in opposite directions.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>db &lt;- dfbetas(model); change &lt;- dfbeta(model)
+top &lt;- order(-abs(db[, &quot;hp&quot;]))[1:4]
+data.frame(car = auto$car_name[top], round(db[top, c(&quot;w&quot;, &quot;hp&quot;)], 2),
+           b_hp_without = round(coef(model)[&quot;hp&quot;] - change[top, &quot;hp&quot;], 3))
+summary(model)$coefficients[&quot;hp&quot;, 1:2]
+max(abs(coef(model) - coef(update(model, data = auto[-top[1], ])) - change[top[1], ]))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>change = X @ C * (e / (1 - h))[:, None]                   # row i: all coefficients minus those without case i
+s_i = np.sqrt((m * s2 - e**2 / (1 - h)) / (m - 1))
+dfbetas = change / (s_i[:, None] * np.sqrt(np.diag(C)))
+i = np.argmax(np.abs(dfbetas[:, 2]))
+keep = np.arange(n) != i
+refit = np.linalg.lstsq(X[keep], y[keep], rcond=None)[0]
+print(f&quot;largest difference from a real refit: {np.max(np.abs(b - refit - change[i])):.0e}&quot;)
+top = np.argsort(-np.abs(dfbetas[:, 2]))[:4]
+table = pd.DataFrame(dfbetas[top][:, 1:3].round(2), columns=[&quot;weight&quot;, &quot;horsepower&quot;])
+table.insert(0, &quot;car&quot;, auto[&quot;car_name&quot;].to_numpy()[top])
+table[&quot;b_hp_without&quot;] = (b[2] - change[top, 2]).round(3)
+print(table.to_string(index=False))
+print(f&quot;horsepower coefficient with all cars: {b[2]:.3f} (standard error {np.sqrt(s2 * C[2, 2]):.3f})&quot;)
+
+import matplotlib.pyplot as plt
+others = np.delete(X, 2, axis=1)
+part = lambda v: v - others @ np.linalg.lstsq(others, v, rcond=None)[0]
+hp_part, y_part = part(X[:, 2]), part(y)
+fig, ax = plt.subplots(figsize=(6.8, 4.0))
+ax.scatter(hp_part, y_part, s=12, alpha=0.45, color=&quot;#475569&quot;)
+line = np.array([hp_part.min(), hp_part.max()])
+ax.plot(line, b[2] * line, color=&quot;#1d4ed8&quot;, linewidth=2)
+for j, dx, dy in [(top[0], 8, -4), (top[1], 8, -4)]:
+    ax.scatter(hp_part[j], y_part[j], s=40, color=&quot;#c2410c&quot;)
+    ax.annotate(auto[&quot;car_name&quot;][j], (hp_part[j], y_part[j]), xytext=(dx, dy), textcoords=&quot;offset points&quot;)
+ax.set_ylim(-1.8, 3.2); ax.set_xlabel(&quot;horsepower (100 hp), adjusted for the other predictors&quot;)
+ax.set_ylabel(&quot;fuel use, adjusted&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>largest difference from a real refit: 6e-14
+               car  weight  horsepower  b_hp_without
+pontiac grand prix    0.36       -0.57         0.896
+  oldsmobile omega   -0.42        0.56         0.717
+   mercury monarch    0.29       -0.36         0.862
+     ford maverick    0.25       -0.35         0.860
+horsepower coefficient with all cars: 0.805 (standard error 0.160)</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-3-3-fig1.png" alt="Fuel use against horsepower, both adjusted for the other predictors. The slope of the line is the horsepower coefficient. The Oldsmobile Omega lies far above the line and pulls it up. The Pontiac Grand Prix lies far below it on the right and pulls it down." loading="lazy" width="900">
+<figcaption>
+Fuel use against horsepower, both adjusted for the other predictors. The slope of the line is the horsepower coefficient. The Oldsmobile Omega lies far above the line and pulls it up. The Pontiac Grand Prix lies far below it on the right and pulls it down.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.3" id="a-group-of-trucks"><span class="header-section-number">5.3</span> A group of trucks</h3>
+<p>The file contains four large trucks from 1970: Ford F250, Chevy C20, Dodge D200 and Hi 1200D. All four use more fuel than the model says. We have a reason from the subject to look at them together.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Deleted</th>
+<th scope="col"><span class="math inline">\(D\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ford F250</td>
+<td>0.035</td>
+</tr>
+<tr class="even">
+<td>Chevy C20</td>
+<td>0.043</td>
+</tr>
+<tr class="odd">
+<td>Dodge D200</td>
+<td>0.013</td>
+</tr>
+<tr class="even">
+<td>Hi 1200D</td>
+<td>0.070</td>
+</tr>
+<tr class="odd">
+<td>All four</td>
+<td>0.654</td>
+</tr>
+</tbody>
+</table></div>
+<p>The four single values add up to 0.161. Together the trucks reach 0.654, four times as much. The horsepower coefficient falls from 0.805 to 0.635, which is 1.06 standard errors. No list of single values shows this.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>trucks &lt;- auto$car_name %in% c(&quot;hi 1200d&quot;, &quot;chevy c20&quot;, &quot;ford f250&quot;, &quot;dodge d200&quot;)
+without &lt;- update(model, data = auto[!trucks, ])
+d &lt;- coef(model) - coef(without)
+c(one_at_a_time = round(D[trucks], 3), sum = sum(D[trucks]),
+  together = c(t(d) %*% crossprod(model.matrix(model)) %*% d) / (k * sigma(model)^2))
+round(cbind(all = coef(model), without_trucks = coef(without),
+            change_in_SE = -d / sqrt(diag(vcov(model)))), 3)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>trucks = np.flatnonzero(auto[&quot;car_name&quot;].isin([&quot;hi 1200d&quot;, &quot;chevy c20&quot;, &quot;ford f250&quot;, &quot;dodge d200&quot;]))
+def group_change(g):
+    return C @ X[g].T @ np.linalg.solve(np.eye(len(g)) - X[g] @ C @ X[g].T, e[g])
+d = group_change(trucks)
+keep = ~np.isin(np.arange(n), trucks)
+refit = np.linalg.lstsq(X[keep], y[keep], rcond=None)[0]
+print(f&quot;formula and refit agree: {np.allclose(b - refit, d)}&quot;)
+print(&quot;Cook&#x27;s distance, one truck at a time:&quot;, cook[trucks].round(3), &quot;sum&quot;, cook[trucks].sum().round(3))
+print(f&quot;the four trucks together: {d @ X.T @ X @ d / (k * s2):.3f}&quot;)
+print(pd.DataFrame({&quot;all&quot;: b, &quot;without_trucks&quot;: refit, &quot;change_in_SE&quot;: -d / np.sqrt(s2 * np.diag(C))}, index=names).round(3).to_string())</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>formula and refit agree: True
+Cook&#x27;s distance, one truck at a time: [0.035 0.043 0.013 0.07 ] sum 0.161
+the four trucks together: 0.654
+              all  without_trucks  change_in_SE
+intercept   0.481           0.578         0.623
+weight      1.184           1.206         0.294
+horsepower  0.805           0.635        -1.059
+year       -0.131          -0.127         0.370
+Europe     -0.231          -0.244        -0.145
+Japan      -0.137          -0.152        -0.168</code></pre>
+</details>
+</div>
+<p>What follows? The trucks are real and the values are plausible, so there is no error to correct. The question is which cars the model should describe. For passenger cars, leaving the trucks out is a clear and defensible definition of the population, if it is stated openly. For all vehicles, the trucks belong in the data, and an indicator for trucks is a better answer than a deletion. In both cases the report should give both coefficients.</p>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> Common misconceptions</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>Misconceptions</strong>
+</p>
+<ol type="1">
+<li><strong>“Cook’s distance above <span class="math inline">\(4/n\)</span> is an outlier.”</strong> — It is neither a test nor a statement about outliers. In a large data set, many ordinary cases lie above this limit.</li>
+<li><strong>“High leverage means high influence.”</strong> — Only together with a residual. The Buick has the highest leverage and is not among the most influential cars.</li>
+<li><strong>“All values of <span class="math inline">\(D\)</span> are small, so no case matters.”</strong> — A group can matter, and one coefficient can change although <span class="math inline">\(D\)</span> is small.</li>
+<li><strong>“Influential cases must be removed.”</strong> — They are often the most informative ones. Removal needs a reason that does not depend on the result.</li>
+<li><strong>“After the removal, the usual <span class="math inline">\(p\)</span>-values are valid.”</strong> — They ignore that the data were selected after looking at them.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> Key takeaways</h2>
+<ul>
+<li>Influence is a residual times leverage. One fit gives it for all cases: <span class="math inline">\(e_i/(1 - h_{ii})\,\mathbf{C}\mathbf{x}_i\)</span>.</li>
+<li>DFBETAS answers “which coefficient?”, DFFITS “how much does its own fitted value move?”, and Cook’s distance “how far does the whole vector move?”.</li>
+<li>Compare <span class="math inline">\(D\)</span> with the median of <span class="math inline">\(F_{p+1,\,m}\)</span>. It is a scale and not a test.</li>
+<li>Look at groups that belong together. Their joint influence can be much larger than the sum of the single values.</li>
+<li>In R: <code>dfbeta</code>, <code>dfbetas</code>, <code>dffits</code> and <code>cooks.distance</code>.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> Exercises</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> A. Conceptual</h3>
+<p><strong>A.1</strong> (★). A case lies exactly on the regression surface, and its leverage is 0.6. What happens to the coefficients if it is deleted? What happens to their standard errors?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>With <span class="math inline">\(e_i = 0\)</span> the coefficients do not change, and <span class="math inline">\(D_i = 0\)</span>. The standard errors usually become larger, because a case with high leverage adds much information. Influence on the estimates and influence on the precision are different things.</p>
+</details>
+<p><strong>A.2</strong> (★★). A colleague deletes the 27 cars above <span class="math inline">\(4/n\)</span>, fits the model again and finds new cars above the limit. Why was this to be expected?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The limit is relative to <span class="math inline">\(\hat\sigma^2\)</span>. Deleting the cars with large residuals makes <span class="math inline">\(\hat\sigma^2\)</span> smaller, so other cars move above the limit. The procedure has no natural end, and its final standard errors are too small.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> B. Mathematical</h3>
+<p><strong>B.1</strong> (★★). Show that a typical value of <span class="math inline">\(D_i\)</span> is about <span class="math inline">\(1/n\)</span> in a correct model with large <span class="math inline">\(n\)</span>.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Under A1–A3, <span class="math inline">\(E(r_i^2)\)</span> is about 1, and the average leverage is <span class="math inline">\((p + 1)/n\)</span>. If all <span class="math inline">\(h_{ii}\)</span> are close to it, <span class="math display">\[D_i \approx \frac{1}{p + 1}\cdot\frac{p + 1}{n} = \frac1n.\]</span> The limit <span class="math inline">\(4/n\)</span> is four times this value, or <span class="math inline">\(|r_i| = 2\)</span> at average leverage.</p>
+</details>
+<p><strong>B.2</strong> (★★). Find <span class="math inline">\(D_i\)</span> for the mean of <span class="math inline">\(n\)</span> values, and show that it cannot exceed 1.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The model has one coefficient and <span class="math inline">\(h_{ii} = 1/n\)</span>, so <span class="math inline">\(h_{ii}/(1 - h_{ii}) = 1/(n - 1)\)</span> and <span class="math display">\[D_i = \frac{r_i^2}{n - 1}.\]</span> By Exercise B.1 of Lesson 3.2, <span class="math inline">\(r_i^2 \le m = n - 1\)</span>.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> C. Applied</h3>
+<p><strong>C.1</strong> (★). For the Pontiac Grand Prix, <span class="math inline">\(r = -2.76\)</span>, <span class="math inline">\(t = -2.78\)</span> and <span class="math inline">\(h = 0.0493\)</span>. Calculate <span class="math inline">\(D\)</span> and DFFITS with <span class="math inline">\(p + 1 = 6\)</span>.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p><span class="math inline">\(h/(1 - h) = 0.0519\)</span>. So <span class="math display">\[D = \frac{2.76^2}{6}\cdot0.0519 = 0.066,\]</span> <span class="math display">\[\mathrm{DFFITS} = -2.78\sqrt{0.0519} = -0.63.\]</span></p>
+</details>
+<p><strong>C.2</strong> (★★★). Six points are (1, 1), (2, 2), (3, 3), (4, 4), (10, 4) and (10, 4). Fit a straight line. Compare Cook’s distances of the last two points with the effect of deleting both.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The line is <span class="math inline">\(1.75 + 0.25x\)</span>. The last two points have <span class="math inline">\(D = 0.07\)</span> each, and the first point has the largest value, 0.61. Deleting one of the last two gives the slope 0.28. Deleting both gives the slope 1 and a perfect fit; their joint distance is 46. Each point is protected by the other one. A scatterplot shows this at once, and the single values do not.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> References</h2>
+<ul>
+<li>Belsley, D. A., Kuh, E., &amp; Welsch, R. E. (1980). <em>Regression Diagnostics: Identifying Influential Data and Sources of Collinearity</em>. Wiley.</li>
+<li>Cook, R. D. (1977). Detection of influential observation in linear regression. <em>Technometrics</em>, 19(1), 15–18.</li>
+<li>Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley.</li>
+<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/courses/regression/module-3/residuals-leverage-hat-matrix/">← Lesson 3.2: Residuals and Leverage</a>
+      <a class="btn" href="/courses/regression/module-3/unequal-variances/">Lesson 3.4: Unequal Variances →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+</style>

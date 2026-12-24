@@ -208,8 +208,8 @@ math: true
       </p>
 
       <div class="pill-row" style="margin-top:1rem;">
-        <a class="btn" href="/mathematical-statistics/estimator-properties/" hreflang="en" lang="en" dir="ltr">
-          Block 4 — Estimator Properties (English) →
+        <a class="btn" href="/ar/mathematical-statistics/estimator-properties/">
+          الوحدة 4 — خصائص المقدِّرات ←
         </a>
       </div>
     </div>

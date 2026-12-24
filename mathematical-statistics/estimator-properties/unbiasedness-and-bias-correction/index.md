@@ -4,6 +4,8 @@ title: "2. Unbiasedness and Bias Correction"
 description: "Define unbiased estimators, understand when unbiasedness matters, and learn basic bias correction ideas."
 permalink: /mathematical-statistics/estimator-properties/unbiasedness-and-bias-correction/
 sidebar: false
+learning_resource: true
+translation_pair: unbiasedness-and-bias-correction
 ---
 
 <!-- ✅ Update continue-reading keys -->
@@ -47,6 +49,7 @@ sidebar: false
 
       <h1>2. Unbiasedness and Bias Correction</h1>
 {% include lab-noscript.html %}
+      <p><a href="/ar/mathematical-statistics/estimator-properties/unbiasedness-and-bias-correction/" lang="ar" dir="rtl">اقرأ بالعربية: عدم التحيز وتصحيح التحيز</a></p>
 
       <p class="lead">
         An estimator is unbiased if its expected value equals the true parameter.

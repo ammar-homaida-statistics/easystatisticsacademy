@@ -4,6 +4,8 @@ title: "1. Bias, Variance, and Mean Squared Error"
 description: "Define bias, variance, and mean squared error and understand how they decompose estimation error."
 permalink: /mathematical-statistics/estimator-properties/bias-variance-and-mse/
 sidebar: false
+learning_resource: true
+translation_pair: bias-variance-and-mse
 ---
 
 <!-- ✅ Update continue-reading keys -->
@@ -46,6 +48,7 @@ sidebar: false
       </div>
 
       <h1>1. Bias, Variance, and Mean Squared Error</h1>
+      <p><a href="/ar/mathematical-statistics/estimator-properties/bias-variance-and-mse/" lang="ar" dir="rtl">اقرأ بالعربية: التحيز والتباين ومتوسط مربع الخطأ</a></p>
 
       <p class="lead">
         Estimator quality is measured by how far it deviates from the true parameter —

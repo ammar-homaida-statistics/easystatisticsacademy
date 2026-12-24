@@ -4,6 +4,8 @@ title: "3. Consistency (Basic Idea)"
 description: "Define consistency and understand why convergence to the true parameter is essential in large samples."
 permalink: /mathematical-statistics/estimator-properties/consistency-basic-idea/
 sidebar: false
+learning_resource: true
+translation_pair: consistency-basic-idea
 ---
 
 <!-- ✅ Update continue-reading keys -->
@@ -46,6 +48,7 @@ sidebar: false
       </div>
 
       <h1>3. Consistency (Basic Idea)</h1>
+      <p><a href="/ar/mathematical-statistics/estimator-properties/consistency-basic-idea/" lang="ar" dir="rtl">اقرأ بالعربية: الاتساق (الفكرة الأساسية)</a></p>
 
       <p class="lead">
         An estimator is consistent if it converges to the true parameter

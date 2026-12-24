@@ -68,6 +68,62 @@ translation_pair: classical-tests-hub
 </ul>
 <p class="muted-mini">الروابط المشار إليها بـ(بالإنجليزية) تنقلك إلى الدرس الإنجليزي حتى تتوفر نسخته العربية.</p>
 </div></section>
+
+
+<!-- SELF-CHECK -->
+<section class="section" id="self-check" aria-labelledby="esa-tests-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-tests-check" data-self-check>
+    <h2 id="esa-tests-check-heading">اختبر فهمك للاختبارات الكلاسيكية</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح، وعلى رابط الدرس لمراجعته. لا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="a" data-lesson="/ar/inference/classical-tests/paired-t-test/" data-title="اختبار t للعينات المزدوجة">
+      <legend>1. يُقاس ضغط الدم لدى 20 مريضًا قبل العلاج وبعده. أي اختبار يقارن المتوسطين؟</legend>
+      <label><input type="radio" name="esa-tests-check-1" value="a" data-why="يعطي كل مريض قيمتين مرتبطتين، ويستخدم الاختبار الفروق وعددها 20."> <span>اختبار ⁦t⁩ للعينات المزدوجة</span></label>
+      <label><input type="radio" name="esa-tests-check-1" value="b" data-why="يفترض مجموعتين مستقلتين، لكن المرضى هنا هم أنفسهم."> <span>اختبار ⁦t⁩ لعينتين مستقلتين</span></label>
+      <label><input type="radio" name="esa-tests-check-1" value="c" data-why="هو للمتغيرات الفئوية، وضغط الدم متغير عددي."> <span>اختبار كاي تربيع للاستقلال</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/inference/classical-tests/two-sample-t-test-independent/" data-title="اختبار t لعينتين مستقلتين">
+      <legend>2. في مجموعتين مستقلتين 12 و40 شخصًا، وللمجموعة الأصغر انحراف معياري أكبر بكثير. أي اختبار أفضل لمقارنة المتوسطين؟</legend>
+      <label><input type="radio" name="esa-tests-check-2" value="a" data-why="يفترض تساوي التباينين، وسيرفض هنا فرضية صفرية صحيحة أكثر مما ينبغي."> <span>اختبار ⁦t⁩ بالتباين المشترك</span></label>
+      <label><input type="radio" name="esa-tests-check-2" value="b" data-why="لا يحتاج إلى تساوي التباينين ولا إلى تساوي حجمي المجموعتين."> <span>اختبار ويلش</span></label>
+      <label><input type="radio" name="esa-tests-check-2" value="c" data-why="تضم المجموعتان أشخاصًا مختلفين، فلا توجد أزواج."> <span>اختبار ⁦t⁩ للعينات المزدوجة</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/inference/classical-tests/fisher-exact-vs-chi-square/" data-title="اختبار فيشر الدقيق مقابل كاي تربيع">
+      <legend>3. في جدول ⁦2 × 2⁩ من دراسة صغيرة خلية تكرارها المتوقع 1.5. أي اختبار للارتباط أكثر موثوقية؟</legend>
+      <label><input type="radio" name="esa-tests-check-3" value="a" data-why="تستند قيمته الاحتمالية إلى تقريب للعيّنات الكبيرة، وقد يكون ضعيفًا مع التكرارات المتوقعة الصغيرة."> <span>اختبار كاي تربيع لبيرسون</span></label>
+      <label><input type="radio" name="esa-tests-check-3" value="b" data-why="يقارن متوسطات متغير عددي."> <span>اختبار ⁦t⁩ لعينتين مستقلتين</span></label>
+      <label><input type="radio" name="esa-tests-check-3" value="c" data-why="يحسب القيمة الاحتمالية بدقة من هوامش الجدول، ولا يحتاج إلى تكرارات كبيرة."> <span>اختبار فيشر الدقيق</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/inference/classical-tests/chi-square-independence-test/" data-title="اختبار كاي تربيع للاستقلال">
+      <legend>4. كم درجة حرية لاختبار كاي تربيع للاستقلال في جدول من 3 صفوف و4 أعمدة؟</legend>
+      <label><input type="radio" name="esa-tests-check-4" value="a" data-why="هذا هو عدد الخلايا."> <span>12</span></label>
+      <label><input type="radio" name="esa-tests-check-4" value="b" data-why="درجات الحرية هي ⁦(3 − 1) × (4 − 1) = 6⁩."> <span>6</span></label>
+      <label><input type="radio" name="esa-tests-check-4" value="c" data-why="يصح عدد الخلايا ناقص 1 إذا لم تُقدَّر الهوامش من البيانات."> <span>11</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/inference/classical-tests/one-way-anova-f-test/" data-title="تحليل التباين الأحادي واختبار F">
+      <legend>5. يعطي تحليل تباين أحادي لأربع مجموعات القيمة ⁦p = 0.01⁩. ماذا تدعم هذه النتيجة؟</legend>
+      <label><input type="radio" name="esa-tests-check-5" value="a" data-why="ينظر اختبار ⁦F⁩ إلى كل المتوسطات معًا، ولا يحدد أيها يختلف."> <span>يختلف متوسط واحد على الأقل من المتوسطات الأربعة عن متوسط آخر.</span></label>
+      <label><input type="radio" name="esa-tests-check-5" value="b" data-why="قد تنتج النتيجة عن مجموعة واحدة تختلف عن البقية."> <span>المتوسطات الأربعة كلها مختلفة.</span></label>
+      <label><input type="radio" name="esa-tests-check-5" value="c" data-why="لا يرتب اختبار ⁦F⁩ المجموعات، وتحتاج المقارنات الثنائية إلى إجراء خاص بها."> <span>للمجموعة ذات أكبر متوسط في العيّنة أكبر متوسط حقيقي.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/inference/classical-tests/mcnemar-test/" data-title="اختبار ماكنمار للنسب المزدوجة">
+      <legend>6. يخضع 100 طالب أنفسهم لاختبار نتيجته نجاح أو رسوب قبل دورة وبعدها. أي اختبار يقارن نسبتي النجاح؟</legend>
+      <label><input type="radio" name="esa-tests-check-6" value="a" data-why="يفترض مجموعتين مستقلتين، لكن كل طالب يظهر في النسبتين."> <span>اختبار ⁦z⁩ لنسبتين</span></label>
+      <label><input type="radio" name="esa-tests-check-6" value="b" data-why="يقارن مجموعة واحدة من التكرارات بنسب متوقعة ثابتة."> <span>اختبار كاي تربيع لجودة المطابقة</span></label>
+      <label><input type="radio" name="esa-tests-check-6" value="c" data-why="يستخدم الطلاب الذين تغيرت نتيجتهم، وبذلك يأخذ الازدواج في الحسبان."> <span>اختبار ماكنمار</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">ابدأ من جديد</button>
+    <noscript><p class="esa-noscript" role="note">تتطلب التغذية الراجعة تفعيل JavaScript. الإجابات الصحيحة: 1: الخيار الأول؛ 2: الخيار الثاني؛ 3: الخيار الثالث؛ 4: الخيار الثاني؛ 5: الخيار الأول؛ 6: الخيار الثالث.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <style>
 #esa-ar-test-guide select{display:block;box-sizing:border-box;width:100%;max-width:100%;padding:10px;margin:8px 0 16px;font:inherit}
 #esa-ar-test-guide [hidden]{display:none!important}

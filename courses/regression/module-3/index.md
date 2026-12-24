@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Module 3: Diagnostics — Regression Analysis Course"
-description: "Module 3 of the regression course: what each assumption protects, residuals, leverage and outliers, with planned lessons on influence, variances, correlation and collinearity."
+description: "Module 3 of the regression course: what each assumption protects, residuals, leverage, influential cases and unequal variances, with planned lessons on correlated errors and collinearity."
 permalink: /courses/regression/module-3/
 sidebar: false
 paths_styles: true
@@ -45,15 +45,17 @@ paths_styles: true
     </div>
 
     <div class="card">
-      <h3>Influence</h3>
-      <p>Cook’s distance, DFFITS and DFBETAS: which cases change the results.</p>
-      <p class="muted-mini">Status: In preparation</p>
+      <h3>3.3 Influential Cases</h3>
+      <p>DFBETAS, DFFITS and Cook’s distance: which cases, and which groups of cases, change the results.</p>
+      <p class="muted-mini">Status: Available</p>
+      <a class="card-foot" href="/courses/regression/module-3/influential-cases/">Open lesson →</a>
     </div>
 
     <div class="card">
-      <h3>Unequal Variances</h3>
-      <p>Tests, robust standard errors and weighted least squares.</p>
-      <p class="muted-mini">Status: In preparation</p>
+      <h3>3.4 Unequal Variances</h3>
+      <p>Finding the pattern, robust standard errors and weighted least squares, with an interactive lab.</p>
+      <p class="muted-mini">Status: Available</p>
+      <a class="card-foot" href="/courses/regression/module-3/unequal-variances/">Open lesson →</a>
     </div>
 
     <div class="card">

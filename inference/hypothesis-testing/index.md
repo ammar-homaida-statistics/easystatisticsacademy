@@ -638,6 +638,62 @@ translation_pair: hypothesis-testing-hub
 
 </section>
 
+
+
+<!-- SELF-CHECK -->
+<section class="section" id="self-check" aria-labelledby="esa-ht-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-ht-check" data-self-check>
+    <h2 id="esa-ht-check-heading">Check Your Understanding: Hypothesis Testing</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="b" data-lesson="/inference/hypothesis-testing/p-value-meaning/" data-title="What a p-value means">
+      <legend>1. A study reports p = 0.03. What does this number mean?</legend>
+      <label><input type="radio" name="esa-ht-check-1" value="a" data-why="The p-value is calculated under the assumption that the null hypothesis is true, so it cannot be the probability of that hypothesis."> <span>There is a 3% probability that the null hypothesis is true.</span></label>
+      <label><input type="radio" name="esa-ht-check-1" value="b" data-why="The p-value describes how unusual the data are under the null model."> <span>If the null hypothesis and the other assumptions are true, a result at least this extreme occurs in about 3% of samples.</span></label>
+      <label><input type="radio" name="esa-ht-check-1" value="c" data-why="A small p-value is evidence against the null model, but it does not give the probability of any hypothesis."> <span>There is a 97% probability that the effect is real.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/inference/hypothesis-testing/what-is-a-hypothesis-test/" data-title="What Is a Hypothesis Test?">
+      <legend>2. A test with α = 0.05 gives p = 0.20. Which conclusion is correct?</legend>
+      <label><input type="radio" name="esa-ht-check-2" value="a" data-why="A test can fail to find evidence against a false null hypothesis, especially in a small sample."> <span>The null hypothesis is true.</span></label>
+      <label><input type="radio" name="esa-ht-check-2" value="b" data-why="The p-value is not the probability of a hypothesis."> <span>The null hypothesis is true with probability 0.20.</span></label>
+      <label><input type="radio" name="esa-ht-check-2" value="c" data-why="Not rejecting is a statement about the evidence, not a proof of no effect."> <span>The data do not give enough evidence against the null hypothesis, which may still be false.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/inference/hypothesis-testing/significance-level-alpha/" data-title="Significance Level (α)">
+      <legend>3. The null hypothesis is true in 1,000 independent studies, and each uses a valid test with α = 0.05. About how many studies reject it?</legend>
+      <label><input type="radio" name="esa-ht-check-3" value="a" data-why="The expected number of false rejections is 1,000 × 0.05 = 50."> <span>50</span></label>
+      <label><input type="radio" name="esa-ht-check-3" value="b" data-why="This would be the result for α = 0.005."> <span>5</span></label>
+      <label><input type="radio" name="esa-ht-check-3" value="c" data-why="A true null hypothesis is still rejected with probability α."> <span>0, because the null hypothesis is true</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/inference/hypothesis-testing/type1-type2-errors/" data-title="Type I and Type II Errors">
+      <legend>4. A test has power 0.80 against a certain effect. What is the probability of a Type II error if this effect is real?</legend>
+      <label><input type="radio" name="esa-ht-check-4" value="a" data-why="This is a common value of α, the probability of a Type I error."> <span>0.05</span></label>
+      <label><input type="radio" name="esa-ht-check-4" value="b" data-why="A Type II error is a missed effect, so its probability is 1 − 0.80 = 0.20."> <span>0.20</span></label>
+      <label><input type="radio" name="esa-ht-check-4" value="c" data-why="This is the probability of detecting the effect, not of missing it."> <span>0.80</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/inference/hypothesis-testing/one-sided-vs-two-sided/" data-title="One-Sided vs Two-Sided Tests">
+      <legend>5. A z-test gives z = 1.80. The two-sided p-value is 0.072. What is the p-value of a one-sided test for an increase that was planned before the data were seen?</legend>
+      <label><input type="radio" name="esa-ht-check-5" value="a" data-why="The observed effect is in the planned direction, so only one tail counts: 0.072 / 2 = 0.036."> <span>0.036</span></label>
+      <label><input type="radio" name="esa-ht-check-5" value="b" data-why="This value counts both tails."> <span>0.072</span></label>
+      <label><input type="radio" name="esa-ht-check-5" value="c" data-why="A one-sided p-value in the planned direction is half of the two-sided one, not twice as large."> <span>0.144</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/inference/hypothesis-testing/practical-significance/" data-title="Practical Significance">
+      <legend>6. A diet study with 10,000 people finds a mean weight loss of 0.5 kg, with 95% confidence interval 0.2 to 0.8 kg. Experts consider less than 2 kg unimportant. What follows?</legend>
+      <label><input type="radio" name="esa-ht-check-6" value="a" data-why="The interval excludes 0, so the two-sided test at the 5% level rejects the hypothesis of no effect."> <span>The effect is not statistically significant.</span></label>
+      <label><input type="radio" name="esa-ht-check-6" value="b" data-why="A large sample makes the estimate precise. It does not make the effect large."> <span>The effect is important because the sample is large.</span></label>
+      <label><input type="radio" name="esa-ht-check-6" value="c" data-why="The interval excludes 0, and all its values are below 2 kg."> <span>The effect is statistically significant but too small to matter in practice.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: second option; 2: third option; 3: first option; 4: second option; 5: first option; 6: third option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- NAVIGATION -->
 
 <section class="section section-slim">
