@@ -4,6 +4,8 @@ title: "1. Definition of Maximum Likelihood Estimation"
 description: "Definition of the maximum likelihood estimator as a maximizer over the parameter space, estimate versus estimator, and how the model decides the answer."
 permalink: /mathematical-statistics/maximum-likelihood-estimation/definition-of-mle/
 sidebar: false
+learning_resource: true
+translation_pair: definition-of-mle
 ---
 
 <!-- ✅ Update continue-reading keys -->
@@ -47,6 +49,7 @@ sidebar: false
       </div>
 
       <h1>1. Definition of Maximum Likelihood Estimation</h1>
+      <p><a href="/ar/mathematical-statistics/maximum-likelihood-estimation/definition-of-mle/" lang="ar" dir="rtl">اقرأ بالعربية: تعريف التقدير بالإمكان الأعظم</a></p>
 
       <p class="lead">
         The maximum likelihood estimate is the parameter value under which the observed data have the highest probability or density.

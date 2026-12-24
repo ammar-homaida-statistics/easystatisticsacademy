@@ -26,7 +26,7 @@ translation_pair: likelihood-and-log-likelihood-hub
 
       <div class="hero-actions">
         <a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a>
-        <a class="btn" href="/mathematical-statistics/maximum-likelihood-estimation/" hreflang="en" lang="en" dir="ltr">Next block: MLE (English)</a>
+        <a class="btn" href="/ar/mathematical-statistics/maximum-likelihood-estimation/">الوحدة التالية: التقدير بالإمكان الأعظم</a>
       </div>
     </div>
 

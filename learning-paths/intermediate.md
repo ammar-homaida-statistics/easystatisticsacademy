@@ -134,7 +134,7 @@ permalink: /learning-paths/intermediate/
         <li>End-to-end analysis</li>
       </ul>
 
-      <p class="muted-mini">Software tutorials are planned. For now, use the <a href="/applied-statistics/practice/">Applied Statistics practice overview</a> to connect the concepts.</p>
+      <p class="muted-mini">The first software guide covers <a href="/software/import-to-description/">import and description in R and Python</a>; more tutorials are planned. Also use the <a href="/applied-statistics/practice/">Applied Statistics practice overview</a> to connect the concepts.</p>
       <a class="card-foot" href="/software/">View Software Curriculum →</a>
     </div>
 

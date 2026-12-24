@@ -148,11 +148,11 @@ sidebar: false
     <h2>Selection Bias</h2>
 
     <p>
-      Selection bias occurs when participants included in a study differ systematically from those who are not included.
+      Selection bias occurs when the way people enter a study, or stay in it, distorts the result.
     </p>
 
     <p>
-      This can make the sample unrepresentative of the population.
+      A difference between included and excluded people is a warning sign. It biases a result when it is related to what the study measures.
     </p>
 
     <p>
@@ -202,7 +202,7 @@ sidebar: false
     <h2>Recall Bias</h2>
 
     <p>
-      Recall bias occurs when participants do not remember past events accurately.
+      Recall bias occurs when errors in remembering are systematic, above all when they differ between the groups that are compared.
     </p>
 
     <p>
@@ -210,13 +210,32 @@ sidebar: false
     </p>
 
     <p>
-      People may unintentionally misreport previous exposures, behaviors, or experiences.
+      People with a disease may search their memory harder than healthy people. Forgetting that is equally common in both groups is also a measurement error, but it acts differently.
+    </p>
+
+    <p>
+      <strong>Example.</strong> Suppose 40% of cases and 20% of controls were really exposed. The odds ratio is 2.67.
+    </p>
+
+    <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Reported exposure and odds ratio under three patterns of recall">
+      <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+        <thead><tr><th scope="col">Recall</th><th scope="col">Cases</th><th scope="col">Controls</th><th scope="col">Odds ratio</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Everyone recalls all</th><td>40%</td><td>20%</td><td>2.67</td></tr>
+          <tr><th scope="row">Controls forget a quarter</th><td>40%</td><td>15%</td><td>3.78</td></tr>
+          <tr><th scope="row">Both forget a quarter</th><td>30%</td><td>15%</td><td>2.43</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Unequal forgetting exaggerates the association here. Equal forgetting weakens it.
     </p>
 
     <h2>What Is Confounding?</h2>
 
     <p>
-      Confounding occurs when a third variable influences both the predictor and the outcome.
+      Confounding occurs when the exposure and the outcome share a common cause that the analysis does not take into account.
     </p>
 
     <p>
@@ -224,7 +243,7 @@ sidebar: false
     </p>
 
     <p>
-      A confounding variable is sometimes called a lurking variable.
+      A variable that is only associated with both is not always a confounder. A <strong>mediator</strong> lies on the path from exposure to outcome, and a <strong>collider</strong> is a common effect of two variables. Adjusting for them can create bias. The lesson on <a href="/modeling/multiple-regression/confounding/">confounding in regression</a> has a lab for the three roles.
     </p>
 
     <div class="concept-box">
@@ -232,7 +251,7 @@ sidebar: false
       <strong>Key insight:</strong>
 
       <p>
-        Confounding can make two variables appear related even when the observed relationship is partly or entirely due to another factor.
+        Confounding can create an association, exaggerate it, hide it or reverse its direction.
       </p>
 
     </div>
@@ -342,15 +361,15 @@ sidebar: false
     <h2>How Experiments Reduce Confounding</h2>
 
     <p>
-      Randomized experiments help distribute potential confounders across treatment groups.
+      Random assignment breaks the link between the treatment and every variable that existed before it, measured or not.
     </p>
 
     <p>
-      This makes groups more comparable and strengthens causal inference.
+      The groups are comparable on average, over many possible assignments.
     </p>
 
     <p>
-      Randomization does not guarantee perfect balance, but it substantially reduces confounding concerns.
+      In one experiment the groups still differ by chance. Standard errors and tests take this chance difference into account. Dropout and poor adherence after the assignment can still cause bias.
     </p>
 
     <div class="concept-box">
@@ -409,10 +428,10 @@ sidebar: false
       These questions help identify possible confounding.
     </p>
 
-    <h2>Bias and Confounding Are Different</h2>
+    <h2>How Bias and Confounding Are Related</h2>
 
     <p>
-      Although related, bias and confounding are not the same thing.
+      Bias is the general term: a result is systematically wrong. Confounding is one of its sources. Selection and measurement are two others.
     </p>
 
     <div class="table-wrap">
@@ -429,13 +448,13 @@ sidebar: false
         <tbody>
 
           <tr>
-            <td>Bias</td>
-            <td>Systematic error in data collection or measurement</td>
+            <td>Selection or measurement bias</td>
+            <td>Systematic error in who is studied or how it is recorded</td>
           </tr>
 
           <tr>
             <td>Confounding</td>
-            <td>Distortion caused by a third variable</td>
+            <td>Distortion caused by a common cause of exposure and outcome</td>
           </tr>
 
         </tbody>
@@ -445,7 +464,7 @@ sidebar: false
     </div>
 
     <p>
-      Both can threaten the validity of conclusions, but they arise through different mechanisms.
+      The difference matters in practice. A measured confounder can be adjusted for in the analysis. Selection and measurement errors usually need a better design or extra information.
     </p>
 
     <h2>Why Large Samples Are Not Enough</h2>
@@ -524,7 +543,7 @@ sidebar: false
       <strong>Core message:</strong>
 
       <p>
-        Bias introduces systematic error, while confounding distorts relationships through the influence of third variables. Both can threaten the validity of statistical conclusions and must be considered when designing and evaluating studies.
+        Bias is systematic error. It can come from selection, from measurement or from confounding by a common cause. A larger sample removes none of them, so they must be considered when a study is designed.
       </p>
 
     </div>
@@ -557,7 +576,7 @@ sidebar: false
 
         <li>Selection bias and measurement bias are common threats</li>
 
-        <li>Confounding occurs when a third variable influences both predictor and outcome</li>
+        <li>Confounding comes from a common cause of exposure and outcome</li>
 
         <li>Confounding can create misleading associations</li>
 

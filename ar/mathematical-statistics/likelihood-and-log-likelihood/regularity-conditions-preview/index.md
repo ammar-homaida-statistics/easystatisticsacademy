@@ -230,8 +230,8 @@ math: true
       </p>
 
       <div class="pill-row" style="margin-top:1rem;">
-        <a class="btn" href="/mathematical-statistics/maximum-likelihood-estimation/" hreflang="en" lang="en" dir="ltr">
-          Continue to Block 3 — Maximum Likelihood Estimation (English)
+        <a class="btn" href="/ar/mathematical-statistics/maximum-likelihood-estimation/">
+          تابع إلى الوحدة 3 — التقدير بالإمكان الأعظم ←
         </a>
       </div>
     </div>

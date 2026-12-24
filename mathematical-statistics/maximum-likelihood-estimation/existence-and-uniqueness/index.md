@@ -4,6 +4,8 @@ title: "4. Existence and Uniqueness of the MLE"
 description: "Understand when the maximum likelihood estimator exists, is unique, or may fail."
 permalink: /mathematical-statistics/maximum-likelihood-estimation/existence-and-uniqueness/
 sidebar: false
+learning_resource: true
+translation_pair: existence-and-uniqueness
 ---
 
 <!-- ✅ Update continue-reading keys -->
@@ -47,6 +49,7 @@ sidebar: false
       </div>
 
       <h1>4. Existence and Uniqueness of the MLE</h1>
+      <p><a href="/ar/mathematical-statistics/maximum-likelihood-estimation/existence-and-uniqueness/" lang="ar" dir="rtl">اقرأ بالعربية: وجود تقدير الإمكان الأعظم ووحدانيته</a></p>
 
       <p class="lead">
         The maximum likelihood estimator does not always exist —

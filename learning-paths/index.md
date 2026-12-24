@@ -70,7 +70,7 @@ paths_styles: true
     <div class="card card-muted">
       <h3>Software Practice</h3>
       <p>Use SPSS, R, Python, or Excel alongside each step.</p>
-      <p class="muted-mini">SPSS, R, Python, and Excel tutorials are planned; this is the curriculum overview.</p>
+      <p class="muted-mini">The first guide covers R and Python. More SPSS, R, Python, and Excel tutorials are planned; this is the curriculum overview.</p>
       <a class="card-foot" href="/software/">View software overview →</a>
     </div>
 

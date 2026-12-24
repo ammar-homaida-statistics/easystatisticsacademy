@@ -31,6 +31,8 @@ translation_pair: foundations-section
         35 lessons • Concept-first • No prerequisites
       </p>
 
+      <p class="muted-mini"><a href="/glossary/">Statistics glossary: 82 terms in English and Arabic</a></p>
+
       <div class="hero-actions">
         <a class="btn" href="#lessons">Start Foundations</a>
         <a class="btn btn-outline" href="/descriptive/">Next: Descriptive</a>

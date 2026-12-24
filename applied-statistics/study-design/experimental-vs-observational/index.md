@@ -13,11 +13,15 @@ sidebar: false
   const KEY =
     "esa_continue_applied_statistics_study_design_lesson_v0";
 
-  localStorage.setItem(KEY, JSON.stringify({
-    url: "/applied-statistics/study-design/experimental-vs-observational/",
-    label: "Experimental vs Observational Studies",
-    ts: Date.now()
-  }));
+  try {
+    localStorage.setItem(KEY, JSON.stringify({
+      url: "/applied-statistics/study-design/experimental-vs-observational/",
+      label: "Experimental vs Observational Studies",
+      ts: Date.now()
+    }));
+  } catch (_) {
+    // Saving progress is optional; the lesson works without storage.
+  }
 
 })();
 </script>
@@ -204,7 +208,7 @@ sidebar: false
     </ul>
 
     <p>
-      Because researchers control the assignment process, they can more confidently evaluate the drug's effect.
+      Because chance decides who receives the drug, the two groups differ only by chance before the treatment. If doctors chose the patients instead, the study would still be an intervention, but the healthier patients might receive the drug more often.
     </p>
 
     <h2>An Observational Example</h2>
@@ -259,13 +263,13 @@ sidebar: false
         <tbody>
 
           <tr>
-            <td>Experimental</td>
-            <td>Supports causal conclusions</td>
+            <td>Randomized experiment</td>
+            <td>Supports causal conclusions with few assumptions</td>
           </tr>
 
           <tr>
             <td>Observational</td>
-            <td>Identifies associations</td>
+            <td>Identifies associations; causal conclusions need further assumptions</td>
           </tr>
 
         </tbody>
@@ -275,7 +279,7 @@ sidebar: false
     </div>
 
     <p>
-      Experiments generally provide stronger evidence for causation.
+      Randomized experiments generally provide stronger evidence for causation.
     </p>
 
     <h2>Why Observational Studies Remain Important</h2>
@@ -303,7 +307,7 @@ sidebar: false
     </p>
 
     <p>
-      A confounder is a variable related to both the predictor and outcome.
+      A confounder is a common cause of the predictor and the outcome.
     </p>
 
     <p>
@@ -328,11 +332,11 @@ sidebar: false
     </p>
 
     <p>
-      Randomization helps distribute confounding variables across groups.
+      Randomization makes the groups equal on average in all characteristics that exist before the treatment, including those nobody measured.
     </p>
 
     <p>
-      This improves group comparability and strengthens causal conclusions.
+      In one experiment chance differences remain. They become smaller as the groups grow.
     </p>
 
     <div class="concept-box">
@@ -470,9 +474,9 @@ sidebar: false
 
         <li>Observational studies involve observing naturally occurring conditions</li>
 
-        <li>Experiments generally provide stronger causal evidence</li>
+        <li>Randomized experiments generally provide stronger causal evidence</li>
 
-        <li>Observational studies are often more practical and ethical</li>
+        <li>Observational studies are often the only practical or ethical option</li>
 
         <li>Confounding is a major concern in observational studies</li>
 

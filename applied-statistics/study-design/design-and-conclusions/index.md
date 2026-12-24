@@ -13,11 +13,15 @@ sidebar: false
   const KEY =
     "esa_continue_applied_statistics_study_design_lesson_v0";
 
-  localStorage.setItem(KEY, JSON.stringify({
-    url: "/applied-statistics/study-design/design-and-conclusions/",
-    label: "Design and Conclusions",
-    ts: Date.now()
-  }));
+  try {
+    localStorage.setItem(KEY, JSON.stringify({
+      url: "/applied-statistics/study-design/design-and-conclusions/",
+      label: "Design and Conclusions",
+      ts: Date.now()
+    }));
+  } catch (_) {
+    // Saving progress is optional; the lesson works without storage.
+  }
 
 })();
 </script>
@@ -132,12 +136,12 @@ sidebar: false
 
           <tr>
             <td>Cohort Study</td>
-            <td>Association and temporal patterns</td>
+            <td>Association, with the exposure recorded before the outcome</td>
           </tr>
 
           <tr>
             <td>Randomized Experiment</td>
-            <td>Causal evidence</td>
+            <td>Causal effect of the assigned treatment</td>
           </tr>
 
         </tbody>
@@ -239,7 +243,7 @@ sidebar: false
     </p>
 
     <p>
-      Because participants are assigned to conditions, observed differences are more plausibly attributed to the intervention.
+      Because the assignment is random, the groups differ before the treatment only by chance. A larger difference afterwards is evidence for an effect of the treatment.
     </p>
 
     <p>
@@ -260,7 +264,7 @@ sidebar: false
     <h2>Observational Studies Still Matter</h2>
 
     <p>
-      Although observational studies often provide weaker causal evidence, they remain extremely valuable.
+      Causal conclusions from observational studies need stronger assumptions, above all that no important common cause was left out.
     </p>
 
     <p>
@@ -280,13 +284,13 @@ sidebar: false
     </ul>
 
     <p>
-      Important scientific discoveries have emerged from observational research.
+      They can be convincing when many studies agree. In 1964 the advisory committee to the US Surgeon General concluded that smoking causes lung cancer in men. The human evidence came from cohort and case-control studies, not from randomized trials.
     </p>
 
     <h2>Generalization Depends on Sampling</h2>
 
     <p>
-      Conclusions about a broader population require representative sampling.
+      A random sample supports conclusions about the population from which it was drawn. Without one, the step to a population rests on arguments about the subject matter.
     </p>
 
     <p>
@@ -295,6 +299,26 @@ sidebar: false
 
     <p>
       Strong internal evidence alone is not sufficient.
+    </p>
+
+    <h2>Random Sampling Is Not Random Assignment</h2>
+
+    <p>
+      The two uses of chance answer different questions. Sampling decides who is studied. Assignment decides who receives which treatment.
+    </p>
+
+    <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="What random sampling and random assignment allow you to conclude">
+      <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+        <thead><tr><td></td><th scope="col">Random assignment</th><th scope="col">No random assignment</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Random sample</th><td>cause and effect in the population</td><td>association in the population</td></tr>
+          <tr><th scope="row">Other sample</th><td>cause and effect in this group</td><td>association in this group</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Most clinical trials are in the lower left cell: patients are volunteers, but the treatment is assigned at random.
     </p>
 
     <h2>Internal and External Validity</h2>
