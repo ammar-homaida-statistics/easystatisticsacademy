@@ -321,7 +321,7 @@ translation_pair: what-is-a-hypothesis-test
     </div>
 
     <p>
-      Hypothesis testing evaluates which explanation is more plausible.
+      A hypothesis test evaluates how compatible the data are with the first explanation. Data that would be unusual under it count as evidence against it. The test does not give the probability of either explanation.
     </p>
 
     <h2>The Language of Hypotheses</h2>

@@ -38,12 +38,12 @@ translation_pair: one-sided-vs-two-sided
       <span class="badge">Inference</span>
       <span class="badge">Block 3</span>
       <span class="badge">Hypothesis Testing</span>
-      <span class="badge">Test Des
-    <p><a href="/ar/inference/hypothesis-testing/one-sided-vs-two-sided/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الاختبارات أحادية الطرف وثنائية الطرف</a></p>
-ign</span>
+      <span class="badge">Test Design</span>
     </div>
 
     <h1>One-Sided vs Two-Sided Tests</h1>
+
+    <p><a href="/ar/inference/hypothesis-testing/one-sided-vs-two-sided/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الاختبارات أحادية الطرف وثنائية الطرف</a></p>
 
     <p class="lead">
       Not all research questions ask the same thing.

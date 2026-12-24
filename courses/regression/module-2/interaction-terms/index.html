@@ -1,0 +1,649 @@
+---
+layout: default
+title: "Interaction Terms — Regression Course, Lesson 2.10"
+description: "University-level lesson on interactions in regression: different slopes for groups, conditional slopes with intervals, centring and the hierarchy principle, with R and Python."
+permalink: /courses/regression/module-2/interaction-terms/
+sidebar: false
+math: true
+learning_resource: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Course</span>
+      <span class="badge">Regression Analysis</span>
+      <span class="badge">Module 2 · Multiple Regression</span>
+      <span class="badge">Lesson 2.10</span>
+    </div>
+    <h1>Lesson 2.10 — Interaction Terms</h1>
+    {% include lab-noscript.html %}
+    <p class="lead">What a product of two predictors does to a model, why single coefficients change their meaning, and why main effects have to stay.</p>
+    <p class="muted-mini">Level: Intermediate · Study time: 50 min + exercises · Prerequisites: Lesson 2.9 · Data: Auto MPG (UCI, CC BY 4.0) and simulation</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/courses/regression/module-2/">Module 2 lessons</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-2-10.py">Python script</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-2-10.R">R script</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol><li><a href="#learning-objectives">Learning objectives</a></li><li><a href="#motivation">Motivation</a></li><li><a href="#notation-for-this-lesson">Notation for this lesson</a></li><li><a href="#theory">Theory</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#common-misconceptions">Common misconceptions</a></li><li><a href="#key-takeaways">Key takeaways</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#references">References</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> Learning objectives</h2>
+<p>By the end of this lesson you will be able to:</p>
+<ol type="1">
+<li>fit and interpret a model in which groups have different slopes;</li>
+<li>calculate the slope of one predictor at a chosen value of another, with a confidence interval;</li>
+<li>explain what the coefficients of the single predictors mean when their product is in the model;</li>
+<li>say what centring changes and what it does not;</li>
+<li>justify the hierarchy principle.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> Motivation</h2>
+<p>In <a href="/courses/regression/module-2/categorical-predictors/">Lesson 2.9</a> the lines for the three regions were parallel. Allow each region its own slope, and the coefficient of Japan jumps from 2.3 to 11.1 miles per gallon, with <span class="math inline">\(p = 0.002\)</span>. Move the zero point of weight to its mean, and the same coefficient is −0.4, with <span class="math inline">\(p = 0.75\)</span>. The data, the model and the fitted lines are identical.</p>
+<p>Nothing is wrong with the software. With a product in the model, the coefficient of a single predictor answers a narrower question than before.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> Notation for this lesson</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(x,\ z\)</span></td>
+<td>two predictors; <span class="math inline">\(xz\)</span> is their product, the interaction term</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(d_j\)</span></td>
+<td>indicator of group <span class="math inline">\(j\)</span>, with group 1 as the reference</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\theta(z)\)</span></td>
+<td>slope of <span class="math inline">\(x\)</span> at the value <span class="math inline">\(z\)</span> (conditional slope)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(v_{jl}\)</span></td>
+<td>estimated covariance of <span class="math inline">\(\hat\beta_j\)</span> and <span class="math inline">\(\hat\beta_l\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(m\)</span></td>
+<td>residual degrees of freedom</td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>Assumptions used in this lesson</strong>
+</p>
+<p>The model is linear in its coefficients, so all results of Lessons 2.3 to 2.8 apply with <span class="math inline">\(xz\)</span> as a further column of <span class="math inline">\(\mathbf{X}\)</span>. Estimates need A0, variances A0–A3, tests and intervals A0–A4.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> Theory</h2>
+<h3 data-number="4.1" id="different-slopes-for-different-groups"><span class="header-section-number">4.1</span> Different slopes for different groups</h3>
+<p>For two groups with indicator <span class="math inline">\(d\)</span>, add the product <span class="math inline">\(xd\)</span>: <span class="math display">\[y = \beta_0 + \beta_1 x + \beta_2 d + \beta_3\,xd + \varepsilon.\]</span></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>Intercept</th>
+<th>Slope</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reference, <span class="math inline">\(d = 0\)</span></td>
+<td><span class="math inline">\(\beta_0\)</span></td>
+<td><span class="math inline">\(\beta_1\)</span></td>
+</tr>
+<tr class="even">
+<td>Other, <span class="math inline">\(d = 1\)</span></td>
+<td><span class="math inline">\(\beta_0 + \beta_2\)</span></td>
+<td><span class="math inline">\(\beta_1 + \beta_3\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>So <span class="math inline">\(\beta_3\)</span> is the <strong>difference between the slopes</strong>, and <span class="math inline">\(\beta_2\)</span> is the difference between the lines at <span class="math inline">\(x = 0\)</span>. A factor with <span class="math inline">\(k\)</span> levels needs <span class="math inline">\(k - 1\)</span> products.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 2.10.1 (One line per group)</strong>
+</p>
+<p>In the model with all indicators and all products with <span class="math inline">\(x\)</span>: (a) the fitted line of each group equals the simple regression line of that group alone; (b) SSE is the sum of the <span class="math inline">\(k\)</span> separate SSEs, with <span class="math inline">\(n - 2k\)</span> degrees of freedom; (c) under A0–A4, “all slopes are equal” is tested by a partial <span class="math inline">\(F\)</span>-test on <span class="math inline">\(k - 1\)</span> and <span class="math inline">\(n - 2k\)</span> degrees of freedom.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>The model gives every group its own intercept and slope without restriction. SSE is a sum over groups, and each term contains only the two coefficients of its group, so each term is minimized separately. This gives (a) and (b). For (c), the reduced model with parallel lines is nested in the full model and has <span class="math inline">\(k - 1\)</span> fewer coefficients; apply Corollary 2.7.3.</p>
+</details>
+<p>The joint model still differs from separate regressions. It uses one estimate of <span class="math inline">\(\sigma^2\)</span> from all groups, which is efficient if the variances are equal, and it makes the comparison of slopes possible.</p>
+<h3 data-number="4.2" id="two-numerical-predictors"><span class="header-section-number">4.2</span> Two numerical predictors</h3>
+<p>In the model <span class="math display">\[y = \beta_0 + \beta_1 x + \beta_2 z + \beta_3\,xz + \varepsilon,\]</span> the slope of <span class="math inline">\(x\)</span> depends on <span class="math inline">\(z\)</span>.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 2.10.2 (Conditional slope)</strong>
+</p>
+<p>The slope of <span class="math inline">\(x\)</span> at a fixed value <span class="math inline">\(z\)</span> is <span class="math inline">\(\theta(z) = \beta_1 + \beta_3 z\)</span>. Its estimate <span class="math inline">\(\hat\theta(z) = \hat\beta_1 + \hat\beta_3 z\)</span> has the estimated variance <span class="math display">\[v_{11} + 2z\,v_{13} + z^2 v_{33},\]</span> and under A0–A4, <span class="math inline">\(\hat\theta(z) \pm t_{m,\,1-\alpha/2}\,\widehat{\mathrm{SE}}\)</span> is an exact confidence interval for <span class="math inline">\(\theta(z)\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Differentiate the mean of <span class="math inline">\(y\)</span> with respect to <span class="math inline">\(x\)</span> at fixed <span class="math inline">\(z\)</span>. The estimate is the linear combination <span class="math inline">\(\mathbf{a}^\top\hat{\boldsymbol\beta}\)</span> with <span class="math inline">\(\mathbf{a} = (0, 1, 0, z)^\top\)</span>. Its variance is <span class="math inline">\(\mathbf{a}^\top\widehat{\operatorname{Var}}(\hat{\boldsymbol\beta})\mathbf{a}\)</span>, and the interval is the one of Lesson 2.6.</p>
+</details>
+<p>Two consequences follow. First, <span class="math inline">\(\beta_1\)</span> is the slope of <span class="math inline">\(x\)</span> <strong>at <span class="math inline">\(z = 0\)</span></strong>, not an average or overall slope. Second, the interval is valid for one value of <span class="math inline">\(z\)</span> chosen in advance. A band that should hold for all <span class="math inline">\(z\)</span> at once has to be wider. By symmetry, the slope of <span class="math inline">\(z\)</span> at <span class="math inline">\(x\)</span> is <span class="math inline">\(\beta_2 + \beta_3 x\)</span>: the interaction is one number, seen from two sides.</p>
+<h3 data-number="4.3" id="centring"><span class="header-section-number">4.3</span> Centring</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 2.10.3 (Centring)</strong>
+</p>
+<p>Replace <span class="math inline">\(x\)</span> by <span class="math inline">\(x^* = x - a\)</span> and <span class="math inline">\(z\)</span> by <span class="math inline">\(z^* = z - b\)</span>, also in the product. The fitted values and SSE do not change, and <span class="math display">\[\beta_3^* = \beta_3,\]</span> <span class="math display">\[\beta_1^* = \beta_1 + \beta_3 b, \quad \beta_2^* = \beta_2 + \beta_3 a.\]</span> The estimate, standard error and <span class="math inline">\(t\)</span>-test of the interaction do not change.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Insert <span class="math inline">\(x = x^* + a\)</span> and <span class="math inline">\(z = z^* + b\)</span> into the model and expand. The coefficient of <span class="math inline">\(x^*z^*\)</span> is <span class="math inline">\(\beta_3\)</span>, that of <span class="math inline">\(x^*\)</span> is <span class="math inline">\(\beta_1 + \beta_3 b\)</span>, that of <span class="math inline">\(z^*\)</span> is <span class="math inline">\(\beta_2 + \beta_3 a\)</span>. This is a nonsingular change of the columns, so Theorem 2.9.3 applies.</p>
+</details>
+<p>Centring therefore makes <span class="math inline">\(\beta_1^*\)</span> the slope of <span class="math inline">\(x\)</span> at <span class="math inline">\(z = b\)</span>, a value that occurs in the data. This is its use: <strong>readable coefficients</strong>. It is often recommended against collinearity as well. It does reduce the correlation between <span class="math inline">\(x\)</span> and the product, but the slope at any given <span class="math inline">\(z\)</span> has exactly the same estimate and standard error before and after.</p>
+<h3 data-number="4.4" id="the-hierarchy-principle"><span class="header-section-number">4.4</span> The hierarchy principle</h3>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>Hierarchy (marginality)</strong>
+</p>
+<p>A model that contains the product <span class="math inline">\(xz\)</span> should also contain <span class="math inline">\(x\)</span> and <span class="math inline">\(z\)</span>, whether or not their own coefficients are significant.</p>
+</div>
+<p>Suppose that <span class="math inline">\(z\)</span> is left out and <span class="math inline">\(xz\)</span> stays. At <span class="math inline">\(x = 0\)</span> the model then claims that <span class="math inline">\(z\)</span> has no effect. If the zero point of <span class="math inline">\(x\)</span> is arbitrary, as for a temperature in degrees Celsius or a calendar year, so is the claim. A shift of <span class="math inline">\(x\)</span> turns <span class="math inline">\(xz\)</span> into <span class="math inline">\(xz - az\)</span> and brings back the term that was left out. <strong>The fit then depends on the unit of measurement</strong>, and the test of <span class="math inline">\(\beta_3\)</span> mixes the interaction with the missing main effect. Nelder (1977) calls attention to this rule under the name marginality. An exception needs a zero that is known to have no effect, for example a dose of 0.</p>
+<h3 data-number="4.5" id="interaction-depends-on-the-scale"><span class="header-section-number">4.5</span> Interaction depends on the scale</h3>
+<p>If effects multiply, <span class="math inline">\(E(y) = c\,g(x)\,h(z)\)</span>, there is an interaction for <span class="math inline">\(y\)</span> but none for <span class="math inline">\(\log E(y)\)</span>. “No interaction” is a statement about a scale, not about nature. For Auto MPG, the interaction of weight and horsepower has <span class="math inline">\(t = 8.05\)</span> for mpg and <span class="math inline">\(t = 4.63\)</span> for <span class="math inline">\(\log(\text{mpg})\)</span>.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> Worked example</h2>
+<h3 data-number="5.1" id="weight-and-region"><span class="header-section-number">5.1</span> Weight and region</h3>
+<p>The reference group is the USA, and weight is in 1000 lb.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Coefficient</th>
+<th>Estimate</th>
+<th>SE</th>
+<th><span class="math inline">\(p\)</span>-value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Intercept</td>
+<td>43.15</td>
+<td>1.19</td>
+<td>&lt; 0.0001</td>
+<td>USA at weight 0</td>
+</tr>
+<tr class="even">
+<td>Weight</td>
+<td>−6.85</td>
+<td>0.34</td>
+<td>&lt; 0.0001</td>
+<td>slope for the USA</td>
+</tr>
+<tr class="odd">
+<td>Europe</td>
+<td>1.12</td>
+<td>2.88</td>
+<td>0.696</td>
+<td>Europe − USA at weight 0</td>
+</tr>
+<tr class="even">
+<td>Japan</td>
+<td>11.11</td>
+<td>3.57</td>
+<td>0.002</td>
+<td>Japan − USA at weight 0</td>
+</tr>
+<tr class="odd">
+<td>Weight × Europe</td>
+<td>0.004</td>
+<td>1.11</td>
+<td>0.997</td>
+<td>slope Europe − slope USA</td>
+</tr>
+<tr class="even">
+<td>Weight × Japan</td>
+<td>−3.87</td>
+<td>1.54</td>
+<td>0.013</td>
+<td>slope Japan − slope USA</td>
+</tr>
+</tbody>
+</table></div>
+<p>The test for equal slopes gives <span class="math inline">\(F = 3.16\)</span> on 2 and 386 degrees of freedom, <span class="math inline">\(p = 0.044\)</span>. This is moderate evidence that the slopes differ. No car has weight 0, so the 11.11 describes nothing that exists. At 2875 lb the lines for Japan and the USA cross; below this weight the Japanese cars have the higher fitted value.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto &lt;- transform(auto, w = weight / 1000, hp = horsepower / 100,
+                  region = factor(origin, levels = 1:3, labels = c(&quot;USA&quot;, &quot;Europe&quot;, &quot;Japan&quot;)))
+parallel &lt;- lm(mpg ~ w + region, data = auto)
+full &lt;- lm(mpg ~ w * region, data = auto)     # w + region + w:region
+summary(full)$coefficients
+anova(parallel, full)                         # are the slopes equal?
+anova(lm(mpg ~ w, data = auto), full)         # is one line enough?
+sapply(split(auto, auto$region), function(d) coef(lm(mpg ~ w, data = d)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+auto[&quot;w&quot;], auto[&quot;hp&quot;] = auto[&quot;weight&quot;] / 1000, auto[&quot;horsepower&quot;] / 100
+auto[&quot;region&quot;] = auto[&quot;origin&quot;].map({1: &quot;USA&quot;, 2: &quot;Europe&quot;, 3: &quot;Japan&quot;})
+y = auto[&quot;mpg&quot;].to_numpy()
+
+def ols(columns, y=y):
+    X = np.column_stack([np.ones(len(y))] + list(columns.values()))
+    C = np.linalg.inv(X.T @ X); b = C @ X.T @ y; e = y - X @ b
+    m = len(y) - X.shape[1]; s2 = e @ e / m; se = np.sqrt(s2 * np.diag(C))
+    table = pd.DataFrame({&quot;estimate&quot;: b, &quot;SE&quot;: se, &quot;t&quot;: b / se, &quot;p&quot;: 2 * stats.t.sf(abs(b / se), m)},
+                         index=[&quot;(intercept)&quot;] + list(columns))
+    return {&quot;table&quot;: table.round(4), &quot;b&quot;: b, &quot;cov&quot;: s2 * C, &quot;sse&quot;: e @ e, &quot;m&quot;: m, &quot;fit&quot;: X @ b}
+
+def partial_f(reduced, full):
+    q = reduced[&quot;m&quot;] - full[&quot;m&quot;]; F = (reduced[&quot;sse&quot;] - full[&quot;sse&quot;]) / q / (full[&quot;sse&quot;] / full[&quot;m&quot;])
+    return f&quot;F = {F:.2f} on {q} and {full[&#x27;m&#x27;]} df, p = {stats.f.sf(F, q, full[&#x27;m&#x27;]):.2g}&quot;
+
+D = {g: (auto[&quot;region&quot;] == g).astype(float) for g in [&quot;Europe&quot;, &quot;Japan&quot;]}
+w = auto[&quot;w&quot;]
+parallel = ols({&quot;w&quot;: w, **D})
+full = ols({&quot;w&quot;: w, **D, &quot;w:Europe&quot;: w * D[&quot;Europe&quot;], &quot;w:Japan&quot;: w * D[&quot;Japan&quot;]})
+print(full[&quot;table&quot;].to_string())
+print(&quot;equal slopes:&quot;, partial_f(parallel, full))
+print(&quot;one line:    &quot;, partial_f(ols({&quot;w&quot;: w}), full))
+for g, d in auto.groupby(&quot;region&quot;):
+    slope, intercept = np.polyfit(d[&quot;w&quot;], d[&quot;mpg&quot;], 1)
+    print(f&quot;{g:6s} alone: intercept {intercept:.4f}, slope {slope:.4f}&quot;)
+
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(figsize=(6.8, 3.8))
+style = {&quot;USA&quot;: (&quot;#1d4ed8&quot;, &quot;o&quot;, &quot;-&quot;), &quot;Europe&quot;: (&quot;#0d9488&quot;, &quot;s&quot;, &quot;--&quot;), &quot;Japan&quot;: (&quot;#c2410c&quot;, &quot;^&quot;, &quot;:&quot;)}
+for g, (colour, marker, line) in style.items():
+    d = auto[auto[&quot;region&quot;] == g]; x = np.array([d[&quot;w&quot;].min(), d[&quot;w&quot;].max()])
+    ax.scatter(d[&quot;w&quot;], d[&quot;mpg&quot;], s=12, alpha=0.35, color=colour, marker=marker)
+    ax.plot(x, np.polyval(np.polyfit(d[&quot;w&quot;], d[&quot;mpg&quot;], 1), x), line, color=colour, linewidth=2.5, label=g)
+ax.set_xlabel(&quot;weight (1000 lb)&quot;); ax.set_ylabel(&quot;mpg&quot;); ax.legend(frameon=False)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>             estimate      SE        t       p
+(intercept)   43.1485  1.1861  36.3781  0.0000
+w             -6.8540  0.3423 -20.0205  0.0000
+Europe         1.1247  2.8780   0.3908  0.6962
+Japan         11.1117  3.5743   3.1088  0.0020
+w:Europe       0.0036  1.1106   0.0032  0.9974
+w:Japan       -3.8651  1.5411  -2.5080  0.0126
+equal slopes: F = 3.16 on 2 and 386 df, p = 0.044
+one line:     F = 4.68 on 4 and 386 df, p = 0.0011
+Europe alone: intercept 44.2732, slope -6.8504
+Japan  alone: intercept 54.2602, slope -10.7191
+USA    alone: intercept 43.1485, slope -6.8540</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-2-10-fig1.png" alt="Miles per gallon against weight with a separate fitted line for each region. The lines for the USA and Europe are nearly parallel. The line for Japan is steeper and covers only light cars." loading="lazy" width="900">
+<figcaption>
+Miles per gallon against weight with a separate fitted line for each region. The lines for the USA and Europe are nearly parallel. The line for Japan is steeper and covers only light cars.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.2" id="weight-and-horsepower"><span class="header-section-number">5.2</span> Weight and horsepower</h3>
+<p>Now both predictors are numerical (horsepower in units of 100). The product has the coefficient 5.36, <span class="math inline">\(t = 8.05\)</span>. The coefficient −10.77 of weight is the slope at 0 hp and has no direct use. The slope at realistic values is:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Horsepower</th>
+<th>Slope of weight</th>
+<th>95% interval</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>70</td>
+<td>−7.02</td>
+<td>−7.99 to −6.06</td>
+</tr>
+<tr class="even">
+<td>100</td>
+<td>−5.42</td>
+<td>−6.34 to −4.50</td>
+</tr>
+<tr class="odd">
+<td>150</td>
+<td>−2.74</td>
+<td>−3.92 to −1.56</td>
+</tr>
+<tr class="even">
+<td>200</td>
+<td>−0.06</td>
+<td>−1.73 to 1.61</td>
+</tr>
+</tbody>
+</table></div>
+<p>Among cars with 70 hp, another 1000 lb goes with about 7 fewer miles per gallon. Among cars with 200 hp, no such relation is visible. The slope is estimated most precisely near 93 hp, where many cars are. At 200 hp nearly all cars are heavy, so the last line rests on few data.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code># Uses auto from Section 5.1 (run that code first).
+fit &lt;- lm(mpg ~ w * hp, data = auto)
+b &lt;- coef(fit); V &lt;- vcov(fit); h &lt;- c(0.7, 1, 1.5, 2)
+slope &lt;- b[&quot;w&quot;] + b[&quot;w:hp&quot;] * h
+se &lt;- sqrt(V[&quot;w&quot;, &quot;w&quot;] + 2 * h * V[&quot;w&quot;, &quot;w:hp&quot;] + h^2 * V[&quot;w:hp&quot;, &quot;w:hp&quot;])
+q &lt;- qt(0.975, df.residual(fit))
+round(data.frame(hp = 100 * h, slope, se, lower = slope - q * se, upper = slope + q * se), 2)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code># Uses auto, ols, stats, np and pd from Section 5.1 (run that code first).
+w, hp = auto[&quot;w&quot;], auto[&quot;hp&quot;]
+fit = ols({&quot;w&quot;: w, &quot;hp&quot;: hp, &quot;w:hp&quot;: w * hp})
+print(fit[&quot;table&quot;].to_string())
+b, V, q = fit[&quot;b&quot;], fit[&quot;cov&quot;], stats.t.ppf(0.975, fit[&quot;m&quot;])
+h = np.array([0.7, 1.0, 1.5, 2.0])
+slope = b[1] + b[3] * h
+se = np.sqrt(V[1, 1] + 2 * h * V[1, 3] + h**2 * V[3, 3])
+print(pd.DataFrame({&quot;hp&quot;: 100 * h, &quot;slope&quot;: slope, &quot;SE&quot;: se, &quot;lower&quot;: slope - q * se,
+                    &quot;upper&quot;: slope + q * se}).round(2).to_string(index=False))</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>             estimate      SE        t    p
+(intercept)   63.5579  2.3429  27.1273  0.0
+w            -10.7724  0.7738 -13.9213  0.0
+hp           -25.0838  2.7279  -9.1952  0.0
+w:hp           5.3554  0.6649   8.0542  0.0
+   hp  slope   SE  lower  upper
+ 70.0  -7.02 0.49  -7.99  -6.06
+100.0  -5.42 0.47  -6.34  -4.50
+150.0  -2.74 0.60  -3.92  -1.56
+200.0  -0.06 0.85  -1.73   1.61</code></pre>
+</details>
+</div>
+<h3 data-number="5.3" id="centring-and-a-model-that-breaks-the-rule"><span class="header-section-number">5.3</span> Centring, and a model that breaks the rule</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Coefficient</th>
+<th>Raw</th>
+<th><span class="math inline">\(t\)</span></th>
+<th>Centred</th>
+<th><span class="math inline">\(t\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Weight</td>
+<td>−10.77</td>
+<td>−13.92</td>
+<td>−5.18</td>
+<td>−10.97</td>
+</tr>
+<tr class="even">
+<td>Horsepower</td>
+<td>−25.08</td>
+<td>−9.20</td>
+<td>−9.14</td>
+<td>−7.85</td>
+</tr>
+<tr class="odd">
+<td>Weight × horsepower</td>
+<td>5.355</td>
+<td>8.05</td>
+<td>5.355</td>
+<td>8.05</td>
+</tr>
+</tbody>
+</table></div>
+<p>The interaction and the fitted values are the same. The two single coefficients are now slopes at the mean of the other predictor.</p>
+<p>Next, leave horsepower out but keep the product. With raw weight the SSE is 7297.8, and with centred weight it is 6943.7. This model has no well-defined fit until someone decides where weight is zero.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code># Uses auto and fit from Sections 5.1 and 5.2 (run that code first).
+centred &lt;- lm(mpg ~ I(w - mean(w)) * I(hp - mean(hp)), data = auto)
+summary(centred)$coefficients
+max(abs(fitted(fit) - fitted(centred)))
+sse &lt;- function(shift) deviance(lm(mpg ~ I(w - shift) + I((w - shift) * hp), data = auto))   # hp left out
+c(shift_0 = sse(0), shift_mean = sse(mean(auto$w)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code># Uses auto, ols, fit, w and hp from Sections 5.1 and 5.2 (run that code first).
+cw, ch = w - w.mean(), hp - hp.mean()
+centred = ols({&quot;cw&quot;: cw, &quot;ch&quot;: ch, &quot;cw:ch&quot;: cw * ch})
+print(centred[&quot;table&quot;].to_string())
+print(f&quot;means: weight {w.mean():.3f}, hp {hp.mean():.3f}; largest change of a fitted value {abs(fit[&#x27;fit&#x27;] - centred[&#x27;fit&#x27;]).max():.1e}&quot;)
+print(f&quot;correlation of w and product: raw {np.corrcoef(w, w * hp)[0, 1]:.2f}, centred {np.corrcoef(cw, cw * ch)[0, 1]:.2f}&quot;)
+for name, x in {&quot;raw weight&quot;: w, &quot;centred weight&quot;: cw}.items():
+    print(f&quot;main effect of hp left out, {name}: SSE = {ols({&#x27;x&#x27;: x, &#x27;x:hp&#x27;: x * hp})[&#x27;sse&#x27;]:.1f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>             estimate      SE        t    p
+(intercept)   21.9360  0.2730  80.3467  0.0
+cw            -5.1777  0.4718 -10.9741  0.0
+ch            -9.1377  1.1640  -7.8502  0.0
+cw:ch          5.3554  0.6649   8.0542  0.0
+means: weight 2.978, hp 1.045; largest change of a fitted value 4.7e-12
+correlation of w and product: raw 0.93, centred 0.46
+main effect of hp left out, raw weight: SSE = 7297.8
+main effect of hp left out, centred weight: SSE = 6943.7</code></pre>
+</details>
+</div>
+<h3 data-number="5.4" id="an-interaction-that-does-not-exist"><span class="header-section-number">5.4</span> An interaction that does not exist</h3>
+<p>Two groups have exactly parallel lines, one unit apart. There is no interaction. The test is carried out with and without the main effect of the group:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>“Significant” interaction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(x,\ d,\ xd\)</span></td>
+<td>5.1%</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(x,\ xd\)</span> only</td>
+<td>95.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Without the main effect, the product has to describe the difference between the groups, and the test finds an interaction almost every time.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code># Self-contained: two parallel lines; how often does the test find an interaction?
+n &lt;- 60; R &lt;- 10000; d &lt;- rep(0:1, each = n / 2); x &lt;- rep(seq(2, 5, length.out = n / 2), 2)
+set.seed(2026)
+Y &lt;- 2 * x + 1.0 * d + matrix(rnorm(n * R), n, R)
+reject &lt;- function(X) {                       # last column of X: the product x * d
+  C &lt;- solve(crossprod(X)); b &lt;- C %*% crossprod(X, Y); m &lt;- n - ncol(X); j &lt;- ncol(X)
+  s2 &lt;- colSums((Y - X %*% b)^2) / m
+  mean(abs(b[j, ] / sqrt(s2 * C[j, j])) &gt; qt(0.975, m))
+}
+c(with_main_effect = reject(cbind(1, x, d, x * d)), without = reject(cbind(1, x, x * d)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code># Self-contained: two parallel lines; how often does the test find an interaction?
+import numpy as np
+from scipy import stats
+
+n, R = 60, 100_000; d = np.repeat([0.0, 1.0], n // 2); x = np.tile(np.linspace(2, 5, n // 2), 2)
+rng = np.random.default_rng(2026)
+Y = 2 * x + 1.0 * d + rng.standard_normal((R, n))
+def reject(*columns):                          # last column: the product x * d
+    X = np.column_stack([np.ones(n), *columns]); C = np.linalg.inv(X.T @ X); m = n - X.shape[1]
+    b = Y @ X @ C; s2 = ((Y - b @ X.T)**2).sum(axis=1) / m
+    return np.mean(abs(b[:, -1] / np.sqrt(s2 * C[-1, -1])) &gt; stats.t.ppf(0.975, m))
+print(f&quot;x, d, x*d:       {reject(x, d, x * d):.4f}&quot;)
+print(f&quot;x, x*d only:     {reject(x, x * d):.4f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>x, d, x*d:       0.0508
+x, x*d only:     0.9554</code></pre>
+</details>
+</div>
+<h3 data-number="5.5" id="try-it"><span class="header-section-number">5.5</span> Try it</h3>
+<div class="concept-box" id="esa-refc-lab" aria-labelledby="esa-refc-title" style="min-width:0;overflow-wrap:anywhere">
+<p class="esa-box-title" id="esa-refc-title"><strong>Interactive explorer: reference group and centre</strong></p>
+<p>The model of Section 5.1: one line for each region. Choose the reference group, and the weight that is treated as zero (the centre, in 1000 lb).</p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+<label style="flex:1 1 130px">Reference group<select id="esa-refc-ref" style="display:block;width:100%;max-width:200px"><option>USA</option><option>Europe</option><option>Japan</option></select></label>
+<label style="flex:1 1 130px">Centre of weight<input id="esa-refc-center" type="number" min="0" max="6" step="any" value="0" style="display:block;width:100%;max-width:150px"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-refc-mean">Mean weight, 2.978</button>
+<button type="button" class="btn btn-outline" id="esa-refc-light">Light cars, 2.2</button>
+<button type="button" class="btn btn-outline" id="esa-refc-reset">Reset</button>
+</div>
+<p id="esa-refc-status" role="status" aria-live="polite"></p>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Coefficients for the chosen reference and centre">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>Coefficients for this choice</caption>
+<thead><tr><th scope="col">Coefficient</th><th scope="col">Estimate</th><th scope="col">SE</th><th scope="col">p</th></tr></thead>
+<tbody id="esa-refc-table"></tbody>
+</table>
+</div>
+<figure style="margin:0;max-width:460px"><svg id="esa-refc-chart" viewBox="0 0 360 200" role="img" aria-label="Three fitted lines and the chosen centre" style="width:100%;height:auto"></svg>
+<figcaption>mpg against weight. Solid blue: USA. Dashed green: Europe. Dotted orange: Japan. Thin parts lie outside the data. Vertical line: the centre.</figcaption>
+</figure>
+</div>
+<script src="/js/reference-centering-lab.js" defer></script>
+
+<p>With the reference USA and centre 0, Japan differs by 11.11 with <span class="math inline">\(p = 0.002\)</span>. With the centre 2.978 the difference is −0.40 with <span class="math inline">\(p = 0.754\)</span>. The slope differences and the lines stay where they are.</p>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> Common misconceptions</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>Misconceptions</strong>
+</p>
+<ol type="1">
+<li><strong>“The coefficient of <span class="math inline">\(x\)</span> is its overall effect.”</strong> — With <span class="math inline">\(xz\)</span> in the model, it is the slope of <span class="math inline">\(x\)</span> at <span class="math inline">\(z = 0\)</span>.</li>
+<li><strong>“The main effect is not significant, so I can remove it and keep the interaction.”</strong> — Its test depends on the zero point of the other predictor. The simulation shows the damage.</li>
+<li><strong>“Centring cures collinearity and makes the interaction easier to detect.”</strong> — The <span class="math inline">\(t\)</span>-test of the interaction does not change at all.</li>
+<li><strong>“The slope is significant in one group and not in the other, so the slopes differ.”</strong> — Test the difference itself, with the product term.</li>
+<li><strong>“The interaction is not significant, so the lines are parallel.”</strong> — Interactions are estimated less precisely than main effects. Look at the interval for the difference between the slopes.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> Key takeaways</h2>
+<ul>
+<li>A product term lets the slope of one predictor depend on another.</li>
+<li>With group indicators and products, every group gets its own least-squares line, with a common <span class="math inline">\(\hat\sigma^2\)</span>.</li>
+<li>Report conditional slopes <span class="math inline">\(\hat\beta_1 + \hat\beta_3 z\)</span> at meaningful values of <span class="math inline">\(z\)</span>, with intervals.</li>
+<li>Centring changes the meaning of the single coefficients, not the interaction and not the fit.</li>
+<li>Keep the main effects of every product in the model.</li>
+<li>Whether an interaction exists depends on the scale of the response.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> Exercises</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> A. Conceptual</h3>
+<p><strong>A.1</strong> (★). In a model for salary, experience <span class="math inline">\(x\)</span> (years) and a course indicator <span class="math inline">\(d\)</span> have the coefficients 1.2 for <span class="math inline">\(x\)</span>, 3.0 for <span class="math inline">\(d\)</span> and −0.1 for <span class="math inline">\(xd\)</span> (in thousands). What does the 3.0 mean?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>It is the difference between people with and without the course <strong>at zero years of experience</strong>. After 10 years the difference is <span class="math inline">\(3.0 - 0.1\cdot10 = 2.0\)</span>, and it reaches zero after 30 years.</p>
+</details>
+<p><strong>A.2</strong> (★★). A paper reports that a treatment works for women (<span class="math inline">\(p = 0.03\)</span>) but not for men (<span class="math inline">\(p = 0.20\)</span>), and concludes that it works differently. What is missing?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>A test of the difference between the two effects, that is, of the product of treatment and sex. Two <span class="math inline">\(p\)</span>-values on different sides of 0.05 can come from almost equal effects.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> B. Mathematical</h3>
+<p><strong>B.1</strong> (★★). Show that <span class="math inline">\(\hat\theta(z)\)</span> has its smallest standard error at <span class="math inline">\(z = -v_{13}/v_{33}\)</span>, and that at this point it is uncorrelated with <span class="math inline">\(\hat\beta_3\)</span>.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The variance <span class="math inline">\(v_{11} + 2zv_{13} + z^2v_{33}\)</span> is a parabola in <span class="math inline">\(z\)</span> with <span class="math inline">\(v_{33} &gt; 0\)</span>; its derivative <span class="math inline">\(2v_{13} + 2zv_{33}\)</span> is zero at the given point. The estimated covariance of <span class="math inline">\(\hat\beta_1 + z\hat\beta_3\)</span> and <span class="math inline">\(\hat\beta_3\)</span> is <span class="math inline">\(v_{13} + zv_{33}\)</span>, which is zero at the same point.</p>
+</details>
+<p><strong>B.2</strong> (★). For two groups, find the value of <span class="math inline">\(x\)</span> at which the fitted lines cross. Apply it to Japan and the USA.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The difference between the lines is <span class="math inline">\(\hat\beta_2 + \hat\beta_3 x\)</span>, which is zero at <span class="math inline">\(x = -\hat\beta_2/\hat\beta_3\)</span>. For Japan and the USA this is <span class="math inline">\(11.1117/3.8651 = 2.875\)</span>, that is, 2875 lb. It is meaningful only if it lies within the data of both groups, as it does here.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> C. Applied</h3>
+<p><strong>C.1</strong> (★★). Use the raw coefficients of Section 5.2 to calculate the slope of weight at 120 hp. Then calculate the slope at 150 hp from the centred coefficients.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>At 120 hp: <span class="math inline">\(-10.7724 + 5.3554\cdot1.2 = -4.35\)</span>. From the centred fit, with mean 1.0447: <span class="math display">\[-5.1777 + 5.3554\,(1.5 - 1.0447) = -2.74,\]</span> the same as in the table.</p>
+</details>
+<p><strong>C.2</strong> (★★). The model with parallel lines has <span class="math inline">\(\mathrm{SSE} = 7097.10\)</span>, the model with three slopes <span class="math inline">\(6982.76\)</span> on 386 degrees of freedom. Confirm the test for equal slopes.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p><span class="math display">\[F = \frac{(7097.10 - 6982.76)/2}{6982.76/386} = \frac{57.17}{18.09} = 3.16.\]</span></p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> References</h2>
+<ul>
+<li>Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 8, Regression Models for Quantitative and Qualitative Predictors.</li>
+<li>Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 8, Indicator Variables.</li>
+<li>Nelder, J. A. (1977). A reformulation of linear models. <em>Journal of the Royal Statistical Society, Series A</em>, 140(1), 48–77.</li>
+<li>Brambor, T., Clark, W. R., &amp; Golder, M. (2006). Understanding interaction models: improving empirical analyses. <em>Political Analysis</em>, 14(1), 63–82.</li>
+<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/courses/regression/module-2/categorical-predictors/">← Lesson 2.9: Categorical Predictors</a>
+      <a class="btn" href="/courses/regression/module-2/">Module 2 lessons →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+</style>

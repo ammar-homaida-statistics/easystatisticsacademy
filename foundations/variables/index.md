@@ -5,6 +5,8 @@ seo_title: Variables and Measurement in Statistical Foundations
 description: Understand what variables are, how they differ from constants, and why they are central to statistical analysis.
 permalink: /foundations/variables/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-variables
 ---
 
 <!-- HERO -->
@@ -18,6 +20,8 @@ sidebar: false
     </div>
 
     <h1>Variables</h1>
+
+    <p><a href="/ar/foundations/variables/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Learn what variables are, how they represent measurements, and why they are the building blocks of statistical analysis.

@@ -162,7 +162,7 @@ class Course(unittest.TestCase):
             for img in re.findall(r'src="(/images/[^"]+)"',t):self.assertTrue((ROOT/img.strip("/")).is_file(),img)
             for tag in ("div","p","details","table","ul","ol","span"):self.assertEqual(len(re.findall("<%s[ >]"%tag,t)),t.count("</%s>"%tag),(u,tag))
         self.assertIn('href="%s"'%TESTS,page(CR+"inference-coefficients/"));self.assertIn('href="%s"'%ANOVA,page(TESTS))
-        self.assertEqual(page(CR).count("Status: Available"),8);self.assertIn("8 of 12 lessons available",page("/courses/regression/"))
+        self.assertEqual(page(CR).count("Status: Available"),10);self.assertIn("10 of 12 lessons available",page("/courses/regression/"))
 
 class Pages(unittest.TestCase):
     def test_labs(self):

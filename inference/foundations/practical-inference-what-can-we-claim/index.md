@@ -4,6 +4,8 @@ title: Practical Inference — What Can We Claim?
 description: Learn how to decide what statistical claims are justified based on sampling design, assumptions, uncertainty, and evidence.
 permalink: /inference/foundations/practical-inference-what-can-we-claim/
 sidebar: false
+learning_resource: true
+translation_pair: inf-practical-inference-what-can-we-claim
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Practical Inference — What Can We Claim?</h1>
+
+    <p><a href="/ar/inference/foundations/practical-inference-what-can-we-claim/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Statistical inference is not only about formulas.

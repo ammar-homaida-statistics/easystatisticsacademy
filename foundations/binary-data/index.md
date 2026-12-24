@@ -4,6 +4,8 @@ title: Binary Data
 description: Understand binary data (yes/no, success/failure) and why it is fundamental in statistics, probability, and machine learning.
 permalink: /foundations/binary-data/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-binary-data
 ---
 
 <!-- HERO -->
@@ -17,6 +19,8 @@ sidebar: false
     </div>
 
     <h1>Binary Data</h1>
+
+    <p><a href="/ar/foundations/binary-data/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Learn how yes/no data works — one of the most important data types in statistics,

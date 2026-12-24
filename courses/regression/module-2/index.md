@@ -87,16 +87,18 @@ paths_styles: true
       <a class="card-foot" href="/courses/regression/module-2/anova-sums-of-squares/">Open lesson →</a>
     </div>
 
-    <div class="card card-muted">
+    <div class="card">
       <h3>2.9 Categorical Predictors</h3>
       <p>Indicator variables, reference categories, the dummy-variable trap, and testing a factor.</p>
-      <p class="muted-mini">Status: In preparation</p>
+      <p class="muted-mini">Status: Available</p>
+      <a class="card-foot" href="/courses/regression/module-2/categorical-predictors/">Open lesson →</a>
     </div>
 
-    <div class="card card-muted">
+    <div class="card">
       <h3>2.10 Interaction Terms</h3>
       <p>Different slopes for different groups, continuous interactions, centring, and the hierarchy principle.</p>
-      <p class="muted-mini">Status: In preparation</p>
+      <p class="muted-mini">Status: Available</p>
+      <a class="card-foot" href="/courses/regression/module-2/interaction-terms/">Open lesson →</a>
     </div>
 
     <div class="card card-muted">

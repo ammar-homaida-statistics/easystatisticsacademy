@@ -4,6 +4,8 @@ title: Point vs Interval Estimation
 description: Learn the difference between point estimates and interval estimates and why modern statistical inference relies heavily on intervals.
 permalink: /inference/foundations/point-vs-interval-estimation/
 sidebar: false
+learning_resource: true
+translation_pair: inf-point-vs-interval-estimation
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Point vs Interval Estimation</h1>
+
+    <p><a href="/ar/inference/foundations/point-vs-interval-estimation/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Estimation is one of the primary goals of statistical inference.

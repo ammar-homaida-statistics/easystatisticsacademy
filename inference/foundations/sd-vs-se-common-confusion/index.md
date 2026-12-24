@@ -4,6 +4,8 @@ title: SD vs SE — Common Confusion
 description: Learn the critical difference between standard deviation and standard error, one of the most commonly misunderstood concepts in statistics.
 permalink: /inference/foundations/sd-vs-se-common-confusion/
 sidebar: false
+learning_resource: true
+translation_pair: inf-sd-vs-se-common-confusion
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>SD vs SE — Common Confusion</h1>
+
+    <p><a href="/ar/inference/foundations/sd-vs-se-common-confusion/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Standard deviation and standard error are closely related, yet they measure completely different things.

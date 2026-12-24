@@ -127,7 +127,7 @@ sidebar: false
       Applied Statistics is organized into seven blocks.
       Each block represents a stage in real-world statistical work,
       from choosing methods to interpreting and reporting results.
-      Lessons will be added gradually within each block.
+      Every block has five lessons.
     </p>
 
   </div>

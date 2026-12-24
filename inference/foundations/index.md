@@ -4,6 +4,8 @@ title: Block 1 — Inference Foundations
 description: "Build the core logic of inference: parameters vs statistics, estimators, sampling variability, and standard error as the unit of uncertainty."
 permalink: /inference/foundations/
 sidebar: false
+learning_resource: true
+translation_pair: inference-foundations-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -43,6 +45,8 @@ sidebar: false
       </div>
 
       <h1>Block 1 — Inference Foundations</h1>
+
+    <p><a href="/ar/inference/foundations/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذه الوحدة بالعربية</a></p>
 
       <p class="lead">
         Statistical inference is the process of learning about populations

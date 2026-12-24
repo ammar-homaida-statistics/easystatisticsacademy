@@ -283,7 +283,7 @@ translation_pair: lln-law-of-large-numbers
     <ul class="bullets">
     <li><strong>درجات الحرارة اليومية</strong> ليست مستقلة ولا متماثلة التوزيع: فالأيام الدافئة تتبع أيامًا دافئة، والصيف يختلف عن الشتاء. وتوجد قوانين للأعداد الكبيرة خاصة بالبيانات غير المستقلة، لكنها تحتاج إلى شروطها الخاصة، ويجب تحديد الهدف أولًا (مثل المتوسط السنوي على المدى الطويل في مناخ مستقر).</li>
     <li><strong>توزيع كوشي</strong> ليس له متوسط. فمتوسط <span dir="ltr" style="white-space:nowrap">n</span> من المشاهدات له توزيع المشاهدة الواحدة نفسه تمامًا، ولذلك لا يستقر أبدًا.</li>
-    <li><strong>العيّنة المتحيزة</strong> يتقارب متوسطها أيضًا، لكن نحو قيمة خاطئة. انظر درس <a href="/inference/foundations/sampling-bias-vs-statistical-bias/" hreflang="en" lang="en" dir="ltr">Sampling Bias vs Statistical Bias (English)</a>.</li>
+    <li><strong>العيّنة المتحيزة</strong> يتقارب متوسطها أيضًا، لكن نحو قيمة خاطئة. انظر درس <a href="/ar/inference/foundations/sampling-bias-vs-statistical-bias/">تحيز المعاينة مقابل التحيز الإحصائي</a>.</li>
     </ul>
 
     <div class="concept-box" id="esa-running-lab" data-locale="ar" aria-labelledby="esa-running-title" style="min-width:0;overflow-wrap:anywhere">

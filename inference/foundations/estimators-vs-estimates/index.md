@@ -4,6 +4,8 @@ title: Estimators vs Estimates
 description: Learn the difference between estimators and estimates and why the distinction is fundamental to statistical inference.
 permalink: /inference/foundations/estimators-vs-estimates/
 sidebar: false
+learning_resource: true
+translation_pair: inf-estimators-vs-estimates
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Estimators vs Estimates</h1>
+
+    <p><a href="/ar/inference/foundations/estimators-vs-estimates/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       The words estimator and estimate sound similar, but they describe different concepts.

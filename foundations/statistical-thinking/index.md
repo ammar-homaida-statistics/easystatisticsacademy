@@ -4,6 +4,8 @@ title: Statistical Thinking vs Deterministic Thinking
 description: Understand the difference between deterministic and statistical thinking, and why uncertainty is central to statistics.
 permalink: /foundations/statistical-thinking-vs-deterministic-thinking/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-statistical-thinking
 ---
 
 <!-- HERO -->
@@ -17,6 +19,8 @@ sidebar: false
     </div>
 
     <h1>Statistical Thinking vs Deterministic Thinking</h1>
+
+    <p><a href="/ar/foundations/statistical-thinking-vs-deterministic-thinking/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Learn the key difference between exact reasoning and reasoning under uncertainty — 

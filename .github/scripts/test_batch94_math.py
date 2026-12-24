@@ -132,10 +132,7 @@ class HardenedReaders(unittest.TestCase):
                     page=routes.get(url)
                     self.assertIsNotNone(page,url)
                     self.assertIn(key,page);self.assertIn(label,page)
-                if f=="applied-statistics/practice/index.md":  # Batches #130 to #132 published effect-sizes, common-mistakes and reporting
-                    self.assertEqual(allowed,{})  # no published lessons yet
-                else:
-                    self.assertEqual(len(allowed),5)
+                self.assertEqual(len(allowed),5)  # Batch #133 published the last Applied Statistics block
 
 class LearningResourceAndNoscript(unittest.TestCase):
     def test_every_translation_pair_page_is_a_learning_resource(self):

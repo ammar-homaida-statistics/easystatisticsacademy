@@ -4,6 +4,8 @@ title: Statistical Questions
 description: Learn how to recognize and formulate statistical questions that involve variability, data, and uncertainty.
 permalink: /foundations/statistical-questions/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-statistical-questions
 ---
 
 <!-- HERO -->
@@ -17,6 +19,8 @@ sidebar: false
     </div>
 
     <h1>Statistical Questions</h1>
+
+    <p><a href="/ar/foundations/statistical-questions/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Learn how to ask the right kind of questions — questions that require data,

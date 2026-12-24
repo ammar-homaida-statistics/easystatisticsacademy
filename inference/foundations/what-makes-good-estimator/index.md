@@ -4,6 +4,8 @@ title: What Makes a Good Estimator?
 description: Learn the key properties statisticians use to evaluate estimators, including unbiasedness, consistency, efficiency, and precision.
 permalink: /inference/foundations/what-makes-good-estimator/
 sidebar: false
+learning_resource: true
+translation_pair: inf-what-makes-good-estimator
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>What Makes a Good Estimator?</h1>
+
+    <p><a href="/ar/inference/foundations/what-makes-good-estimator/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Estimators are the workhorses of statistical inference.

@@ -15,7 +15,7 @@ translation_pair: fnd-scale-operations
 <p><a href="/foundations/what-you-can-and-cannot-do-with-each-scale/" lang="en" dir="ltr">English version</a></p>
 <p class="lead">تحدد مقاييس القياس العمليات الإحصائية ذات المعنى. وكثير من أخطاء التحليل لا ينشأ من صيغ غير صحيحة، بل من تطبيق رياضيات صحيحة على مقاييس لا تسمح بها.</p>
 <p class="muted-mini">القسم: <strong>أساسيات الإحصاء</strong> • الدرس 13</p>
-<div class="hero-actions"><a class="btn btn-outline" href="/foundations/measurement-scales/" hreflang="en" lang="en" dir="ltr">Previous: Measurement Scales (English)</a><a class="btn btn-outline" href="/ar/">الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn btn-outline" href="/ar/foundations/measurement-scales/">→ السابق: مقاييس القياس</a><a class="btn btn-outline" href="/ar/">الدروس العربية</a></div>
 </div></section>
 
 <section class="section">
@@ -176,6 +176,6 @@ translation_pair: fnd-scale-operations
 <div class="content-narrow">
 <h2>ما الذي يأتي بعد ذلك؟</h2>
 <p>يقدّم الدرس التالي <strong>المجتمعات</strong>، ويشرح لماذا يكون المجتمع في الغالب مفهومًا نظريًا، ونادرًا ما يُشاهَد كاملًا، ويحتل مكانًا مركزيًا في الاستدلال الإحصائي.</p>
-<a class="btn btn-primary" href="/foundations/populations/" hreflang="en" lang="en" dir="ltr">Next: Populations (English)</a>
+<a class="btn btn-primary" href="/ar/foundations/populations/">التالي: المجتمعات ←</a>
 </div>
 </section>

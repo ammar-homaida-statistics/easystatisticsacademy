@@ -4,6 +4,8 @@ title: What Is Statistical Inference?
 description: Learn what statistical inference is and how statisticians use samples to learn about unknown populations.
 permalink: /inference/foundations/what-is-statistical-inference/
 sidebar: false
+learning_resource: true
+translation_pair: inf-what-is-statistical-inference
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>What Is Statistical Inference?</h1>
+
+    <p><a href="/ar/inference/foundations/what-is-statistical-inference/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Data analysis often begins with a sample, but the real goal is usually to understand a larger population.
