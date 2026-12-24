@@ -6,18 +6,6 @@ permalink: /mathematical-statistics/statistical-models/
 sidebar: false
 ---
 
-<!-- UNDER CONSTRUCTION NOTICE -->
-<section class="section section-slim">
-  <div class="callout" style="background:#f3f6ff; border:2px solid #3f51b5; padding:1.5rem; border-radius:10px;">
-    <div class="callout-copy">
-      <h2 style="margin-top:0; color:#1a237e; font-size:1.6rem;">🚧 This Block Is Under Construction</h2>
-      <p style="margin:0; color:#283593; line-height:1.6;">
-        This block defines statistical models rigorously and establishes the formal framework required for estimation theory.
-      </p>
-    </div>
-  </div>
-</section>
-
 <section class="hero hero-lesson">
   <div class="hero-card hero-split">
     <div class="hero-copy">
@@ -39,7 +27,7 @@ sidebar: false
       </div>
 
       <p class="muted-mini">
-        Lessons are published in order. You can open any lesson page at any time (even if marked “Coming soon”).
+        Lessons are published in order. You can open any lesson at any time.
       </p>
     </div>
 

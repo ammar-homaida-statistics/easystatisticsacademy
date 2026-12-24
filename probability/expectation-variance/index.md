@@ -4,6 +4,8 @@ title: Block 4 — Expectation & Variability
 description: Deepen your understanding of expectation, variance, covariance, correlation, and indicator variables—the mathematical tools that power statistical modeling and inference.
 permalink: /probability/expectation-variance/
 sidebar: false
+learning_resource: true
+translation_pair: expectation-variance-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -43,6 +45,8 @@ sidebar: false
       </div>
 
       <h1>Block 4 — Expectation & Variability</h1>
+
+    <p><a href="/ar/probability/expectation-variance/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذه الوحدة بالعربية</a></p>
 
       <p class="lead">
         Probability distributions describe uncertainty.

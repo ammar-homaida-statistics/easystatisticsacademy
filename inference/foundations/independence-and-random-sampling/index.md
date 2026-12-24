@@ -101,7 +101,7 @@ sidebar: false
     <h2>The Foundation of Inference</h2>
 
     <p>
-      Most inferential procedures assume:
+      Many introductory procedures assume:
     </p>
 
     <ul class="bullets">
@@ -129,7 +129,7 @@ sidebar: false
     </div>
 
     <p>
-      Every population member should have a known opportunity to be selected.
+      Every population member should have a known, nonzero probability of being selected.
     </p>
 
     <h2>Why Random Sampling Matters</h2>
@@ -244,22 +244,49 @@ sidebar: false
     <h2>Why Independence Is Important</h2>
 
     <p>
-      Most statistical formulas assume observations contribute unique information.
+      The usual standard error formulas assume that each observation contributes separate information.
+      When observations are correlated, the same formula can be too small or too large.
     </p>
 
     <p>
-      When observations are dependent,
-      the effective amount of information is smaller than it appears.
+      Suppose n observations have the same variance σ², and every pair has the same correlation ρ. Then:
+    </p>
+
+    \[
+    \operatorname{Var}(\bar X)=\frac{\sigma^2}{n}\,[1+(n-1)\rho]
+    \]
+
+    <div class="table-wrap">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+    <caption>Mean of two observations (n = 2)</caption>
+    <thead><tr><th scope="col">Correlation</th><th scope="col">Variance</th><th scope="col">Worth</th></tr></thead>
+    <tbody>
+    <tr><td>ρ = 0.5</td><td>0.75σ²</td><td>1.33 independent observations</td></tr>
+    <tr><td>ρ = 0</td><td>0.50σ²</td><td>2 independent observations</td></tr>
+    <tr><td>ρ = −0.5</td><td>0.25σ²</td><td>4 independent observations</td></tr>
+    </tbody>
+    </table>
+    </div>
+
+    <ul class="bullets">
+    <li><strong>Positive correlation</strong> is the common case: students in one class, or repeated measurements on one person. The data contain less information than their number suggests, and the usual standard error of the mean is too small.</li>
+    <li><strong>Negative correlation</strong> has the opposite effect: the mean is more precise than the usual formula says.</li>
+    </ul>
+
+    <p>
+      Example: 100 students come from 10 classes of 10, and two students in the same class have correlation 0.1.
+      The variance of the mean is multiplied by 1 + 9 × 0.1 = 1.9, so the 100 students are worth about 53 independent ones.
     </p>
 
     <p>
-      Standard errors can become misleading.
+      These results concern a mean. For a difference between two measurements on the same person, a positive correlation helps:
+      Var(X − Y) = 2σ²(1 − ρ). This is why paired designs are useful.
     </p>
 
     <h2>What Happens When Independence Fails?</h2>
 
     <p>
-      Violations of independence often cause:
+      If the analysis ignores dependence, it can produce:
     </p>
 
     <ul class="bullets">
@@ -275,7 +302,7 @@ sidebar: false
     </ul>
 
     <p>
-      The results may appear more precise than they truly are.
+      With positive dependence, a mean appears more precise than it truly is. A time-series example with both signs is in <a href="/modeling/assumptions/independence/">Independence in Regression</a>.
     </p>
 
     <h2>Random Sampling and Independence Are Related</h2>
@@ -318,7 +345,8 @@ sidebar: false
     </div>
 
     <p>
-      This approximation is widely used in statistical practice.
+      In a simple random sample without replacement, the usual formula slightly overstates the standard error.
+      At 10% of the population the correct value is √(1 − 0.10) = 0.95 times the usual one, so ignoring the correction is cautious.
     </p>
 
     <h2>Examples Where Independence Is Reasonable</h2>
@@ -495,7 +523,7 @@ sidebar: false
 
         <li>Independence means observations provide separate information</li>
 
-        <li>Violations of independence can distort standard errors and p-values</li>
+        <li>Ignored dependence distorts standard errors and p-values: positive correlation makes a mean look too precise, negative correlation not precise enough</li>
 
         <li>The 10% condition often justifies approximate independence</li>
 

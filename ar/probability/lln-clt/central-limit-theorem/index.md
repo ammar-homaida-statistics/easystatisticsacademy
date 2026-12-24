@@ -15,7 +15,7 @@ math: true
 {% include lab-noscript.html %}
   <p><a lang="en" dir="ltr" href="/probability/lln-clt/central-limit-theorem/">English — Central Limit Theorem</a></p>
   <p class="lead">يفسر قانون الأعداد الكبيرة استقرار المتوسطات عند زيادة حجم العينة؛ أما نظرية الحد المركزي فتفسر كيف يتغير <strong>توزيع متوسط العينة</strong>، ولماذا يظهر التقريب الطبيعي في كثير من مسائل الاستدلال الإحصائي.</p>
-  <div class="hero-actions"><a class="btn btn-outline" href="/ar/">الرئيسية العربية</a><a class="btn" lang="en" dir="ltr" href="/probability/lln-clt/weak-vs-strong-lln/">Previous (English)</a><a class="btn btn-outline" lang="en" dir="ltr" href="/probability/lln-clt/normal-approximation/">Next: Normal Approximation (English)</a></div>
+  <div class="hero-actions"><a class="btn" href="/ar/probability/lln-clt/weak-vs-strong-lln/">→ الدرس السابق</a><a class="btn btn-outline" href="/ar/probability/lln-clt/normal-approximation/">التالي: التقريب الطبيعي ←</a></div>
 </div></section>
 <section><div class="content-narrow">
   <h2>لماذا تُعد نظرية الحد المركزي مهمة؟</h2>
@@ -104,7 +104,7 @@ math: true
   <h2>لماذا تُسمى «مركزية»؟</h2>
   <p>تشير التسمية تاريخياً إلى المكانة الأساسية لهذا النمط الحدي في الاحتمالات. الأهم عملياً هو أن كثيراً من توزيعات المتوسطات تؤول بعد التقييس إلى الشكل الطبيعي تحت شروط محددة.</p>
   <h2>ما الخطوة التالية؟</h2>
-  <p>ينتقل الدرس التالي إلى <a href="/probability/lln-clt/normal-approximation/" lang="en" dir="ltr">Normal Approximation (English)</a> لشرح كيفية تطبيق التقريب الطبيعي ومتى يجب التشكيك في دقته. الدرس التالي متاح حالياً بالإنجليزية.</p>
+  <p>ينتقل الدرس التالي إلى <a href="/ar/probability/lln-clt/normal-approximation/">التقريب الطبيعي</a> لشرح كيفية تطبيقه ومتى يجب التشكيك في دقته.</p>
   <div class="summary-box"><h2>خلاصة الدرس</h2><ul class="bullets">
     <li>تصف النظرية توزيع متوسط العينة، لا توزيع البيانات الأصلية.</li>
     <li>الشرط التقليدي: استقلال وتماثل توزيع المشاهدات ومتوسط وتباين منتهيان مع تباين موجب.</li>
@@ -112,6 +112,6 @@ math: true
     <li>التقارب نحو الطبيعي حد تقاربي، ولا توجد قاعدة عامة مضمونة عند حجم 30.</li>
     <li>الاعتماد والتحيز والذيل الثقيل قد تُفسد التقريبات المعتادة.</li>
   </ul></div>
-  <div class="lesson-nav"><a class="btn btn-outline" href="/ar/">العودة إلى الدروس العربية</a><a class="btn" lang="en" dir="ltr" href="/probability/lln-clt/central-limit-theorem/">English lesson</a></div>
+  <div class="lesson-nav"><a class="btn btn-outline" href="/ar/probability/lln-clt/weak-vs-strong-lln/">→ السابق: القانون الضعيف والقانون القوي</a><a class="btn" href="/ar/probability/lln-clt/normal-approximation/">التالي: التقريب الطبيعي ←</a></div>
 </div></section>
 <script src="/js/clt-sampling-lab.js" defer></script>

@@ -4,6 +4,8 @@ title: Block 6 — Law of Large Numbers & CLT
 description: Understand convergence, why averages stabilize, why normal distributions emerge, and the theoretical foundations that make statistical inference possible.
 permalink: /probability/lln-clt/
 sidebar: false
+learning_resource: true
+translation_pair: lln-clt-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -44,6 +46,8 @@ sidebar: false
 
       <h1>Block 6 — Law of Large Numbers & CLT</h1>
 
+    <p><a href="/ar/probability/lln-clt/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذه الوحدة بالعربية</a></p>
+
       <p class="lead">
         Why do averages stabilize?
       </p>
@@ -81,10 +85,9 @@ sidebar: false
           <strong>Why this block matters</strong>
 
           <p>
-            The Law of Large Numbers and Central Limit Theorem are the
-            theoretical foundations of modern statistics. Without them,
-            confidence intervals, hypothesis tests, and many statistical
-            methods would not work.
+            The Law of Large Numbers and the Central Limit Theorem are among the
+            theoretical foundations of modern statistics. Many confidence
+            intervals and hypothesis tests rely on them, especially in large samples.
           </p>
 
         </div>

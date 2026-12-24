@@ -119,7 +119,7 @@ paths_styles: true
     <div class="card">
       <h3>Mathematical Statistics</h3>
       <p>Theoretical foundations behind estimators and distributions.</p>
-      <p class="muted-mini">Curriculum overview; several mathematical-statistics blocks are under construction.</p>
+      <p class="muted-mini">Curriculum overview: seven theory blocks with 35 published lessons.</p>
       <a class="card-foot" href="/mathematical-statistics/">View theory overview →</a>
     </div>
 

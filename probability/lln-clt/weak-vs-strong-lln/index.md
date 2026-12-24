@@ -4,6 +4,8 @@ title: Weak vs Strong LLN
 description: Learn the difference between the weak and strong forms of the Law of Large Numbers and how they describe convergence.
 permalink: /probability/lln-clt/weak-vs-strong-lln/
 sidebar: false
+learning_resource: true
+translation_pair: lln-weak-vs-strong
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Weak vs Strong LLN</h1>
+
+    <p><a href="/ar/probability/lln-clt/weak-vs-strong-lln/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       The Law of Large Numbers comes in multiple mathematical forms.

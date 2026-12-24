@@ -4,6 +4,8 @@ title: Applications and Mini Cases
 description: Apply expectation, variance, covariance, correlation, and indicator variables to real-world probability problems.
 permalink: /probability/expectation-variance/applications-mini-cases/
 sidebar: false
+learning_resource: true
+translation_pair: ev-applications
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Applications and Mini Cases</h1>
+
+    <p><a href="/ar/probability/expectation-variance/applications-mini-cases/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Probability concepts become truly valuable when they are applied to real decisions and real data.
@@ -252,17 +256,33 @@ sidebar: false
     <div class="example-box">
 
       <p>
-        Positive covariance → assets move together
+        Positive covariance → the two returns tend to be high or low together
       </p>
 
       <p>
-        Negative covariance → assets offset one another
+        Negative covariance → a low return on one asset tends to come with a high return on the other
       </p>
 
     </div>
 
     <p>
-      Diversification works because covariance influences total variability.
+      Suppose both assets have a standard deviation of 20%, and half of the money is in each. The standard deviation of the portfolio is 20% × √((1 + ρ)/2):
+    </p>
+
+    <div class="table-wrap">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+    <thead><tr><th scope="col">Correlation ρ</th><th scope="col">Portfolio SD</th></tr></thead>
+    <tbody>
+    <tr><td>1</td><td>20.0%</td></tr>
+    <tr><td>0.5</td><td>17.3%</td></tr>
+    <tr><td>0</td><td>14.1%</td></tr>
+    <tr><td>−0.5</td><td>10.0%</td></tr>
+    </tbody>
+    </table>
+    </div>
+
+    <p>
+      Diversification reduces risk here whenever ρ is below 1. A negative covariance is not required; it only makes the reduction larger.
     </p>
 
     <h2>Mini Case 5: Website Clicks</h2>

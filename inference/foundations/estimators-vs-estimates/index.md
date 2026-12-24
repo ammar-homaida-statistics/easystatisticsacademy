@@ -107,7 +107,7 @@ sidebar: false
       <strong>Definition:</strong>
 
       <p>
-        An estimator is a random variable designed to estimate a population parameter.
+        An estimator is a rule applied to the sample. Because the sample is random, the estimator is a random variable.
       </p>
 
     </div>
@@ -136,7 +136,7 @@ sidebar: false
 
           <tr>
             <td>μ</td>
-            <td>x̄</td>
+            <td>X̄</td>
           </tr>
 
           <tr>
@@ -146,7 +146,7 @@ sidebar: false
 
           <tr>
             <td>σ²</td>
-            <td>s²</td>
+            <td>S²</td>
           </tr>
 
         </tbody>
@@ -157,6 +157,11 @@ sidebar: false
 
     <p>
       These formulas are estimators because they are intended to estimate unknown population quantities.
+    </p>
+
+    <p>
+      A common convention uses capital letters for estimators (X̄, S²) and small letters for the observed values (x̄, s²).
+      The symbol p̂ is used for both, so the context decides.
     </p>
 
     <h2>What Is an Estimate?</h2>
@@ -211,9 +216,9 @@ sidebar: false
 
     <ul class="bullets">
 
-      <li>x̄ is the estimator</li>
+      <li>X̄, the formula applied to a sample not yet drawn, is the estimator</li>
 
-      <li>72.4 is the estimate</li>
+      <li>x̄ = 72.4, the value from this sample, is the estimate</li>
 
     </ul>
 
@@ -278,8 +283,7 @@ sidebar: false
     </div>
 
     <p>
-      Because the sample changes,
-      the estimator changes.
+      Because the sample changes, the value of the estimator changes. The rule itself stays the same.
     </p>
 
     <p>

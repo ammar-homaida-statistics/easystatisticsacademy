@@ -4,6 +4,8 @@ title: Variance Rules and Sums
 description: Learn how variance behaves when random variables are added together and why independence plays a crucial role.
 permalink: /probability/expectation-variance/variance-rules-and-sums/
 sidebar: false
+learning_resource: true
+translation_pair: ev-variance-rules
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,8 @@ sidebar: false
 
     <h1>Variance Rules and Sums</h1>
 {% include lab-noscript.html %}
+
+    <p><a href="/ar/probability/expectation-variance/variance-rules-and-sums/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Expectation adds beautifully regardless of dependence.

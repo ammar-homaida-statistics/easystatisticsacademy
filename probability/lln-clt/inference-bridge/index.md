@@ -4,6 +4,8 @@ title: Inference Bridge
 description: Learn how probability theory, the Law of Large Numbers, and the Central Limit Theorem make statistical inference possible.
 permalink: /probability/lln-clt/inference-bridge/
 sidebar: false
+learning_resource: true
+translation_pair: lln-inference-bridge
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Inference Bridge</h1>
+
+    <p><a href="/ar/probability/lln-clt/inference-bridge/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Probability theory studies random processes and their long-run behavior.

@@ -94,4 +94,4 @@ translation_pair: sampling-distributions-hub
 </div>
 </div></section>
 
-<section class="section section-slim"><div class="lesson-nav"><a class="btn btn-outline" href="/ar/probability/lln-clt/central-limit-theorem/">→ السابق: نظرية الحد المركزي</a><a class="btn" href="/ar/probability/sampling-distributions/what-is-a-sampling-distribution/">ابدأ بالدرس الأول ←</a></div></section>
+<section class="section section-slim"><div class="lesson-nav"><a class="btn btn-outline" href="/ar/probability/lln-clt/">→ الوحدة السابقة: قانون الأعداد الكبيرة ونظرية الحد المركزي</a><a class="btn" href="/ar/probability/sampling-distributions/what-is-a-sampling-distribution/">ابدأ بالدرس الأول ←</a></div></section>

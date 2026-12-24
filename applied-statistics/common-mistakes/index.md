@@ -59,7 +59,7 @@ sidebar: false
       </p>
 
       <p class="muted-mini">
-        5 planned lessons • Statistical pitfalls • Builds on Effect Sizes & Interpretation • Prepares for Reporting Results
+        5 lessons • Statistical pitfalls • Builds on Effect Sizes & Interpretation • Prepares for Reporting Results
       </p>
 
       <div class="hero-actions">
@@ -106,7 +106,7 @@ sidebar: false
 
         <div class="mini">
           <div class="mini-title">Lessons</div>
-          <div class="mini-body">5 planned lessons</div>
+          <div class="mini-body">5 structured lessons</div>
         </div>
 
         <div class="mini">
@@ -184,8 +184,6 @@ sidebar: false
 
   </div>
 
-  <p class="planned-lessons-note">These lesson topics are planned; the individual pages are not published yet.</p>
-
   <div class="grid grid-2">
 
     <!-- LESSON 1 -->
@@ -193,9 +191,9 @@ sidebar: false
     <div class="card lesson-card lesson-block-card">
 
       <h3>
-        <span class="planned-lesson-title">
+        <a href="/applied-statistics/common-mistakes/choosing-the-wrong-statistical-test/">
           Choosing the Wrong Statistical Test
-        </span>
+        </a>
       </h3>
 
       <p>
@@ -209,7 +207,9 @@ sidebar: false
         <span class="pill">Validity</span>
       </div>
 
-      <span class="planned-lesson-status" aria-label="Lesson not yet available">Planned lesson</span>
+      <a class="btn btn-outline" href="/applied-statistics/common-mistakes/choosing-the-wrong-statistical-test/">
+        Open lesson
+      </a>
 
     </div>
 
@@ -218,9 +218,9 @@ sidebar: false
     <div class="card lesson-card lesson-block-card">
 
       <h3>
-        <span class="planned-lesson-title">
+        <a href="/applied-statistics/common-mistakes/misinterpreting-p-values/">
           Misinterpreting P-values
-        </span>
+        </a>
       </h3>
 
       <p>
@@ -234,7 +234,9 @@ sidebar: false
         <span class="pill">Inference</span>
       </div>
 
-      <span class="planned-lesson-status" aria-label="Lesson not yet available">Planned lesson</span>
+      <a class="btn btn-outline" href="/applied-statistics/common-mistakes/misinterpreting-p-values/">
+        Open lesson
+      </a>
 
     </div>
 
@@ -243,9 +245,9 @@ sidebar: false
     <div class="card lesson-card lesson-block-card">
 
       <h3>
-        <span class="planned-lesson-title">
+        <a href="/applied-statistics/common-mistakes/multiple-comparisons-problem/">
           Multiple Comparisons Problem
-        </span>
+        </a>
       </h3>
 
       <p>
@@ -259,7 +261,9 @@ sidebar: false
         <span class="pill">Inference</span>
       </div>
 
-      <span class="planned-lesson-status" aria-label="Lesson not yet available">Planned lesson</span>
+      <a class="btn btn-outline" href="/applied-statistics/common-mistakes/multiple-comparisons-problem/">
+        Open lesson
+      </a>
 
     </div>
 
@@ -268,9 +272,9 @@ sidebar: false
     <div class="card lesson-card lesson-block-card">
 
       <h3>
-        <span class="planned-lesson-title">
+        <a href="/applied-statistics/common-mistakes/misinterpreting-non-significant-results/">
           Misinterpreting Non-Significant Results
-        </span>
+        </a>
       </h3>
 
       <p>
@@ -284,7 +288,9 @@ sidebar: false
         <span class="pill">Interpretation</span>
       </div>
 
-      <span class="planned-lesson-status" aria-label="Lesson not yet available">Planned lesson</span>
+      <a class="btn btn-outline" href="/applied-statistics/common-mistakes/misinterpreting-non-significant-results/">
+        Open lesson
+      </a>
 
     </div>
 
@@ -293,9 +299,9 @@ sidebar: false
     <div class="card lesson-card lesson-block-card">
 
       <h3>
-        <span class="planned-lesson-title">
+        <a href="/applied-statistics/common-mistakes/overinterpretation-of-results/">
           Overinterpretation of Results
-        </span>
+        </a>
       </h3>
 
       <p>
@@ -309,7 +315,9 @@ sidebar: false
         <span class="pill">Evidence</span>
       </div>
 
-      <span class="planned-lesson-status" aria-label="Lesson not yet available">Planned lesson</span>
+      <a class="btn btn-outline" href="/applied-statistics/common-mistakes/overinterpretation-of-results/">
+        Open lesson
+      </a>
 
     </div>
 
@@ -475,12 +483,17 @@ sidebar: false
 
 <script>
 (function () {
-  // Batch #94: saved progress is untrusted. This section has no published
-  // lessons yet, so the allowlist is intentionally empty. When a lesson is
-  // published, add its exact route and exact title here; nothing else
+  // Batch #94: saved progress is untrusted. Only the exact routes and titles of the
+  // published lessons (Batch #131) are accepted; nothing else
   // (forged routes, javascript: links, HTML labels, bad timestamps) is shown.
   const KEY = "esa_continue_applied_common-mistakes_lesson_v0";
-  const ALLOWED = {};
+  const ALLOWED = {
+    "/applied-statistics/common-mistakes/choosing-the-wrong-statistical-test/": "Choosing the Wrong Statistical Test",
+    "/applied-statistics/common-mistakes/misinterpreting-p-values/": "Misinterpreting P-values",
+    "/applied-statistics/common-mistakes/multiple-comparisons-problem/": "Multiple Comparisons Problem",
+    "/applied-statistics/common-mistakes/misinterpreting-non-significant-results/": "Misinterpreting Non-Significant Results",
+    "/applied-statistics/common-mistakes/overinterpretation-of-results/": "Overinterpretation of Results"
+  };
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return;
