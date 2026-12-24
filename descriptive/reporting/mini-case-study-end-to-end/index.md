@@ -4,6 +4,8 @@ title: Mini Case Study (End-to-End)
 description: Apply the complete descriptive statistics workflow from raw data to professional reporting through a realistic case study.
 permalink: /descriptive/reporting/mini-case-study-end-to-end/
 sidebar: false
+learning_resource: true
+translation_pair: rep-mini-case-study-end-to-end
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Mini Case Study (End-to-End)</h1>
+    <p><a href="/ar/descriptive/reporting/mini-case-study-end-to-end/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Statistics is not a collection of isolated techniques.
@@ -293,21 +296,25 @@ sidebar: false
     </p>
 
     <p>
-      Approximately:
+      If the scores were exactly normal, we would expect approximately:
     </p>
 
     <ul class="bullets">
 
-      <li>68% of students scored within 1 standard deviation of the mean</li>
+      <li>68% of scores within 1 standard deviation of the mean, from 70.3 to 86.5</li>
 
-      <li>95% scored within 2 standard deviations</li>
+      <li>95% within 2 standard deviations, from 62.2 to 94.6</li>
 
-      <li>Almost all students scored within 3 standard deviations</li>
+      <li>99.7% within 3 standard deviations, from 54.1 to 102.7</li>
 
     </ul>
 
     <p>
-      These percentages help interpret variability.
+      These are expected percentages, not results. With the raw data we count how many of the 300 scores lie in each interval and report the actual shares.
+    </p>
+
+    <p>
+      The last interval also shows a limit of the rule: if the maximum score is 100, no student can score 102.7.
     </p>
 
     <h2>Step 9: Write Statistical Findings</h2>
@@ -339,7 +346,7 @@ sidebar: false
     <div class="example-box">
 
       <p>
-        "Final examination scores from 300 students were analyzed. Scores were centered around 79 points, with moderate variability (SD = 8.1). The distribution appeared approximately symmetric and unimodal, with no substantial skewness. One unusually low score was identified but was retained because it represented a valid observation. Overall, student performance was relatively consistent across the sample."
+        "Final examination scores from 300 students were analyzed. Scores were centered around 79 points, with moderate variability (SD = 8.1). The distribution appeared approximately symmetric and unimodal, with no substantial skewness. One unusually low score was identified but was retained because it represented a valid observation. The middle half of the scores covered a range of 11 points."
       </p>
 
     </div>

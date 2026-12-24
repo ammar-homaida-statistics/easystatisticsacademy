@@ -4,6 +4,8 @@ title: "Comparing Groups Responsibly"
 description: "How to compare groups fairly: center, spread and sample size together, absolute and relative differences, and crude versus standardized rates, with a lab."
 permalink: /descriptive/reporting/comparing-groups-responsibly/
 sidebar: false
+learning_resource: true
+translation_pair: rep-comparing-groups-responsibly
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -37,6 +39,7 @@ sidebar: false
 
     <h1>Comparing Groups Responsibly</h1>
 {% include lab-noscript.html %}
+    <p><a href="/ar/descriptive/reporting/comparing-groups-responsibly/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Comparing groups is one of the most common statistical tasks,

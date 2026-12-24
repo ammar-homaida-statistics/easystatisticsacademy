@@ -707,3 +707,33 @@
 - id: vis-choosing-the-right-graph
   en: /descriptive/visualization/choosing-the-right-graph/
   ar: /ar/descriptive/visualization/choosing-the-right-graph/
+- id: reporting-hub
+  en: /descriptive/reporting/
+  ar: /ar/descriptive/reporting/
+- id: rep-from-numbers-to-message
+  en: /descriptive/reporting/from-numbers-to-message/
+  ar: /ar/descriptive/reporting/from-numbers-to-message/
+- id: rep-complete-description-checklist
+  en: /descriptive/reporting/complete-description-checklist/
+  ar: /ar/descriptive/reporting/complete-description-checklist/
+- id: rep-how-to-write-a-summary-paragraph
+  en: /descriptive/reporting/how-to-write-a-summary-paragraph/
+  ar: /ar/descriptive/reporting/how-to-write-a-summary-paragraph/
+- id: rep-reporting-tables-properly
+  en: /descriptive/reporting/reporting-tables-properly/
+  ar: /ar/descriptive/reporting/reporting-tables-properly/
+- id: rep-reporting-graphs-properly
+  en: /descriptive/reporting/reporting-graphs-properly/
+  ar: /ar/descriptive/reporting/reporting-graphs-properly/
+- id: rep-comparing-groups-responsibly
+  en: /descriptive/reporting/comparing-groups-responsibly/
+  ar: /ar/descriptive/reporting/comparing-groups-responsibly/
+- id: rep-association-not-causation
+  en: /descriptive/reporting/association-not-causation/
+  ar: /ar/descriptive/reporting/association-not-causation/
+- id: rep-outliers-and-exclusions
+  en: /descriptive/reporting/outliers-and-exclusions/
+  ar: /ar/descriptive/reporting/outliers-and-exclusions/
+- id: rep-mini-case-study-end-to-end
+  en: /descriptive/reporting/mini-case-study-end-to-end/
+  ar: /ar/descriptive/reporting/mini-case-study-end-to-end/

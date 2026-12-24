@@ -127,12 +127,12 @@ class HardenedReaders(unittest.TestCase):
                 self.assertIn('id="%s"'%wid,s)
                 m=re.search(r"ALLOWED = (\{.*?\});",s,re.S)
                 allowed=json.loads(m.group(1))
-                key=re.search(r'KEY = "([^"]+)"',s).group(1)
+                key=re.findall(r'KEY = "([^"]+)"',s[:m.start()])[-1]  # the reader's own key, declared just before ALLOWED
                 for url,label in allowed.items():
                     page=routes.get(url)
                     self.assertIsNotNone(page,url)
                     self.assertIn(key,page);self.assertIn(label,page)
-                if f.startswith("applied-statistics/"):
+                if f.startswith("applied-statistics/") and "/effect-sizes/" not in f:  # Batch #130 published the effect-sizes lessons
                     self.assertEqual(allowed,{})  # no published lessons yet
                 else:
                     self.assertEqual(len(allowed),5)

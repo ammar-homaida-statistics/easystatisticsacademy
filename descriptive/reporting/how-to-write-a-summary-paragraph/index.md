@@ -4,6 +4,8 @@ title: How to Write a Summary Paragraph
 description: Learn how to combine context, center, spread, shape, and interpretation into a clear and professional statistical summary paragraph.
 permalink: /descriptive/reporting/how-to-write-a-summary-paragraph/
 sidebar: false
+learning_resource: true
+translation_pair: rep-how-to-write-a-summary-paragraph
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>How to Write a Summary Paragraph</h1>
+    <p><a href="/ar/descriptive/reporting/how-to-write-a-summary-paragraph/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Calculating statistics is only half of descriptive analysis.
@@ -264,13 +267,13 @@ sidebar: false
     <div class="example-box">
 
       <p>
-        "Overall, student performance was generally strong and relatively consistent."
+        "Overall, a typical score was well above the pass mark of 60 points, and about two thirds of the scores lay within 8 points of the mean."
       </p>
 
     </div>
 
     <p>
-      This converts statistics into a practical message.
+      This converts statistics into a practical message. Words such as "strong" need a benchmark, here the pass mark.
     </p>
 
     <h2>A Simple Template</h2>
@@ -311,7 +314,7 @@ sidebar: false
     <div class="example-box">
 
       <p>
-        "Exam scores from 250 students were centered around 78 points and showed moderate variability. The distribution appeared approximately symmetric with no obvious outliers. Overall, student performance was relatively consistent across the sample."
+        "Exam scores from 250 students were centered around 78 points and showed moderate variability. The distribution appeared approximately symmetric with no obvious outliers. Overall, a typical score was well above the pass mark of 60 points."
       </p>
 
     </div>
@@ -430,7 +433,7 @@ sidebar: false
     <div class="example-box">
 
       <p>
-        "Household income data from 1,200 households were analyzed. The median income was $52,000, and variability was substantial. The distribution was strongly right-skewed, with several unusually high incomes creating a long upper tail. Overall, most households earned moderate incomes, while a relatively small number earned substantially more than the majority."
+        "Household income data from 1,200 households were analyzed. The median income was $52,000, and variability was substantial. The distribution was strongly right-skewed, with several unusually high incomes creating a long upper tail. Overall, at least half of the households earned the median amount or less, while a small number earned several times as much."
       </p>
 
     </div>

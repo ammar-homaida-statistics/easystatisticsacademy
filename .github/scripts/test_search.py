@@ -788,7 +788,6 @@ class SearchTests(unittest.TestCase):
         """Keep lesson descriptions and progress status, but never link to a 404."""
         areas = {
             "common-mistakes": "wrong-test",
-            "effect-sizes": "what-is-effect-size",
             "practice": "results-to-decisions",
             "reporting": "statements",
         }

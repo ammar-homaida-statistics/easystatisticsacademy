@@ -144,7 +144,7 @@ Derivation
 Derivation
 </summary>
 <ol type="a">
-<li>is immediate from the definition. For (b), <span class="math inline">\(x_i^* - \bar x^* = b(x_i - \bar x)\)</span> and <span class="math inline">\(y_i^* - \bar y^* = d(y_i - \bar y)\)</span>, so <span class="math inline">\(S_{x^*y^*} = bd\,S_{xy}\)</span>, <span class="math inline">\(S_{x^*x^*} = b^2 S_{xx}\)</span>, <span class="math inline">\(S_{y^*y^*} = d^2 S_{yy}\)</span>, and <span class="math inline">\(r(x^*, y^*) = bd\,S_{xy}/(|b|\,|d|\sqrt{S_{xx}S_{yy}}) = \operatorname{sign}(bd)\,r\)</span>.</li>
+<li>is immediate from the definition. For (b), <span class="math inline">\(x_i^* - \bar x^* = b(x_i - \bar x)\)</span> and <span class="math inline">\(y_i^* - \bar y^* = d(y_i - \bar y)\)</span>, so <span class="math inline">\(S_{x^*y^*} = bd\,S_{xy}\)</span>, <span class="math inline">\(S_{x^*x^*} = b^2 S_{xx}\)</span>, <span class="math inline">\(S_{y^*y^*} = d^2 S_{yy}\)</span>, and <span class="esa-long-math"><span class="math inline">\(r(x^*, y^*) = bd\,S_{xy}/(|b|\,|d|\sqrt{S_{xx}S_{yy}}) = \operatorname{sign}(bd)\,r\)</span>.</span></li>
 </ol>
 </details>
 <h3 data-number="4.2" id="correlation-and-the-least-squares-slope"><span class="header-section-number">4.2</span> Correlation and the least-squares slope</h3>
@@ -164,7 +164,7 @@ Derivation
 Derivation
 </summary>
 <ol type="a">
-<li><span class="math inline">\(\hat\beta_1 = \dfrac{S_{xy}}{S_{xx}} = \dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}\sqrt{\dfrac{S_{yy}}{S_{xx}}} = r\,\dfrac{s_y}{s_x}\)</span>, since the factors <span class="math inline">\(n-1\)</span> cancel.</li>
+<li><span class="esa-long-math"><span class="math inline">\(\hat\beta_1 = \dfrac{S_{xy}}{S_{xx}} = \dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}\sqrt{\dfrac{S_{yy}}{S_{xx}}} = r\,\dfrac{s_y}{s_x}\)</span>,</span> since the factors <span class="math inline">\(n-1\)</span> cancel.</li>
 <li>Standardised variables have mean 0 and standard deviation 1, so by Lesson 1.3 the intercept is <span class="math inline">\(0 - \hat\beta_1\cdot 0 = 0\)</span> and by (a) the slope is <span class="math inline">\(r \cdot 1/1 = r\)</span>; by Theorem 1.2.2 the correlation of <span class="math inline">\(z_x\)</span> and <span class="math inline">\(z_y\)</span> is still <span class="math inline">\(r\)</span>.</li>
 </ol>
 </details>
@@ -188,7 +188,7 @@ Derivation
 Derivation
 </summary>
 <ol type="a">
-<li>is part (e) of <a href="/courses/regression/module-1/ordinary-least-squares/">Theorem 1.3.2, Lesson 1.3</a> applied to each regression. (b) <span class="math inline">\(\hat\beta_1\hat\gamma_1 = S_{xy}^2/(S_{xx}S_{yy}) = r^2\)</span>. (c) In the <span class="math inline">\((x,y)\)</span> plane the <span class="math inline">\(x\)</span>-on-<span class="math inline">\(y\)</span> line has slope <span class="math inline">\(1/\hat\gamma_1\)</span> (when <span class="math inline">\(r \ne 0\)</span>). Both lines pass through the same point, so they coincide iff <span class="math inline">\(\hat\beta_1 = 1/\hat\gamma_1\)</span>, i.e. iff <span class="math inline">\(\hat\beta_1\hat\gamma_1 = r^2 = 1\)</span>. If <span class="math inline">\(0 &lt; r^2 &lt; 1\)</span>, then <span class="math inline">\(|\hat\beta_1| = r^2/|\hat\gamma_1| &lt; 1/|\hat\gamma_1|\)</span>. (If <span class="math inline">\(r = 0\)</span>, the <span class="math inline">\(y\)</span>-on-<span class="math inline">\(x\)</span> line is horizontal and the <span class="math inline">\(x\)</span>-on-<span class="math inline">\(y\)</span> line is vertical.)</li>
+<li>is part (e) of <a href="/courses/regression/module-1/ordinary-least-squares/">Theorem 1.3.2, Lesson 1.3</a> applied to each regression. (b) <span class="esa-long-math"><span class="math inline">\(\hat\beta_1\hat\gamma_1 = S_{xy}^2/(S_{xx}S_{yy}) = r^2\)</span>.</span> (c) In the <span class="math inline">\((x,y)\)</span> plane the <span class="math inline">\(x\)</span>-on-<span class="math inline">\(y\)</span> line has slope <span class="math inline">\(1/\hat\gamma_1\)</span> (when <span class="math inline">\(r \ne 0\)</span>). Both lines pass through the same point, so they coincide iff <span class="math inline">\(\hat\beta_1 = 1/\hat\gamma_1\)</span>, i.e. iff <span class="math inline">\(\hat\beta_1\hat\gamma_1 = r^2 = 1\)</span>. If <span class="math inline">\(0 &lt; r^2 &lt; 1\)</span>, then <span class="math inline">\(|\hat\beta_1| = r^2/|\hat\gamma_1| &lt; 1/|\hat\gamma_1|\)</span>. (If <span class="math inline">\(r = 0\)</span>, the <span class="math inline">\(y\)</span>-on-<span class="math inline">\(x\)</span> line is horizontal and the <span class="math inline">\(x\)</span>-on-<span class="math inline">\(y\)</span> line is vertical.)</li>
 </ol>
 </details>
 <p>The two lines answer different questions: “what is the mean <span class="math inline">\(y\)</span> for a given <span class="math inline">\(x\)</span>?” and “what is the mean <span class="math inline">\(x\)</span> for a given <span class="math inline">\(y\)</span>?”. Neither is the “true line”. Which one is appropriate depends on which variable is to be predicted.</p>
@@ -451,7 +451,7 @@ Solution
 <summary>
 Solution
 </summary>
-<p><span class="math inline">\(\operatorname{Cov}(x, y) = \operatorname{Cov}(x, \beta_1 x + \varepsilon) = \beta_1\sigma_x^2\)</span> and <span class="math inline">\(\operatorname{Var}(y) = \beta_1^2\sigma_x^2 + \sigma^2\)</span> (independence makes the cross term vanish). Hence <span class="math inline">\(\rho^2 = \beta_1^2\sigma_x^4 / [\sigma_x^2(\beta_1^2\sigma_x^2 + \sigma^2)] = \beta_1^2\sigma_x^2/(\beta_1^2\sigma_x^2 + \sigma^2)\)</span>. Restricting the range of <span class="math inline">\(x\)</span> reduces <span class="math inline">\(\sigma_x^2\)</span>; with <span class="math inline">\(\beta_1\)</span> and <span class="math inline">\(\sigma^2\)</span> unchanged, <span class="math inline">\(\rho^2\)</span> decreases (it is increasing in <span class="math inline">\(\sigma_x^2\)</span>). The slope <span class="math inline">\(\beta_1\)</span> — the change in <span class="math inline">\(E(y \mid x)\)</span> per unit of <span class="math inline">\(x\)</span> — is unaffected. Strictly, the conditional distribution of <span class="math inline">\(\varepsilon\)</span> given the restricted <span class="math inline">\(x\)</span> is unchanged because <span class="math inline">\(x\)</span> and <span class="math inline">\(\varepsilon\)</span> are independent.</p>
+<p><span class="esa-long-math"><span class="math inline">\(\operatorname{Cov}(x, y) = \operatorname{Cov}(x, \beta_1 x + \varepsilon) = \beta_1\sigma_x^2\)</span></span> and <span class="math inline">\(\operatorname{Var}(y) = \beta_1^2\sigma_x^2 + \sigma^2\)</span> (independence makes the cross term vanish). Hence <span class="esa-long-math"><span class="math inline">\(\rho^2 = \beta_1^2\sigma_x^4 / [\sigma_x^2(\beta_1^2\sigma_x^2 + \sigma^2)] = \beta_1^2\sigma_x^2/(\beta_1^2\sigma_x^2 + \sigma^2)\)</span>.</span> Restricting the range of <span class="math inline">\(x\)</span> reduces <span class="math inline">\(\sigma_x^2\)</span>; with <span class="math inline">\(\beta_1\)</span> and <span class="math inline">\(\sigma^2\)</span> unchanged, <span class="math inline">\(\rho^2\)</span> decreases (it is increasing in <span class="math inline">\(\sigma_x^2\)</span>). The slope <span class="math inline">\(\beta_1\)</span> — the change in <span class="math inline">\(E(y \mid x)\)</span> per unit of <span class="math inline">\(x\)</span> — is unaffected. Strictly, the conditional distribution of <span class="math inline">\(\varepsilon\)</span> given the restricted <span class="math inline">\(x\)</span> is unchanged because <span class="math inline">\(x\)</span> and <span class="math inline">\(\varepsilon\)</span> are independent.</p>
 </details>
 <h3 data-number="8.3" id="c.-computational"><span class="header-section-number">8.3</span> C. Computational</h3>
 <p><strong>C.1</strong> (★). Using the 392 Auto MPG cars with complete data, compute the correlation of mpg with weight, displacement, horsepower, acceleration and model year. Which variable has the strongest linear association with mpg? Which associations are positive, and do they make sense?</p>
@@ -497,7 +497,7 @@ Solution
 <summary>
 Hint
 </summary>
-<p><span class="math inline">\(\operatorname{Cov}(t_1, t_2) = \operatorname{Var}(T)\)</span> and <span class="math inline">\(\operatorname{Var}(t_1) = \operatorname{Var}(T) + \operatorname{Var}(e_1)\)</span>.</p>
+<p><span class="math inline">\(\operatorname{Cov}(t_1, t_2) = \operatorname{Var}(T)\)</span> and <span class="esa-long-math"><span class="math inline">\(\operatorname{Var}(t_1) = \operatorname{Var}(T) + \operatorname{Var}(e_1)\)</span>.</span></p>
 </details>
 <details class="esa-solution">
 <summary>
@@ -513,14 +513,14 @@ r = np.corrcoef(t1, t2)[0, 1]
 sel = t1 &gt;= np.quantile(t1, 0.9)
 print(round(r, 4), round(t1[sel].mean(), 2), round(t2[sel].mean(), 2))
 print(round(t1.mean() + r * (t1[sel].mean() - t1.mean()), 2))</code></pre>
-<p>Theory: <span class="math inline">\(\rho = 15^2/(15^2 + 10^2) = 225/325 = 0.6923\)</span>. With this seed, <span class="math inline">\(r = 0.6946\)</span>; the selected group has mean <span class="math inline">\(t_1 = 131.51\)</span> but mean <span class="math inline">\(t_2 = 121.79\)</span>, although nothing was done to them, close to the prediction <span class="math inline">\(100.00 + 0.6946 \times 31.51 \approx 121.9\)</span>. (The two tests have equal variances here, so the standardised prediction can be written in raw units. In R, <code>set.seed(2026)</code> gives different draws and slightly different numbers.)</p>
+<p>Theory: <span class="esa-long-math"><span class="math inline">\(\rho = 15^2/(15^2 + 10^2) = 225/325 = 0.6923\)</span>.</span> With this seed, <span class="math inline">\(r = 0.6946\)</span>; the selected group has mean <span class="math inline">\(t_1 = 131.51\)</span> but mean <span class="math inline">\(t_2 = 121.79\)</span>, although nothing was done to them, close to the prediction <span class="esa-long-math"><span class="math inline">\(100.00 + 0.6946 \times 31.51 \approx 121.9\)</span>.</span> (The two tests have equal variances here, so the standardised prediction can be written in raw units. In R, <code>set.seed(2026)</code> gives different draws and slightly different numbers.)</p>
 </details>
 <p><strong>C.3</strong> (★). Compute <span class="math inline">\(r\)</span> for <span class="math inline">\(x = -5, -4, \dots, 5\)</span> and <span class="math inline">\(y = x^2\)</span>. Plot the data. What does this show about <span class="math inline">\(r\)</span>?</p>
 <details class="esa-solution">
 <summary>
 Solution
 </summary>
-<p><span class="math inline">\(r = 0\)</span> exactly: <span class="math inline">\(S_{xy} = \sum (x_i - 0)(x_i^2 - \bar y) = \sum x_i^3 - \bar y\sum x_i = 0\)</span> because the <span class="math inline">\(x_i\)</span> are symmetric about 0. Yet <span class="math inline">\(y\)</span> is an exact function of <span class="math inline">\(x\)</span>. Correlation measures only <strong>linear</strong> association; always plot the data.</p>
+<p><span class="math inline">\(r = 0\)</span> exactly: <span class="esa-long-math"><span class="math inline">\(S_{xy} = \sum (x_i - 0)(x_i^2 - \bar y) = \sum x_i^3 - \bar y\sum x_i = 0\)</span></span> because the <span class="math inline">\(x_i\)</span> are symmetric about 0. Yet <span class="math inline">\(y\)</span> is an exact function of <span class="math inline">\(x\)</span>. Correlation measures only <strong>linear</strong> association; always plot the data.</p>
 </details>
 <h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> References</h2>
 <ul>
@@ -528,7 +528,7 @@ Solution
 <li>Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 1 (history of regression); Chapter 2, Inferences in Regression and Correlation Analysis (normal correlation models).</li>
 <li>Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 2, Simple Linear Regression (regression and correlation).</li>
 <li>Weisberg, S. (2014). <em>Applied Linear Regression</em> (4th ed.). Wiley. — Chapter 2, Simple Linear Regression.</li>
-<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5859H</li>
+<li style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5859H</li>
 </ul>
 
 {% endraw %}
@@ -551,4 +551,8 @@ Solution
   .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
   .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
   .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  /* Long formulas inside a sentence: on phones they get their own line and scroll sideways; on wide screens nothing changes. */
+  @media (max-width:760px){.esa-course-lesson .esa-long-math{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;margin:.35rem 0;padding:.1rem 0}}
 </style>

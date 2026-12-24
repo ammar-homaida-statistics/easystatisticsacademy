@@ -182,6 +182,6 @@ class ArabicShape(unittest.TestCase):
     def test_chain(self):
         a="/ar"+SH;c=("normal-distribution-concept",)+LESSONS
         for p,q in zip(c,c[1:]):self.assertIn('href="%s%s/"'%(a,q),page(a+p+"/"));self.assertIn('href="%s%s/"'%(a,p),page(a+q+"/"))
-        self.assertIn('href="/descriptive/reporting/" hreflang="en" lang="en" dir="ltr"',page(a+"shape-in-reporting/"))
+        self.assertIn('href="/ar/descriptive/reporting/"',page(a+"shape-in-reporting/"))  # Batch #130 translated the Reporting unit
 
 if __name__=="__main__":unittest.main()

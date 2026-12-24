@@ -113,7 +113,7 @@ E\bigl[(y - g(x))^2\bigr] = E\bigl[(y - m(x))^2\bigr] + E\bigl[(m(x) - g(x))^2\b
 <summary>
 Derivation
 </summary>
-<p>Write <span class="math inline">\(y - g(x) = \bigl(y - m(x)\bigr) + \bigl(m(x) - g(x)\bigr)\)</span> and expand the square. The cross term is <span class="math display">\[
+<p>Write <span class="esa-long-math"><span class="math inline">\(y - g(x) = \bigl(y - m(x)\bigr) + \bigl(m(x) - g(x)\bigr)\)</span></span> and expand the square. The cross term is <span class="math display">\[
 2\,E\bigl[(y - m(x))(m(x) - g(x))\bigr] = 2\,E\Bigl[(m(x) - g(x))\,E\bigl(y - m(x) \mid x\bigr)\Bigr] = 0,
 \]</span> using the tower property and the fact that <span class="math inline">\(m(x) - g(x)\)</span> is a function of <span class="math inline">\(x\)</span>, together with <span class="math inline">\(E(y - m(x) \mid x) = 0\)</span>. The second term is non-negative and equals zero exactly when <span class="math inline">\(g(x) = m(x)\)</span> almost surely.</p>
 </details>
@@ -453,7 +453,7 @@ Solution
 Solution
 </summary>
 <ol type="i">
-<li>Linear (in <span class="math inline">\(\beta_0, \beta_1, \beta_2\)</span>). (ii) Linear. (iii) Not linear as written, but taking logs gives <span class="math inline">\(\log y = \log\beta_0 + \beta_1 x + \log\delta\)</span>, a linear model for <span class="math inline">\(\log y\)</span> with intercept <span class="math inline">\(\log\beta_0\)</span>. (iv) Not linear in <span class="math inline">\(\beta_1\)</span>, and no transformation of <span class="math inline">\(y\)</span> makes it linear because the error is additive. (v) Not linear in <span class="math inline">\(\beta_1\)</span>; with an additive error it is a nonlinear regression model.</li>
+<li>Linear (in <span class="math inline">\(\beta_0, \beta_1, \beta_2\)</span>). (ii) Linear. (iii) Not linear as written, but taking logs gives <span class="esa-long-math"><span class="math inline">\(\log y = \log\beta_0 + \beta_1 x + \log\delta\)</span>,</span> a linear model for <span class="math inline">\(\log y\)</span> with intercept <span class="math inline">\(\log\beta_0\)</span>. (iv) Not linear in <span class="math inline">\(\beta_1\)</span>, and no transformation of <span class="math inline">\(y\)</span> makes it linear because the error is additive. (v) Not linear in <span class="math inline">\(\beta_1\)</span>; with an additive error it is a nonlinear regression model.</li>
 </ol>
 </details>
 <p><strong>A.3</strong> (★★). A newspaper reports: “Analysis of 398 cars shows that every extra 1000 lb of weight costs about 7.7 mpg, so manufacturers can gain 7.7 mpg by removing 1000 lb.” Identify two problems with the conclusion.</p>
@@ -471,21 +471,21 @@ Solution
 <summary>
 Solution
 </summary>
-<p>Since <span class="math inline">\(\beta_0 + \beta_1 x_i\)</span> is a constant: <span class="math inline">\(E(y_i) = \beta_0 + \beta_1 x_i\)</span>, <span class="math inline">\(\operatorname{Var}(y_i) = \operatorname{Var}(\varepsilon_i) = \sigma^2\)</span>, and <span class="math inline">\(\operatorname{Cov}(y_i, y_j) = \operatorname{Cov}(\varepsilon_i, \varepsilon_j) = 0\)</span>. The <span class="math inline">\(y_i\)</span> are not identically distributed unless <span class="math inline">\(\beta_1 = 0\)</span> or all <span class="math inline">\(x_i\)</span> are equal, because their means differ.</p>
+<p>Since <span class="math inline">\(\beta_0 + \beta_1 x_i\)</span> is a constant: <span class="math inline">\(E(y_i) = \beta_0 + \beta_1 x_i\)</span>, <span class="math inline">\(\operatorname{Var}(y_i) = \operatorname{Var}(\varepsilon_i) = \sigma^2\)</span>, and <span class="esa-long-math"><span class="math inline">\(\operatorname{Cov}(y_i, y_j) = \operatorname{Cov}(\varepsilon_i, \varepsilon_j) = 0\)</span>.</span> The <span class="math inline">\(y_i\)</span> are not identically distributed unless <span class="math inline">\(\beta_1 = 0\)</span> or all <span class="math inline">\(x_i\)</span> are equal, because their means differ.</p>
 </details>
 <p><strong>B.2</strong> (★★). Let <span class="math inline">\(y = m(x) + \varepsilon\)</span> with <span class="math inline">\(m(x) = E(y \mid x)\)</span> and <span class="math inline">\(E(y^2) &lt; \infty\)</span>. Show that <span class="math inline">\(E(\varepsilon) = 0\)</span> and that <span class="math inline">\(\operatorname{Cov}(\varepsilon, g(x)) = 0\)</span> for every function <span class="math inline">\(g\)</span> with <span class="math inline">\(E[g(x)^2] &lt; \infty\)</span>. Conclude that <span class="math inline">\(\varepsilon\)</span> is uncorrelated with <span class="math inline">\(x\)</span> (when <span class="math inline">\(E(x^2) &lt; \infty\)</span>).</p>
 <details class="esa-solution">
 <summary>
 Solution
 </summary>
-<p><span class="math inline">\(E(\varepsilon \mid x) = E(y \mid x) - m(x) = 0\)</span>, so <span class="math inline">\(E(\varepsilon) = E[E(\varepsilon \mid x)] = 0\)</span>. Then <span class="math inline">\(\operatorname{Cov}(\varepsilon, g(x)) = E[\varepsilon\, g(x)] = E[g(x)\, E(\varepsilon \mid x)] = 0\)</span>. Taking <span class="math inline">\(g(x) = x\)</span> gives <span class="math inline">\(\operatorname{Cov}(\varepsilon, x) = 0\)</span>. Note the converse fails: zero correlation with <span class="math inline">\(x\)</span> does not imply <span class="math inline">\(E(\varepsilon \mid x) = 0\)</span>.</p>
+<p><span class="esa-long-math"><span class="math inline">\(E(\varepsilon \mid x) = E(y \mid x) - m(x) = 0\)</span>,</span> so <span class="math inline">\(E(\varepsilon) = E[E(\varepsilon \mid x)] = 0\)</span>. Then <span class="esa-long-math"><span class="math inline">\(\operatorname{Cov}(\varepsilon, g(x)) = E[\varepsilon\, g(x)] = E[g(x)\, E(\varepsilon \mid x)] = 0\)</span>.</span> Taking <span class="math inline">\(g(x) = x\)</span> gives <span class="math inline">\(\operatorname{Cov}(\varepsilon, x) = 0\)</span>. Note the converse fails: zero correlation with <span class="math inline">\(x\)</span> does not imply <span class="math inline">\(E(\varepsilon \mid x) = 0\)</span>.</p>
 </details>
 <p><strong>B.3</strong> (★★★). Prove Theorem 1.1.1 in detail, stating where <span class="math inline">\(E(y^2) &lt; \infty\)</span> and <span class="math inline">\(E[g(x)^2] &lt; \infty\)</span> are used.</p>
 <details class="esa-solution">
 <summary>
 Solution
 </summary>
-<p>The moment conditions guarantee that all expectations below are finite: <span class="math inline">\(E[(y - g(x))^2] \le 2E(y^2) + 2E[g(x)^2] &lt; \infty\)</span>, and <span class="math inline">\(E[m(x)^2] \le E(y^2)\)</span> by Jensen’s inequality for conditional expectations, so <span class="math inline">\(m(x) - g(x)\)</span> has finite second moment and, by Cauchy–Schwarz, the cross term is finite. Then expand <span class="math inline">\(E[(y - g(x))^2] = E[(y - m(x))^2] + 2E[(y - m(x))(m(x) - g(x))] + E[(m(x) - g(x))^2]\)</span>. For the cross term, condition on <span class="math inline">\(x\)</span>: <span class="math inline">\(E[(y - m(x))(m(x) - g(x)) \mid x] = (m(x) - g(x))\,E(y - m(x) \mid x) = 0\)</span>, so its expectation is zero. The last term is <span class="math inline">\(\ge 0\)</span>, with equality iff <span class="math inline">\(m(x) = g(x)\)</span> almost surely.</p>
+<p>The moment conditions guarantee that all expectations below are finite: <span class="esa-long-math"><span class="math inline">\(E[(y - g(x))^2] \le 2E(y^2) + 2E[g(x)^2] &lt; \infty\)</span>,</span> and <span class="math inline">\(E[m(x)^2] \le E(y^2)\)</span> by Jensen’s inequality for conditional expectations, so <span class="math inline">\(m(x) - g(x)\)</span> has finite second moment and, by Cauchy–Schwarz, the cross term is finite. Then expand <span class="esa-long-math"><span class="math inline">\(E[(y - g(x))^2] = E[(y - m(x))^2] + 2E[(y - m(x))(m(x) - g(x))] + E[(m(x) - g(x))^2]\)</span>.</span> For the cross term, condition on <span class="math inline">\(x\)</span>: <span class="esa-long-math"><span class="math inline">\(E[(y - m(x))(m(x) - g(x)) \mid x] = (m(x) - g(x))\,E(y - m(x) \mid x) = 0\)</span>,</span> so its expectation is zero. The last term is <span class="math inline">\(\ge 0\)</span>, with equality iff <span class="math inline">\(m(x) = g(x)\)</span> almost surely.</p>
 </details>
 <h3 data-number="8.3" id="c.-computational"><span class="header-section-number">8.3</span> C. Computational</h3>
 <p><strong>C.1</strong> (★). For the Auto MPG data, compute the number of cars and the mean mpg for each number of cylinders. Interpret the result as an estimate of <span class="math inline">\(E(\text{mpg} \mid \text{cylinders})\)</span>. Which estimates are unreliable, and why?</p>
@@ -546,8 +546,8 @@ print(pd.DataFrame({&quot;y&quot;: y, &quot;band&quot;: bands}).groupby(&quot;ba
 <li>Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 1, Linear Regression with One Predictor Variable (functional vs statistical relations; the model and its uses).</li>
 <li>Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 1, Introduction; Chapter 2, Simple Linear Regression.</li>
 <li>Weisberg, S. (2014). <em>Applied Linear Regression</em> (4th ed.). Wiley. — Chapter 1, Scatterplots and Regression (mean functions and variance functions).</li>
-<li>Documentation of the <code>Auto</code> data in the R package ISLR2 (James, Witten, Hastie &amp; Tibshirani), https://search.r-project.org/CRAN/refmans/ISLR2/html/Auto.html — variable units and origin coding.</li>
-<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5859H</li>
+<li style="overflow-wrap:anywhere">Documentation of the <code>Auto</code> data in the R package ISLR2 (James, Witten, Hastie &amp; Tibshirani), https://search.r-project.org/CRAN/refmans/ISLR2/html/Auto.html — variable units and origin coding.</li>
+<li style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5859H</li>
 </ul>
 
 {% endraw %}
@@ -570,4 +570,8 @@ print(pd.DataFrame({&quot;y&quot;: y, &quot;band&quot;: bands}).groupby(&quot;ba
   .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
   .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
   .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  /* Long formulas inside a sentence: on phones they get their own line and scroll sideways; on wide screens nothing changes. */
+  @media (max-width:760px){.esa-course-lesson .esa-long-math{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;margin:.35rem 0;padding:.1rem 0}}
 </style>

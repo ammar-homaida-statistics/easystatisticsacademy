@@ -114,7 +114,7 @@ learning_resource: true
 <summary>
 Derivation
 </summary>
-<p><span class="math inline">\(\hat y_0 = \bar y + \hat\beta_1(x_0 - \bar x)\)</span>, so <span class="math inline">\(E(\hat y_0) = \beta_0 + \beta_1\bar x + \beta_1(x_0 - \bar x) = \mu_0\)</span>. Because <span class="math inline">\(\operatorname{Cov}(\bar y, \hat\beta_1) = 0\)</span> (Lesson 1.4), <span class="math inline">\(\operatorname{Var}(\hat y_0) = \sigma^2/n + (x_0 - \bar x)^2\sigma^2/S_{xx} = \sigma^2 h_0\)</span>. Under A4, <span class="math inline">\(\hat y_0\)</span> is normal and is a function of <span class="math inline">\((\hat\beta_0, \hat\beta_1)\)</span>, hence independent of <span class="math inline">\(\mathrm{SSE}\)</span> (<a href="/courses/regression/module-1/inference/">Theorem 1.7.1, Lesson 1.7</a>). The pivot is therefore a standard normal over an independent <span class="math inline">\(\sqrt{\chi^2_{n-2}/(n-2)}\)</span>: <span class="math inline">\(t_{n-2}\)</span>.</p>
+<p><span class="math inline">\(\hat y_0 = \bar y + \hat\beta_1(x_0 - \bar x)\)</span>, so <span class="esa-long-math"><span class="math inline">\(E(\hat y_0) = \beta_0 + \beta_1\bar x + \beta_1(x_0 - \bar x) = \mu_0\)</span>.</span> Because <span class="math inline">\(\operatorname{Cov}(\bar y, \hat\beta_1) = 0\)</span> (Lesson 1.4), <span class="esa-long-math"><span class="math inline">\(\operatorname{Var}(\hat y_0) = \sigma^2/n + (x_0 - \bar x)^2\sigma^2/S_{xx} = \sigma^2 h_0\)</span>.</span> Under A4, <span class="math inline">\(\hat y_0\)</span> is normal and is a function of <span class="math inline">\((\hat\beta_0, \hat\beta_1)\)</span>, hence independent of <span class="math inline">\(\mathrm{SSE}\)</span> (<a href="/courses/regression/module-1/inference/">Theorem 1.7.1, Lesson 1.7</a>). The pivot is therefore a standard normal over an independent <span class="math inline">\(\sqrt{\chi^2_{n-2}/(n-2)}\)</span>: <span class="math inline">\(t_{n-2}\)</span>.</p>
 </details>
 <h3 data-number="4.2" id="predicting-a-new-observation"><span class="header-section-number">4.2</span> Predicting a new observation</h3>
 <div class="concept-box esa-callout-important">
@@ -468,7 +468,7 @@ Solution
 <summary>
 Solution
 </summary>
-<p>Both widths are <span class="math inline">\(2t_{n-2;1-\alpha/2}\hat\sigma\)</span> times <span class="math inline">\(\sqrt{1+h_0}\)</span> and <span class="math inline">\(\sqrt{h_0}\)</span> respectively; the ratio is <span class="math inline">\(\sqrt{(1+h_0)/h_0}\)</span>. For <span class="math inline">\(h_0 = 1/398 + (3 - 2.970425)^2/284.705 = 0.002515\)</span>: ratio <span class="math inline">\(= \sqrt{1.002515/0.002515} = 19.96\)</span>. The PI at 3000 lb (width 17.10) is about 20 times wider than the CI (width 0.86).</p>
+<p>Both widths are <span class="math inline">\(2t_{n-2;1-\alpha/2}\hat\sigma\)</span> times <span class="math inline">\(\sqrt{1+h_0}\)</span> and <span class="math inline">\(\sqrt{h_0}\)</span> respectively; the ratio is <span class="math inline">\(\sqrt{(1+h_0)/h_0}\)</span>. For <span class="esa-long-math"><span class="math inline">\(h_0 = 1/398 + (3 - 2.970425)^2/284.705 = 0.002515\)</span>:</span> ratio <span class="esa-long-math"><span class="math inline">\(= \sqrt{1.002515/0.002515} = 19.96\)</span>.</span> The PI at 3000 lb (width 17.10) is about 20 times wider than the CI (width 0.86).</p>
 </details>
 <p><strong>B.3</strong> (★★). For <span class="math inline">\(n = 25\)</span> and <span class="math inline">\(n = 398\)</span>, compare the Working–Hotelling multiplier <span class="math inline">\(\sqrt{2F_{2,n-2;0.95}}\)</span> with the pointwise multiplier <span class="math inline">\(t_{n-2;0.975}\)</span>. By what percentage is the simultaneous band wider?</p>
 <details class="esa-solution">
@@ -527,7 +527,7 @@ Solution
 <li>Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 2 (interval estimation of the mean response; prediction of a new observation; confidence band for the regression line).</li>
 <li>Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 2, Simple Linear Regression (interval estimation of the mean response; prediction of new observations).</li>
 <li>Working, H., &amp; Hotelling, H. (1929). Applications of the theory of error to the interpretation of trends. <em>Journal of the American Statistical Association</em>, 24(165A), 73–85.</li>
-<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5859H</li>
+<li style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5859H</li>
 </ul>
 
 {% endraw %}
@@ -550,4 +550,8 @@ Solution
   .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
   .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
   .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  /* Long formulas inside a sentence: on phones they get their own line and scroll sideways; on wide screens nothing changes. */
+  @media (max-width:760px){.esa-course-lesson .esa-long-math{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;margin:.35rem 0;padding:.1rem 0}}
 </style>

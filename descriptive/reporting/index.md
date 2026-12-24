@@ -4,6 +4,8 @@ title: Block 7 — Reporting & Practical Integration
 description: Learn how to transform descriptive statistics into clear, responsible, and professional communication.
 permalink: /descriptive/reporting/
 sidebar: false
+learning_resource: true
+translation_pair: reporting-hub
 ---
 
 <!-- SAVE LAST VISITED BLOCK -->
@@ -42,6 +44,7 @@ sidebar: false
       </div>
 
       <h1>Block 7 — Reporting &amp; Practical Integration</h1>
+      <p><a href="/ar/descriptive/reporting/" lang="ar" dir="rtl" hreflang="ar">افتح هذه الوحدة بالعربية</a></p>
 
       <p class="lead">
         Statistics are only useful if they can be communicated correctly.

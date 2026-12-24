@@ -98,7 +98,7 @@ translation_pair: shape-hub
 <div class="callout-copy"><h2>مخرجات الوحدة 6</h2><ul class="bullets"><li>تمييز الالتواء والتماثل والذيول ووصفها</li><li>فهم كيف يغيّر الشكل تفسير المركز والتشتت</li><li>استعمال الدرجات المعيارية لمقارنة مشاهدات من مقاييس مختلفة</li><li>إدراك حدود التوحيد المعياري</li><li>تفسير الأنماط الطبيعية بمسؤولية</li><li>الاستعداد لوحدة العرض والتكامل العملي (الوحدة 7)</li></ul></div>
 <div class="callout-side">
 <div class="mini"><div class="mini-title">الوحدة السابقة</div><div class="mini-body"><a href="/ar/descriptive/spread/"><strong>الوحدة 5 — مقاييس التشتت</strong></a></div></div>
-<div class="mini"><div class="mini-title">الوحدة التالية</div><div class="mini-body">تابع إلى <a href="/descriptive/reporting/" hreflang="en" lang="en" dir="ltr"><strong>Block 7: Reporting (English)</strong></a></div></div>
+<div class="mini"><div class="mini-title">الوحدة التالية</div><div class="mini-body">تابع إلى <a href="/ar/descriptive/reporting/"><strong>الوحدة 7 — إعداد التقارير</strong></a></div></div>
 <div class="mini"><div class="mini-title">مبدأ أساسي</div><div class="mini-body">كثيرًا ما يحدد شكل التوزيع هل الملخصات الشائعة ذات معنى أم مضللة.</div></div>
 </div>
 </div></section>
