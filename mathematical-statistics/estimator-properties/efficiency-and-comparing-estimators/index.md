@@ -4,6 +4,8 @@ title: "4. Efficiency and Comparing Estimators"
 description: "Compare estimators using variance and MSE and introduce the idea of efficiency."
 permalink: /mathematical-statistics/estimator-properties/efficiency-and-comparing-estimators/
 sidebar: false
+learning_resource: true
+translation_pair: efficiency-and-comparing-estimators
 ---
 
 <!-- ✅ Update continue-reading keys -->
@@ -46,6 +48,7 @@ sidebar: false
       </div>
 
       <h1>4. Efficiency and Comparing Estimators</h1>
+      <p><a href="/ar/mathematical-statistics/estimator-properties/efficiency-and-comparing-estimators/" lang="ar" dir="rtl">اقرأ بالعربية: الكفاءة ومقارنة المقدِّرات</a></p>
 
       <p class="lead">
         When multiple estimators exist for the same parameter,

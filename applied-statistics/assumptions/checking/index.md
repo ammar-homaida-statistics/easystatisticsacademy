@@ -13,11 +13,15 @@ sidebar: false
   const KEY =
     "esa_continue_applied_statistics_assumptions_lesson_v0";
 
-  localStorage.setItem(KEY, JSON.stringify({
-    url: "/applied-statistics/assumptions/checking/",
-    label: "Checking Assumptions",
-    ts: Date.now()
-  }));
+  try {
+    localStorage.setItem(KEY, JSON.stringify({
+      url: "/applied-statistics/assumptions/checking/",
+      label: "Checking Assumptions",
+      ts: Date.now()
+    }));
+  } catch (_) {
+    // Saving progress is optional; the lesson works without storage.
+  }
 
 })();
 </script>
@@ -117,12 +121,12 @@ sidebar: false
     <div class="example-box">
 
       <p>
-        Collect Data → Explore Data → Check Assumptions → Run Analysis → Interpret Results
+        Plan Study → Collect Data → Explore Data → Fit Model → Check Residuals → Interpret Results
       </p>
     </div>
 
     <p>
-      Assumption checking acts as an important quality-control step.
+      Assumptions are therefore considered at three points. Independence and sampling are decided when the study is planned. The raw data show errors and unusual values. Many other conditions concern the errors of the model, and these can only be checked with residuals, after the model has been fitted.
     </p>
 
     <h2>Graphical Diagnostics</h2>
@@ -174,11 +178,11 @@ sidebar: false
     </ul>
 
     <p>
-      Analysts look for substantial departures from the bell-shaped pattern expected under normality.
+      Use the residuals, or the data within each group. The outcome as a whole can look far from normal only because the groups have different means.
     </p>
 
     <p>
-      Small departures are often acceptable.
+      A Q-Q plot is usually more informative than a histogram, especially in small samples. Small departures are often acceptable.
     </p>
 
     <h2>Checking Linearity</h2>
@@ -218,7 +222,7 @@ sidebar: false
 
       <li>No funnel-shaped patterns</li>
 
-      <li>No systematic increase in variability</li>
+      <li>No systematic change in variability</li>
 
     </ul>
 
@@ -229,7 +233,7 @@ sidebar: false
     <h2>Checking Independence</h2>
 
     <p>
-      Independence is often evaluated through study design rather than graphs alone.
+      Independence is evaluated mainly through the study design. If the data have an order in time or space, a plot of the residuals in this order can reveal dependence.
     </p>
 
     <p>
@@ -317,11 +321,11 @@ sidebar: false
     </p>
 
     <p>
-      Large samples may detect trivial departures, while small samples may fail to detect meaningful problems.
+      Large samples may detect trivial departures, while small samples may fail to detect meaningful problems. A non-significant result does not show that the assumption holds.
     </p>
 
     <p>
-      Graphical diagnostics often provide a more practical perspective.
+      It is also risky to let a preliminary test choose the main test. The final p-value then ignores this first step. It is better to choose a method in advance that does not need the doubtful assumption, such as the Welch t-test.
     </p>
 
     <div class="concept-box">
@@ -500,7 +504,7 @@ sidebar: false
 
         <li>Linearity is often evaluated with scatterplots</li>
 
-        <li>Equal variance is frequently assessed using residual plots</li>
+        <li>Residuals can be checked only after the model has been fitted</li>
 
         <li>Independence often requires understanding study design</li>
 

@@ -4,6 +4,8 @@ title: Estimator Properties
 description: Bias, variance, mean squared error, consistency, and comparing estimators.
 permalink: /mathematical-statistics/estimator-properties/
 sidebar: false
+learning_resource: true
+translation_pair: estimator-properties-hub
 ---
 
 <section class="hero hero-lesson">
@@ -17,6 +19,7 @@ sidebar: false
       </div>
 
       <h1>Block 4 — Estimator Properties</h1>
+      <p><a href="/ar/mathematical-statistics/estimator-properties/" lang="ar" dir="rtl">اقرأ بالعربية: الوحدة 4 — خصائص المقدِّرات</a></p>
       <p class="lead">
         Learn the standard criteria for “good estimation” and how estimator quality is assessed formally.
       </p>

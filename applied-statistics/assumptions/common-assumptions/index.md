@@ -13,11 +13,15 @@ sidebar: false
   const KEY =
     "esa_continue_applied_statistics_assumptions_lesson_v0";
 
-  localStorage.setItem(KEY, JSON.stringify({
-    url: "/applied-statistics/assumptions/common-assumptions/",
-    label: "Common Assumptions",
-    ts: Date.now()
-  }));
+  try {
+    localStorage.setItem(KEY, JSON.stringify({
+      url: "/applied-statistics/assumptions/common-assumptions/",
+      label: "Common Assumptions",
+      ts: Date.now()
+    }));
+  } catch (_) {
+    // Saving progress is optional; the lesson works without storage.
+  }
 
 })();
 </script>
@@ -100,11 +104,11 @@ sidebar: false
     <h2>Independence</h2>
 
     <p>
-      Independence means that observations do not systematically influence one another.
+      Independence means that knowing the error of one observation tells you nothing about the error of another.
     </p>
 
     <p>
-      Many statistical methods assume that each observation contributes unique information.
+      If observations are positively related, each new one adds less information than an independent one would. The usual formulas count it in full.
     </p>
 
     <p>
@@ -132,7 +136,7 @@ sidebar: false
       <strong>Key insight:</strong>
 
       <p>
-        Many statistical procedures depend more heavily on independence than on almost any other assumption.
+        Dependence is among the most damaging violations, because a larger sample does not repair it.
       </p>
 
     </div>
@@ -140,7 +144,7 @@ sidebar: false
     <h2>Normality</h2>
 
     <p>
-      Normality refers to the assumption that certain variables, residuals, or errors follow an approximately normal distribution.
+      Normality refers to the errors of the model. For a t-test or ANOVA, this means the data within each group, not all groups together. Residuals are used to check it.
     </p>
 
     <p>
@@ -162,7 +166,7 @@ sidebar: false
     </ul>
 
     <p>
-      In many situations, moderate departures from normality are acceptable.
+      For inference about means and coefficients, moderate departures are acceptable if the sample is not small. A prediction interval for one new case needs the normal shape in every sample size.
     </p>
 
     <h2>Equal Variance</h2>
@@ -184,13 +188,13 @@ sidebar: false
     </ul>
 
     <p>
-      Unequal variability can affect the performance of some statistical procedures.
+      Unequal variances mainly distort standard errors. For two groups, the problem is largest when the group sizes differ as well. The Welch t-test avoids it.
     </p>
 
     <h2>Linearity</h2>
 
     <p>
-      Many regression methods assume that relationships can be reasonably described by straight-line patterns.
+      Linear regression assumes that the model describes the mean of the outcome correctly. In the simplest model this is a straight line.
     </p>
 
     <p>
@@ -209,7 +213,7 @@ sidebar: false
     </div>
 
     <p>
-      This would be consistent with a linear relationship.
+      This would be consistent with a straight line. A curve can also be fitted by linear regression, for example with a squared term. “Linear” refers to the coefficients.
     </p>
 
     <h2>Random Sampling</h2>
@@ -223,7 +227,7 @@ sidebar: false
     </p>
 
     <p>
-      Without representative sampling, statistical conclusions may not generalize appropriately.
+      If some people are more likely to be in the sample than others, and this is related to the outcome, the estimate itself is biased. A larger sample selected in the same way has the same bias.
     </p>
 
     <h2>Measurement Reliability</h2>
@@ -233,7 +237,7 @@ sidebar: false
     </p>
 
     <p>
-      Excessive measurement error can weaken relationships and reduce the reliability of findings.
+      Random measurement error in a single predictor pulls its slope toward zero. In models with several predictors, the bias can go in either direction.
     </p>
 
     <p>
@@ -257,32 +261,32 @@ sidebar: false
 
           <tr>
             <td>Independence</td>
-            <td>Observations should not influence one another</td>
+            <td>The errors of different observations are unrelated</td>
           </tr>
 
           <tr>
             <td>Normality</td>
-            <td>Distributions or errors follow a bell-shaped pattern</td>
+            <td>The errors follow a bell-shaped pattern</td>
           </tr>
 
           <tr>
             <td>Equal Variance</td>
-            <td>Variability remains relatively constant</td>
+            <td>The errors have the same variance in all groups or at all predictor values</td>
           </tr>
 
           <tr>
             <td>Linearity</td>
-            <td>Relationships are approximately straight-line</td>
+            <td>The model has the right form for the mean</td>
           </tr>
 
           <tr>
             <td>Random Sampling</td>
-            <td>Samples reasonably represent populations</td>
+            <td>Every member of the population has a known chance of selection</td>
           </tr>
 
           <tr>
             <td>Reliable Measurement</td>
-            <td>Variables are measured consistently</td>
+            <td>Measurement error is small compared with the differences studied</td>
           </tr>
 
         </tbody>
@@ -305,9 +309,9 @@ sidebar: false
 
       <li>Chi-square tests do not require normality</li>
 
-      <li>Regression requires linearity but not necessarily normally distributed predictors</li>
+      <li>Regression makes no assumption about the distribution of the predictors</li>
 
-      <li>Some nonparametric methods require fewer distributional assumptions</li>
+      <li>Rank tests do not need normal data, but they still need independent observations</li>
 
     </ul>
 
@@ -459,13 +463,13 @@ sidebar: false
 
         <li>Independence is one of the most important assumptions</li>
 
-        <li>Normality concerns the distribution of variables or errors</li>
+        <li>Normality concerns the errors, not the predictors or the outcome as a whole</li>
 
         <li>Equal variance refers to consistent variability across groups or conditions</li>
 
-        <li>Linearity concerns the form of relationships between variables</li>
+        <li>Linearity concerns the form of the mean, and curves can be part of a linear model</li>
 
-        <li>Representative sampling supports generalization</li>
+        <li>A selective sample can bias the estimate, whatever its size</li>
 
         <li>Reliable measurement improves data quality</li>
 

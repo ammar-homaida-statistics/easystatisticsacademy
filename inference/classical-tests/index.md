@@ -847,6 +847,62 @@ sidebar: false
 
 </section>
 
+
+
+<!-- SELF-CHECK -->
+<section class="section" id="self-check" aria-labelledby="esa-tests-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-tests-check" data-self-check>
+    <h2 id="esa-tests-check-heading">Check Your Understanding: Classical Tests</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="a" data-lesson="/inference/classical-tests/paired-t-test/" data-title="Paired t-Test">
+      <legend>1. The blood pressure of 20 patients is measured before and after a treatment. Which test compares the two means?</legend>
+      <label><input type="radio" name="esa-tests-check-1" value="a" data-why="Each patient gives two related values, and the test uses the 20 differences."> <span>Paired t-test</span></label>
+      <label><input type="radio" name="esa-tests-check-1" value="b" data-why="It assumes two independent groups, but these are the same patients."> <span>Two-sample t-test</span></label>
+      <label><input type="radio" name="esa-tests-check-1" value="c" data-why="It is for categorical variables, and blood pressure is numerical."> <span>Chi-square test of independence</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/inference/classical-tests/two-sample-t-test-independent/" data-title="Two-Sample t-Test">
+      <legend>2. Two independent groups have 12 and 40 people. The smaller group has a much larger standard deviation. Which test is the better choice for the means?</legend>
+      <label><input type="radio" name="esa-tests-check-2" value="a" data-why="It assumes equal variances. Here it would reject a true null hypothesis too often."> <span>Pooled t-test</span></label>
+      <label><input type="radio" name="esa-tests-check-2" value="b" data-why="It does not need equal variances or equal group sizes."> <span>Welch t-test</span></label>
+      <label><input type="radio" name="esa-tests-check-2" value="c" data-why="The two groups contain different people, so there are no pairs."> <span>Paired t-test</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/inference/classical-tests/fisher-exact-vs-chi-square/" data-title="Fisher's Exact Test vs Pearson Chi-Square">
+      <legend>3. A 2 × 2 table from a small study has an expected count of 1.5 in one cell. Which test of association is more reliable?</legend>
+      <label><input type="radio" name="esa-tests-check-3" value="a" data-why="Its p-value uses a large-sample approximation, which can be poor when expected counts are small."> <span>Pearson chi-square test</span></label>
+      <label><input type="radio" name="esa-tests-check-3" value="b" data-why="It compares means of a numerical outcome."> <span>Two-sample t-test</span></label>
+      <label><input type="radio" name="esa-tests-check-3" value="c" data-why="It calculates the p-value exactly from the table margins and needs no large counts."> <span>Fisher's exact test</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/inference/classical-tests/chi-square-independence-test/" data-title="Chi-Square Test of Independence">
+      <legend>4. How many degrees of freedom does the chi-square test of independence have for a table with 3 rows and 4 columns?</legend>
+      <label><input type="radio" name="esa-tests-check-4" value="a" data-why="This is the number of cells."> <span>12</span></label>
+      <label><input type="radio" name="esa-tests-check-4" value="b" data-why="The degrees of freedom are (3 − 1) × (4 − 1) = 6."> <span>6</span></label>
+      <label><input type="radio" name="esa-tests-check-4" value="c" data-why="The number of cells minus 1 would be right if no margins were estimated from the data."> <span>11</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/inference/classical-tests/one-way-anova-f-test/" data-title="One-Way ANOVA F-Test">
+      <legend>5. A one-way ANOVA of four groups gives p = 0.01. What does this result support?</legend>
+      <label><input type="radio" name="esa-tests-check-5" value="a" data-why="The F-test looks at all means together and does not say which ones differ."> <span>At least one of the four means differs from another one.</span></label>
+      <label><input type="radio" name="esa-tests-check-5" value="b" data-why="The result can come from a single group that differs from the others."> <span>All four means are different.</span></label>
+      <label><input type="radio" name="esa-tests-check-5" value="c" data-why="The F-test does not order the groups. Pairwise comparisons need their own procedure."> <span>The group with the largest sample mean has the largest true mean.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/inference/classical-tests/mcnemar-test/" data-title="McNemar Test for Paired Proportions">
+      <legend>6. The same 100 students take a pass/fail test before and after a course. Which test compares the two pass rates?</legend>
+      <label><input type="radio" name="esa-tests-check-6" value="a" data-why="It assumes two independent groups, but each student appears in both proportions."> <span>Two-proportion z-test</span></label>
+      <label><input type="radio" name="esa-tests-check-6" value="b" data-why="It compares one set of counts with fixed expected proportions."> <span>Chi-square goodness-of-fit test</span></label>
+      <label><input type="radio" name="esa-tests-check-6" value="c" data-why="It uses the students whose result changed, which takes the pairing into account."> <span>McNemar test</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: first option; 2: second option; 3: third option; 4: second option; 5: first option; 6: third option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- NAVIGATION -->
 
 <section class="section section-slim">

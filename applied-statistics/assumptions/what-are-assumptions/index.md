@@ -13,11 +13,15 @@ sidebar: false
   const KEY =
     "esa_continue_applied_statistics_assumptions_lesson_v0";
 
-  localStorage.setItem(KEY, JSON.stringify({
-    url: "/applied-statistics/assumptions/what-are-assumptions/",
-    label: "What Are Assumptions?",
-    ts: Date.now()
-  }));
+  try {
+    localStorage.setItem(KEY, JSON.stringify({
+      url: "/applied-statistics/assumptions/what-are-assumptions/",
+      label: "What Are Assumptions?",
+      ts: Date.now()
+    }));
+  } catch (_) {
+    // Saving progress is optional; the lesson works without storage.
+  }
 
 })();
 </script>
@@ -80,7 +84,7 @@ sidebar: false
     </p>
 
     <p>
-      Statistical procedures are built using mathematical models, and those models depend on certain characteristics of the data.
+      Statistical procedures are built on mathematical models, and those models describe how the data were generated.
     </p>
 
     <p>
@@ -186,7 +190,7 @@ sidebar: false
 
       <li>Independent observations</li>
 
-      <li>Normally distributed errors</li>
+      <li>Normally distributed errors (not normal predictors, and not a normal outcome in the whole data set)</li>
 
       <li>Equal variability across groups</li>
 
@@ -220,23 +224,28 @@ sidebar: false
         <tbody>
 
           <tr>
-            <td>t-Test</td>
-            <td>Normality, equal variances, independence</td>
+            <td>Two-sample t-test (pooled)</td>
+            <td>Independent observations, normal data in each group, equal variances</td>
           </tr>
 
           <tr>
-            <td>ANOVA</td>
-            <td>Normality, equal variances, independence</td>
+            <td>Welch t-test</td>
+            <td>Independent observations, normal data in each group; the variances may differ</td>
           </tr>
 
           <tr>
-            <td>Regression</td>
-            <td>Linearity, independence, constant variance</td>
+            <td>One-way ANOVA</td>
+            <td>Independent observations, normal data in each group, equal variances</td>
           </tr>
 
           <tr>
-            <td>Chi-Square Test</td>
-            <td>Independent observations, sufficient counts</td>
+            <td>Linear regression</td>
+            <td>Correct form of the mean, independent errors, constant error variance; normal errors for exact small-sample tests and intervals</td>
+          </tr>
+
+          <tr>
+            <td>Chi-square test of independence</td>
+            <td>Independent observations, sufficiently large expected counts</td>
           </tr>
 
         </tbody>
@@ -244,6 +253,15 @@ sidebar: false
       </table>
 
     </div>
+
+    <p>
+      The normality conditions matter most in small samples. In large samples, inference about means is usually reliable without them, if the variance is finite and no few observations dominate.
+    </p>
+
+    <p>
+      Equal variances are not a condition of every t-test. The Welch version does not need them and is a good default for two independent groups. See
+      <a href="/inference/classical-tests/two-sample-t-test-independent/">Two-Sample t-Test</a>.
+    </p>
 
     <p>
       Understanding assumptions helps analysts select appropriate methods.

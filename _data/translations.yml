@@ -1028,3 +1028,21 @@
 - id: welch-pooled-monte-carlo
   en: /inference/classical-tests/welch-pooled-monte-carlo/
   ar: /ar/inference/classical-tests/welch-pooled-monte-carlo/
+- id: estimator-properties-hub
+  en: /mathematical-statistics/estimator-properties/
+  ar: /ar/mathematical-statistics/estimator-properties/
+- id: bias-variance-and-mse
+  en: /mathematical-statistics/estimator-properties/bias-variance-and-mse/
+  ar: /ar/mathematical-statistics/estimator-properties/bias-variance-and-mse/
+- id: unbiasedness-and-bias-correction
+  en: /mathematical-statistics/estimator-properties/unbiasedness-and-bias-correction/
+  ar: /ar/mathematical-statistics/estimator-properties/unbiasedness-and-bias-correction/
+- id: consistency-basic-idea
+  en: /mathematical-statistics/estimator-properties/consistency-basic-idea/
+  ar: /ar/mathematical-statistics/estimator-properties/consistency-basic-idea/
+- id: efficiency-and-comparing-estimators
+  en: /mathematical-statistics/estimator-properties/efficiency-and-comparing-estimators/
+  ar: /ar/mathematical-statistics/estimator-properties/efficiency-and-comparing-estimators/
+- id: sufficiency-preview
+  en: /mathematical-statistics/estimator-properties/sufficiency-preview/
+  ar: /ar/mathematical-statistics/estimator-properties/sufficiency-preview/

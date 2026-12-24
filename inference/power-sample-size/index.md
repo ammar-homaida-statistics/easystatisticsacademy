@@ -572,6 +572,62 @@ translation_pair: power-sample-size-hub
 
 </section>
 
+
+
+<!-- SELF-CHECK -->
+<section class="section" id="self-check" aria-labelledby="esa-power-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-power-check" data-self-check>
+    <h2 id="esa-power-check-heading">Check Your Understanding: Power and Sample Size</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="a" data-lesson="/inference/power-sample-size/power-curve-and-tradeoffs/" data-title="Power Curves and Trade-offs">
+      <legend>1. All else stays the same. Which change increases the power of a test?</legend>
+      <label><input type="radio" name="esa-power-check-1" value="a" data-why="A larger sample makes the standard error smaller, so the same effect is easier to detect."> <span>A larger sample</span></label>
+      <label><input type="radio" name="esa-power-check-1" value="b" data-why="A smaller α makes rejection harder and lowers the power."> <span>A smaller α</span></label>
+      <label><input type="radio" name="esa-power-check-1" value="c" data-why="More variability makes the standard error larger and lowers the power."> <span>A larger standard deviation of the data</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/inference/power-sample-size/what-is-statistical-power/" data-title="What Is Statistical Power?">
+      <legend>2. A planned study has power 0.90 for a difference of 5 points. What does this mean?</legend>
+      <label><input type="radio" name="esa-power-check-2" value="a" data-why="Power is calculated for an assumed effect. It is not the probability of an effect after the study."> <span>If the study is significant, the difference is 5 points with probability 0.90.</span></label>
+      <label><input type="radio" name="esa-power-check-2" value="b" data-why="Power is the probability of rejection for a stated true effect."> <span>If the true difference is 5 points, the test rejects the null hypothesis in about 90% of such studies.</span></label>
+      <label><input type="radio" name="esa-power-check-2" value="c" data-why="Power says nothing about the probability of a hypothesis."> <span>The null hypothesis is false with probability 0.90.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/inference/power-sample-size/sample-size-for-mean/" data-title="Sample Size for a Mean">
+      <legend>3. A two-sided z-test for one mean uses α = 0.05, power 0.80 and σ = 10, and should detect a difference of 5. The formula is n = ((1.96 + 0.84) × 10 / 5)². Which sample size is needed?</legend>
+      <label><input type="radio" name="esa-power-check-3" value="a" data-why="This is the value before squaring, 5.6, rounded up."> <span>6</span></label>
+      <label><input type="radio" name="esa-power-check-3" value="b" data-why="The formula gives 31.36. Rounding down would leave the power slightly below 0.80."> <span>31</span></label>
+      <label><input type="radio" name="esa-power-check-3" value="c" data-why="The formula gives 31.36, and a required sample size is always rounded up."> <span>32</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/inference/power-sample-size/sample-size-for-proportion/" data-title="Sample Size for a Proportion">
+      <legend>4. A survey should estimate a proportion with a 95% margin of error of 3 percentage points. Nothing is known about the proportion. Which calculation is the safe choice?</legend>
+      <label><input type="radio" name="esa-power-check-4" value="a" data-why="The product p(1 − p) is largest at p = 0.5, where it equals 0.25. This sample is large enough for every proportion."> <span>1.96² × 0.25 / 0.03² = 1067.1, so n = 1,068</span></label>
+      <label><input type="radio" name="esa-power-check-4" value="b" data-why="This assumes a proportion of 0.1. If the true proportion is nearer to 0.5, the margin becomes too wide."> <span>1.96² × 0.09 / 0.03² = 384.2, so n = 385</span></label>
+      <label><input type="radio" name="esa-power-check-4" value="c" data-why="The formula needs the squares of 1.96 and 0.03."> <span>1.96 × 0.25 / 0.03 = 16.3, so n = 17</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/inference/power-sample-size/underpowered-studies/" data-title="Underpowered Studies">
+      <legend>5. Many small studies with low power examine the same small effect. What is typical of those that reach significance?</legend>
+      <label><input type="radio" name="esa-power-check-5" value="a" data-why="In a small study, only an estimate that is much larger than the true effect can reach significance."> <span>Their estimates are close to the true effect.</span></label>
+      <label><input type="radio" name="esa-power-check-5" value="b" data-why="Significance selects the largest estimates, so the average significant estimate exaggerates the effect."> <span>Their estimates are too large on average.</span></label>
+      <label><input type="radio" name="esa-power-check-5" value="c" data-why="The selection works in the other direction, because small estimates are not significant."> <span>Their estimates are too small on average.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/inference/power-sample-size/precision-vs-detectability/" data-title="Precision vs Detectability">
+      <legend>6. Two studies use the same design and have data with the same standard deviation. The second has four times as many observations. How do their standard errors compare?</legend>
+      <label><input type="radio" name="esa-power-check-6" value="a" data-why="The standard error depends on the sample size."> <span>They are equal.</span></label>
+      <label><input type="radio" name="esa-power-check-6" value="b" data-why="The standard error falls with the square root of n, not with n."> <span>The second is one quarter of the first.</span></label>
+      <label><input type="radio" name="esa-power-check-6" value="c" data-why="The standard error is proportional to 1/√n, and √4 = 2."> <span>The second is half of the first.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: first option; 2: second option; 3: third option; 4: first option; 5: second option; 6: third option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- NAVIGATION -->
 
 <section class="section section-slim">

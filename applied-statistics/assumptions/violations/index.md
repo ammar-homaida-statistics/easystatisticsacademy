@@ -14,11 +14,15 @@ sidebar: false
   const KEY =
     "esa_continue_applied_statistics_assumptions_lesson_v0";
 
-  localStorage.setItem(KEY, JSON.stringify({
-    url: "/applied-statistics/assumptions/violations/",
-    label: "Assumption Violations",
-    ts: Date.now()
-  }));
+  try {
+    localStorage.setItem(KEY, JSON.stringify({
+      url: "/applied-statistics/assumptions/violations/",
+      label: "Assumption Violations",
+      ts: Date.now()
+    }));
+  } catch (_) {
+    // Saving progress is optional; the lesson works without storage.
+  }
 
 })();
 </script>
@@ -172,7 +176,7 @@ sidebar: false
 
           <tr>
             <td>Moderate</td>
-            <td>May influence uncertainty estimates</td>
+            <td>Standard errors, intervals and p-values may be noticeably wrong</td>
           </tr>
 
           <tr>
@@ -213,7 +217,7 @@ sidebar: false
     </ul>
 
     <p>
-      Because many statistical methods assume independent observations, these violations can significantly affect uncertainty estimates.
+      With positively related observations, the usual standard errors are typically too small and the intervals too narrow. The sample contains less information than its size suggests.
     </p>
 
     <h2>Violations of Normality</h2>
@@ -237,7 +241,7 @@ sidebar: false
     </ul>
 
     <p>
-      Fortunately, many methods tolerate moderate departures from normality, especially with larger sample sizes.
+      Inference about means tolerates moderate departures from normality, and larger samples make it more reliable. The exceptions are extreme outliers, distributions without a finite variance, and intervals for a single new observation.
     </p>
 
     <h2>Violations of Equal Variance</h2>
@@ -251,7 +255,7 @@ sidebar: false
     </p>
 
     <p>
-      Severe heteroscedasticity can affect standard errors, confidence intervals, and significance tests.
+      The estimates stay unbiased, but standard errors, confidence intervals and tests can be wrong in either direction.
     </p>
 
     <h2>Violations of Linearity</h2>
@@ -298,7 +302,7 @@ sidebar: false
     </ul>
 
     <p>
-      These issues affect generalizability rather than the mechanics of a statistical test.
+      These problems are not only a question of generalization. If selection is related to the outcome, the estimate is biased for the population, and the confidence interval is centered on the wrong value. The calculations run without any warning.
     </p>
 
     <h2>Outliers as Sources of Violations</h2>
@@ -361,6 +365,93 @@ sidebar: false
       Understanding these consequences helps analysts evaluate whether corrective action is necessary.
     </p>
 
+    <h2>What a Larger Sample Repairs</h2>
+
+    <p>
+      It is often said that violations matter only in small samples. This is true for the shape of the distribution. It is not true for the other conditions.
+    </p>
+
+    <p>
+      The table shows how often a 95% confidence interval contains the true value, for four violations and three sample sizes:
+    </p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Coverage of a 95 percent confidence interval for four violations and three sample sizes">
+
+      <table style="display:table;min-width:0;white-space:normal">
+
+        <caption>Actual coverage of a 95% interval</caption>
+
+        <thead>
+          <tr>
+            <th scope="col">Violation</th>
+            <th scope="col">n = 25</th>
+            <th scope="col">n = 100</th>
+            <th scope="col">n = 400</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <th scope="row">Skewed data</th>
+            <td>92%</td>
+            <td>94%</td>
+            <td>95%</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Unequal variances</th>
+            <td>81%</td>
+            <td>82%</td>
+            <td>82%</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Clusters</th>
+            <td>70%</td>
+            <td>71%</td>
+            <td>71%</td>
+          </tr>
+
+          <tr>
+            <th scope="row">Selective sample</th>
+            <td>84%</td>
+            <td>49%</td>
+            <td>2%</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <ul class="bullets">
+
+      <li><strong>Skewed data:</strong> the t-interval for the mean of exponential data. The central limit theorem repairs the problem.</li>
+
+      <li><strong>Unequal variances:</strong> the pooled t-interval for two groups with sizes 4 to 1, where the smaller group has twice the standard deviation. The error stays. The Welch interval corrects it.</li>
+
+      <li><strong>Clusters:</strong> the t-interval for a mean when the data come from classes of 25 students and the correlation within a class is only 0.1. More classes do not help, as long as the analysis ignores them.</li>
+
+      <li><strong>Selective sample:</strong> the sample mean is too high by 0.2 standard deviations. A larger sample gives a narrower interval around the wrong value, so the coverage falls to zero.</li>
+
+    </ul>
+
+    <p class="muted-mini">
+      The values come from 100,000 simulated samples for each cell, and from an exact calculation for the last row.
+    </p>
+
+    <div class="concept-box">
+
+      <strong>Important warning:</strong>
+
+      <p>
+        A large sample makes an answer precise. It does not make a biased answer correct.
+      </p>
+
+    </div>
+
     <h2>When Violations Matter Most</h2>
 
     <p>
@@ -369,7 +460,9 @@ sidebar: false
 
     <ul class="bullets">
 
-      <li>Sample sizes are small</li>
+      <li>Samples are small and the data are skewed or contain outliers</li>
+
+      <li>Observations are related, or the sample is selective, whatever the sample size</li>
 
       <li>Departures are severe</li>
 
@@ -401,7 +494,7 @@ sidebar: false
 
       <li>Applying robust procedures</li>
 
-      <li>Collecting additional data</li>
+      <li>Collecting additional data, if the problem is one that more data can repair</li>
 
       <li>Interpreting results more cautiously</li>
 
@@ -491,7 +584,7 @@ sidebar: false
 
         <li>Outliers may contribute to multiple assumption problems</li>
 
-        <li>Severe violations can distort inference and prediction</li>
+        <li>Larger samples help with non-normal data, but not with dependence, wrong variances or selective samples</li>
 
         <li>Analysts evaluate the practical impact of violations</li>
 

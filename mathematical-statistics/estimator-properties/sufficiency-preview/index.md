@@ -4,6 +4,8 @@ title: "5. Sufficiency (Preview)"
 description: "Introduce sufficient statistics and understand how data can be compressed without losing information about the parameter."
 permalink: /mathematical-statistics/estimator-properties/sufficiency-preview/
 sidebar: false
+learning_resource: true
+translation_pair: sufficiency-preview
 ---
 
 <!-- ✅ Update continue-reading keys -->
@@ -46,6 +48,7 @@ sidebar: false
       </div>
 
       <h1>5. Sufficiency (Preview)</h1>
+      <p><a href="/ar/mathematical-statistics/estimator-properties/sufficiency-preview/" lang="ar" dir="rtl">اقرأ بالعربية: الكفاية (تمهيد)</a></p>
 
       <p class="lead">
         A statistic is sufficient if it captures all information
