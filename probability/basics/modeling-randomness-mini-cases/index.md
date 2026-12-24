@@ -4,6 +4,8 @@ title: Modeling Randomness (Mini Cases)
 description: Apply the foundations of probability to real-world situations and learn how probability models help us reason about uncertainty.
 permalink: /probability/basics/modeling-randomness-mini-cases/
 sidebar: false
+learning_resource: true
+translation_pair: basics-modeling-randomness-mini-cases
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Modeling Randomness (Mini Cases)</h1>
+
+    <p><a href="/ar/probability/basics/modeling-randomness-mini-cases/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Probability is useful because it helps us model uncertainty in the real world.
@@ -450,12 +454,12 @@ sidebar: false
 
           <tr>
             <td>Counting Intuition</td>
-            <td>Probability often reduces to counting outcomes.</td>
+            <td>Counting gives probabilities when outcomes are equally likely.</td>
           </tr>
 
           <tr>
             <td>Independence vs Disjointness</td>
-            <td>Influence and overlap are different concepts.</td>
+            <td>Independence and overlap are different concepts.</td>
           </tr>
 
           <tr>
@@ -542,7 +546,7 @@ sidebar: false
 
     <p>
       You will learn how probabilities change when new information becomes available,
-      how events influence one another,
+      how one event can change the probability of another,
       and how these concepts lead to Bayes' theorem and modern statistical reasoning.
     </p>
 

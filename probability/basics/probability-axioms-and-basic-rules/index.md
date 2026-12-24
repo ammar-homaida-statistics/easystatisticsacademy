@@ -4,6 +4,8 @@ title: Probability Axioms and Basic Rules
 description: Learn the fundamental axioms of probability and the basic rules that every probability calculation must follow.
 permalink: /probability/basics/probability-axioms-and-basic-rules/
 sidebar: false
+learning_resource: true
+translation_pair: basics-probability-axioms-and-basic-rules
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Probability Axioms and Basic Rules</h1>
+
+    <p><a href="/ar/probability/basics/probability-axioms-and-basic-rules/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Every probability calculation is built on a small set of fundamental principles.
@@ -246,7 +250,7 @@ P(A\cup B)&=P(A)+P(B)\quad\text{when }A\cap B=\varnothing.
     <h2>The Probability Scale</h2>
 
     <p>
-      The first two axioms imply an important rule.
+      Together, the three axioms imply an important rule.
     </p>
 
     <p>
@@ -312,8 +316,7 @@ P(A\cup B)&=P(A)+P(B)\quad\text{when }A\cap B=\varnothing.
     <h2>Probabilities of All Outcomes Must Add to 1</h2>
 
     <p>
-      For a complete sample space,
-      the probabilities of all possible outcomes sum to 1.
+      When the outcomes can be listed one by one (a finite or countable sample space), their probabilities sum to 1.
     </p>
 
     <div class="example-box">
@@ -329,7 +332,12 @@ P(A\cup B)&=P(A)+P(B)\quad\text{when }A\cap B=\varnothing.
     </div>
 
     <p>
-      This rule follows directly from the axioms.
+      This rule follows from axioms 2 and 3.
+    </p>
+
+    <p>
+      It does not hold for a continuous sample space. For a random moment between 0 and 10 minutes, every single moment has probability 0,
+      so there is no list of outcome probabilities to add. There, probability belongs to intervals: the interval from 2 to 4 minutes has probability 0.2.
     </p>
 
     <h2>Example: Fair Coin</h2>

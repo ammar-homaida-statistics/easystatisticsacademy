@@ -4,6 +4,8 @@ title: Equally Likely and Counting Intuition
 description: Learn how equally likely outcomes allow probabilities to be calculated through counting and develop intuition for classical probability.
 permalink: /probability/basics/equally-likely-and-counting-intuition/
 sidebar: false
+learning_resource: true
+translation_pair: basics-equally-likely-and-counting-intuition
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,10 @@ sidebar: false
     </div>
 
     <h1>Equally Likely and Counting Intuition</h1>
+
+    {% include lab-noscript.html %}
+
+    <p><a href="/ar/probability/basics/equally-likely-and-counting-intuition/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Many probability problems can be solved by counting.
@@ -96,7 +102,7 @@ sidebar: false
       <strong>Key idea:</strong>
 
       <p>
-        Probability can often be viewed as a counting problem.
+        When outcomes are equally likely, probability is a counting problem.
       </p>
 
     </div>
@@ -330,6 +336,67 @@ sidebar: false
       probabilities cannot be determined by counting alone.
     </p>
 
+    <h2>Two Dice: Which Outcomes Are Equally Likely?</h2>
+
+    <p>
+      Roll two fair dice and add the numbers. The sum can be 2, 3, …, 12, which gives 11 possible values.
+      It is tempting to say that each sum has probability 1/11. That is wrong.
+    </p>
+
+    <p>
+      The equally likely outcomes are the 6 × 6 = 36 ordered pairs. The pair (1, 6) differs from (6, 1),
+      because the dice are two separate objects, even if they look the same.
+    </p>
+
+    <div class="example-box">
+
+      <p>
+        Sum 2: only (1, 1), so 1/36 ≈ 2.8%
+      </p>
+
+      <p>
+        Sum 7: (1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1), so 6/36 ≈ 16.7%
+      </p>
+    </div>
+
+    <p>
+      A sum of 7 is six times as likely as a sum of 2.
+      Count the outcomes that are equally likely, not the values that you happen to write down.
+    </p>
+
+    <div class="concept-box" id="esa-dice-lab" aria-labelledby="esa-dice-title" style="min-width:0;overflow-wrap:anywhere">
+    <h3 id="esa-dice-title">Interactive Lab: Count the Pairs</h3>
+    <p>Choose an event. The grid marks the pairs that belong to it, and the simulation rolls two fair dice many times.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:1rem">
+    <label>Event
+    <select id="esa-dice-event" style="display:block;width:100%"><option value="equal">The sum equals k</option><option value="atleast">The sum is at least k</option><option value="double">Both dice show the same number</option><option value="six">At least one die shows 6</option></select></label>
+    <label>Sum k (2 to 12)
+    <input id="esa-dice-k" type="number" min="2" max="12" step="1" value="7" style="display:block;width:100%"></label>
+    <label>Number of rolls
+    <input id="esa-dice-n" type="number" min="10" max="100000" step="1" value="3600" style="display:block;width:100%"></label>
+    <label>Random seed
+    <input id="esa-dice-seed" type="number" min="1" max="2147483646" step="1" value="132" style="display:block;width:100%"></label>
+    </div>
+    <p style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+    <button type="button" class="btn btn-outline" id="esa-dice-new">New rolls</button>
+    <button type="button" class="btn btn-outline" id="esa-dice-reset">Reset</button>
+    </p>
+    <p id="esa-dice-status" role="status" aria-live="polite"></p>
+    <figure style="margin:0;max-width:360px">
+    <svg id="esa-dice-grid" viewBox="0 0 260 260" role="img" aria-label="Grid of the 36 pairs" style="width:100%;height:auto"></svg>
+    <figcaption>Rows: first die. Columns: second die. Each cell shows the sum. Marked cells with a bold border belong to the event.</figcaption>
+    </figure>
+    <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Probability of each sum">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+    <caption>Each sum: exact and simulated</caption>
+    <thead><tr><th scope="col">Sum</th><th scope="col">Pairs</th><th scope="col">Exact</th><th scope="col">Rolls</th></tr></thead>
+    <tbody id="esa-dice-table"></tbody>
+    </table>
+    </div>
+    <p>If the 11 sums were equally likely, every row would show 9.1%.</p>
+    </div>
+    <script src="/js/two-dice-lab.js" defer></script>
+
     <h2>A Common Mistake</h2>
 
     <p>
@@ -461,7 +528,7 @@ sidebar: false
 
     <p>
       Suppose a raffle contains 100 tickets,
-      and you own 5 of them.
+      and you own 5 of them. One winning ticket is drawn.
     </p>
 
     <p>

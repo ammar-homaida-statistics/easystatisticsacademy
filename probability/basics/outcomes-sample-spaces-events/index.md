@@ -4,6 +4,8 @@ title: Outcomes, Sample Spaces, and Events
 description: "Learn the fundamental building blocks of probability: outcomes, sample spaces, and events."
 permalink: /probability/basics/outcomes-sample-spaces-events/
 sidebar: false
+learning_resource: true
+translation_pair: basics-outcomes-sample-spaces-events
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Outcomes, Sample Spaces, and Events</h1>
+
+    <p><a href="/ar/probability/basics/outcomes-sample-spaces-events/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Probability begins by identifying what can happen.
@@ -268,10 +272,20 @@ sidebar: false
       so this is not a valid sample space for a die roll.
     </p>
 
+    <p>
+      The outcomes must also exclude one another: exactly one of them occurs each time.
+      The set {even, greater than 3} is not a sample space for a die roll, because a 4 belongs to both descriptions and a 1 to neither.
+    </p>
+
+    <p>
+      One experiment can have more than one valid sample space. For two coin tosses you can list {HH, HT, TH, TT}
+      or only the number of heads {0, 1, 2}. Both are complete, but only the first has equally likely outcomes when the coin is fair.
+    </p>
+
     <h2>What Is an Event?</h2>
 
     <p>
-      An <strong>event</strong> is a collection of one or more outcomes from the sample space.
+      An <strong>event</strong> is a set of outcomes from the sample space. It can contain one outcome, several, all of them, or none.
     </p>
 
     <p>

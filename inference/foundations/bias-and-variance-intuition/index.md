@@ -455,6 +455,10 @@ sidebar: false
       This is one reason large samples are valuable in statistical inference.
     </p>
 
+    <p>
+      A larger sample does not remove bias that comes from how the data were collected.
+    </p>
+
     <h2>Connection to Standard Error</h2>
 
     <p>
@@ -481,6 +485,10 @@ sidebar: false
 
     <p>
       Smaller variability produces narrower intervals.
+    </p>
+
+    <p>
+      The width does not show bias. A narrow interval can be centered on the wrong value.
     </p>
 
     <h2>Connection to Machine Learning</h2>
@@ -517,6 +525,10 @@ sidebar: false
 
     <p>
       Good estimators usually seek both low bias and low variance.
+    </p>
+
+    <p>
+      The mean squared error combines the two: MSE = variance + bias². The next lesson uses it to compare a biased estimator with an unbiased one.
     </p>
 
     <div class="concept-box">

@@ -41,12 +41,14 @@ sidebar: false
 
     <h1>Sampling Distributions Bridge</h1>
 
+    {% include lab-noscript.html %}
+
     <p class="lead">
       Statistical inference is built on a single powerful idea: estimators vary from sample to sample in predictable ways.
     </p>
 
     <p class="lead">
-      Sampling distributions provide the bridge between probability theory and statistical inference by describing exactly how estimators behave under repeated sampling.
+      Sampling distributions provide the bridge between probability theory and statistical inference by describing how estimators behave under repeated sampling.
     </p>
 
     <div class="hero-actions">
@@ -162,7 +164,7 @@ sidebar: false
     </div>
 
     <p>
-      The collection of all resulting values forms a sampling distribution.
+      The distribution of the estimator over all possible samples is its sampling distribution.
     </p>
 
     <h2>A Thought Experiment</h2>
@@ -208,8 +210,44 @@ sidebar: false
     </div>
 
     <p>
-      These values collectively form the sampling distribution of the sample mean.
+      These are five draws from the sampling distribution of the sample mean.
+      The distribution itself covers every value that the sample mean could take, together with its probability.
     </p>
+
+    <div class="concept-box" id="esa-sdist-lab" aria-labelledby="esa-sdist-title" style="min-width:0;overflow-wrap:anywhere">
+    <h3 id="esa-sdist-title">Interactive Lab: From a Few Draws to the Sampling Distribution</h3>
+    <p>The population takes the values 1 to 6. The solid bars show the exact sampling distribution of the mean of n independent observations. The dots show the sample means drawn so far. Start with 5 samples, then draw more.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:1rem">
+    <label>Population
+    <select id="esa-sdist-pop" style="display:block;width:100%"><option value="skewed">Skewed: small values are common</option><option value="flat">Flat: a fair die</option><option value="ends">Two peaks: mostly 1 and 6</option></select></label>
+    <label>Sample size n
+    <input id="esa-sdist-n" type="number" min="1" max="30" step="1" value="5" style="display:block;width:100%"></label>
+    <label>Number of samples drawn
+    <input id="esa-sdist-m" type="number" min="1" max="20000" step="1" value="5" style="display:block;width:100%"></label>
+    <label>Random seed
+    <input id="esa-sdist-seed" type="number" min="1" max="2147483646" step="1" value="132" style="display:block;width:100%"></label>
+    </div>
+    <p style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+    <button type="button" class="btn btn-outline" id="esa-sdist-hundred">100 samples</button>
+    <button type="button" class="btn btn-outline" id="esa-sdist-many">10,000 samples</button>
+    <button type="button" class="btn btn-outline" id="esa-sdist-new">New samples</button>
+    <button type="button" class="btn btn-outline" id="esa-sdist-reset">Reset</button>
+    </p>
+    <p id="esa-sdist-status" role="status" aria-live="polite"></p>
+    <figure style="margin:0;max-width:520px">
+    <svg id="esa-sdist-chart" viewBox="0 0 360 220" role="img" aria-label="Exact distribution of the sample mean and the drawn sample means" style="width:100%;height:auto"></svg>
+    <figcaption>Bars: exact probability of each possible sample mean. Dots: share of the drawn samples with that mean.</figcaption>
+    </figure>
+    <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Exact values and values from the drawn samples">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+    <caption>Exact distribution and drawn samples</caption>
+    <thead><tr><th scope="col">Quantity</th><th scope="col">Exact</th><th scope="col">Drawn</th></tr></thead>
+    <tbody id="esa-sdist-table"></tbody>
+    </table>
+    </div>
+    <p>More samples bring the dots closer to the bars. They do not change the bars. Only the population and the sample size n change the sampling distribution.</p>
+    </div>
+    <script src="/js/sampling-distribution-lab.js" defer></script>
 
     <h2>Why Sampling Distributions Matter</h2>
 
@@ -218,7 +256,7 @@ sidebar: false
     </p>
 
     <p>
-      Sampling distributions describe exactly how much uncertainty exists in an estimator.
+      Sampling distributions describe how much an estimator varies from sample to sample.
     </p>
 
     <p>
@@ -278,7 +316,7 @@ sidebar: false
     </p>
 
     <p>
-      For the sample mean:
+      For the mean of n independent observations with finite variance σ²:
     </p>
 
     
@@ -295,7 +333,7 @@ sidebar: false
 
     <p>
       As sample size increases,
-      sampling distributions become more concentrated around the true parameter.
+      the sampling distribution of the mean becomes more concentrated around μ.
     </p>
 
     <p>
@@ -313,7 +351,8 @@ sidebar: false
     </p>
 
     <p>
-      Larger samples produce more stable estimates.
+      Larger samples produce more stable estimates. They do not remove bias: an estimator that aims at the wrong value
+      concentrates around that wrong value.
     </p>
 
     <h2>The Central Limit Theorem Connection</h2>
@@ -331,7 +370,7 @@ sidebar: false
       <strong>Result:</strong>
 
       <p>
-        Many estimators become approximately normal under repeated sampling.
+        The sampling distributions of many estimators approach a normal distribution as the sample size grows. Drawing more samples of the same size does not have this effect.
       </p>
 
     </div>
@@ -381,7 +420,7 @@ sidebar: false
     </div>
 
     <p>
-      The answer requires knowing what values are expected under repeated sampling.
+      The answer requires knowing what values are expected under repeated sampling when the null hypothesis is true.
     </p>
 
     <p>
@@ -492,7 +531,7 @@ sidebar: false
 
         <li>Sampling distributions connect probability theory and inference</li>
 
-        <li>The center of a sampling distribution reflects estimator accuracy</li>
+        <li>The center of a sampling distribution shows whether the estimator is biased</li>
 
         <li>The spread reflects estimator uncertainty</li>
 

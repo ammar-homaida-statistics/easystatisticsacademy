@@ -61,7 +61,7 @@ sidebar: false
       </p>
 
       <p class="muted-mini">
-        5 planned lessons • Statistical communication • Builds on Common Mistakes & Pitfalls • Prepares for From Analysis to Practice
+        5 lessons • Statistical communication • Builds on Common Mistakes & Pitfalls • Prepares for From Analysis to Practice
       </p>
 
       <div class="hero-actions">
@@ -109,7 +109,7 @@ sidebar: false
 
         <div class="mini">
           <div class="mini-title">Lessons</div>
-          <div class="mini-body">5 planned lessons</div>
+          <div class="mini-body">5 structured lessons</div>
         </div>
 
         <div class="mini">
@@ -189,8 +189,6 @@ sidebar: false
 
   </div>
 
-  <p class="planned-lessons-note">These lesson topics are planned; the individual pages are not published yet.</p>
-
   <div class="grid grid-2">
 
     <!-- LESSON 1 -->
@@ -198,9 +196,9 @@ sidebar: false
     <div class="card lesson-card lesson-block-card">
 
       <h3>
-        <span class="planned-lesson-title">
+        <a href="/applied-statistics/reporting/writing-statistical-statements/">
           Writing Statistical Statements
-        </span>
+        </a>
       </h3>
 
       <p>
@@ -214,7 +212,9 @@ sidebar: false
         <span class="pill">Communication</span>
       </div>
 
-      <span class="planned-lesson-status" aria-label="Lesson not yet available">Planned lesson</span>
+      <a class="btn btn-outline" href="/applied-statistics/reporting/writing-statistical-statements/">
+        Open lesson
+      </a>
 
     </div>
 
@@ -223,9 +223,9 @@ sidebar: false
     <div class="card lesson-card lesson-block-card">
 
       <h3>
-        <span class="planned-lesson-title">
+        <a href="/applied-statistics/reporting/presenting-results-in-tables/">
           Presenting Results in Tables
-        </span>
+        </a>
       </h3>
 
       <p>
@@ -240,7 +240,9 @@ sidebar: false
         <span class="pill">Presentation</span>
       </div>
 
-      <span class="planned-lesson-status" aria-label="Lesson not yet available">Planned lesson</span>
+      <a class="btn btn-outline" href="/applied-statistics/reporting/presenting-results-in-tables/">
+        Open lesson
+      </a>
 
     </div>
 
@@ -249,9 +251,9 @@ sidebar: false
     <div class="card lesson-card lesson-block-card">
 
       <h3>
-        <span class="planned-lesson-title">
+        <a href="/applied-statistics/reporting/presenting-results-in-figures/">
           Presenting Results in Figures
-        </span>
+        </a>
       </h3>
 
       <p>
@@ -265,7 +267,9 @@ sidebar: false
         <span class="pill">Graphs</span>
       </div>
 
-      <span class="planned-lesson-status" aria-label="Lesson not yet available">Planned lesson</span>
+      <a class="btn btn-outline" href="/applied-statistics/reporting/presenting-results-in-figures/">
+        Open lesson
+      </a>
 
     </div>
 
@@ -274,9 +278,9 @@ sidebar: false
     <div class="card lesson-card lesson-block-card">
 
       <h3>
-        <span class="planned-lesson-title">
+        <a href="/applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/">
           Reporting Effect Sizes and Confidence Intervals
-        </span>
+        </a>
       </h3>
 
       <p>
@@ -291,7 +295,9 @@ sidebar: false
         <span class="pill">Precision</span>
       </div>
 
-      <span class="planned-lesson-status" aria-label="Lesson not yet available">Planned lesson</span>
+      <a class="btn btn-outline" href="/applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/">
+        Open lesson
+      </a>
 
     </div>
 
@@ -300,9 +306,9 @@ sidebar: false
     <div class="card lesson-card lesson-block-card">
 
       <h3>
-        <span class="planned-lesson-title">
+        <a href="/applied-statistics/reporting/transparency-and-reproducibility/">
           Transparency and Reproducibility
-        </span>
+        </a>
       </h3>
 
       <p>
@@ -317,7 +323,9 @@ sidebar: false
         <span class="pill">Credibility</span>
       </div>
 
-      <span class="planned-lesson-status" aria-label="Lesson not yet available">Planned lesson</span>
+      <a class="btn btn-outline" href="/applied-statistics/reporting/transparency-and-reproducibility/">
+        Open lesson
+      </a>
 
     </div>
 
@@ -485,12 +493,17 @@ sidebar: false
 
 <script>
 (function () {
-  // Batch #94: saved progress is untrusted. This section has no published
-  // lessons yet, so the allowlist is intentionally empty. When a lesson is
-  // published, add its exact route and exact title here; nothing else
+  // Batch #94: saved progress is untrusted. Only the exact routes and titles of the
+  // published lessons (Batch #132) are accepted; nothing else
   // (forged routes, javascript: links, HTML labels, bad timestamps) is shown.
   const KEY = "esa_continue_applied_reporting_lesson_v0";
-  const ALLOWED = {};
+  const ALLOWED = {
+    "/applied-statistics/reporting/writing-statistical-statements/": "Writing Statistical Statements",
+    "/applied-statistics/reporting/presenting-results-in-tables/": "Presenting Results in Tables",
+    "/applied-statistics/reporting/presenting-results-in-figures/": "Presenting Results in Figures",
+    "/applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/": "Reporting Effect Sizes and Confidence Intervals",
+    "/applied-statistics/reporting/transparency-and-reproducibility/": "Transparency and Reproducibility"
+  };
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return;

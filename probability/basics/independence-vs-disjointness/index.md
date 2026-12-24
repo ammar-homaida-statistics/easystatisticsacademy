@@ -4,6 +4,8 @@ title: Independence vs Disjointness
 description: Learn the critical difference between independent events and mutually exclusive events, one of the most commonly misunderstood concepts in probability.
 permalink: /probability/basics/independence-vs-disjointness/
 sidebar: false
+learning_resource: true
+translation_pair: basics-independence-vs-disjointness
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,8 @@ sidebar: false
 
     <h1>Independence vs Disjointness</h1>
 {% include lab-noscript.html %}
+
+    <p><a href="/ar/probability/basics/independence-vs-disjointness/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       One of the most common mistakes in probability is confusing independent events with mutually exclusive events.
@@ -97,7 +101,7 @@ sidebar: false
       <strong>Key idea:</strong>
 
       <p>
-        Independent events do not affect each other. Mutually exclusive events cannot occur together.
+        Two events are independent when learning that one occurred does not change the probability of the other. Mutually exclusive events cannot occur together.
       </p>
 
     </div>
@@ -259,13 +263,11 @@ sidebar: false
     </p>
 
     <p>
-      In fact,
-      most independent events do have an intersection.
+      If both have a positive probability, they must be able to occur together, because P(A)P(B) is then greater than 0.
     </p>
 
     <p>
-      Independence concerns influence,
-      not overlap.
+      Independence compares probabilities. It does not say whether one event causes the other.
     </p>
 
     <div class="concept-box">
@@ -306,7 +308,7 @@ sidebar: false
           </tr>
 
           <tr>
-            <td>One event does not affect the other</td>
+            <td>One does not change the probability of the other</td>
             <td>Occurrence of one prevents the other</td>
           </tr>
 
@@ -493,66 +495,7 @@ sidebar: false
         display:flex;flex-wrap:wrap;gap:8px;margin:15px 0
       }
     </style>
-    <script>
-    (function () {
-      "use strict";
-      const root=document.getElementById("esa-basics-event-lab");
-      if (!root) return;
-      const field=id=>root.querySelector("#"+id);
-      const a=field("esa-basics-p-a"),b=field("esa-basics-p-b"),both=field("esa-basics-p-ab");
-      const round=v=>Math.round(v*100)/100;
-      const display=(id,v,precision=2)=>{field(id).textContent=v.toFixed(precision);};
-      function update() {
-        const pa=round(Number(a.value)),pb=round(Number(b.value));
-        const lower=round(Math.max(0,pa+pb-1));
-        const upper=round(Math.min(pa,pb));
-        const pab=round(Math.max(lower,Math.min(upper,Number(both.value))));
-        both.min=lower.toFixed(2);both.max=upper.toFixed(2);both.value=pab.toFixed(2);
-        const regions={
-          both:pab,a:round(pa-pab),b:round(pb-pab),
-          neither:round(Math.max(0,1-pa-pb+pab))
-        };
-        display("esa-basics-p-a-value",pa);display("esa-basics-p-b-value",pb);
-        display("esa-basics-p-ab-value",pab);display("esa-basics-overlap-min",lower);
-        display("esa-basics-overlap-max",upper);
-        const names=[["both","Both A and B"],["a","A only"],["b","B only"],["neither","Neither"]];
-        const cells={both:"esa-basics-both",a:"esa-basics-only-a",b:"esa-basics-only-b",neither:"esa-basics-neither"};
-        const bars={both:"esa-basics-bar-both",a:"esa-basics-bar-only-a",
-                    b:"esa-basics-bar-only-b",neither:"esa-basics-bar-neither"};
-        names.forEach(([key])=>{
-          display(cells[key],regions[key]);
-          field(bars[key]).style.width=(regions[key]*100).toFixed(0)+"%";
-        });
-        field("esa-basics-region-bars").setAttribute("aria-label",
-          "Four mutually exclusive regions: "+names.map(([key,name])=>name+" "+regions[key].toFixed(2)).join(", "));
-        const product=pa*pb;
-        const independent=Math.abs(pab-product)<1e-9;
-        const disjoint=Math.abs(pab)<1e-9;
-        display("esa-basics-product",product,4);display("esa-basics-joint",pab,4);
-        field("esa-basics-independent").textContent="Independent: "+(independent?"Yes":"No");
-        field("esa-basics-disjoint").textContent="Disjoint: "+(disjoint?"Yes":"No");
-        field("esa-basics-verdict").textContent=independent&&disjoint?
-          "Both independence and a disjoint event model are possible because at least one event has zero probability.":
-          independent?"The events are independent but not mutually exclusive.":
-          disjoint?"The events are mutually exclusive but not independent.":
-          "The events are neither independent nor mutually exclusive.";
-      }
-      function preset(pa,pb,pab) {
-        a.value=pa.toFixed(2);b.value=pb.toFixed(2);
-        // Refresh the feasible overlap bounds before assigning the requested
-        // overlap: native range inputs clamp assignments using their old bounds.
-        update();
-        both.value=pab.toFixed(2);
-        update();
-      }
-      [a,b,both].forEach(input=>input.addEventListener("input",update));
-      field("esa-basics-preset-independent").addEventListener("click",()=>preset(.5,.5,.25));
-      field("esa-basics-preset-disjoint").addEventListener("click",()=>preset(.3,.4,0));
-      field("esa-basics-preset-both").addEventListener("click",()=>preset(0,.4,0));
-      field("esa-basics-preset-neither").addEventListener("click",()=>preset(.5,.5,.10));
-      update();
-    })();
-    </script>
+    <script src="/js/event-relationship-lab.js" defer></script>
 
     <h2>A Coin Toss Example</h2>
 
@@ -641,6 +584,37 @@ sidebar: false
       the events are independent.
     </p>
 
+    <h2>Independence Within One Roll</h2>
+
+    <p>
+      Independent events do not need separate experiments. Roll one fair die:
+    </p>
+
+    <div class="example-box">
+
+      <p>
+        A = Even number = {2, 4, 6}, so P(A) = 1/2
+      </p>
+
+      <p>
+        B = At most 4 = {1, 2, 3, 4}, so P(B) = 2/3
+      </p>
+
+      <p>
+        A ∩ B = {2, 4}, so P(A ∩ B) = 1/3
+      </p>
+    </div>
+
+    <p>
+      Since 1/2 × 2/3 = 1/3, the events are independent, although the same roll decides both.
+      Knowing that the number is at most 4 leaves the probability of an even number at 1/2.
+    </p>
+
+    <p>
+      Now change B to “at most 3”. Then P(A ∩ B) = 1/6, but P(A)P(B) = 1/2 × 1/2 = 1/4. These events are dependent.
+      Only the calculation shows the difference.
+    </p>
+
     <h2>Another Way to Think About It</h2>
 
     <p>
@@ -651,7 +625,7 @@ sidebar: false
 
       <li>Can the events occur together?</li>
 
-      <li>Does one event affect the probability of the other?</li>
+      <li>Does knowing that one event occurred change the probability of the other?</li>
 
     </ul>
 
@@ -672,7 +646,7 @@ sidebar: false
 
     <p>
       If the probability remains unchanged,
-      independence may exist.
+      the events are independent. This comparison needs P(A) &gt; 0.
     </p>
 
     <p>
@@ -690,7 +664,7 @@ sidebar: false
 
       <li>Disjointness concerns overlap.</li>
 
-      <li>Independence concerns influence.</li>
+      <li>Independence concerns probabilities.</li>
 
     </ul>
 
@@ -726,13 +700,13 @@ sidebar: false
 
       <ul class="bullets">
 
-        <li>Independent events do not influence each other's probabilities</li>
+        <li>Learning that one of two independent events occurred does not change the probability of the other</li>
 
         <li>Mutually exclusive events cannot occur together</li>
 
-        <li>Independence concerns influence, not overlap</li>
+        <li>Independence is checked by calculation, not by whether the events seem related</li>
 
-        <li>Disjointness concerns overlap, not influence</li>
+        <li>Disjointness means that no outcome belongs to both events</li>
 
         <li>Independent events satisfy P(A ∩ B) = P(A)P(B)</li>
 

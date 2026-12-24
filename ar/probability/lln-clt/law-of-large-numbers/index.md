@@ -291,7 +291,7 @@ translation_pair: lln-law-of-large-numbers
     <p>تُسحب ثلاث متتاليات مستقلة من التوزيع نفسه. ويعرض الشكل متوسط المشاهدات الأولى من كل متتالية.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:1rem">
     <label>التوزيع
-    <select id="esa-running-dist" style="display:block;width:100%"><option value="coin">قطعة نقود متوازنة (<span dir="ltr" style="white-space:nowrap">μ = 0.5</span>)</option><option value="exponential">أسي (<span dir="ltr" style="white-space:nowrap">μ = 1</span>)</option><option value="cauchy">كوشي (بلا متوسط)</option></select></label>
+    <select id="esa-running-dist" style="display:block;width:100%"><option value="coin">قطعة نقود متوازنة (⁦μ = 0.5⁩)</option><option value="exponential">أسي (⁦μ = 1⁩)</option><option value="cauchy">كوشي (بلا متوسط)</option></select></label>
     <label>عدد المشاهدات
     <input dir="ltr" id="esa-running-n" type="number" min="100" max="100000" step="1" value="10000" style="display:block;width:100%"></label>
     <label>البذرة العشوائية
