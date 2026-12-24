@@ -163,7 +163,7 @@ math: true
 
   <div class="grid grid-2">
     <div class="card"><h3>العيّنات المحدودة</h3><p style="margin:0;">قارن التباينات الدقيقة عند قيمة <span dir="ltr" style="white-space:nowrap">n</span> المعطاة.</p></div>
-    <div class="card"><h3>التقاربية</h3><p style="margin:0;">قارن تباينات التوزيعات النهائية للمقدار <span dir="ltr" style="white-space:nowrap">√n (T − θ)</span>، حيث <span dir="ltr" style="white-space:nowrap">T</span> هو المقدِّر.</p></div>
+    <div class="card"><h3>التقاربية</h3><p style="margin:0;">قارن تباينات التوزيعات التقاربية للمقدار <span dir="ltr" style="white-space:nowrap">√n (T − θ)</span>، حيث <span dir="ltr" style="white-space:nowrap">T</span> هو المقدِّر.</p></div>
   </div>
 
   <p>

@@ -118,7 +118,7 @@ math: true
   </div>
 
   <p class="muted-mini">
-    عدم التحيز عبارة عن قيمة واحدة ثابتة لحجم العيّنة <span dir="ltr" style="white-space:nowrap">n</span>. أما الاتساق فعبارة عن النهاية.
+    يتعلق عدم التحيز بحجم عيّنة واحد ثابت <span dir="ltr" style="white-space:nowrap">n</span>. أما الاتساق فيتعلق بالسلوك في النهاية.
   </p>
 </section>
 
@@ -141,7 +141,7 @@ math: true
   </p>
 
   <p>
-    مثال: بيانات طبيعية مع <span dir="ltr" style="white-space:nowrap">σ = 1</span> و<span dir="ltr" style="white-space:nowrap">n = 1,000</span> و<span dir="ltr" style="white-space:nowrap">ε = 0.1</span>. متوسط مربع خطأ متوسط العيّنة 0.001، فالحد الأعلى 0.1. والاحتمال الدقيق 0.0016. هذا الحد تقريبي جدًا، لكنه يقترب من 0.
+    مثال: بيانات طبيعية مع <span dir="ltr" style="white-space:nowrap">σ = 1</span> و<span dir="ltr" style="white-space:nowrap">n = 1,000</span> و<span dir="ltr" style="white-space:nowrap">ε = 0.1</span>. متوسط مربع خطأ متوسط العيّنة 0.001، فالحد الأعلى 0.1. والاحتمال الدقيق 0.0016. هذا الحد فضفاض، لكنه يقترب من 0.
   </p>
 
   <p class="muted-mini">

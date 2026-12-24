@@ -147,7 +147,7 @@ translation_pair: hypothesis-testing-hub
       <legend>2. يعطي اختبار مع ⁦α = 0.05⁩ القيمة ⁦p = 0.20⁩. أي استنتاج صحيح؟</legend>
       <label><input type="radio" name="esa-ht-check-2" value="a" data-why="قد لا يجد الاختبار دليلًا ضد فرضية صفرية خاطئة، وخاصة في عيّنة صغيرة."> <span>الفرضية الصفرية صحيحة.</span></label>
       <label><input type="radio" name="esa-ht-check-2" value="b" data-why="القيمة الاحتمالية ليست احتمال فرضية."> <span>الفرضية الصفرية صحيحة باحتمال 0.20.</span></label>
-      <label><input type="radio" name="esa-ht-check-2" value="c" data-why="عدم الرفض عبارة عن الدليل المتاح، وليس برهانًا على غياب الأثر."> <span>لا تقدم البيانات دليلًا كافيًا ضد الفرضية الصفرية، وقد تكون خاطئة مع ذلك.</span></label>
+      <label><input type="radio" name="esa-ht-check-2" value="c" data-why="يصف عدم الرفض قوة الدليل المتاح، وليس برهانًا على غياب الأثر."> <span>لا تقدم البيانات دليلًا كافيًا ضد الفرضية الصفرية، وقد تكون خاطئة مع ذلك.</span></label>
       <p class="esa-check-feedback" role="status" aria-live="polite"></p>
     </fieldset>
     <fieldset data-answer="a" data-lesson="/ar/inference/hypothesis-testing/significance-level-alpha/" data-title="مستوى الدلالة">
