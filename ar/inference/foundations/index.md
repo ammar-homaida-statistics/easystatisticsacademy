@@ -729,7 +729,7 @@ translation_pair: inference-foundations-hub
 
       <a class="btn btn-outline" href="/ar/">→ فهرس الدروس العربية</a>
 
-      <a class="btn" href="/ar/inference/confidence-intervals/what-is-a-confidence-interval/">الوحدة التالية: فترات الثقة ←</a>
+      <a class="btn" href="/ar/inference/confidence-intervals/">الوحدة التالية: فترات الثقة ←</a>
 
   </div>
 

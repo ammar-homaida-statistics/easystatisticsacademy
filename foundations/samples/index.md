@@ -4,6 +4,8 @@ title: Samples
 description: Understand what a sample is, why sampling is necessary, and how samples relate to populations in statistical analysis.
 permalink: /foundations/samples/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-samples
 ---
 
 <!-- HERO -->
@@ -17,6 +19,8 @@ sidebar: false
     </div>
 
     <h1>Samples</h1>
+
+    <p><a href="/ar/foundations/samples/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Learn what a sample is and why we use samples instead of entire populations —

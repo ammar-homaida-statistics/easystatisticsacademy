@@ -15,7 +15,7 @@ translation_pair: fnd-random-vs-systematic-error
 <p><a href="/foundations/random-error-vs-systematic-error/" lang="en" dir="ltr">English version</a></p>
 <p class="lead">لا تتصرف كل الأخطاء بالطريقة نفسها. فبعضها ينتج تشتتًا، وبعضها ينتج انحرافًا ثابتًا. وفهم هذا الفرق ضروري لتفسير البيانات تفسيرًا صحيحًا.</p>
 <p class="muted-mini">القسم: <strong>أساسيات الإحصاء</strong> • الدرس 26</p>
-<div class="hero-actions"><a class="btn btn-outline" href="/foundations/bias/" hreflang="en" lang="en" dir="ltr">Previous: Bias (English)</a><a class="btn btn-outline" href="/ar/">الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn btn-outline" href="/ar/foundations/bias/">→ السابق: التحيز</a><a class="btn btn-outline" href="/ar/">الدروس العربية</a></div>
 </div></section>
 
 <section class="section">

@@ -4,6 +4,8 @@ title: Why Probability Is Needed
 description: Understand why probability is essential in statistics and how it allows us to reason under uncertainty.
 permalink: /foundations/why-probability-is-needed/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-why-probability-is-needed
 ---
 
 <!-- HERO -->
@@ -17,6 +19,8 @@ sidebar: false
     </div>
 
     <h1>Why Probability Is Needed</h1>
+
+    <p><a href="/ar/foundations/why-probability-is-needed/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Probability is not optional in statistics — it is the foundation that allows us to reason under uncertainty.
@@ -165,11 +169,11 @@ sidebar: false
     </p>
 
     <ul class="bullets">
-      <li>“The true mean is likely between 165 and 175 cm” ✅</li>
+      <li>“The 95% confidence interval for the mean is 165 to 175 cm” ✅</li>
     </ul>
 
     <p>
-      That “likely” is quantified using probability.
+      The 95% describes the method: over many repeated samples, about 95% of the intervals built this way contain the true mean. It is not the probability that this one interval contains it.
     </p>
   </div>
 
@@ -238,7 +242,7 @@ sidebar: false
     </p>
 
     <p>
-      Probability makes those answers reliable.
+      Probability shows how reliable those answers are.
     </p>
   </div>
 

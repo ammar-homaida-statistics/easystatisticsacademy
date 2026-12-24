@@ -4,6 +4,8 @@ title: Parameters vs Statistics
 description: Understand the difference between population parameters and sample statistics, and why this distinction is central to statistical inference.
 permalink: /foundations/parameters-vs-statistics/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-parameters-vs-statistics
 ---
 
 <!-- HERO -->
@@ -17,6 +19,8 @@ sidebar: false
     </div>
 
     <h1>Parameters vs Statistics</h1>
+
+    <p><a href="/ar/foundations/parameters-vs-statistics/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Learn the fundamental distinction between population values and sample estimates —
@@ -110,7 +114,7 @@ sidebar: false
     </ul>
 
     <p>
-      This notation helps distinguish what is known vs estimated.
+      This notation separates the population value from its estimate.
     </p>
   </div>
 
@@ -222,7 +226,7 @@ sidebar: false
     <h2>The Big Picture</h2>
 
     <p>
-      We never observe the entire population.
+      Outside a complete census, we do not observe the entire population.
     </p>
 
     <p>

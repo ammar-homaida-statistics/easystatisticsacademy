@@ -42,6 +42,8 @@ translation_pair: beta-distribution
     </div>
 
     <h1>Beta Distribution</h1>
+
+    {% include lab-noscript.html %}
     <p><a href="/ar/probability/distributions/beta-distribution/" lang="ar" dir="rtl">العربية — توزيع بيتا</a></p>
 
     <p class="lead">
@@ -205,7 +207,7 @@ translation_pair: beta-distribution
     <h2>The Beta Function</h2>
 
     <p>
-      The beta function is a mathematical constant that ensures the total area under the density equals one.
+      For given α and β, the beta function is the constant that makes the total area under the density equal one.
     </p>
 
     <p>
@@ -247,10 +249,10 @@ translation_pair: beta-distribution
     </div>
 
     <p>
-      Every value between 0 and 1 is equally likely.
+      The density is constant: intervals of equal length inside (0, 1) have equal probability.
     </p>
 
-    <h2>Case 2: Symmetric Bell Shape</h2>
+    <h2>Case 2: Symmetric Shape with One Peak</h2>
 
     <p>
       When:
@@ -287,11 +289,11 @@ translation_pair: beta-distribution
     </div>
 
     <p>
-      more probability is concentrated near zero.
+      more probability lies below 0.5.
     </p>
 
     <p>
-      Small values become more likely than large values.
+      The mean is below 0.5. If both parameters are above 1, there is one peak and a longer tail on the right.
     </p>
 
     <h2>Case 4: Left-Skewed Shape</h2>
@@ -309,12 +311,59 @@ translation_pair: beta-distribution
     </div>
 
     <p>
-      more probability is concentrated near one.
+      more probability lies above 0.5.
     </p>
 
     <p>
-      Large values become more likely than small values.
+      The mean is above 0.5. If both parameters are above 1, there is one peak and a longer tail on the left.
     </p>
+
+    <h2>Case 5: U-Shape</h2>
+
+    <p>
+      When both parameters are below 1, for example Beta(0.5, 0.5), the density rises without limit near 0 and near 1. Values close to the ends are more common than values near the middle.
+    </p>
+
+    <h2>Case 6: A Density That Only Falls or Only Rises</h2>
+
+    <p>
+      When α ≤ 1 ≤ β and the two are not both 1, for example Beta(0.5, 3), the density falls from 0 to 1. When α ≥ 1 ≥ β, it rises. There is no interior peak.
+    </p>
+
+    <div class="concept-box" id="esa-beta-lab" aria-labelledby="esa-beta-title" style="min-width:0;overflow-wrap:anywhere">
+    <h3 id="esa-beta-title">Interactive Lab: Shapes of the Beta Distribution</h3>
+    <p>Change α and β and watch the shape. The shaded area is P(X ≤ c).</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:1rem">
+    <label>α (0.1 to 200)
+    <input id="esa-beta-a" type="number" min="0.1" max="200" step="any" value="2" style="display:block;width:100%"></label>
+    <label>β (0.1 to 200)
+    <input id="esa-beta-b" type="number" min="0.1" max="200" step="any" value="5" style="display:block;width:100%"></label>
+    <label>c (0 to 1)
+    <input id="esa-beta-c" type="number" min="0" max="1" step="any" value="0.5" style="display:block;width:100%"></label>
+    </div>
+    <p style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+    <button type="button" class="btn btn-outline" id="esa-beta-flat">Beta(1, 1)</button>
+    <button type="button" class="btn btn-outline" id="esa-beta-right">Beta(2, 5)</button>
+    <button type="button" class="btn btn-outline" id="esa-beta-left">Beta(5, 2)</button>
+    <button type="button" class="btn btn-outline" id="esa-beta-peak">Beta(20, 20)</button>
+    <button type="button" class="btn btn-outline" id="esa-beta-u">Beta(0.5, 0.5)</button>
+    <button type="button" class="btn btn-outline" id="esa-beta-j">Beta(0.5, 3)</button>
+    <button type="button" class="btn btn-outline" id="esa-beta-reset">Reset</button>
+    </p>
+    <p id="esa-beta-status" role="status" aria-live="polite"></p>
+    <figure style="margin:0;max-width:460px">
+    <svg id="esa-beta-chart" viewBox="0 0 360 200" role="img" aria-label="Density of the beta distribution" style="width:100%;height:auto"></svg>
+    <figcaption>Density of X on the interval from 0 to 1. The dashed line marks c. Where the density is unbounded, the curve is cut off at the top of the chart.</figcaption>
+    </figure>
+    <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Summary of the distribution">
+    <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+    <caption>Summary of the distribution</caption>
+    <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+    <tbody id="esa-beta-table"></tbody>
+    </table>
+    </div>
+    </div>
+    <script src="/js/beta-shape-lab.js" defer></script>
 
     <h2>The Mean</h2>
 
@@ -504,7 +553,7 @@ translation_pair: beta-distribution
 
           <tr>
             <td>Gamma</td>
-            <td>Closely related through the beta function</td>
+            <td>For independent X ~ Gamma(α, λ) and Y ~ Gamma(β, λ), X/(X + Y) ~ Beta(α, β)</td>
           </tr>
 
           <tr>

@@ -5,6 +5,8 @@ seo_title: Introduction to Descriptive Statistics in Foundations
 description: Understand how descriptive statistics summarize and organize data using tables, graphs, and numerical measures.
 permalink: /foundations/descriptive-statistics-conceptual-overview/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-descriptive-statistics
 ---
 
 <!-- HERO -->
@@ -18,6 +20,8 @@ sidebar: false
     </div>
 
     <h1>Descriptive Statistics</h1>
+
+    <p><a href="/ar/foundations/descriptive-statistics-conceptual-overview/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Descriptive statistics help us summarize, organize, and understand data before making any conclusions.

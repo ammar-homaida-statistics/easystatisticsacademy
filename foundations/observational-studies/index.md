@@ -4,6 +4,8 @@ title: Observational Studies
 description: Understand observational studies, passive data collection, and why correlation does not imply causation.
 permalink: /foundations/observational-studies/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-observational-studies
 ---
 
 <!-- HERO -->
@@ -18,8 +20,10 @@ sidebar: false
 
     <h1>Observational Studies</h1>
 
+    <p><a href="/ar/foundations/observational-studies/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
+
     <p class="lead">
-      Observational studies collect data without intervention — revealing patterns and relationships, but not causation.
+      Observational studies collect data without intervention — revealing patterns and relationships. Causal conclusions need additional assumptions.
     </p>
 
     <div class="hero-actions">
@@ -99,7 +103,7 @@ sidebar: false
     </ul>
 
     <p>
-      But they cannot prove:
+      On their own, they do not establish:
     </p>
 
     <ul class="bullets">
@@ -115,14 +119,12 @@ sidebar: false
   <h2>Important Clarification</h2>
 
   <p>
-    Observational studies cannot establish causation directly,
-    but they can provide evidence toward causal relationships
+    A single observational study rarely settles a causal question, but such studies can provide evidence toward causal relationships
     when combined with strong assumptions and careful analysis.
   </p>
 
   <p>
-    However, without controlled experiments,
-    causal conclusions are always more uncertain.
+    For example, the conclusion that smoking causes lung cancer rests mainly on many consistent observational studies in humans, supported by laboratory and autopsy evidence. Without random assignment, however, a causal conclusion usually needs stronger assumptions.
   </p>
 </div>
 
@@ -178,7 +180,7 @@ sidebar: false
     <h2>Confounding Variables</h2>
 
     <p>
-      A confounding variable is a hidden factor that affects both variables being studied.
+      A confounding variable is a common cause of the two variables being studied. It may be measured or hidden.
     </p>
 
     <ul class="bullets">
@@ -221,7 +223,7 @@ sidebar: false
     <h2>Limitations</h2>
 
     <ul class="bullets">
-      <li>Cannot establish causation</li>
+      <li>Causal conclusions depend on assumptions that the data cannot fully check</li>
       <li>Vulnerable to confounding</li>
       <li>May contain bias</li>
       <li>Difficult to separate correlation from underlying mechanisms</li>
@@ -261,7 +263,7 @@ sidebar: false
     <h2>What Comes Next?</h2>
 
     <p>
-      To establish causation, we need:
+      The most direct way to study causation uses:
     </p>
 
     <ul class="bullets">

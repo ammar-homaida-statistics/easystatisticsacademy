@@ -4,6 +4,8 @@ title: Surveys
 description: Learn how surveys collect data, why question design matters, and how bias can affect results.
 permalink: /foundations/surveys/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-surveys
 ---
 
 <!-- HERO -->
@@ -17,6 +19,8 @@ sidebar: false
     </div>
 
     <h1>Surveys</h1>
+
+    <p><a href="/ar/foundations/surveys/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Surveys are one of the most common ways to collect data — but they are also one of the easiest ways to introduce bias and error.
@@ -121,20 +125,20 @@ sidebar: false
     <ul class="bullets">
       <li>The sample does not represent the population</li>
       <li>Example: online survey excludes people without internet</li>
-      <li>Results cannot be generalized to the target population</li>
+      <li>Results may not generalize to the target population</li>
     </ul>
 
     <p><strong>2. Response Bias</strong></p>
     <ul class="bullets">
       <li>People give inaccurate answers</li>
       <li>Example: sensitive questions (income, behavior)</li>
+      <li>Includes social desirability and recall bias</li>
     </ul>
 
     <p><strong>3. Nonresponse Bias</strong></p>
     <ul class="bullets">
       <li>People who respond differ from those who do not</li>
       <li>This creates systematic differences in the data</li>
-      <li>Includes social desirability and recall bias</li>
     </ul>
 
     <p><strong>4. Question Wording Bias</strong></p>
@@ -207,12 +211,12 @@ sidebar: false
   </p>
 
   <ul class="bullets">
-    <li>Highly dissatisfied or highly satisfied individuals are more likely to respond</li>
-    <li>The sample does not represent all employees</li>
+    <li>Highly dissatisfied or highly satisfied individuals may be more likely to respond</li>
+    <li>The sample may not represent all employees</li>
   </ul>
 
   <p>
-    This leads to biased results.
+    This can bias the results.
   </p>
 </div>
 
@@ -222,7 +226,7 @@ sidebar: false
 
     <ul class="bullets">
       <li>Use neutral wording</li>
-      <li>Ensure representative sampling</li>
+      <li>Use a sampling method that suits the target population</li>
       <li>Avoid ambiguous questions</li>
       <li>Test the survey before use</li>
     </ul>
@@ -233,7 +237,7 @@ sidebar: false
     <h2>Key Limitation</h2>
 
     <p>
-  Bias introduces systematic error, which cannot be reduced by larger samples.
+  Bias introduces systematic error, which a larger sample alone does not reduce.
 </p>
 
     <p>

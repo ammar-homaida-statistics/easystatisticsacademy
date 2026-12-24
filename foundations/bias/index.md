@@ -4,6 +4,8 @@ title: Bias
 description: Understand bias as systematic error in data collection and analysis, and why it cannot be fixed by increasing sample size.
 permalink: /foundations/bias/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-bias
 ---
 
 <!-- HERO -->
@@ -18,8 +20,10 @@ sidebar: false
 
     <h1>Bias</h1>
 
+    <p><a href="/ar/foundations/bias/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
+
     <p class="lead">
-      Bias is systematic error that distorts results — and unlike random error, it cannot be fixed by larger samples.
+      Bias is systematic error that distorts results — and unlike random error, it is not fixed by a larger sample alone.
     </p>
 
     <div class="hero-actions">
@@ -52,7 +56,7 @@ sidebar: false
     <ul class="bullets">
       <li>Not random</li>
       <li>Not balanced</li>
-      <li>Not reduced by larger samples</li>
+      <li>Not reduced by a larger sample alone</li>
     </ul>
   </div>
 
@@ -66,7 +70,7 @@ sidebar: false
 
   <ul class="bullets">
     <li>The sample is not representative of the population</li>
-    <li>The estimate will be consistently too high</li>
+    <li>The estimate will be too high on average</li>
   </ul>
 
   <p>
@@ -85,13 +89,13 @@ sidebar: false
 
     <p><strong>2. Measurement Bias</strong></p>
     <ul class="bullets">
-      <li>Data is measured incorrectly</li>
+      <li>Data is measured with a consistent error</li>
       <li>Example: faulty instrument</li>
     </ul>
 
     <p><strong>3. Response Bias</strong></p>
     <ul class="bullets">
-      <li>Participants give inaccurate answers</li>
+      <li>Participants give systematically inaccurate answers</li>
     </ul>
 
     <p><strong>4. Selection Bias</strong></p>
@@ -105,7 +109,7 @@ sidebar: false
     <h2>Key Property of Bias</h2>
 
     <p>
-      Bias does NOT disappear with larger sample size.
+      Bias that comes from how the data are collected does NOT disappear with a larger sample size.
     </p>
 
     <p>
@@ -113,8 +117,8 @@ sidebar: false
     </p>
 
     <ul class="bullets">
-      <li>Small biased sample → wrong</li>
-      <li>Large biased sample → still wrong</li>
+      <li>Small biased sample → off target</li>
+      <li>Large biased sample → still off target</li>
     </ul>
 
     <p>
@@ -136,7 +140,7 @@ sidebar: false
     </p>
 
     <p>
-      Bias does not.
+      Bias from data collection does not.
     </p>
   </div>
 
@@ -193,7 +197,7 @@ sidebar: false
 
     <ul class="bullets">
       <li>Leads to incorrect conclusions</li>
-      <li>Cannot be fixed later by analysis</li>
+      <li>Hard to correct later: any correction needs extra information and assumptions</li>
       <li>Often hidden and unnoticed</li>
     </ul>
 
@@ -225,7 +229,7 @@ sidebar: false
     </p>
 
     <ul class="bullets">
-      <li>All results are unreliable</li>
+      <li>Results can mislead, however many observations there are</li>
     </ul>
   </div>
 

@@ -101,16 +101,18 @@ paths_styles: true
       <a class="card-foot" href="/courses/regression/module-2/interaction-terms/">Open lesson →</a>
     </div>
 
-    <div class="card card-muted">
+    <div class="card">
       <h3>2.11 Polynomial Terms and Model Specification</h3>
       <p>Curvature, transformations of predictors, and omitting versus including variables.</p>
-      <p class="muted-mini">Status: In preparation</p>
+      <p class="muted-mini">Status: Available</p>
+      <a class="card-foot" href="/courses/regression/module-2/polynomial-terms-model-specification/">Open lesson →</a>
     </div>
 
-    <div class="card card-muted">
+    <div class="card">
       <h3>2.12 Case Study</h3>
       <p>A complete multiple regression analysis of the Auto MPG data in R and Python.</p>
-      <p class="muted-mini">Status: In preparation</p>
+      <p class="muted-mini">Status: Available</p>
+      <a class="card-foot" href="/courses/regression/module-2/case-study/">Open lesson →</a>
     </div>
 
   </div>

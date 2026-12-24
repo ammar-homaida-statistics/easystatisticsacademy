@@ -315,7 +315,7 @@ translation_pair: fnd-populations
 
       <a class="btn btn-outline" href="/ar/">الدروس العربية</a>
 
-      <a class="btn" href="/foundations/samples/" hreflang="en" lang="en" dir="ltr">Next: Samples (English)</a>
+      <a class="btn" href="/ar/foundations/samples/">التالي: العيّنات ←</a>
 
       </div>
 

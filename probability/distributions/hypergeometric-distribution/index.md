@@ -102,8 +102,7 @@ math: true
     </p>
 
     <p>
-      As a result,
-      probabilities change after each draw.
+      As a result, the result of one draw changes the probabilities for the next one. Before any result is known, every draw has the same success probability, K/N.
     </p>
 
     <div class="example-box">
@@ -149,7 +148,7 @@ math: true
       X follows a hypergeometric distribution.
     </p>
 
-    <h2>The Four Parameters</h2>
+    <h2>The Three Parameters</h2>
 
     <p>
       A hypergeometric distribution has three parameters (N, K, n);
@@ -470,9 +469,9 @@ P(X=x)=\frac{\binom{K}{x}\binom{N-K}{n-x}}{\binom{N}{n}},
           </tr>
 
           <tr>
-            <td>Probability Constant?</td>
-            <td>Yes</td>
-            <td>No</td>
+            <td>Success probability of a draw, given the earlier results</td>
+            <td>Always p</td>
+            <td>Changes with the results</td>
           </tr>
 
           <tr>

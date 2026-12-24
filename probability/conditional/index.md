@@ -4,6 +4,8 @@ title: Block 2 — Conditional Probability & Bayes
 description: Learn conditional probability, the multiplication rule, the law of total probability, Bayes' theorem, and how new information updates uncertainty.
 permalink: /probability/conditional/
 sidebar: false
+learning_resource: true
+translation_pair: conditional-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -41,6 +43,8 @@ sidebar: false
       </div>
 
       <h1>Block 2 — Conditional Probability & Bayes</h1>
+
+      <p><a href="/ar/probability/conditional/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذه الوحدة بالعربية</a></p>
 
       <p class="lead">
         Probability changes when information changes.

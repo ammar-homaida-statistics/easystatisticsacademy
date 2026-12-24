@@ -4,6 +4,8 @@ title: Block 2 — Confidence Intervals
 description: "Build confidence intervals correctly: the logic of coverage, margin of error, critical values (z/t), and interval construction for means, proportions, and comparisons."
 permalink: /inference/confidence-intervals/
 sidebar: false
+learning_resource: true
+translation_pair: confidence-intervals-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -43,6 +45,8 @@ sidebar: false
       </div>
 
       <h1>Block 2 — Confidence Intervals</h1>
+
+      <p><a href="/ar/inference/confidence-intervals/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذه الوحدة بالعربية</a></p>
 
       <p class="lead">
         Confidence intervals provide a structured way to quantify uncertainty

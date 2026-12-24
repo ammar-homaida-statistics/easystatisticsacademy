@@ -14,7 +14,7 @@ translation_pair: what-is-model-fit
 <h1>ما ملاءمة النموذج؟</h1>
 <p class="lead">لا يكون نموذج الانحدار مفيدًا إلا إذا مثّل العلاقة بين المتنبئات والنتائج تمثيلًا كافيًا.</p>
 <p class="lead">وتصف <strong>ملاءمة النموذج</strong> مدى نجاح النموذج الإحصائي في تفسير البيانات المرصودة، ومدى قرب تنبؤاته من الواقع.</p>
-<p><a href="/modeling/model-fit-comparison/what-is-model-fit/" lang="en" dir="ltr">English version</a> · <a href="/modeling/model-fit-comparison/" hreflang="en" lang="en" dir="ltr">Block home: Model Fit &amp; Comparison (English)</a></p>
+<p><a href="/modeling/model-fit-comparison/what-is-model-fit/" lang="en" dir="ltr">English version</a> · <a href="/ar/modeling/model-fit-comparison/">صفحة الوحدة: ملاءمة النماذج ومقارنتها</a></p>
 </div></section>
 <section><div class="content-narrow">
 
@@ -135,7 +135,7 @@ translation_pair: what-is-model-fit
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/modeling/model-fit-comparison/" hreflang="en" lang="en" dir="ltr">← Back to Block Home (English)</a>
+<a class="btn btn-outline" href="/ar/modeling/model-fit-comparison/">→ صفحة الوحدة</a>
 <a class="btn" href="/ar/modeling/model-fit-comparison/r-squared/">التالي: معامل التحديد R² ←</a>
 </div>
 </div></section>

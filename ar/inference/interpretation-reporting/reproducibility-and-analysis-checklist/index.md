@@ -213,6 +213,6 @@ translation_pair: reproducibility-and-analysis-checklist
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/inference/interpretation-reporting/tables-figures-and-visual-communication/">→ السابق: الجداول والأشكال والتواصل البصري</a>
-<a class="btn" href="/inference/assumptions-robustness/" hreflang="en" lang="en" dir="ltr">Next Block: Assumptions &amp; Robustness (English) →</a>
+<a class="btn" href="/ar/inference/assumptions-robustness/">الوحدة التالية: الافتراضات والحصانة ←</a>
 </div>
 </div></section>

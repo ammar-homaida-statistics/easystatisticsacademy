@@ -4,6 +4,8 @@ title: Block 6 — Interpretation & Reporting
 description: "Interpret and report inference correctly: what p-values and confidence intervals mean, effect sizes, practical significance, multiple testing, and clear scientific communication."
 permalink: /inference/interpretation-reporting/
 sidebar: false
+learning_resource: true
+translation_pair: interpretation-reporting-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -43,6 +45,8 @@ sidebar: false
       </div>
 
       <h1>Block 6 — Interpre<wbr>tation & Reporting</h1>
+
+      <p><a href="/ar/inference/interpretation-reporting/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذه الوحدة بالعربية</a></p>
 
       <p class="lead">
         Correct statistical analysis requires correct interpretation.

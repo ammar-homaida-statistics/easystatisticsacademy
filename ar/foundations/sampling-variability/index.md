@@ -154,6 +154,7 @@ for _ in range(5):
 <section class="section section-slim"><div class="callout"><div class="callout-copy">
 <h2>التنقل</h2>
 <div class="hero-actions">
+  <a class="btn btn-outline" href="/ar/foundations/samples/">→ السابق: العيّنات</a>
   <a class="btn btn-outline" href="/ar/">الصفحة العربية</a>
   <a class="btn" href="/ar/foundations/parameters/">التالي: المعلمات ←</a>
   <a class="btn btn-outline" href="/foundations/sampling-variability/" lang="en" dir="ltr">English lesson</a>

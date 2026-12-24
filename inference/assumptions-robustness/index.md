@@ -4,6 +4,8 @@ title: Block 7 — Assumptions & Robustness
 description: "Learn what can break inference and how to be robust: assumptions vs design, diagnostics, outliers, bootstrap methods, and sensitivity analysis."
 permalink: /inference/assumptions-robustness/
 sidebar: false
+learning_resource: true
+translation_pair: assumptions-robustness-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -43,6 +45,8 @@ sidebar: false
       </div>
 
       <h1>Block 7 — Assumptions & Robustness</h1>
+
+      <p><a href="/ar/inference/assumptions-robustness/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذه الوحدة بالعربية</a></p>
 
       <p class="lead">
         Statistical methods are only as trustworthy as the assumptions behind them.

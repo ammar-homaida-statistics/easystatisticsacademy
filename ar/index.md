@@ -15,10 +15,13 @@ lang: ar
 <p><a href="/ar/inference/classical-tests/cohens-kappa/">معامل كوهين كابا لاتفاق المقيّمين — مع كابا الموزونة ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/fisher-exact-vs-chi-square/">اختبار فيشر الدقيق مقابل كاي تربيع لجداول 2 × 2 — مع تصحيح ييتس ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/exact-binomial-vs-z-test/">الاختبار الحدّاني الدقيق مقابل اختبار Z لنسبة واحدة — مع مختبر تفاعلي</a></p>
+<p><a href="/ar/inference/hypothesis-testing/">وحدة اختبار الفرضيات — صفحة الوحدة بعشرة دروس</a></p>
 <p><a href="/ar/inference/hypothesis-testing/p-value-meaning/">معنى القيمة الاحتمالية (p-value) — مع مختبر تفاعلي</a></p>
+<p><a href="/ar/inference/power-sample-size/">وحدة القوة وحجم العيّنة — صفحة الوحدة بثمانية دروس</a></p>
 <p><a href="/ar/inference/power-sample-size/what-is-statistical-power/">ما القوة الإحصائية؟ — مع مثال محسوب لاختبار z</a></p>
 <p><a href="/ar/inference/hypothesis-testing/significance-level-alpha/">مستوى الدلالة (α) — قاعدة القرار وصلتها بفترات الثقة</a></p>
 <p><a href="/ar/inference/power-sample-size/effect-size-and-practical-importance/">حجم الأثر والأهمية العملية — مع مثال محسوب لكوهين d</a></p>
+<p><a href="/ar/inference/assumptions-robustness/">وحدة الافتراضات والحصانة — صفحة الوحدة بعشرة دروس</a></p>
 <p><a href="/ar/inference/assumptions-robustness/robust-alternatives-nonparametric/">البدائل الحصينة والطرق اللامعلمية — درس عربي ومختبرا مان–ويتني/ويلكوكسون وكروسكال–واليس</a></p>
 <p><a href="/ar/inference/hypothesis-testing/test-statistic-standardization/">إحصائية الاختبار والمعايرة — درس عربي</a></p>
 <p><a href="/ar/inference/hypothesis-testing/one-sided-vs-two-sided/">الاختبارات أحادية الطرف وثنائية الطرف — درس عربي</a></p>
@@ -28,6 +31,7 @@ lang: ar
 <p><a href="/ar/inference/hypothesis-testing/what-is-a-hypothesis-test/">ما اختبار الفرضية؟ — درس عربي</a></p>
 <p><a href="/ar/inference/hypothesis-testing/ci-and-test-connection/">فترات الثقة واختبارات الفرضيات — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/assumptions-robustness/heteroscedasticity-variance-issues/">عدم تجانس التباين — درس عربي ومختبر ليفين وبراون–فورسايث</a></p>
+<p><a href="/ar/inference/confidence-intervals/">وحدة فترات الثقة — صفحة الوحدة باثني عشر درسًا</a></p>
 <p><a href="/ar/inference/confidence-intervals/critical-values-z-and-t/">القيم الحرجة لتوزيعي z وt — درس عربي مع جدول مدقَّق</a></p>
 <p><a href="/ar/inference/hypothesis-testing/practical-significance/">الأهمية العملية — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/confidence-intervals/interval-blueprint-estimate-plus-minus/">مخطط فترة الثقة: التقدير ± هامش الخطأ — درس عربي</a></p>
@@ -52,6 +56,7 @@ lang: ar
 <p><a href="/ar/inference/power-sample-size/underpowered-studies/">الدراسات منخفضة القوة — درس عربي ومستكشف خطأَي الإشارة والمقدار</a></p>
 <p><a href="/ar/inference/power-sample-size/software-and-power-analysis/">البرمجيات وتحليل القوة — درس عربي</a></p>
 <p><a href="/ar/inference/assumptions-robustness/sensitivity-analysis-and-specification/">تحليل الحساسية والتوصيف — درس عربي ومختبر تفاعلي</a></p>
+<p><a href="/ar/inference/interpretation-reporting/">وحدة التفسير وإعداد التقارير — صفحة الوحدة بثمانية دروس</a></p>
 <p><a href="/ar/inference/interpretation-reporting/p-values-what-they-mean/">القيم الاحتمالية وما تعنيه — درس عربي</a></p>
 <p><a href="/ar/inference/interpretation-reporting/statistical-vs-practical-significance/">الدلالة الإحصائية والأهمية العملية — درس عربي</a></p>
 <p><a href="/ar/inference/interpretation-reporting/interpreting-confidence-intervals/">تفسير فترات الثقة — درس عربي</a></p>
@@ -105,6 +110,7 @@ lang: ar
 <p><a href="/ar/modeling/diagnostics/influence/">التأثير — درس عربي مع مثال محسوب</a></p>
 <p><a href="/ar/modeling/diagnostics/cooks-distance/">مسافة كوك — درس عربي ومستكشف تفاعلي</a></p>
 <p><a href="/ar/modeling/diagnostics/diagnostic-workflow/">سير العمل التشخيصي — درس عربي في تقييم النموذج بإحدى عشرة خطوة</a></p>
+<p><a href="/ar/modeling/model-fit-comparison/">وحدة ملاءمة النماذج ومقارنتها — صفحة الوحدة بتسعة دروس</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/what-is-model-fit/">ما ملاءمة النموذج؟ — درس عربي يفتتح وحدة ملاءمة النماذج ومقارنتها</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/r-squared/">معامل التحديد R² في مقارنة النماذج — درس عربي</a></p>
 <p><a href="/ar/modeling/model-fit-comparison/adjusted-r-squared/">معامل التحديد المعدَّل — أول درس عربي في النمذجة مع مستكشف تفاعلي</a></p>
@@ -205,14 +211,25 @@ lang: ar
 <p><a href="/ar/foundations/binary-data/">البيانات الثنائية — درس عربي في أساسيات الإحصاء</a></p>
 <p><a href="/ar/foundations/measurement-scales/">مقاييس القياس — درس عربي مع أسئلة تفاعلية</a></p>
 <p><a href="/ar/foundations/populations/">المجتمعات — درس عربي في أساسيات الإحصاء</a></p>
+<p><a href="/ar/foundations/samples/">العيّنات — درس عربي في المعاينة والتمثيل</a></p>
 <p><a href="/ar/foundations/what-you-can-and-cannot-do-with-each-scale/">ما الذي يمكنك فعله بكل مقياس قياس؟ — درس عربي ومستكشف تفاعلي لترميز الإجابات الرتبية</a></p>
 <p><a href="/ar/foundations/parameters/">المعلمات في أسس الإحصاء — درس عربي في الترميز مع مثال محلول</a></p>
 <p><a href="/ar/foundations/statistics/">الإحصاءات في أسس الإحصاء — درس عربي يسرد كل العيّنات الممكنة</a></p>
+<p><a href="/ar/foundations/parameters-vs-statistics/">المعلمات مقابل الإحصاءات — درس عربي يقود إلى الاستدلال</a></p>
 <p><a href="/ar/foundations/data-collection-vs-data-analysis/">جمع البيانات مقابل تحليل البيانات — درس عربي عن عيوب لا يصلحها التحليل</a></p>
+<p><a href="/ar/foundations/surveys/">المسوح — درس عربي في أنواع تحيز المسوح</a></p>
+<p><a href="/ar/foundations/observational-studies/">الدراسات الرصدية — درس عربي في الارتباط والسببية والإرباك</a></p>
+<p><a href="/ar/foundations/experiments/">التجارب — درس عربي ومختبر تفاعلي للتوزيع العشوائي</a></p>
 <p><a href="/ar/foundations/ethical-considerations-in-data-collection/">الاعتبارات الأخلاقية في جمع البيانات — درس عربي بحالات واقعية وقائمة أسئلة</a></p>
+<p><a href="/ar/foundations/bias/">التحيز — درس عربي في الخطأ المنهجي</a></p>
 <p><a href="/ar/foundations/random-error-vs-systematic-error/">الخطأ العشوائي مقابل الخطأ المنهجي — درس عربي ومستكشف تفاعلي للتحيز والضجيج</a></p>
+<p><a href="/ar/foundations/outliers-conceptual-introduction/">القيم الشاذة — درس عربي تمهيدي في فحص القيم غير المعتادة</a></p>
+<p><a href="/ar/foundations/descriptive-statistics-conceptual-overview/">الإحصاء الوصفي — نظرة عامة بالعربية</a></p>
+<p><a href="/ar/foundations/inferential-statistics-conceptual-overview/">الإحصاء الاستدلالي — نظرة عامة بالعربية</a></p>
+<p><a href="/ar/foundations/why-probability-is-needed/">لماذا نحتاج إلى الاحتمالات؟ — درس عربي في قياس عدم اليقين</a></p>
 <p><a href="/ar/foundations/common-statistical-misconceptions/">مفاهيم إحصائية خاطئة شائعة — درس عربي بأربعة أمثلة موثقة</a></p>
 <p><a href="/ar/foundations/why-statistical-literacy-matters/">لماذا تهمّ الثقافة الإحصائية؟ — درس عربي بثلاث حالات واقعية</a></p>
+<p><a href="/ar/foundations/how-all-of-this-fits-together/">كيف تترابط كل هذه الأفكار؟ — درس عربي يربط أفكار الأساسيات</a></p>
 <p><a href="/ar/foundations/what-comes-next-descriptive-statistics/">ما بعد الأساسيات: الإحصاء الوصفي — درس عربي ختامي مع أسئلة للتدرب</a></p>
 <p><a href="/ar/probability/basics/">وحدة أساسيات الاحتمالات — ثمانية دروس عربية</a></p>
 <p><a href="/ar/probability/basics/what-is-probability/">ما الاحتمال؟ — درس عربي</a></p>
@@ -263,8 +280,11 @@ lang: ar
 <p><a href="/ar/inference/classical-tests/one-sample-t-test-for-mean/">اختبار t لعينة واحدة لمتوسط المجتمع — درس ومختبر عربي</a></p>
 <p><a href="/ar/inference/classical-tests/one-sample-z-test-for-mean/">اختبار Z لعينة واحدة لمتوسط المجتمع — مع مختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/decision-framework-and-assumptions/">إطار اتخاذ القرار والافتراضات في الاختبارات الإحصائية — درس عربي</a></p>
+<p><a href="/ar/probability/conditional/">وحدة الاحتمال الشرطي ونظرية بايز — صفحة الوحدة بستة دروس</a></p>
+<p><a href="/ar/probability/random-variables/">وحدة المتغيرات العشوائية — صفحة الوحدة بستة دروس</a></p>
 <ul><li><a href="/ar/probability/random-variables/expectation/">القيمة المتوقعة والتباين — درس عربي ومختبر تفاعلي</a></li><li><a href="/ar/probability/random-variables/cumulative-distribution-function/">دالة التوزيع التراكمي (CDF) — شرح عربي ومختبر برنولي والتوزيع المنتظم</a></li><li><a href="/ar/probability/random-variables/continuous-random-variables/">المتغيرات العشوائية المتصلة ودالة الكثافة — درس ومختبر تفاعلي</a></li><li><a href="/ar/probability/random-variables/discrete-random-variables/">المتغيرات العشوائية المنفصلة ودالة الكتلة الاحتمالية — مع مختبر تفاعلي</a></li><li><a href="/ar/probability/random-variables/what-is-a-random-variable/">ما المتغير العشوائي؟ — شرح عربي ومختبر رمي قطعتين</a></li><li><a href="/ar/probability/conditional/base-rate-neglect-and-fallacies/">إهمال المعدل الأساسي والمغالطات الاحتمالية — درس عربي مع مختبر بايز</a></li><li><a href="/ar/probability/conditional/tree-diagrams/">مخططات الشجرة الاحتمالية — شرح عربي ومختبر تفاعلي</a></li><li><a href="/ar/probability/conditional/multiplication-rule/">قاعدة الضرب في الاحتمالات — مع شجرة احتمالات تفاعلية</a></li><li><a href="/ar/probability/conditional/law-of-total-probability/">قانون الاحتمال الكلي — ثلاث مجموعات ومختبر تفاعلي</a></li><li><a href="/ar/inference/assumptions-robustness/bootstrap-as-robust-tool/">بوتستراب: إعادة المعاينة لتقدير عدم اليقين — مع مختبر تفاعلي</a></li><li><a href="/ar/foundations/sampling-variability/">تباين المعاينة — مع مختبر المحاكاة التفاعلي</a></li><li><a href="/ar/foundations/missing-data/">البيانات المفقودة — مع مختبر تفاعلي لآليات الفقد والانحياز</a></li><li><a href="/ar/descriptive/spread/standard-deviation/">الانحراف المعياري — مع مختبر تفاعلي للتباين والانحراف المعياري</a></li><li><a href="/ar/probability/lln-clt/central-limit-theorem/">نظرية الحد المركزي — مع مختبر محاكاة تفاعلي</a></li><li><a href="/ar/probability/conditional/bayes-theorem/">نظرية بايز — مع مختبر تفاعلي للاحتمالات اللاحقة</a></li><li><a href="/ar/inference/hypothesis-testing/type1-type2-errors/">أخطاء النوع الأول والثاني في اختبار الفرضيات — مع مختبر تفاعلي</a></li><li><a href="/ar/descriptive/spread/coefficient-of-variation/">معامل الاختلاف — درس ومختبر تفاعلي لمقارنة التشتت النسبي</a></li><li><a href="/ar/mathematical-statistics/fisher-information-and-efficiency/cramer-rao-lower-bound/">حد كرامر–راو الأدنى للتباين ومعلومات فيشر — مع مختبر تفاعلي</a></li><li><a href="/ar/inference/confidence-intervals/what-is-a-confidence-interval/">ما فترة الثقة؟ — مع مختبر تفاعلي لتغطية فترات الثقة</a></li></ul>
 <p><a href="/ar/descriptive/center/mean-vs-median/">المتوسط الحسابي والوسيط — مقارنة ومختبر تفاعلي</a></p>
+<p><a href="/ar/probability/distributions/">وحدة التوزيعات الشائعة — صفحة الوحدة باثني عشر درسًا</a></p>
 <p><a href="/ar/probability/distributions/binomial-distribution/">التوزيع ذو الحدين — درس عربي وحاسبة احتمالية تفاعلية</a></p>
 <p><a href="/ar/probability/distributions/poisson-distribution/">التوزيع البواسوني — درس عربي ومختبر تفاعلي لزمن الانتظار الأسي</a></p>
 <p><a href="/ar/probability/distributions/geometric-distribution/">التوزيع الهندسي — شرح عربي ومختبر تفاعلي للانتظار حتى أول نجاح</a></p>

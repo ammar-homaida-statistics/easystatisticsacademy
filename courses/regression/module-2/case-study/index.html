@@ -1,0 +1,604 @@
+---
+layout: default
+title: "Case Study: Weight and Fuel Use — Regression Course, Lesson 2.12"
+description: "A complete multiple regression analysis of the Auto MPG data in R and Python: choice of the response, specification, diagnostics, robust standard errors and report."
+permalink: /courses/regression/module-2/case-study/
+sidebar: false
+math: true
+learning_resource: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Course</span>
+      <span class="badge">Regression Analysis</span>
+      <span class="badge">Module 2 · Multiple Regression</span>
+      <span class="badge">Lesson 2.12</span>
+    </div>
+    <h1>Lesson 2.12 — Case Study: Weight and Fuel Use</h1>
+    <p class="lead">A complete analysis from the question to the report, with the choices that a table of coefficients does not show.</p>
+    <p class="muted-mini">Level: Intermediate · Study time: 60 min + exercises · Prerequisites: Lessons 2.5 to 2.11 · Data: Auto MPG (UCI, CC BY 4.0)</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/courses/regression/module-2/">Module 2 lessons</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-2-12.py">Python script</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-2-12.R">R script</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol><li><a href="#learning-objectives">Learning objectives</a></li><li><a href="#motivation">Motivation</a></li><li><a href="#plan-of-the-analysis">Plan of the analysis</a></li><li><a href="#theory-used-in-this-case">Theory used in this case</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#common-misconceptions">Common misconceptions</a></li><li><a href="#key-takeaways">Key takeaways</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#references">References</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> Learning objectives</h2>
+<p>By the end of this lesson you will be able to:</p>
+<ol type="1">
+<li>turn a practical question into a regression model, and say what the model cannot answer;</li>
+<li>compare models whose responses are on different scales;</li>
+<li>react to unequal variances with robust standard errors, and see where this is not enough;</li>
+<li>report estimates, a prediction and the limits of an analysis in plain words.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> Motivation</h2>
+<p>This lesson uses the tools of Module 2 together, in the order of a real analysis. The question is: <strong>how is the weight of a car related to its fuel use, for cars with the same horsepower, model year and region of origin?</strong></p>
+<p>Two things make the case instructive. The variable in the file, miles per gallon, is not the best response. And one assumption fails even in the final model, so the analysis has to say which results survive.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="plan-of-the-analysis"><span class="header-section-number">3</span> Plan of the analysis</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Decision</th>
+<th>Section</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>question, data and missing values</td>
+<td>5.1</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>scale of the response</td>
+<td>5.2</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>assumptions, standard errors, influence</td>
+<td>5.3</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>answer, prediction and limits</td>
+<td>5.4</td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>What was decided before looking at the results</strong>
+</p>
+<p>The predictors follow from the question: weight, and the variables to be held fixed. No predictor is removed because of its <span class="math inline">\(p\)</span>-value. The scale of the response was chosen from the data in Step 2, and the report says so.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory-used-in-this-case"><span class="header-section-number">4</span> Theory used in this case</h2>
+<h3 data-number="4.1" id="fuel-use-instead-of-miles-per-gallon"><span class="header-section-number">4.1</span> Fuel use instead of miles per gallon</h3>
+<p>Fuel use for a fixed distance is <span class="math inline">\(u = 100/\text{mpg}\)</span>, in gallons per 100 miles. Simple physics suggests that the fuel needed for a given distance grows roughly in proportion to weight. If <span class="math inline">\(u\)</span> is linear in weight, then mpg is proportional to <span class="math inline">\(1/u\)</span> and <strong>must</strong> be curved. The scale also changes what a difference means: from 10 to 12 mpg saves 1.67 gallons per 100 miles, from 30 to 32 mpg only 0.21.</p>
+<h3 data-number="4.2" id="comparing-models-with-different-responses"><span class="header-section-number">4.2</span> Comparing models with different responses</h3>
+<p><span class="math inline">\(R^2\)</span>, AIC and <span class="math inline">\(\hat\sigma\)</span> cannot be compared between mpg, <span class="math inline">\(\log(\text{mpg})\)</span> and <span class="math inline">\(u\)</span>, because they measure errors in different units. A fair comparison predicts cars that were not used for the fit, transforms each prediction back, and measures all errors in mpg. Tenfold cross-validation does this.</p>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>A detail about transforming back</strong>
+</p>
+<p>If <span class="math inline">\(u\)</span> has a symmetric distribution around its mean, <span class="math inline">\(100/\hat u\)</span> estimates the <strong>median</strong> of mpg, not its mean. The end points of a prediction interval can be transformed directly, because <span class="math inline">\(100/u\)</span> is monotone: the two limits only change places.</p>
+</div>
+<h3 data-number="4.3" id="unequal-variances"><span class="header-section-number">4.3</span> Unequal variances</h3>
+<p>If A2 fails, <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> is still unbiased, but the usual standard errors are not valid. The HC3 estimator replaces <span class="math inline">\(\hat\sigma^2\)</span> by one term for each observation: <span class="math display">\[\mathbf{C}\Big(\sum_{i=1}^{n} \tfrac{e_i^2}{(1 - h_{ii})^2}\,\mathbf{x}_i\mathbf{x}_i^\top\Big)\mathbf{C},\]</span> with <span class="math inline">\(\mathbf{C} = (\mathbf{X}^\top\mathbf{X})^{-1}\)</span> and the leverage <span class="math inline">\(h_{ii}\)</span>. Intervals built from it are approximate, not exact. They concern the <strong>coefficients and the mean</strong>. A prediction interval for one car also needs the variance of that car, and HC3 does not supply it.</p>
+<p>The studentized Breusch–Pagan test (Koenker 1981) regresses <span class="math inline">\(e_i^2\)</span> on the predictors. Under equal variances, <span class="math inline">\(n\)</span> times the <span class="math inline">\(R^2\)</span> of this regression is approximately <span class="math inline">\(\chi^2\)</span> distributed, with one degree of freedom per predictor.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> Worked example</h2>
+<h3 data-number="5.1" id="question-and-data"><span class="header-section-number">5.1</span> Question and data</h3>
+<p>The file contains 398 cars from the model years 1970 to 1982. Horsepower is missing for 6 of them, and we use the 392 complete cars. This is safe if the reason for the missing values is unrelated to fuel use given the other predictors, which we cannot check. With 1.5% of the cars, the possible damage is small.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Region</th>
+<th>Gallons per 100 miles</th>
+<th>Weight (1000 lb)</th>
+<th>Horsepower (100 hp)</th>
+<th>Cars</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>USA</td>
+<td>5.49</td>
+<td>3.37</td>
+<td>1.19</td>
+<td>245</td>
+</tr>
+<tr class="even">
+<td>Europe</td>
+<td>3.82</td>
+<td>2.43</td>
+<td>0.81</td>
+<td>68</td>
+</tr>
+<tr class="odd">
+<td>Japan</td>
+<td>3.43</td>
+<td>2.22</td>
+<td>0.80</td>
+<td>79</td>
+</tr>
+</tbody>
+</table></div>
+<p>Weight and horsepower have the correlation 0.86. A simple comparison of heavy and light cars would mix the two.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+raw &lt;- read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;)
+auto &lt;- transform(na.omit(raw), w = weight / 1000, hp = horsepower / 100, year = model_year - 76,
+                  region = factor(origin, levels = 1:3, labels = c(&quot;USA&quot;, &quot;Europe&quot;, &quot;Japan&quot;)),
+                  use = 100 / mpg)           # gallons per 100 miles
+c(cars = nrow(raw), complete = nrow(auto), missing_horsepower = sum(is.na(raw$horsepower)))
+aggregate(cbind(use, w, hp) ~ region, data = auto, FUN = mean)
+round(cor(auto[c(&quot;use&quot;, &quot;w&quot;, &quot;hp&quot;, &quot;year&quot;)]), 2)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+raw = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None, names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;)
+auto[&quot;w&quot;], auto[&quot;hp&quot;], auto[&quot;year&quot;] = auto[&quot;weight&quot;] / 1000, auto[&quot;horsepower&quot;] / 100, auto[&quot;model_year&quot;] - 76
+auto[&quot;region&quot;] = auto[&quot;origin&quot;].map({1: &quot;USA&quot;, 2: &quot;Europe&quot;, 3: &quot;Japan&quot;})
+auto[&quot;use&quot;] = 100 / auto[&quot;mpg&quot;]              # gallons per 100 miles
+print(f&quot;cars: {len(raw)}, complete: {len(auto)}, missing horsepower: {raw[&#x27;horsepower&#x27;].isna().sum()}&quot;)
+print(auto.groupby(&quot;region&quot;)[[&quot;use&quot;, &quot;w&quot;, &quot;hp&quot;]].mean().round(2).assign(cars=auto[&quot;region&quot;].value_counts()).to_string())
+print(auto[[&quot;use&quot;, &quot;w&quot;, &quot;hp&quot;, &quot;year&quot;]].corr().round(2).to_string())</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>cars: 398, complete: 392, missing horsepower: 6
+         use     w    hp  cars
+region                        
+Europe  3.82  2.43  0.81    68
+Japan   3.43  2.22  0.80    79
+USA     5.49  3.37  1.19   245
+       use     w    hp  year
+use   1.00  0.89  0.85 -0.56
+w     0.89  1.00  0.86 -0.31
+hp    0.85  0.86  1.00 -0.42
+year -0.56 -0.31 -0.42  1.00</code></pre>
+</details>
+</div>
+<h3 data-number="5.2" id="which-scale"><span class="header-section-number">5.2</span> Which scale?</h3>
+<p>All models contain weight, horsepower, model year and region.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Response</th>
+<th>RESET <span class="math inline">\(F\)</span></th>
+<th><span class="math inline">\(p\)</span></th>
+<th>Prediction error (mpg)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>mpg, straight lines</td>
+<td>75.1</td>
+<td>< 0.0001</td>
+<td>3.37</td>
+</tr>
+<tr class="even">
+<td>mpg with <span class="math inline">\(w^2\)</span> and <span class="math inline">\(\text{hp}^2\)</span></td>
+<td>18.1</td>
+<td>< 0.0001</td>
+<td>2.95</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\log(\text{mpg})\)</span></td>
+<td>21.7</td>
+<td>< 0.0001</td>
+<td>2.97</td>
+</tr>
+<tr class="even">
+<td>gallons per 100 miles</td>
+<td>1.3</td>
+<td>0.28</td>
+<td>2.96</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three models predict about equally well. Only the model for fuel use shows no sign of a wrong form, and it needs neither curved terms nor a special explanation. We continue with it.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code># Uses auto from Section 5.1 (run that code first).
+reset &lt;- function(model) {
+  d &lt;- transform(auto, f = as.vector(scale(fitted(model))))
+  anova(model, lm(update(formula(model), . ~ . + I(f^2) + I(f^3)), data = d))[2, c(&quot;F&quot;, &quot;Pr(&gt;F)&quot;)]
+}
+m_mpg &lt;- lm(mpg ~ w + hp + year + region, data = auto)
+m_log &lt;- update(m_mpg, log(mpg) ~ .)
+m_curved &lt;- update(m_mpg, . ~ . + I(w^2) + I(hp^2))
+m_use &lt;- update(m_mpg, use ~ .)
+rbind(mpg = reset(m_mpg), log = reset(m_log), curved = reset(m_curved), use = reset(m_use))
+cv_rmse &lt;- function(model, back, folds) {    # error in mpg for cars that were left out
+  err &lt;- numeric(nrow(auto))
+  for (k in 1:10) {
+    out &lt;- folds == k
+    err[out] &lt;- auto$mpg[out] - back(predict(update(model, data = auto[!out, ]), auto[out, ]))
+  }
+  sqrt(mean(err^2))
+}
+set.seed(2026)
+splits &lt;- replicate(50, sample(rep_len(1:10, nrow(auto))), simplify = FALSE)
+cv &lt;- function(model, back) mean(sapply(splits, function(f) cv_rmse(model, back, f)))
+c(mpg = cv(m_mpg, identity), curved = cv(m_curved, identity), log = cv(m_log, exp),
+  use = cv(m_use, function(v) 100 / v))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code># Uses auto, np, pd and stats from Section 5.1 (run that code first).
+def ols(columns, y):
+    X = np.column_stack([np.ones(len(y))] + list(columns.values()))
+    C = np.linalg.inv(X.T @ X); b = C @ X.T @ y; e = y - X @ b
+    n, k = X.shape; m = n - k; s2 = e @ e / m; se = np.sqrt(s2 * np.diag(C))
+    table = pd.DataFrame({&quot;estimate&quot;: b, &quot;SE&quot;: se, &quot;t&quot;: b / se, &quot;p&quot;: 2 * stats.t.sf(abs(b / se), m)},
+                         index=[&quot;(intercept)&quot;] + list(columns))
+    aic = n * np.log(e @ e / n) + n * (1 + np.log(2 * np.pi)) + 2 * (k + 1)
+    return {&quot;table&quot;: table.round(4), &quot;X&quot;: X, &quot;b&quot;: b, &quot;C&quot;: C, &quot;cov&quot;: s2 * C, &quot;e&quot;: e,
+            &quot;sse&quot;: e @ e, &quot;m&quot;: m, &quot;s&quot;: np.sqrt(s2), &quot;fit&quot;: X @ b, &quot;aic&quot;: aic}
+
+def reset(columns, y):                       # add powers of the fitted values, partial F-test
+    small = ols(columns, y); f = (small[&quot;fit&quot;] - small[&quot;fit&quot;].mean()) / small[&quot;fit&quot;].std()
+    big = ols({**columns, &quot;fit^2&quot;: f**2, &quot;fit^3&quot;: f**3}, y)
+    F = (small[&quot;sse&quot;] - big[&quot;sse&quot;]) / 2 / (big[&quot;sse&quot;] / big[&quot;m&quot;])
+    return f&quot;F = {F:.2f} on 2 and {big[&#x27;m&#x27;]} df, p = {stats.f.sf(F, 2, big[&#x27;m&#x27;]):.2g}&quot;
+
+base = {&quot;w&quot;: auto[&quot;w&quot;], &quot;hp&quot;: auto[&quot;hp&quot;], &quot;year&quot;: auto[&quot;year&quot;],
+        &quot;Europe&quot;: (auto[&quot;region&quot;] == &quot;Europe&quot;).astype(float), &quot;Japan&quot;: (auto[&quot;region&quot;] == &quot;Japan&quot;).astype(float)}
+base = {k: v.to_numpy() for k, v in base.items()}
+mpg, use = auto[&quot;mpg&quot;].to_numpy(), auto[&quot;use&quot;].to_numpy()
+curved = {**base, &quot;w^2&quot;: base[&quot;w&quot;]**2, &quot;hp^2&quot;: base[&quot;hp&quot;]**2}
+print(&quot;mpg, straight lines:       &quot;, reset(base, mpg))
+print(&quot;log(mpg), straight lines:  &quot;, reset(base, np.log(mpg)))
+print(&quot;mpg, w^2 and hp^2 added:   &quot;, reset(curved, mpg))
+print(&quot;gallons/100 mi, straight:  &quot;, reset(base, use))
+
+def cv_rmse(columns, y, back, folds):        # error in mpg for cars that were left out
+    X = np.column_stack([np.ones(len(y))] + list(columns.values())); err = np.empty(len(y))
+    for k in np.unique(folds):
+        out = folds == k; b = np.linalg.lstsq(X[~out], y[~out], rcond=None)[0]
+        err[out] = mpg[out] - back(X[out] @ b)
+    return np.sqrt(np.mean(err**2))
+rng = np.random.default_rng(2026); same = lambda v: v
+splits = [rng.permutation(np.arange(len(mpg)) % 10) for _ in range(50)]
+for name, args in {&quot;mpg, straight&quot;: (base, mpg, same), &quot;mpg, curved&quot;: (curved, mpg, same),
+                   &quot;log(mpg)&quot;: (base, np.log(mpg), np.exp), &quot;gallons/100 mi&quot;: (base, use, lambda v: 100 / v)}.items():
+    print(f&quot;{name:15s} CV error {np.mean([cv_rmse(*args, f) for f in splits]):.2f} mpg&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>mpg, straight lines:        F = 75.14 on 2 and 384 df, p = 2.9e-28
+log(mpg), straight lines:   F = 21.71 on 2 and 384 df, p = 1.2e-09
+mpg, w^2 and hp^2 added:    F = 18.06 on 2 and 382 df, p = 3.2e-08
+gallons/100 mi, straight:   F = 1.29 on 2 and 384 df, p = 0.28
+mpg, straight   CV error 3.37 mpg
+mpg, curved     CV error 2.95 mpg
+log(mpg)        CV error 2.97 mpg
+gallons/100 mi  CV error 2.96 mpg</code></pre>
+</details>
+</div>
+<h3 data-number="5.3" id="assumptions-standard-errors-influence"><span class="header-section-number">5.3</span> Assumptions, standard errors, influence</h3>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code># Uses auto and m_use from Sections 5.1 and 5.2 (run that code first).
+X &lt;- model.matrix(m_use); e &lt;- resid(m_use); h &lt;- hatvalues(m_use)
+bp &lt;- nrow(X) * summary(lm(e^2 ~ X[, -1]))$r.squared
+c(BP = bp, p = pchisq(bp, ncol(X) - 1, lower.tail = FALSE))
+C &lt;- solve(crossprod(X)); hc3 &lt;- C %*% crossprod(X * (e / (1 - h))) %*% C
+q &lt;- qt(0.975, df.residual(m_use)); se &lt;- sqrt(diag(hc3)); b &lt;- coef(m_use)
+round(cbind(estimate = b, SE = sqrt(diag(vcov(m_use))), HC3 = se, lower = b - q * se, upper = b + q * se), 3)
+round(diag(solve(cor(X[, -1]))), 1)          # variance inflation factors
+i &lt;- which.max(cooks.distance(m_use))
+list(car = auto$car_name[i], D = max(cooks.distance(m_use)), slope_without = coef(update(m_use, data = auto[-i, ]))[&quot;w&quot;])</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code># Uses base, use, ols, auto, np, pd and stats from Sections 5.1 and 5.2 (run that code first).
+fit = ols(base, use); X, e, C = fit[&quot;X&quot;], fit[&quot;e&quot;], fit[&quot;C&quot;]
+h = np.sum(X @ C * X, axis=1); n, p = X.shape
+r2_aux = 1 - ols(base, e**2)[&quot;sse&quot;] / np.sum((e**2 - np.mean(e**2))**2)
+print(f&quot;Breusch-Pagan (Koenker form): {n * r2_aux:.1f} on {p - 1} df, p = {stats.chi2.sf(n * r2_aux, p - 1):.2g}&quot;)
+hc3 = C @ (X.T * (e / (1 - h))**2) @ X @ C
+q = stats.t.ppf(0.975, fit[&quot;m&quot;]); se = np.sqrt(np.diag(hc3))
+table = fit[&quot;table&quot;][[&quot;estimate&quot;, &quot;SE&quot;]].assign(HC3=se, lower=fit[&quot;b&quot;] - q * se, upper=fit[&quot;b&quot;] + q * se)
+print(table.round(3).to_string())
+print(f&quot;sigma-hat {fit[&#x27;s&#x27;]:.3f}, R^2 {1 - fit[&#x27;sse&#x27;] / np.sum((use - use.mean())**2):.3f}&quot;)
+vif = {k: 1 / (1 - (1 - ols({j: v for j, v in base.items() if j != k}, base[k])[&quot;sse&quot;]
+                   / np.sum((base[k] - base[k].mean())**2))) for k in base}
+print(&quot;VIF:&quot;, &quot;, &quot;.join(f&quot;{k} {v:.1f}&quot; for k, v in vif.items()))
+cook = e**2 * h / (p * fit[&quot;s&quot;]**2 * (1 - h)**2); i = np.argmax(cook)
+keep = np.arange(n) != i
+less = ols({k: v[keep] for k, v in base.items()}, use[keep])
+print(f&quot;largest Cook&#x27;s distance {cook[i]:.3f}: {auto[&#x27;car_name&#x27;][i]}; slope of w without it {less[&#x27;b&#x27;][1]:.3f}&quot;)
+
+import matplotlib.pyplot as plt
+fig, axes = plt.subplots(1, 2, figsize=(6.8, 3.4))
+for ax, y, title in zip(axes, (auto[&quot;mpg&quot;].to_numpy(), use), (&quot;Response: mpg&quot;, &quot;Response: gallons per 100 miles&quot;)):
+    f = ols(base, y); order = np.argsort(f[&quot;fit&quot;])
+    ax.scatter(f[&quot;fit&quot;], f[&quot;e&quot;] / f[&quot;s&quot;], s=9, alpha=0.4, color=&quot;#1d4ed8&quot;); ax.axhline(0, color=&quot;#0f172a&quot;, linewidth=1)
+    bins = np.array_split(order, 12)
+    ax.plot([f[&quot;fit&quot;][k].mean() for k in bins], [np.mean(f[&quot;e&quot;][k] / f[&quot;s&quot;]) for k in bins], color=&quot;#c2410c&quot;, linewidth=2.5)
+    ax.set_title(title, fontsize=10); ax.set_xlabel(&quot;fitted value&quot;)
+axes[0].set_ylabel(&quot;residual / sigma-hat&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>Breusch-Pagan (Koenker form): 41.6 on 5 df, p = 7e-08
+             estimate     SE    HC3  lower  upper
+(intercept)     0.481  0.155  0.143  0.199  0.763
+w               1.184  0.076  0.090  1.007  1.360
+hp              0.805  0.160  0.235  0.342  1.268
+year           -0.131  0.009  0.008 -0.147 -0.114
+Europe         -0.231  0.089  0.081 -0.390 -0.073
+Japan          -0.137  0.090  0.072 -0.279  0.005
+sigma-hat 0.573, R^2 0.883
+VIF: w 4.9, hp 4.5, year 1.3, Europe 1.4, Japan 1.6
+largest Cook&#x27;s distance 0.070: hi 1200d; slope of w without it 1.176</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-2-12-fig1.png" alt="Standardized residuals against fitted values, with means in twelve groups. For the response mpg, the group means form a clear curve. For gallons per 100 miles they stay near zero, but the points spread out more on the right." loading="lazy" width="900">
+<figcaption>
+Standardized residuals against fitted values, with means in twelve groups. For the response mpg, the group means form a clear curve. For gallons per 100 miles they stay near zero, but the points spread out more on the right.
+</figcaption>
+</figure>
+</details>
+</div>
+<p>The form is right, but the spread is not constant. The Breusch–Pagan statistic is 41.6 on 5 degrees of freedom, <span class="math inline">\(p &lt; 0.0001\)</span>. We therefore report HC3 standard errors:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Predictor</th>
+<th>Estimate</th>
+<th>SE</th>
+<th>HC3</th>
+<th>95% interval (HC3)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Weight (1000 lb)</td>
+<td>1.18</td>
+<td>0.076</td>
+<td>0.090</td>
+<td>1.01 to 1.36</td>
+</tr>
+<tr class="even">
+<td>Horsepower (100 hp)</td>
+<td>0.81</td>
+<td>0.160</td>
+<td>0.235</td>
+<td>0.34 to 1.27</td>
+</tr>
+<tr class="odd">
+<td>Model year</td>
+<td>−0.13</td>
+<td>0.009</td>
+<td>0.008</td>
+<td>−0.15 to −0.11</td>
+</tr>
+<tr class="even">
+<td>Europe − USA</td>
+<td>−0.23</td>
+<td>0.089</td>
+<td>0.081</td>
+<td>−0.39 to −0.07</td>
+</tr>
+<tr class="odd">
+<td>Japan − USA</td>
+<td>−0.14</td>
+<td>0.090</td>
+<td>0.072</td>
+<td>−0.28 to 0.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>For horsepower, the usual standard error is about a third too small. The largest VIF is 4.9: weight and horsepower share much information, but with 392 cars both effects remain visible. The largest Cook's distance is 0.07, and without this car the slope of weight is 1.18 as before. No single car decides the result.</p>
+<h3 data-number="5.4" id="answer-prediction-and-limits"><span class="header-section-number">5.4</span> Answer, prediction and limits</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Predictors in the model</th>
+<th>Slope of weight</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>weight only</td>
+<td>1.73</td>
+</tr>
+<tr class="even">
+<td>weight, horsepower</td>
+<td>1.13</td>
+</tr>
+<tr class="odd">
+<td>all predictors</td>
+<td>1.18</td>
+</tr>
+</tbody>
+</table></div>
+<p>Without the other predictors the slope is about half as large again, because heavy cars are also stronger and, in this file, older.</p>
+<p>Now a car with 3000 lb, 100 hp, model year 1976, from the USA. The fitted fuel use is 4.84 gallons per 100 miles. The mean of such cars lies between 4.77 and 4.91, and one new car between 3.71 and 5.97. In miles per gallon, this is 20.7, and 16.8 to 27.0 for one car.</p>
+<p>The prediction interval assumes equal variances, and this is the assumption that failed. The residual standard deviation is 0.35 in the third of the cars with the lowest fitted values and 0.74 in the highest third. The interval is therefore <strong>too wide for economical cars and too narrow for thirsty ones</strong>. Weighted least squares, or a model for the variance, would be the next step.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code># Uses auto, m_use and hc3 from Sections 5.1 to 5.3 (run that code first).
+sapply(list(weight = use ~ w, with_hp = use ~ w + hp, all = formula(m_use)),
+       function(f) summary(lm(f, data = auto))$coefficients[&quot;w&quot;, 1:2])
+car &lt;- data.frame(w = 3, hp = 1, year = 0, region = &quot;USA&quot;)
+new &lt;- predict(m_use, car, interval = &quot;prediction&quot;)
+x0 &lt;- c(1, 3, 1, 0, 0, 0); q &lt;- qt(0.975, df.residual(m_use))
+rbind(mean = new[1] + c(-1, 1) * q * sqrt(drop(x0 %*% hc3 %*% x0)), one_car = new[2:3])
+rev(100 / new)                               # in mpg: lower, upper, fitted
+third &lt;- cut(rank(fitted(m_use)), 3, labels = c(&quot;low&quot;, &quot;middle&quot;, &quot;high&quot;))
+tapply(resid(m_use), third, sd)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code># Uses base, use, ols, fit, hc3, np, stats from Sections 5.1 to 5.3 (run that code first).
+for name, cols_ in {&quot;weight only&quot;: [&quot;w&quot;], &quot;weight, horsepower&quot;: [&quot;w&quot;, &quot;hp&quot;], &quot;all predictors&quot;: list(base)}.items():
+    f = ols({k: base[k] for k in cols_}, use)
+    print(f&quot;{name:19s} slope of weight {f[&#x27;b&#x27;][1]:.2f}, SE {np.sqrt(f[&#x27;cov&#x27;][1, 1]):.2f}&quot;)
+x0 = np.array([1, 3.0, 1.0, 0, 0, 0])        # 3000 lb, 100 hp, model year 1976, USA
+q = stats.t.ppf(0.975, fit[&quot;m&quot;]); centre = x0 @ fit[&quot;b&quot;]
+mean = centre + np.array([-1, 1]) * q * np.sqrt(x0 @ hc3 @ x0)
+new = centre + np.array([-1, 1]) * q * fit[&quot;s&quot;] * np.sqrt(1 + x0 @ fit[&quot;C&quot;] @ x0)
+print(f&quot;fitted {centre:.2f} gallons/100 mi; mean {mean[0]:.2f} to {mean[1]:.2f}; one car {new[0]:.2f} to {new[1]:.2f}&quot;)
+print(f&quot;in mpg: fitted {100 / centre:.1f}; one car {100 / new[1]:.1f} to {100 / new[0]:.1f}&quot;)
+light = fit[&quot;fit&quot;] &lt; np.quantile(fit[&quot;fit&quot;], 1 / 3); heavy = fit[&quot;fit&quot;] &gt; np.quantile(fit[&quot;fit&quot;], 2 / 3)
+print(f&quot;residual SD: lowest third {fit[&#x27;e&#x27;][light].std():.2f}, highest third {fit[&#x27;e&#x27;][heavy].std():.2f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>weight only         slope of weight 1.73, SE 0.05
+weight, horsepower  slope of weight 1.13, SE 0.08
+all predictors      slope of weight 1.18, SE 0.08
+fitted 4.84 gallons/100 mi; mean 4.77 to 4.91; one car 3.71 to 5.97
+in mpg: fitted 20.7; one car 16.8 to 27.0
+residual SD: lowest third 0.35, highest third 0.74</code></pre>
+</details>
+</div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>The report in five sentences</strong>
+</p>
+<p>Among 392 cars of the model years 1970 to 1982, another 1000 lb of weight went with 1.18 more gallons per 100 miles (95% interval 1.01 to 1.36), for equal horsepower, model year and region. The response was changed from miles per gallon to fuel use after a check of the model form. Standard errors allow for unequal variances. Predictions for single cars have a typical error of about 3 mpg and are less reliable for heavy cars than the interval suggests. These are associations between cars on the market, not the effect of adding weight to a given car.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> Common misconceptions</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>Misconceptions</strong>
+</p>
+<ol type="1">
+<li><strong>“The model with the highest <span class="math inline">\(R^2\)</span> wins.”</strong> — Between different responses, <span class="math inline">\(R^2\)</span> is not comparable. Compare predictions on one scale.</li>
+<li><strong>“Robust standard errors repair unequal variances.”</strong> — They repair tests and intervals for coefficients, not prediction intervals.</li>
+<li><strong>“RESET has <span class="math inline">\(p = 0.28\)</span>, so the model is true.”</strong> — The test found no evidence against the form. Missing variables, such as gearing or driving conditions, remain possible.</li>
+<li><strong>“Controlling for horsepower always gives the effect of weight.”</strong> — It answers the question of this lesson. A designer who makes a car heavier will often also change the engine, and this is another question.</li>
+<li><strong>“Year has the coefficient −0.13, so time improves cars.”</strong> — Year stands for everything that changed between the model years, including which cars were tested.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> Key takeaways</h2>
+<ul>
+<li>Start from the question. It decides the predictors and what is held fixed.</li>
+<li>Choose a response on which the relation is simple and differences have a meaning.</li>
+<li>Compare models with different responses by their predictions, transformed to one scale.</li>
+<li>State which assumption fails, and which results depend on it.</li>
+<li>Report estimates with units and intervals, the choices made after seeing the data, and the limits.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> Exercises</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> A. Conceptual</h3>
+<p><strong>A.1</strong> (★). Household A changes from a 10 mpg car to a 12 mpg car, household B from 30 to 40 mpg. Both drive 10,000 miles per year. Who saves more fuel?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>A saves <span class="math inline">\(1000 - 833 = 167\)</span> gallons, B saves <span class="math inline">\(333 - 250 = 83\)</span> gallons. Miles per gallon hides this, and gallons per 100 miles shows it directly.</p>
+</details>
+<p><strong>A.2</strong> (★★). Why did we not remove the variable Japan, whose 95% interval just reaches 0?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Region belongs to the question: we want cars from the same region. Removing one indicator would also merge Japan with the USA (Lesson 2.9), which is a claim of its own. And an interval that includes 0 does not show that the difference is 0.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> B. Mathematical</h3>
+<p><strong>B.1</strong> (★★). Let <span class="math inline">\(u = a + bw\)</span> with <span class="math inline">\(b > 0\)</span>. Show that <span class="math inline">\(\text{mpg} = 100/u\)</span> is decreasing and convex in <span class="math inline">\(w\)</span> where <span class="math inline">\(u > 0\)</span>. What does this mean for a straight line fitted to mpg?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The first derivative is <span class="math inline">\(-100b/u^2 &lt; 0\)</span>, the second is <span class="math inline">\(200b^2/u^3 > 0\)</span>. A straight line is then too low at both ends and too high in the middle, which is the pattern in the left panel of the figure.</p>
+</details>
+<p><strong>B.2</strong> (★★). Show that the prediction interval for mpg follows from that for <span class="math inline">\(u\)</span> by exchanging the limits.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>For <span class="math inline">\(0 &lt; L &lt; U\)</span>, the event <span class="math inline">\(L \le u \le U\)</span> is the same as <span class="math display">\[100/U \le 100/u \le 100/L,\]</span> because <span class="math inline">\(100/u\)</span> is decreasing. Both events have the same probability. With <span class="math inline">\(L = 3.71\)</span> and <span class="math inline">\(U = 5.97\)</span> we get 16.8 and 27.0.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> C. Applied</h3>
+<p><strong>C.1</strong> (★★). Use the coefficients of Section 5.3 (intercept 0.481) to calculate the fitted value for a Japanese car with 2200 lb, 70 hp and model year 1980.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p><span class="math display">\[0.481 + 1.184\cdot2.2 + 0.805\cdot0.7\]</span> <span class="math display">\[-\ 0.131\cdot4 - 0.137 = 2.99\]</span> gallons per 100 miles, or about 33 mpg.</p>
+</details>
+<p><strong>C.2</strong> (★★★). With <span class="math inline">\(\hat\sigma = 0.573\)</span> and <span class="math inline">\(t = 1.966\)</span>, the band <span class="math inline">\(\pm1.126\)</span> should contain about 95% of the residuals. In the three thirds of the fitted values it contains 100%, 95% and 88%. Explain, and suggest an improvement.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The total is close to 95%, but the band is the same for all cars while the spread grows with the fitted value. One improvement is weighted least squares with a standard deviation proportional to the fitted value: divide <span class="math inline">\(u\)</span> and all columns, including the intercept column, by the fitted values of the first fit, and fit again. The intervals then become narrow for economical cars and wide for thirsty ones.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> References</h2>
+<ul>
+<li>Breusch, T. S., &amp; Pagan, A. R. (1979). A simple test for heteroscedasticity and random coefficient variation. <em>Econometrica</em>, 47(5), 1287–1294.</li>
+<li>Koenker, R. (1981). A note on studentizing a test for heteroscedasticity. <em>Journal of Econometrics</em>, 17(1), 107–112.</li>
+<li>Long, J. S., &amp; Ervin, L. H. (2000). Using heteroscedasticity consistent standard errors in the linear regression model. <em>The American Statistician</em>, 54(3), 217–224.</li>
+<li>Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 5, Transformations and Weighting to Correct Model Inadequacies.</li>
+<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/courses/regression/module-2/polynomial-terms-model-specification/">← Lesson 2.11: Polynomial Terms</a>
+      <a class="btn" href="/courses/regression/module-2/">Module 2 lessons →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+</style>

@@ -4,6 +4,8 @@ title: Block 5 — Power and Sample Size
 description: Learn how statistical power works, how sample size determines precision and detectability, and how to plan studies responsibly.
 permalink: /inference/power-sample-size/
 sidebar: false
+learning_resource: true
+translation_pair: power-sample-size-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -43,6 +45,8 @@ sidebar: false
       </div>
 
       <h1>Block 5 — Power and Sample Size</h1>
+
+      <p><a href="/ar/inference/power-sample-size/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذه الوحدة بالعربية</a></p>
 
       <p class="lead">
         Statistical power determines whether a study can reliably detect
