@@ -107,7 +107,7 @@ translation_pair: assumptions-vs-robustness-mindset
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/inference/assumptions-robustness/" hreflang="en" lang="en" dir="ltr">← Block Home (English)</a>
+<a class="btn btn-outline" href="/ar/inference/assumptions-robustness/">→ صفحة الوحدة</a>
 <a class="btn" href="/ar/inference/assumptions-robustness/model-assumptions-vs-design-assumptions/">التالي: افتراضات النموذج مقابل افتراضات التصميم ←</a>
 </div>
 </div></section>

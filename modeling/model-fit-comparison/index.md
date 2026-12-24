@@ -4,6 +4,8 @@ title: Block 6 — Model Fit & Comparison
 description: Learn how to evaluate model quality, interpret fit measures, compare competing models, avoid overfitting, and choose models that generalize well.
 permalink: /modeling/model-fit-comparison/
 sidebar: false
+learning_resource: true
+translation_pair: model-fit-comparison-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -39,6 +41,8 @@ sidebar: false
       </div>
 
       <h1>Block 6 — Model Fit & Comparison</h1>
+
+      <p><a href="/ar/modeling/model-fit-comparison/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذه الوحدة بالعربية</a></p>
 
       <p class="lead">
         Building a model is not enough—models must be evaluated.

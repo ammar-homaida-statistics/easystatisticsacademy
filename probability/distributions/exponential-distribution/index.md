@@ -353,8 +353,7 @@ translation_pair: exponential-distribution
 </div>
 
     <p>
-      hours,
-      or approximately 15 minutes.
+      This is a long-run average, not the time at which the next event will occur.
     </p>
 
     <h2>The Variance</h2>

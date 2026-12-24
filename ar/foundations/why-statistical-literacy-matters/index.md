@@ -173,6 +173,6 @@ translation_pair: fnd-statistical-literacy
 <div class="content-narrow">
 <h2>ما الذي يأتي بعد ذلك؟</h2>
 <p>يجمع الدرس التالي كل الأفكار الأساسية معًا، ويبيّن كيف يشكّل التفكير الإحصائي إطارًا متماسكًا.</p>
-<a class="btn btn-primary" href="/foundations/how-all-of-this-fits-together/" hreflang="en" lang="en" dir="ltr">Next: How All of This Fits Together (English)</a>
+<a class="btn btn-primary" href="/ar/foundations/how-all-of-this-fits-together/">التالي: كيف تترابط كل هذه الأفكار؟ ←</a>
 </div>
 </section>

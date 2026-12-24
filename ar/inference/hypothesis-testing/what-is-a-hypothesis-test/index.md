@@ -106,7 +106,7 @@ translation_pair: what-is-a-hypothesis-test
 </div>
 
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/inference/hypothesis-testing/" hreflang="en" lang="en" dir="ltr">← Block Home (English)</a>
+<a class="btn btn-outline" href="/ar/inference/hypothesis-testing/">→ صفحة الوحدة</a>
 <a class="btn" href="/ar/inference/hypothesis-testing/null-and-alternative/">التالي: الفرضية الصفرية والفرضية البديلة ←</a>
 </div>
 </div></section>

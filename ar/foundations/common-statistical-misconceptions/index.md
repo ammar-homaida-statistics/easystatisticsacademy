@@ -14,7 +14,7 @@ translation_pair: fnd-common-misconceptions
 <p><a href="/foundations/common-statistical-misconceptions/" lang="en" dir="ltr">English version</a></p>
 <p class="lead">كثير من أخطاء التفكير الإحصائي ليست تقنية بل مفاهيمية. يعرض هذا الدرس مفاهيم خاطئة شائعة ويضع مكانها المبادئ الصحيحة.</p>
 <p class="muted-mini">القسم: <strong>أساسيات الإحصاء</strong> • الدرس 32</p>
-<div class="hero-actions"><a class="btn btn-outline" href="/foundations/why-probability-is-needed/" hreflang="en" lang="en" dir="ltr">Previous: Why Probability Is Needed (English)</a><a class="btn btn-outline" href="/ar/">الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn btn-outline" href="/ar/foundations/why-probability-is-needed/">→ السابق: لماذا نحتاج إلى الاحتمالات؟</a><a class="btn btn-outline" href="/ar/">الدروس العربية</a></div>
 </div></section>
 
 <section class="section">

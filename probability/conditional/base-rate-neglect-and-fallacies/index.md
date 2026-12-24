@@ -161,7 +161,11 @@ math: true
       </p>
 
       <p>
-        Test accuracy = 95%
+        Sensitivity = 95%: a person with the disease tests positive with probability 0.95
+      </p>
+
+      <p>
+        Specificity = 95%: a person without the disease tests negative with probability 0.95
       </p>
 
     </div>
@@ -175,7 +179,12 @@ math: true
     </p>
 
     <p>
-      The actual probability may be much lower because the disease is rare.
+      Among 10,000 people, about 100 have the disease and 95 of them test positive.
+      Of the 9,900 people without it, 5% test positive: 495.
+    </p>
+
+    <p>
+      So 95 of 590 positive results come from people with the disease. The actual probability is 95/590, or about 16.1%.
     </p>
 
     <p>
@@ -362,8 +371,7 @@ math: true
     </div>
 
     <p>
-      Sometimes performance changes genuinely occur,
-      but people often infer patterns where none exist.
+      People often see patterns in random sequences. Whether basketball players have a hot hand is still a matter of research: Miller and Sanjurjo (2018, <em>Econometrica</em>, 86(6), 2019–2047) found a bias in the usual comparison, and after correcting it they reversed the conclusion of the classic study.
     </p>
 
     <p>

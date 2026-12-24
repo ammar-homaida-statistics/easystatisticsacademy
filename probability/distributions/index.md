@@ -4,6 +4,8 @@ title: Block 5 — Common Distributions
 description: Learn the most important probability distributions, how to recognize them, interpret their parameters, and use them to model real-world uncertainty.
 permalink: /probability/distributions/
 sidebar: false
+learning_resource: true
+translation_pair: distributions-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -43,6 +45,8 @@ sidebar: false
       </div>
 
       <h1>Block 5 — Common Distributions</h1>
+
+      <p><a href="/ar/probability/distributions/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذه الوحدة بالعربية</a></p>
 
       <p class="lead">
         Probability distributions are reusable models of uncertainty.

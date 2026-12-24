@@ -118,7 +118,7 @@ class Browser111(unittest.TestCase):
 
     def test_new_arabic_block6_lessons_and_chain(self):
         for route,navs in (("/ar"+MT,("/ar"+RR,)),("/ar"+RR,("/ar"+MT,"/ar"+TF)),("/ar"+TF,("/ar"+RR,"/ar"+RC)),
-                           ("/ar"+RC,("/ar"+TF,"/inference/assumptions-robustness/"))):
+                           ("/ar"+RC,("/ar"+TF,"/ar/inference/assumptions-robustness/"))):
             for width in (320,375):
                 with self.subTest(route=route,width=width):
                     self.page.set_viewport_size({"width":width,"height":820})

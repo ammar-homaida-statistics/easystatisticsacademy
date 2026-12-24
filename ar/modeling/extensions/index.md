@@ -115,6 +115,6 @@ translation_pair: extensions-hub
 </div></section>
 
 <section class="section section-slim"><div class="lesson-nav">
-<a class="btn btn-outline" href="/modeling/model-fit-comparison/" hreflang="en" lang="en" dir="ltr">← Previous Block: Model Fit &amp; Comparison (English)</a>
+<a class="btn btn-outline" href="/ar/modeling/model-fit-comparison/">→ الوحدة السابقة: ملاءمة النماذج ومقارنتها</a>
 <a class="btn" href="/ar/">فهرس الدروس العربية ←</a>
 </div></section>

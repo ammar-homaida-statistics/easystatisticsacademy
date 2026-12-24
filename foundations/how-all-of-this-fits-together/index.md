@@ -4,6 +4,8 @@ title: How All of This Fits Together
 description: "A complete mental model of statistics: from data collection to inference, showing how all concepts connect."
 permalink: /foundations/how-all-of-this-fits-together/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-how-all-of-this-fits-together
 ---
 
 <!-- HERO -->
@@ -17,6 +19,8 @@ sidebar: false
     </div>
 
     <h1>How All of This Fits Together</h1>
+
+    <p><a href="/ar/foundations/how-all-of-this-fits-together/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Statistics is not a collection of isolated topics.  

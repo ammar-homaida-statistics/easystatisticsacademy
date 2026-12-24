@@ -5,6 +5,8 @@ seo_title: Understanding Outliers in Statistical Foundations
 description: Understand what outliers are, how they arise, and when they should be investigated, kept, or removed.
 permalink: /foundations/outliers-conceptual-introduction/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-outliers
 ---
 
 <!-- HERO -->
@@ -18,6 +20,8 @@ sidebar: false
     </div>
 
     <h1>Outliers</h1>
+
+    <p><a href="/ar/foundations/outliers-conceptual-introduction/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Outliers are extreme observations — they can reveal important insights or serious data problems.
@@ -85,11 +89,11 @@ sidebar: false
      alt="Boxplot showing outliers" 
      style="margin-top:15px; max-width:100%; height:auto;">
      <p>
-A boxplot summarizes the distribution and highlights potential outliers as points beyond the main range.
+A boxplot summarizes the distribution and highlights potential outliers as points beyond the whiskers.
 </p>
 
 <p>
-In later lessons, we use the interquartile range (IQR) to formally identify outliers.
+In later lessons, we use the interquartile range (IQR) to flag possible outliers.
 </p>
 </div>
 
@@ -172,7 +176,7 @@ In later lessons, we use the interquartile range (IQR) to formally identify outl
 
   <ul class="bullets">
     <li><strong>Mean:</strong> highly affected by outliers</li>
-    <li><strong>Median:</strong> more robust</li>
+    <li><strong>Median:</strong> more robust (12 with and without the value 95)</li>
   </ul>
 
   <p>

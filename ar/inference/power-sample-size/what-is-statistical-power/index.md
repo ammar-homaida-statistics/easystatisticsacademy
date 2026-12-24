@@ -91,7 +91,7 @@ translation_pair: what-is-statistical-power
 <li>القوة مكوّن أساسي في تصميم الدراسات.</li>
 </ul></div>
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/inference/power-sample-size/" hreflang="en">→ صفحة الوحدة (بالإنجليزية)</a>
+<a class="btn btn-outline" href="/ar/inference/power-sample-size/">→ صفحة الوحدة</a>
 <a class="btn" href="/ar/inference/power-sample-size/effect-size-and-practical-importance/">التالي: حجم الأثر والأهمية العملية ←</a>
 </div>
 </div></section>

@@ -14,7 +14,7 @@ translation_pair: fnd-ethics-data-collection
 <p><a href="/foundations/ethical-considerations-in-data-collection/" lang="en" dir="ltr">English version</a></p>
 <p class="lead">لا يقتصر الإحصاء على الحسابات الصحيحة، بل يشمل أيضًا جمع البيانات واستعمالها بمسؤولية. والقرارات الأخلاقية تشكّل معنى البيانات وأثرها في الناس.</p>
 <p class="muted-mini">القسم: <strong>أساسيات الإحصاء</strong> • الدرس 24</p>
-<div class="hero-actions"><a class="btn btn-outline" href="/foundations/experiments/" hreflang="en" lang="en" dir="ltr">Previous: Experiments (English)</a><a class="btn btn-outline" href="/ar/">الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn btn-outline" href="/ar/foundations/experiments/">→ السابق: التجارب</a><a class="btn btn-outline" href="/ar/">الدروس العربية</a></div>
 </div></section>
 
 <section class="section">
@@ -151,6 +151,6 @@ translation_pair: fnd-ethics-data-collection
 <div class="content-narrow">
 <h2>ما الذي يأتي بعد ذلك؟</h2>
 <p>يقدّم الدرس التالي <strong>التحيز</strong>، ويشرح ما هو، وأنواعه الشائعة، ولماذا يكون منهجيًا لا عشوائيًا.</p>
-<a class="btn btn-primary" href="/foundations/bias/" hreflang="en" lang="en" dir="ltr">Next: Bias (English)</a>
+<a class="btn btn-primary" href="/ar/foundations/bias/">التالي: التحيز ←</a>
 </div>
 </section>

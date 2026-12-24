@@ -14,7 +14,7 @@ translation_pair: fnd-collection-vs-analysis
 <p><a href="/foundations/data-collection-vs-data-analysis/" lang="en" dir="ltr">English version</a></p>
 <p class="lead">تحليل البيانات قوي، لكنه لا يستطيع أن يخلق معلومات لم تُجمع قط. يوضح هذا الدرس الفرق بين جمع البيانات وتحليلها، ولماذا يجب أن يأتي الجمع أولًا، ولماذا لا يمكن إصلاح عيوب الجمع الجسيمة لاحقًا.</p>
 <p class="muted-mini">القسم: <strong>أساسيات الإحصاء</strong> • الدرس 20</p>
-<div class="hero-actions"><a class="btn btn-outline" href="/foundations/parameters-vs-statistics/" hreflang="en" lang="en" dir="ltr">Previous: Parameters vs Statistics (English)</a><a class="btn btn-outline" href="/ar/">الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn btn-outline" href="/ar/foundations/parameters-vs-statistics/">→ السابق: المعلمات مقابل الإحصاءات</a><a class="btn btn-outline" href="/ar/">الدروس العربية</a></div>
 </div></section>
 
 <section class="section">
@@ -190,6 +190,6 @@ translation_pair: fnd-collection-vs-analysis
 <div class="content-narrow">
 <h2>ما الذي يأتي بعد ذلك؟</h2>
 <p>يقدّم الدرس التالي <strong>المسوح</strong>: كيف تعمل، وكيف تغيّر الصياغة الإجابات، ولماذا تهمّ أطر المعاينة، ومن أين يأتي تحيز الاستجابة.</p>
-<a class="btn btn-primary" href="/foundations/surveys/" hreflang="en" lang="en" dir="ltr">Next: Surveys (English)</a>
+<a class="btn btn-primary" href="/ar/foundations/surveys/">التالي: المسوح ←</a>
 </div>
 </section>

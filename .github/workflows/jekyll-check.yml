@@ -164,6 +164,8 @@ jobs:
         run: python -m unittest discover -s .github/scripts -p 'test_batch132_math.py' -v
       - name: Verify Batch 133 labs, corrected lessons, Practice block, regression 2.9 and 2.10 and Arabic parity
         run: python -m unittest discover -s .github/scripts -p 'test_batch133_math.py' -v
+      - name: Verify Batch 134 labs, corrected lessons, regression 2.11 and 2.12 and Arabic lesson and hub parity
+        run: python -m unittest discover -s .github/scripts -p 'test_batch134_math.py' -v
       - name: Verify homepage Courses and Code Lab showcase links, counts and markup
         run: python -m unittest discover -s .github/scripts -p 'test_home_showcase.py' -v
       - name: Inventory mathematical placeholders and reject new damage
@@ -358,6 +360,8 @@ jobs:
         run: python .github/scripts/test_batch132_browser.py --site _site
       - name: Check Batch 133 labs, the Practice block, regression 2.9 and 2.10 and the new Arabic lessons at 320/375 px
         run: python .github/scripts/test_batch133_browser.py --site _site
+      - name: Check Batch 134 labs, regression 2.11 and 2.12, the new Arabic lessons and unit hubs at 320/375 px
+        run: python .github/scripts/test_batch134_browser.py --site _site
       - name: Check homepage Courses and Code Lab tabs, keyboard, no-JS fallback and widths
         run: python .github/scripts/test_home_showcase_browser.py --site _site
 

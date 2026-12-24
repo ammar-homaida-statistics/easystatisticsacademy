@@ -4,6 +4,8 @@ title: Inferential Statistics
 description: Understand how inferential statistics allows us to draw conclusions about populations using sample data and probability.
 permalink: /foundations/inferential-statistics-conceptual-overview/
 sidebar: false
+learning_resource: true
+translation_pair: fnd-inferential-statistics
 ---
 
 <!-- HERO -->
@@ -17,6 +19,8 @@ sidebar: false
     </div>
 
     <h1>Inferential Statistics</h1>
+
+    <p><a href="/ar/foundations/inferential-statistics-conceptual-overview/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Inferential statistics allows us to move beyond the data we observe and draw conclusions about a larger population.
@@ -107,8 +111,7 @@ sidebar: false
   <h2>Sampling Distribution (Key Concept)</h2>
 
   <p>
-    If we repeatedly take samples and compute a statistic (like the mean),
-    we obtain a distribution of those statistics.
+    Imagine every possible random sample of the same size. A statistic (like the mean) has its own value in each sample, and these values have a distribution.
   </p>
 
   <p>
@@ -190,12 +193,11 @@ sidebar: false
     <h2>Important Limitation</h2>
 
     <p>
-      Inference is always uncertain.
+      Inference from a sample is always uncertain.
     </p>
 
     <p>
-      We never know the population with certainty —
-      we only estimate it with probability.
+      Unless we observe the whole population, we estimate it and state how uncertain the estimate is.
     </p>
 
     <p>

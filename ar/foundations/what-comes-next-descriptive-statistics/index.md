@@ -14,7 +14,7 @@ translation_pair: fnd-next-descriptive
 <p><a href="/foundations/what-comes-next-descriptive-statistics/" lang="en" dir="ltr">English version</a></p>
 <p class="lead">يقدّم القسم التالي أدوات رسمية لتلخيص البيانات. وتُبنى هذه الأدوات مباشرة على الأسس المفاهيمية التي اكتسبتها.</p>
 <p class="muted-mini">القسم: <strong>أساسيات الإحصاء</strong> • الدرس 35</p>
-<div class="hero-actions"><a class="btn btn-outline" href="/foundations/how-all-of-this-fits-together/" hreflang="en" lang="en" dir="ltr">Previous: How All of This Fits Together (English)</a><a class="btn btn-outline" href="/ar/">الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn btn-outline" href="/ar/foundations/how-all-of-this-fits-together/">→ السابق: كيف تترابط كل هذه الأفكار؟</a><a class="btn btn-outline" href="/ar/">الدروس العربية</a></div>
 </div></section>
 
 <section class="section">

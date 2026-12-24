@@ -1,0 +1,669 @@
+---
+layout: default
+title: "Polynomial Terms and Model Specification — Regression Course, Lesson 2.11"
+description: "University-level lesson on polynomial regression and model specification: slopes, degree, extrapolation, omitted and irrelevant variables and the RESET test, with R and Python."
+permalink: /courses/regression/module-2/polynomial-terms-model-specification/
+sidebar: false
+math: true
+learning_resource: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Course</span>
+      <span class="badge">Regression Analysis</span>
+      <span class="badge">Module 2 · Multiple Regression</span>
+      <span class="badge">Lesson 2.11</span>
+    </div>
+    <h1>Lesson 2.11 — Polynomial Terms and Model Specification</h1>
+    {% include lab-noscript.html %}
+    <p class="lead">How to fit and read curved relations, and what a wrong choice of variables or of their form does to the results.</p>
+    <p class="muted-mini">Level: Intermediate · Study time: 55 min + exercises · Prerequisites: Lessons 2.5, 2.7 and 2.10 · Data: Auto MPG (UCI, CC BY 4.0) and simulation</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/courses/regression/module-2/">Module 2 lessons</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-2-11.py">Python script</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-2-11.R">R script</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol><li><a href="#learning-objectives">Learning objectives</a></li><li><a href="#motivation">Motivation</a></li><li><a href="#notation-for-this-lesson">Notation for this lesson</a></li><li><a href="#theory">Theory</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#common-misconceptions">Common misconceptions</a></li><li><a href="#key-takeaways">Key takeaways</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#references">References</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> Learning objectives</h2>
+<p>By the end of this lesson you will be able to:</p>
+<ol type="1">
+<li>fit polynomial terms, and report the slope at a chosen value instead of single coefficients;</li>
+<li>choose a degree, and explain what the choice does to predictions outside the data;</li>
+<li>compare a polynomial with a transformation of the predictor;</li>
+<li>calculate what happens when a relevant variable is left out or an irrelevant one is added;</li>
+<li>use the RESET test, and name the errors that it cannot find.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> Motivation</h2>
+<p>A straight line for miles per gallon on horsepower has <span class="math inline">\(R^2 = 0.61\)</span> and a <span class="math inline">\(t\)</span>-statistic of −24. It is still the wrong curve: it is too low for weak and for strong engines, and too high in between. A quadratic term with <span class="math inline">\(t = 10.1\)</span> repairs most of this. The same quadratic then predicts that cars become more economical above 189 hp, although only 17 of the 392 cars are that strong.</p>
+<p>Specification is the choice of the columns of <span class="math inline">\(\mathbf{X}\)</span>: which variables, and in which form. All results of Lessons 2.3 to 2.10 assumed that this choice was right. This lesson asks what happens if it is not.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> Notation for this lesson</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(x\)</span></td>
+<td>horsepower in units of 100 hp</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(k\)</span></td>
+<td>degree of the polynomial</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{Z},\ \boldsymbol\gamma\)</span></td>
+<td>columns left out of the model, and their coefficients</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\tilde{\boldsymbol\beta}\)</span></td>
+<td>estimate from the short model, without <span class="math inline">\(\mathbf{Z}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{M}\)</span></td>
+<td>residual maker of <span class="math inline">\(\mathbf{X}\)</span>: <span class="math inline">\(\mathbf{M}\mathbf{y} = \mathbf{e}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(r\)</span></td>
+<td>correlation of <span class="math inline">\(x\)</span> and <span class="math inline">\(z\)</span> in the sample</td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>Assumptions used in this lesson</strong>
+</p>
+<p>Tests and intervals need A0–A4. Section 4.4 studies a failure of A1: the mean of <span class="math inline">\(\mathbf{y}\)</span> is not <span class="math inline">\(\mathbf{X}\boldsymbol\beta\)</span> for any <span class="math inline">\(\boldsymbol\beta\)</span>.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> Theory</h2>
+<h3 data-number="4.1" id="polynomial-terms"><span class="header-section-number">4.1</span> Polynomial terms</h3>
+<p>The model <span class="math display">\[y = \beta_0 + \beta_1 x + \beta_2 x^2 + \varepsilon\]</span> is curved in <span class="math inline">\(x\)</span> but <strong>linear in the coefficients</strong>. It is a multiple regression with the columns <span class="math inline">\(x\)</span> and <span class="math inline">\(x^2\)</span>, and nothing new is needed to fit it. Only the interpretation changes: <span class="math inline">\(x^2\)</span> cannot be held fixed while <span class="math inline">\(x\)</span> moves.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 2.11.1 (Slope of a quadratic)</strong>
+</p>
+<p>The slope of the mean at <span class="math inline">\(x\)</span> is <span class="math inline">\(\beta_1 + 2\beta_2 x\)</span>. Its estimate has the estimated variance <span class="math display">\[v_{11} + 4x\,v_{12} + 4x^2 v_{22},\]</span> where <span class="math inline">\(v_{jl}\)</span> is the estimated covariance of <span class="math inline">\(\hat\beta_j\)</span> and <span class="math inline">\(\hat\beta_l\)</span>. The mean has its turning point at <span class="math inline">\(x = -\beta_1/(2\beta_2)\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Differentiate the mean. The estimated slope is the linear combination with <span class="math inline">\(\mathbf{a} = (0, 1, 2x)^\top\)</span>, and its variance is <span class="math display">\[\mathbf{a}^\top\widehat{\operatorname{Var}}(\hat{\boldsymbol\beta})\,\mathbf{a}.\]</span> The slope is zero at the turning point.</p>
+</details>
+<p>So <span class="math inline">\(\beta_1\)</span> is the slope <strong>at <span class="math inline">\(x = 0\)</span></strong>, as in Lesson 2.10. If <span class="math inline">\(x\)</span> is centred at <span class="math inline">\(a\)</span>, the linear coefficient becomes <span class="math inline">\(\beta_1 + 2\beta_2 a\)</span>, the slope at <span class="math inline">\(a\)</span>. The quadratic coefficient, the fitted values and SSE stay the same. Centring makes the columns less correlated and the output easier to read, but not the fit better.</p>
+<p>The hierarchy principle applies as well: a model with <span class="math inline">\(x^2\)</span> keeps <span class="math inline">\(x\)</span>. Without it, the turning point is forced to lie at <span class="math inline">\(x = 0\)</span>.</p>
+<h3 data-number="4.2" id="choosing-the-degree"><span class="header-section-number">4.2</span> Choosing the degree</h3>
+<p>Each further power lowers SSE, so SSE cannot choose. Three aids are common: a test of the highest term, AIC, and the prediction error for new data. Use subject knowledge first, and prefer low degrees. Two facts matter more than the choice of the criterion:</p>
+<ul>
+<li>A polynomial of high degree bends where it has to follow a few points, and <strong>outside the data it leaves them fast</strong>.</li>
+<li>Tests carried out after looking at several degrees are not tests at the stated level. The <span class="math inline">\(p\)</span>-values describe the search; they do not prove the degree.</li>
+</ul>
+<p>If more flexibility is needed, splines (Module 5) are usually a better tool than high powers.</p>
+<h3 data-number="4.3" id="transforming-the-predictor"><span class="header-section-number">4.3</span> Transforming the predictor</h3>
+<p>A logarithm or a square root of <span class="math inline">\(x\)</span> also gives a curve, with one coefficient less than a quadratic and without a turning point. For <span class="math inline">\(y = \beta_0 + \beta_1\log x + \varepsilon\)</span>, a rise of <span class="math inline">\(x\)</span> by 1% goes with a change of the mean of about <span class="math inline">\(\beta_1/100\)</span>.</p>
+<p>The models with <span class="math inline">\(x^2\)</span> and with <span class="math inline">\(\log x\)</span> are not nested, so the partial <span class="math inline">\(F\)</span>-test does not compare them. As long as the <strong>response is the same</strong>, AIC does. It does not compare a model for <span class="math inline">\(y\)</span> with a model for <span class="math inline">\(\log y\)</span>; Lesson 2.12 shows a way out.</p>
+<h3 data-number="4.4" id="leaving-out-and-adding-variables"><span class="header-section-number">4.4</span> Leaving out and adding variables</h3>
+<p>Lesson 2.5 gave the bias from one omitted variable. The general statement also covers <span class="math inline">\(\hat\sigma^2\)</span>.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 2.11.2 (Omitted columns)</strong>
+</p>
+<p>Let <span class="math display">\[\mathbf{y} = \mathbf{X}\boldsymbol\beta + \mathbf{Z}\boldsymbol\gamma + \boldsymbol\varepsilon\]</span> with A0, A2 and A3 for this model, and regress <span class="math inline">\(\mathbf{y}\)</span> on <span class="math inline">\(\mathbf{X}\)</span> only. Then <span class="math display">\[E(\tilde{\boldsymbol\beta}) = \boldsymbol\beta + (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{Z}\boldsymbol\gamma,\]</span> <span class="math display">\[E(\hat\sigma^2) = \sigma^2 + \frac{\boldsymbol\gamma^\top\mathbf{Z}^\top\mathbf{M}\mathbf{Z}\boldsymbol\gamma}{n - p - 1}.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Insert the true mean into the formula for <span class="math inline">\(\tilde{\boldsymbol\beta}\)</span> for the first line. For the second, <span class="math display">\[\mathbf{e} = \mathbf{M}\mathbf{y} = \mathbf{M}(\mathbf{Z}\boldsymbol\gamma + \boldsymbol\varepsilon),\]</span> because <span class="math inline">\(\mathbf{M}\mathbf{X} = \mathbf{0}\)</span>.</p>
+<p>Hence <span class="math display">\[E(\mathbf{e}^\top\mathbf{e}) = \boldsymbol\gamma^\top\mathbf{Z}^\top\mathbf{M}\mathbf{Z}\boldsymbol\gamma + \sigma^2\operatorname{tr}\mathbf{M},\]</span> and <span class="math inline">\(\operatorname{tr}\mathbf{M} = n - p - 1\)</span>.</p>
+</details>
+<p>A missing <span class="math inline">\(x^2\)</span> is an omitted column too. This is why the wrong form of one predictor can bias the coefficients of the others.</p>
+<p>An unnecessary column does no harm to the mean: if <span class="math inline">\(\boldsymbol\gamma = \mathbf{0}\)</span>, the long model is still correct and unbiased. It costs precision, by the factor VIF of Lesson 2.5. Between the two errors there is a trade-off.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 2.11.3 (When leaving out pays)</strong>
+</p>
+<p>Let the true model contain an intercept, <span class="math inline">\(x\)</span> and one further variable <span class="math inline">\(z\)</span>, correlated with <span class="math inline">\(x\)</span> in the sample (<span class="math inline">\(0 &lt; |r| &lt; 1\)</span>). The estimate of the coefficient of <span class="math inline">\(x\)</span> <strong>without</strong> <span class="math inline">\(z\)</span> has the smaller mean squared error if and only if <span class="math display">\[|\gamma| &lt; \operatorname{SE}(\hat\gamma),\]</span> where <span class="math inline">\(\operatorname{SE}(\hat\gamma)\)</span> is the true standard error of <span class="math inline">\(\hat\gamma\)</span> in the long model.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Write <span class="math inline">\(S_{xx}\)</span> and <span class="math inline">\(S_{zz}\)</span> for the centred sums of squares. The short estimate has variance <span class="math inline">\(\sigma^2/S_{xx}\)</span> and bias <span class="math inline">\(\gamma r\sqrt{S_{zz}/S_{xx}}\)</span>. The long one is unbiased with variance <span class="math display">\[\frac{\sigma^2}{(1 - r^2)S_{xx}}.\]</span></p>
+<p>The variances differ by <span class="math inline">\(r^2\)</span> times this value. The difference exceeds the squared bias if and only if <span class="math display">\[\gamma^2 &lt; \frac{\sigma^2}{(1 - r^2)S_{zz}} = \operatorname{Var}(\hat\gamma).\]</span></p>
+</details>
+<p>The theorem is no licence for dropping variables with <span class="math inline">\(|t| &lt; 1\)</span>. The rule is about the unknown <span class="math inline">\(\gamma\)</span>, not its estimate, and the intervals of the short model remain wrong even when its mean squared error is smaller. If <span class="math inline">\(z\)</span> is a known confounder, keep it.</p>
+<h3 data-number="4.5" id="the-reset-test"><span class="header-section-number">4.5</span> The RESET test</h3>
+<p>Ramsey (1969) proposed a general check. Add powers of the fitted values, usually <span class="math inline">\(\hat y^2\)</span> and <span class="math inline">\(\hat y^3\)</span>, to the model and test them with the partial <span class="math inline">\(F\)</span>-test. If A1 holds, these columns have nothing to explain.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 2.11.4 (RESET is exact under A0–A4)</strong>
+</p>
+<p>If the model is correct, the RESET statistic with <span class="math inline">\(q\)</span> added powers has exactly the <span class="math inline">\(F\)</span>-distribution with <span class="math inline">\(q\)</span> and <span class="math inline">\(n - p - 1 - q\)</span> degrees of freedom, although the added columns are random.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Under A0–A4, <span class="math inline">\(\hat{\mathbf{y}}\)</span> and <span class="math inline">\(\mathbf{e}\)</span> are independent (Lesson 2.4). The added columns are functions of <span class="math inline">\(\hat{\mathbf{y}}\)</span> only.</p>
+<p>Given <span class="math inline">\(\hat{\mathbf{y}}\)</span>, the columns are therefore fixed, while <span class="math inline">\(\mathbf{e}\)</span> keeps its distribution. The partial <span class="math inline">\(F\)</span>-statistic depends on <span class="math inline">\(\mathbf{y}\)</span> only through <span class="math inline">\(\mathbf{e}\)</span> and these columns, so its conditional distribution is <span class="math inline">\(F\)</span>. It is the same for every value of <span class="math inline">\(\hat{\mathbf{y}}\)</span>, and hence also the unconditional one.</p>
+</details>
+<p>RESET finds curvature along the fitted values. It does <strong>not</strong> find an omitted variable whose effect is linear, however large the bias. A small <span class="math inline">\(p\)</span>-value says that something is wrong, not what. With a large <span class="math inline">\(n\)</span>, it also reports deviations that are too small to matter.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> Worked example</h2>
+<h3 data-number="5.1" id="which-degree"><span class="header-section-number">5.1</span> Which degree?</h3>
+<p>Miles per gallon on powers of horsepower, 392 cars:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th>SSE</th>
+<th>AIC</th>
+<th><span class="math inline">\(p\)</span> of the highest term</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>degree 1</td>
+<td>9385.9</td>
+<td>2363.3</td>
+<td>< 0.0001</td>
+</tr>
+<tr class="even">
+<td>degree 2</td>
+<td>7442.0</td>
+<td>2274.4</td>
+<td>< 0.0001</td>
+</tr>
+<tr class="odd">
+<td>degree 3</td>
+<td>7426.4</td>
+<td>2275.5</td>
+<td>0.367</td>
+</tr>
+<tr class="even">
+<td>degree 4</td>
+<td>7399.5</td>
+<td>2276.1</td>
+<td>0.236</td>
+</tr>
+<tr class="odd">
+<td>degree 5</td>
+<td>7223.4</td>
+<td>2268.7</td>
+<td>0.002</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\log x\)</span></td>
+<td>7899.9</td>
+<td>2295.8</td>
+<td>< 0.0001</td>
+</tr>
+</tbody>
+</table></div>
+<p>Going up from degree 1 and stopping at the first term that is not significant, we choose degree 2. By AIC among these models, we choose degree 5. The two curves are close wherever there are many cars, and far apart at the ends. The logarithm is much better than the line, but not as good as the quadratic.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto$x &lt;- auto$horsepower / 100
+fits &lt;- lapply(1:5, function(k) lm(mpg ~ poly(x, k), data = auto))
+t(sapply(fits, function(f) c(SSE = deviance(f), AIC = AIC(f), tail(summary(f)$coefficients, 1)[3:4])))
+logx &lt;- lm(mpg ~ log(x), data = auto)
+c(SSE = deviance(logx), AIC = AIC(logx))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+x = auto[&quot;horsepower&quot;].to_numpy() / 100; y = auto[&quot;mpg&quot;].to_numpy()
+
+def ols(columns, y):
+    X = np.column_stack([np.ones(len(y))] + list(columns.values()))
+    C = np.linalg.inv(X.T @ X); b = C @ X.T @ y; e = y - X @ b
+    n, k = X.shape; m = n - k; s2 = e @ e / m; se = np.sqrt(s2 * np.diag(C))
+    table = pd.DataFrame({&quot;estimate&quot;: b, &quot;SE&quot;: se, &quot;t&quot;: b / se, &quot;p&quot;: 2 * stats.t.sf(abs(b / se), m)},
+                         index=[&quot;(intercept)&quot;] + list(columns))
+    aic = n * np.log(e @ e / n) + n * (1 + np.log(2 * np.pi)) + 2 * (k + 1)
+    return {&quot;table&quot;: table.round(4), &quot;X&quot;: X, &quot;b&quot;: b, &quot;C&quot;: C, &quot;cov&quot;: s2 * C, &quot;e&quot;: e,
+            &quot;sse&quot;: e @ e, &quot;m&quot;: m, &quot;s&quot;: np.sqrt(s2), &quot;fit&quot;: X @ b, &quot;aic&quot;: aic}
+
+def reset(columns, y):                       # add powers of the fitted values, partial F-test
+    small = ols(columns, y); f = (small[&quot;fit&quot;] - small[&quot;fit&quot;].mean()) / small[&quot;fit&quot;].std()
+    big = ols({**columns, &quot;fit^2&quot;: f**2, &quot;fit^3&quot;: f**3}, y)
+    F = (small[&quot;sse&quot;] - big[&quot;sse&quot;]) / 2 / (big[&quot;sse&quot;] / big[&quot;m&quot;])
+    return f&quot;F = {F:.2f} on 2 and {big[&#x27;m&#x27;]} df, p = {stats.f.sf(F, 2, big[&#x27;m&#x27;]):.2g}&quot;
+
+for k in range(1, 6):
+    fit = ols({f&quot;x^{j}&quot;: x**j for j in range(1, k + 1)}, y); top = fit[&quot;table&quot;].iloc[-1]
+    print(f&quot;degree {k}: SSE {fit[&#x27;sse&#x27;]:.1f}, AIC {fit[&#x27;aic&#x27;]:.1f}, highest term t = {top[&#x27;t&#x27;]:.2f}, p = {top[&#x27;p&#x27;]:.4f}&quot;)
+logx = ols({&quot;log x&quot;: np.log(x)}, y)
+print(f&quot;log(x):   SSE {logx[&#x27;sse&#x27;]:.1f}, AIC {logx[&#x27;aic&#x27;]:.1f}&quot;)
+
+import matplotlib.pyplot as plt
+grid = np.linspace(0.40, 2.60, 200); inside = (grid &gt;= x.min()) &amp; (grid &lt;= x.max())
+fig, ax = plt.subplots(figsize=(6.8, 3.8))
+ax.scatter(100 * x, y, s=10, alpha=0.3, color=&quot;#475569&quot;)
+for k, colour, line in [(1, &quot;#1d4ed8&quot;, &quot;--&quot;), (2, &quot;#c2410c&quot;, &quot;-&quot;), (5, &quot;#0d9488&quot;, &quot;:&quot;)]:
+    curve = np.polynomial.Polynomial.fit(x, y, k)(grid)
+    ax.plot(100 * grid, curve, line, color=colour, linewidth=1)
+    ax.plot(100 * grid[inside], curve[inside], line, color=colour, linewidth=2.5, label=f&quot;degree {k}&quot;)
+ax.set_ylim(0, 50); ax.set_xlabel(&quot;horsepower&quot;); ax.set_ylabel(&quot;mpg&quot;); ax.legend(frameon=False)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>degree 1: SSE 9385.9, AIC 2363.3, highest term t = -24.49, p = 0.0000
+degree 2: SSE 7442.0, AIC 2274.4, highest term t = 10.08, p = 0.0000
+degree 3: SSE 7426.4, AIC 2275.5, highest term t = -0.90, p = 0.3673
+degree 4: SSE 7399.5, AIC 2276.1, highest term t = -1.19, p = 0.2362
+degree 5: SSE 7223.4, AIC 2268.7, highest term t = 3.07, p = 0.0023
+log(x):   SSE 7899.9, AIC 2295.8</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-2-11-fig1.png" alt="Miles per gallon against horsepower with polynomials of degree 1, 2 and 5. Thick lines cover the observed range. Outside it, the degree 5 curve rises steeply, the straight line falls below zero, and the quadratic turns upward." loading="lazy" width="900">
+<figcaption>
+Miles per gallon against horsepower with polynomials of degree 1, 2 and 5. Thick lines cover the observed range. Outside it, the degree 5 curve rises steeply, the straight line falls below zero, and the quadratic turns upward.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.2" id="slope-and-turning-point"><span class="header-section-number">5.2</span> Slope and turning point</h3>
+<p>The coefficient −46.6 of <span class="math inline">\(x\)</span> is the slope at 0 hp and has no direct use. The slope at realistic values, per 100 hp, is:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Horsepower</th>
+<th>Slope</th>
+<th>95% interval</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>70</td>
+<td>−29.4</td>
+<td>−32.3 to −26.5</td>
+</tr>
+<tr class="even">
+<td>100</td>
+<td>−22.0</td>
+<td>−23.7 to −20.4</td>
+</tr>
+<tr class="odd">
+<td>150</td>
+<td>−9.7</td>
+<td>−11.3 to −8.1</td>
+</tr>
+<tr class="even">
+<td>200</td>
+<td>2.6</td>
+<td>−1.2 to 6.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fitted curve turns at 189.4 hp. Only 17 of the 392 cars are stronger, and the interval at 200 hp includes zero. The data show that the curve becomes flat. They do not show that it rises: <strong>the rise is a property of the parabola</strong>.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code># Uses auto from Section 5.1 (run that code first).
+quad &lt;- lm(mpg ~ x + I(x^2), data = auto)
+b &lt;- coef(quad); V &lt;- vcov(quad); h &lt;- c(0.7, 1, 1.5, 2)
+slope &lt;- b[2] + 2 * b[3] * h
+se &lt;- sqrt(V[2, 2] + 4 * h * V[2, 3] + 4 * h^2 * V[3, 3])
+q &lt;- qt(0.975, df.residual(quad))
+round(data.frame(hp = 100 * h, slope, se, lower = slope - q * se, upper = slope + q * se), 2)
+turn &lt;- unname(-b[2] / (2 * b[3]))
+c(turning_point = 100 * turn, cars_above = sum(auto$x &gt; turn))
+coef(lm(mpg ~ I(x - mean(x)) + I((x - mean(x))^2), data = auto))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code># Uses auto, ols, stats, x, y, np and pd from Section 5.1 (run that code first).
+quad = ols({&quot;x&quot;: x, &quot;x^2&quot;: x**2}, y)
+print(quad[&quot;table&quot;].to_string())
+b, V, q = quad[&quot;b&quot;], quad[&quot;cov&quot;], stats.t.ppf(0.975, quad[&quot;m&quot;])
+h = np.array([0.7, 1.0, 1.5, 2.0])
+slope = b[1] + 2 * b[2] * h
+se = np.sqrt(V[1, 1] + 4 * h * V[1, 2] + 4 * h**2 * V[2, 2])
+print(pd.DataFrame({&quot;hp&quot;: 100 * h, &quot;slope&quot;: slope, &quot;SE&quot;: se, &quot;lower&quot;: slope - q * se,
+                    &quot;upper&quot;: slope + q * se}).round(2).to_string(index=False))
+turn = -b[1] / (2 * b[2])
+print(f&quot;turning point {100 * turn:.1f} hp; cars above it: {np.sum(x &gt; turn)} of {len(x)}&quot;)
+c = x - x.mean()
+cen = ols({&quot;c&quot;: c, &quot;c^2&quot;: c**2}, y)
+print(f&quot;centred at {100 * x.mean():.1f} hp: linear {cen[&#x27;b&#x27;][1]:.2f}, quadratic {cen[&#x27;b&#x27;][2]:.2f}, SSE {cen[&#x27;sse&#x27;]:.1f}&quot;)
+print(f&quot;correlation of the two columns: raw {np.corrcoef(x, x**2)[0, 1]:.3f}, centred {np.corrcoef(c, c**2)[0, 1]:.3f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>             estimate      SE        t    p
+(intercept)   56.9001  1.8004  31.6037  0.0
+x            -46.6190  3.1125 -14.9782  0.0
+x^2           12.3054  1.2208  10.0801  0.0
+   hp  slope   SE  lower  upper
+ 70.0 -29.39 1.47 -32.28 -26.51
+100.0 -22.01 0.84 -23.67 -20.35
+150.0  -9.70 0.83 -11.34  -8.06
+200.0   2.60 1.91  -1.16   6.36
+turning point 189.4 hp; cars above it: 17 of 392
+centred at 104.5 hp: linear -20.91, quadratic 12.31, SSE 7442.0
+correlation of the two columns: raw 0.983, centred 0.663</code></pre>
+</details>
+</div>
+<h3 data-number="5.3" id="checking-the-form"><span class="header-section-number">5.3</span> Checking the form</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Model</th>
+<th><span class="math inline">\(F\)</span></th>
+<th><span class="math inline">\(p\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>mpg on <span class="math inline">\(x\)</span></td>
+<td>51.2</td>
+<td>< 0.0001</td>
+</tr>
+<tr class="even">
+<td>mpg on <span class="math inline">\(x,\ x^2\)</span></td>
+<td>4.2</td>
+<td>0.016</td>
+</tr>
+<tr class="odd">
+<td>mpg on <span class="math inline">\(\log x\)</span></td>
+<td>15.1</td>
+<td>< 0.0001</td>
+</tr>
+<tr class="even">
+<td>gallons per 100 miles on <span class="math inline">\(x\)</span></td>
+<td>17.7</td>
+<td>< 0.0001</td>
+</tr>
+</tbody>
+</table></div>
+<p>The line fails clearly. The quadratic still shows some lack of fit. None of the four one-variable models passes. One possible reason is that horsepower is not the only thing that matters; Lesson 2.12 adds the other predictors.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code># Uses auto from Section 5.1 (run that code first).
+reset &lt;- function(model) {                   # powers of the standardized fitted values
+  d &lt;- transform(auto, f = as.vector(scale(fitted(model))))
+  anova(model, lm(update(formula(model), . ~ . + I(f^2) + I(f^3)), data = d))[2, c(&quot;F&quot;, &quot;Pr(&gt;F)&quot;)]
+}
+rbind(line = reset(lm(mpg ~ x, data = auto)), quadratic = reset(lm(mpg ~ x + I(x^2), data = auto)),
+      log_x = reset(lm(mpg ~ log(x), data = auto)), gallons = reset(lm(I(100 / mpg) ~ x, data = auto)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code># Uses reset, auto, x, y and np from Section 5.1 (run that code first).
+gp100 = 100 / y                              # gallons per 100 miles
+print(&quot;mpg on x:            &quot;, reset({&quot;x&quot;: x}, y))
+print(&quot;mpg on x, x^2:       &quot;, reset({&quot;x&quot;: x, &quot;x^2&quot;: x**2}, y))
+print(&quot;mpg on log x:        &quot;, reset({&quot;log x&quot;: np.log(x)}, y))
+print(&quot;gallons/100 mi on x: &quot;, reset({&quot;x&quot;: x}, gp100))</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>mpg on x:             F = 51.19 on 2 and 388 df, p = 1.9e-20
+mpg on x, x^2:        F = 4.19 on 2 and 387 df, p = 0.016
+mpg on log x:         F = 15.10 on 2 and 388 df, p = 4.8e-07
+gallons/100 mi on x:  F = 17.74 on 2 and 388 df, p = 4.2e-08</code></pre>
+</details>
+</div>
+<h3 data-number="5.4" id="omitting-or-including-a-simulation"><span class="header-section-number">5.4</span> Omitting or including: a simulation</h3>
+<p>The truth is <span class="math inline">\(y = x + \gamma z + \varepsilon\)</span> with <span class="math inline">\(n = 50\)</span>, <span class="math inline">\(\sigma = 1\)</span> and <span class="math inline">\(r = 0.7\)</span>. The true standard error of <span class="math inline">\(\hat\gamma\)</span> is 0.198.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th><span class="math inline">\(\gamma\)</span></th>
+<th>Model</th>
+<th>Mean</th>
+<th>SD</th>
+<th>RMSE</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1</td>
+<td><span class="math inline">\(x\)</span> only</td>
+<td>1.071</td>
+<td>0.142</td>
+<td>0.158</td>
+<td>92.2%</td>
+</tr>
+<tr class="even">
+<td>0.1</td>
+<td><span class="math inline">\(x\)</span> and <span class="math inline">\(z\)</span></td>
+<td>1.001</td>
+<td>0.198</td>
+<td>0.198</td>
+<td>95.1%</td>
+</tr>
+<tr class="odd">
+<td>0.5</td>
+<td><span class="math inline">\(x\)</span> only</td>
+<td>1.351</td>
+<td>0.142</td>
+<td>0.378</td>
+<td>36.4%</td>
+</tr>
+<tr class="even">
+<td>0.5</td>
+<td><span class="math inline">\(x\)</span> and <span class="math inline">\(z\)</span></td>
+<td>1.001</td>
+<td>0.198</td>
+<td>0.198</td>
+<td>95.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>For <span class="math inline">\(\gamma = 0.1\)</span> the short model has the smaller error, as Theorem 2.11.3 says, but its intervals already miss their level. For <span class="math inline">\(\gamma = 0.5\)</span> it gives a precise estimate of the wrong number.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code># Self-contained: y = x + g z + error; the slope of x with and without z.
+n &lt;- 50; R &lt;- 10000; r &lt;- 0.7
+set.seed(2026)
+std &lt;- function(v) (v - mean(v)) / sqrt(mean((v - mean(v))^2))
+x &lt;- std(rnorm(n)); v &lt;- std(resid(lm(rnorm(n) ~ x)))
+z &lt;- r * x + sqrt(1 - r^2) * v               # correlation exactly 0.7
+E &lt;- matrix(rnorm(n * R), n, R)
+check &lt;- function(X, g) {
+  C &lt;- solve(crossprod(X)); Y &lt;- x + g * z + E; b &lt;- C %*% crossprod(X, Y); m &lt;- n - ncol(X)
+  se &lt;- sqrt(colSums((Y - X %*% b)^2) / m * C[2, 2])
+  c(mean = mean(b[2, ]), SD = sd(b[2, ]), RMSE = sqrt(mean((b[2, ] - 1)^2)),
+    coverage = mean(abs(b[2, ] - 1) &lt; qt(0.975, m) * se))
+}
+for (g in c(0.1, 0.5)) print(round(rbind(x_only = check(cbind(1, x), g), x_and_z = check(cbind(1, x, z), g)), 3))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code># Self-contained: y = x + g z + error; the slope of x with and without z.
+import numpy as np
+from scipy import stats
+
+n, R, r = 50, 100_000, 0.7
+rng = np.random.default_rng(2026)
+u, v = rng.standard_normal((2, n)); u -= u.mean(); v -= v.mean()
+u /= np.sqrt(np.mean(u**2)); v -= np.mean(u * v) * u; v /= np.sqrt(np.mean(v**2))
+x, z = u, r * u + np.sqrt(1 - r**2) * v      # mean 0, variance 1, correlation exactly 0.7
+E = rng.standard_normal((R, n))
+for g in (0.1, 0.5):
+    Y = x + g * z + E
+    for name, X in {&quot;x only&quot;: np.column_stack([np.ones(n), x]), &quot;x and z&quot;: np.column_stack([np.ones(n), x, z])}.items():
+        C = np.linalg.inv(X.T @ X); b = Y @ X @ C; m = n - X.shape[1]
+        s2 = ((Y - b @ X.T)**2).sum(axis=1) / m
+        cover = np.mean(abs(b[:, 1] - 1) &lt; stats.t.ppf(0.975, m) * np.sqrt(s2 * C[1, 1]))
+        print(f&quot;g = {g}, {name:7s}: mean {b[:, 1].mean():.3f}, SD {b[:, 1].std():.3f}, &quot;
+              f&quot;RMSE {np.sqrt(np.mean((b[:, 1] - 1)**2)):.3f}, coverage {cover:.3f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>g = 0.1, x only : mean 1.071, SD 0.142, RMSE 0.158, coverage 0.922
+g = 0.1, x and z: mean 1.001, SD 0.198, RMSE 0.198, coverage 0.951
+g = 0.5, x only : mean 1.351, SD 0.142, RMSE 0.378, coverage 0.364
+g = 0.5, x and z: mean 1.001, SD 0.198, RMSE 0.198, coverage 0.951</code></pre>
+</details>
+</div>
+<h3 data-number="5.5" id="try-it"><span class="header-section-number">5.5</span> Try it</h3>
+<div class="concept-box" id="esa-poly-lab" aria-labelledby="esa-poly-title" style="min-width:0;overflow-wrap:anywhere">
+<p class="esa-box-title" id="esa-poly-title"><strong>Interactive explorer: degree and extrapolation</strong></p>
+<p>Miles per gallon on powers of horsepower, 392 cars. Choose the degree and the horsepower at which the curve is read.</p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+<label style="flex:1 1 130px">Degree (1 to 8)<input id="esa-poly-degree" type="number" min="1" max="8" step="1" value="2" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Horsepower (30 to 300)<input id="esa-poly-hp" type="number" min="30" max="300" step="any" value="100" style="display:block;width:100%;max-width:150px"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-poly-edge">260 hp</button>
+<button type="button" class="btn btn-outline" id="esa-poly-five">Degree 5</button>
+<button type="button" class="btn btn-outline" id="esa-poly-reset">Reset</button>
+</div>
+<p id="esa-poly-status" role="status" aria-live="polite"></p>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Results for this degree and horsepower">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>Results for this choice</caption>
+<thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
+<tbody id="esa-poly-table"></tbody>
+</table>
+</div>
+<figure style="margin:0;max-width:460px"><svg id="esa-poly-chart" viewBox="0 0 360 208" role="img" aria-label="Fitted polynomial for miles per gallon against horsepower" style="width:100%;height:auto"></svg>
+<figcaption>mpg against horsepower. Dashed parts of the curve lie outside the data. Blue: the chosen horsepower. Data: Auto MPG, Quinlan (1993), CC BY 4.0.</figcaption>
+</figure>
+</div>
+<script src="/js/polynomial-degree-lab.js" defer></script>
+<p>Compare degree 2 and degree 5 at 260 hp. The fitted means are 18.9 and 58.0 mpg, although both models describe the observed cars about equally well.</p>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> Common misconceptions</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>Misconceptions</strong>
+</p>
+<ol type="1">
+<li><strong>“A regression with <span class="math inline">\(x^2\)</span> is not a linear model.”</strong> — It is linear in the coefficients, and this is what least squares needs.</li>
+<li><strong>“The coefficient of <span class="math inline">\(x\)</span> is the effect of <span class="math inline">\(x\)</span>.”</strong> — With <span class="math inline">\(x^2\)</span> in the model it is the slope at <span class="math inline">\(x = 0\)</span>.</li>
+<li><strong>“The quadratic is significant, so there is an optimum.”</strong> — A significant <span class="math inline">\(\beta_2\)</span> shows curvature. A turning point needs data on both sides of it.</li>
+<li><strong>“<span class="math inline">\(R^2\)</span> is high, so the form is right.”</strong> — The straight line has <span class="math inline">\(R^2 = 0.61\)</span> and fails the RESET test with <span class="math inline">\(F = 51\)</span>.</li>
+<li><strong>“RESET is not significant, so no variable is missing.”</strong> — It does not react to an omitted variable with a linear effect.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> Key takeaways</h2>
+<ul>
+<li>Polynomial terms are ordinary columns. Report slopes at chosen values, with intervals.</li>
+<li>Centring changes the linear coefficient, not the curve.</li>
+<li>Keep the degree low, keep the lower powers, and do not extrapolate.</li>
+<li>Omitting a relevant column biases the other coefficients and raises <span class="math inline">\(\hat\sigma^2\)</span>; adding an irrelevant one costs precision.</li>
+<li>Leaving out reduces the mean squared error only if the omitted effect is smaller than its own standard error, and the intervals then still lose coverage.</li>
+<li>RESET checks the form of the mean. It does not replace subject knowledge about missing variables.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> Exercises</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> A. Conceptual</h3>
+<p><strong>A.1</strong> (★). In a model for yield, fertilizer <span class="math inline">\(x\)</span> has the coefficients 8 for <span class="math inline">\(x\)</span> and −0.5 for <span class="math inline">\(x^2\)</span>. Find the slope at <span class="math inline">\(x = 2\)</span> and the turning point. When is the turning point worth reporting?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The slope at 2 is <span class="math inline">\(8 - 2\cdot0.5\cdot2 = 6\)</span>. The turning point is <span class="math inline">\(8/(2\cdot0.5) = 8\)</span>. It is worth reporting if there are enough observations on both sides of 8, with an interval that shows how uncertain it is.</p>
+</details>
+<p><strong>A.2</strong> (★★). A colleague removes <span class="math inline">\(x\)</span> because its <span class="math inline">\(p\)</span>-value is 0.6 and keeps <span class="math inline">\(x^2\)</span>. What does this assume?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>That the slope is exactly zero at <span class="math inline">\(x = 0\)</span>. The <span class="math inline">\(p\)</span>-value of <span class="math inline">\(x\)</span> in the presence of <span class="math inline">\(x^2\)</span> tests this and nothing else, and it changes when the zero point of <span class="math inline">\(x\)</span> is moved. Unless <span class="math inline">\(x = 0\)</span> has a special meaning, both terms should stay.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> B. Mathematical</h3>
+<p><strong>B.1</strong> (★★). Show that centring <span class="math inline">\(x\)</span> at <span class="math inline">\(a\)</span> changes <span class="math inline">\(\beta_1\)</span> to <span class="math inline">\(\beta_1 + 2\beta_2 a\)</span> and leaves <span class="math inline">\(\beta_2\)</span> unchanged.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Insert <span class="math inline">\(x = x^* + a\)</span>. The mean becomes <span class="math display">\[(\beta_0 + \beta_1 a + \beta_2 a^2) + (\beta_1 + 2\beta_2 a)\,x^* + \beta_2 x^{*2}.\]</span> With the numbers of Section 5.2: <span class="math display">\[-46.619 + 2\cdot12.305\cdot1.0447 = -20.91,\]</span> the centred coefficient in the output.</p>
+</details>
+<p><strong>B.2</strong> (★★). For the simulation of Section 5.4 the variables have mean 0 and variance 1 (divisor <span class="math inline">\(n\)</span>). Calculate the bias of the short estimate and the true standard error of <span class="math inline">\(\hat\gamma\)</span>.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Here <span class="math inline">\(S_{xx} = S_{zz} = 50\)</span>, so the bias is <span class="math inline">\(\gamma r = 0.7\gamma\)</span>: 0.07 and 0.35. The standard error is <span class="math display">\[\frac{1}{\sqrt{50\,(1 - 0.49)}} = 0.198.\]</span> The break-even value of <span class="math inline">\(|\gamma|\)</span> is therefore 0.198, between the two cases of the table.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> C. Applied</h3>
+<p><strong>C.1</strong> (★★). Test degree 3, 4 and 5 together against degree 2, using the SSE values of Section 5.1. The full model has 386 degrees of freedom.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p><span class="math display">\[F = \frac{(7442.0 - 7223.4)/3}{7223.4/386} = \frac{72.87}{18.71} = 3.89,\]</span> with <span class="math inline">\(p = 0.009\)</span>. Jointly, the higher terms do improve the fit, although terms 3 and 4 are not significant when they enter. This is a weakness of stopping at the first term that is not significant.</p>
+</details>
+<p><strong>C.2</strong> (★★). Use the quadratic to calculate the slope at 120 hp per 100 hp.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p><span class="math display">\[-46.619 + 2\cdot12.305\cdot1.2 = -17.09.\]</span> Among cars near 120 hp, another 10 hp goes with about 1.7 fewer miles per gallon.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> References</h2>
+<ul>
+<li>Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 8, Regression Models for Quantitative and Qualitative Predictors.</li>
+<li>Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 7, Polynomial Regression Models.</li>
+<li>Ramsey, J. B. (1969). Tests for specification errors in classical linear least-squares regression analysis. <em>Journal of the Royal Statistical Society, Series B</em>, 31(2), 350–371.</li>
+<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/courses/regression/module-2/interaction-terms/">← Lesson 2.10: Interaction Terms</a>
+      <a class="btn" href="/courses/regression/module-2/case-study/">Lesson 2.12: Case Study →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+</style>

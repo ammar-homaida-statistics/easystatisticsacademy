@@ -4,6 +4,8 @@ title: Block 3 — Random Variables
 description: Learn how random variables transform probability into quantitative models through PMFs, PDFs, CDFs, expectation, and variance.
 permalink: /probability/random-variables/
 sidebar: false
+learning_resource: true
+translation_pair: random-variables-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -42,6 +44,8 @@ sidebar: false
       </div>
 
       <h1>Block 3 — Random Variables</h1>
+
+      <p><a href="/ar/probability/random-variables/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذه الوحدة بالعربية</a></p>
 
       <p class="lead">
         Random variables transform uncertainty into numbers.

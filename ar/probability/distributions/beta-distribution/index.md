@@ -13,6 +13,7 @@ math: true
 <section class="hero hero-section"><div class="hero-card">
 <div class="badge-row"><span class="badge">الاحتمالات</span><span class="badge">التوزيعات المستمرة</span><span class="badge">النسب والاحتمالات</span></div>
 <h1>توزيع بيتا (Beta Distribution)</h1>
+{% include lab-noscript.html %}
 <p><a href="/probability/distributions/beta-distribution/" lang="en" dir="ltr">English — Beta Distribution</a></p>
 <p class="lead">كيف نصف عدم اليقين حول كمية لا تقع إلا بين الصفر والواحد، مثل نسبة في مجتمع أو احتمال نجاح مجهول؟</p>
 <div class="hero-actions">
@@ -74,6 +75,44 @@ B(\alpha,\beta)=\int_0^1 x^{\alpha-1}(1-x)^{\beta-1}\,dx
 
 <h2>الحالة الرابعة: الميل نحو القيم الكبيرة</h2>
 <p>عند <span dir="ltr">α=5, β=2</span> تصبح الكثافة صورة معكوسة للحالة السابقة، ويميل المتغير إلى القيم الأكبر. لا ينبغي الخلط بين شكل كثافة المعلمة وبين توزيع البيانات الثنائية الناتجة عنها.</p>
+
+<h2>الحالة الخامسة: كثافة تتناقص فقط أو تتزايد فقط</h2>
+<p>عندما تكون <span dir="ltr">α ≤ 1 ≤ β</span> ولا تساوي المعلمتان معًا الواحد، مثل <span dir="ltr">Beta(0.5, 3)</span>، تتناقص الكثافة من 0 إلى 1. وعندما تكون <span dir="ltr">α ≥ 1 ≥ β</span> تتزايد. ولا توجد في الحالتين قمة داخلية.</p>
+
+<div class="concept-box" id="esa-beta-lab" data-locale="ar" aria-labelledby="esa-beta-title" style="min-width:0;overflow-wrap:anywhere">
+<h3 id="esa-beta-title">مختبر تفاعلي: أشكال توزيع بيتا</h3>
+<p>غيّر <span dir="ltr">α</span> و<span dir="ltr">β</span> ولاحظ الشكل. المساحة المظللة هي <span dir="ltr" style="white-space:nowrap">P(X ≤ c)</span>.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:1rem">
+<label><span dir="ltr">α</span> (من 0.1 إلى 200)
+<input id="esa-beta-a" type="number" dir="ltr" min="0.1" max="200" step="any" value="2" style="display:block;width:100%"></label>
+<label><span dir="ltr">β</span> (من 0.1 إلى 200)
+<input id="esa-beta-b" type="number" dir="ltr" min="0.1" max="200" step="any" value="5" style="display:block;width:100%"></label>
+<label><span dir="ltr">c</span> (من 0 إلى 1)
+<input id="esa-beta-c" type="number" dir="ltr" min="0" max="1" step="any" value="0.5" style="display:block;width:100%"></label>
+</div>
+<p style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-beta-flat" dir="ltr">Beta(1, 1)</button>
+<button type="button" class="btn btn-outline" id="esa-beta-right" dir="ltr">Beta(2, 5)</button>
+<button type="button" class="btn btn-outline" id="esa-beta-left" dir="ltr">Beta(5, 2)</button>
+<button type="button" class="btn btn-outline" id="esa-beta-peak" dir="ltr">Beta(20, 20)</button>
+<button type="button" class="btn btn-outline" id="esa-beta-u" dir="ltr">Beta(0.5, 0.5)</button>
+<button type="button" class="btn btn-outline" id="esa-beta-j" dir="ltr">Beta(0.5, 3)</button>
+<button type="button" class="btn btn-outline" id="esa-beta-reset">إعادة</button>
+</p>
+<p id="esa-beta-status" role="status" aria-live="polite"></p>
+<figure style="margin:0;max-width:460px">
+<svg id="esa-beta-chart" viewBox="0 0 360 200" role="img" dir="ltr" aria-label="كثافة توزيع بيتا" style="width:100%;height:auto"></svg>
+<figcaption>كثافة <span dir="ltr">X</span> على الفترة من 0 إلى 1. يبيّن الخط المتقطع قيمة <span dir="ltr">c</span>. وحيث ترتفع الكثافة بلا حد يُقطع المنحنى عند أعلى الرسم.</figcaption>
+</figure>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="ملخص التوزيع">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>ملخص التوزيع</caption>
+<thead><tr><th scope="col">الكمية</th><th scope="col">القيمة</th></tr></thead>
+<tbody id="esa-beta-table"></tbody>
+</table>
+</div>
+</div>
+<script src="/js/beta-shape-lab.js" defer></script>
 
 <h2>القيمة المتوقعة</h2>
 <div class="esa-beta-equation" dir="ltr" role="region" tabindex="0" aria-label="متوسط توزيع بيتا">\[

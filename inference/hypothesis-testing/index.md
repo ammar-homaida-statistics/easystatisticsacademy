@@ -4,6 +4,8 @@ title: Block 3 — Hypothesis Testing
 description: "Learn the logic of hypothesis testing: null models, test statistics, p-values, Type I and II errors, power, and decision-making under uncertainty."
 permalink: /inference/hypothesis-testing/
 sidebar: false
+learning_resource: true
+translation_pair: hypothesis-testing-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -43,6 +45,8 @@ sidebar: false
       </div>
 
       <h1>Block 3 — Hypothesis Testing</h1>
+
+      <p><a href="/ar/inference/hypothesis-testing/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذه الوحدة بالعربية</a></p>
 
       <p class="lead">
         Hypothesis testing provides a formal framework for evaluating evidence

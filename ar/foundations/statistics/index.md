@@ -150,5 +150,5 @@ translation_pair: fnd-statistics
 <div class="content-narrow">
 <h2>ما الذي يأتي بعد ذلك؟</h2>
 <p>يقارن الدرس التالي <strong>المعلمات والإحصاءات</strong> مباشرة، ويوضح مواضع الالتباس الشائعة لدى الطلاب، ويبيّن لماذا يُفسد الخلط بينهما التفكير الإحصائي.</p>
-<a class="btn btn-primary" href="/foundations/parameters-vs-statistics/" hreflang="en" lang="en" dir="ltr"> Next: Parameters vs Statistics (English) </a></div>
+<a class="btn btn-primary" href="/ar/foundations/parameters-vs-statistics/">التالي: المعلمات مقابل الإحصاءات ←</a></div>
 </section>

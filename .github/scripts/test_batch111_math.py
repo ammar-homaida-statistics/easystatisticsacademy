@@ -154,7 +154,7 @@ class ArabicPages(unittest.TestCase):
             with self.subTest(cur=cur):
                 self.assertIn('href="/ar'+B6+prev+'/">→ السابق:',t)
                 if nxt:self.assertIn('<a class="btn" href="/ar'+B6+nxt+'/">التالي:',t)
-        self.assertIn('href="/inference/assumptions-robustness/" hreflang="en"',page("/ar"+B6+"reproducibility-and-analysis-checklist/"))
+        self.assertIn('href="/ar/inference/assumptions-robustness/"',page("/ar"+B6+"reproducibility-and-analysis-checklist/"))
 
     def test_arabic_content_parity(self):
         rep=page("/ar"+B6+"reporting-results-clear-language/")
