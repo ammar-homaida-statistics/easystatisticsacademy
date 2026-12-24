@@ -776,3 +776,30 @@
 - id: lln-inference-bridge
   en: /probability/lln-clt/inference-bridge/
   ar: /ar/probability/lln-clt/inference-bridge/
+- id: basics-hub
+  en: /probability/basics/
+  ar: /ar/probability/basics/
+- id: basics-what-is-probability
+  en: /probability/basics/what-is-probability/
+  ar: /ar/probability/basics/what-is-probability/
+- id: basics-outcomes-sample-spaces-events
+  en: /probability/basics/outcomes-sample-spaces-events/
+  ar: /ar/probability/basics/outcomes-sample-spaces-events/
+- id: basics-probability-axioms-and-basic-rules
+  en: /probability/basics/probability-axioms-and-basic-rules/
+  ar: /ar/probability/basics/probability-axioms-and-basic-rules/
+- id: basics-union-intersection-and-venn-thinking
+  en: /probability/basics/union-intersection-and-venn-thinking/
+  ar: /ar/probability/basics/union-intersection-and-venn-thinking/
+- id: basics-equally-likely-and-counting-intuition
+  en: /probability/basics/equally-likely-and-counting-intuition/
+  ar: /ar/probability/basics/equally-likely-and-counting-intuition/
+- id: basics-independence-vs-disjointness
+  en: /probability/basics/independence-vs-disjointness/
+  ar: /ar/probability/basics/independence-vs-disjointness/
+- id: basics-conditional-language-traps
+  en: /probability/basics/conditional-language-traps/
+  ar: /ar/probability/basics/conditional-language-traps/
+- id: basics-modeling-randomness-mini-cases
+  en: /probability/basics/modeling-randomness-mini-cases/
+  ar: /ar/probability/basics/modeling-randomness-mini-cases/

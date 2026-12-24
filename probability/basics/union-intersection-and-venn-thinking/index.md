@@ -4,6 +4,8 @@ title: Union, Intersection, and Venn Thinking
 description: Learn how events can be combined using unions and intersections, and how Venn diagrams help visualize probability relationships.
 permalink: /probability/basics/union-intersection-and-venn-thinking/
 sidebar: false
+learning_resource: true
+translation_pair: basics-union-intersection-and-venn-thinking
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Union, Intersection, and Venn Thinking</h1>
+
+    <p><a href="/ar/probability/basics/union-intersection-and-venn-thinking/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Probability often involves combining events.
@@ -256,9 +260,9 @@ sidebar: false
 
     <ul class="bullets">
 
-      <li>Event A occurs</li>
+      <li>Only event A occurs</li>
 
-      <li>Event B occurs</li>
+      <li>Only event B occurs</li>
 
       <li>Both events occur</li>
 
@@ -405,7 +409,7 @@ sidebar: false
     <h2>When Events Overlap</h2>
 
     <p>
-      Most events are not mutually exclusive.
+      Many pairs of events can occur together.
     </p>
 
     <p>

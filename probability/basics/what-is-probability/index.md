@@ -4,6 +4,8 @@ title: What Is Probability?
 description: Learn what probability means, why it is important, and how it helps quantify uncertainty in the real world.
 permalink: /probability/basics/what-is-probability/
 sidebar: false
+learning_resource: true
+translation_pair: basics-what-is-probability
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>What Is Probability?</h1>
+
+    <p><a href="/ar/probability/basics/what-is-probability/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">
       Probability is the language of uncertainty.
@@ -155,7 +159,7 @@ sidebar: false
 
           <tr>
             <td>0</td>
-            <td>Impossible event</td>
+            <td>Probability of an impossible event</td>
           </tr>
 
           <tr>
@@ -175,7 +179,7 @@ sidebar: false
 
           <tr>
             <td>1</td>
-            <td>Certain event</td>
+            <td>Probability of a certain event</td>
           </tr>
 
         </tbody>
@@ -186,6 +190,12 @@ sidebar: false
 
     <p>
       Every probability lies between 0 and 1 inclusive.
+    </p>
+
+    <p>
+      The reverse statements need care. An exact waiting time, measured without rounding, can take infinitely many values.
+      In the usual models each single value has probability 0, although one of the values will occur.
+      So probability 0 does not always mean impossible, and probability 1 does not always mean certain.
     </p>
 
     <h2>Probability as a Percentage</h2>
@@ -349,16 +359,18 @@ sidebar: false
 
     <ul class="bullets">
 
-      <li>As long-run frequency</li>
+      <li>As a share of equally likely outcomes, such as 1 of the 6 faces of a fair die</li>
 
-      <li>As a degree of belief</li>
+      <li>As a long-run frequency, such as the share of heads in many tosses</li>
 
-      <li>As a measure of uncertainty</li>
+      <li>As a degree of belief, such as a judgment about an election that happens only once</li>
 
     </ul>
 
     <p>
-      These interpretations will be explored in later lessons.
+      All three follow the same mathematical rules. The lesson on
+      <a href="/probability/basics/equally-likely-and-counting-intuition/">equally likely outcomes</a> uses the first one, and the
+      <a href="/probability/lln-clt/law-of-large-numbers/">Law of Large Numbers</a> explains the second.
     </p>
 
     <h2>Probability Helps Manage Risk</h2>

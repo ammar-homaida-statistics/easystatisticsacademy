@@ -132,7 +132,7 @@ class HardenedReaders(unittest.TestCase):
                     page=routes.get(url)
                     self.assertIsNotNone(page,url)
                     self.assertIn(key,page);self.assertIn(label,page)
-                if f in ("applied-statistics/reporting/index.md","applied-statistics/practice/index.md"):  # Batches #130 and #131 published effect-sizes and common-mistakes
+                if f=="applied-statistics/practice/index.md":  # Batches #130 to #132 published effect-sizes, common-mistakes and reporting
                     self.assertEqual(allowed,{})  # no published lessons yet
                 else:
                     self.assertEqual(len(allowed),5)

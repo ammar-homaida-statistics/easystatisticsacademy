@@ -787,8 +787,7 @@ class SearchTests(unittest.TestCase):
     def test_planned_lesson_overviews_have_no_broken_links(self):
         """Keep lesson descriptions and progress status, but never link to a 404."""
         areas = {
-            "practice": "results-to-decisions",
-            "reporting": "statements",
+            "practice": "results-to-decisions",  # Batch #132 published reporting
         }
         for area, stale in areas.items():
             with self.subTest(area=area):

@@ -140,7 +140,7 @@ sidebar: false
     <h2>A Simple Example</h2>
 
     <p>
-      Suppose a population has an unknown mean:
+      Suppose a population has the following mean, which the researcher does not know:
     </p>
 
     <p>
@@ -421,7 +421,7 @@ sidebar: false
     </p>
 
     <p>
-      The collection of those statistics forms a sampling distribution.
+      Together, the values of the statistic approximate its sampling distribution.
     </p>
 
     <p>
@@ -437,7 +437,7 @@ sidebar: false
     <div class="example-box">
 
       <p>
-        x̄ is random.
+        X̄ is random.
       </p>
 
     </div>

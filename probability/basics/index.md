@@ -4,6 +4,8 @@ title: Block 1 — Probability Basics
 description: Learn the foundations of probability through outcomes, sample spaces, events, rules, counting intuition, independence, and common reasoning traps.
 permalink: /probability/basics/
 sidebar: false
+learning_resource: true
+translation_pair: basics-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -41,6 +43,8 @@ sidebar: false
       </div>
 
       <h1>Block 1 — Probability Basics</h1>
+
+    <p><a href="/ar/probability/basics/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذه الوحدة بالعربية</a></p>
 
       <p class="lead">
         Probability begins with clear definitions.
@@ -297,7 +301,8 @@ sidebar: false
 
       <p>
         Separate two commonly confused ideas:
-        events that do not overlap and events that do not influence one another.
+        events that do not overlap,
+        and events that do not change one another’s probabilities.
       </p>
 
       <div class="lesson-card-tags">
@@ -322,8 +327,8 @@ sidebar: false
       </h3>
 
       <p>
-        Avoid common mistakes involving phrases such as
-        “at least,” “exactly,” “given,” “either,” and “not.”
+        Avoid common mistakes involving words such as
+        “given,” “if” and “only if.”
       </p>
 
       <div class="lesson-card-tags">

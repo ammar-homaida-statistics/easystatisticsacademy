@@ -201,6 +201,15 @@ lang: ar
 <p><a href="/ar/foundations/common-statistical-misconceptions/">مفاهيم إحصائية خاطئة شائعة — درس عربي بأربعة أمثلة موثقة</a></p>
 <p><a href="/ar/foundations/why-statistical-literacy-matters/">لماذا تهمّ الثقافة الإحصائية؟ — درس عربي بثلاث حالات واقعية</a></p>
 <p><a href="/ar/foundations/what-comes-next-descriptive-statistics/">ما بعد الأساسيات: الإحصاء الوصفي — درس عربي ختامي مع أسئلة للتدرب</a></p>
+<p><a href="/ar/probability/basics/">وحدة أساسيات الاحتمالات — ثمانية دروس عربية</a></p>
+<p><a href="/ar/probability/basics/what-is-probability/">ما الاحتمال؟ — درس عربي</a></p>
+<p><a href="/ar/probability/basics/outcomes-sample-spaces-events/">النتائج وفضاء العيّنة والأحداث — درس عربي</a></p>
+<p><a href="/ar/probability/basics/probability-axioms-and-basic-rules/">مسلّمات الاحتمال والقواعد الأساسية — درس عربي</a></p>
+<p><a href="/ar/probability/basics/union-intersection-and-venn-thinking/">الاتحاد والتقاطع ومخططات فن — درس عربي</a></p>
+<p><a href="/ar/probability/basics/equally-likely-and-counting-intuition/">النتائج المتساوية الاحتمال وفكرة العدّ — درس عربي ومختبر تفاعلي</a></p>
+<p><a href="/ar/probability/basics/independence-vs-disjointness/">الاستقلال والتنافي — درس عربي ومختبر تفاعلي</a></p>
+<p><a href="/ar/probability/basics/conditional-language-traps/">فخاخ اللغة الشرطية — درس عربي</a></p>
+<p><a href="/ar/probability/basics/modeling-randomness-mini-cases/">نمذجة العشوائية (حالات قصيرة) — درس عربي</a></p>
 <p><a href="/ar/probability/expectation-variance/">وحدة التوقع والتشتت — ستة دروس عربية</a></p>
 <p><a href="/ar/probability/expectation-variance/linearity-of-expectation/">خطية التوقع — درس عربي</a></p>
 <p><a href="/ar/probability/expectation-variance/variance-rules-and-sums/">قواعد التباين ومجموع المتغيرات — درس عربي ومستكشف تفاعلي</a></p>

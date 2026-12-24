@@ -4,6 +4,8 @@ title: Conditional Language Traps
 description: Learn how everyday language can create misunderstandings in probability and how to interpret conditional statements correctly.
 permalink: /probability/basics/conditional-language-traps/
 sidebar: false
+learning_resource: true
+translation_pair: basics-conditional-language-traps
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,12 +43,14 @@ sidebar: false
 
     <h1>Conditional Language Traps</h1>
 
+    <p><a href="/ar/probability/basics/conditional-language-traps/" lang="ar" dir="rtl" hreflang="ar">اقرأ هذا الدرس بالعربية</a></p>
+
     <p class="lead">
       Probability is not only about numbers. It is also about language.
     </p>
 
     <p class="lead">
-      Many probability mistakes occur because people misunderstand phrases such as "given that", "if", "only if", and "given". Learning to interpret conditional language correctly is essential for sound probabilistic reasoning.
+      Many probability mistakes occur because people misunderstand words such as "given", "if" and "only if". Learning to interpret conditional language correctly is essential for sound probabilistic reasoning.
     </p>
 
     <div class="hero-actions">
@@ -235,17 +239,17 @@ sidebar: false
     <div class="example-box">
 
       <p>
-        Probability that someone is a student given that they attend a university.
+        Probability that a card is a king given that it is a face card (jack, queen or king): 4/12 = 1/3.
       </p>
 
       <p>
-        Probability that someone attends a university given that they are a student.
+        Probability that a card is a face card given that it is a king: 1.
       </p>
 
     </div>
 
     <p>
-      These probabilities are not necessarily equal.
+      The same two events give 1/3 in one direction and 1 in the other.
     </p>
 
     <h2>The "If" Trap</h2>
@@ -398,7 +402,7 @@ sidebar: false
     </div>
 
     <p>
-      Event B is actually less probable because it is more restrictive.
+      Event B cannot be more probable than event A, because every case of B is also a case of A.
     </p>
 
     <p>

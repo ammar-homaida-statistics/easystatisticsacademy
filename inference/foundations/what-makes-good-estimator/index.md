@@ -234,7 +234,7 @@ sidebar: false
       <strong>Definition:</strong>
 
       <p>
-        A consistent estimator converges toward the true parameter as sample size grows.
+        A consistent estimator gets close to the true parameter with a probability that approaches 1 as the sample size grows.
       </p>
 
     </div>
@@ -289,7 +289,7 @@ sidebar: false
       <strong>Definition:</strong>
 
       <p>
-        An efficient estimator achieves lower variance than competing estimators.
+        Among unbiased estimators, the one with the smaller variance is more efficient. An efficient estimator reaches the smallest variance that is possible.
       </p>
 
     </div>
@@ -382,6 +382,38 @@ sidebar: false
       </table>
 
     </div>
+
+    <h2>Comparing a Biased and an Unbiased Estimator</h2>
+
+    <p>
+      Variance alone cannot compare a biased estimator with an unbiased one, because it ignores bias.
+      The mean squared error (MSE) is the average squared distance between the estimator and the parameter. It includes both:
+    </p>
+
+    \[
+    \operatorname{MSE}(\widehat\theta)=E\big[(\widehat\theta-\theta)^2\big]=\operatorname{Var}(\widehat\theta)+\operatorname{Bias}(\widehat\theta)^2
+    \]
+
+    <div class="table-wrap">
+      <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+        <thead><tr><th scope="col">Estimator</th><th scope="col">Bias</th><th scope="col">SE</th><th scope="col">MSE</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>0</td><td>5</td><td>0 + 25 = 25</td></tr>
+          <tr><td>B</td><td>2</td><td>3</td><td>4 + 9 = 13</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      Estimator B is biased, but its average squared error is about half as large.
+      A small bias can be worth accepting when it reduces the variance enough.
+    </p>
+
+    <p>
+      This does not make B better for every purpose. The usual interval, estimate ± 1.96 standard errors,
+      assumes that the bias is small compared with the standard error. For B, with a normal sampling distribution,
+      it contains the true value only about 90% of the time instead of 95%.
+    </p>
 
     <h2>The Ideal Estimator</h2>
 
@@ -525,7 +557,7 @@ sidebar: false
 
         <li>Small standard errors imply greater precision</li>
 
-        <li>Both bias and variance influence estimator quality</li>
+        <li>The mean squared error, variance + bias², combines bias and variance</li>
 
         <li>Estimator quality directly affects inferential conclusions</li>
 
