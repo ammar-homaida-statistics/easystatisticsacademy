@@ -1,0 +1,203 @@
+---
+layout: default
+title: "Your First Function: What Comes Back? — Code Lab, Exercise 6.1"
+description: "Beginner R and Python exercise: write a function for the standard error of a mean, return its result, and handle missing values and samples that are too small."
+permalink: /code-lab/beginner/functions-and-loops/first-function/
+sidebar: false
+learning_resource: true
+---
+{% include code-lab-styles.html %}
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Code Lab</span>
+      <span class="badge">Beginner</span>
+      <span class="badge">Group 6 · Functions and loops</span>
+      <span class="badge">Exercise 6.1</span>
+    </div>
+    <h1>Exercise 6.1 — Your First Function: What Comes Back?</h1>
+    <p class="lead">A function takes values in and gives one result back. R returns the last value by itself. Python returns nothing unless you say so.</p>
+    <p class="muted-mini">Difficulty: <span class="clab-stars" aria-label="1 of 3">★☆☆</span> · Time: 20 min · Prerequisites: Exercises 1.2 and 4.1</p>
+    <ul class="clab-chips" aria-label="Languages and skills">
+      <li class="clab-chip-r">R</li>
+      <li class="clab-chip-py">Python · NumPy</li>
+      <li>functions</li>
+      <li>return values</li>
+      <li>missing values</li>
+    </ul>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/code-lab/beginner/">Beginner exercises</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol>
+  <li><a href="#goal">Goal</a></li>
+  <li><a href="#predict">Predict first</a></li>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#task">Your task</a></li>
+  <li><a href="#hints">Hints</a></li>
+  <li><a href="#solution">Solution</a></li>
+  <li><a href="#check">Check yourself</a></li>
+  <li><a href="#why">Why it matters</a></li>
+  <li><a href="#further">Going further</a></li>
+  <li><a href="#references">References</a></li>
+</ol></details></nav>
+
+<section>
+<div class="content-narrow clab">
+{% raw %}
+
+<h2 id="goal">1 Goal</h2>
+<p>By the end of this exercise you will be able to:</p>
+<ol>
+  <li>write a function with one argument in both languages;</li>
+  <li>predict what a function gives back;</li>
+  <li>make a function stop with a clear message when the input makes no sense.</li>
+</ol>
+
+<h2 id="predict">2 Predict first</h2>
+<div class="clab-box clab-box--predict">
+  <p class="clab-box-title">Before running anything: what does each line return?</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>half_range &lt;- function(x) {
+  (max(x) - min(x)) / 2
+}
+half_range(c(4, 8, 6, 2, 10))</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+
+def half_range(x):
+    (np.max(x) - np.min(x)) / 2
+
+print(half_range([4, 8, 6, 2, 10]))</code></pre>
+    </div>
+  </div>
+  <details class="clab-answer">
+    <summary>Show the answer</summary>
+    <p><strong>R</strong> gives back the value of the last expression:</p>
+<pre class="clab-output"><code>[1] 4</code></pre>
+    <p><strong>Python</strong> computes 4 and throws it away. A function without <code>return</code> gives <code>None</code>:</p>
+<pre class="clab-output"><code>None</code></pre>
+    <p>Python shows no error. The mistake appears later, when you calculate with <code>None</code>.</p>
+  </details>
+</div>
+
+<h2 id="idea">3 The idea</h2>
+<p>A function is a name for a calculation that you need more than once. The names in the brackets are its <strong>arguments</strong>. The value it gives back is its <strong>return value</strong>.</p>
+<p>In R the last expression is returned, and <code>return()</code> is needed only to leave the function early. In Python you must write <code>return</code>. Printing is not returning: a function that only prints its result cannot be used in a further calculation.</p>
+<p>A good function also checks its input. <code>stop()</code> in R and <code>raise ValueError()</code> in Python end the function with a message that you choose.</p>
+
+<h2 id="task">4 Your task</h2>
+<div class="clab-box clab-box--task">
+  <p class="clab-box-title">The standard error of a mean</p>
+  <p>Write a function <code>se_mean(x)</code> that removes missing values and returns s/√n, where s is the sample standard deviation and n is the number of values that remain. If fewer than two values remain, the function must stop with a message.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R — starter code</p>
+<pre class="r"><code>x &lt;- c(4, 8, 6, NA, 2, 10)
+
+# Your code: ...</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python — starter code</p>
+<pre class="python"><code>import numpy as np
+x = np.array([4, 8, 6, np.nan, 2, 10])
+
+# Your code: ...</code></pre>
+    </div>
+  </div>
+</div>
+
+<h2 id="hints">5 Hints</h2>
+<details class="clab-hint">
+  <summary>Hint 1</summary>
+  <p>Remove the missing values first: <code>x[!is.na(x)]</code> in R, <code>x[~np.isnan(x)]</code> in NumPy. Count n after this step.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 2</summary>
+  <p>NumPy: <code>np.std()</code> needs <code>ddof=1</code> for the sample standard deviation (Exercise 4.1).</p>
+</details>
+
+<h2 id="solution">6 Solution</h2>
+<details class="clab-solution">
+  <summary>Show the solution</summary>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>se_mean &lt;- function(x) {
+  x &lt;- x[!is.na(x)]
+  if (length(x) &lt; 2) stop("need at least two values")
+  sd(x) / sqrt(length(x))
+}
+
+se_mean(c(4, 8, 6, NA, 2, 10))
+se_mean(c(4, NA))</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[1] 1.414214
+Error in se_mean(c(4, NA)) : need at least two values</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+
+def se_mean(x):
+    x = np.asarray(x, dtype=float)
+    x = x[~np.isnan(x)]
+    if len(x) &lt; 2:
+        raise ValueError("need at least two values")
+    return np.std(x, ddof=1) / np.sqrt(len(x))
+
+print(se_mean([4, 8, 6, np.nan, 2, 10]))
+print(se_mean([4, np.nan]))</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>1.4142135623730951
+ValueError: need at least two values</code></pre>
+    </div>
+  </div>
+  <p>The five values 4, 8, 6, 2, 10 have mean 6 and variance 40/4 = 10. The standard error is √(10/5) = √2 ≈ 1.414. The last line of each program shows the error message on purpose.</p>
+</details>
+
+<h2 id="check">7 Check yourself</h2>
+<div class="clab-box clab-box--check">
+  <p class="clab-box-title">Your answer is correct if</p>
+  <ul>
+  <li><code>se_mean()</code> gives 1.414214 for the example, the square root of 2;</li>
+  <li>the function stops with your message for one value and does not return <code>NA</code> or <code>nan</code>;</li>
+  <li>you can store the result and calculate with it, for example <code>2 * se_mean(x)</code>.</li>
+  </ul>
+</div>
+
+<h2 id="why">8 Why it matters</h2>
+<div class="clab-box clab-box--ai">
+  <p class="clab-box-title">The n that is left</p>
+  <p>A common mistake is to remove the missing values for the standard deviation and then divide by the square root of the original length. Here that means √6 and not √5, and the standard error is 1.291 and not 1.414: too small, with no warning. Inside one tested function the mistake can be made only once.</p>
+</div>
+
+<h2 id="further">9 Going further</h2>
+<ul>
+  <li><strong>Both:</strong> add a second argument <code>level</code> with the default 0.95 and return a t-interval for the mean. For the example you should get about 2.07 and 9.93.</li>
+  <li><strong>Python:</strong> remove the word <code>return</code> and run <code>2 * se_mean(x)</code>. Read the error message.</li>
+  <li><strong>R:</strong> put <code>print()</code> around the last expression. What changes when you write <code>s &lt;- se_mean(x)</code>?</li>
+</ul>
+
+<h2 id="references">10 References</h2>
+<ul>
+  <li>R documentation: <code>?"function"</code> and <code>?stop</code>.</li>
+  <li>Python documentation. <em>Defining Functions</em>. https://docs.python.org/3/tutorial/controlflow.html#defining-functions</li>
+</ul>
+
+{% endraw %}
+  <div class="lesson-nav">
+    <a class="btn btn-outline" href="/code-lab/beginner/first-plots/bar-chart-order/">← Exercise 5.3: Bar chart order</a>
+    <a class="btn" href="/code-lab/beginner/functions-and-loops/loops-and-empty-input/">Exercise 6.2: Loops and empty input →</a>
+  </div>
+</div>
+</section>
+
+<script src="/js/code-lab.js" defer></script>

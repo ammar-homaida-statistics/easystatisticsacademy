@@ -119,7 +119,7 @@ sidebar: false
 
       <li>Height</li>
 
-      <li>Gender</li>
+      <li>Smoking status</li>
 
       <li>Education level</li>
 
@@ -357,7 +357,7 @@ sidebar: false
         <tbody>
 
           <tr>
-            <td>Gender</td>
+            <td>Smoker (Yes / No)</td>
             <td>Binary Categorical</td>
           </tr>
 
@@ -390,7 +390,7 @@ sidebar: false
     <h2>Variable Types and Method Selection</h2>
 
     <p>
-      The types of variables involved often determine which methods are appropriate.
+      The type of the outcome is the best starting point. The type of the predictor and the design of the study come next.
     </p>
 
     <div class="table-wrap">
@@ -399,26 +399,54 @@ sidebar: false
 
         <thead>
           <tr>
-            <th>Variables</th>
-            <th>Possible Methods</th>
+            <th scope="col">Outcome</th>
+            <th scope="col">Predictor or groups</th>
+            <th scope="col">Common methods</th>
           </tr>
         </thead>
 
         <tbody>
 
           <tr>
-            <td>Categorical vs Categorical</td>
-            <td>Chi-square tests</td>
+            <td>Numerical</td>
+            <td>Two or more independent groups</td>
+            <td>t-test (two groups), ANOVA (three or more)</td>
           </tr>
 
           <tr>
-            <td>Numerical vs Numerical</td>
-            <td>Correlation, Regression</td>
+            <td>Numerical</td>
+            <td>Two paired measurements</td>
+            <td>Paired t-test</td>
           </tr>
 
           <tr>
-            <td>Categorical vs Numerical</td>
-            <td>t-tests, ANOVA</td>
+            <td>Numerical</td>
+            <td>Numerical</td>
+            <td>Correlation, linear regression</td>
+          </tr>
+
+          <tr>
+            <td>Categorical</td>
+            <td>Categorical</td>
+            <td>Chi-square test</td>
+          </tr>
+
+          <tr>
+            <td>Binary</td>
+            <td>Numerical or several predictors</td>
+            <td>Logistic regression</td>
+          </tr>
+
+          <tr>
+            <td>Ordinal</td>
+            <td>Groups or predictors</td>
+            <td>Rank-based tests, ordinal regression</td>
+          </tr>
+
+          <tr>
+            <td>Count</td>
+            <td>Groups or predictors</td>
+            <td>Poisson or negative binomial regression</td>
           </tr>
 
         </tbody>
@@ -428,7 +456,7 @@ sidebar: false
     </div>
 
     <p>
-      This is why identifying variable types is such an important first step.
+      The table is a starting point, not a rule. A method also needs a suitable design and reasonable assumptions. The <a href="/applied-statistics/method-selection/decision-framework/">Decision Framework</a> puts these parts together.
     </p>
 
     <h2>Research Questions and Variables</h2>
@@ -509,7 +537,11 @@ sidebar: false
     </ul>
 
     <p>
-      Method selection often depends on both the type of variable and its role in the analysis.
+      Method selection depends on both the type of each variable and its role in the analysis.
+    </p>
+
+    <p>
+      Take disease status (yes / no) and blood pressure. If blood pressure is the outcome, a t-test can compare its mean between people with and without the disease. If disease status is the outcome, logistic regression models how its probability changes with blood pressure. The two variables are the same, but the questions and the methods are not.
     </p>
 
     <h2>The Bigger Picture</h2>
@@ -570,7 +602,7 @@ sidebar: false
 
         <li>Numerical variables may be discrete or continuous</li>
 
-        <li>Variable type helps determine appropriate statistical methods</li>
+        <li>The type of the outcome, the type of the predictor and the design together point to suitable methods</li>
 
         <li>Correct classification improves analysis quality and interpretation</li>
 

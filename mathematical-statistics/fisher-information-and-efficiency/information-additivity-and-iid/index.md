@@ -4,6 +4,8 @@ title: "4. Information Additivity and IID"
 description: "Understand how Fisher information adds under independence and why it scales with sample size."
 permalink: /mathematical-statistics/fisher-information-and-efficiency/information-additivity-and-iid/
 sidebar: false
+learning_resource: true
+translation_pair: information-additivity-and-iid
 ---
 
 <!-- ✅ Update continue-reading keys -->
@@ -47,6 +49,7 @@ sidebar: false
       </div>
 
       <h1>4. Information Additivity and IID</h1>
+      <p><a href="/ar/mathematical-statistics/fisher-information-and-efficiency/information-additivity-and-iid/" lang="ar" dir="rtl">اقرأ بالعربية: جمعية المعلومات والبيانات المستقلة المتماثلة</a></p>
 
       <p class="lead">
         Under independence, Fisher information from each observation adds.

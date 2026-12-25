@@ -1,0 +1,226 @@
+---
+layout: default
+title: "Loop or Vectorised Code: if Needs One Value — Code Lab, Exercise 6.3"
+description: "Beginner R and Python exercise: if accepts one TRUE or FALSE, not a whole vector. Replace a loop by ifelse() or np.where() and check that both versions agree."
+permalink: /code-lab/beginner/functions-and-loops/loop-or-vectorised/
+sidebar: false
+learning_resource: true
+---
+{% include code-lab-styles.html %}
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Code Lab</span>
+      <span class="badge">Beginner</span>
+      <span class="badge">Group 6 · Functions and loops</span>
+      <span class="badge">Exercise 6.3</span>
+    </div>
+    <h1>Exercise 6.3 — Loop or Vectorised Code: if Needs One Value</h1>
+    <p class="lead"><code>if</code> asks one question. A column of data asks a thousand. Here you write the same rule twice, as a loop and in one line, and check that the results agree.</p>
+    <p class="muted-mini">Difficulty: <span class="clab-stars" aria-label="2 of 3">★★☆</span> · Time: 25 min · Prerequisites: Exercises 2.3 and 6.2</p>
+    <ul class="clab-chips" aria-label="Languages and skills">
+      <li class="clab-chip-r">R</li>
+      <li class="clab-chip-py">Python · NumPy</li>
+      <li>if</li>
+      <li>ifelse</li>
+      <li>np.where</li>
+      <li>testing</li>
+    </ul>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/code-lab/beginner/">Beginner exercises</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol>
+  <li><a href="#goal">Goal</a></li>
+  <li><a href="#predict">Predict first</a></li>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#task">Your task</a></li>
+  <li><a href="#hints">Hints</a></li>
+  <li><a href="#solution">Solution</a></li>
+  <li><a href="#check">Check yourself</a></li>
+  <li><a href="#why">Why it matters</a></li>
+  <li><a href="#further">Going further</a></li>
+  <li><a href="#references">References</a></li>
+</ol></details></nav>
+
+<section>
+<div class="content-narrow clab">
+{% raw %}
+
+<h2 id="goal">1 Goal</h2>
+<p>By the end of this exercise you will be able to:</p>
+<ol>
+  <li>explain why <code>if</code> fails with a vector of several values;</li>
+  <li>apply a rule to a whole vector with <code>ifelse()</code> or <code>np.where()</code>;</li>
+  <li>use one version of a calculation to test another.</li>
+</ol>
+
+<h2 id="predict">2 Predict first</h2>
+<div class="clab-box clab-box--predict">
+  <p class="clab-box-title">Before running anything: what does each line return?</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>x &lt;- c(3, -1, 4)
+if (x &gt; 0) "positive"
+ifelse(x &gt; 0, "positive", "not positive")</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+x = np.array([3, -1, 4])
+print(np.where(x &gt; 0, "positive", "not positive"))
+if x &gt; 0:
+    print("positive")</code></pre>
+    </div>
+  </div>
+  <details class="clab-answer">
+    <summary>Show the answer</summary>
+    <p><strong>R</strong> (4.2 or later) stops at <code>if</code>, because the condition has three values. <code>ifelse()</code> answers for each element:</p>
+<pre class="clab-output"><code>Error in if (x &gt; 0) "positive" : the condition has length &gt; 1
+[1] "positive"     "not positive" "positive"    </code></pre>
+    <p><strong>Python:</strong> <code>np.where()</code> answers for each element, and <code>if</code> stops with an error:</p>
+<pre class="clab-output"><code>['positive' 'not positive' 'positive']
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()</code></pre>
+    <p>Before version 4.2, R used the first value of the condition and gave only a warning.</p>
+  </details>
+</div>
+
+<h2 id="idea">3 The idea</h2>
+<p><strong>Vectorised</strong> code applies one operation to a whole vector: <code>x &gt; 0</code> compares every element. <code>if</code> is different. It decides which lines run next, so it needs a single TRUE or FALSE.</p>
+<p>Inside a loop you handle one element at a time, and <code>if</code> is correct there. For a whole vector use <code>ifelse(test, yes, no)</code> in R or <code>np.where(test, yes, no)</code> in NumPy.</p>
+<p>Vectorised code is shorter and usually faster for large data. A loop is easier to read when each step depends on the step before. Correct code comes first, in either form.</p>
+
+<h2 id="task">4 Your task</h2>
+<div class="clab-box clab-box--task">
+  <p class="clab-box-title">Huber weights</p>
+  <p>Robust methods give less weight to large residuals. The Huber weight of a residual r is 1 if |r| ≤ k and k/|r| otherwise, with k = 1.345. Write the rule twice: <code>w_loop(r)</code> with a loop and <code>if</code>, and <code>w_vec(r)</code> without a loop. Then check that they agree.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R — starter code</p>
+<pre class="r"><code>r &lt;- c(0.5, -1, 2.69, -5.38, 0)
+k &lt;- 1.345
+
+# Your code: ...</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python — starter code</p>
+<pre class="python"><code>import numpy as np
+r = np.array([0.5, -1, 2.69, -5.38, 0])
+k = 1.345
+
+# Your code: ...</code></pre>
+    </div>
+  </div>
+</div>
+
+<h2 id="hints">5 Hints</h2>
+<details class="clab-hint">
+  <summary>Hint 1</summary>
+  <p>The size of a residual is <code>abs(r)</code> in both languages.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 2</summary>
+  <p><code>np.where()</code> computes both answers for every element, so k/|r| is also computed for r = 0. Use <code>k / np.maximum(np.abs(r), k)</code>, which never divides by zero. It gives the same weights in one step.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 3</summary>
+  <p>Compare decimal numbers with <code>all.equal()</code> or <code>np.allclose()</code>, not with <code>==</code> (Exercise 1.3).</p>
+</details>
+
+<h2 id="solution">6 Solution</h2>
+<details class="clab-solution">
+  <summary>Show the solution</summary>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>r &lt;- c(0.5, -1, 2.69, -5.38, 0)
+
+w_loop &lt;- function(r, k = 1.345) {
+  w &lt;- numeric(length(r))
+  for (i in seq_along(r)) {
+    if (abs(r[i]) &lt;= k) w[i] &lt;- 1 else w[i] &lt;- k / abs(r[i])
+  }
+  w
+}
+w_vec &lt;- function(r, k = 1.345) ifelse(abs(r) &lt;= k, 1, k / abs(r))
+
+w_loop(r)
+w_vec(r)
+all.equal(w_loop(r), w_vec(r))</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[1] 1.00 1.00 0.50 0.25 1.00
+[1] 1.00 1.00 0.50 0.25 1.00
+[1] TRUE</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+r = np.array([0.5, -1, 2.69, -5.38, 0])
+
+def w_loop(r, k=1.345):
+    w = np.empty(len(r))
+    for i, value in enumerate(r):
+        if abs(value) &lt;= k:
+            w[i] = 1
+        else:
+            w[i] = k / abs(value)
+    return w
+
+def w_vec(r, k=1.345):
+    return k / np.maximum(np.abs(r), k)
+
+print(w_loop(r))
+print(w_vec(r))
+print(np.allclose(w_loop(r), w_vec(r)))</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[1.   1.   0.5  0.25 1.  ]
+[1.   1.   0.5  0.25 1.  ]
+True</code></pre>
+    </div>
+  </div>
+  <p>The residual 2.69 is twice k, so its weight is 1/2. The residual −5.38 is four times k in size, so its weight is 1/4. All others are at most k in size and keep the weight 1.</p>
+</details>
+
+<h2 id="check">7 Check yourself</h2>
+<div class="clab-box clab-box--check">
+  <p class="clab-box-title">Your answer is correct if</p>
+  <ul>
+  <li>both versions give the weights 1, 1, 0.5, 0.25, 1;</li>
+  <li>the comparison gives <code>TRUE</code> or <code>True</code>;</li>
+  <li>a residual of 0 gives the weight 1 and no warning.</li>
+  </ul>
+</div>
+
+<h2 id="why">8 Why it matters</h2>
+<div class="clab-box clab-box--ai">
+  <p class="clab-box-title">Two versions are a test</p>
+  <p>A short vectorised line is easy to get wrong without noticing. A slow, simple loop that follows the definition is a good reference: if both versions agree on many inputs, including 0 and negative values, you can trust the fast one. The same idea helps you check code written by others or by an AI tool.</p>
+</div>
+
+<h2 id="further">9 Going further</h2>
+<ul>
+  <li><strong>Both:</strong> compare the two versions on 10,000 simulated residuals.</li>
+  <li><strong>R:</strong> <code>pmin(1, k / abs(r))</code> is a third version. What does it give for r = 0, and why is that correct?</li>
+  <li><strong>Both:</strong> add a missing value to r. Which versions return a missing weight, and which one stops?</li>
+</ul>
+
+<h2 id="references">10 References</h2>
+<ul>
+  <li>R documentation: <code>?ifelse</code> and <code>?Control</code>. R News, version 4.2.0: <code>if()</code> with a condition of length greater than one is an error.</li>
+  <li>NumPy documentation. <em>numpy.where</em>. https://numpy.org/doc/stable/reference/generated/numpy.where.html</li>
+  <li>Huber PJ (1964). Robust estimation of a location parameter. <em>The Annals of Mathematical Statistics</em> 35(1), 73–101.</li>
+</ul>
+
+{% endraw %}
+  <div class="lesson-nav">
+    <a class="btn btn-outline" href="/code-lab/beginner/functions-and-loops/loops-and-empty-input/">← Exercise 6.2: Loops and empty input</a>
+    <a class="btn" href="/code-lab/beginner/">Beginner exercises →</a>
+  </div>
+</div>
+</section>
+
+<script src="/js/code-lab.js" defer></script>

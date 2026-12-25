@@ -4,6 +4,8 @@ title: "3. Efficiency and Achieving the Bound"
 description: "Define efficiency and understand when an unbiased estimator attains the Cramér–Rao lower bound."
 permalink: /mathematical-statistics/fisher-information-and-efficiency/efficiency-and-achieving-the-bound/
 sidebar: false
+learning_resource: true
+translation_pair: efficiency-and-achieving-the-bound
 ---
 
 <!-- ✅ Update continue-reading keys -->
@@ -47,6 +49,7 @@ sidebar: false
       </div>
 
       <h1>3. Efficiency and Achieving the Bound</h1>
+      <p><a href="/ar/mathematical-statistics/fisher-information-and-efficiency/efficiency-and-achieving-the-bound/" lang="ar" dir="rtl">اقرأ بالعربية: الكفاءة وبلوغ الحد</a></p>
 
       <p class="lead">
         Efficiency measures how close an estimator’s variance is to the theoretical minimum

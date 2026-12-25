@@ -23,7 +23,7 @@ math: true
 {% include lab-noscript.html %}
 <p><a href="/mathematical-statistics/fisher-information-and-efficiency/cramer-rao-lower-bound/" lang="en" dir="ltr">English — Cramér–Rao Lower Bound</a></p>
 <p class="lead">في النموذج المنتظم يضع حد كرامر–راو الأدنى (<span dir="ltr">Cramér–Rao Lower Bound, CRLB</span>) قيمة لا يمكن أن يقل عنها تباين أي مقدِّر غير متحيز. يحتاج الحد إلى شروط انتظام، وقد لا يصح دونها.</p>
-<div class="hero-actions"><a class="btn btn-outline" href="/mathematical-statistics/fisher-information-and-efficiency/" lang="en" dir="ltr">Fisher Information block (English)</a><a class="btn" href="/mathematical-statistics/fisher-information-and-efficiency/cramer-rao-lower-bound/" lang="en" dir="ltr">English version</a></div>
+<div class="hero-actions"><a class="btn btn-outline" href="/ar/mathematical-statistics/fisher-information-and-efficiency/">العودة إلى الوحدة 5</a><a class="btn" href="/mathematical-statistics/fisher-information-and-efficiency/cramer-rao-lower-bound/" lang="en" dir="ltr">English version</a></div>
 </div></section>
 <section class="section"><div class="content-narrow">
 <h2>الهدف التعليمي</h2>
@@ -62,7 +62,7 @@ E_\theta[U] = \int \frac{\partial f}{\partial\theta}\,dx = \frac{\partial}{\part
 [m'(\theta)]^2 \le \operatorname{Var}_\theta(T)\,I(\theta).
 \]</div>
 <p>بوضع <span dir="ltr" style="white-space:nowrap">m′(θ) = 1</span> والقسمة على <span dir="ltr" style="white-space:nowrap">I(θ)</span> نحصل على الحد.</p>
-<p>تتحقق المساواة في كوشي–شفارتس عندما يكون <span dir="ltr" style="white-space:nowrap">T − θ</span> مضاعفًا للدرجة. يستخدم <a href="/mathematical-statistics/fisher-information-and-efficiency/efficiency-and-achieving-the-bound/" hreflang="en" lang="en" dir="ltr">Lesson 3 (English)</a> ذلك لبيان متى يتحقق الحد.</p>
+<p>تتحقق المساواة في كوشي–شفارتس عندما يكون <span dir="ltr" style="white-space:nowrap">T − θ</span> مضاعفًا للدرجة. يستخدم <a href="/ar/mathematical-statistics/fisher-information-and-efficiency/efficiency-and-achieving-the-bound/">الدرس 3</a> ذلك لبيان متى يتحقق الحد.</p>
 <h2>3. المقدِّرات المتحيزة ودوال <span dir="ltr" style="white-space:nowrap">θ</span></h2>
 <p>لم تستخدم الخطوات 1 إلى 3 عدم التحيز إلا في السطر الأخير. فلأي مقدِّر متوسطه <span dir="ltr" style="white-space:nowrap">m(θ)</span>:</p>
 <div class="esa-math-ltr" dir="ltr">\[
@@ -157,6 +157,6 @@ I(p) = \frac{n}{p(1-p)}, \qquad \operatorname{Var}(\hat p) \ge \frac{p(1-p)}{n}.
 <li>استخدام صيغتي المقدِّرات المتحيزة وعدة معلمات.</li>
 <li>التعرف على نموذج لا ينطبق عليه الحد.</li>
 </ul></div>
-<div class="lesson-nav"><a class="btn btn-outline" href="/ar/">الصفحة العربية الرئيسية</a><a class="btn" href="/mathematical-statistics/fisher-information-and-efficiency/cramer-rao-lower-bound/" lang="en" dir="ltr">English version</a></div>
+<div class="lesson-nav"><a class="btn btn-outline" href="/ar/mathematical-statistics/fisher-information-and-efficiency/fisher-information-definition/">→ السابق: معلومات فيشر (التعريف)</a><a class="btn" href="/ar/mathematical-statistics/fisher-information-and-efficiency/efficiency-and-achieving-the-bound/">التالي: الكفاءة وبلوغ الحد ←</a></div>
 </div></section>
 <script src="/js/bernoulli-crlb-explorer.js" defer></script>

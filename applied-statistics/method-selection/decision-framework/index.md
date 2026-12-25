@@ -108,10 +108,10 @@ sidebar: false
 
     </div>
 
-    <h2>The Four Key Questions</h2>
+    <h2>The Five Key Questions</h2>
 
     <p>
-      A practical decision framework begins with four questions:
+      A practical decision framework begins with five questions:
     </p>
 
     <ol>
@@ -121,6 +121,8 @@ sidebar: false
       <li>What types of variables are involved?</li>
 
       <li>Am I comparing groups or studying relationships?</li>
+
+      <li>Are the observations independent, paired, or clustered?</li>
 
       <li>What assumptions are reasonable?</li>
 
@@ -210,10 +212,30 @@ sidebar: false
 
     </div>
 
-    <h2>Step 4: Consider Assumptions</h2>
+    <h2>Step 4: Check the Structure of the Data</h2>
 
     <p>
-      Every statistical procedure relies on assumptions.
+      Ask how the observations were collected. Two data sets with the same variables can need different methods.
+    </p>
+
+    <ul class="bullets">
+
+      <li><strong>Independent:</strong> different, unrelated units in each group</li>
+
+      <li><strong>Paired:</strong> the same unit measured twice, or two units that belong together</li>
+
+      <li><strong>Clustered:</strong> several units from the same school, clinic, or family</li>
+
+    </ul>
+
+    <p>
+      A method for independent observations gives wrong standard errors for paired or clustered data. This cannot be repaired by a larger sample of the same kind.
+    </p>
+
+    <h2>Step 5: Consider Assumptions</h2>
+
+    <p>
+      Every statistical procedure relies on assumptions, and each procedure has its own list.
     </p>
 
     <p>
@@ -222,9 +244,9 @@ sidebar: false
 
     <ul class="bullets">
 
-      <li>Independent observations</li>
+      <li>Independent observations, or independent pairs or clusters</li>
 
-      <li>Normality</li>
+      <li>Normality of the data within groups, of the differences, or of the errors</li>
 
       <li>Equal variances</li>
 
@@ -254,6 +276,10 @@ sidebar: false
         ↓
         <br>
         Comparison or Relationship
+        <br>
+        ↓
+        <br>
+        Independent, Paired, or Clustered
         <br>
         ↓
         <br>
@@ -294,12 +320,18 @@ sidebar: false
 
       <li>Outcome variable → Continuous</li>
 
-      <li>Common method → t-test</li>
+      <li>Structure → Different students in each group</li>
+
+      <li>Common method → Welch’s t-test</li>
 
     </ul>
 
     <p>
-      The framework naturally leads toward an appropriate procedure.
+      If each student is taught with both methods, or if students are matched in pairs, the structure changes and so does the method: a paired t-test.
+    </p>
+
+    <p>
+      If whole classes receive a method, the students of one class are not independent. The analysis must then account for the classes, for example with a mixed model.
     </p>
 
     <h2>Example: Studying a Relationship</h2>
@@ -366,6 +398,61 @@ sidebar: false
 
     <p>
       Outcome type becomes especially important in these situations.
+    </p>
+
+    <h2>When the Outcome or the Structure Is Different</h2>
+
+    <div class="table-wrap">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th scope="col">Situation</th>
+            <th scope="col">Common methods</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>Numerical outcome, two paired measurements</td>
+            <td><a href="/inference/classical-tests/paired-t-test/">Paired t-test</a></td>
+          </tr>
+
+          <tr>
+            <td>Binary outcome, two paired measurements</td>
+            <td><a href="/inference/classical-tests/mcnemar-test/">McNemar’s test</a></td>
+          </tr>
+
+          <tr>
+            <td>Ordinal outcome, two independent groups</td>
+            <td><a href="/inference/assumptions-robustness/robust-alternatives-nonparametric/">Mann–Whitney test</a>, ordinal regression</td>
+          </tr>
+
+          <tr>
+            <td>Count outcome</td>
+            <td>Poisson or negative binomial regression</td>
+          </tr>
+
+          <tr>
+            <td>Clustered observations</td>
+            <td>Mixed models, cluster-robust standard errors</td>
+          </tr>
+
+          <tr>
+            <td>Time until an event</td>
+            <td>Survival analysis</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <p>
+      For a complete example on real paired data, see the <a href="/applied-statistics/case-study/">case study</a>.
     </p>
 
     <h2>Decision Trees for Method Selection</h2>
@@ -529,6 +616,8 @@ sidebar: false
         <li>Comparison and relationship questions often require different approaches</li>
 
         <li>Assumptions must be considered before selecting a method</li>
+
+        <li>Pairs and clusters need methods that account for them</li>
 
         <li>Decision frameworks reduce method-selection errors</li>
 

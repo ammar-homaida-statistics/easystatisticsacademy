@@ -91,10 +91,16 @@ paths_styles: true
       <a class="card-foot" href="/code-lab/beginner/first-plots/histogram-bins/">Start the group →</a>
     </div>
 
-    <div class="card card-muted">
+    <div class="card">
       <h3>6. Functions and loops</h3>
-      <p>Writing your first functions, looping versus vectorised code.</p>
-      <p class="muted-mini">Status: Planned</p>
+      <p>Writing your first functions, loops that survive empty input, and looping versus vectorised code.</p>
+      <ul class="bullets">
+        <li><a href="/code-lab/beginner/functions-and-loops/first-function/">6.1 Your first function</a></li>
+        <li><a href="/code-lab/beginner/functions-and-loops/loops-and-empty-input/">6.2 Loops and empty input</a></li>
+        <li><a href="/code-lab/beginner/functions-and-loops/loop-or-vectorised/">6.3 Loop or vectorised code</a></li>
+      </ul>
+      <p class="muted-mini">Status: Available · 3 exercises</p>
+      <a class="card-foot" href="/code-lab/beginner/functions-and-loops/first-function/">Start the group →</a>
     </div>
 
   </div>

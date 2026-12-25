@@ -92,7 +92,7 @@ sidebar: false
     </ul>
 
     <p>
-      These questions require different analytical approaches.
+      The two questions are worded differently and are often taught with different methods. They are closely related, as this lesson shows below.
     </p>
 
     <div class="concept-box">
@@ -231,7 +231,7 @@ sidebar: false
 
       <li>A categorical grouping variable</li>
 
-      <li>A numerical outcome variable</li>
+      <li>A numerical outcome (compare means) or a categorical outcome (compare percentages)</li>
 
     </ul>
 
@@ -367,6 +367,20 @@ sidebar: false
       These methods focus on associations and prediction.
     </p>
 
+    <h2>Two Views of the Same Question</h2>
+
+    <p>
+      A difference between groups is also a relationship: the outcome is related to the group. “Do scores differ between two teaching methods?” and “Is the score related to the teaching method?” ask the same thing.
+    </p>
+
+    <p>
+      The methods show this too. Code the two groups as 0 and 1 and fit a linear regression. The slope is the difference between the two means, and its t-value and p-value are exactly those of the t-test with equal variances. ANOVA is a linear regression with several such indicators.
+    </p>
+
+    <p>
+      So the distinction helps you to state the question. It does not separate the methods into two families that never meet.
+    </p>
+
     <h2>Some Questions Involve Both</h2>
 
     <p>
@@ -445,7 +459,7 @@ sidebar: false
     </div>
 
     <p>
-      The answer often narrows the range of appropriate statistical methods dramatically.
+      The answer narrows the choice. You still need the type of the outcome and the design: independent groups, pairs or clusters.
     </p>
 
     <h2>Common Beginner Mistakes</h2>
@@ -455,7 +469,7 @@ sidebar: false
     </p>
 
     <p>
-      Two analyses may involve identical variables but require different methods because they address different questions.
+      Two analyses may use the same variables and still need different methods, because one variable is the outcome in the first question and the predictor in the second.
     </p>
 
     <p>
@@ -554,7 +568,7 @@ sidebar: false
 
         <li>The same dataset can support multiple question types</li>
 
-        <li>Distinguishing between comparisons and relationships improves method selection</li>
+        <li>A group comparison is also a relationship between the outcome and the group: the t-test with equal variances equals a regression on a 0/1 variable</li>
 
       </ul>
 

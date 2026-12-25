@@ -1,0 +1,209 @@
+---
+layout: default
+title: "Loops That Fail on Empty Input: 1:length(x) — Code Lab, Exercise 6.2"
+description: "Beginner R and Python exercise: 1:length(x) counts 1, 0 when x is empty. Use seq_along() in R and write a running mean with a loop in both languages."
+permalink: /code-lab/beginner/functions-and-loops/loops-and-empty-input/
+sidebar: false
+learning_resource: true
+---
+{% include code-lab-styles.html %}
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Code Lab</span>
+      <span class="badge">Beginner</span>
+      <span class="badge">Group 6 · Functions and loops</span>
+      <span class="badge">Exercise 6.2</span>
+    </div>
+    <h1>Exercise 6.2 — Loops That Fail on Empty Input: 1:length(x)</h1>
+    <p class="lead">A loop over <code>1:length(x)</code> works in every example, until one group of your data is empty. Then it runs twice and reads values that do not exist.</p>
+    <p class="muted-mini">Difficulty: <span class="clab-stars" aria-label="2 of 3">★★☆</span> · Time: 25 min · Prerequisites: Exercise 6.1</p>
+    <ul class="clab-chips" aria-label="Languages and skills">
+      <li class="clab-chip-r">R</li>
+      <li class="clab-chip-py">Python · NumPy</li>
+      <li>for loops</li>
+      <li>empty vectors</li>
+      <li>running mean</li>
+    </ul>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/code-lab/beginner/">Beginner exercises</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol>
+  <li><a href="#goal">Goal</a></li>
+  <li><a href="#predict">Predict first</a></li>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#task">Your task</a></li>
+  <li><a href="#hints">Hints</a></li>
+  <li><a href="#solution">Solution</a></li>
+  <li><a href="#check">Check yourself</a></li>
+  <li><a href="#why">Why it matters</a></li>
+  <li><a href="#further">Going further</a></li>
+  <li><a href="#references">References</a></li>
+</ol></details></nav>
+
+<section>
+<div class="content-narrow clab">
+{% raw %}
+
+<h2 id="goal">1 Goal</h2>
+<p>By the end of this exercise you will be able to:</p>
+<ol>
+  <li>write a <code>for</code> loop that stores one result per step;</li>
+  <li>explain why <code>1:length(x)</code> is unsafe in R;</li>
+  <li>test a function with an empty input.</li>
+</ol>
+
+<h2 id="predict">2 Predict first</h2>
+<div class="clab-box clab-box--predict">
+  <p class="clab-box-title">Before running anything: what does each line return?</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>x &lt;- c()
+for (i in 1:length(x)) print(i)
+for (i in seq_along(x)) print(i)</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>x = []
+for i in range(len(x)):
+    print(i)
+print("done")</code></pre>
+    </div>
+  </div>
+  <details class="clab-answer">
+    <summary>Show the answer</summary>
+    <p><strong>R:</strong> the length is 0, and <code>1:0</code> counts down: 1, 0. The first loop runs twice, and the second loop does not run at all:</p>
+<pre class="clab-output"><code>[1] 1
+[1] 0</code></pre>
+    <p><strong>Python:</strong> <code>range(0)</code> is empty, so the loop does not run:</p>
+<pre class="clab-output"><code>done</code></pre>
+  </details>
+</div>
+
+<h2 id="idea">3 The idea</h2>
+<p>A loop repeats the same lines for each element. To keep the results, create a vector of the right length <strong>before</strong> the loop and fill in one position at each step.</p>
+<p>In R, <code>a:b</code> counts up or down, whichever leads from a to b. So <code>1:length(x)</code> is wrong for an empty x. <code>seq_along(x)</code> gives the positions of x, and none when x is empty.</p>
+<p>R counts positions from 1, and Python counts from 0. In Python <code>x[:i + 1]</code> holds the first i + 1 elements.</p>
+
+<h2 id="task">4 Your task</h2>
+<div class="clab-box clab-box--task">
+  <p class="clab-box-title">A running mean</p>
+  <p>Write a function <code>running_mean(x)</code> that returns, for each position i, the mean of the first i values. Use a loop. For an empty input it must return an empty vector.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R — starter code</p>
+<pre class="r"><code>x &lt;- c(2, 4, 9, 1)
+
+# Your code: ...</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python — starter code</p>
+<pre class="python"><code>import numpy as np
+x = [2, 4, 9, 1]
+
+# Your code: ...</code></pre>
+    </div>
+  </div>
+</div>
+
+<h2 id="hints">5 Hints</h2>
+<details class="clab-hint">
+  <summary>Hint 1</summary>
+  <p>Keep a running total. At step i, add <code>x[i]</code> and divide by the number of values so far.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 2</summary>
+  <p>Create the result first: <code>numeric(length(x))</code> in R, <code>np.empty(len(x))</code> in NumPy.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 3</summary>
+  <p>Python: <code>enumerate(x)</code> gives the position and the value together. The number of values so far is <code>i + 1</code>.</p>
+</details>
+
+<h2 id="solution">6 Solution</h2>
+<details class="clab-solution">
+  <summary>Show the solution</summary>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>running_mean &lt;- function(x) {
+  out &lt;- numeric(length(x))
+  total &lt;- 0
+  for (i in seq_along(x)) {
+    total &lt;- total + x[i]
+    out[i] &lt;- total / i
+  }
+  out
+}
+
+running_mean(c(2, 4, 9, 1))
+running_mean(numeric(0))</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[1] 2 3 5 4
+numeric(0)</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+
+def running_mean(x):
+    out = np.empty(len(x))
+    total = 0.0
+    for i, value in enumerate(x):
+        total += value
+        out[i] = total / (i + 1)
+    return out
+
+print(running_mean([2, 4, 9, 1]))
+print(running_mean([]))</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[2. 3. 5. 4.]
+[]</code></pre>
+    </div>
+  </div>
+  <p>The totals are 2, 6, 15 and 16. Divided by 1, 2, 3 and 4 they give 2, 3, 5 and 4.</p>
+</details>
+
+<h2 id="check">7 Check yourself</h2>
+<div class="clab-box clab-box--check">
+  <p class="clab-box-title">Your answer is correct if</p>
+  <ul>
+  <li>the result for 2, 4, 9, 1 is 2, 3, 5, 4;</li>
+  <li>the last value equals <code>mean(x)</code>;</li>
+  <li>an empty input gives an empty result and no error.</li>
+  </ul>
+</div>
+
+<h2 id="why">8 Why it matters</h2>
+<div class="clab-box clab-box--ai">
+  <p class="clab-box-title">Empty groups are common</p>
+  <p>Empty inputs appear when you filter data by group: a clinic without women, a month without sales. With <code>1:length(x)</code> the loop then reads <code>x[1]</code>, which is <code>NA</code> for an empty numeric vector, and a missing value enters the results without an error. Test every function with an empty input and with one value.</p>
+</div>
+
+<h2 id="further">9 Going further</h2>
+<ul>
+  <li><strong>Both:</strong> replace the loop by one line: <code>cumsum(x) / seq_along(x)</code> in R, <code>np.cumsum(x) / np.arange(1, len(x) + 1)</code> in NumPy. Check that the results agree.</li>
+  <li><strong>R:</strong> write the function with <code>1:length(x)</code> and call it with <code>numeric(0)</code>. What do you get?</li>
+  <li><strong>Both:</strong> apply the function to 1,000 simulated coin tosses and plot the result. The lesson <a href="/probability/lln-clt/law-of-large-numbers/">Law of Large Numbers</a> explains the picture.</li>
+</ul>
+
+<h2 id="references">10 References</h2>
+<ul>
+  <li>R documentation: <code>?seq_along</code> and <code>?Colon</code>.</li>
+  <li>Python documentation. <em>The range() Function</em>. https://docs.python.org/3/tutorial/controlflow.html#the-range-function</li>
+</ul>
+
+{% endraw %}
+  <div class="lesson-nav">
+    <a class="btn btn-outline" href="/code-lab/beginner/functions-and-loops/first-function/">← Exercise 6.1: Your first function</a>
+    <a class="btn" href="/code-lab/beginner/functions-and-loops/loop-or-vectorised/">Exercise 6.3: Loop or vectorised code →</a>
+  </div>
+</div>
+</section>
+
+<script src="/js/code-lab.js" defer></script>

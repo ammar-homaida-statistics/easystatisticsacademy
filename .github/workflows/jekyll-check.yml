@@ -172,6 +172,8 @@ jobs:
         run: python -m unittest discover -s .github/scripts -p 'test_batch136_math.py' -v
       - name: Verify Batch 137 weights lab, regression 3.3 and 3.4, corrected Assumptions lessons, quizzes, storage guards and Arabic Estimator Properties parity
         run: python -m unittest discover -s .github/scripts -p 'test_batch137_math.py' -v
+      - name: Verify Batch 138 case study numbers, corrected Method Selection lessons, Code Lab group 6 and Arabic Fisher Information parity
+        run: python -m unittest discover -s .github/scripts -p 'test_batch138_math.py' -v
       - name: Verify homepage Courses and Code Lab showcase links, counts and markup
         run: python -m unittest discover -s .github/scripts -p 'test_home_showcase.py' -v
       - name: Inventory mathematical placeholders and reject new damage
@@ -397,6 +399,8 @@ jobs:
         run: python .github/scripts/test_batch136_browser.py --site _site
       - name: Check Batch 137 weights lab, quizzes, keyboard scrolling of tables, blocked storage and the Arabic Estimator Properties unit at 320/375 px
         run: python .github/scripts/test_batch137_browser.py --site _site
+      - name: Check Batch 138 search loading, case study, Code Lab group 6 and the Arabic Fisher Information unit at 320/375 px
+        run: python .github/scripts/test_batch138_browser.py --site _site
       - name: Check homepage Courses and Code Lab tabs, keyboard, no-JS fallback and widths
         run: python .github/scripts/test_home_showcase_browser.py --site _site
 

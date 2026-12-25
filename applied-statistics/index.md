@@ -314,6 +314,29 @@ sidebar: false
 
 </section>
 
+<!-- CASE STUDY -->
+<section class="section section-slim" id="case-study">
+
+  <div class="callout">
+
+    <div class="callout-copy">
+
+      <h2>Case study: all steps on real data</h2>
+
+      <p>
+        Follow one question from the design to the report, with real data on 76 pairs of penguins and code in R and Python.
+      </p>
+
+      <a class="btn" href="/applied-statistics/case-study/">
+        Open the case study
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
 <!-- GOALS -->
 <section class="section section-slim">
 

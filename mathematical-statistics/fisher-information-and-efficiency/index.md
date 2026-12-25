@@ -4,6 +4,8 @@ title: Fisher Information & Efficiency
 description: "Fisher information, the Cramér–Rao lower bound, and the efficiency of unbiased estimators, explained step by step."
 permalink: /mathematical-statistics/fisher-information-and-efficiency/
 sidebar: false
+learning_resource: true
+translation_pair: fisher-information-hub
 ---
 
 <section class="hero hero-lesson">
@@ -17,6 +19,7 @@ sidebar: false
       </div>
 
       <h1>Block 5 — Fisher Information & Efficiency</h1>
+      <p><a href="/ar/mathematical-statistics/fisher-information-and-efficiency/" lang="ar" dir="rtl">اقرأ بالعربية: الوحدة 5 — معلومات فيشر والكفاءة</a></p>
       <p class="lead">
         Quantify precision using information and learn the theoretical lower bounds on estimator variance.
       </p>

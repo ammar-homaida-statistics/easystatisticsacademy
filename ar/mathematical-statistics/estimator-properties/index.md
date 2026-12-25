@@ -26,7 +26,7 @@ translation_pair: estimator-properties-hub
 
       <div class="hero-actions">
         <a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a>
-        <a class="btn" href="/mathematical-statistics/fisher-information-and-efficiency/" hreflang="en" lang="en" dir="ltr">Next block: Fisher Information (English)</a>
+        <a class="btn" href="/ar/mathematical-statistics/fisher-information-and-efficiency/">الوحدة التالية: معلومات فيشر</a>
       </div>
 
       <p class="muted-mini">

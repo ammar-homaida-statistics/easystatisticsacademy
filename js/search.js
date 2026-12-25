@@ -1,4 +1,4 @@
-(async function () {
+(function () {
   const input = document.getElementById("site-search");
   const box = document.getElementById("search-results");
   const status = document.getElementById("search-status");
@@ -6,7 +6,7 @@
   const AR = document.documentElement.lang === "ar";
 
   let pages = [];
-  let state = "loading";
+  let state = "idle"; // idle, loading, ready or error
   let dismissed = false;
   const normalize = (text) => text.normalize("NFKC")
     .replace(/[‘’]/g, "'").replace(/\s+/g, " ").trim().toLowerCase();
@@ -71,6 +71,7 @@
     const q = normalize(query);
     if (!q) return close();
     dismissed = false;
+    load(); // starts the download once; no effect afterwards
     if (state === "loading") return message(AR ? "جارٍ تحميل البحث…" : "Loading search…");
     if (state === "error") return message(AR ? "البحث غير متاح مؤقتًا. يُرجى المحاولة مرة أخرى." : "Search is temporarily unavailable. Please try again.");
 
@@ -116,7 +117,11 @@
   // adding arrow-key traversal, including an accessible focus return.
   const visibleLinks = () => box.hidden ? [] : Array.from(box.querySelectorAll("a.search-item"));
   input.addEventListener("input", () => search(input.value));
-  input.addEventListener("focus", () => search(input.value));
+  input.addEventListener("focus", () => {
+    if (state === "error") state = "idle"; // a new visit to the field may try again
+    load();
+    search(input.value);
+  });
   input.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       close();
@@ -155,29 +160,42 @@
     if (!box.contains(event.target) && event.target !== input) close();
   });
 
-  try {
-    const response = await fetch("/search.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("Search index request failed");
-    const index = await response.json();
-    if (!Array.isArray(index) || !index.every((page) =>
-      typeof page.title === "string" && typeof page.content === "string" &&
-      typeof page.url === "string" && page.url.startsWith("/") &&
-      !page.url.startsWith("//") && new URL(page.url, location.origin).origin === location.origin)) {
-      throw new Error("Invalid search index");
+  // The index holds the text of every page. It is fetched when a visitor first
+  // uses the search field, not on every page view; "no-cache" lets the browser
+  // reuse its copy after the server confirms that it is still current.
+  async function load() {
+    if (state !== "idle") return;
+    state = "loading";
+    try {
+      const response = await fetch("/search.json", { cache: "no-cache" });
+      if (!response.ok) throw new Error("Search index request failed");
+      const index = await response.json();
+      if (!Array.isArray(index) || !index.every((page) =>
+        typeof page.title === "string" && typeof page.content === "string" &&
+        typeof page.url === "string" && page.url.startsWith("/") &&
+        !page.url.startsWith("//") && new URL(page.url, location.origin).origin === location.origin)) {
+        throw new Error("Invalid search index");
+      }
+      pages = index.map((page) => {
+        const title = decodeEntities(page.title);
+        const content = decodeEntities(page.content);
+        return {
+          title, content, url: page.url,
+          normalizedTitle: normalize(title),
+          normalizedContent: normalize(content)
+        };
+      });
+      state = "ready";
+    } catch (error) {
+      state = "error";
     }
-    pages = index.map((page) => {
-      const title = decodeEntities(page.title);
-      const content = decodeEntities(page.content);
-      return {
-        title, content, url: page.url,
-        normalizedTitle: normalize(title),
-        normalizedContent: normalize(content)
-      };
-    });
-    state = "ready";
-  } catch (error) {
-    state = "error";
+    // Re-run the current query, including one entered before the index arrived.
+    if (!dismissed) search(input.value);
   }
-  // Re-run the current query, including one entered before the index arrived.
-  if (!dismissed) search(input.value);
+
+  // Text typed before this script ran, or restored by the browser.
+  if (document.activeElement === input || input.value.trim()) {
+    load();
+    search(input.value);
+  }
 })();
