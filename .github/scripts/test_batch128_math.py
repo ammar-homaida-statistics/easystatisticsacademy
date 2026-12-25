@@ -1,6 +1,7 @@
 """Batch #128: six finished Foundations lessons in English and Arabic, ordinal coding explorer (js/scale-coding-lab.js),
 Foundations hub links, regression lessons 2.7 and 2.8, and the partial F explorer (js/partial-f-lab.js).
 Reference values come from closed forms, SciPy 1.18, statsmodels 0.15 and R (anova, car::Anova), frozen here."""
+from esa_layout import layout_text
 import html
 import json
 import math
@@ -179,7 +180,7 @@ class Pages(unittest.TestCase):
         urls={front("/"+str(p.parent.relative_to(ROOT))+"/").get("permalink") for p in (ROOT/"foundations").glob("*/index.md")}
         for u in links:self.assertIn(u,urls)
     def test_pairs(self):
-        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8");home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
+        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=layout_text(ROOT);home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
         for i,en in PAIRS.items():
             fe,fa=front(en),front("/ar"+en);self.assertIn("- id: %s\n  en: %s\n  ar: /ar%s\n"%(i,en,en),y);self.assertEqual(layout.count('{%% elsif page.translation_pair == "%s" %%}'%i),1)
             self.assertEqual((fe["translation_pair"],fa["translation_pair"],fa["lang"],fa["permalink"]),(i,i,"ar","/ar"+en));self.assertEqual(home.count('<p><a href="/ar%s">'%en),1)

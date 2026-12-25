@@ -1,5 +1,6 @@
 """Batch #93: independent chi-square references, translation-pair consistency,
 Continue Reading hardening and Node 24 Pages actions."""
+from esa_layout import layout_text
 import json
 import math
 import re
@@ -127,7 +128,7 @@ class Batch93TranslationPairs(unittest.TestCase):
         self.assertEqual(len(data),len(translations()),"duplicate ids")
         self.assertEqual(set(pages),set(data))
         self.assertGreaterEqual(len(data),43)
-        layout=(ROOT/"_layouts/default.html").read_text()
+        layout=layout_text(ROOT)
         for pid,item in data.items():
             with self.subTest(pair=pid):
                 fms=pages[pid]
@@ -143,7 +144,7 @@ class Batch93TranslationPairs(unittest.TestCase):
         self.assertIn('xmlns:xhtml="http://www.w3.org/1999/xhtml"',sitemap)
         self.assertIn("site.data.translations",sitemap)
     def test_previously_missing_pairs_now_have_hreflang(self):
-        layout=(ROOT/"_layouts/default.html").read_text()
+        layout=layout_text(ROOT)
         for pid in ("tree-diagrams","base-rate-neglect-and-fallacies","chi-square-independence"):
             self.assertIn('page.translation_pair == "%s"'%pid,layout)
 

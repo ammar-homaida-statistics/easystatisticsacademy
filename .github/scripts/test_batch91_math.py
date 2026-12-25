@@ -1,4 +1,5 @@
 """Batch #91 independent SciPy Fisher, Pearson χ², two-proportion references and security metadata."""
+from esa_layout import layout_text
 import json
 import math
 from pathlib import Path
@@ -55,7 +56,7 @@ class Batch91Math(unittest.TestCase):
     def test_language_and_learning_resource(self):
         en=(ROOT/"inference/classical-tests/two-proportion-z-test/index.md").read_text()
         ar=(ROOT/"ar/inference/classical-tests/two-proportion-z-test/index.md").read_text()
-        layout=(ROOT/"_layouts/default.html").read_text()
+        layout=layout_text(ROOT)
         for s in (en,ar):
             self.assertIn("translation_pair: two-proportion-z",s)
             self.assertIn("learning_resource: true",s)

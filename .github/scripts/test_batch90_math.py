@@ -1,4 +1,5 @@
 """Batch #90: independent SciPy exact-binomial benchmarks, one-proportion parity, SEO and Diagnostics security."""
+from esa_layout import layout_text
 import json
 import math
 from pathlib import Path
@@ -67,7 +68,7 @@ class Batch90Math(unittest.TestCase):
     def test_translation_metadata_and_explanation(self):
         en=(ROOT/"inference/classical-tests/one-proportion-z-test/index.md").read_text()
         ar=(ROOT/"ar/inference/classical-tests/one-proportion-z-test/index.md").read_text()
-        layout=(ROOT/"_layouts/default.html").read_text()
+        layout=layout_text(ROOT)
         for source in (ar,en):
             self.assertIn("translation_pair: one-proportion-z",source)
             self.assertIn("learning_resource: true",source)

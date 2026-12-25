@@ -89,7 +89,7 @@ translation_pair: independence-and-dependence
       <strong>Main idea:</strong>
 
       <p>
-        Independence means that information provided by one observation does not directly determine information provided by another observation.
+        Independence means that knowing one observation does not change the probabilities of any values of another observation.
       </p>
 
     </div>
@@ -97,7 +97,7 @@ translation_pair: independence-and-dependence
     <h2>What Is Independence?</h2>
 
     <p>
-      Informally, two observations are independent if learning one does not change what we expect about the other.
+      Informally, two observations are independent if learning one does not change the probability distribution of the other. An unchanged mean is not enough: if X is −1, 0 or 1 with equal probability and Y = X², then knowing Y never changes the expected value of X, which stays 0, but it does change the probabilities of X.
     </p>
 
     <p>
@@ -147,7 +147,7 @@ translation_pair: independence-and-dependence
       <strong>Definition:</strong>
 
       <p>
-        Dependence exists when observations influence one another or share common sources of variation.
+        Dependence exists when knowing one observation changes the probabilities of another. Common reasons are that observations influence one another or share sources of variation.
       </p>
 
     </div>
@@ -203,18 +203,18 @@ translation_pair: independence-and-dependence
     </p>
 
     <p>
-      When observations are dependent:
+      Most dependence in practice is positive: observations that are close in time or in the same group resemble each other. For a mean, this has four consequences:
     </p>
 
     <ul class="bullets">
 
-      <li>Effective sample size decreases</li>
+      <li>The effective sample size is smaller than n</li>
 
-      <li>Standard errors may be underestimated</li>
+      <li>The usual standard error is too small</li>
 
-      <li>Confidence intervals may be too narrow</li>
+      <li>Confidence intervals are too narrow</li>
 
-      <li>P-values may become artificially small</li>
+      <li>P-values tend to be too small</li>
 
     </ul>
 
@@ -280,7 +280,7 @@ translation_pair: independence-and-dependence
     </p>
 
     <p>
-      Negative autocorrelation means nearby observations tend to move in opposite directions.
+      Negative autocorrelation at lag 1 means that neighbouring observations tend to lie on opposite sides of the mean. It has the opposite effect on the mean: with ρ = −0.5 and n = 100, the lab below gives an effective sample size of about 296, and the usual standard error is too large.
     </p>
 <!-- Batch #103: AR(1) dependence laboratory -->
 <section class="concept-box" id="esa-ar1-lab" aria-labelledby="esa-ar1-heading">
@@ -320,6 +320,7 @@ translation_pair: independence-and-dependence
 #esa-ar1-lab .esa-ar1-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:4px 10px}
 #esa-ar1-lab .esa-ar1-controls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 #esa-ar1-lab .table-wrap,.esa-ar1-math{max-width:100%;overflow-x:auto}
+#main-content mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
 .esa-ar1-math{direction:ltr}
 #esa-ar1-lab [hidden]{display:none!important}
 #esa-ar1-lab :is(input,button):focus-visible,.esa-ar1-math:focus-visible{outline:2px solid #0f766e;outline-offset:3px}
@@ -582,9 +583,9 @@ translation_pair: independence-and-dependence
 
         <li>Dependent observations share information</li>
 
-        <li>Dependence reduces effective sample size</li>
+        <li>Positive dependence reduces the effective sample size of a mean; negative dependence can increase it</li>
 
-        <li>Ignoring dependence can underestimate standard errors</li>
+        <li>Ignoring positive dependence underestimates the standard error of a mean</li>
 
         <li>Time-series, clustered, and repeated-measures data commonly exhibit dependence</li>
 

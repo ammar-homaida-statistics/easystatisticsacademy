@@ -4,6 +4,8 @@ title: "2. Consistency of MLE (Idea)"
 description: "Understand why the maximum likelihood estimator converges to the true parameter under regularity conditions."
 permalink: /mathematical-statistics/asymptotic-theory/consistency-of-mle-idea/
 sidebar: false
+learning_resource: true
+translation_pair: consistency-of-mle-idea
 ---
 
 <!-- Continue-reading tracking -->
@@ -47,6 +49,7 @@ sidebar: false
       </div>
 
       <h1>2. Consistency of the Maximum Likelihood Estimator</h1>
+      <p><a href="/ar/mathematical-statistics/asymptotic-theory/consistency-of-mle-idea/" lang="ar" dir="rtl">اقرأ بالعربية: اتساق مقدِّر الإمكان الأعظم (الفكرة)</a></p>
 
       <p class="lead">
         A consistent estimator approaches the true parameter value

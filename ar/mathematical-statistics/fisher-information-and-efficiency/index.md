@@ -26,7 +26,7 @@ translation_pair: fisher-information-hub
 
       <div class="hero-actions">
         <a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a>
-        <a class="btn" href="/mathematical-statistics/asymptotic-theory/" hreflang="en" lang="en" dir="ltr">Next block: Asymptotic Theory (English)</a>
+        <a class="btn" href="/ar/mathematical-statistics/asymptotic-theory/">الوحدة التالية: النظرية التقاربية</a>
       </div>
 
       <p class="muted-mini">

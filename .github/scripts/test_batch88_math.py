@@ -1,4 +1,5 @@
 """Batch #88 independent paired-t, Welch/pooled t, secure Shape and bilingual SEO tests."""
+from esa_layout import layout_text
 import json
 import math
 from pathlib import Path
@@ -101,7 +102,7 @@ class Batch88Math(unittest.TestCase):
         for d in docs:
             for marker in ("math: true","translation_pair: paired-student-t","learning_resource: true"):
                 self.assertIn(marker,d)
-        layout=(ROOT/"_layouts/default.html").read_text()
+        layout=layout_text(ROOT)
         for uri in (en,ar):self.assertIn(uri,layout)
         self.assertIn(ar,(ROOT/"ar/index.md").read_text())
         self.assertIn('data-locale="ar"',docs[1])

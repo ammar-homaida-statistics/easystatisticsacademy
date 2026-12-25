@@ -1,6 +1,7 @@
 """Batch #134: beta shape, random assignment and polynomial labs, corrected Foundations and Probability pages, regression lessons
 2.11 and 2.12, eleven Arabic Foundations lessons and nine Arabic unit hubs.
 Reference values come from closed forms, SciPy and R (lm, AIC, predict), frozen here as constants."""
+from esa_layout import layout_text
 import html
 import json
 import math
@@ -153,7 +154,7 @@ class Arabic(unittest.TestCase):
         for a,b in zip(order,order[1:]):
             if a in FND or b in FND:self.assertIn('href="/ar%s%s/"'%(FN,b),page("/ar"+FN+a),(a,b));self.assertIn('href="/ar%s%s/"'%(FN,a),page("/ar"+FN+b),(b,a))
     def test_hubs(self):
-        index=(ROOT/"ar/index.md").read_text(encoding="utf-8");layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8");count=lambda r,t:len(re.findall(r,t))
+        index=(ROOT/"ar/index.md").read_text(encoding="utf-8");layout=layout_text(ROOT);count=lambda r,t:len(re.findall(r,t))
         for u in HUBS:
             en,ar=page(u),page("/ar"+u);cards=lambda t,b:re.findall(r'<h3>\s*<a href="%s([a-z0-9-]+)/"'%b,t);self.assertEqual(cards(en,u),cards(ar,"/ar"+u),u);balanced(self,ar,u)
             for s in cards(ar,"/ar"+u):self.assertTrue((ROOT/("ar%s%s/index.md"%(u,s))).is_file())

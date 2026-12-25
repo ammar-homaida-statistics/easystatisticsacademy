@@ -233,8 +233,8 @@ math: true
       </p>
 
       <div class="pill-row" style="margin-top:1rem;">
-        <a class="btn" href="/mathematical-statistics/asymptotic-theory/" hreflang="en" lang="en" dir="ltr">
-          Continue to Block 6 — Asymptotic Theory (English) →
+        <a class="btn" href="/ar/mathematical-statistics/asymptotic-theory/">
+          تابع إلى الوحدة 6 — النظرية التقاربية ←
         </a>
       </div>
     </div>

@@ -1,6 +1,7 @@
 """Batch #118: normal Q-Q plot explorer (js/qq-plot-lab.js) against frozen SciPy 1.18.1 / NumPy 2.5.3 references
 (100,000 null samples and 40,000 samples per cell, default_rng(20261223)); the autocorrelation table and Durbin-Watson
 example, the refitting simulation, the wording fixes, four Arabic Diagnostics lessons and the Arabic Shape hub."""
+from esa_layout import layout_text
 import html
 import json
 import math
@@ -117,7 +118,7 @@ class TextNumbers(unittest.TestCase):
 
 class ArabicDiagnostics(unittest.TestCase):
     def test_pairs(self):
-        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8")
+        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=layout_text(ROOT)
         for i,en in PAIRS.items():
             fe,fa=front(en),front("/ar"+en)
             self.assertIn("- id: %s\n  en: %s\n  ar: /ar%s\n"%(i,en,en),y);self.assertIn('{%% elsif page.translation_pair == "%s" %%}'%i,layout)

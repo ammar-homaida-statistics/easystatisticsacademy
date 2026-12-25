@@ -1,4 +1,5 @@
 """Independent Batch #84 affine-variance, bilingual metadata, progress and chi-square benchmarks."""
+from esa_layout import layout_text
 from pathlib import Path
 import json
 import math
@@ -38,7 +39,7 @@ class Batch84Tests(unittest.TestCase):
     def test_arabic_and_english_metadata(self):
         ar=(ROOT/"ar/probability/random-variables/variance-and-standard-deviation/index.md").read_text()
         en=(ROOT/"probability/random-variables/variance-and-standard-deviation/index.md").read_text()
-        layout=(ROOT/"_layouts/default.html").read_text()
+        layout=layout_text(ROOT)
         self.assertIn("lang: ar",ar)
         self.assertIn("translation_pair: random-variable-variance",ar)
         self.assertIn("translation_pair: random-variable-variance",en)

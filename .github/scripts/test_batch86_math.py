@@ -1,4 +1,5 @@
 """Batch #86 independent Z, Wilson, Wald, ANOVA, 15-route progress and bilingual SEO benchmarks."""
+from esa_layout import layout_text
 from pathlib import Path
 import json
 import math
@@ -119,7 +120,7 @@ class Batch86Tests(unittest.TestCase):
         enroute="/inference/classical-tests/one-sample-z-test-for-mean/"
         ar=(ROOT/(arroute.strip("/")+"/index.md")).read_text()
         en=(ROOT/(enroute.strip("/")+"/index.md")).read_text()
-        layout=(ROOT/"_layouts/default.html").read_text()
+        layout=layout_text(ROOT)
         for page in (ar,en):
             for field in ("translation_pair: one-sample-z-test-mean","learning_resource: true","math: true"):
                 self.assertIn(field,page)

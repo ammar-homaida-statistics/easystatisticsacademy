@@ -3,6 +3,7 @@ independent Python port of its generator, and checked against large independent 
 simulations within Monte Carlo error); Arabic lessons on CI conditions, the difference of
 proportions (Wald + Newcombe), the difference of means (Welch) and model vs design
 assumptions. References: SciPy 1.18.1 (t, ttest_ind_from_stats) and closed forms."""
+from esa_layout import layout_text
 import json
 import math
 import re
@@ -120,7 +121,7 @@ NEW={"conditions-normality-clt-independence":"/inference/confidence-intervals/co
 
 class ArabicLessons(unittest.TestCase):
     def test_pairs_and_links(self):
-        pr=pairs();layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8");home=page("/ar/")
+        pr=pairs();layout=layout_text(ROOT);home=page("/ar/")
         ids=[l.split(":",1)[1].strip() for l in (ROOT/"_data/translations.yml").read_text(encoding="utf-8").splitlines() if l.startswith("- id:")]
         self.assertEqual(len(ids),len(set(ids)))
         for pid,en in NEW.items():

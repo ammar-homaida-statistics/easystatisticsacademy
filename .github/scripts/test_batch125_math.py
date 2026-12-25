@@ -1,6 +1,7 @@
 """Batch #125: quartile methods on Boxplots, bandwidth explorer (js/density-bandwidth-lab.js), rate standardization
 explorer (js/rate-standardization-lab.js), corrected missing-value advice, unequal bin widths, and the Arabic Descriptive
 unit 1 (Data and Variables). Reference values were produced with NumPy 2.5 and SciPy 1.18 and frozen here."""
+from esa_layout import layout_text
 import html
 import json
 import math
@@ -138,7 +139,7 @@ class DataVariables(unittest.TestCase):
             for u in (DV+s+"/","/ar"+DV+s+"/"):
                 for img in re.findall(r"<img[^>]*>",page(u)):self.assertRegex(img,r'alt="[^"]{8,}"',u)
     def test_pairs(self):
-        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8")
+        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=layout_text(ROOT)
         for i,en in PAIRS.items():
             fe,fa=front(en),front("/ar"+en)
             self.assertIn("- id: %s\n  en: %s\n  ar: /ar%s\n"%(i,en,en),y);self.assertEqual(layout.count('{%% elsif page.translation_pair == "%s" %%}'%i),1)

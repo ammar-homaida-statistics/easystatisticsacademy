@@ -435,8 +435,13 @@ class SearchTests(unittest.TestCase):
                         "content", description
                     )
                 expect(self.page.locator('meta[name="twitter:card"]')).to_have_attribute(
-                    "content", "summary"
+                    "content", "summary_large_image"
                 )
+                for selector in ('meta[property="og:image"]',
+                                 'meta[name="twitter:image"]'):
+                    expect(self.page.locator(selector)).to_have_attribute(
+                        "content", base + "/images/brand/social-card.png"
+                    )
                 expect(self.page.locator('meta[property="og:site_name"]')).to_have_attribute(
                     "content", "EasyStatisticsAcademy"
                 )

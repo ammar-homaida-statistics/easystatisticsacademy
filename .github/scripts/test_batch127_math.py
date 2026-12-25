@@ -1,6 +1,7 @@
 """Batch #127: score, information and delta-method corrections, five finished Alternative Estimation lessons, shrinkage
 explorer (js/shrinkage-target-lab.js), variance interval and ANOVA assumptions, and the Arabic Sampling Distributions unit.
 Reference values come from closed forms, SciPy 1.18 and independent NumPy simulations, frozen here."""
+from esa_layout import layout_text
 import html
 import json
 import math
@@ -146,7 +147,7 @@ class Pages(unittest.TestCase):
 
 class Arabic(unittest.TestCase):
     def test_pairs(self):
-        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8");home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
+        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=layout_text(ROOT);home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
         for i,en in PAIRS.items():
             fe,fa=front(en),front("/ar"+en)
             self.assertIn("- id: %s\n  en: %s\n  ar: /ar%s\n"%(i,en,en),y);self.assertEqual(layout.count('{%% elsif page.translation_pair == "%s" %%}'%i),1)

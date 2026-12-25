@@ -2,6 +2,7 @@
 the score equations; residual size against new prediction errors; corrected wording on Parameters, Residuals, Least Squares
 and the Extensions lessons; the complete Arabic Simple Linear Regression unit with its hub and four Arabic Extensions
 lessons; the shared labs that replaced two inline scripts; and the parallel CI jobs."""
+from esa_layout import layout_text
 import html
 import json
 import math
@@ -100,7 +101,7 @@ class Wiring(unittest.TestCase):
 
 class ArabicPages(unittest.TestCase):
     def test_pairs(self):
-        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8")
+        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=layout_text(ROOT)
         for i,en in {**PAIRS,**HUB}.items():
             fe,fa=front(en),front("/ar"+en)
             self.assertIn("- id: %s\n  en: %s\n  ar: /ar%s\n"%(i,en,en),y);self.assertEqual(layout.count('{%% elsif page.translation_pair == "%s" %%}'%i),1)

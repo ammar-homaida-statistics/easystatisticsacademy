@@ -3,6 +3,7 @@ references (frequency SE = ordinary SE of the expanded data; precision SE = 1/sq
 linearization SE; Kish effective n), mobile-safe display formulas on Trimmed Mean, Winsorized Mean
 and Chi-Square and Variance, the winsorizing-methods caveat, and four new Arabic Center lessons
 (weighted, trimmed, winsorized, ordinal) with pairs, hreflang, home links and the Arabic chain."""
+from esa_layout import layout_text
 import html
 import json
 import re
@@ -106,7 +107,7 @@ class EnglishFixes(unittest.TestCase):
 
 class ArabicLessons(unittest.TestCase):
     def test_pairs_front_matter_hreflang_home(self):
-        p=pairs();layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8");home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
+        p=pairs();layout=layout_text(ROOT);home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
         for pid,en in NEW.items():
             with self.subTest(pair=pid):
                 ar="/ar"+en

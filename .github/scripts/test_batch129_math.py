@@ -1,6 +1,7 @@
 """Batch #129: likelihood, MLE and Statistical Models lessons, likelihood explorer (js/likelihood-explorer.js), long formulas
 in regression lessons 2.2-2.6, Arabic Visualization unit with shared bilingual labs, words removed from Arabic formulas and
 the Foundations lesson order. Reference values come from closed forms, enumeration and numerical integration."""
+from esa_layout import layout_text
 import html
 import json
 import math
@@ -133,7 +134,7 @@ class Foundations(unittest.TestCase):
 
 class ArabicVisualization(unittest.TestCase):
     def test_pairs(self):
-        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8");home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
+        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=layout_text(ROOT);home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
         for i,en in PAIRS.items():
             fe,fa=front(en),front("/ar"+en)
             self.assertIn("- id: %s\n  en: %s\n  ar: /ar%s\n"%(i,en,en),y);self.assertEqual(layout.count('{%% elsif page.translation_pair == "%s" %%}'%i),1)

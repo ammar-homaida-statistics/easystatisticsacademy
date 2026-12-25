@@ -306,7 +306,8 @@ online     10  68.2  9.02    68.0</code></pre>
 
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/software/">← Software overview</a>
-    <a class="btn" href="/code-lab/beginner/">Practice: Code Lab, Beginner →</a>
+    <a class="btn btn-outline" href="/code-lab/beginner/">Practice: Code Lab, Beginner</a>
+    <a class="btn" href="/software/compare-two-groups/">Next: Guide 2, comparing two groups →</a>
   </div>
 </div>
 </section>

@@ -4,6 +4,8 @@ title: "1. Modes of Convergence (Review)"
 description: "Convergence in probability, almost surely, in mean and in distribution: definitions, proofs, counterexamples and an interactive explorer."
 permalink: /mathematical-statistics/asymptotic-theory/modes-of-convergence-review/
 sidebar: false
+learning_resource: true
+translation_pair: modes-of-convergence-review
 math: true
 ---
 
@@ -49,6 +51,7 @@ math: true
 
       <h1>1. Modes of Convergence</h1>
 {% include lab-noscript.html %}
+      <p><a href="/ar/mathematical-statistics/asymptotic-theory/modes-of-convergence-review/" lang="ar" dir="rtl">اقرأ بالعربية: أنماط التقارب (مراجعة)</a></p>
 
       <p class="lead">
         Asymptotic theory studies how random quantities behave as sample size grows.

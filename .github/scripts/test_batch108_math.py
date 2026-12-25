@@ -3,6 +3,7 @@
 pure-Python midpoint integration with statistics.NormalDist, and its own seeded simulation; the
 corrected English power-block lessons; the bilingual sensitivity lab; four new Arabic lessons,
 their pairs, hreflang branches, Arabic home links and the Arabic lesson chain."""
+from esa_layout import layout_text
 import json
 import math
 import re
@@ -165,7 +166,7 @@ NEW={"precision-vs-detectability":"/inference/power-sample-size/precision-vs-det
 
 class ArabicLessons(unittest.TestCase):
     def test_pairs_front_matter_hreflang_home(self):
-        p=pairs();layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8");home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
+        p=pairs();layout=layout_text(ROOT);home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
         for pid,en in NEW.items():
             with self.subTest(pair=pid):
                 ar="/ar"+en

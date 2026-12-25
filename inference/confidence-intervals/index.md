@@ -74,6 +74,10 @@ translation_pair: confidence-intervals-hub
           Back to Statistical Inference
         </a>
 
+        <a class="btn btn-outline" href="/inference/confidence-intervals/summary/">
+          Printable Summary
+        </a>
+
       </div>
 
       <div class="hero-highlight">

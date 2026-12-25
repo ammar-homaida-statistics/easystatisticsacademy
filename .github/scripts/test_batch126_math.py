@@ -2,6 +2,7 @@
 divisor explorer (js/variance-divisor-lab.js), random and systematic error explorer (js/error-types-lab.js), corrected
 table lessons, finished Foundations lessons, and the Arabic Descriptive unit 2 (Tabular Summaries).
 Reference values come from closed forms, SciPy 1.18 and independent NumPy simulations, frozen here."""
+from esa_layout import layout_text
 import html
 import itertools
 import json
@@ -174,7 +175,7 @@ class Pages(unittest.TestCase):
 
 class Arabic(unittest.TestCase):
     def test_pairs(self):
-        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8")
+        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=layout_text(ROOT)
         for i,en in PAIRS.items():
             fe,fa=front(en),front("/ar"+en)
             self.assertIn("- id: %s\n  en: %s\n  ar: /ar%s\n"%(i,en,en),y);self.assertEqual(layout.count('{%% elsif page.translation_pair == "%s" %%}'%i),1)

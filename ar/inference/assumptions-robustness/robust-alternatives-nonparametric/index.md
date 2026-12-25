@@ -14,7 +14,7 @@ translation_pair: robust-alternatives
 <h1>البدائل الحصينة والطرق اللامعلمية</h1>
 {% include lab-noscript.html %}
 <p class="lead">تعمل الإجراءات الإحصائية الكلاسيكية جيدًا في حالات كثيرة، لكنها تعتمد على افتراضات قد لا تتحقق دائمًا في التطبيق.</p>
-<p class="lead">وتوفّر الطرق الحصينة (Robust) واللامعلمية (Nonparametric) بدائل مفيدة عندما تحتوي البيانات على قيم متطرفة أو التواء أو تباينات غير متساوية أو انتهاكات أخرى للافتراضات.</p>
+<p class="lead">وتوفّر الطرق الحصينة (Robust) واللامعلمية (Nonparametric) بدائل مفيدة عندما تحتوي البيانات على قيم متطرفة أو تكون ملتوية أو تنتهك افتراضات أخرى. ولا توجد طريقة تحمي من كل شيء: فاختبارات الرتب مثلًا لا تحل مشكلة التباينات غير المتساوية.</p>
 <p><a href="/inference/assumptions-robustness/robust-alternatives-nonparametric/" lang="en" dir="ltr">English version</a> · <a href="/ar/inference/assumptions-robustness/bootstrap-as-robust-tool/">الدرس التالي: بوتستراب أداة حصينة</a></p>
 </div></section>
 <section><div class="content-narrow">
@@ -64,6 +64,11 @@ translation_pair: robust-alternatives
 <p>من البدائل الشائعة لاختبار <a href="/ar/inference/classical-tests/two-sample-t-test-independent/">t لعيّنتين مستقلتين</a>:</p>
 <div class="example-box"><p>اختبار مان–ويتني U (Mann–Whitney U)</p></div>
 <p>يقارن هذا الإجراء المجموعات باستخدام الرتب بدل الاعتماد المباشر على المتوسطات والانحرافات المعيارية.</p>
+
+<h3>اختبارات الرتب لا تعالج عدم تساوي التباينات</h3>
+<p>تُحسب القيمة الاحتمالية لاختبار مان–ويتني بافتراض أن للمجموعتين التوزيع نفسه. فإذا تساوى الوسيطان ولم يتساوَ التباينان، فقد يرفض الاختبار، بوصفه اختبارًا للوسيطين، أكثر بكثير أو أقل بكثير مما ينبغي. وفي الجدول تتبع المجموعتان التوزيع الطبيعي بالمتوسط نفسه والوسيط نفسه، فكل رفض عند مستوى 5% نتيجة إيجابية كاذبة.</p>
+<div class="table-wrap"><table style="display:table;min-width:0;white-space:normal"><thead><tr><th scope="col">حجما العيّنتين</th><th scope="col">الانحرافان المعياريان</th><th scope="col">مان–ويتني</th><th scope="col">اختبار ويلش</th></tr></thead><tbody><tr><td><span dir="ltr">40, 10</span></td><td><span dir="ltr">1, 1</span></td><td><span dir="ltr">4.8%</span></td><td><span dir="ltr">5.2%</span></td></tr><tr><td><span dir="ltr">40, 10</span></td><td><span dir="ltr">1, 3</span></td><td><span dir="ltr">13.3%</span></td><td><span dir="ltr">5.1%</span></td></tr><tr><td><span dir="ltr">10, 40</span></td><td><span dir="ltr">1, 3</span></td><td><span dir="ltr">0.9%</span></td><td><span dir="ltr">5.0%</span></td></tr></tbody></table></div>
+<p class="muted-mini">محاكاة بعدد 100,000 زوج من العيّنات لكل صف (التقريب الطبيعي مع تصحيح الاستمرارية)، وخطأ المحاكاة نحو 0.1 نقطة مئوية. وعند مقارنة متوسطين بتباينين غير متساويين يكون اختبار ويلش لـ t هو الخيار الافتراضي الأفضل.</p>
 
 <h2>10. اختبار ويلكوكسون للرتب ذات الإشارة</h2>
 <p>وللبيانات المزدوجة، من البدائل الشائعة لاختبار <a href="/ar/inference/classical-tests/paired-t-test/">t للأزواج</a>:</p>

@@ -1064,3 +1064,27 @@
 - id: applied-case-study
   en: /applied-statistics/case-study/
   ar: /ar/applied-statistics/case-study/
+- id: asymptotic-theory-hub
+  en: /mathematical-statistics/asymptotic-theory/
+  ar: /ar/mathematical-statistics/asymptotic-theory/
+- id: modes-of-convergence-review
+  en: /mathematical-statistics/asymptotic-theory/modes-of-convergence-review/
+  ar: /ar/mathematical-statistics/asymptotic-theory/modes-of-convergence-review/
+- id: consistency-of-mle-idea
+  en: /mathematical-statistics/asymptotic-theory/consistency-of-mle-idea/
+  ar: /ar/mathematical-statistics/asymptotic-theory/consistency-of-mle-idea/
+- id: asymptotic-normality-of-mle
+  en: /mathematical-statistics/asymptotic-theory/asymptotic-normality-of-mle/
+  ar: /ar/mathematical-statistics/asymptotic-theory/asymptotic-normality-of-mle/
+- id: slutsky-theorem-and-continuous-mapping
+  en: /mathematical-statistics/asymptotic-theory/slutsky-theorem-and-continuous-mapping/
+  ar: /ar/mathematical-statistics/asymptotic-theory/slutsky-theorem-and-continuous-mapping/
+- id: delta-method
+  en: /mathematical-statistics/asymptotic-theory/delta-method/
+  ar: /ar/mathematical-statistics/asymptotic-theory/delta-method/
+- id: software-compare-two-groups
+  en: /software/compare-two-groups/
+  ar: /ar/software/compare-two-groups/
+- id: confidence-intervals-summary
+  en: /inference/confidence-intervals/summary/
+  ar: /ar/inference/confidence-intervals/summary/

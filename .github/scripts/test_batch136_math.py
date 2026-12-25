@@ -1,5 +1,6 @@
 """Batch #136: glossary, first software guide, corrected Study Design lessons, Arabic Maximum Likelihood unit.
 Guide numbers are recalculated here from the published CSV file; R 4.3.3 and pandas 3.0.5 gave the same values."""
+from esa_layout import layout_text
 import csv
 import html
 import json
@@ -127,7 +128,7 @@ class Arabic(unittest.TestCase):
             tex=lambda t:[re.sub(r"\s","",x) for x in re.findall(r"\\\[(.*?)\\\]|\\\((.*?)\\\)",t,re.S) for x in x if x];self.assertEqual(sorted(tex(en)),sorted(tex(ar)),u)
             self.assertNotIn("localStorage",raw);self.assertNotRegex("".join(tex(raw)),"[\u0600-\u06ff]")
     def test_pairs_and_links(self):
-        index=page("/ar/");layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8");data=(ROOT/"_data/translations.yml").read_text(encoding="utf-8")
+        index=page("/ar/");layout=layout_text(ROOT);data=(ROOT/"_data/translations.yml").read_text(encoding="utf-8")
         for u in PAIRS:
             en,ar=page(u),page("/ar"+u);pair=front(ar,"translation_pair");self.assertEqual(pair,front(en,"translation_pair"));self.assertEqual((front(ar,"lang"),front(ar,"permalink")),("ar","/ar"+u))
             self.assertEqual(layout.count('translation_pair == "%s"'%pair),1,pair);self.assertEqual(data.count("- id: %s\n  en: %s\n  ar: /ar%s\n"%(pair,u,u)),1,pair);self.assertEqual(len(re.findall(r"^- id: %s$"%re.escape(pair),data,re.M)),1,pair)

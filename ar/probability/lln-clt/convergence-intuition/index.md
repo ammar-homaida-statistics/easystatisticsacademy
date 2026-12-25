@@ -239,7 +239,7 @@ translation_pair: lln-convergence-intuition
 
     <p>يصف كل منها طريقة مختلفة تقترب بها المتغيرات العشوائية من هدف.</p>
 
-    <p>تكفي الآن فكرة أن «الانحرافات الكبيرة تصبح غير محتملة». وتجد مقارنة بين التعريفات الرسمية في درس <a href="/mathematical-statistics/asymptotic-theory/modes-of-convergence-review/" hreflang="en" lang="en" dir="ltr">Modes of Convergence (English)</a>.</p>
+    <p>تكفي الآن فكرة أن «الانحرافات الكبيرة تصبح غير محتملة». وتجد مقارنة بين التعريفات الرسمية في درس <a href="/ar/mathematical-statistics/asymptotic-theory/modes-of-convergence-review/">أنماط التقارب</a>.</p>
 
     <h2>الصورة الكبرى</h2>
 

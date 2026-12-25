@@ -3,6 +3,7 @@ NumPy 2.5.3 / SciPy 1.18.1 references (scipy.stats.trim_mean, scipy.stats.mstats
 independent 200,000-sample NumPy simulation), eight new Arabic lessons (Center and Model Fit),
 their pairs, hreflang branches, Arabic home links and chains, the bootstrap small-sample caveat
 (EN + AR) and the chi-square definition wording."""
+from esa_layout import layout_text
 import html
 import json
 import re
@@ -123,7 +124,7 @@ class CenterCorrections(unittest.TestCase):
 
 class ArabicLessons(unittest.TestCase):
     def test_pairs_front_matter_and_hreflang(self):
-        p=pairs();layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8")
+        p=pairs();layout=layout_text(ROOT)
         for pid,en in NEW.items():
             with self.subTest(pair=pid):
                 self.assertEqual(p[pid],{"en":en,"ar":"/ar"+en})

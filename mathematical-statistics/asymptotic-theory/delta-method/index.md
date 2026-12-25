@@ -4,6 +4,8 @@ title: "5. Delta Method"
 description: "Approximate the distribution of transformations of estimators using Taylor expansion."
 permalink: /mathematical-statistics/asymptotic-theory/delta-method/
 sidebar: false
+learning_resource: true
+translation_pair: delta-method
 math: true
 ---
 
@@ -65,6 +67,7 @@ math: true
 
       <h1>5. Delta Method</h1>
 {% include lab-noscript.html %}
+      <p><a href="/ar/mathematical-statistics/asymptotic-theory/delta-method/" lang="ar" dir="rtl">اقرأ بالعربية: طريقة دلتا</a></p>
 
       <p class="lead">
         The delta method approximates the distribution of functions of estimators

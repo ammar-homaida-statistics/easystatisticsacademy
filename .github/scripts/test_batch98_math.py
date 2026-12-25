@@ -3,6 +3,7 @@ bilingual p-value and exact-binomial engines; accurate one-proportion Z tails;
 a Kruskal–Wallis laboratory; and a guard against stale English links on
 Arabic pages. References: SciPy 1.18.1 (binomtest, norm, kruskal), Python's
 math.erfc, and exact enumeration of rank relabelings."""
+from esa_layout import layout_text
 import itertools
 import json
 import math
@@ -147,7 +148,7 @@ class ArabicLessons(unittest.TestCase):
         url="/%s/%s/"%(section,slug)
         self.assertIn('href="/ar%s"'%url,e);self.assertIn('href="%s"'%url,a)
         self.assertEqual(pairs().get(url),"/ar"+url)
-        self.assertIn('page.translation_pair == "%s"'%pair,(ROOT/"_layouts/default.html").read_text(encoding="utf-8"))
+        self.assertIn('page.translation_pair == "%s"'%pair,layout_text(ROOT))
         for s in scripts:self.assertIn(s,a);self.assertIn('data-locale="ar"',a)
         if scripts:
             self.assertEqual(a.count("{% include lab-noscript.html %}"),1)

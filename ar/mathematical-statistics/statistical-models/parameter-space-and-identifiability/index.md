@@ -141,7 +141,7 @@ math: true
     <strong>تبديل التسميات.</strong> في خليط من توزيعين طبيعيين يعطي تبادل اسمي المركّبتين التوزيع نفسه. فالمركّبتان قابلتان للتحديد باستثناء ترتيبهما. ولا ضرر في ذلك إذا ثبّتَّ ترتيبًا، مثل <span dir="ltr" style="white-space:nowrap">μ₁ &lt; μ₂</span>، وكانت المركّبتان مختلفتين فعلًا.
   </div>
   <p>
-    قابلية التحديد شرط ضروري للتقدير المتسق لـ <span dir="ltr" style="white-space:nowrap">θ</span>، لكنها لا تكفي. ويعرض درس <a href="/mathematical-statistics/asymptotic-theory/consistency-of-mle-idea/" hreflang="en" lang="en" dir="ltr">Consistency of the MLE (English)</a> الشروط الأخرى.
+    قابلية التحديد شرط ضروري للتقدير المتسق لـ <span dir="ltr" style="white-space:nowrap">θ</span>، لكنها لا تكفي. ويعرض درس <a href="/ar/mathematical-statistics/asymptotic-theory/consistency-of-mle-idea/">اتساق مقدِّر الإمكان الأعظم</a> الشروط الأخرى.
   </p>
 </section>
 

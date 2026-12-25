@@ -1,4 +1,5 @@
 """Independent Batch #83 mathematical, metadata and Pages-manifest references."""
+from esa_layout import layout_text
 from pathlib import Path
 import json
 import math
@@ -42,7 +43,7 @@ class Batch83Tests(unittest.TestCase):
     def test_bilingual_expected_value_metadata(self):
         en=(ROOT/"probability/random-variables/expectation/index.md").read_text()
         ar=(ROOT/"ar/probability/random-variables/expectation/index.md").read_text()
-        layout=(ROOT/"_layouts/default.html").read_text()
+        layout=layout_text(ROOT)
         self.assertIn("translation_pair: random-variable-expectation",en)
         self.assertIn("translation_pair: random-variable-expectation",ar)
         self.assertIn("lang: ar",ar)

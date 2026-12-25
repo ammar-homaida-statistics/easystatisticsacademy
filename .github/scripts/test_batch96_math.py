@@ -1,6 +1,7 @@
 """Batch #96: Arabic one-way ANOVA and Cohen's kappa, weighted kappa, a header
 language switcher generated from _data/translations.yml, and no-JavaScript
 coverage for every interactive lesson page (external or inline scripts)."""
+from esa_layout import layout_text
 import json
 import math
 import re
@@ -185,7 +186,7 @@ class LanguageSwitcher(unittest.TestCase):
         # No hand-maintained per-pair branches remain.
         self.assertNotIn('page.translation_pair ==',h)
         for phrase in ("الرئيسية","ابحث في الموضوعات…","التنقل الرئيسي","اختيار اللغة"):self.assertIn(phrase,h)
-        self.assertIn("انتقل إلى المحتوى الرئيسي",(ROOT/"_layouts/default.html").read_text(encoding="utf-8"))
+        self.assertIn("انتقل إلى المحتوى الرئيسي",layout_text(ROOT))
         self.assertIn("في هذه الصفحة",(ROOT/"js/lesson-toc.js").read_text(encoding="utf-8"))
         self.assertIn("لم يُعثر على نتائج.",(ROOT/"js/search.js").read_text(encoding="utf-8"))
 

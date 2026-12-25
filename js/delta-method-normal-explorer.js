@@ -2,6 +2,16 @@
 (function(){
   "use strict";
   if(!document.getElementById("esa-delta-lab"))return;
+  const AR=document.getElementById("esa-delta-lab").dataset.locale==="ar";
+  const TX=AR?{
+    invalid:"أدخل متوسطًا من \u2066−2\u2069 إلى 2، وانحرافًا معياريًا موجبًا من 0.1 إلى 2، وحجم عيّنة صحيحًا من 2 إلى 500.",
+    zero:"المشتقة الأولى تساوي صفرًا عند \u2066θ = 0\u2069، ولذلك يساوي تقريب دلتا من الرتبة الأولى صفرًا مع أن التباين الدقيق موجب. ونحتاج إلى نشر من رتبة أعلى.",
+    note:"يخص التباين الدقيق متوسط عيّنة من توزيع طبيعي؛ وقد يختلف عنه تقريب الرتبة الأولى في العيّنات المحدودة."
+  }:{
+    invalid:"Enter a mean from −2 to 2, a positive standard deviation from 0.1 to 2, and an integer sample size from 2 to 500.",
+    zero:"The first derivative is zero at theta=0, so the first-order delta approximation is zero even though the exact variance is positive. A higher-order expansion is needed.",
+    note:"The exact variance refers to a normal sample mean; the first-order approximation may differ at finite sample sizes."
+  };
   const $=id=>document.getElementById(id);
   const ids=["variance-input","derivative","approx","exact","difference","relative"];
   const reset=()=>ids.forEach(id=>{$("esa-delta-"+id).textContent="—";});
@@ -18,7 +28,7 @@
        !["identity","square","exponential"].includes(transform)){
       reset();
       $("esa-delta-status").textContent=
-        "Enter a mean from −2 to 2, a positive standard deviation from 0.1 to 2, and an integer sample size from 2 to 500.";
+        TX.invalid;
       return;
     }
     // Xbar ~ Normal(theta, sigma^2 / n) exactly for IID normal observations.
@@ -50,8 +60,7 @@
     for(const [id,value] of Object.entries(fields))
       $("esa-delta-"+id).textContent=fmt(value)+(id==="relative"?"%":"");
     $("esa-delta-status").textContent=transform==="square"&&theta===0?
-      "The first derivative is zero at theta=0, so the first-order delta approximation is zero even though the exact variance is positive. A higher-order expansion is needed.":
-      "The exact variance refers to a normal sample mean; the first-order approximation may differ at finite sample sizes.";
+      TX.zero:TX.note;
   }
   $("esa-delta-run").addEventListener("click",run);
   $("esa-delta-reset").addEventListener("click",()=>{

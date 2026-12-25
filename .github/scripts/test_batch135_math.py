@@ -1,6 +1,7 @@
 """Batch #135: pairing, quantile and assumption labs, corrected Classical Tests and Random Variables pages, regression lessons
 3.1 and 3.2, twelve Arabic Mathematical Statistics pages, the Arabic Welch simulation and five Arabic section pages.
 Reference values come from closed forms, SciPy, NumPy simulation and R, frozen here as constants."""
+from esa_layout import layout_text
 import html
 import json
 import math
@@ -153,7 +154,7 @@ class Arabic(unittest.TestCase):
             tex=lambda t:[re.sub(r"\s","",x) for x in re.findall(r"\\\[(.*?)\\\]",t,re.S)];self.assertEqual(tex(en),tex(ar),u)
             self.assertNotIn("localStorage",raw);self.assertNotRegex("".join(tex(raw)),"[\u0600-\u06ff]")
     def test_pairs_and_links(self):
-        index=page("/ar/");layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8");data=(ROOT/"_data/translations.yml").read_text(encoding="utf-8")
+        index=page("/ar/");layout=layout_text(ROOT);data=(ROOT/"_data/translations.yml").read_text(encoding="utf-8")
         for u in PAIRS:
             en,ar=page(u),page("/ar"+u);pair=front(ar,"translation_pair");self.assertEqual(pair,front(en,"translation_pair"))
             self.assertEqual(layout.count('translation_pair == "%s"'%pair),1,pair);self.assertEqual(data.count("- id: %s\n  en: %s\n  ar: /ar%s\n"%(pair,u,u)),1,pair);self.assertEqual(len(re.findall(r"^- id: %s$"%re.escape(pair),data,re.M)),1,pair)
@@ -166,6 +167,6 @@ class Arabic(unittest.TestCase):
             if s!="/foundations/":
                 for h in ar:self.assertIn('href="/ar%s"'%s,page(h),h)
         self.assertIn('href="/ar/foundations/"',page("/ar/foundations/what-comes-next-descriptive-statistics"))
-    def test_code_alignment_rule(self):self.assertIn('html[dir="rtl"] pre{direction:ltr;text-align:left}',(ROOT/"_layouts/default.html").read_text(encoding="utf-8"))
+    def test_code_alignment_rule(self):self.assertIn('html[dir="rtl"] pre{direction:ltr;text-align:left}',layout_text(ROOT))
 
 if __name__=="__main__":unittest.main()

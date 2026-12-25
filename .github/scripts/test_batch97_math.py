@@ -3,6 +3,7 @@ lab with an in-browser studentized range distribution, an accurate erfc in
 the Fisher–Pearson lab with Yates' correction, and Arabic home completeness.
 Reference values come from SciPy 1.18.1 (f_oneway(equal_var=False),
 studentized_range, tukey_hsd, chi2_contingency, ttest_ind)."""
+from esa_layout import layout_text
 import json
 import math
 import re
@@ -148,7 +149,7 @@ class ArabicLessons(unittest.TestCase):
         for v in values:self.assertIn(v,a)
         yml=(ROOT/"_data/translations.yml").read_text(encoding="utf-8")
         self.assertIn("- id: %s\n  en: /inference/classical-tests/%s/\n  ar: /ar/inference/classical-tests/%s/"%(pair,slug,slug),yml)
-        self.assertIn('page.translation_pair == "%s"'%pair,(ROOT/"_layouts/default.html").read_text(encoding="utf-8"))
+        self.assertIn('page.translation_pair == "%s"'%pair,layout_text(ROOT))
     def test_post_hoc(self):
         self.check("post-hoc-tests-and-multiple-comparisons-preview","post-hoc-tests",
                    ["/js/tukey-hsd-lab.js","/js/multiple-comparisons-explorer.js"],["0.642",'data-locale="ar"',"4.3392"])
