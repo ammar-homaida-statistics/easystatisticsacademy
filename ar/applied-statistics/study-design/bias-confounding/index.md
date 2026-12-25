@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "التحيز والإرباك"
+seo_title: "التحيز والإرباك في تصميم الدراسات"
 description: "درس عربي عن تحيز الاختيار والقياس والتذكر، وعن الإرباك بسبب مشترك، مع مختبر تفاعلي لمفارقة سيمبسون بالمعدلات المجمّعة والمعيارية."
 permalink: /ar/applied-statistics/study-design/bias-confounding/
 lang: ar

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: البيانات المفقودة
+seo_title: "البيانات المفقودة: أسبابها وعواقبها"
 description: مقدمة دقيقة إلى آليات فقد البيانات MCAR وMAR وMNAR، مع محاكاة تفاعلية للأثر على المتوسط والانحياز.
 permalink: /ar/foundations/missing-data/
 sidebar: false

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Correlation
+seo_title: "Correlation Between Random Variables"
 description: Learn how correlation standardizes covariance and provides a clear measure of the strength and direction of linear relationships.
 permalink: /probability/expectation-variance/correlation/
 sidebar: false

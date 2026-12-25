@@ -108,3 +108,57 @@ translation_pair: center-hub
 <div class="mini"><div class="mini-title">مبدأ أساسي</div><div class="mini-body">لا يوجد «متوسط» أفضل في كل الأحوال؛ فالمقياس الصحيح يعتمد على بنية البيانات.</div></div>
 </div>
 </div></section>
+
+<!-- SELF-CHECK -->
+<section class="section" id="self-check" aria-labelledby="esa-center-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-center-check" data-self-check>
+    <h2 id="esa-center-check-heading">اختبر فهمك: مقاييس المركز</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح ورابط إلى الدرس. ولا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="a" data-lesson="/ar/descriptive/center/mean-vs-median/" data-title="المتوسط الحسابي والوسيط — مقارنة عملية">
+      <legend>1. خمس قيم هي <span dir="ltr">3, 4, 4, 5, 9</span>. كُتبت 9 خطأً 90. ماذا يحدث؟</legend>
+      <label><input type="radio" name="esa-center-check-1" value="a" data-why="يستخدم المتوسط مقدار كل قيمة. أما القيمة الوسطى في البيانات المرتبة فما زالت 4."> <span>يرتفع المتوسط من 5 إلى 21.2، ويبقى الوسيط 4.</span></label>
+      <label><input type="radio" name="esa-center-check-1" value="b" data-why="يعتمد الوسيط على الترتيب، وترتيب القيم لم يتغير."> <span>يرتفع المتوسط والوسيط كلاهما ارتفاعًا كبيرًا.</span></label>
+      <label><input type="radio" name="esa-center-check-1" value="c" data-why="العكس هو الصحيح: فالمتوسط يتضمن مجموع القيم كلها."> <span>يتغير الوسيط ويبقى المتوسط كما هو.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/descriptive/center/arithmetic-mean/" data-title="المتوسط الحسابي">
+      <legend>2. تعرف عدد الأسر في بلدة. أي ملخص لدخولها يعطيك أيضًا الدخل الكلي؟</legend>
+      <label><input type="radio" name="esa-center-check-2" value="a" data-why="يبيّن الوسيط موضع المنتصف، لا مقدار الدخول الأخرى."> <span>الوسيط</span></label>
+      <label><input type="radio" name="esa-center-check-2" value="b" data-why="لا يعطي المنوال إلا القيمة الأكثر تكرارًا."> <span>المنوال</span></label>
+      <label><input type="radio" name="esa-center-check-2" value="c" data-why="المتوسط هو المجموع مقسومًا على العدد، ولذلك فالمجموع = المتوسط × العدد."> <span>المتوسط الحسابي</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/descriptive/center/weighted-mean/" data-title="المتوسط المرجّح">
+      <legend>3. متوسط مجموعة من 10 طلاب 60، ومتوسط مجموعة من 30 طالبًا 80. ما متوسط الطلاب الـ 40 جميعًا؟</legend>
+      <label><input type="radio" name="esa-center-check-3" value="a" data-why="هذا هو المتوسط البسيط للمتوسطين، ولا يصح إلا للمجموعات المتساوية الحجم."> <span>70</span></label>
+      <label><input type="radio" name="esa-center-check-3" value="b" data-why="رجّح كل متوسط بحجم مجموعته: ⁦(10 × 60 + 30 × 80) / 40 = 75⁩."> <span>75</span></label>
+      <label><input type="radio" name="esa-center-check-3" value="c" data-why="المجموعة الأصغر تُحسب أيضًا، ولذلك يقع المتوسط تحت 80."> <span>80</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/descriptive/center/trimmed-mean/" data-title="المتوسط المشذَّب">
+      <legend>4. للقيم <span dir="ltr">0, 1, 3, 4, 6</span> المتوسط 2.8 والوسيط 3. ما المتوسط المشذَّب بعد حذف أصغر قيمة وأكبر قيمة؟</legend>
+      <label><input type="radio" name="esa-center-check-4" value="a" data-why="⁦(1 + 3 + 4) / 3 = 2.67⁩. ولا يلزم أن يقع المتوسط المشذَّب بين المتوسط والوسيط."> <span>2.67</span></label>
+      <label><input type="radio" name="esa-center-check-4" value="b" data-why="هذا متوسط القيم الخمس كلها من دون تشذيب."> <span>2.8</span></label>
+      <label><input type="radio" name="esa-center-check-4" value="c" data-why="هذا هو الوسيط، وهو الناتج لو حُذفت قيمتان من كل طرف."> <span>3</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/descriptive/center/center-for-ordinal-data/" data-title="المركز في البيانات الرتبية">
+      <legend>5. رُمّزت الإجابات: 1 = ضعيف، 2 = مقبول، 3 = جيد، 4 = ممتاز. أي ملخص يدل على الفئة نفسها لو كانت الرموز 1 و2 و5 و10؟</legend>
+      <label><input type="radio" name="esa-center-check-5" value="a" data-why="يعتمد المتوسط على المسافات بين الرموز، وهي مسافات اختيرت بحرية."> <span>متوسط الرموز</span></label>
+      <label><input type="radio" name="esa-center-check-5" value="b" data-why="يتغير المجموع بتغير الرموز، مثل المتوسط تمامًا."> <span>مجموع الرموز</span></label>
+      <label><input type="radio" name="esa-center-check-5" value="c" data-why="لا يستخدم الوسيط إلا ترتيب الفئات، والرموز الجديدة تحافظ على هذا الترتيب."> <span>الفئة الوسيطة لعدد فردي من الإجابات</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/descriptive/center/reporting-center-properly/" data-title="عرض مقاييس المركز بطريقة صحيحة">
+      <legend>6. يذكر تقرير أن متوسط الدخل 72,000 دولار والوسيط 58,000 دولار. ما الاستنتاج المتأني؟</legend>
+      <label><input type="radio" name="esa-center-check-6" value="a" data-why="الفرق قرينة فقط. ولقاعدة المتوسط والوسيط استثناءات."> <span>يثبت الفرق أن التوزيع ملتوٍ نحو اليمين.</span></label>
+      <label><input type="radio" name="esa-center-check-6" value="b" data-why="الذيل الأيمن الطويل شائع في الدخول، لكن التوزيع نفسه هو الذي يُظهر الشكل."> <span>الالتواء نحو اليمين محتمل، وينبغي أن يؤكده رسم بياني.</span></label>
+      <label><input type="radio" name="esa-center-check-6" value="c" data-why="يجيب المقياسان عن سؤالين مختلفين، وقد يكون كلاهما صحيحًا."> <span>لا بد أن أحد العددين خاطئ.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">ابدأ من جديد</button>
+    <noscript><p class="esa-noscript" role="note">تحتاج الشروح إلى JavaScript. الإجابات الصحيحة: 1: الخيار الأول؛ 2: الخيار الثالث؛ 3: الخيار الثاني؛ 4: الخيار الأول؛ 5: الخيار الثالث؛ 6: الخيار الثاني.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Arithmetic Mean
+seo_title: "Arithmetic Mean: Formula, Examples and Limits"
 description: Learn what the arithmetic mean is, how it is calculated, how it is interpreted, and why it is one of the most important statistics in data analysis.
 permalink: /descriptive/center/arithmetic-mean/
 sidebar: false

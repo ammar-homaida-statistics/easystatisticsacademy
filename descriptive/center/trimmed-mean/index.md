@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Trimmed Mean
+seo_title: "Trimmed Mean: Calculation and Use"
 description: Learn what a trimmed mean is, how it reduces the influence of extreme values, and why it provides a compromise between the mean and median.
 permalink: /descriptive/center/trimmed-mean/
 sidebar: false
@@ -296,10 +297,15 @@ Common trimming levels remove equal percentages from both ends of the ordered da
       The mean is then computed using the remaining 80% of observations.
     </p>
 
-    <h2>The Trimmed Mean Lies Between Mean and Median</h2>
+    <h2>A Compromise Between Mean and Median</h2>
 
     <p>
-      The trimmed mean is often viewed as a compromise.
+      The trimmed mean is often viewed as a compromise in how strongly it resists outliers.
+    </p>
+
+    <p>
+      Its value does not have to lie between the other two.
+      For 0, 1, 3, 4, 6 the mean is 2.8 and the median is 3, but removing the smallest and the largest value gives a trimmed mean of 2.67.
     </p>
 
     <div class="table-wrap">
@@ -392,7 +398,7 @@ A statistic is considered <strong>robust</strong> if it continues to provide rel
 
       <li>Uses most observations</li>
 
-      <li>More stable than the ordinary mean</li>
+      <li>Varies less from sample to sample than the ordinary mean when the tails are heavy (for normal data it varies more)</li>
 
       <li>Often gives a stable summary of skewed data</li>
 

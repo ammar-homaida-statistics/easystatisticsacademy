@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Populations
+seo_title: "Populations in Statistics"
 description: Understand what a population is in statistics, including target vs accessible populations and why populations are usually unreachable.
 permalink: /foundations/populations/
 sidebar: false

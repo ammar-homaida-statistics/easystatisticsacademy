@@ -5,6 +5,7 @@ description: "Why many tests produce false positives, where hidden comparisons c
 permalink: /applied-statistics/common-mistakes/multiple-comparisons-problem/
 sidebar: false
 learning_resource: true
+translation_pair: mistakes-multiple-comparisons
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -35,6 +36,7 @@ learning_resource: true
     </div>
 
     <h1>Multiple Comparisons Problem</h1>
+    <p><a href="/ar/applied-statistics/common-mistakes/multiple-comparisons-problem/" lang="ar" dir="rtl">اقرأ بالعربية: مشكلة المقارنات المتعددة</a></p>
 
     <p class="lead">One test has a 5% chance of a false alarm. Twenty tests have a much larger one.</p>
     <p class="lead">This lesson shows where the extra tests hide and compares three common corrections.</p>

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "فحص الافتراضات"
+seo_title: "فحص افتراضات الاختبارات الإحصائية"
 description: "درس عربي في فحص الافتراضات: التشخيصات البيانية والبواقي ومخطط Q–Q وتصميم الدراسة، ولماذا لا تكفي الاختبارات الرسمية وحدها."
 permalink: /ar/applied-statistics/assumptions/checking/
 lang: ar

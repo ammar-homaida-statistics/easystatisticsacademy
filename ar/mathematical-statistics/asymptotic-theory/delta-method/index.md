@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "طريقة دلتا"
+seo_title: "طريقة دلتا في الإحصاء الرياضي"
 description: "تقريب توزيع تحويلات المقدِّرات بنشر تايلور: النتيجة وشروطها، ومثال لوغاريتم النسبة، وحالة المشتقة الصفرية، مع مستكشف تفاعلي للتباين."
 permalink: /ar/mathematical-statistics/asymptotic-theory/delta-method/
 lang: ar

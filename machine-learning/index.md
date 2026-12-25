@@ -102,7 +102,7 @@ sidebar: false
         Classification and regression metrics: accuracy, precision/recall,
         ROC-AUC, MAE, RMSE, and when each is appropriate.
       </p>
-      <span class="pill">Coming soon</span>
+      <a class="btn btn-outline" href="/machine-learning/evaluation-metrics/">Open the block: 3 lessons</a>
     </div>
 
     <!-- BLOCK 4 -->

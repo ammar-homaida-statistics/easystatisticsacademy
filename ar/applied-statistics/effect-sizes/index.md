@@ -358,7 +358,7 @@ translation_pair: effect-sizes-interpretation-hub
   <div class="lesson-nav">
 
     <a class="btn btn-outline" href="/ar/applied-statistics/">→ العودة إلى الإحصاء التطبيقي</a>
-      <a class="btn" href="/applied-statistics/common-mistakes/" hreflang="en" lang="en" dir="ltr">Next Block: Common Mistakes &amp; Pitfalls (English)</a>
+      <a class="btn" href="/ar/applied-statistics/common-mistakes/">الوحدة التالية: الأخطاء والمزالق الشائعة ←</a>
 
   </div>
 

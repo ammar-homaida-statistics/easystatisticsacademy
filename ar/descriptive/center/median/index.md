@@ -1,6 +1,7 @@
 ---
 layout: default
 title: الوسيط
+seo_title: "الوسيط في الإحصاء: حسابه وتفسيره"
 description: "شرح عربي للوسيط: إيجاده في العيّنات الفردية والزوجية، وتفسيره بوصفه المئين الخمسين، ومقاومته للقيم المتطرفة، ومتى يُفضَّل على المتوسط الحسابي، مع خطوات SPSS وأمثلة Python وR."
 permalink: /ar/descriptive/center/median/
 lang: ar

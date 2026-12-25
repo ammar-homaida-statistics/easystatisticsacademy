@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "دالة الدرجة"
+seo_title: "دالة الدرجة في نظرية الإمكان"
 description: "دالة الدرجة هي مشتقة لوغاريتم الإمكان: تعريفها، ومتى تعطي معادلتها تقدير الإمكان الأعظم ومتى لا تعطيه، ومتوسطها وتباينها، مع مثال برنولي."
 permalink: /ar/mathematical-statistics/likelihood-and-log-likelihood/score-function/
 lang: ar

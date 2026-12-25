@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Covariance
+seo_title: "Covariance Between Random Variables"
 description: Learn how covariance measures whether two random variables tend to move together and why it plays a central role in variance calculations.
 permalink: /probability/expectation-variance/covariance/
 sidebar: false

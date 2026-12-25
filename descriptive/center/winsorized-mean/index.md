@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Winsorized Mean
+seo_title: "Winsorized Mean: Calculation and Use"
 description: Learn what the winsorized mean is, how it reduces the influence of extreme values, and how it differs from the trimmed mean.
 permalink: /descriptive/center/winsorized-mean/
 sidebar: false

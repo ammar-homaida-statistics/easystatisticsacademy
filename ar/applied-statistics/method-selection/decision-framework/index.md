@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "إطار اتخاذ القرار"
+seo_title: "كيف تختار الاختبار الإحصائي؟ إطار عملي"
 description: "درس عربي يقدم إطارًا من خمسة أسئلة لاختيار الطريقة الإحصائية: السؤال، والمتغيرات، والهدف، وبنية البيانات، والافتراضات."
 permalink: /ar/applied-statistics/method-selection/decision-framework/
 lang: ar

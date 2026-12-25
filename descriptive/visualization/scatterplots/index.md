@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Scatterplots
+seo_title: "Scatterplots: Reading Relationships in Data"
 description: Learn how scatterplots visualize relationships between two numerical variables and help identify associations, trends, clusters, and outliers.
 permalink: /descriptive/visualization/scatterplots/
 sidebar: false

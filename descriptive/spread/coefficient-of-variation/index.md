@@ -98,7 +98,7 @@ translation_pair: coefficient-of-variation
     </p>
 
     <p>
-      Consider two investments:
+      Consider the net weight of two products:
     </p>
 
     <div class="table-wrap">
@@ -107,8 +107,8 @@ translation_pair: coefficient-of-variation
 
         <thead>
           <tr>
-            <th scope="col">Investment</th>
-            <th scope="col">Mean Return</th>
+            <th scope="col">Product</th>
+            <th scope="col">Mean Weight</th>
             <th scope="col">Standard Deviation</th>
           </tr>
         </thead>
@@ -117,14 +117,14 @@ translation_pair: coefficient-of-variation
 
           <tr>
             <td>A</td>
-            <td>10%</td>
-            <td>2%</td>
+            <td>10 g</td>
+            <td>2 g</td>
           </tr>
 
           <tr>
             <td>B</td>
-            <td>100%</td>
-            <td>5%</td>
+            <td>100 g</td>
+            <td>5 g</td>
           </tr>
 
         </tbody>
@@ -134,12 +134,12 @@ translation_pair: coefficient-of-variation
     </div>
 
     <p>
-      Investment B has a larger standard deviation.
+      Product B has a larger standard deviation.
     </p>
 
     <p>
       But relative to its much larger mean,
-      it may actually be less variable.
+      it is less variable: 5/100 = 5%, compared with 2/10 = 20% for product A.
     </p>
 
     <p>

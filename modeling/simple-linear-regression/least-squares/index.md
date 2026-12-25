@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Least Squares
+seo_title: "Least Squares in Simple Linear Regression"
 description: Learn how the least-squares method fits a regression line by minimizing prediction errors and why it is the foundation of ordinary linear regression.
 permalink: /modeling/simple-linear-regression/least-squares/
 sidebar: false

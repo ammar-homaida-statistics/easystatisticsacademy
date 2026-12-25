@@ -79,7 +79,7 @@ class Lessons(unittest.TestCase):
                 src=(ROOT/BLOCK[3].strip("/")/f).read_text(encoding="utf-8");b=[html.unescape(x) for x in re.findall(r'<pre class="%s"[^>]*><code>(.*?)</code></pre>'%cls,t,re.S)];self.assertEqual("\n\n".join(b)+"\n",src)
                 for o in out:self.assertIn("<code>%s</code>"%o,t)
     def test_overview_links_the_block(self):
-        t=page("/machine-learning/");self.assertEqual(t.count('href="%s"'%ML),2);self.assertEqual(t.count("Coming soon"),5)
+        t=page("/machine-learning/");self.assertEqual(t.count('href="%s"'%ML),2);self.assertEqual(t.count("Coming soon"),4)
         for p in ("","/ar"):self.assertIn('href="%s%s"'%(p,ML),page(p+"/modeling/model-fit-comparison/train-vs-test/"))
 
 class Parity(unittest.TestCase):

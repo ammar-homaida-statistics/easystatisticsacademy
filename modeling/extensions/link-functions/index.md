@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Link Functions
+seo_title: "Link Functions in Generalized Linear Models"
 description: Learn what link functions are, why they are used in Generalized Linear Models, and how they connect different types of outcomes to regression models.
 permalink: /modeling/extensions/link-functions/
 sidebar: false

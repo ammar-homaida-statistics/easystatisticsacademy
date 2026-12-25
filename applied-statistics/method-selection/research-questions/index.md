@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Research Questions
+seo_title: "Research Questions and Statistical Methods"
 description: Learn how research questions guide statistical analysis, influence method selection, and shape every stage of an investigation.
 permalink: /applied-statistics/method-selection/research-questions/
 sidebar: false

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Histograms
+seo_title: "Histograms: Bins, Shape and Interpretation"
 description: Learn how histograms display the distribution of numerical data and reveal shape, center, spread, gaps, clusters, and outliers.
 permalink: /descriptive/visualization/histograms/
 sidebar: false

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Cook's Distance
+seo_title: "Cook's Distance in Regression Diagnostics"
 description: Learn what Cook's Distance measures, how it combines leverage and residual information, and how analysts identify influential observations in regression models.
 permalink: /modeling/diagnostics/cooks-distance/
 sidebar: false

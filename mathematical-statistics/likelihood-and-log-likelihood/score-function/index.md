@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "3. Score Function"
+seo_title: "The Score Function in Likelihood Theory"
 description: "Define the score function as the derivative of the log-likelihood and understand its role in estimation."
 permalink: /mathematical-statistics/likelihood-and-log-likelihood/score-function/
 sidebar: false

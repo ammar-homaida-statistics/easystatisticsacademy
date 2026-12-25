@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Multicollinearity
+seo_title: "Multicollinearity in Multiple Regression"
 description: Learn what multicollinearity is, why highly correlated predictors can create problems in regression models, and how analysts identify and manage it.
 permalink: /modeling/multiple-regression/multicollinearity/
 sidebar: false

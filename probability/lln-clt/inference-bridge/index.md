@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Inference Bridge
+seo_title: "From Probability to Inference: Why It Works"
 description: Learn how probability theory, the Law of Large Numbers, and the Central Limit Theorem make statistical inference possible.
 permalink: /probability/lln-clt/inference-bridge/
 sidebar: false

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Boxplots
+seo_title: "Boxplots: How to Read Quartiles and Outliers"
 description: Learn how boxplots summarize distributions using the five-number summary and help identify spread, skewness, and outliers.
 permalink: /descriptive/visualization/boxplots/
 sidebar: false

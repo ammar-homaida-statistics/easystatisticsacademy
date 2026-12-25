@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Density Curves
+seo_title: "Density Curves in Descriptive Statistics"
 description: Learn what density curves are, how they represent distributions, and how they help statisticians think beyond individual observations.
 permalink: /descriptive/visualization/density-curves/
 sidebar: false

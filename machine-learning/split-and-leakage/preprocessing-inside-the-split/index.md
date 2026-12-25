@@ -232,9 +232,10 @@ print(cross_val_score(model, X, y, cv=folds).mean())</code></pre>
   <div class="callout">
     <div class="callout-copy">
       <h2>Next</h2>
-      <p style="margin:0;">You have completed the block. More Machine Learning blocks are in preparation.</p>
+      <p style="margin:0;">You have completed the block. The next one shows how to measure the quality of predictions.</p>
       <div class="pill-row" style="margin-top:1rem;">
-        <a class="btn" href="/machine-learning/split-and-leakage/">Back to the block overview</a>
+        <a class="btn" href="/machine-learning/evaluation-metrics/">Next: Block 3 — Evaluation Metrics</a>
+        <a class="btn btn-outline" href="/machine-learning/split-and-leakage/">Back to the block overview</a>
       </div>
     </div>
     <div class="callout-side">

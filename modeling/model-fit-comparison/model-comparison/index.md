@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Model Comparison
+seo_title: "Comparing Statistical Models"
 description: Learn how analysts compare competing models, evaluate trade-offs between fit and complexity, and select models appropriate for their goals.
 permalink: /modeling/model-fit-comparison/model-comparison/
 sidebar: false

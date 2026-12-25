@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Samples
+seo_title: "Samples in Statistics"
 description: Understand what a sample is, why sampling is necessary, and how samples relate to populations in statistical analysis.
 permalink: /foundations/samples/
 sidebar: false

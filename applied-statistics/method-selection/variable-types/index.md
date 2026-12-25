@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Variable Types
+seo_title: "Variable Types and the Choice of Method"
 description: Learn how different variable types influence statistical analysis and why identifying variable types is one of the most important steps in method selection.
 permalink: /applied-statistics/method-selection/variable-types/
 sidebar: false

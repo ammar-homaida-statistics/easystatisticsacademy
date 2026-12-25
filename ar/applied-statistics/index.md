@@ -198,8 +198,8 @@ translation_pair: applied-statistics-section
         تعرّف على الأخطاء المتكررة في العمل التطبيقي: سوء استخدام الاختبارات، والمقارنات المتعددة، والتفسير غير الصحيح للنتائج غير الدالة.
       </p>
 
-      <a class="btn btn-outline" href="/applied-statistics/common-mistakes/" hreflang="en" lang="en" dir="ltr">
-        Open Block 5 (English)
+      <a class="btn btn-outline" href="/ar/applied-statistics/common-mistakes/">
+        افتح الوحدة
       </a>
 
     </div>

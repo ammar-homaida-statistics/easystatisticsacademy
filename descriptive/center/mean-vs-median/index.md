@@ -97,7 +97,7 @@ translation_pair: mean-median
 
         <li>Choose the most appropriate measure based on the distribution.</li>
 
-        <li>Use the relationship between the mean and median to describe skewness.</li>
+        <li>Use the gap between the mean and the median as a clue to skewness, not as proof.</li>
 
       </ul>
 

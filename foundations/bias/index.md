@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Bias
+seo_title: "Bias in Statistics: Meaning and Types"
 description: Understand bias as systematic error in data collection and analysis, and why it cannot be fixed by increasing sample size.
 permalink: /foundations/bias/
 sidebar: false

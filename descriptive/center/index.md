@@ -554,6 +554,60 @@ translation_pair: center-hub
 
 </section>
 
+<!-- SELF-CHECK -->
+<section class="section" id="self-check" aria-labelledby="esa-center-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-center-check" data-self-check>
+    <h2 id="esa-center-check-heading">Check Your Understanding: Measures of Center</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="a" data-lesson="/descriptive/center/mean-vs-median/" data-title="Mean vs Median">
+      <legend>1. Five values are 3, 4, 4, 5 and 9. By mistake, 9 is typed as 90. What happens?</legend>
+      <label><input type="radio" name="esa-center-check-1" value="a" data-why="The mean uses the size of every value. The middle value of the ordered data is still 4."> <span>The mean rises from 5 to 21.2, and the median stays at 4.</span></label>
+      <label><input type="radio" name="esa-center-check-1" value="b" data-why="The median depends on the order, and the order of the values has not changed."> <span>Both the mean and the median rise strongly.</span></label>
+      <label><input type="radio" name="esa-center-check-1" value="c" data-why="It is the other way round: the mean contains the sum of all values."> <span>The median changes, and the mean stays the same.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/descriptive/center/arithmetic-mean/" data-title="Arithmetic Mean">
+      <legend>2. You know the number of households in a town. Which summary of their incomes also gives you the total income?</legend>
+      <label><input type="radio" name="esa-center-check-2" value="a" data-why="The median says where the middle is, but not how large the other incomes are."> <span>The median</span></label>
+      <label><input type="radio" name="esa-center-check-2" value="b" data-why="The mode gives only the most frequent value."> <span>The mode</span></label>
+      <label><input type="radio" name="esa-center-check-2" value="c" data-why="The mean is the total divided by the number, so total = mean × number."> <span>The mean</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/descriptive/center/weighted-mean/" data-title="Weighted Mean">
+      <legend>3. A group of 10 students has mean 60, and a group of 30 students has mean 80. What is the mean of all 40 students?</legend>
+      <label><input type="radio" name="esa-center-check-3" value="a" data-why="This is the simple average of the two means. It is right only for groups of equal size."> <span>70</span></label>
+      <label><input type="radio" name="esa-center-check-3" value="b" data-why="Weight each mean by its group size: (10 × 60 + 30 × 80) / 40 = 75."> <span>75</span></label>
+      <label><input type="radio" name="esa-center-check-3" value="c" data-why="The smaller group also counts, so the mean lies below 80."> <span>80</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/descriptive/center/trimmed-mean/" data-title="Trimmed Mean">
+      <legend>4. For 0, 1, 3, 4 and 6, the mean is 2.8 and the median is 3. What is the trimmed mean after removing the smallest and the largest value?</legend>
+      <label><input type="radio" name="esa-center-check-4" value="a" data-why="(1 + 3 + 4) / 3 = 2.67. A trimmed mean does not have to lie between the mean and the median."> <span>2.67</span></label>
+      <label><input type="radio" name="esa-center-check-4" value="b" data-why="This is the mean of all five values, without trimming."> <span>2.8</span></label>
+      <label><input type="radio" name="esa-center-check-4" value="c" data-why="This is the median. It would be the result if two values were removed at each end."> <span>3</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/descriptive/center/center-for-ordinal-data/" data-title="Center for Ordinal Data">
+      <legend>5. Answers are coded 1 = poor, 2 = fair, 3 = good, 4 = excellent. Which summary would name the same category if the codes were 1, 2, 5 and 10?</legend>
+      <label><input type="radio" name="esa-center-check-5" value="a" data-why="The mean depends on the distances between the codes, and these were chosen freely."> <span>The mean of the codes</span></label>
+      <label><input type="radio" name="esa-center-check-5" value="b" data-why="The sum changes with the codes, just like the mean."> <span>The sum of the codes</span></label>
+      <label><input type="radio" name="esa-center-check-5" value="c" data-why="The median uses only the order of the categories, and the new codes keep that order."> <span>The median category of an odd number of answers</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/descriptive/center/reporting-center-properly/" data-title="Reporting Center Properly">
+      <legend>6. A report gives a mean income of $72,000 and a median of $58,000. What is a careful conclusion?</legend>
+      <label><input type="radio" name="esa-center-check-6" value="a" data-why="The gap is a clue. The rule about mean and median has exceptions."> <span>The gap proves that the distribution is right-skewed.</span></label>
+      <label><input type="radio" name="esa-center-check-6" value="b" data-why="For incomes a long right tail is common, but only the distribution itself shows the shape."> <span>Right skewness is plausible, and a graph should confirm it.</span></label>
+      <label><input type="radio" name="esa-center-check-6" value="c" data-why="The two measures answer different questions, and both can be right."> <span>One of the two numbers must be wrong.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: first option; 2: third option; 3: second option; 4: first option; 5: third option; 6: second option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- CONTINUE READING -->
 <script>
 (function () {

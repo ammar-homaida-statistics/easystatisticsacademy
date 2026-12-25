@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "الاختبارات الشائعة"
+seo_title: "الاختبارات الإحصائية الشائعة ومتى تُستخدم"
 description: "درس عربي عن الاختبارات الإحصائية الشائعة: اختبارات t وتحليل التباين وكاي تربيع والارتباط والانحدار، ومتى يُستخدم كل منها."
 permalink: /ar/applied-statistics/method-selection/common-tests/
 lang: ar

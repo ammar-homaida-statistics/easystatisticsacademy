@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Range
+seo_title: "Range in Statistics: Formula and Limits"
 description: Learn what the range is, how it measures variability, and why it provides the simplest summary of spread in a dataset.
 permalink: /descriptive/spread/range/
 sidebar: false
@@ -269,6 +270,12 @@ translation_pair: range
 
     <p>
       Every other observation is ignored.
+    </p>
+
+    <p>
+      The range also depends on the sample size: adding observations can only keep it equal or make it larger.
+      For samples from a normal distribution, the range averages about 3.1 standard deviations with 10 observations and about 5.0 with 100.
+      Compare ranges only between samples of similar size.
     </p>
 
     <h2>An Important Illustration</h2>

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Confounding
+seo_title: "Confounding in Multiple Regression"
 description: Learn what confounding is, how omitted variables bias regression slopes, and why adjusting for a mediator or a collider can create bias instead of removing it.
 permalink: /modeling/multiple-regression/confounding/
 sidebar: false

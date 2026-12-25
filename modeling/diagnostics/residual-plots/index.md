@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Residual Plots
+seo_title: "Residual Plots in Regression Diagnostics"
 description: Learn how residual plots help diagnose regression models by revealing patterns, assumption violations, and opportunities for model improvement.
 permalink: /modeling/diagnostics/residual-plots/
 sidebar: false

@@ -333,7 +333,7 @@ translation_pair: spread-hub
       </h3>
 
       <p>
-        Learn how standard deviation summarizes typical distance from the mean
+        Learn how standard deviation summarizes spread around the mean
         and why it dominates statistical analysis.
       </p>
 
@@ -474,6 +474,60 @@ translation_pair: spread-hub
   </div>
 
 </section>
+
+<!-- SELF-CHECK -->
+<section class="section" id="self-check" aria-labelledby="esa-spread-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-spread-check" data-self-check>
+    <h2 id="esa-spread-check-heading">Check Your Understanding: Measures of Spread</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="b" data-lesson="/descriptive/spread/standard-deviation/" data-title="Standard Deviation">
+      <legend>1. For 2, 4, 4, 4, 5, 5, 7, 9 the mean is 5 and the average distance from the mean is 1.5. What is the population standard deviation?</legend>
+      <label><input type="radio" name="esa-spread-check-1" value="a" data-why="The standard deviation averages squared distances, so large deviations count more."> <span>1.5, because it is the average distance from the mean</span></label>
+      <label><input type="radio" name="esa-spread-check-1" value="b" data-why="The squared distances add up to 32, and 32/8 = 4."> <span>2, the square root of the average squared distance</span></label>
+      <label><input type="radio" name="esa-spread-check-1" value="c" data-why="This is the variance. The standard deviation is its square root."> <span>4, the average squared distance</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/descriptive/spread/range/" data-title="Range">
+      <legend>2. Sample A has 10 values and range 20. Sample B has 100 values and range 30. What follows for the populations?</legend>
+      <label><input type="radio" name="esa-spread-check-2" value="a" data-why="A larger sample reaches further into the tails, so its range is larger even in the same population."> <span>Population B varies more.</span></label>
+      <label><input type="radio" name="esa-spread-check-2" value="b" data-why="Ranges from samples of different size cannot be compared in this way."> <span>Population B varies 1.5 times as much.</span></label>
+      <label><input type="radio" name="esa-spread-check-2" value="c" data-why="Compare standard deviations or interquartile ranges instead."> <span>Nothing certain, because the range grows with the sample size.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/descriptive/spread/interquartile-range/" data-title="Interquartile Range (IQR)">
+      <legend>3. In 10, 11, 12, 13, 14, 15, 16, 17, 18 the largest value is replaced by 100. What happens?</legend>
+      <label><input type="radio" name="esa-spread-check-3" value="a" data-why="The quartiles do not depend on the size of the largest value here."> <span>The range changes from 8 to 90, and the interquartile range stays at 5.</span></label>
+      <label><input type="radio" name="esa-spread-check-3" value="b" data-why="The interquartile range describes the middle half of the data, which has not changed."> <span>Both the range and the interquartile range rise strongly.</span></label>
+      <label><input type="radio" name="esa-spread-check-3" value="c" data-why="The range is the largest value minus the smallest, so it must change."> <span>Neither changes.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/descriptive/spread/variance/" data-title="Variance">
+      <legend>4. Heights are measured in centimeters, and their variance is 25. Which statement is correct?</legend>
+      <label><input type="radio" name="esa-spread-check-4" value="a" data-why="The variance is made of squared deviations, so its unit is squared."> <span>The variance is 25 cm and the standard deviation is 5 cm.</span></label>
+      <label><input type="radio" name="esa-spread-check-4" value="b" data-why="Taking the square root brings back the unit of the data."> <span>The variance is 25 cm² and the standard deviation is 5 cm.</span></label>
+      <label><input type="radio" name="esa-spread-check-4" value="c" data-why="Only a ratio such as the coefficient of variation has no unit."> <span>The variance has no unit.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/descriptive/spread/coefficient-of-variation/" data-title="Coefficient of Variation">
+      <legend>5. Product A weighs 10 g on average with SD 2 g, and product B 100 g with SD 5 g. Which weight varies more relative to its mean?</legend>
+      <label><input type="radio" name="esa-spread-check-5" value="a" data-why="The coefficient of variation is 2/10 = 20% for A and 5/100 = 5% for B."> <span>Product A</span></label>
+      <label><input type="radio" name="esa-spread-check-5" value="b" data-why="The larger SD belongs to a mean that is ten times as large."> <span>Product B, because its SD is larger</span></label>
+      <label><input type="radio" name="esa-spread-check-5" value="c" data-why="Weights have a true zero, so the ratio of SD to mean is meaningful."> <span>They cannot be compared, because the means differ.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/descriptive/spread/reporting-spread-properly/" data-title="Reporting Spread Properly">
+      <legend>6. Waiting times are strongly right-skewed, and you report the median. Which measure of spread fits best?</legend>
+      <label><input type="radio" name="esa-spread-check-6" value="a" data-why="It belongs to the mean and is pulled up by the long tail."> <span>The standard deviation</span></label>
+      <label><input type="radio" name="esa-spread-check-6" value="b" data-why="It depends only on the two most extreme waiting times."> <span>The range</span></label>
+      <label><input type="radio" name="esa-spread-check-6" value="c" data-why="Like the median, it is based on the order of the data and resists extreme values."> <span>The interquartile range</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: second option; 2: third option; 3: first option; 4: second option; 5: first option; 6: third option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
 
 <!-- CONTINUE READING -->
 <script>

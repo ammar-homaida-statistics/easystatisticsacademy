@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Diagnostic Workflow
+seo_title: "A Diagnostic Workflow for Regression Models"
 description: Learn a systematic workflow for evaluating regression models using residual analysis, assumption checks, influence diagnostics, and model refinement.
 permalink: /modeling/diagnostics/diagnostic-workflow/
 sidebar: false

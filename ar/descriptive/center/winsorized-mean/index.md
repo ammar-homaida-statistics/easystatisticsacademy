@@ -1,6 +1,7 @@
 ---
 layout: default
 title: المتوسط المُونْسَر
+seo_title: "المتوسط المُونْسَر: حسابه واستخدامه"
 description: "شرح عربي للمتوسط المُونْسَر (Winsorized mean): استبدال القيم المتطرفة بأقرب القيم المتبقية بدل حذفها، والفرق بينه وبين المتوسط المشذَّب، مع مستكشف تفاعلي وخطوات SPSS وأمثلة Python وR."
 permalink: /ar/descriptive/center/winsorized-mean/
 lang: ar

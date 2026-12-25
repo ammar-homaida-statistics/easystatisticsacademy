@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "التجارب"
+seo_title: "التجارب في الإحصاء"
 description: "درس عربي في التجارب والتوزيع العشوائي على المجموعات، مع مختبر تفاعلي يقارن التوزيع العشوائي بالاختيار الشخصي وعدم التوازن بالصدفة."
 permalink: /ar/foundations/experiments/
 lang: ar

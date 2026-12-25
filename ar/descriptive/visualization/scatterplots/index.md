@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "مخططات الانتشار"
+seo_title: "مخططات الانتشار: قراءة العلاقات في البيانات"
 description: "درس عربي في مخططات الانتشار: اتجاه الارتباط وقوته وشكله والتجمعات والقيم الشاذة، مع مستكشف تفاعلي لمعامل بيرسون."
 permalink: /ar/descriptive/visualization/scatterplots/
 lang: ar

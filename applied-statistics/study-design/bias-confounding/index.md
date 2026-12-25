@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Bias and Confounding
+seo_title: "Bias and Confounding in Study Design"
 description: Learn how bias and confounding can distort statistical conclusions and why identifying these threats is essential for sound study design.
 permalink: /applied-statistics/study-design/bias-confounding/
 sidebar: false

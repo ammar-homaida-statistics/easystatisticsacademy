@@ -5,6 +5,7 @@ description: "What a p-value says and what it does not: false positives among si
 permalink: /applied-statistics/common-mistakes/misinterpreting-p-values/
 sidebar: false
 learning_resource: true
+translation_pair: mistakes-p-values
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -35,6 +36,7 @@ learning_resource: true
     </div>
 
     <h1>Misinterpre<wbr>ting P-values</h1>
+    <p><a href="/ar/applied-statistics/common-mistakes/misinterpreting-p-values/" lang="ar" dir="rtl">اقرأ بالعربية: سوء تفسير القيم الاحتمالية</a></p>
 
     <p class="lead">A p-value answers one narrow question. Most mistakes come from asking it another one.</p>
     <p class="lead">This lesson uses counts of studies to show the difference.</p>

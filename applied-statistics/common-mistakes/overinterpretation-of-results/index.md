@@ -5,6 +5,7 @@ description: "Six ways to claim more than the data support, from groups to indiv
 permalink: /applied-statistics/common-mistakes/overinterpretation-of-results/
 sidebar: false
 learning_resource: true
+translation_pair: mistakes-overinterpretation
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -35,6 +36,7 @@ learning_resource: true
     </div>
 
     <h1>Overinterpre<wbr>tation of Results</h1>
+    <p><a href="/ar/applied-statistics/common-mistakes/overinterpretation-of-results/" lang="ar" dir="rtl">اقرأ بالعربية: المبالغة في تفسير النتائج</a></p>
 
     <p class="lead">A correct analysis can still end with a wrong sentence.</p>
     <p class="lead">This lesson collects six conclusions that go further than the data, each with a safer version.</p>

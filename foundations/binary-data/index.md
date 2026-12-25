@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Binary Data
+seo_title: "Binary Data in Statistics"
 description: Understand binary data (yes/no, success/failure) and why it is fundamental in statistics, probability, and machine learning.
 permalink: /foundations/binary-data/
 sidebar: false

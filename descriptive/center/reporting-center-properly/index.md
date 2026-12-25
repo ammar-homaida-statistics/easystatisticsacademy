@@ -397,7 +397,8 @@ translation_pair: reporting-center-properly
     </div>
 
     <p>
-      The difference immediately suggests skewness.
+      For income, a mean well above the median is consistent with right skewness.
+      The gap alone does not prove it, so check a histogram or a boxplot.
     </p>
 
     <p>

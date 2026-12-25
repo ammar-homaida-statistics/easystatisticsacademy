@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Missing Data
+seo_title: "Missing Data: Causes and Consequences"
 description: Understand why data is missing, different types of missingness, and why naive fixes can lead to incorrect conclusions.
 permalink: /foundations/missing-data/
 sidebar: false

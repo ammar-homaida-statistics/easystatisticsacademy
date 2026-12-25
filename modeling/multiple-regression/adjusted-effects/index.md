@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Adjusted Effects
+seo_title: "Adjusted Effects in Multiple Regression"
 description: Learn how to interpret regression coefficients in multiple regression and understand what it means to adjust for other variables.
 permalink: /modeling/multiple-regression/adjusted-effects/
 sidebar: false

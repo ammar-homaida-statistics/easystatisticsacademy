@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Bar Charts
+seo_title: "Bar Charts in Statistics: Use and Design"
 description: Learn what bar charts are, when to use them, how to interpret them, and common mistakes to avoid.
 permalink: /descriptive/visualization/bar-charts/
 sidebar: false

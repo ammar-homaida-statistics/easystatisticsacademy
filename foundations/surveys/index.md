@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Surveys
+seo_title: "Surveys as a Source of Statistical Data"
 description: Learn how surveys collect data, why question design matters, and how bias can affect results.
 permalink: /foundations/surveys/
 sidebar: false

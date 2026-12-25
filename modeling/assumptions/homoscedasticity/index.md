@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Homoscedasticity
+seo_title: "Homoscedasticity in Regression"
 description: Learn the homoscedasticity assumption, why constant residual variance matters in regression, and how analysts detect and address heteroscedasticity.
 permalink: /modeling/assumptions/homoscedasticity/
 sidebar: false

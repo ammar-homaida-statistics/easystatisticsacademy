@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Expectation
+seo_title: "Expectation of a Random Variable"
 description: Learn how expected value summarizes the long-run average outcome of a random variable and serves as the center of a probability distribution.
 permalink: /probability/random-variables/expectation/
 sidebar: false
