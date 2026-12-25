@@ -94,7 +94,7 @@ class HomeShowcase(unittest.TestCase):
     def test_links_resolve(self):
         self.visit("/")
         hrefs=self.page.evaluate("()=>[...document.querySelectorAll('.esa-home-go a[href]')].map(a=>a.getAttribute('href'))")
-        self.assertEqual(len(hrefs),53)  # 3 + 3 actions, 9 + 12 + 5 regression lessons + 18 + 3 Code Lab exercises
+        self.assertEqual(len(hrefs),54)  # 3 + 3 actions, 9 + 12 + 6 regression lessons + 18 + 3 Code Lab exercises
         for href in sorted(set(hrefs)):
             with self.subTest(href=href):
                 status=self.page.evaluate("u=>fetch(u).then(r=>r.status)",href)

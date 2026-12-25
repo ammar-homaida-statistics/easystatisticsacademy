@@ -624,7 +624,9 @@ translation_pair: geometric-distribution
     </ul>
 
     <p>
-      Any first-success waiting problem may be modeled geometrically.
+      The geometric model fits such a problem only if the trials are independent and the success probability stays
+      the same. Equipment that wears out is a counterexample: its chance of failure grows with age,
+      so the waiting time is not memoryless.
     </p>
 
     <h2>The Shape of the Distribution</h2>

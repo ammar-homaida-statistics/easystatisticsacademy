@@ -388,8 +388,9 @@ translation_pair: gamma-distribution
 
 
     <p>
-      Greater shape values increase variability,
-      while larger rates decrease it.
+      With the rate fixed, a larger shape increases the variance, and a larger rate decreases it.
+      Relative to the mean, however, the spread falls as the shape grows: the standard deviation divided by the mean is 1/√α.
+      It is 1 for α = 1, 0.5 for α = 4 and 0.25 for α = 16.
     </p>
 
     <h2>The Shape of the Distribution</h2>

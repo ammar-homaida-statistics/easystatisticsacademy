@@ -197,7 +197,7 @@ n\to\infty,\quad p\to0,\quad np\to\lambda.
 <li>في عملية بواسون المتجانسة يتطابق احتمال عدم وقوع أحداث خلال <span dir="ltr">t</span> مع احتمال أن يتجاوز زمن الانتظار <span dir="ltr">t</span>.</li>
 </ul></div>
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/ar/probability/distributions/negative-binomial-distribution/">→ التوزيع السالب ذو الحدين</a>
-<a class="btn" href="/ar/probability/distributions/hypergeometric-distribution/">التوزيع فوق الهندسي ←</a>
+<a class="btn btn-outline" href="/ar/probability/distributions/negative-binomial-distribution/">→ السابق: التوزيع السالب ذو الحدين</a>
+<a class="btn" href="/ar/probability/distributions/hypergeometric-distribution/">التالي: التوزيع فوق الهندسي ←</a>
 </div>
 </div></section>

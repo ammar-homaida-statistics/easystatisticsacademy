@@ -117,7 +117,7 @@ permalink: /learning-paths/beginner/
       <div class="pill">Practice</div>
       <h3>Software Implementation</h3>
       <p>Prepare to apply what you learn using real tools.</p>
-      <p class="muted-mini">The linked page is a curriculum overview. Its first guide covers R and Python; more tutorials are planned.</p>
+      <p class="muted-mini">The linked page is a curriculum overview. Its two guides cover R and Python; more tutorials are planned.</p>
 
       <ul class="bullets">
         <li>SPSS</li>

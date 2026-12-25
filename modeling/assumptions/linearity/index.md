@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Linearity
+seo_title: "The Linearity Assumption in Regression"
 description: Learn what the linearity assumption in regression means, why a model linear in its coefficients can still fit curves, and how to check the assumption.
 permalink: /modeling/assumptions/linearity/
 sidebar: false

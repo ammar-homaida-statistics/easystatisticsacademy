@@ -4,6 +4,8 @@ title: Checking Assumptions
 description: Learn how analysts evaluate statistical assumptions using graphical diagnostics, numerical summaries, and practical reasoning before interpreting results.
 permalink: /applied-statistics/assumptions/checking/
 sidebar: false
+learning_resource: true
+translation_pair: checking-assumptions
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Checking Assumptions</h1>
+    <p><a href="/ar/applied-statistics/assumptions/checking/" lang="ar" dir="rtl">اقرأ بالعربية: فحص الافتراضات</a></p>
 
     <p class="lead">
       Understanding assumptions is important, but analysts must also determine whether those assumptions are reasonable for the data being analyzed.

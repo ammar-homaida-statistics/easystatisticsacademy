@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Module 3: Diagnostics — Regression Analysis Course"
-description: "Module 3 of the regression course: what each assumption protects, residuals, leverage, influential cases, unequal variances and correlated errors, with a planned lesson on collinearity."
+description: "Module 3 of the regression course: what each assumption protects, residuals, leverage, influential cases, unequal variances, correlated errors and multicollinearity."
 permalink: /courses/regression/module-3/
 sidebar: false
 paths_styles: true
@@ -66,9 +66,10 @@ paths_styles: true
     </div>
 
     <div class="card">
-      <h3>Multicollinearity</h3>
-      <p>Variance inflation, condition numbers and what can still be estimated.</p>
-      <p class="muted-mini">Status: In preparation</p>
+      <h3>3.6 Multicollinearity</h3>
+      <p>Weak directions, condition indexes, what can still be estimated and when to drop a predictor, with an interactive lab.</p>
+      <p class="muted-mini">Status: Available</p>
+      <a class="card-foot" href="/courses/regression/module-3/multicollinearity/">Open lesson →</a>
     </div>
 
   </div>

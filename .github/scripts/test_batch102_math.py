@@ -121,8 +121,7 @@ class LlmsTxt(unittest.TestCase):
         t=(ROOT/"llms.txt").read_text(encoding="utf-8")
         self.assertTrue(t.startswith("---\nlayout: null\npermalink: /llms.txt\n---\n"))
         self.assertIn("# Easy Statistics Academy",t);self.assertIn("## English lessons",t);self.assertIn("## الدروس العربية",t)
-        self.assertIn('top != "courses" and top != "code-lab"',t)
-        self.assertIn('parts[2] != "courses" and parts[2] != "code-lab"',t)
+        self.assertNotIn('"courses"',t);self.assertNotIn('"code-lab"',t)  # both sections are listed since batch #143
         self.assertIn("p.robots_noindex != true",t)
 
     def test_repository_robots_allows_all(self):

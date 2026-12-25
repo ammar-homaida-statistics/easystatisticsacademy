@@ -192,8 +192,8 @@ E(p\mid\text{data})=\frac{10}{14}\approx0.714286.
 <li>يمكن استعماله توزيعًا سابقًا مقترنًا بايزيًا مع نموذج برنولي/ذي الحدين ضمن افتراضات محددة.</li>
 </ul></div>
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/ar/probability/distributions/gamma-distribution/">← توزيع غاما</a>
-<a class="btn" href="/probability/distributions/beta-distribution/" lang="en" dir="ltr">English — Beta Distribution →</a>
+<a class="btn btn-outline" href="/ar/probability/distributions/gamma-distribution/">→ السابق: توزيع غاما</a>
+<a class="btn" href="/ar/probability/distributions/normal-distribution/">التالي: التوزيع الطبيعي ←</a>
 </div>
 </div></section>
 <style>

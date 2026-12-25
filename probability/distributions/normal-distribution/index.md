@@ -510,11 +510,13 @@ Z=\frac{X-\mu}{\sigma}\sim N(0,1)
     </p>
 
     <p>
-      This theorem states that averages of many independent observations tend to become approximately normal.
+      It states that the standardized average of n independent observations from the same distribution approaches the standard normal distribution as n grows,
+      provided that this distribution has a finite, positive variance.
     </p>
 
     <p>
-      Even when the original data are not normally distributed.
+      The original data need not be normally distributed. The data themselves do not become normal, only the average does.
+      Without a finite variance the result can fail: the average of Cauchy observations has the same Cauchy distribution for every n.
     </p>
 
     <h2>Why This Matters</h2>

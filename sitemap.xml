@@ -14,8 +14,9 @@ layout: null
     {% if sitemap_public_page and page.url != "/404.html" and page.robots_noindex != true %}
   <url>
     <loc>{{ site.url | append: page.url | xml_escape }}</loc>
-    {% if page.last_modified_at %}
-    <lastmod>{{ page.last_modified_at | date: "%Y-%m-%d" }}</lastmod>
+    {% assign sitemap_date = page.last_modified_at | default: site.data.last_modified[page.path] %}
+    {% if sitemap_date %}
+    <lastmod>{{ sitemap_date | date: "%Y-%m-%d" }}</lastmod>
     {% endif %}
     {% if page.translation_pair %}
     {% assign sitemap_translation = site.data.translations | where: "id", page.translation_pair | first %}

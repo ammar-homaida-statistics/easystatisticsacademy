@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Prediction
+seo_title: "Prediction in Simple Linear Regression"
 description: Learn how regression makes predictions, how prediction intervals differ from confidence intervals for the mean, and why extrapolation is risky.
 permalink: /modeling/simple-linear-regression/prediction/
 sidebar: false

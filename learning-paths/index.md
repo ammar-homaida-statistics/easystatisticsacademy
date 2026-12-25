@@ -70,7 +70,7 @@ paths_styles: true
     <div class="card card-muted">
       <h3>Software Practice</h3>
       <p>Use SPSS, R, Python, or Excel alongside each step.</p>
-      <p class="muted-mini">The first guide covers R and Python. More SPSS, R, Python, and Excel tutorials are planned; this is the curriculum overview.</p>
+      <p class="muted-mini">Two guides cover R and Python. More SPSS, R, Python, and Excel tutorials are planned; this is the curriculum overview.</p>
       <a class="card-foot" href="/software/">View software overview →</a>
     </div>
 
@@ -126,7 +126,7 @@ paths_styles: true
     <div class="card">
       <h3>Machine Learning</h3>
       <p>Statistical perspective on ML methods.</p>
-      <p class="muted-mini">Curriculum overview; detailed machine-learning lessons are planned.</p>
+      <p class="muted-mini">Curriculum overview: 3 lessons on data splitting and leakage are published; more are planned.</p>
       <a class="card-foot" href="/machine-learning/">View ML overview →</a>
     </div>
 

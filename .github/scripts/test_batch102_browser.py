@@ -142,9 +142,8 @@ class Browser102(unittest.TestCase):
         urls=[u for _,_,u in links]
         self.assertEqual(len(urls),len(set(urls)))
         for u in urls:
-            self.assertFalse(u.startswith(("/courses/","/code-lab/","/ar/courses/","/ar/code-lab/")),u)
             self.assertTrue((args.site/u.strip("/")/"index.html").is_file(),u)
-        for u in (CID,HET,WHAT,CRIT,"/inference/hypothesis-testing/ci-and-test-connection/"):self.assertIn(u,urls)
+        for u in (CID,HET,WHAT,CRIT,"/inference/hypothesis-testing/ci-and-test-connection/","/courses/regression/module-1/ols-properties/","/code-lab/"):self.assertIn(u,urls)  # courses and Code Lab since batch #143
         for line in text.splitlines():
             if line.strip():self.assertRegex(line,r'^(# |> |- |## |### )',line)
         r=self.page.request.get(self.origin+"/llms.txt")

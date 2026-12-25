@@ -148,5 +148,8 @@ P(X=2)=\binom{3}{2}(0.5)^2(0.5)^{3-2}
 <li>توفر الحاسبة احتمال العدد المحدد والتراكمين الشاملين له؛ الاحتمال لا يعني اليقين.</li>
 <li>لا يصح اختيار النموذج دون فحص شروطه الأربعة.</li>
 </ul></div>
-<div class="lesson-nav"><a class="btn btn-outline" href="/ar/probability/distributions/bernoulli-distribution/">→ توزيع برنولي</a><a class="btn" href="/ar/probability/distributions/geometric-distribution/">التوزيع الهندسي ←</a></div>
+<div class="lesson-nav">
+<a class="btn btn-outline" href="/ar/probability/distributions/bernoulli-distribution/">→ السابق: توزيع برنولي</a>
+<a class="btn" href="/ar/probability/distributions/geometric-distribution/">التالي: التوزيع الهندسي ←</a>
+</div>
 </div></section>

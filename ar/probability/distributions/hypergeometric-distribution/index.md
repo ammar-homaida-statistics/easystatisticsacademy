@@ -103,6 +103,8 @@ aria-label="مقارنة احتمالات التوزيع فوق الهندسي �
 <li>مجال x الصحيح يعتمد على العناصر المتاحة.</li>
 <li>يتضمن التباين تصحيحًا للمجتمع المحدود.</li>
 <li>ثنائي الحدين تقريب في بعض الحالات، وليس نفس التوزيع.</li></ul></div>
-<div class="lesson-nav"><a class="btn btn-outline" href="/ar/probability/distributions/poisson-distribution/">← توزيع بواسون</a>
-<a class="btn" href="/probability/distributions/hypergeometric-distribution/" lang="en" dir="ltr">English lesson →</a></div>
+<div class="lesson-nav">
+<a class="btn btn-outline" href="/ar/probability/distributions/poisson-distribution/">→ السابق: توزيع بواسون</a>
+<a class="btn" href="/ar/probability/distributions/uniform-distribution/">التالي: التوزيع المنتظم ←</a>
+</div>
 </div></section>

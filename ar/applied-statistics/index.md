@@ -153,17 +153,17 @@ translation_pair: applied-statistics-section
     <div class="card lesson-card lesson-block-card">
 
       <h3>
-        
+        <a href="/ar/applied-statistics/assumptions/">
           الوحدة 3 — الافتراضات والصلاحية
-        
+        </a>
       </h3>
 
       <p>
         تعلّم ما الافتراضات، ولماذا تهم، وكيف تُفحص، وما العمل عندما تُخالَف.
       </p>
 
-      <a class="btn btn-outline" href="/applied-statistics/assumptions/" hreflang="en" lang="en" dir="ltr">
-        Open Block 3 (English)
+      <a class="btn btn-outline" href="/ar/applied-statistics/assumptions/">
+        افتح الوحدة
       </a>
 
     </div>

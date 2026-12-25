@@ -4,6 +4,8 @@ title: What Are Assumptions?
 description: Learn what statistical assumptions are, why they exist, and how they influence the validity of statistical analyses.
 permalink: /applied-statistics/assumptions/what-are-assumptions/
 sidebar: false
+learning_resource: true
+translation_pair: what-are-assumptions
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>What Are Assumptions?</h1>
+    <p><a href="/ar/applied-statistics/assumptions/what-are-assumptions/" lang="ar" dir="rtl">اقرأ بالعربية: ما الافتراضات الإحصائية؟</a></p>
 
     <p class="lead">
       Statistical methods do not operate in a vacuum.

@@ -4,6 +4,8 @@ title: Common Assumptions
 description: Learn the most common assumptions encountered in applied statistics and understand why they appear across many statistical methods.
 permalink: /applied-statistics/assumptions/common-assumptions/
 sidebar: false
+learning_resource: true
+translation_pair: common-assumptions
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Common Assumptions</h1>
+    <p><a href="/ar/applied-statistics/assumptions/common-assumptions/" lang="ar" dir="rtl">اقرأ بالعربية: الافتراضات الشائعة</a></p>
 
     <p class="lead">
       Although different statistical methods rely on different conditions, several assumptions appear repeatedly throughout applied statistics.

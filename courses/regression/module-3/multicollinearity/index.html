@@ -1,0 +1,621 @@
+---
+layout: default
+title: "Multicollinearity: Weak Directions and What Can Still Be Estimated — Regression Course, Lesson 3.6"
+description: "University-level lesson on multicollinearity: eigenvalues and VIFs, condition indexes, which combinations stay precise and when to drop a predictor, with proofs, a lab, R and Python."
+permalink: /courses/regression/module-3/multicollinearity/
+sidebar: false
+math: true
+learning_resource: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Course</span>
+      <span class="badge">Regression Analysis</span>
+      <span class="badge">Module 3 · Diagnostics</span>
+      <span class="badge">Lesson 3.6</span>
+    </div>
+    <h1>Lesson 3.6 — Multi<wbr>collinearity</h1>
+    {% include lab-noscript.html %}
+    <p class="lead">What correlated predictors do to a regression, how to find the weak directions, and what the data can still tell us.</p>
+    <p class="muted-mini">Level: Intermediate · Study time: 50 min + exercises · Prerequisites: Lessons 2.4, 2.5 and 2.7 · Data: Auto MPG (UCI, CC BY 4.0)</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/courses/regression/module-3/">Module 3 lessons</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-3-6.py">Python script</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-3-6.R">R script</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol><li><a href="#learning-objectives">Learning objectives</a></li><li><a href="#motivation">Motivation</a></li><li><a href="#notation-for-this-lesson">Notation for this lesson</a></li><li><a href="#theory">Theory</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#common-misconceptions">Common misconceptions</a></li><li><a href="#key-takeaways">Key takeaways</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#references">References</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> Learning objectives</h2>
+<p>By the end of this lesson you will be able to:</p>
+<ol type="1">
+<li>explain which assumption exact collinearity breaks, and why near collinearity breaks none;</li>
+<li>connect variance inflation factors with the eigenvalues of the correlation matrix;</li>
+<li>find weak directions with condition indexes and variance proportions;</li>
+<li>say which combinations of coefficients and which predictions stay precise;</li>
+<li>decide when leaving out a predictor helps, and what it costs.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> Motivation</h2>
+<p>Large cars are heavy. They also have large engines, many cylinders and much horsepower. A regression with all four variables asks a hard question: what does one of them do while the other three stay fixed? Few cars in the data can answer it.</p>
+<p>In our example, the combined effect of car size has a standard error of about 3% of its estimate. For the separate effect of displacement it is 37%. This lesson explains the difference.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> Notation for this lesson</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Symbol</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{z}_j\)</span></td>
+<td>predictor <span class="math inline">\(j\)</span>, centred and divided by <span class="math inline">\(\sqrt{S_{jj}}\)</span>, so that its length is 1</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{R}\)</span></td>
+<td>correlation matrix of the <span class="math inline">\(p\)</span> predictors; <span class="math inline">\(\mathbf{R} = \mathbf{Z}^\top\mathbf{Z}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\lambda_k,\ \mathbf{v}_k\)</span></td>
+<td>eigenvalues of <span class="math inline">\(\mathbf{R}\)</span> in falling order, and their eigenvectors of length 1</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\gamma_j\)</span></td>
+<td>coefficient of <span class="math inline">\(\mathbf{z}_j\)</span>; <span class="math inline">\(\gamma_j = \beta_j\sqrt{S_{jj}}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\eta_k\)</span></td>
+<td>condition index, <span class="math inline">\(\sqrt{\lambda_1/\lambda_k}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>Assumptions used in this lesson</strong>
+</p>
+<p>A0 to A3 hold: the predictors have full rank, the mean function is right, and the errors are uncorrelated with constant variance. In Lesson 3.4 we saw that the variances of the car data are not constant. We use the usual standard errors here to keep one problem at a time in view.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> Theory</h2>
+<h3 data-number="4.1" id="exact-and-near"><span class="header-section-number">4.1</span> Exact and near collinearity</h3>
+<p>If one predictor is an exact linear combination of the others, <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> has no inverse. A0 fails, and the single coefficients are not defined by the data. Typical causes are a dummy variable for every category together with an intercept, or a total together with all its parts. Software then drops a column or stops.</p>
+<p>Near collinearity is different. <strong>No assumption is violated.</strong> Least squares is still unbiased and still the best linear unbiased estimator. The standard errors, tests and intervals are valid. The standard errors are simply large, because the data contain little information about some questions. It is a property of the data, not an error of the model.</p>
+<h3 data-number="4.2" id="weak-directions"><span class="header-section-number">4.2</span> Weak directions</h3>
+<p>The VIF from Lesson 2.5 describes one coefficient at a time. The eigenvalues describe all combinations.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 3.6.1 (Precision by direction)</strong>
+</p>
+<p>For every vector <span class="math inline">\(\mathbf{a}\)</span>, <span class="math display">\[\operatorname{Var}(\mathbf{a}^\top\hat{\boldsymbol\gamma}) = \sigma^2\sum_{k=1}^{p}\frac{(\mathbf{a}^\top\mathbf{v}_k)^2}{\lambda_k}.\]</span> In particular <span class="math inline">\(\operatorname{Var}(\mathbf{v}_k^\top\hat{\boldsymbol\gamma}) = \sigma^2/\lambda_k\)</span>. The sum of all variance inflation factors is <span class="math inline">\(\sum_k 1/\lambda_k\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>The covariance matrix of <span class="math inline">\(\hat{\boldsymbol\gamma}\)</span> is <span class="math inline">\(\sigma^2\mathbf{R}^{-1}\)</span>, and <span class="math display">\[\mathbf{R}^{-1} = \sum_k \frac{1}{\lambda_k}\mathbf{v}_k\mathbf{v}_k^\top.\]</span> Multiply by <span class="math inline">\(\mathbf{a}\)</span> from both sides. For <span class="math inline">\(\mathbf{a} = \mathbf{v}_k\)</span> only one term remains, because the eigenvectors are orthogonal.</p>
+<p>Lesson 2.5 gave <span class="math inline">\(\operatorname{Var}(\hat\beta_j) = \mathrm{VIF}_j\,\sigma^2/S_{jj}\)</span>, so <span class="math inline">\(\operatorname{Var}(\hat\gamma_j) = \sigma^2\,\mathrm{VIF}_j\)</span>. The VIFs are therefore the diagonal of <span class="math inline">\(\mathbf{R}^{-1}\)</span>, and their sum is its trace, <span class="math inline">\(\sum_k 1/\lambda_k\)</span>.</p>
+</details>
+<p>An eigenvalue near 0 marks a <strong>weak direction</strong>: a combination of predictors that hardly varies in the data. Coefficients that lie along it are imprecise. Everything orthogonal to it is not affected at all.</p>
+<p>With two predictors and correlation <span class="math inline">\(r &gt; 0\)</span> the directions are easy to name. The eigenvalues are <span class="math inline">\(1 + r\)</span> and <span class="math inline">\(1 - r\)</span>. The sum <span class="math inline">\(\gamma_1 + \gamma_2\)</span> is precise, and the difference <span class="math inline">\(\gamma_1 - \gamma_2\)</span> is not.</p>
+<h3 data-number="4.3" id="diagnostics"><span class="header-section-number">4.3</span> Diagnostics</h3>
+<ul>
+<li><strong>Pairwise correlations</strong> show pairs only. Three or more predictors can be nearly dependent although no pair is strongly correlated.</li>
+<li><strong>VIF.</strong> It shows which coefficients suffer, but not which predictors cause it. For a factor with several dummy variables, single VIFs depend on the reference category. The generalized VIF of Fox and Monette (1992) does not.</li>
+<li><strong>Condition indexes</strong> <span class="math inline">\(\eta_k\)</span>. They count the weak directions. The variance proportions, the shares of <span class="math inline">\(\operatorname{Var}(\hat\beta_j)\)</span> that come from each eigenvalue, show which coefficients are involved. If one weak direction takes more than half of the variance of two or more coefficients, those predictors belong together (Belsley, Kuh and Welsch 1980).</li>
+</ul>
+<p>Belsley, Kuh and Welsch calculate the indexes with the intercept and without centring. Centred predictors give smaller numbers, because centring removes the collinearity with the intercept. Belsley (1984) argued against centring here. His paper was printed with several comments, and the question is still debated. Always say which version you report.</p>
+<p>Common cutoffs are a VIF of 10 and an index of 30. They are conventions. The variance is <span class="math inline">\(\mathrm{VIF}_j\,\sigma^2/S_{jj}\)</span>, so a large sample or a small error variance can make up for a large VIF. O’Brien (2007) shows this in detail and warns against removing predictors because of a VIF alone. Look at the width of the interval first. If it is narrow enough for your question, there is no problem to solve.</p>
+<h3 data-number="4.4" id="what-stays-precise"><span class="header-section-number">4.4</span> What stays precise</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 3.6.2 (Fitted values)</strong>
+</p>
+<p>For a model with <span class="math inline">\(p\)</span> predictors and an intercept, the average variance of the fitted values is <span class="math display">\[\frac{1}{n}\sum_{i=1}^n\operatorname{Var}(\hat y_i) = \frac{(p + 1)\sigma^2}{n},\]</span> however strong the collinearity is. For a new case with centred and scaled predictors <span class="math inline">\(\mathbf{z}_0\)</span>, <span class="math display">\[\operatorname{Var}(\hat y_0) = \sigma^2\Big(\frac{1}{n} + \sum_{k=1}^p\frac{(\mathbf{z}_0^\top\mathbf{v}_k)^2}{\lambda_k}\Big).\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>The variances of the fitted values are <span class="math inline">\(\sigma^2 h_{ii}\)</span>, and the leverages add up to <span class="math inline">\(p + 1\)</span> (Lesson 3.2). For the second part write <span class="math inline">\(\hat y_0 = \bar y + \mathbf{z}_0^\top\hat{\boldsymbol\gamma}\)</span>. The two terms are uncorrelated because the predictors are centred. Then use Theorem 3.6.1 with <span class="math inline">\(\mathbf{a} = \mathbf{z}_0\)</span>.</p>
+</details>
+<p>So predictions are safe for cases that follow the pattern of the data. A case that breaks the pattern has a large component in a weak direction, and its prediction is imprecise. Such a case can be unusual even if each of its values is ordinary.</p>
+<p>Tests of several coefficients together can also stay powerful. The <span class="math inline">\(F\)</span> test of Lesson 2.7 can reject clearly while every single <span class="math inline">\(t\)</span> test does not.</p>
+<h3 data-number="4.5" id="what-to-do"><span class="header-section-number">4.5</span> What to do</h3>
+<p>First ask whether the question needs the imprecise coefficient. If it does, there are five options.</p>
+<ul>
+<li><strong>Leave the model as it is</strong> and report the wide interval. This is honest, and often enough.</li>
+<li><strong>Collect other data</strong>, with cases that break the pattern. This is the only full remedy. More cases with the same pattern help only through <span class="math inline">\(n\)</span>.</li>
+<li><strong>Ask a question the data can answer.</strong> Report the joint effect of the group, or test it as a group.</li>
+<li><strong>Combine or redefine predictors</strong> if the subject gives a reason, for example one index of size.</li>
+<li><strong>Accept some bias</strong>: leave out a predictor, or shrink the coefficients (Module 5).</li>
+</ul>
+<p>Centring helps in one special case. If a model contains <span class="math inline">\(x\)</span> and <span class="math inline">\(x^2\)</span>, or a product term, centring removes the part of the collinearity that comes only from the choice of the zero point (Lessons 2.10 and 2.11). The fitted values and the highest-order coefficient stay the same.</p>
+<p>Leaving out a predictor changes the meaning of the others and usually biases them. Still, it can reduce the total error.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 3.6.3 (When leaving out helps)</strong>
+</p>
+<p>Let <span class="math inline">\(y = \beta_0 + \beta_1x_1 + \beta_2x_2 + \varepsilon\)</span>, and let <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> be correlated in the data. Let <span class="math inline">\(\tilde\beta_1\)</span> be the slope from the regression on <span class="math inline">\(x_1\)</span> alone. Then <span class="math inline">\(\tilde\beta_1\)</span> has a smaller mean squared error than <span class="math inline">\(\hat\beta_1\)</span> if and only if <span class="math display">\[|\beta_2| < \operatorname{SD}(\hat\beta_2).\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Write <span class="math inline">\(r\)</span> for the correlation and <span class="math inline">\(S_{12}\)</span> for the sum of products, so <span class="math inline">\(S_{12}^2 = r^2S_{11}S_{22}\)</span>. The bias of <span class="math inline">\(\tilde\beta_1\)</span> is <span class="math inline">\(\beta_2S_{12}/S_{11}\)</span> (Lesson 2.5). Its square is <span class="math inline">\(\beta_2^2r^2S_{22}/S_{11}\)</span>.</p>
+<p>The variance falls from <span class="math inline">\(\sigma^2/[(1 - r^2)S_{11}]\)</span> to <span class="math inline">\(\sigma^2/S_{11}\)</span>. The saving is <span class="math display">\[\frac{\sigma^2}{S_{11}}\cdot\frac{r^2}{1 - r^2}.\]</span> The squared bias is smaller than the saving if and only if <span class="math display">\[\beta_2^2 < \frac{\sigma^2}{(1 - r^2)S_{22}} = \operatorname{Var}(\hat\beta_2).\]</span></p>
+</details>
+<p>Toro-Vizcarrondo and Wallace (1968) turned this condition into a test. It involves the unknown <span class="math inline">\(\beta_2\)</span>, so a rule such as “drop if <span class="math inline">\(|t| &lt; 1\)</span>” is only an estimate of the right decision. And the usual intervals do not account for a choice made with the same data. If <span class="math inline">\(x_2\)</span> is a confounder, leaving it out also answers another question.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> Worked example</h2>
+<h3 data-number="5.1" id="two-more-size-variables"><span class="header-section-number">5.1</span> Two more size variables</h3>
+<p>We take the car model of Lesson 3.4 for fuel use in gallons per 100 miles, and add displacement (in 100 cubic inches) and the number of cylinders.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Term</th>
+<th scope="col">Estimate</th>
+<th scope="col">SE</th>
+<th scope="col">VIF</th>
+<th scope="col">Estimate, large</th>
+<th scope="col">SE, large</th>
+<th scope="col">VIF, large</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Weight</td>
+<td>1.184</td>
+<td>0.076</td>
+<td>4.92</td>
+<td>1.234</td>
+<td>0.099</td>
+<td>8.58</td>
+</tr>
+<tr class="even">
+<td>Horse&shy;power</td>
+<td>0.805</td>
+<td>0.160</td>
+<td>4.54</td>
+<td>0.978</td>
+<td>0.185</td>
+<td>6.16</td>
+</tr>
+<tr class="odd">
+<td>Year</td>
+<td>−0.131</td>
+<td>0.009</td>
+<td>1.27</td>
+<td>−0.132</td>
+<td>0.009</td>
+<td>1.29</td>
+</tr>
+<tr class="even">
+<td>Europe</td>
+<td>−0.231</td>
+<td>0.089</td>
+<td>1.36</td>
+<td>−0.294</td>
+<td>0.097</td>
+<td>1.65</td>
+</tr>
+<tr class="odd">
+<td>Japan</td>
+<td>−0.137</td>
+<td>0.090</td>
+<td>1.56</td>
+<td>−0.201</td>
+<td>0.095</td>
+<td>1.76</td>
+</tr>
+<tr class="even">
+<td>Displace&shy;ment</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>−0.349</td>
+<td>0.131</td>
+<td>22.72</td>
+</tr>
+<tr class="odd">
+<td>Cylinders</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>0.145</td>
+<td>0.055</td>
+<td>10.71</td>
+</tr>
+</tbody>
+</table></div>
+<p>The standard error of weight grows by the factor 1.31. The VIF explains <span class="math inline">\(\sqrt{8.58/4.92} = 1.32\)</span>, and the slightly smaller residual variance gives the rest. Year is hardly correlated with size and keeps its precision.</p>
+<p>The two new variables have the largest VIFs, and yet they are not useless: together they give <em>F</em> = 4.23 (<em>p</em> = 0.015). A VIF says nothing about whether a predictor matters.</p>
+<p>The negative sign of displacement looks wrong, because larger engines use more fuel. But the coefficient compares cars with the same weight, horsepower and number of cylinders. That is an unusual comparison, and the sign need not agree with the simple one. The interval is also wide.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto &lt;- transform(auto, use = 100 / mpg, w = weight / 1000, hp = horsepower / 100, year = model_year - 76,
+                  Europe = as.numeric(origin == 2), Japan = as.numeric(origin == 3), disp = displacement / 100)
+small &lt;- lm(use ~ w + hp + year + Europe + Japan, data = auto)
+large &lt;- update(small, . ~ . + disp + cylinders)
+vif &lt;- function(m) diag(solve(cor(model.matrix(m)[, -1])))
+show &lt;- function(m) round(cbind(coef(summary(m))[-1, 1:2], VIF = vif(m)), 3)
+show(small); show(large)
+round(c(summary(small)$r.squared, summary(large)$r.squared), 3)
+anova(small, large)                                       # displacement and cylinders together</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+D = pd.DataFrame({&quot;weight&quot;: auto[&quot;weight&quot;] / 1000, &quot;horsepower&quot;: auto[&quot;horsepower&quot;] / 100,
+                  &quot;year&quot;: auto[&quot;model_year&quot;] - 76, &quot;Europe&quot;: auto[&quot;origin&quot;] == 2, &quot;Japan&quot;: auto[&quot;origin&quot;] == 3,
+                  &quot;displacement&quot;: auto[&quot;displacement&quot;] / 100, &quot;cylinders&quot;: auto[&quot;cylinders&quot;]}).astype(float)
+y = 100 / auto[&quot;mpg&quot;].to_numpy()                          # gallons per 100 miles
+n = len(y)
+def fit(names):
+    X = np.column_stack([np.ones(n), D[names]])
+    C = np.linalg.inv(X.T @ X)
+    b = C @ X.T @ y
+    sse = np.sum((y - X @ b)**2)
+    vif = np.diag(np.linalg.inv(np.corrcoef(X[:, 1:].T)))
+    s2 = sse / (n - X.shape[1])
+    table = pd.DataFrame({&quot;estimate&quot;: b[1:], &quot;SE&quot;: np.sqrt(s2 * np.diag(C))[1:], &quot;VIF&quot;: vif}, index=names)
+    return X, C, b, s2, sse, table
+small = [&quot;weight&quot;, &quot;horsepower&quot;, &quot;year&quot;, &quot;Europe&quot;, &quot;Japan&quot;]
+large = small + [&quot;displacement&quot;, &quot;cylinders&quot;]
+_, _, _, s2_small, sse_small, table_small = fit(small)
+X, C, b, s2, sse, table = fit(large)
+print(table_small.round(3).to_string())
+print(table.round(3).to_string())
+F = (sse_small - sse) / 2 / s2
+print(f&quot;R2: {1 - sse_small / np.sum((y - y.mean())**2):.3f} and {1 - sse / np.sum((y - y.mean())**2):.3f}&quot;)
+print(f&quot;displacement and cylinders together: F = {F:.2f}, p = {stats.f.sf(F, 2, n - 8):.3f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>            estimate     SE    VIF
+weight         1.184  0.076  4.919
+horsepower     0.805  0.160  4.538
+year          -0.131  0.009  1.266
+Europe        -0.231  0.089  1.357
+Japan         -0.137  0.090  1.556
+              estimate     SE     VIF
+weight           1.234  0.099   8.577
+horsepower       0.978  0.185   6.159
+year            -0.132  0.009   1.294
+Europe          -0.294  0.097   1.649
+Japan           -0.201  0.095   1.763
+displacement    -0.349  0.131  22.716
+cylinders        0.145  0.055  10.710
+R2: 0.883 and 0.886
+displacement and cylinders together: F = 4.23, p = 0.015</code></pre>
+</details>
+</div>
+<h3 data-number="5.2" id="finding-the-weak-direction"><span class="header-section-number">5.2</span> Finding the weak direction</h3>
+<p>The smallest eigenvalue of the correlation matrix is 0.033. Its direction is mainly displacement (−0.85) against cylinders (0.44). Cars with large displacement but few cylinders, or the reverse, are rare, so the data say little about this contrast.</p>
+<p>The reciprocal eigenvalues add up to 52.87, and so do the seven VIFs, as Theorem 3.6.1 says. The first weak direction alone contributes 1/0.0325 = 30.8.</p>
+<p>The largest condition index is 11.4 with centred predictors. With the intercept and without centring it is 34.2. The data are the same. In this second version the weakest direction takes 89% of the variance of displacement, 62% of cylinders and 71% of the intercept. A second one, with index 26.2, takes 81% of weight.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>X &lt;- model.matrix(large); C &lt;- solve(crossprod(X)); n &lt;- nrow(X)
+ev &lt;- eigen(cor(X[, -1]))                                 # centred predictors, largest eigenvalue first
+round(ev$values, 3); round(sqrt(ev$values[1] / ev$values), 1)
+setNames(round(ev$vectors[, 7] * sign(ev$vectors[7, 7]), 2), colnames(X)[-1])
+c(sum(1 / ev$values), sum(vif(large)))
+Z &lt;- sweep(X, 2, sqrt(colSums(X^2)), &quot;/&quot;)                 # not centred, with the intercept
+e0 &lt;- eigen(crossprod(Z))
+share &lt;- prop.table(sweep(e0$vectors^2, 2, e0$values, &quot;/&quot;), 1)   # variance proportions
+rownames(share) &lt;- colnames(X)
+round(sqrt(e0$values[1] / e0$values), 1); round(t(share[, 8:6]), 2)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>R = np.corrcoef(X[:, 1:].T)                               # centred predictors
+lam, V = np.linalg.eigh(R)                                # smallest eigenvalue first
+print(&quot;eigenvalues:      &quot;, lam.round(3))
+print(&quot;condition indexes:&quot;, np.sqrt(lam.max() / lam).round(1))
+print(&quot;weakest direction:&quot;, dict(zip(large, (V[:, 0] * np.sign(V[6, 0])).round(2).tolist())))
+print(f&quot;sum of 1/eigenvalue {np.sum(1 / lam):.2f}, sum of the VIFs {table[&#x27;VIF&#x27;].sum():.2f}&quot;)
+Z = X / np.sqrt(np.sum(X**2, axis=0))                     # not centred, with the intercept
+lam0, V0 = np.linalg.eigh(Z.T @ Z)
+share = V0**2 / lam0
+share = share / share.sum(axis=1, keepdims=True)          # variance proportions
+print(&quot;condition indexes with intercept:&quot;, np.sqrt(lam0.max() / lam0).round(1))
+print(pd.DataFrame(share[:, :3].T, columns=[&quot;intercept&quot;] + large, index=[&quot;first&quot;, &quot;second&quot;, &quot;third&quot;]).round(2).to_string())</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>eigenvalues:       [0.033 0.094 0.144 0.43  0.831 1.276 4.192]
+condition indexes: [11.4  6.7  5.4  3.1  2.2  1.8  1. ]
+weakest direction: {&#x27;weight&#x27;: 0.18, &#x27;horsepower&#x27;: 0.19, &#x27;year&#x27;: -0.02, &#x27;Europe&#x27;: -0.07, &#x27;Japan&#x27;: -0.07, &#x27;displacement&#x27;: -0.85, &#x27;cylinders&#x27;: 0.44}
+sum of 1/eigenvalue 52.87, sum of the VIFs 52.87
+condition indexes with intercept: [34.2 26.2 17.5 10.5  2.7  2.3  2.1  1. ]
+        intercept  weight  horsepower  year  Europe  Japan  displacement  cylinders
+first        0.71    0.18        0.09  0.00    0.03   0.01          0.89       0.62
+second       0.05    0.81        0.11  0.03    0.00   0.03          0.00       0.27
+third        0.01    0.00        0.77  0.01    0.07   0.11          0.06       0.11</code></pre>
+</details>
+</div>
+<h3 data-number="5.3" id="what-the-data-can-answer"><span class="header-section-number">5.3</span> What the data can answer</h3>
+<p>Now we ask six questions. Each effect is for a change of one standard deviation, with the other predictors fixed.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Change</th>
+<th scope="col">Effect</th>
+<th scope="col">SE</th>
+<th scope="col">95% interval</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Weight</td>
+<td>1.048</td>
+<td>0.084</td>
+<td>0.88 to 1.21</td>
+</tr>
+<tr class="even">
+<td>Horse&shy;power</td>
+<td>0.376</td>
+<td>0.071</td>
+<td>0.24 to 0.52</td>
+</tr>
+<tr class="odd">
+<td>Displace&shy;ment</td>
+<td>−0.366</td>
+<td>0.137</td>
+<td>−0.63 to −0.10</td>
+</tr>
+<tr class="even">
+<td>Cylinders</td>
+<td>0.247</td>
+<td>0.094</td>
+<td>0.06 to 0.43</td>
+</tr>
+<tr class="odd">
+<td>All four up</td>
+<td>1.305</td>
+<td>0.041</td>
+<td>1.22 to 1.39</td>
+</tr>
+<tr class="even">
+<td>Displace&shy;ment up, cylinders down</td>
+<td>−0.612</td>
+<td>0.211</td>
+<td>−1.03 to −0.20</td>
+</tr>
+</tbody>
+</table></div>
+<p>The effect of all four together is the most precise of all, with a standard error of 0.041. This is how cars really differ, so the data are rich in this direction. The contrast in the last row has a standard error five times as large.</p>
+<p>Predictions behave in the same way. For a car with 4,100 pounds, 150 horsepower, 350 cubic inches and 8 cylinders, the mean is estimated as 6.52 with standard error 0.057. Change only the cylinders to 4. Each value is still common, but no car in the data combines them. The standard error rises to 0.222, and the leverage from 0.010 to 0.153.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>sds &lt;- apply(X[, -1], 2, sd); b &lt;- coef(large); s2 &lt;- sigma(large)^2; tq &lt;- qt(0.975, n - 8)
+change &lt;- function(steps) {                               # steps in standard deviations
+  a &lt;- setNames(numeric(8), colnames(X)); a[names(steps)] &lt;- steps * sds[names(steps)]
+  est &lt;- sum(a * b); se &lt;- sqrt(s2 * drop(t(a) %*% C %*% a))
+  c(effect = est, SE = se, lower = est - tq * se, upper = est + tq * se)
+}
+round(rbind(weight = change(c(w = 1)), horsepower = change(c(hp = 1)),
+            displacement = change(c(disp = 1)), cylinders = change(c(cylinders = 1)),
+            &quot;all four up&quot; = change(c(w = 1, hp = 1, disp = 1, cylinders = 1)),
+            &quot;displ. up, cyl. down&quot; = change(c(disp = 1, cylinders = -1))), 3)
+new &lt;- data.frame(w = 4.1, hp = 1.5, year = 0, Europe = 0, Japan = 0, disp = 3.5, cylinders = c(8, 4))
+round(sapply(predict(large, new, se.fit = TRUE)[1:2], c), 3)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>sd = X[:, 1:].std(axis=0, ddof=1)
+t = stats.t.ppf(0.975, n - 8)
+def change(**steps):                                      # steps in standard deviations
+    a = np.zeros(8)
+    for name, step in steps.items():
+        a[1 + large.index(name)] = step * sd[large.index(name)]
+    return a @ b, np.sqrt(s2 * a @ C @ a)
+rows = {&quot;weight&quot;: change(weight=1), &quot;horsepower&quot;: change(horsepower=1),
+        &quot;displacement&quot;: change(displacement=1), &quot;cylinders&quot;: change(cylinders=1),
+        &quot;all four up&quot;: change(weight=1, horsepower=1, displacement=1, cylinders=1),
+        &quot;displ. up, cyl. down&quot;: change(displacement=1, cylinders=-1)}
+print(pd.DataFrame({k: [e, se, e - t * se, e + t * se] for k, (e, se) in rows.items()},
+                   index=[&quot;effect&quot;, &quot;SE&quot;, &quot;lower&quot;, &quot;upper&quot;]).T.round(3).to_string())
+for label, cylinders in ((&quot;8 cylinders&quot;, 8), (&quot;4 cylinders&quot;, 4)):
+    x0 = np.array([1, 4.1, 1.5, 0, 0, 0, 3.5, cylinders])
+    h0 = x0 @ C @ x0
+    print(f&quot;{label}: mean {x0 @ b:.2f}, SE {np.sqrt(s2 * h0):.3f}, h0 {h0:.3f}&quot;)
+
+import matplotlib.pyplot as plt
+i, j = 6, 7                                               # displacement and cylinders, per standard deviation
+S = s2 * C[np.ix_([i, j], [i, j])] * np.outer(sd[[5, 6]], sd[[5, 6]])
+center = b[[i, j]] * sd[[5, 6]]
+angle = np.linspace(0, 2 * np.pi, 400)
+circle = np.vstack([np.cos(angle), np.sin(angle)])
+ellipse = center[:, None] + np.sqrt(2 * stats.f.ppf(0.95, 2, n - 8)) * np.linalg.cholesky(S) @ circle
+half = t * np.sqrt(np.diag(S))
+fig, ax = plt.subplots(figsize=(6.8, 4.4))
+ax.plot(ellipse[0], ellipse[1], color=&quot;#1d4ed8&quot;, linewidth=2, label=&quot;95% region for both&quot;)
+ax.add_patch(plt.Rectangle(center - half, *(2 * half), fill=False, linestyle=&quot;--&quot;, edgecolor=&quot;#c2410c&quot;, label=&quot;two separate 95% intervals&quot;))
+ax.plot(*center, &quot;o&quot;, color=&quot;#1d4ed8&quot;)
+ax.plot(0, 0, &quot;+&quot;, color=&quot;#111827&quot;, markersize=12, markeredgewidth=2, label=&quot;no effect of either&quot;)
+ax.set_xlabel(&quot;displacement: effect of one SD&quot;); ax.set_ylabel(&quot;cylinders: effect of one SD&quot;)
+ax.legend(loc=&quot;lower left&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>                      effect     SE  lower  upper
+weight                 1.048  0.084  0.883  1.213
+horsepower             0.376  0.071  0.236  0.517
+displacement          -0.366  0.137 -0.635 -0.096
+cylinders              0.247  0.094  0.062  0.431
+all four up            1.305  0.041  1.224  1.386
+displ. up, cyl. down  -0.612  0.211 -1.027 -0.198
+8 cylinders: mean 6.52, SE 0.057, h0 0.010
+4 cylinders: mean 5.94, SE 0.222, h0 0.153</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-3-6-fig1.png" alt="Effects of displacement and cylinders, each for one standard deviation. The 95% confidence region for both effects is a narrow, tilted ellipse. It excludes the point where neither variable has an effect. The two separate 95% intervals form a rectangle around it." loading="lazy" width="1360" height="880">
+<figcaption>
+Effects of displacement and cylinders, each for one standard deviation. The 95% confidence region for both effects is a narrow, tilted ellipse. It excludes the point where neither variable has an effect.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.4" id="estimates-lab"><span class="header-section-number">5.4</span> Which combinations can be estimated?</h3>
+<div class="concept-box" id="esa-colle-lab" aria-labelledby="esa-colle-title" style="min-width:0;overflow-wrap:anywhere">
+<p class="esa-box-title" id="esa-colle-title"><strong>Interactive lab: 1000 studies, two correlated predictors</strong></p>
+<p>The true slopes are 1 and 0.5. Both predictors have mean 0 and variance 1. Choose their correlation and see how the estimates scatter.</p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+<label style="flex:1 1 130px">Correlation (−0.99 to 0.99)<input id="esa-colle-r" type="number" min="-0.99" max="0.99" step="any" value="0.9" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Cases per study (10 to 1000)<input id="esa-colle-n" type="number" min="10" max="1000" step="1" value="50" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Error SD (0.1 to 10)<input id="esa-colle-s" type="number" min="0.1" max="10" step="any" value="2" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Random seed<input id="esa-colle-seed" type="number" min="1" max="2147483646" step="1" value="143" style="display:block;width:100%;max-width:150px"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-colle-new">New samples</button>
+<button type="button" class="btn btn-outline" id="esa-colle-reset">Reset</button>
+</div>
+<p id="esa-colle-status" role="status" aria-live="polite"></p>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Precision of the slopes, their sum and their difference">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>Precision of four quantities</caption>
+<thead><tr><th scope="col">Quantity</th><th scope="col">True</th><th scope="col">Exact SD</th><th scope="col">SD, 1000 studies</th><th scope="col">Wrong sign</th></tr></thead>
+<tbody id="esa-colle-table"></tbody>
+</table>
+</div>
+<figure style="margin:0;max-width:460px"><svg id="esa-colle-chart" viewBox="0 0 340 330" role="img" aria-label="Estimated slopes in 300 imagined studies" style="width:100%;height:auto"></svg>
+<figcaption>Each dot is the pair of estimates from one study (300 of the 1000 are shown). Circle: the true slopes. Dashed lines: slope 0. “Wrong sign” is the exact probability that an estimate has the opposite sign of the true value.</figcaption>
+</figure>
+</div>
+<script src="/js/collinear-estimates-lab.js" defer></script>
+<p>At the start the VIF is 5.26. Slope 2 gets the wrong sign in 22.0% of all studies, but the sum almost never does. The sum is 4.4 times as precise as the difference. Now set the correlation to −0.9: sum and difference change places. Then return to 0.9 and raise the number of cases to 1000. The VIF is still 5.26, but the wrong signs have almost disappeared.</p>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> Common misconceptions</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>Misconceptions</strong>
+</p>
+<ol type="1">
+<li><strong>“Multicollinearity violates an assumption.”</strong> — Only exact collinearity does. Near collinearity leaves the estimates unbiased and the tests valid.</li>
+<li><strong>“It biases the coefficients.”</strong> — It makes them imprecise. Leaving out a predictor is what causes bias.</li>
+<li><strong>“A VIF above 10 means that a predictor must go.”</strong> — In our example the predictor with a VIF of 22.7 contributes to the model. The interval matters, not the VIF.</li>
+<li><strong>“No large correlation, so no problem.”</strong> — Several predictors can be nearly dependent while all pairs look harmless.</li>
+<li><strong>“Predictions are never affected.”</strong> — This holds for cases that follow the pattern of the data. The car with 4 cylinders shows the exception.</li>
+<li><strong>“An unexpected sign proves collinearity.”</strong> — The sign can be right for the adjusted comparison. It can also be chance, a missing confounder or a wrong model.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> Key takeaways</h2>
+<ul>
+<li>Exact collinearity breaks A0. Near collinearity breaks no assumption, but leaves some questions almost unanswered.</li>
+<li>The variance in the direction <span class="math inline">\(\mathbf{v}_k\)</span> is <span class="math inline">\(\sigma^2/\lambda_k\)</span>. Small eigenvalues mark weak directions.</li>
+<li>VIFs show which coefficients suffer. Condition indexes and variance proportions show which predictors belong together.</li>
+<li>Cutoffs are conventions. Judge the width of the interval for the question you have.</li>
+<li>Joint effects, joint tests and predictions inside the pattern of the data stay precise.</li>
+<li>Leaving out <span class="math inline">\(x_2\)</span> improves the slope of <span class="math inline">\(x_1\)</span> only if <span class="math inline">\(|\beta_2|\)</span> is smaller than the standard deviation of its own estimate.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> Exercises</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> A. Conceptual</h3>
+<p><strong>A.1</strong> (★). A predictor has a VIF of 16. By what factor is its standard error larger than with uncorrelated predictors? How many times as many cases, with the same spread and the same VIF, would make up for this?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The factor is <span class="math inline">\(\sqrt{16} = 4\)</span>. The variance falls in proportion to <span class="math inline">\(n\)</span>, so 16 times as many cases are needed.</p>
+</details>
+<p><strong>A.2</strong> (★). In a model with two predictors both <em>p</em>-values are above 0.3, but the <em>F</em> test for the two together gives <em>p</em> &lt; 0.001. How is this possible, and what would you report?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The two predictors are strongly correlated. The data show that at least one of them is related to the response, but not which one. Report the joint test and a precise combination, for example the effect of raising both by one standard deviation. Do not remove both because of their single <em>p</em>-values.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> B. Mathematical</h3>
+<p><strong>B.1</strong> (★★). Two predictors have the correlation <span class="math inline">\(r &gt; 0\)</span>. Find the variances of <span class="math inline">\(\hat\gamma_1 + \hat\gamma_2\)</span> and <span class="math inline">\(\hat\gamma_1 - \hat\gamma_2\)</span>, and the ratio of their standard deviations for <span class="math inline">\(r = 0.95\)</span>.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The eigenvectors are <span class="math inline">\((1, 1)/\sqrt2\)</span> and <span class="math inline">\((1, -1)/\sqrt2\)</span>, with eigenvalues <span class="math inline">\(1 + r\)</span> and <span class="math inline">\(1 - r\)</span>. By Theorem 3.6.1 the variances are <span class="math inline">\(2\sigma^2/(1 + r)\)</span> and <span class="math inline">\(2\sigma^2/(1 - r)\)</span>. The ratio of the standard deviations is <span class="math display">\[\sqrt{\frac{1 + r}{1 - r}} = \sqrt{39} = 6.24.\]</span> This is also the largest condition index.</p>
+</details>
+<p><strong>B.2</strong> (★★). Show that <span class="math inline">\(\lambda_p \ge 1/\sum_j\mathrm{VIF}_j\)</span>, and that the largest VIF is at most <span class="math inline">\(1/\lambda_p\)</span>.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>All terms of <span class="math inline">\(\sum_k 1/\lambda_k = \sum_j\mathrm{VIF}_j\)</span> are positive, so <span class="math inline">\(1/\lambda_p\)</span> is at most the sum. This is the first claim. For the second, take a unit vector for <span class="math inline">\(\mathbf{a}\)</span> in Theorem 3.6.1: <span class="math inline">\(\mathrm{VIF}_j = \sum_k v_{jk}^2/\lambda_k\)</span>. The weights <span class="math inline">\(v_{jk}^2\)</span> add up to 1, so this is an average of the <span class="math inline">\(1/\lambda_k\)</span> and cannot exceed the largest.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> C. Applied</h3>
+<p><strong>C.1</strong> (★★). Leave out the cylinders in the large car model and compare the coefficient of displacement. Then replace displacement by displacement per cylinder, and compare the VIFs. Which question does each model answer?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Without the cylinders the coefficient of displacement changes from −0.349 (SE 0.131) to −0.125 (SE 0.100). Its VIF falls from 22.7 to 13.0. It now describes cars with the same weight and power whose number of cylinders may differ.</p>
+<p>With displacement per cylinder instead of displacement, the VIF of this variable is 6.2 and that of cylinders 6.6. The question is now about the size of one cylinder when their number is fixed. This is a different model, not a repaired one: the residual standard deviation changes from 0.568 to 0.570.</p>
+</details>
+<p><strong>C.2</strong> (★★). In a regression with two predictors, <span class="math inline">\(\hat\beta_2 = 0.6\)</span> with standard error 0.5. A colleague leaves out <span class="math inline">\(x_2\)</span> because it is not significant. Does Theorem 3.6.3 support this decision?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Not clearly. The theorem compares the true <span class="math inline">\(|\beta_2|\)</span> with the standard deviation, about 0.5. The estimate 0.6 is slightly larger, so if anything it speaks for keeping <span class="math inline">\(x_2\)</span>. But an approximate 95% interval for <span class="math inline">\(\beta_2\)</span> runs from −0.4 to 1.6. It contains values for which leaving out helps, and values for which it hurts a lot. A result that is not significant does not show that the coefficient is small.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> References</h2>
+<ul>
+<li>Belsley, D. A. (1984). Demeaning conditioning diagnostics through centering. <em>The American Statistician</em>, 38(2), 73–77.</li>
+<li>Belsley, D. A., Kuh, E., &amp; Welsch, R. E. (1980). <em>Regression Diagnostics: Identifying Influential Data and Sources of Collinearity</em>. Wiley.</li>
+<li>Fox, J., &amp; Monette, G. (1992). Generalized collinearity diagnostics. <em>Journal of the American Statistical Association</em>, 87(417), 178–183.</li>
+<li>O’Brien, R. M. (2007). A caution regarding rules of thumb for variance inflation factors. <em>Quality &amp; Quantity</em>, 41(5), 673–690.</li>
+<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</li>
+<li>Toro-Vizcarrondo, C., &amp; Wallace, T. D. (1968). A test of the mean square error criterion for restrictions in linear regression. <em>Journal of the American Statistical Association</em>, 63(322), 558–572.</li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/courses/regression/module-3/correlated-errors/">← Lesson 3.5: Correlated Errors</a>
+      <a class="btn" href="/courses/regression/module-3/">Module 3 lessons →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+</style>

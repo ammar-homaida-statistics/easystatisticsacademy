@@ -1,6 +1,7 @@
 ---
 layout: default
 title: The Intercept
+seo_title: "The Intercept in Simple Linear Regression"
 description: Learn what the intercept means in a regression model, how it affects the regression line, and when its interpretation is meaningful.
 permalink: /modeling/simple-linear-regression/intercept/
 sidebar: false

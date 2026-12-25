@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Odds
+seo_title: "Odds in Logistic Regression"
 description: Learn what odds are, how they differ from probabilities, and why odds play a central role in logistic regression and odds ratio interpretation.
 permalink: /modeling/extensions/odds/
 sidebar: false

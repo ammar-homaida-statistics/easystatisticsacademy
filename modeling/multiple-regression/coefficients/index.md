@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Coefficients
+seo_title: "Interpreting Multiple Regression Coefficients"
 description: Learn how to interpret coefficients in multiple regression and understand what regression estimates reveal about relationships among variables.
 permalink: /modeling/multiple-regression/coefficients/
 sidebar: false
