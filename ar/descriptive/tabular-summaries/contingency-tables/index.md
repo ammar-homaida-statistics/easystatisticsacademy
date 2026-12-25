@@ -38,7 +38,7 @@ translation_pair: ts-contingency-tables
 <p>يعرض <strong>جدول التوافق</strong> (ويسمى أيضًا الجدول التقاطعي، cross-tab) التكرارات لتوليفات الفئات.</p>
 <p>يشكّل أحد المتغيرين الصفوف، ويشكّل الآخر الأعمدة.</p>
 <p>تحتوي كل خلية على تكرار.</p>
-<img src="{{ '/descriptive/images/contingency-table-structure.png' | relative_url }}"
+<img src="{{ '/descriptive/images/contingency-table-structure.png' | relative_url }}" width="900" height="500"
      alt="بنية جدول التوافق"
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>تمثّل الصفوف فئات أحد المتغيرين، وتمثّل الأعمدة فئات المتغير الثاني، وتحتوي الخلايا على تكرارات توليفات الفئات.</p>
@@ -93,7 +93,7 @@ translation_pair: ts-contingency-tables
 <li><span dir="ltr">20%</span> من الإناث يدخّنّ</li>
 </ul>
 <p>يشير هذا إلى فروق محتملة بين المجموعتين.</p>
-<img src="{{ '/descriptive/images/counts-vs-percentages-crosstab.png' | relative_url }}"
+<img src="{{ '/descriptive/images/counts-vs-percentages-crosstab.png' | relative_url }}" width="1000" height="500"
      alt="الأعداد مقابل النسب المئوية في جدول التوافق"
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>كثيرًا ما تكشف النسب المئوية الفروق بين المجموعات بوضوح أكبر من الأعداد الخام.</p>
@@ -150,12 +150,12 @@ translation_pair: ts-contingency-tables
 <li>تُخصَّص الصفوف والأعمدة للمتغيرات الفئوية</li>
 <li>يمكن لبرنامج SPSS عرض الأعداد والنسب المئوية وإحصاءات مربع كاي</li>
 </ul>
-<div style="display:flex; gap:20px; flex-wrap:wrap;"><div style="flex:1; min-width:min(300px,100%);"><img src="{{ 'descriptive/images/spss_crosstab_data.png' | relative_url }}"
+<div style="display:flex; gap:20px; flex-wrap:wrap;"><div style="flex:1; min-width:min(300px,100%);"><img src="{{ 'descriptive/images/spss_crosstab_data.png' | relative_url }}" width="273" height="253"
          alt="عرض البيانات في SPSS"
          style="width:100%; height:auto;">
 <p style="text-align:center;">البيانات المدخلة في SPSS</p>
 </div>
-<div style="flex:1; min-width:min(300px,100%);"><img src="{{ 'descriptive/images/spss_crosstabs_output.png' | relative_url }}"
+<div style="flex:1; min-width:min(300px,100%);"><img src="{{ 'descriptive/images/spss_crosstabs_output.png' | relative_url }}" width="771" height="475"
          alt="مخرجات الجداول التقاطعية في SPSS"
          style="width:100%; height:auto;">
 <p style="text-align:center;">مخرجات الجداول التقاطعية</p>

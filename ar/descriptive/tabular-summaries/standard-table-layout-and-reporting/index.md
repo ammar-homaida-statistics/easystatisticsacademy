@@ -41,7 +41,7 @@ translation_pair: ts-standard-table-layout-and-reporting
 <li>المجاميع (عند الحاجة)</li>
 <li>ملاحظات أو حواشٍ (عند الحاجة)</li>
 </ul>
-<img src="{{ 'descriptive/images/table-components.png' | relative_url }}"
+<img src="{{ 'descriptive/images/table-components.png' | relative_url }}" width="1000" height="500"
      alt="مكونات الجدول الإحصائي"
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>تحتوي الجداول المهنية على مكونات واضحة التسمية تدعم التفسير.</p>
@@ -85,7 +85,7 @@ translation_pair: ts-standard-table-layout-and-reporting
 </div>
 <p>في التقارير المهنية تُرفق التكرارات غالبًا بالنسب المئوية لتحسين التفسير.</p>
 <p>أصبح الجدول الآن يوصل المعلومة بوضوح وفاعلية.</p>
-<img src="{{ 'descriptive/images/poor-vs-good-table.png' | relative_url }}"
+<img src="{{ 'descriptive/images/poor-vs-good-table.png' | relative_url }}" width="1200" height="500"
      alt="تصميم سيئ مقابل تصميم جيد للجدول"
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>يحسّن التصميم الجيد للجدول الوضوح والسياق والتفسير.</p>

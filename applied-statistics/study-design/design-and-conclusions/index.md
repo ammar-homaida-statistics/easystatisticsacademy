@@ -4,6 +4,8 @@ title: Design and Conclusions
 description: Learn how study design determines the strength of statistical conclusions and why different designs support different types of claims.
 permalink: /applied-statistics/study-design/design-and-conclusions/
 sidebar: false
+learning_resource: true
+translation_pair: design-and-conclusions
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Design and Conclusions</h1>
+
+    <p><a href="/ar/applied-statistics/study-design/design-and-conclusions/" lang="ar" dir="rtl">اقرأ بالعربية: التصميم والاستنتاجات</a></p>
 
     <p class="lead">
       Statistical analyses do not automatically justify every type of conclusion.

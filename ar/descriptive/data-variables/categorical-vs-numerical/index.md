@@ -34,7 +34,7 @@ translation_pair: dv-categorical-vs-numerical
 <li>رتبي (Ordinal)</li>
 <li>كمّي (Scale)</li>
 </ul>
-<img src="{{ '/descriptive/images/SPSS_Variable_measurement_types.png' | relative_url }}" alt="نافذة Variable View في SPSS وفيها مستوى قياس كل متغير: اسمي أو رتبي أو كمّي" style="margin-top:15px; max-width:100%; height:auto;">
+<img src="{{ '/descriptive/images/SPSS_Variable_measurement_types.png' | relative_url }}" width="1286" height="145" alt="نافذة Variable View في SPSS وفيها مستوى قياس كل متغير: اسمي أو رتبي أو كمّي" style="margin-top:15px; max-width:100%; height:auto;">
 </div>
 
 <h2>2. ما البيانات الفئوية؟</h2>
@@ -167,7 +167,7 @@ translation_pair: dv-categorical-vs-numerical
 </ul>
 </div>
 </div>
-<img src="{{ 'descriptive/images/categorical-vs-numerical-graphs.png' | relative_url }}" alt="مقارنة بين مخطط أعمدة ومدرّج تكراري" style="margin-top:15px; max-width:100%; height:auto;">
+<img src="{{ 'descriptive/images/categorical-vs-numerical-graphs.png' | relative_url }}" width="900" height="450" alt="مقارنة بين مخطط أعمدة ومدرّج تكراري" style="margin-top:15px; max-width:100%; height:auto;">
 <p>تُعرض المتغيرات الفئوية عادةً بمخططات الأعمدة، وتُعرض المتغيرات العددية غالبًا بالمدرّجات التكرارية.</p>
 <p>والخلط بين هذه الأساليب يعطي تحليلًا غير صالح.</p>
 <div class="concept-box"><strong>ملاحظة مهمة:</strong><p>الخطأ في تصنيف المتغير قد يؤدي إلى طرائق إحصائية غير مناسبة واستنتاجات مضللة.</p>
@@ -175,7 +175,7 @@ translation_pair: dv-categorical-vs-numerical
 
 <h2>8. مثال من الواقع</h2>
 <p>لنفترض أن جامعة تسجّل البيانات الآتية:</p>
-<img src="{{ 'descriptive/images/variable-types-table.png' | relative_url }}" alt="مجموعة بيانات تعرض متغيرات فئوية وعددية" style="margin-top:15px; max-width:100%; height:auto;">
+<img src="{{ 'descriptive/images/variable-types-table.png' | relative_url }}" width="900" height="450" alt="مجموعة بيانات تعرض متغيرات فئوية وعددية" style="margin-top:15px; max-width:100%; height:auto;">
 <p>يتطلب كل متغير طرائق وصفية مختلفة.</p>
 
 <h2>9. هذا التمييز حاضر في كل فروع الإحصاء</h2>

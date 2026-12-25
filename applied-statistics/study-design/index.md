@@ -4,6 +4,8 @@ title: Block 2 — Study Design & Data Context
 description: Learn how study design influences statistical conclusions, understand experimental and observational studies, evaluate sampling, recognize bias and confounding, and interpret findings appropriately.
 permalink: /applied-statistics/study-design/
 sidebar: false
+learning_resource: true
+translation_pair: study-design-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -43,6 +45,8 @@ sidebar: false
       </div>
 
       <h1>Block 2 — Study Design & Data Context</h1>
+
+    <p><a href="/ar/applied-statistics/study-design/" lang="ar" dir="rtl">اقرأ هذه الوحدة بالعربية</a></p>
 
       <p class="lead">
         Applied statistics depends on how data is collected.

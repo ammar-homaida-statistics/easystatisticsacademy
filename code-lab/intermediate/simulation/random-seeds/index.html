@@ -1,0 +1,219 @@
+---
+layout: default
+title: "Random Seeds: Reproducible, Not Repeated — Code Lab, Exercise 7.1"
+description: "Intermediate R and Python exercise: a seed inside a loop repeats the same sample. Set the seed once and write a simulation that others can reproduce."
+permalink: /code-lab/intermediate/simulation/random-seeds/
+sidebar: false
+learning_resource: true
+---
+{% include code-lab-styles.html %}
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Code Lab</span>
+      <span class="badge">Intermediate</span>
+      <span class="badge">Group 7 · Simulation</span>
+      <span class="badge">Exercise 7.1</span>
+    </div>
+    <h1>Exercise 7.1 — Random Seeds: Reproducible, Not Repeated</h1>
+    <p class="lead">A seed makes a simulation reproducible. Set in the wrong place, it makes every repetition identical, and a thousand samples become one.</p>
+    <p class="muted-mini">Difficulty: <span class="clab-stars" aria-label="2 of 3">★★☆</span> · Time: 25 min · Prerequisites: Exercise 6.1</p>
+    <ul class="clab-chips" aria-label="Languages and skills">
+      <li class="clab-chip-r">R</li>
+      <li class="clab-chip-py">Python · NumPy</li>
+      <li>random seeds</li>
+      <li>replication</li>
+      <li>reproducible results</li>
+    </ul>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/code-lab/intermediate/">Intermediate exercises</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol>
+  <li><a href="#goal">Goal</a></li>
+  <li><a href="#predict">Predict first</a></li>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#task">Your task</a></li>
+  <li><a href="#hints">Hints</a></li>
+  <li><a href="#solution">Solution</a></li>
+  <li><a href="#check">Check yourself</a></li>
+  <li><a href="#why">Why it matters</a></li>
+  <li><a href="#further">Going further</a></li>
+  <li><a href="#references">References</a></li>
+</ol></details></nav>
+
+<section>
+<div class="content-narrow clab">
+{% raw %}
+
+<h2 id="goal">1 Goal</h2>
+<p>By the end of this exercise you will be able to:</p>
+<ol>
+  <li>set a seed so that a simulation gives the same result every time;</li>
+  <li>explain why the seed belongs outside the loop;</li>
+  <li>write a simulation function that does not set a seed itself.</li>
+</ol>
+
+<h2 id="predict">2 Predict first</h2>
+<div class="clab-box clab-box--predict">
+  <p class="clab-box-title">Before running anything: are the three printed means equal or different?</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>for (i in 1:3) {
+  set.seed(1)
+  print(round(mean(rnorm(5)), 3))
+}</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+
+for i in range(3):
+    rng = np.random.default_rng(1)
+    print(round(rng.normal(size=5).mean(), 3))</code></pre>
+    </div>
+  </div>
+  <details class="clab-answer">
+    <summary>Show the answer</summary>
+    <p>They are equal. The seed is set again at the start of each step, so each step draws the same five numbers.</p>
+    <p><strong>R:</strong></p>
+<pre class="clab-output"><code>[1] 0.129
+[1] 0.129
+[1] 0.129</code></pre>
+    <p><strong>Python:</strong></p>
+<pre class="clab-output"><code>0.22
+0.22
+0.22</code></pre>
+  </details>
+</div>
+
+<h2 id="idea">3 The idea</h2>
+<p>A random number generator produces a fixed sequence of numbers. The seed chooses where the sequence starts. The same seed gives the same sequence, and each draw moves one step forward.</p>
+<p>So a seed is set <strong>once</strong>, before the simulation. The repetitions then use different parts of the sequence, and the whole simulation can still be repeated exactly.</p>
+<p>R keeps one generator for the whole session, and <code>set.seed()</code> resets it. In NumPy you create a generator with <code>default_rng(seed)</code> and pass it to your functions. The same seed gives different numbers in R and in Python, because the two use different generators.</p>
+
+<h2 id="task">4 Your task</h2>
+<div class="clab-box clab-box--task">
+  <p class="clab-box-title">Four different samples, twice the same</p>
+  <p>Write a function that returns the means of <code>reps</code> samples of size <code>n</code> from the standard normal distribution. The function must not set a seed. Call it with seed 142, four samples of size 10, and show that a second run with the same seed gives the same four means.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R — starter code</p>
+<pre class="r"><code>n &lt;- 10
+reps &lt;- 4
+
+# Your code: ...</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python — starter code</p>
+<pre class="python"><code>import numpy as np
+n, reps = 10, 4
+
+# Your code: ...</code></pre>
+    </div>
+  </div>
+</div>
+
+<h2 id="hints">5 Hints</h2>
+<details class="clab-hint">
+  <summary>Hint 1</summary>
+  <p>R: <code>replicate(reps, ...)</code> evaluates an expression again and again. Python: a list comprehension does the same.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 2</summary>
+  <p>Python: give the generator to the function as an argument, for example <code>sample_means(n, reps, rng)</code>.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 3</summary>
+  <p>To repeat the run, reset the generator: <code>set.seed(142)</code> in R, a new <code>default_rng(142)</code> in Python.</p>
+</details>
+
+<h2 id="solution">6 Solution</h2>
+<details class="clab-solution">
+  <summary>Show the solution</summary>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>sample_means &lt;- function(n, reps) replicate(reps, mean(rnorm(n)))
+
+set.seed(142)
+first &lt;- sample_means(10, 4)
+set.seed(142)
+second &lt;- sample_means(10, 4)
+third &lt;- sample_means(10, 4)
+
+round(first, 3)
+identical(first, second)
+identical(second, third)</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[1]  0.407  0.164 -0.308 -0.394
+[1] TRUE
+[1] FALSE</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+
+def sample_means(n, reps, rng):
+    return np.array([rng.normal(size=n).mean() for _ in range(reps)])
+
+first = sample_means(10, 4, np.random.default_rng(142))
+rng = np.random.default_rng(142)
+second = sample_means(10, 4, rng)
+third = sample_means(10, 4, rng)
+
+print(first.round(3))
+print(np.array_equal(first, second))
+print(np.array_equal(second, third))</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[-0.235  0.063 -0.129  0.684]
+True
+False</code></pre>
+    </div>
+  </div>
+  <p>The third run continues the sequence without a new seed, so its means are different. That is correct: they come from new samples.</p>
+</details>
+
+<h2 id="check">7 Check yourself</h2>
+<div class="clab-box clab-box--check">
+  <p class="clab-box-title">Your answer is correct if</p>
+  <ul>
+  <li>the four means of one run are different from each other;</li>
+  <li>two runs with the same seed are identical;</li>
+  <li>a run that continues without a new seed gives other means.</li>
+  </ul>
+</div>
+
+<h2 id="why">8 Why it matters</h2>
+<div class="clab-box clab-box--ai">
+  <p class="clab-box-title">One sample counted a thousand times</p>
+  <p>With the seed inside the loop, 1,000 repetitions contain only one sample. The standard deviation of the estimates is then 0, and a coverage is either 0% or 100%. The error is easier to miss when the seed is hidden inside a function that you call from a loop. Leave the seed to the main script and report it.</p>
+</div>
+
+<h2 id="further">9 Going further</h2>
+<ul>
+  <li><strong>Both:</strong> compute the standard deviation of 1,000 means for n = 10. It should be close to 1/√10 = 0.316. What do you get with the seed inside the loop?</li>
+  <li><strong>Both:</strong> run the simulation with three different seeds. Which digits of your result stay the same? Exercise 7.3 explains how many you can trust.</li>
+  <li><strong>R:</strong> look up <code>RNGkind()</code>. The default of <code>sample()</code> changed in R 3.6.0, so old scripts can give other numbers with the same seed.</li>
+</ul>
+
+<h2 id="references">10 References</h2>
+<ul>
+  <li>R documentation: <code>?set.seed</code> and <code>?replicate</code>.</li>
+  <li>NumPy documentation. <em>Compatibility policy</em> of <code>numpy.random</code>: the numbers of <code>default_rng</code> may change in a new feature release. https://numpy.org/doc/stable/reference/random/compatibility.html</li>
+  <li>Morris TP, White IR, Crowther MJ (2019). Using simulation studies to evaluate statistical methods. <em>Statistics in Medicine</em> 38(11), 2074–2102.</li>
+</ul>
+
+{% endraw %}
+  <div class="lesson-nav">
+    <a class="btn btn-outline" href="/code-lab/beginner/functions-and-loops/loop-or-vectorised/">← Exercise 6.3: Loop or vectorised code</a>
+    <a class="btn" href="/code-lab/intermediate/simulation/interval-coverage/">Exercise 7.2: Coverage of an interval →</a>
+  </div>
+</div>
+</section>
+
+<script src="/js/code-lab.js" defer></script>

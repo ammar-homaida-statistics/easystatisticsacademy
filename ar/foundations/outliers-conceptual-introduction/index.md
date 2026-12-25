@@ -79,7 +79,7 @@ translation_pair: fnd-outliers
     يمكن أن تؤثر هذه القيم المتطرفة في الملخصات تأثيرًا أكبر من عددها.
   </p>
 
-  <img src="{{ '/foundations/images/boxplot-outliers.png' | relative_url }}" 
+  <img src="{{ '/foundations/images/boxplot-outliers.png' | relative_url }}" width="600" height="400" 
      alt="مخطط صندوقي تظهر فيه قيم شاذة كنقاط خارج الشاربين" 
      style="margin-top:15px; max-width:100%; height:auto;">
      <p>

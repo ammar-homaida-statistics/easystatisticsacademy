@@ -42,8 +42,8 @@ translation_pair: decision-framework
       </a>
 
       <a class="btn btn-outline"
-         href="/applied-statistics/study-design/" hreflang="en" lang="en" dir="ltr">
-         Next: Study Design (English)
+         href="/ar/applied-statistics/study-design/">
+         التالي: تصميم الدراسة ←
       </a>
 
     </div>
@@ -594,8 +594,8 @@ translation_pair: decision-framework
       </a>
 
       <a class="btn"
-         href="/applied-statistics/study-design/" hreflang="en" lang="en" dir="ltr">
-         Next: Study Design (English)
+         href="/ar/applied-statistics/study-design/">
+         التالي: تصميم الدراسة ←
       </a>
 
     </div>

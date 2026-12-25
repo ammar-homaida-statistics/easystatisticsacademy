@@ -38,7 +38,7 @@ translation_pair: median
 
 <h2>2. لماذا يهمّ الترتيب؟</h2>
 <p>بخلاف المتوسط الحسابي، يعتمد الوسيط على مواقع المشاهدات. لذلك يجب أولًا ترتيب البيانات تصاعديًا أو تنازليًا؛ ومن دون الترتيب لا يمكن تحديد الوسيط تحديدًا صحيحًا.</p>
-<img src="{{ 'descriptive/images/finding-median-ordering.png' | relative_url }}" alt="إيجاد الوسيط بترتيب المشاهدات" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/finding-median-ordering.png' | relative_url }}" width="900" height="350" alt="إيجاد الوسيط بترتيب المشاهدات" style="margin-top:15px;max-width:100%;height:auto">
 <p>ترتيب المشاهدات يجعل تحديد القيمة الوسطى سهلًا.</p>
 
 <h2>3. إيجاد الوسيط: عدد فردي من المشاهدات</h2>
@@ -51,7 +51,7 @@ translation_pair: median
 <p>تقع المشاهدة الرابعة في المنتصف تمامًا، فالوسيط = 11.</p>
 
 <h2>5. إيجاد الوسيط: عدد زوجي من المشاهدات</h2>
-<img src="{{ 'descriptive/images/odd-vs-even-median.png' | relative_url }}" alt="الوسيط في العيّنات ذات الحجم الفردي والزوجي" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/odd-vs-even-median.png' | relative_url }}" width="1000" height="400" alt="الوسيط في العيّنات ذات الحجم الفردي والزوجي" style="margin-top:15px;max-width:100%;height:auto">
 <p>تأمّل:</p>
 <div class="example-box"><p dir="ltr">2, 4, 6, 8, 10, 12</p></div>
 <p>لا توجد هنا مشاهدة وسطى واحدة، لذلك نأخذ متوسط القيمتين الوسطيين، وهما 6 و8:</p>
@@ -88,7 +88,7 @@ translation_pair: median
 <p>يبقى الوسيط 12. فمع أن مشاهدة واحدة تغيّرت تغيّرًا كبيرًا، لم يتغيّر الوسيط.</p>
 
 <h2>9. مقارنة المتوسط والوسيط</h2>
-<img src="{{ 'descriptive/images/mean-vs-median-outlier.png' | relative_url }}" alt="المتوسط والوسيط بعد إدخال قيمة متطرفة" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/mean-vs-median-outlier.png' | relative_url }}" width="900" height="450" alt="المتوسط والوسيط بعد إدخال قيمة متطرفة" style="margin-top:15px;max-width:100%;height:auto">
 <p>تسحب القيمة المتطرفة المتوسط إلى الأعلى، بينما يبقى الوسيط كما هو.</p>
 <p>تذكّر أن متوسط البيانات <span dir="ltr">10, 11, 12, 13, 100</span> كان 29.2، بينما بقي الوسيط 12. ويوضّح هذا سبب تفضيل الوسيط غالبًا في البيانات الملتوية.</p>
 
@@ -129,7 +129,7 @@ translation_pair: median
 <p>ما زال للمتوسط الحسابي مزاياه؛ فهو يستخدم كل المشاهدات، وتعتمد عليه طرق إحصائية متقدمة كثيرة. وعندما تكون التوزيعات متناظرة تقريبًا، يعمل المتوسط في الغالب جيدًا جدًا.</p>
 
 <h2>15. المتوسط والوسيط معًا</h2>
-<img src="{{ 'descriptive/images/mean-median-distributions.png' | relative_url }}" alt="المتوسط والوسيط في توزيعات متناظرة وملتوية" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/mean-median-distributions.png' | relative_url }}" width="1000" height="500" alt="المتوسط والوسيط في توزيعات متناظرة وملتوية" style="margin-top:15px;max-width:100%;height:auto">
 <p>كثيرًا ما يفحص الإحصائيون المقياسين معًا؛ فالمقارنة بينهما قد تكشف معلومات عن شكل التوزيع:</p>
 <ul class="bullets">
 <li>تساوي المتوسط والوسيط تقريبًا يوحي غالبًا بالتناظر؛</li>

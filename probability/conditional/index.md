@@ -493,6 +493,59 @@ translation_pair: conditional-hub
 
 </section>
 
+<section class="section" id="self-check" aria-labelledby="esa-cond-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-cond-check" data-self-check>
+    <h2 id="esa-cond-check-heading">Check Your Understanding: Conditional Probability</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="b" data-lesson="/probability/conditional/what-is-conditional-probability/" data-title="What Is Conditional Probability?">
+      <legend>1. A card is drawn from a standard deck of 52. You learn that it is one of the 12 face cards. What is the probability that it is a king?</legend>
+      <label><input type="radio" name="esa-cond-check-1" value="a" data-why="This is the probability before you learn anything about the card."> <span>4/52</span></label>
+      <label><input type="radio" name="esa-cond-check-1" value="b" data-why="Only the 12 face cards are still possible, and 4 of them are kings."> <span>4/12</span></label>
+      <label><input type="radio" name="esa-cond-check-1" value="c" data-why="This is the probability of the information itself, a face card."> <span>12/52</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/probability/conditional/multiplication-rule/" data-title="Multiplication Rule">
+      <legend>2. A bag holds 3 red and 2 blue balls. Two balls are drawn without replacement. What is the probability that both are red?</legend>
+      <label><input type="radio" name="esa-cond-check-2" value="a" data-why="This is 3/5 × 3/5. It would be right only if the first ball were put back."> <span>0.36</span></label>
+      <label><input type="radio" name="esa-cond-check-2" value="b" data-why="This is the probability for the first ball alone."> <span>0.60</span></label>
+      <label><input type="radio" name="esa-cond-check-2" value="c" data-why="After a red ball, 2 of the remaining 4 are red: 3/5 × 2/4 = 0.30."> <span>0.30</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/probability/conditional/law-of-total-probability/" data-title="Law of Total Probability">
+      <legend>3. Machine A makes 60% of all items, and 2% of its items are defective. Machine B makes 40%, and 5% of its items are defective. What share of all items is defective?</legend>
+      <label><input type="radio" name="esa-cond-check-3" value="a" data-why="Each rate is weighted by the share of its machine: 0.60 × 0.02 + 0.40 × 0.05 = 0.032."> <span>3.2%</span></label>
+      <label><input type="radio" name="esa-cond-check-3" value="b" data-why="This is the simple average of the two rates. It ignores that A makes more items."> <span>3.5%</span></label>
+      <label><input type="radio" name="esa-cond-check-3" value="c" data-why="Conditional probabilities from different groups cannot be added without weights."> <span>7%</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/probability/conditional/bayes-theorem/" data-title="Bayes&#x27; Theorem">
+      <legend>4. The same factory: an item is found to be defective. What is the probability that machine B made it?</legend>
+      <label><input type="radio" name="esa-cond-check-4" value="a" data-why="This is the share of machine B before you know that the item is defective."> <span>40%</span></label>
+      <label><input type="radio" name="esa-cond-check-4" value="b" data-why="Of the 3.2% defective items, 2% come from machine B: 0.020/0.032 = 0.625."> <span>62.5%</span></label>
+      <label><input type="radio" name="esa-cond-check-4" value="c" data-why="This is the probability of a defect given machine B. The question asks for the reverse."> <span>5%</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/probability/conditional/tree-diagrams/" data-title="Tree Diagrams">
+      <legend>5. In a tree diagram, two different paths lead to the same event. Their probabilities are 0.12 and 0.08. What is the probability of the event?</legend>
+      <label><input type="radio" name="esa-cond-check-5" value="a" data-why="You multiply along one path. Different paths are alternatives, so they are added."> <span>0.0096</span></label>
+      <label><input type="radio" name="esa-cond-check-5" value="b" data-why="The paths are not averaged. Each adds its full probability."> <span>0.10</span></label>
+      <label><input type="radio" name="esa-cond-check-5" value="c" data-why="The two paths cannot happen together, so their probabilities are added."> <span>0.20</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/probability/conditional/base-rate-neglect-and-fallacies/" data-title="Base-Rate Neglect and Fallacies">
+      <legend>6. A disease affects 1% of the people tested. The test is positive for 90% of the sick and for 9% of the healthy. How likely is the disease after a positive result?</legend>
+      <label><input type="radio" name="esa-cond-check-6" value="a" data-why="Of 10,000 people, 90 sick and 891 healthy people test positive: 90/981 = 9.2%."> <span>About 9%</span></label>
+      <label><input type="radio" name="esa-cond-check-6" value="b" data-why="This is the probability of a positive result given the disease, not the reverse."> <span>About 90%</span></label>
+      <label><input type="radio" name="esa-cond-check-6" value="c" data-why="This is the share of healthy people with a negative result."> <span>About 91%</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: second option; 2: third option; 3: first option; 4: second option; 5: third option; 6: first option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- NAVIGATION -->
 
 <section class="section section-slim">

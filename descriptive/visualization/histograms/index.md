@@ -217,7 +217,7 @@ translation_pair: vis-histograms
 
     <h2>Histogram Example</h2>
 
-    <img src="{{ 'descriptive/images/exam-scores-histogram.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/exam-scores-histogram.png' | relative_url }}" width="900" height="500"
      alt="Histogram of exam scores"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -273,7 +273,7 @@ translation_pair: vis-histograms
 
     </div>
 
-    <img src="{{ 'descriptive/images/histogram-vs-bar-chart.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/histogram-vs-bar-chart.png' | relative_url }}" width="1000" height="500"
      alt="Histogram compared with bar chart"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -409,7 +409,7 @@ Although both use bars, histograms display numerical distributions while bar cha
 
     <h2>Too Many Bins</h2>
 
-    <img src="{{ 'descriptive/images/bin-width-comparison.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/bin-width-comparison.png' | relative_url }}" width="1000" height="500"
      alt="Too few bins versus too many bins"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -502,7 +502,7 @@ Although both use bars, histograms display numerical distributions while bar cha
 
     <h2>Skewed Distributions</h2>
 
-    <img src="{{ 'descriptive/images/symmetric-vs-skewed-histograms.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/symmetric-vs-skewed-histograms.png' | relative_url }}" width="1000" height="500"
      alt="Symmetric and skewed histograms"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -528,7 +528,7 @@ Although both use bars, histograms display numerical distributions while bar cha
 
     <h2>Multiple Peaks</h2>
 
-    <img src="{{ 'descriptive/images/bimodal-histogram.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/bimodal-histogram.png' | relative_url }}" width="900" height="500"
      alt="Histogram with multiple peaks"
      style="margin-top:15px; max-width:100%; height:auto;">
 

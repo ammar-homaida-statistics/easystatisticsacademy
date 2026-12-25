@@ -49,7 +49,7 @@ translation_pair: sampling-variability
 <div class="section-block">
   <h2>التصور البياني</h2>
   <p>يمكن تصور المجتمع بوصفه توزيعًا كاملًا للقيم. تسجّل كل عينة جزءًا من هذا التوزيع، فتختلف ملخصاتها باختلاف الوحدات المختارة.</p>
-  <img src="{{ '/foundations/images/sampling-variability.png' | relative_url }}" alt="رسم توضيحي لاختلاف العينات المسحوبة من المجتمع نفسه" style="margin-top:15px;">
+  <img src="{{ '/foundations/images/sampling-variability.png' | relative_url }}" width="800" height="600" alt="رسم توضيحي لاختلاف العينات المسحوبة من المجتمع نفسه" style="margin-top:15px;">
 </div>
 <div class="section-block">
   <h2>أثر حجم العينة</h2>

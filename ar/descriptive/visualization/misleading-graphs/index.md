@@ -44,7 +44,7 @@ translation_pair: vis-misleading-graphs
 </ul>
 <p>الفرق صغير نسبيًا.</p>
 <p>لكن إذا بدأ مخطط الأعمدة من 90 بدل 0، فقد يبدو الفرق المرئي هائلًا.</p>
-<img src="{{ 'descriptive/images/truncated-axis-comparison.png' | relative_url }}"
+<img src="{{ 'descriptive/images/truncated-axis-comparison.png' | relative_url }}" width="1000" height="500"
 alt="أثر قطع محور الرسم"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>قد تبدو البيانات نفسها مختلفة جدًا بحسب نقطة بداية المحور.</p>
@@ -90,7 +90,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>قد تضخّم المحاور المقطوعة الفروق الصغيرة كثيرًا.</p>
 </div>
 <h2>أسلوب مضلل رقم 2: مقاييس غير متساوية</h2>
-<img src="{{ 'descriptive/images/unequal-scale-example.png' | relative_url }}"
+<img src="{{ 'descriptive/images/unequal-scale-example.png' | relative_url }}" width="1000" height="500"
 alt="مثال على مقاييس غير متساوية"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>ينبغي أن تستعمل محاور الرسم فترات منتظمة.</p>
@@ -102,7 +102,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 <p>قد تشوّه المقاييس غير المتساوية الاتجاهات الظاهرة.</p>
 <h2>أسلوب مضلل رقم 3: محاور زمنية مشوّهة</h2>
-<img src="{{ 'descriptive/images/distorted-time-axis.png' | relative_url }}"
+<img src="{{ 'descriptive/images/distorted-time-axis.png' | relative_url }}" width="1000" height="500"
 alt="مثال على محور زمني مشوّه"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>تتطلب رسوم السلاسل الزمنية تباعدًا دقيقًا.</p>
@@ -115,7 +115,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 <p>إذا عُرضت هذه الأشهر بتباعد متساوٍ، فقد يفترض القراء خطأً أن الفترات الزمنية متساوية.</p>
 <h2>أسلوب مضلل رقم 4: التأثيرات الثلاثية الأبعاد</h2>
-<img src="{{ 'descriptive/images/3d-vs-2d-chart.png' | relative_url }}"
+<img src="{{ 'descriptive/images/3d-vs-2d-chart.png' | relative_url }}" width="1000" height="500"
 alt="رسم ثلاثي الأبعاد مقابل رسم ثنائي الأبعاد"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>كثيرًا ما تبدو الرسوم الثلاثية الأبعاد مبهرة، لكنها قد تشوّه الإدراك.</p>
@@ -127,7 +127,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 <p>في التواصل الإحصائي تكون الرسوم البسيطة الثنائية الأبعاد أفضل عادةً.</p>
 <h2>أسلوب مضلل رقم 5: الرسوم الزخرفية</h2>
-<img src="{{ 'descriptive/images/pictograph-example.png' | relative_url }}"
+<img src="{{ 'descriptive/images/pictograph-example.png' | relative_url }}" width="1000" height="500"
 alt="مثال على رسم تصويري زخرفي"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>تُستبدل الأعمدة أحيانًا بصور أو أيقونات.</p>
@@ -146,7 +146,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </div>
 <p>أكثر فعالية في إيصال المعلومة.</p>
 <h2>أسلوب مضلل رقم 7: غياب السياق</h2>
-<img src="{{ 'descriptive/images/missing-context-graph.png' | relative_url }}"
+<img src="{{ 'descriptive/images/missing-context-graph.png' | relative_url }}" width="1000" height="500"
 alt="رسم دون تسميات أو سياق"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>تحتاج الرسوم إلى سياق.</p>
@@ -158,7 +158,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <li>ما المجتمع الممثَّل</li>
 </ul>
 <h2>أسلوب مضلل رقم 8: انتقاء البيانات</h2>
-<img src="{{ 'descriptive/images/cherry-picking-example.png' | relative_url }}"
+<img src="{{ 'descriptive/images/cherry-picking-example.png' | relative_url }}" width="1000" height="500"
 alt="مثال على انتقاء البيانات"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>لا تُعرض أحيانًا إلا مشاهدات مختارة.</p>
@@ -171,7 +171,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 <p>تُعرف هذه الممارسة باسم <strong>الانتقاء المتحيز</strong> (cherry-picking).</p>
 <h2>أسلوب مضلل رقم 9: نوع رسم خاطئ</h2>
-<img src="{{ 'descriptive/images/wrong-graph-type-example.png' | relative_url }}"
+<img src="{{ 'descriptive/images/wrong-graph-type-example.png' | relative_url }}" width="1000" height="500"
 alt="نوع رسم خاطئ مقابل نوع مناسب"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>حتى الرسم المبني بإتقان قد يضلل إذا كان نوعه خاطئًا.</p>
@@ -184,7 +184,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 <p>مطابقة نوع الرسم لنوع البيانات أمر أساسي.</p>
 <h2>أسلوب مضلل رقم 10: تجاهل حجم العيّنة</h2>
-<img src="{{ 'descriptive/images/sample-size-matters.png' | relative_url }}"
+<img src="{{ 'descriptive/images/sample-size-matters.png' | relative_url }}" width="900" height="400"
 alt="نسب مئوية متطابقة بأحجام عيّنات مختلفة"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>قد تخدع النسب المئوية وحدها.</p>

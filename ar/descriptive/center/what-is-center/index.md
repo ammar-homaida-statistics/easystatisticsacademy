@@ -21,7 +21,7 @@ translation_pair: what-is-center
 <h2>1. لماذا نحتاج إلى مقاييس المركز؟</h2>
 <p>تأمّل درجات الاختبار الآتية:</p>
 <div class="example-box"><p dir="ltr">68, 72, 74, 77, 80, 82, 85, 88, 91</p></div>
-<img src="{{ 'descriptive/images/center-typical-value.png' | relative_url }}" alt="المركز يمثّل القيمة النموذجية في مجموعة البيانات" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/center-typical-value.png' | relative_url }}" width="900" height="500" alt="المركز يمثّل القيمة النموذجية في مجموعة البيانات" style="margin-top:15px;max-width:100%;height:auto">
 <p>تحاول مقاييس المركز تلخيص الموضع الذي تتجمّع حوله المشاهدات.</p>
 <p>تحتوي هذه البيانات على معلومات مفيدة، لكن فهمها يتطلب جهدًا. ومن الطبيعي أن نسأل:</p>
 <ul class="bullets">
@@ -56,12 +56,12 @@ translation_pair: what-is-center
 <div class="card"><h3>المجموعة A</h3><p dir="ltr">48, 49, 50, 51, 52</p></div>
 <div class="card"><h3>المجموعة B</h3><p dir="ltr">10, 20, 50, 80, 90</p></div>
 </div>
-<img src="{{ 'descriptive/images/same-center-different-spread.png' | relative_url }}" alt="مجموعتا بيانات بمركز متقارب وتشتت مختلف" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/same-center-different-spread.png' | relative_url }}" width="1000" height="500" alt="مجموعتا بيانات بمركز متقارب وتشتت مختلف" style="margin-top:15px;max-width:100%;height:auto">
 <p>قد تتقارب مراكز مجموعات البيانات بينما يختلف تشتتها اختلافًا كبيرًا.</p>
 <p>فلكلتا المجموعتين مركز قريب من 50، لكن تشتتهما مختلف جدًا. ولهذا يجب تفسير مقاييس المركز مع مقاييس التشتت.</p>
 
 <h2>6. المقاييس الرئيسة الثلاثة للمركز</h2>
-<img src="{{ 'descriptive/images/three-measures-of-center.png' | relative_url }}" alt="المتوسط الحسابي والوسيط والمنوال بوصفها مقاييس للمركز" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/three-measures-of-center.png' | relative_url }}" width="1000" height="400" alt="المتوسط الحسابي والوسيط والمنوال بوصفها مقاييس للمركز" style="margin-top:15px;max-width:100%;height:auto">
 <p>يستخدم الإحصاء عادةً ثلاثة مقاييس للمركز:</p>
 <div class="table-wrap"><table>
 <thead><tr><th>المقياس</th><th>الوصف</th></tr></thead>
@@ -87,7 +87,7 @@ translation_pair: what-is-center
 <p>ويسهل تحديد المركز لأن التوزيع متوازن، ولهذا تبدأ كثير من أمثلة الكتب المدرسية بهذه الحالة المثالية.</p>
 
 <h2>9. المركز في التوزيعات الملتوية</h2>
-<img src="{{ 'descriptive/images/symmetric-vs-skewed-center.png' | relative_url }}" alt="المركز في توزيع متناظر وتوزيع ملتوٍ" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/symmetric-vs-skewed-center.png' | relative_url }}" width="1000" height="500" alt="المركز في توزيع متناظر وتوزيع ملتوٍ" style="margin-top:15px;max-width:100%;height:auto">
 <p>كثيرًا ما تكون بيانات الواقع ملتوية، ومن الأمثلة:</p>
 <ul class="bullets">
 <li>الدخل؛</li>
@@ -102,7 +102,7 @@ translation_pair: what-is-center
 <p>وهذه العملية أساسية في الإحصاء الوصفي؛ فمن دون الملخصات يصعب تفسير مجموعات البيانات الكبيرة.</p>
 
 <h2>11. مقاييس المركز في الحياة اليومية</h2>
-<img src="{{ 'descriptive/images/everyday-measures-of-center.png' | relative_url }}" alt="أمثلة على مقاييس المركز في الحياة اليومية" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/everyday-measures-of-center.png' | relative_url }}" width="1000" height="500" alt="أمثلة على مقاييس المركز في الحياة اليومية" style="margin-top:15px;max-width:100%;height:auto">
 <p>تظهر مقاييس المركز في الحياة اليومية كثيرًا، ومن الأمثلة:</p>
 <ul class="bullets">
 <li>متوسط الراتب؛</li>

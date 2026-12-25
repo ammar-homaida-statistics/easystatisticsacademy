@@ -32,7 +32,7 @@ translation_pair: vis-choosing-the-right-graph
 <li>هل أقارن أم أصف أم أستكشف العلاقات؟</li>
 </ul>
 <p>تحدد هذه الأسئلة عادةً أفضل رسم.</p>
-<img src="{{ 'descriptive/images/graph-selection-flowchart.png' | relative_url }}"
+<img src="{{ 'descriptive/images/graph-selection-flowchart.png' | relative_url }}" width="1200" height="600"
 alt="مخطط انسيابي لاختيار الرسم المناسب"
 style="margin-top:15px; max-width:100%; height:auto;">
 <h2>الخطوة 1: حدّد نوع المتغير</h2>
@@ -179,7 +179,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 </div>
 </div>
-<img src="{{ 'descriptive/images/graph-types-overview.png' | relative_url }}"
+<img src="{{ 'descriptive/images/graph-types-overview.png' | relative_url }}" width="1200" height="500"
 alt="نظرة عامة على الرسوم الإحصائية الشائعة"
 style="margin-top:15px; max-width:100%; height:auto;">
 <h2>يمكن عرض البيانات نفسها برسوم مختلفة</h2>
@@ -190,13 +190,13 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <li>منحنى الكثافة ← شكل أملس</li>
 <li>المخطط الصندوقي ← ملخص موجز</li>
 </ul>
-<img src="{{ 'descriptive/images/same-data-different-graphs.png' | relative_url }}"
+<img src="{{ 'descriptive/images/same-data-different-graphs.png' | relative_url }}" width="1200" height="400"
 alt="البيانات نفسها معروضة برسوم مختلفة"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>تبرز الرسوم المختلفة خصائص مختلفة لمجموعة البيانات نفسها.</p>
 <p>يعتمد الاختيار الأفضل على ما تريد إيصاله.</p>
 <h2>فكّر في الجمهور</h2>
-<img src="{{ 'descriptive/images/audience-and-graphs.png' | relative_url }}"
+<img src="{{ 'descriptive/images/audience-and-graphs.png' | relative_url }}" width="1000" height="500"
 alt="قد تفضّل الجماهير المختلفة رسومًا مختلفة"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>تحتاج الجماهير المختلفة إلى رسوم مختلفة.</p>
@@ -217,7 +217,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 </div>
 <h2>أخطاء شائعة في اختيار الرسم</h2>
-<img src="{{ 'descriptive/images/common-graph-selection-mistakes.png' | relative_url }}"
+<img src="{{ 'descriptive/images/common-graph-selection-mistakes.png' | relative_url }}" width="1000" height="500"
 alt="أمثلة على أخطاء شائعة في اختيار الرسم"
 style="margin-top:15px; max-width:100%; height:auto;">
 <ul class="bullets">

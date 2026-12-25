@@ -28,7 +28,7 @@ translation_pair: vis-boxplots
 <strong>ملاحظة مهمة:</strong>
 <p>تلخّص المخططات الصندوقية التوزيعات ببضعة أعداد فقط، فهي أوجز بكثير من المدرّجات التكرارية.</p>
 </div>
-<img src="{{ 'descriptive/images/boxplot-anatomy.png' | relative_url }}"
+<img src="{{ 'descriptive/images/boxplot-anatomy.png' | relative_url }}" width="900" height="350"
 alt="أجزاء المخطط الصندوقي"
 style="margin-top:15px; max-width:100%; height:auto;">
 <h2>ملخص الأعداد الخمسة</h2>
@@ -66,7 +66,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </tbody>
 </table>
 </div>
-<img src="{{ 'descriptive/images/five-number-summary-boxplot.png' | relative_url }}"
+<img src="{{ 'descriptive/images/five-number-summary-boxplot.png' | relative_url }}" width="900" height="350"
 alt="ملخص الأعداد الخمسة في مخطط صندوقي"
 style="margin-top:15px; max-width:100%; height:auto;">
 <h2>فهم الربيعات</h2>
@@ -187,7 +187,7 @@ viewBox="0 0 500 180" style="display:block;width:100%;max-width:590px;height:aut
 <p>يقيس المدى الربيعي المسافة بين الربيعين الأول والثالث، فيعبّر عن تشتت نحو 50% من المشاهدات، وهي الوسطى.</p>
 <p>وهو مقاوم للقيم المتطرفة وواسع الاستعمال في الإحصاء.</p>
 <h2>كشف القيم الشاذة</h2>
-<img src="{{ 'descriptive/images/boxplot-outlier-example.png' | relative_url }}"
+<img src="{{ 'descriptive/images/boxplot-outlier-example.png' | relative_url }}" width="900" height="350"
 alt="مخطط صندوقي يُظهر قيمة شاذة"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>تشتهر المخططات الصندوقية بتحديد القيم الشاذة.</p>
@@ -212,7 +212,7 @@ Q_3 + 1.5 \times \text{IQR}
 </ul>
 <p>تُعرض كل هذه المعلومات في شكل موجز.</p>
 <h2>التعرف على الالتواء</h2>
-<img src="{{ 'descriptive/images/symmetric-vs-skewed-boxplots.png' | relative_url }}"
+<img src="{{ 'descriptive/images/symmetric-vs-skewed-boxplots.png' | relative_url }}" width="1000" height="500"
 alt="مخططات صندوقية متماثلة وملتوية"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>قد يوحي المخطط الصندوقي بالالتواء عندما:</p>
@@ -223,7 +223,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 <p>تساعد هذه السمات على تحديد التوزيعات غير المتماثلة.</p>
 <h2>مقارنة المجموعات</h2>
-<img src="{{ 'descriptive/images/group-comparison-boxplots.png' | relative_url }}"
+<img src="{{ 'descriptive/images/group-comparison-boxplots.png' | relative_url }}" width="900" height="500"
 alt="مقارنة المجموعات بالمخططات الصندوقية"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>من أكبر مزايا المخططات الصندوقية مقارنة عدة توزيعات في الوقت نفسه.</p>
@@ -267,7 +267,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </div>
 <p>يكمّل الرسمان بعضهما بعضًا.</p>
 <h2>المدرّج التكراري والمخطط الصندوقي معًا</h2>
-<img src="{{ 'descriptive/images/histogram-vs-boxplot.png' | relative_url }}"
+<img src="{{ 'descriptive/images/histogram-vs-boxplot.png' | relative_url }}" width="1000" height="500"
 alt="مقارنة بين مدرّج تكراري ومخطط صندوقي"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>كثيرًا ما يفحص المحلّلون مدرّجًا تكراريًا ومخططًا صندوقيًا لمجموعة البيانات نفسها.</p>
@@ -303,7 +303,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <li>يحدد SPSS القيم الشاذة المحتملة تلقائيًا</li>
 </ul>
 <div style="flex:1; min-width:min(300px, 100%);">
-<img src="{{ '/descriptive/images/spss_boxplot_output.png' | relative_url }}"
+<img src="{{ '/descriptive/images/spss_boxplot_output.png' | relative_url }}" width="1211" height="822"
 alt="مخرجات SPSS: مخطط صندوقي"
 style="width:100%; height:auto;">
 <p style="text-align:center;">مخطط صندوقي يُظهر التشتت وقيمة شاذة محتملة</p>

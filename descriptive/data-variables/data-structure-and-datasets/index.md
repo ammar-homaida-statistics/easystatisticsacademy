@@ -94,7 +94,7 @@ translation_pair: dv-data-structure-and-datasets
       Example:
     </p>
 
-    <img src="{{ 'descriptive/images/dataset-structure.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/dataset-structure.png' | relative_url }}" width="900" height="500" 
      alt="Structure of a dataset" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -348,7 +348,7 @@ and columns for variables.
       <li>Mixed measurement units</li>
     </ul>
 
-    <img src="{{ 'descriptive/images/clean-vs-messy-data.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/clean-vs-messy-data.png' | relative_url }}" width="1000" height="500" 
      alt="Clean versus messy dataset structure" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -451,7 +451,7 @@ data = pd.DataFrame({
 })
 </code></pre>
 
-<img src="{{ 'descriptive/images/Python_output_Create_dataset.png' | relative_url }}"
+<img src="{{ 'descriptive/images/Python_output_Create_dataset.png' | relative_url }}" width="958" height="577"
      alt="Python output showing the DataFrame" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -467,7 +467,7 @@ This example creates a dataset using a data frame.
 )
 </code></pre>
 
-<img src="{{ 'descriptive/images/R_output_Create_dataset.png' | relative_url }}"
+<img src="{{ 'descriptive/images/R_output_Create_dataset.png' | relative_url }}" width="200" height="127"
      alt="R output showing the data frame" 
      style="margin-top:15px; max-width:100%; height:auto;">
 

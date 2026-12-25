@@ -102,6 +102,59 @@ translation_pair: conditional-hub
 <div class="mini"><div class="mini-title">خطأ شائع</div><div class="mini-body">إهمال المعدل الأساسي عند تفسير الدليل.</div></div>
 </div></div></section>
 
+<section class="section" id="self-check" aria-labelledby="esa-cond-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-cond-check" data-self-check>
+    <h2 id="esa-cond-check-heading">اختبر فهمك: الاحتمال الشرطي</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح، وعلى رابط الدرس لمراجعته. لا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="b" data-lesson="/ar/probability/conditional/what-is-conditional-probability/" data-title="ما الاحتمال الشرطي؟">
+      <legend>1. تُسحب ورقة من مجموعة أوراق لعب عادية تضم 52 ورقة، ثم تعلم أنها إحدى الأوراق المصوَّرة وعددها 12. ما احتمال أن تكون ملكًا؟</legend>
+      <label><input type="radio" name="esa-cond-check-1" value="a" data-why="هذا هو الاحتمال قبل أن تعلم أي شيء عن الورقة."> <span>⁦4/52⁩</span></label>
+      <label><input type="radio" name="esa-cond-check-1" value="b" data-why="لم يبق ممكنًا إلا الأوراق المصوَّرة وعددها 12، ومنها 4 ملوك."> <span>⁦4/12⁩</span></label>
+      <label><input type="radio" name="esa-cond-check-1" value="c" data-why="هذا احتمال المعلومة نفسها، أي أن تكون الورقة مصوَّرة."> <span>⁦12/52⁩</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/probability/conditional/multiplication-rule/" data-title="قاعدة الضرب في الاحتمالات">
+      <legend>2. يحتوي كيس على 3 كرات حمراء و2 زرقاوين. تُسحب كرتان من دون إرجاع. ما احتمال أن تكون كلتاهما حمراء؟</legend>
+      <label><input type="radio" name="esa-cond-check-2" value="a" data-why="هذا هو ⁦3/5 × 3/5⁩، ولا يصح إلا إذا أُعيدت الكرة الأولى."> <span>0.36</span></label>
+      <label><input type="radio" name="esa-cond-check-2" value="b" data-why="هذا احتمال الكرة الأولى وحدها."> <span>0.60</span></label>
+      <label><input type="radio" name="esa-cond-check-2" value="c" data-why="بعد سحب كرة حمراء تبقى 4 كرات منها 2 حمراوان: ⁦3/5 × 2/4 = 0.30⁩."> <span>0.30</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/probability/conditional/law-of-total-probability/" data-title="قانون الاحتمال الكلي">
+      <legend>3. تنتج الآلة A نسبة 60% من جميع القطع، ومنها 2% معيبة. وتنتج الآلة B نسبة 40%، ومنها 5% معيبة. ما نسبة القطع المعيبة بين جميع القطع؟</legend>
+      <label><input type="radio" name="esa-cond-check-3" value="a" data-why="يُوزن كل معدل بحصة آلته: ⁦0.60 × 0.02 + 0.40 × 0.05 = 0.032⁩."> <span>3.2%</span></label>
+      <label><input type="radio" name="esa-cond-check-3" value="b" data-why="هذا هو المتوسط البسيط للمعدلين، وهو يتجاهل أن الآلة A تنتج قطعًا أكثر."> <span>3.5%</span></label>
+      <label><input type="radio" name="esa-cond-check-3" value="c" data-why="لا يجوز جمع احتمالات شرطية من مجموعات مختلفة من غير أوزان."> <span>7%</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/probability/conditional/bayes-theorem/" data-title="نظرية بايز">
+      <legend>4. في المصنع نفسه وُجدت قطعة معيبة. ما احتمال أن تكون الآلة B هي التي أنتجتها؟</legend>
+      <label><input type="radio" name="esa-cond-check-4" value="a" data-why="هذه حصة الآلة B قبل أن تعلم أن القطعة معيبة."> <span>40%</span></label>
+      <label><input type="radio" name="esa-cond-check-4" value="b" data-why="من القطع المعيبة ونسبتها 3.2% يأتي 2% من الآلة B: ⁦0.020/0.032 = 0.625⁩."> <span>62.5%</span></label>
+      <label><input type="radio" name="esa-cond-check-4" value="c" data-why="هذا احتمال العيب بشرط الآلة B، والسؤال يطلب الاتجاه المعاكس."> <span>5%</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/probability/conditional/tree-diagrams/" data-title="مخططات الشجرة الاحتمالية">
+      <legend>5. في مخطط شجرة يؤدي مساران مختلفان إلى الحدث نفسه، واحتمالاهما 0.12 و0.08. ما احتمال الحدث؟</legend>
+      <label><input type="radio" name="esa-cond-check-5" value="a" data-why="نضرب على طول المسار الواحد. أما المسارات المختلفة فهي بدائل، ولذلك تُجمع."> <span>0.0096</span></label>
+      <label><input type="radio" name="esa-cond-check-5" value="b" data-why="لا يُحسب متوسط المسارات، فكل مسار يضيف احتماله كاملًا."> <span>0.10</span></label>
+      <label><input type="radio" name="esa-cond-check-5" value="c" data-why="لا يمكن أن يحدث المساران معًا، ولذلك يُجمع احتمالاهما."> <span>0.20</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/probability/conditional/base-rate-neglect-and-fallacies/" data-title="إهمال المعدل الأساسي والمغالطات الاحتمالية">
+      <legend>6. يصيب مرض 1% ممن يخضعون للاختبار. وتكون نتيجة الاختبار موجبة لدى 90% من المرضى و9% من الأصحاء. ما احتمال المرض بعد نتيجة موجبة؟</legend>
+      <label><input type="radio" name="esa-cond-check-6" value="a" data-why="من بين 10,000 شخص تظهر نتيجة موجبة لدى 90 مريضًا و891 سليمًا: ⁦90/981 = 9.2%⁩."> <span>نحو 9%</span></label>
+      <label><input type="radio" name="esa-cond-check-6" value="b" data-why="هذا احتمال النتيجة الموجبة بشرط المرض، وليس العكس."> <span>نحو 90%</span></label>
+      <label><input type="radio" name="esa-cond-check-6" value="c" data-why="هذه نسبة الأصحاء الذين نتيجتهم سالبة."> <span>نحو 91%</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">ابدأ من جديد</button>
+    <noscript><p class="esa-noscript" role="note">تتطلب التغذية الراجعة تفعيل JavaScript. الإجابات الصحيحة: 1: الخيار الثاني؛ 2: الخيار الثالث؛ 3: الخيار الأول؛ 4: الخيار الثاني؛ 5: الخيار الثالث؛ 6: الخيار الأول.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <section class="section section-slim"><div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/probability/basics/">→ الوحدة السابقة: أساسيات الاحتمالات</a>
 <a class="btn" href="/ar/probability/random-variables/">الوحدة التالية: المتغيرات العشوائية ←</a>

@@ -126,7 +126,7 @@ variables are classified using measurement types such as:
   <li>Scale</li>
 </ul>
 
-<img src="{{ '/descriptive/images/SPSS_Variable_measurement_types.png' | relative_url }}"
+<img src="{{ '/descriptive/images/SPSS_Variable_measurement_types.png' | relative_url }}" width="1286" height="145"
      alt="SPSS Variable View with the measure of each variable: nominal, ordinal or scale"
   style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -459,7 +459,7 @@ but they still function as categorical labels.
 
     </div>
 
-    <img src="{{ 'descriptive/images/categorical-vs-numerical-graphs.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/categorical-vs-numerical-graphs.png' | relative_url }}" width="900" height="450" 
      alt="Bar chart and histogram comparison" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -491,7 +491,7 @@ while numerical variables are often visualized using histograms.
       Suppose a university records:
     </p>
     
-    <img src="{{ 'descriptive/images/variable-types-table.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/variable-types-table.png' | relative_url }}" width="900" height="450" 
      alt="Dataset showing categorical and numerical variables" 
      style="margin-top:15px; max-width:100%; height:auto;">
 

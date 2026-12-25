@@ -238,7 +238,7 @@ translation_pair: weighted-mean
 
     <h2>Example: Course Grades</h2>
 
-    <img src="{{ 'descriptive/images/course-grade-weights.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/course-grade-weights.png' | relative_url }}" width="900" height="500"
      alt="Course components with different weights"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -347,7 +347,7 @@ The final examination contributes the largest share to the overall course grade.
       The difference occurs because the lowest score received the largest weight.
     </p>
 
-    <img src="{{ 'descriptive/images/arithmetic-vs-weighted-mean.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/arithmetic-vs-weighted-mean.png' | relative_url }}" width="900" height="450"
      alt="Comparison of arithmetic and weighted means"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -408,7 +408,7 @@ When observations have different importance, the weighted mean shifts toward the
 
     <h2>Equal Weights Produce the Arithmetic Mean</h2>
 
-    <img src="{{ 'descriptive/images/equal-weights-arithmetic-mean.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/equal-weights-arithmetic-mean.png' | relative_url }}" width="900" height="400"
      alt="Equal weights produce the arithmetic mean"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -502,7 +502,7 @@ When every observation has the same weight, the weighted mean equals the arithme
 
     <h2>Interpreting a Weighted Mean</h2>
 
-    <img src="{{ 'descriptive/images/large-weight-influence.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/large-weight-influence.png' | relative_url }}" width="900" height="450"
      alt="Influence of a large weight on the weighted mean"
      style="margin-top:15px; max-width:100%; height:auto;">
 

@@ -4,6 +4,8 @@ title: Bias and Confounding
 description: Learn how bias and confounding can distort statistical conclusions and why identifying these threats is essential for sound study design.
 permalink: /applied-statistics/study-design/bias-confounding/
 sidebar: false
+learning_resource: true
+translation_pair: bias-and-confounding
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,8 @@ sidebar: false
 
     <h1>Bias and Confounding</h1>
 {% include lab-noscript.html %}
+
+    <p><a href="/ar/applied-statistics/study-design/bias-confounding/" lang="ar" dir="rtl">اقرأ بالعربية: التحيز والإرباك</a></p>
 
     <p class="lead">
       Even large datasets and sophisticated statistical methods can produce misleading conclusions if a study contains systematic errors.

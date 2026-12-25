@@ -278,7 +278,7 @@ Unlike trimming, no observations are discarded; only their values are modified a
       This result is much closer to the center of the majority of observations.
     </p>
 
-    <img src="{{ 'descriptive/images/winsorization-example.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/winsorization-example.png' | relative_url }}" width="1000" height="450"
      alt="Dataset before and after winsorization"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -288,7 +288,7 @@ Winsorization keeps all observations but replaces extreme values with the neares
 
     <h2>Trimmed Mean vs Winsorized Mean</h2>
 
-    <img src="{{ 'descriptive/images/trimmed-vs-winsorized.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/trimmed-vs-winsorized.png' | relative_url }}" width="1200" height="350"
      alt="Comparison of trimmed and winsorized means"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -450,7 +450,7 @@ Trimmed means remove observations, whereas winsorized means replace them while k
 
     <h2>Winsorization in Financial Data</h2>
 
-    <img src="{{ 'descriptive/images/winsorized-finance.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/winsorized-finance.png' | relative_url }}" width="900" height="500"
      alt="Financial returns before and after winsorization"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -472,7 +472,7 @@ Winsorization reduces the influence of unusually large gains and losses while pr
 
     <h2>Mean, Trimmed Mean, and Winsorized Mean</h2>
 
-    <img src="{{ 'descriptive/images/mean-vs-winsorized.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/mean-vs-winsorized.png' | relative_url }}" width="900" height="500"
      alt="Mean and winsorized mean comparison"
      style="margin-top:15px; max-width:100%; height:auto;">
 

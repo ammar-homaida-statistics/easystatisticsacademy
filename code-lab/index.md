@@ -42,11 +42,12 @@ paths_styles: true
       <a class="card-foot" href="/code-lab/beginner/">Open Beginner →</a>
     </div>
 
-    <div class="card card-muted">
+    <div class="card">
       <span class="clab-level-badge">Level 2</span>
       <h3>Intermediate</h3>
       <p>Writing and testing functions, simulation and Monte Carlo, numerical linear algebra for regression, debugging code you did not write.</p>
-      <p class="muted-mini">Status: Planned</p>
+      <p class="muted-mini">Status: Available · 3 exercises</p>
+      <a class="card-foot" href="/code-lab/intermediate/">Open Intermediate →</a>
     </div>
 
     <div class="card card-muted">
@@ -95,7 +96,7 @@ paths_styles: true
   <div class="grid grid-3">
     <div class="card">
       <h3>What you need</h3>
-      <p>R (4.3 or later) and/or Python (3.11 or later) with NumPy and pandas. RStudio, Positron, VS Code or Jupyter all work.</p>
+      <p>R (4.3 or later) and/or Python (3.11 or later) with NumPy and pandas. Exercise 7.2 also uses SciPy. RStudio, Positron, VS Code or Jupyter all work.</p>
     </div>
     <div class="card card-muted">
       <h3>Want a step-by-step guide?</h3>

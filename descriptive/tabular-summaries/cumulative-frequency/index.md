@@ -178,7 +178,7 @@ translation_pair: ts-cumulative-frequency
 
     </div>
 
-    <img src="{{ 'descriptive/images/frequency-vs-cumulative-frequency.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/frequency-vs-cumulative-frequency.png' | relative_url }}" width="1000" height="500"
      alt="Frequency versus cumulative frequency"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -255,7 +255,7 @@ while cumulative frequencies show how counts accumulate across values.
   CFᵢ = CFᵢ₋₁ + fᵢ
 </div>
 
-<img src="{{ '/descriptive/images/cumulative-running-total.png' | relative_url }}"
+<img src="{{ '/descriptive/images/cumulative-running-total.png' | relative_url }}" width="900" height="300"
      alt="Running total calculation"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -453,7 +453,7 @@ Each cumulative frequency adds the next frequency to the running total.
       Cumulative summaries provide richer interpretation than raw frequencies alone.
     </p>
 
-    <img src="{{ '/descriptive/images/ogive-example.png' | relative_url }}"
+    <img src="{{ '/descriptive/images/ogive-example.png' | relative_url }}" width="800" height="500"
      alt="Ogive cumulative frequency curve"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -522,7 +522,7 @@ An ogive shows how observations accumulate across a distribution.
 <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;">
 
   <div style="flex:1; min-width:min(300px,100%);">
-    <img src="{{ 'descriptive/images/spss_frequencies_data.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/spss_frequencies_data.png' | relative_url }}" width="307" height="442"
          alt="SPSS data view"
          style="width:100%; height:auto;">
 
@@ -532,7 +532,7 @@ An ogive shows how observations accumulate across a distribution.
   </div>
 
   <div style="flex:1; min-width:min(300px,100%);">
-    <img src="{{ 'descriptive/images/spss_frequencies.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/spss_frequencies.png' | relative_url }}" width="678" height="488"
          alt="SPSS frequencies output"
          style="width:100%; height:auto;">
 

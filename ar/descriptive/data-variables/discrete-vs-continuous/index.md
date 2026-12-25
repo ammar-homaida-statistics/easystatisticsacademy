@@ -101,7 +101,7 @@ translation_pair: dv-discrete-vs-continuous
 <td>القيم «تقفز»</td><td>تتغير القيم باتصال على المقياس</td></tr>
 </tbody>
 </table>
-<img src="{{ 'descriptive/images/discrete-vs-continuous-visual.png' | relative_url }}" alt="البيانات المنفصلة مقابل البيانات المتصلة" style="margin-top:15px; max-width:100%; height:auto;">
+<img src="{{ 'descriptive/images/discrete-vs-continuous-visual.png' | relative_url }}" width="900" height="450" alt="البيانات المنفصلة مقابل البيانات المتصلة" style="margin-top:15px; max-width:100%; height:auto;">
 <p>تنتقل المتغيرات المنفصلة بين قيم متباعدة، وتتغير المتغيرات المتصلة على امتداد مقياس.</p>
 <p>المتغيرات المنفصلة والمتصلة كلتاهما متغيرات عددية.</p>
 <p>والفرق ليس في استعمال الأرقام، بل في كيفية نشوء القيم وتفسيرها.</p>
@@ -143,7 +143,7 @@ translation_pair: dv-discrete-vs-continuous
 </ul>
 </div>
 </div>
-<img src="{{ 'descriptive/images/discrete-vs-continuous-graphs.png' | relative_url }}" alt="رسوم بيانية للمتغيرات المنفصلة والمتصلة" style="margin-top:15px; max-width:100%; height:auto;">
+<img src="{{ 'descriptive/images/discrete-vs-continuous-graphs.png' | relative_url }}" width="900" height="450" alt="رسوم بيانية للمتغيرات المنفصلة والمتصلة" style="margin-top:15px; max-width:100%; height:auto;">
 <div class="concept-box"><strong>في التطبيق:</strong><p>في SPSS تُلخَّص المتغيرات المنفصلة غالبًا بالتكرارات، وتُستكشف المتغيرات المتصلة عادةً بالمدرّجات التكرارية والإحصاءات الوصفية.</p>
 </div>
 <p>تُلخَّص المتغيرات المنفصلة عادةً بالأعداد، وتُعرض المتغيرات المتصلة غالبًا بتوزيعاتها.</p>

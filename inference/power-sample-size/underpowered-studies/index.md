@@ -46,7 +46,7 @@ translation_pair: underpowered-studies
     <p><a href="/ar/inference/power-sample-size/underpowered-studies/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: الدراسات منخفضة القوة</a></p>
 
     <p class="lead">
-      A study can be perfectly designed, carefully executed, and analyzed correctly yet still fail to answer its research question.
+      A study can be carefully carried out and correctly analyzed, and its design can still leave the research question unanswered.
     </p>
 
     <p class="lead">
@@ -522,12 +522,16 @@ translation_pair: underpowered-studies
     <div class="example-box">
 
       <p>
-        Did the study have enough power to detect a meaningful effect?
+        Does the confidence interval still contain effects that would matter?
       </p>
     </div>
 
     <p>
-      Without that information, interpreting the result can be difficult.
+      If it does, the study has not settled the question. If the interval excludes every effect that would matter, it is evidence against a meaningful effect.
+    </p>
+
+    <p>
+      Power belongs to planning and is calculated for an effect chosen before the study. Power calculated from the observed effect (“observed power”) only repeats the p-value: in a two-sided z-test at α = 0.05, p = 0.05 always gives an observed power of about 50%.
     </p>
 
     <h2>Modern Reporting Practices</h2>

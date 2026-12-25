@@ -291,7 +291,7 @@ translation_pair: dv-discrete-vs-continuous
 
       </table>
 
-      <img src="{{ 'descriptive/images/discrete-vs-continuous-visual.png' | relative_url }}" 
+      <img src="{{ 'descriptive/images/discrete-vs-continuous-visual.png' | relative_url }}" width="900" height="450" 
      alt="Discrete versus continuous data" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -390,7 +390,7 @@ while continuous variables vary along a measurement scale.
 
     </div>
 
-    <img src="{{ 'descriptive/images/discrete-vs-continuous-graphs.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/discrete-vs-continuous-graphs.png' | relative_url }}" width="900" height="450" 
      alt="Graphs for discrete and continuous variables" 
      style="margin-top:15px; max-width:100%; height:auto;">
 

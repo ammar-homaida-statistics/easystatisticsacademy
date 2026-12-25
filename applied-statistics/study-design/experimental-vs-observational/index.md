@@ -4,6 +4,8 @@ title: Experimental vs Observational Studies
 description: Learn the difference between experimental and observational studies, how they are designed, and why study design affects the conclusions researchers can draw.
 permalink: /applied-statistics/study-design/experimental-vs-observational/
 sidebar: false
+learning_resource: true
+translation_pair: experimental-vs-observational
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Experimental vs Observational Studies</h1>
+
+    <p><a href="/ar/applied-statistics/study-design/experimental-vs-observational/" lang="ar" dir="rtl">اقرأ الدرس بالعربية</a></p>
 
     <p class="lead">
       Before collecting data, researchers must decide how a study will be conducted.

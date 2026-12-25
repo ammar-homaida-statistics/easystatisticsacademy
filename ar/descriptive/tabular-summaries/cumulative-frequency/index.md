@@ -50,7 +50,7 @@ translation_pair: ts-cumulative-frequency
 </tbody>
 </table>
 </div>
-<img src="{{ 'descriptive/images/frequency-vs-cumulative-frequency.png' | relative_url }}"
+<img src="{{ 'descriptive/images/frequency-vs-cumulative-frequency.png' | relative_url }}" width="1000" height="500"
      alt="التكرار مقابل التكرار التراكمي"
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>تبيّن التكرارات العدد عند كل قيمة، بينما تبيّن التكرارات التراكمية كيف تتراكم الأعداد عبر القيم.</p>
@@ -81,7 +81,7 @@ translation_pair: ts-cumulative-frequency
 <h2>4. كيف يُحسب التكرار التراكمي؟</h2>
 <p>كل تكرار تراكمي يساوي:</p>
 <div class="formula-box"><span dir="ltr" style="white-space:nowrap">CFᵢ = CFᵢ₋₁ + fᵢ</span></div>
-<img src="{{ '/descriptive/images/cumulative-running-total.png' | relative_url }}"
+<img src="{{ '/descriptive/images/cumulative-running-total.png' | relative_url }}" width="900" height="300"
      alt="حساب المجموع الجاري"
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>يضيف كل تكرار تراكمي التكرار التالي إلى المجموع الجاري.</p>
@@ -156,7 +156,7 @@ translation_pair: ts-cumulative-frequency
 <li>انتظر <span dir="ltr">82%</span> من الزبائن 15 دقيقة أو أقل</li>
 </ul>
 <p>تعطي الملخصات التراكمية تفسيرًا أغنى من التكرارات الخام وحدها.</p>
-<img src="{{ '/descriptive/images/ogive-example.png' | relative_url }}"
+<img src="{{ '/descriptive/images/ogive-example.png' | relative_url }}" width="800" height="500"
      alt="منحنى التكرار التراكمي (Ogive)"
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>يبيّن المنحنى التراكمي كيف تتراكم المشاهدات عبر التوزيع.</p>
@@ -188,12 +188,12 @@ translation_pair: ts-cumulative-frequency
 <li>يمكن لبرنامج SPSS عرض التكرارات التراكمية والنسب المئوية التراكمية</li>
 <li>تُستعمل النسب المئوية التراكمية عادةً لتحديد المئينات</li>
 </ul>
-<div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;"><div style="flex:1; min-width:min(300px,100%);"><img src="{{ 'descriptive/images/spss_frequencies_data.png' | relative_url }}"
+<div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;"><div style="flex:1; min-width:min(300px,100%);"><img src="{{ 'descriptive/images/spss_frequencies_data.png' | relative_url }}" width="307" height="442"
          alt="عرض البيانات في SPSS"
          style="width:100%; height:auto;">
 <p style="text-align:center;">البيانات المدخلة في SPSS</p>
 </div>
-<div style="flex:1; min-width:min(300px,100%);"><img src="{{ 'descriptive/images/spss_frequencies.png' | relative_url }}"
+<div style="flex:1; min-width:min(300px,100%);"><img src="{{ 'descriptive/images/spss_frequencies.png' | relative_url }}" width="678" height="488"
          alt="مخرجات التكرارات في SPSS"
          style="width:100%; height:auto;">
 <p style="text-align:center;">مخرجات جدول التكرار</p>

@@ -1139,3 +1139,21 @@
 - id: decision-framework
   en: /applied-statistics/method-selection/decision-framework/
   ar: /ar/applied-statistics/method-selection/decision-framework/
+- id: study-design-hub
+  en: /applied-statistics/study-design/
+  ar: /ar/applied-statistics/study-design/
+- id: experimental-vs-observational
+  en: /applied-statistics/study-design/experimental-vs-observational/
+  ar: /ar/applied-statistics/study-design/experimental-vs-observational/
+- id: common-study-designs
+  en: /applied-statistics/study-design/common-designs/
+  ar: /ar/applied-statistics/study-design/common-designs/
+- id: sampling-representativeness
+  en: /applied-statistics/study-design/sampling-representativeness/
+  ar: /ar/applied-statistics/study-design/sampling-representativeness/
+- id: bias-and-confounding
+  en: /applied-statistics/study-design/bias-confounding/
+  ar: /ar/applied-statistics/study-design/bias-confounding/
+- id: design-and-conclusions
+  en: /applied-statistics/study-design/design-and-conclusions/
+  ar: /ar/applied-statistics/study-design/design-and-conclusions/

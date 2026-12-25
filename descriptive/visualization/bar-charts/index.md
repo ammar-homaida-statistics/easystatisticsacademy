@@ -130,7 +130,7 @@ translation_pair: vis-bar-charts
       Suppose a class survey recorded students' favorite subjects.
     </p>
 
-    <img src="{{ 'descriptive/images/favorite-subjects-bar-chart.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/favorite-subjects-bar-chart.png' | relative_url }}" width="900" height="500"
      alt="Bar chart of favorite subjects"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -261,7 +261,7 @@ translation_pair: vis-bar-charts
       Example:
     </p>
 
-    <img src="{{ 'descriptive/images/bar-chart-percentages.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/bar-chart-percentages.png' | relative_url }}" width="900" height="500"
      alt="Bar chart displaying percentages"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -313,7 +313,7 @@ translation_pair: vis-bar-charts
 
     </div>
 
-    <img src="{{ 'descriptive/images/vertical-vs-horizontal-bars.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/vertical-vs-horizontal-bars.png' | relative_url }}" width="1000" height="500"
      alt="Vertical and horizontal bar charts"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -391,7 +391,7 @@ translation_pair: vis-bar-charts
 
     </div>
 
-    <img src="{{ 'descriptive/images/bar-chart-vs-histogram.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/bar-chart-vs-histogram.png' | relative_url }}" width="1000" height="500"
      alt="Bar chart compared with histogram"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -446,7 +446,7 @@ translation_pair: vis-bar-charts
 
     </div>
 
-    <img src="{{ 'descriptive/images/truncated-axis-example.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/truncated-axis-example.png' | relative_url }}" width="1000" height="500"
      alt="Effect of truncating a bar chart axis"
      style="margin-top:15px; max-width:100%; height:auto;">
 

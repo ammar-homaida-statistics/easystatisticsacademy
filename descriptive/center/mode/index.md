@@ -114,7 +114,7 @@ translation_pair: mode
 
     <h2>What Is the Mode?</h2>
 
-    <img src="{{ 'descriptive/images/mode-frequency-example.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/mode-frequency-example.png' | relative_url }}" width="900" height="500"
      alt="The mode is the most frequently occurring value"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -241,7 +241,7 @@ The tallest bar represents the value that occurs most frequently, which is the m
 
     <h2>Datasets Can Have More Than One Mode</h2>
 
-    <img src="{{ 'descriptive/images/no-mode-one-mode-bimodal.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/no-mode-one-mode-bimodal.png' | relative_url }}" width="1200" height="400"
      alt="Datasets with no mode, one mode, and two modes"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -279,7 +279,7 @@ The tallest bar represents the value that occurs most frequently, which is the m
 
     <h2>Bimodal Distributions</h2>
 
-    <img src="{{ 'descriptive/images/bimodal-distribution.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/bimodal-distribution.png' | relative_url }}" width="900" height="500"
      alt="Histogram of a bimodal distribution"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -323,7 +323,7 @@ The tallest bar represents the value that occurs most frequently, which is the m
 
     <h2>The Mode and Categorical Data</h2>
 
-    <img src="{{ 'descriptive/images/mode-categorical-example.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/mode-categorical-example.png' | relative_url }}" width="900" height="500"
      alt="Mode for categorical variables"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -444,7 +444,7 @@ If the mode of customers' preferred payment method is <strong>Credit Card</stron
 
     <h2>Mode vs Mean and Median</h2>
 
-    <img src="{{ 'descriptive/images/mean-median-mode-comparison.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/mean-median-mode-comparison.png' | relative_url }}" width="900" height="500"
      alt="Comparison of mean, median, and mode"
      style="margin-top:15px; max-width:100%; height:auto;">
 

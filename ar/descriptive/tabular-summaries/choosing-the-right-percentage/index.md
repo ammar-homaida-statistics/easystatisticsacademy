@@ -101,7 +101,7 @@ translation_pair: ts-choosing-the-right-percentage
 </tbody>
 </table>
 </div>
-<img src="{{ 'descriptive/images/overall-row-column-percentages.png' | relative_url }}"
+<img src="{{ 'descriptive/images/overall-row-column-percentages.png' | relative_url }}" width="1200" height="450"
      alt="النسب الكلية ونسب الصفوف ونسب الأعمدة"
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>يمكن للتكرار نفسه أن يعطي نسبًا مئوية مختلفة بحسب المقام المستعمل.</p>
@@ -149,7 +149,7 @@ translation_pair: ts-choosing-the-right-percentage
 <li>نسبة النجاح في المجموعة B = <span dir="ltr">83.3%</span></li>
 </ul>
 <p>تكشف النسب المئوية قصة مختلفة تمامًا.</p>
-<img src="{{ 'descriptive/images/frequencies-vs-percentages-comparison.png' | relative_url }}"
+<img src="{{ 'descriptive/images/frequencies-vs-percentages-comparison.png' | relative_url }}" width="1000" height="500"
      alt="مقارنة التكرارات والنسب المئوية"
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>قد تؤدي التكرارات الخام والنسب المئوية إلى استنتاجات مختلفة جدًا.</p>
@@ -187,12 +187,12 @@ translation_pair: ts-choosing-the-right-percentage
 <li>يمكن لبرنامج SPSS عرض النسب الكلية</li>
 </ul>
 <p>اختيار النسبة الصحيحة مسؤولية المحلل لا البرنامج.</p>
-<div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;"><div style="flex:1; min-width:min(300px,100%);"><img src="{{ 'descriptive/images/spss_percentage_options.png' | relative_url }}"
+<div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;"><div style="flex:1; min-width:min(300px,100%);"><img src="{{ 'descriptive/images/spss_percentage_options.png' | relative_url }}" width="612" height="561"
          alt="خيارات النسب المئوية في الجداول التقاطعية في SPSS"
          style="width:100%; height:auto;">
 <p style="text-align:center;">خيارات النسب المئوية</p>
 </div>
-<div style="flex:1; min-width:min(300px,100%);"><img src="{{ 'descriptive/images/spss_percentage_output.png' | relative_url }}"
+<div style="flex:1; min-width:min(300px,100%);"><img src="{{ 'descriptive/images/spss_percentage_output.png' | relative_url }}" width="941" height="712"
          alt="مخرجات النسب المئوية في SPSS"
          style="width:100%; height:auto;">
 <p style="text-align:center;">مخرجات الجداول التقاطعية مع النسب المئوية</p>

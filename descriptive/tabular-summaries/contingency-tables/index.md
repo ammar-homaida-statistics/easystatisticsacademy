@@ -141,7 +141,7 @@ translation_pair: ts-contingency-tables
       Each cell contains a frequency count.
     </p>
 
-    <img src="{{ '/descriptive/images/contingency-table-structure.png' | relative_url }}"
+    <img src="{{ '/descriptive/images/contingency-table-structure.png' | relative_url }}" width="900" height="500"
      alt="Structure of a contingency table"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -307,7 +307,7 @@ occur together in the same dataset.
       This suggests possible differences between groups.
     </p>
 
-    <img src="{{ '/descriptive/images/counts-vs-percentages-crosstab.png' | relative_url }}"
+    <img src="{{ '/descriptive/images/counts-vs-percentages-crosstab.png' | relative_url }}" width="1000" height="500"
      alt="Counts versus percentages in a contingency table"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -449,7 +449,7 @@ Percentages often reveal group differences more clearly than raw counts.
 <div style="display:flex; gap:20px; flex-wrap:wrap;">
 
   <div style="flex:1; min-width:min(300px,100%);">
-    <img src="{{ 'descriptive/images/spss_crosstab_data.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/spss_crosstab_data.png' | relative_url }}" width="273" height="253"
          alt="SPSS data view"
          style="width:100%; height:auto;">
     <p style="text-align:center;">
@@ -458,7 +458,7 @@ Percentages often reveal group differences more clearly than raw counts.
   </div>
 
   <div style="flex:1; min-width:min(300px,100%);">
-    <img src="{{ 'descriptive/images/spss_crosstabs_output.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/spss_crosstabs_output.png' | relative_url }}" width="771" height="475"
          alt="SPSS crosstabs output"
          style="width:100%; height:auto;">
     <p style="text-align:center;">

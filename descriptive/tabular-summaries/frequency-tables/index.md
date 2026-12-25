@@ -182,7 +182,7 @@ using functions like COUNTIF().
       <li>Prepare data for graphs and analysis</li>
     </ul>
 
-    <img src="{{ 'descriptive/images/raw-to-frequency-table.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/raw-to-frequency-table.png' | relative_url }}" width="1000" height="500" 
      alt="Raw observations transformed into a frequency table" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -415,7 +415,7 @@ the distribution of blood types in the sample.
 
     </div>
 
-    <img src="{{ 'descriptive/images/grouped-frequency-histogram.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/grouped-frequency-histogram.png' | relative_url }}" width="900" height="500" 
      alt="Grouped frequency table and histogram" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -468,7 +468,7 @@ and makes large numerical datasets easier to interpret.
       <li>Frequency polygons</li>
     </ul>
 
-    <img src="{{ 'descriptive/images/frequency-table-to-bar-chart.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/frequency-table-to-bar-chart.png' | relative_url }}" width="1000" height="500" 
      alt="Frequency table converted into a bar chart" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -554,7 +554,7 @@ This example creates a frequency table.
 table(drinks)
 </code></pre>
 
-<img src="{{ 'descriptive/images/R_Output_frequency tables_Coffee_Tea.png' | relative_url }}"
+<img src="{{ 'descriptive/images/R_Output_frequency tables_Coffee_Tea.png' | relative_url }}" width="462" height="122"
      alt="R output: a frequency table of coffee and tea counts"
      style="margin-top:15px; max-width:100%; height:auto;">
 

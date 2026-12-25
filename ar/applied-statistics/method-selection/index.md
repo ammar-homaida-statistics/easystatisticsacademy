@@ -401,8 +401,8 @@ translation_pair: method-selection-hub
       → العودة إلى الإحصاء التطبيقي
     </a>
 
-    <a class="btn" href="/applied-statistics/study-design/" hreflang="en" lang="en" dir="ltr">
-      Next: Study Design (English)
+    <a class="btn" href="/ar/applied-statistics/study-design/">
+      التالي: تصميم الدراسة ←
     </a>
 
   </div>

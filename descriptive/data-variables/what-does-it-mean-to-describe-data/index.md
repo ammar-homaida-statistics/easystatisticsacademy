@@ -105,7 +105,7 @@ translation_pair: dv-what-does-it-mean-to-describe-data
       </table>
     </div>
 
-<img src="{{ 'descriptive/images/exam-score-histogram.png' | relative_url }}" 
+<img src="{{ 'descriptive/images/exam-score-histogram.png' | relative_url }}" width="700" height="500" 
      alt="Histogram of exam scores" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -310,7 +310,7 @@ In SPSS, descriptive statistics are commonly explored using:
 that may not appear in numerical summaries alone.
     </p>
 
-    <img src="{{ '/descriptive/images/exam-score-boxplot.png' | relative_url }}" 
+    <img src="{{ '/descriptive/images/exam-score-boxplot.png' | relative_url }}" width="700" height="400" 
      alt="Boxplot of exam scores" 
      style="margin-top:15px; max-width:100%; height:auto;">
 

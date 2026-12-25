@@ -43,7 +43,7 @@ translation_pair: vis-density-curves
 <div class="example-box">
 <p>يمكنك التفكير في منحنى الكثافة على أنه مدرّج تكراري مُنعَّم.</p>
 </div>
-<img src="{{ 'descriptive/images/histogram-vs-density-curve.png' | relative_url }}"
+<img src="{{ 'descriptive/images/histogram-vs-density-curve.png' | relative_url }}" width="900" height="500"
 alt="مدرّج تكراري مقارنًا بمنحنى كثافة"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>يُظهر المدرّج التكراري البيانات المشاهدة مجمّعةً، بينما يُظهر منحنى الكثافة النمط العام للتوزيع.</p>
@@ -122,7 +122,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <h2>المساحة تحت منحنى الكثافة</h2>
 <p>من أهم خصائص منحنى الكثافة أن المساحة الكلية تحته تساوي 1.</p>
 <div class="formula-box">المساحة الكلية تحت منحنى الكثافة = 1</div>
-<img src="{{ 'descriptive/images/area-under-density-curve.png' | relative_url }}"
+<img src="{{ 'descriptive/images/area-under-density-curve.png' | relative_url }}" width="900" height="500"
 alt="المساحة تحت منحنى الكثافة"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>يمثّل ذلك 100% من التوزيع. أما الارتفاع فليس نسبة، وقد يكون أكبر من 1، مثلًا عندما تقع القيم كلها في فترة طولها أقل من 1.</p>
@@ -160,7 +160,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>تظهر عدة قمم.</p>
 </div>
 </div>
-<img src="{{ 'descriptive/images/common-density-shapes.png' | relative_url }}"
+<img src="{{ 'descriptive/images/common-density-shapes.png' | relative_url }}" width="1200" height="500"
 alt="أشكال شائعة لمنحنيات الكثافة"
 style="margin-top:15px; max-width:100%; height:auto;">
 <h2>منحنيات الكثافة المتماثلة</h2>
@@ -236,7 +236,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <li>جرسي الشكل</li>
 <li>متمركز حول المتوسط</li>
 </ul>
-<img src="{{ 'descriptive/images/normal-density-curve.png' | relative_url }}"
+<img src="{{ 'descriptive/images/normal-density-curve.png' | relative_url }}" width="900" height="500"
 alt="مدرّج تكراري مع منحنى طبيعي"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>تعتمد مجالات كاملة من الإحصاء على خصائص هذا التوزيع.</p>
@@ -261,7 +261,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>في SPSS يمكن غالبًا عرض المدرّجات التكرارية مع منحنى طبيعي فوقها.</p>
 <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap; margin-bottom: 20px;">
 <div style="flex:1; min-width:min(300px, 100%);">
-<img src="{{ 'descriptive/images/spss_histogram_normal_curve.png' | relative_url }}"
+<img src="{{ 'descriptive/images/spss_histogram_normal_curve.png' | relative_url }}" width="1085" height="637"
 alt="مدرّج تكراري مع منحنى طبيعي"
 style="width:100%; height:auto;">
 <p style="text-align:center;">مدرّج تكراري مع منحنى طبيعي</p>

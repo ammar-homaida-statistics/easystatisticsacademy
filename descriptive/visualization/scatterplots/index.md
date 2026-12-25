@@ -125,7 +125,7 @@ translation_pair: vis-scatterplots
       The pattern suggests that students who study more tend to achieve higher scores.
     </p>
 
-    <img src="{{ 'descriptive/images/study-hours-scatterplot.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/study-hours-scatterplot.png' | relative_url }}" width="900" height="500"
      alt="Scatterplot of study hours and exam scores"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -245,7 +245,7 @@ translation_pair: vis-scatterplots
       Not all variables are related.
     </p>
 
-    <img src="{{ 'descriptive/images/types-of-association.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/types-of-association.png' | relative_url }}" width="1200" height="400"
      alt="Positive, negative, and no association"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -285,7 +285,7 @@ translation_pair: vis-scatterplots
 
     <h2>Strength of Association</h2>
 
-    <img src="{{ 'descriptive/images/strong-vs-weak-association.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/strong-vs-weak-association.png' | relative_url }}" width="1000" height="500"
      alt="Strong and weak associations"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -344,7 +344,7 @@ translation_pair: vis-scatterplots
 
     <h2>Nonlinear Relationships</h2>
 
-    <img src="{{ 'descriptive/images/linear-vs-nonlinear.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/linear-vs-nonlinear.png' | relative_url }}" width="1000" height="500"
      alt="Linear and nonlinear relationships"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -364,7 +364,7 @@ translation_pair: vis-scatterplots
 
     <h2>Clusters</h2>
 
-    <img src="{{ 'descriptive/images/scatterplot-clusters.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/scatterplot-clusters.png' | relative_url }}" width="900" height="500"
      alt="Clusters in a scatterplot"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -393,7 +393,7 @@ translation_pair: vis-scatterplots
 
     <h2>Outliers</h2>
 
-    <img src="{{ 'descriptive/images/scatterplot-outlier.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/scatterplot-outlier.png' | relative_url }}" width="900" height="500"
      alt="Outlier in a scatterplot"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -451,7 +451,7 @@ translation_pair: vis-scatterplots
 
     <h2>Scatterplots and Correlation</h2>
 
-    <img src="{{ 'descriptive/images/correlation-preview.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/correlation-preview.png' | relative_url }}" width="900" height="500"
      alt="Scatterplot showing strong positive correlation"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -612,7 +612,7 @@ translation_pair: vis-scatterplots
 </div>
 
  <div style="flex:1; min-width:min(300px, 100%);">
-    <img src="{{ '/descriptive/images/spss_scatterplot_output.png' | relative_url }}"
+    <img src="{{ '/descriptive/images/spss_scatterplot_output.png' | relative_url }}" width="1165" height="727"
          alt="SPSS scatterplot output"
          style="width:100%; height:auto;">
     <p style="text-align:center;">

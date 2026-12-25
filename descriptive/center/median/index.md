@@ -152,7 +152,7 @@ translation_pair: median
       the median cannot be determined correctly.
     </p>
 
-    <img src="{{ 'descriptive/images/finding-median-ordering.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/finding-median-ordering.png' | relative_url }}" width="900" height="350"
      alt="Finding the median by ordering the observations"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -219,7 +219,7 @@ Ordering the observations makes it easy to identify the middle value.
 
     <h2>Finding the Median: Even Number of Observations</h2>
 
-    <img src="{{ 'descriptive/images/odd-vs-even-median.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/odd-vs-even-median.png' | relative_url }}" width="1000" height="400"
      alt="Median for odd and even sample sizes"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -375,7 +375,7 @@ Ordering the observations makes it easy to identify the middle value.
 
     <h2>Comparing Mean and Median</h2>
 
-    <img src="{{ 'descriptive/images/mean-vs-median-outlier.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/mean-vs-median-outlier.png' | relative_url }}" width="900" height="450"
      alt="Mean and median after introducing an outlier"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -535,7 +535,7 @@ The outlier pulls the mean upward, while the median remains unchanged.
 
     <h2>Mean and Median Together</h2>
 
-    <img src="{{ 'descriptive/images/mean-median-distributions.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/mean-median-distributions.png' | relative_url }}" width="1000" height="500"
      alt="Mean and median in symmetric and skewed distributions"
      style="margin-top:15px; max-width:100%; height:auto;">
 

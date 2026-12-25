@@ -23,7 +23,7 @@ translation_pair: ts-grouped-frequency-tables
 </div>
 <p>حتى مجموعات البيانات المتوسطة الحجم يصعب تفسيرها مباشرة.</p>
 <p>تجميع القيم في فترات يبسّط التفسير.</p>
-<img src="{{ 'descriptive/images/raw-to-grouped-table.png' | relative_url }}" 
+<img src="{{ 'descriptive/images/raw-to-grouped-table.png' | relative_url }}" width="1000" height="500" 
      alt="تحويل البيانات العددية الخام إلى فترات مجمّعة" 
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>يحوّل التجميع القوائم الطويلة من المشاهدات العددية إلى ملخصات مختصرة بالفترات.</p>
@@ -118,7 +118,7 @@ translation_pair: ts-grouped-frequency-tables
 <li>تُخفي تباينًا مهمًا</li>
 </ul>
 <p>التجميع الجيد يوازن بين الوضوح والتفصيل.</p>
-<img src="{{ 'descriptive/images/too-many-vs-too-few-bins.png' | relative_url }}" 
+<img src="{{ 'descriptive/images/too-many-vs-too-few-bins.png' | relative_url }}" width="1000" height="500" 
      alt="فترات كثيرة جدًا مقابل فترات قليلة جدًا" 
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>يؤثر اختيار الفترات بقوة في شكل التوزيع الظاهر.</p>
@@ -157,7 +157,7 @@ translation_pair: ts-grouped-frequency-tables
 <p>تصبح كل فترة عمودًا. وعندما تتساوى أطوال الفترات يمكن أن يمثّل ارتفاع العمود التكرار.</p>
 <p>لذلك تعرض المدرّجات التكرارية البنية المجمّعة للتوزيعات العددية.</p>
 <p>ومن ثم يساعد فهم الجداول المجمّعة على تفسير المدرّجات التكرارية لاحقًا.</p>
-<img src="{{ 'descriptive/images/grouped-table-to-histogram.png' | relative_url }}" 
+<img src="{{ 'descriptive/images/grouped-table-to-histogram.png' | relative_url }}" width="1000" height="500" 
      alt="جدول تكرار مجمّع مرتبط بمدرّج تكراري" 
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>تعرض المدرّجات التكرارية التوزيعات المجمّعة بأعمدة متلاصقة.</p>

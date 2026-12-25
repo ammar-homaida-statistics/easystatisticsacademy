@@ -274,7 +274,7 @@ translation_pair: dv-nominal-vs-ordinal
 
     </div>
 
-    <img src="{{ 'descriptive/images/nominal-vs-ordinal-visual.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/nominal-vs-ordinal-visual.png' | relative_url }}" width="900" height="450" 
      alt="Nominal versus ordinal categories" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -523,7 +523,7 @@ Choosing the correct measurement level affects available analyses and graphs.
       is essential for applied statistics and data science.
     </p>
 
-    <img src="{{ 'descriptive/images/likert-scale.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/likert-scale.png' | relative_url }}" width="900" height="220" 
      alt="Likert scale example" 
      style="margin-top:15px; max-width:100%; height:auto;">
 

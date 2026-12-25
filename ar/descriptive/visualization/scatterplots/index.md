@@ -32,7 +32,7 @@ translation_pair: vis-scatterplots
 <h2>مثال بسيط</h2>
 <p>لنفترض أننا سجّلنا ساعات الدراسة ودرجات الامتحان لعدة طلاب.</p>
 <p>يوحي النمط بأن الطلاب الذين يدرسون أكثر يميلون إلى الحصول على درجات أعلى.</p>
-<img src="{{ 'descriptive/images/study-hours-scatterplot.png' | relative_url }}"
+<img src="{{ 'descriptive/images/study-hours-scatterplot.png' | relative_url }}" width="900" height="500"
 alt="مخطط انتشار لساعات الدراسة ودرجات الامتحان"
 style="margin-top:15px; max-width:100%; height:auto;">
 <h2>المحوران</h2>
@@ -76,7 +76,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>لا تُظهر المتغيرات أحيانًا علاقة مرئية، أو تُظهر علاقة ضعيفة.</p>
 <p>في هذه الحالات تبدو النقاط مبعثرة دون نمط واضح.</p>
 <p>ليست كل المتغيرات مترابطة.</p>
-<img src="{{ 'descriptive/images/types-of-association.png' | relative_url }}"
+<img src="{{ 'descriptive/images/types-of-association.png' | relative_url }}" width="1200" height="400"
 alt="ارتباط موجب وسالب ومعدوم"
 style="margin-top:15px; max-width:100%; height:auto;">
 <h2>اتجاه الارتباط</h2>
@@ -96,7 +96,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 <p>يسمى هذا <strong>اتجاه</strong> الارتباط.</p>
 <h2>قوة الارتباط</h2>
-<img src="{{ 'descriptive/images/strong-vs-weak-association.png' | relative_url }}"
+<img src="{{ 'descriptive/images/strong-vs-weak-association.png' | relative_url }}" width="1000" height="500"
 alt="ارتباطات قوية وضعيفة"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>قد تكون العلاقات:</p>
@@ -119,14 +119,14 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>تسمى هذه <strong>علاقات خطية</strong>.</p>
 <p>الأنماط الخطية مهمة خصوصًا لأن طرقًا إحصائية كثيرة بُنيت حولها.</p>
 <h2>العلاقات غير الخطية</h2>
-<img src="{{ 'descriptive/images/linear-vs-nonlinear.png' | relative_url }}"
+<img src="{{ 'descriptive/images/linear-vs-nonlinear.png' | relative_url }}" width="1000" height="500"
 alt="علاقات خطية وغير خطية"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>ليست كل العلاقات خطية.</p>
 <p>تنحني بعض العلاقات أو تستقر أو تغيّر اتجاهها.</p>
 <p>مخططات الانتشار قيّمة لأنها تكشف هذه الأنماط بصريًا.</p>
 <h2>التجمعات</h2>
-<img src="{{ 'descriptive/images/scatterplot-clusters.png' | relative_url }}"
+<img src="{{ 'descriptive/images/scatterplot-clusters.png' | relative_url }}" width="900" height="500"
 alt="تجمعات في مخطط انتشار"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>تشكّل النقاط أحيانًا مجموعات منفصلة.</p>
@@ -138,7 +138,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <li>مجموعات فرعية مهمة</li>
 </ul>
 <h2>القيم الشاذة</h2>
-<img src="{{ 'descriptive/images/scatterplot-outlier.png' | relative_url }}"
+<img src="{{ 'descriptive/images/scatterplot-outlier.png' | relative_url }}" width="900" height="500"
 alt="قيمة شاذة في مخطط انتشار"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>مخططات الانتشار أدوات ممتازة لكشف القيم الشاذة.</p>
@@ -159,7 +159,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>حتى إذا تغير متغيران معًا، فإن ذلك لا يثبت أن أحدهما يسبب الآخر.</p>
 <p>يلزم دليل إضافي قبل الوصول إلى استنتاجات سببية.</p>
 <h2>مخططات الانتشار ومعامل الارتباط</h2>
-<img src="{{ 'descriptive/images/correlation-preview.png' | relative_url }}"
+<img src="{{ 'descriptive/images/correlation-preview.png' | relative_url }}" width="900" height="500"
 alt="مخطط انتشار يُظهر ارتباطًا موجبًا قويًا"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>تقدّم دروس لاحقة <strong>معامل الارتباط</strong>، وهو مقياس عددي لقوة العلاقة الخطية.</p>
@@ -252,7 +252,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>ينشئ SPSS مخطط انتشار يُظهر العلاقة بين المتغيرين.</p>
 </div>
 <div style="flex:1; min-width:min(300px, 100%);">
-<img src="{{ '/descriptive/images/spss_scatterplot_output.png' | relative_url }}"
+<img src="{{ '/descriptive/images/spss_scatterplot_output.png' | relative_url }}" width="1165" height="727"
 alt="مخرجات SPSS: مخطط انتشار"
 style="width:100%; height:auto;">
 <p style="text-align:center;">مخطط انتشار يُظهر العلاقة بين ساعات الدراسة ودرجات الامتحان</p>

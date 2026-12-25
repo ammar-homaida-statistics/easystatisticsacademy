@@ -45,7 +45,7 @@ translation_pair: ts-relative-frequency-and-percent
 <p>النظر إلى التكرار النسبي يغيّر التفسير كليًا.</p>
 <div class="concept-box"><strong>الفكرة الأساسية:</strong><p>يوحّد التكرار النسبي الأعداد بحسب حجم العيّنة.</p>
 </div>
-<img src="{{ 'descriptive/images/raw-vs-relative-frequency.png' | relative_url }}" 
+<img src="{{ 'descriptive/images/raw-vs-relative-frequency.png' | relative_url }}" width="1000" height="500" 
      alt="الأعداد الخام مقابل التكرارات النسبية" 
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>توحّد التكرارات النسبية الأعداد، فتسمح بمقارنة عادلة بين عيّنات مختلفة الحجم.</p>
@@ -60,7 +60,7 @@ translation_pair: ts-relative-frequency-and-percent
 <li>1</li>
 </ul>
 <p>لأنها تمثّل نسبًا.</p>
-<img src="{{ 'descriptive/images/frequency-to-relative-frequency.png' | relative_url }}" 
+<img src="{{ 'descriptive/images/frequency-to-relative-frequency.png' | relative_url }}" width="1000" height="450" 
      alt="تحويل التكرارات إلى تكرارات نسبية" 
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>يحوّل التكرار النسبي الأعداد الخام إلى نسب من العيّنة الكلية.</p>
@@ -190,7 +190,7 @@ translation_pair: ts-relative-frequency-and-percent
 <p>وهي من أكثر الملخصات الوصفية استعمالًا.</p>
 <div class="concept-box"><strong>الخلاصة الأساسية:</strong><p>تساعد التكرارات النسبية على تحويل الأعداد الخام إلى توزيعات موحّدة تسهل مقارنتها وتفسيرها وربطها بالاحتمال.</p>
 </div>
-<img src="{{ 'descriptive/images/percent-visualizations.png' | relative_url }}" 
+<img src="{{ 'descriptive/images/percent-visualizations.png' | relative_url }}" width="1000" height="500" 
      alt="عرض النسب المئوية باستعمال الرسوم" 
      style="margin-top:15px; max-width:100%; height:auto;">
 <div class="concept-box"><strong>في التطبيق:</strong><p>تتضمن جداول التكرار في SPSS عادةً:</p>
@@ -210,7 +210,7 @@ total = sum(counts)
 
 percentages = [x / total * 100 for x in counts]
 </code></pre>
-<img src="{{ 'descriptive/images/Python_relative-frequency-and-percent.png' | relative_url }}"
+<img src="{{ 'descriptive/images/Python_relative-frequency-and-percent.png' | relative_url }}" width="1902" height="158"
      alt="مخرجات Python: النسب المئوية 60 و25 و15"
      style="margin-top:15px; max-width:100%; height:auto;">
 <h3>مثال بلغة R</h3>
@@ -219,7 +219,7 @@ percentages = [x / total * 100 for x in counts]
 
 counts / sum(counts)
 </code></pre>
-<img src="{{ 'descriptive/images/R_relative-frequency-and-percent.png' | relative_url }}"
+<img src="{{ 'descriptive/images/R_relative-frequency-and-percent.png' | relative_url }}" width="271" height="82"
      alt="مخرجات R: النسب 0.60 و0.25 و0.15"
      style="margin-top:15px; max-width:100%; height:auto;">
 <div class="summary-box">

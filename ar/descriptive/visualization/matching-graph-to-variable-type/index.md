@@ -42,7 +42,7 @@ translation_pair: vis-matching-graph-to-variable-type
 <li>المتغيرات المتصلة</li>
 </ul>
 <p>تتطلب أنواع المتغيرات المختلفة رسومًا مختلفة.</p>
-<img src="{{ 'descriptive/images/variable-type-graph-selection.png' | relative_url }}"
+<img src="{{ 'descriptive/images/variable-type-graph-selection.png' | relative_url }}" width="1200" height="500"
 alt="اختيار الرسوم بحسب نوع المتغير"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>يعطي نوع المتغير نقطة البداية لاختيار الرسم المناسب.</p>
@@ -67,7 +67,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 <h2>مثال: بيانات فئوية</h2>
 <p>تخصصات الطلاب:</p>
-<img src="{{ 'descriptive/images/student-majors-bar-chart.png' | relative_url }}"
+<img src="{{ 'descriptive/images/student-majors-bar-chart.png' | relative_url }}" width="800" height="500"
 alt="مخطط أعمدة لتخصصات الطلاب"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>يقارن مخطط الأعمدة أحجام الفئات بوضوح.</p>
@@ -133,7 +133,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 <p>تبرز المخططات الخطية التغير عبر الزمن.</p>
 <h2>مثال: بيانات سلسلة زمنية</h2>
-<img src="{{ 'descriptive/images/monthly-sales-line-chart.png' | relative_url }}"
+<img src="{{ 'descriptive/images/monthly-sales-line-chart.png' | relative_url }}" width="900" height="500"
 alt="مخطط خطي للمبيعات الشهرية عبر الزمن"
 style="margin-top:15px; max-width:100%; height:auto;">
 <h2>متغيران عدديان</h2>
@@ -201,7 +201,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </tbody>
 </table>
 </div>
-<img src="{{ 'descriptive/images/common-graph-types-overview.png' | relative_url }}"
+<img src="{{ 'descriptive/images/common-graph-types-overview.png' | relative_url }}" width="1200" height="500"
 alt="نظرة عامة على أنواع الرسوم الشائعة"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>صُممت الرسوم المختلفة للإجابة عن أسئلة إحصائية مختلفة.</p>
@@ -210,7 +210,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>التمثيل البياني الجيد ليس زخرفة.</p>
 <p>غايته إيصال المعلومات بدقة.</p>
 <p>أفضل رسم هو الذي يجيب عن السؤال الإحصائي بأكبر وضوح.</p>
-<img src="{{ 'descriptive/images/wrong-vs-correct-graph-choice.png' | relative_url }}"
+<img src="{{ 'descriptive/images/wrong-vs-correct-graph-choice.png' | relative_url }}" width="1000" height="500"
 alt="اختيار خاطئ للرسم مقابل اختيار صحيح"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>قد يسهل تفسير البيانات نفسها أو يصعب بحسب اختيار الرسم.</p>

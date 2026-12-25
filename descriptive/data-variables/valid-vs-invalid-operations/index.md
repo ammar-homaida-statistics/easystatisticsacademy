@@ -226,7 +226,7 @@ and statistical operations.
 
     </div>
 
-    <img src="{{ 'descriptive/images/valid-vs-invalid-operations.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/valid-vs-invalid-operations.png' | relative_url }}" width="1000" height="500" 
      alt="Valid versus invalid statistical operations" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -461,7 +461,7 @@ Different measurement scales support different mathematical operations.
 
     </div>
 
-    <img src="{{ 'descriptive/images/meaningful-vs-meaningless-mean.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/meaningful-vs-meaningless-mean.png' | relative_url }}" width="1000" height="450" 
      alt="Meaningful versus meaningless averages" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
