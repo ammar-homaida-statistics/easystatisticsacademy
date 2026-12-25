@@ -20,10 +20,14 @@ def visible(raw):
     return re.sub(r"[\s\"']+"," "," ".join(keep)+" "+html.unescape(re.sub(r"<[^>]*>"," ",body))).strip()
 
 def pages():
+    excluded=set(re.findall(r"^  - (\S+\.md)$",(ROOT/"_config.yml").read_text(encoding="utf-8"),re.M))|{"README.md"}
     for f in sorted([*ROOT.rglob("*.md"),*ROOT.rglob("*.html")]):
         if SKIP&set(f.relative_to(ROOT).parts):continue
         raw=f.read_text(encoding="utf-8")
-        if raw.startswith("---") and re.search(r"^permalink:|^layout: default",raw.split("\n---",1)[0],re.M):yield f.relative_to(ROOT).as_posix(),raw
+        if not raw.startswith("---"):                                 # GitHub Pages also publishes Markdown files without front matter
+            if f.suffix==".md" and f.name not in excluded:yield f.relative_to(ROOT).as_posix(),raw
+            continue
+        if re.search(r"^permalink:|^layout: default",raw.split("\n---",1)[0],re.M):yield f.relative_to(ROOT).as_posix(),raw
 
 def git(*a):return subprocess.run(["git","-C",str(ROOT),*a],capture_output=True,check=True).stdout.decode("utf-8","replace")
 
