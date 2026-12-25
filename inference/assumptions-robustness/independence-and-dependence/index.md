@@ -472,8 +472,8 @@ translation_pair: independence-and-dependence
 
         <thead>
           <tr>
-            <th>Violation</th>
-            <th>Typical Consequence</th>
+            <th scope="col">Violation</th>
+            <th scope="col">Typical Consequence</th>
           </tr>
         </thead>
 

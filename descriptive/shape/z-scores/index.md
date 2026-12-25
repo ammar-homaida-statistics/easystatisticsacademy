@@ -143,8 +143,8 @@ z=\frac{x-\mu}{\sigma},\qquad \sigma>0
 
         <thead>
           <tr>
-            <th>Symbol</th>
-            <th>Meaning</th>
+            <th scope="col">Symbol</th>
+            <th scope="col">Meaning</th>
           </tr>
         </thead>
 
@@ -299,8 +299,8 @@ x=\mu\quad\Longrightarrow\quad z=\frac{\mu-\mu}{\sigma}=0,\qquad \sigma>0
         <thead>
 
           <tr>
-            <th>Z-Score Range</th>
-            <th>Approximate Percentage (normal data)</th>
+            <th scope="col">Z-Score Range</th>
+            <th scope="col">Approximate Percentage (normal data)</th>
           </tr>
 
         </thead>

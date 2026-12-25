@@ -203,8 +203,8 @@ translation_pair: rep-reporting-graphs-properly
         <thead>
 
           <tr>
-            <th>Goal</th>
-            <th>Recommended Graph</th>
+            <th scope="col">Goal</th>
+            <th scope="col">Recommended Graph</th>
           </tr>
 
         </thead>
@@ -518,8 +518,8 @@ translation_pair: rep-reporting-graphs-properly
         <thead>
 
           <tr>
-            <th>Tool</th>
-            <th>Best For</th>
+            <th scope="col">Tool</th>
+            <th scope="col">Best For</th>
           </tr>
 
         </thead>

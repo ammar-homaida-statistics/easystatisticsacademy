@@ -338,8 +338,8 @@ translation_pair: inf-bias-and-variance-intuition
         <thead>
 
           <tr>
-            <th>Concept</th>
-            <th>Question</th>
+            <th scope="col">Concept</th>
+            <th scope="col">Question</th>
           </tr>
 
         </thead>
@@ -371,9 +371,9 @@ translation_pair: inf-bias-and-variance-intuition
         <thead>
 
           <tr>
-            <th>Bias</th>
-            <th>Variance</th>
-            <th>Quality</th>
+            <th scope="col">Bias</th>
+            <th scope="col">Variance</th>
+            <th scope="col">Quality</th>
           </tr>
 
         </thead>

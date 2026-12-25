@@ -180,8 +180,8 @@ translation_pair: applied-statistics-section
         تجاوز القيم الاحتمالية وتعلّم كيف تفسّر النتائج تفسيرًا ذا معنى، يشمل المقدار والاتجاه والأهمية العملية.
       </p>
 
-      <a class="btn btn-outline" href="/applied-statistics/effect-sizes/" hreflang="en" lang="en" dir="ltr">
-        Open Block 4 (English)
+      <a class="btn btn-outline" href="/ar/applied-statistics/effect-sizes/">
+        افتح الوحدة
       </a>
 
     </div>

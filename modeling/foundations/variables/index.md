@@ -307,8 +307,8 @@ translation_pair: found-variables
 
         <thead>
           <tr>
-            <th>Role</th>
-            <th>Purpose</th>
+            <th scope="col">Role</th>
+            <th scope="col">Purpose</th>
           </tr>
         </thead>
 

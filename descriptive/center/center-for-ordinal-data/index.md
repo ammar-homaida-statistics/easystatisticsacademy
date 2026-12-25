@@ -290,9 +290,9 @@ translation_pair: center-for-ordinal-data
         <thead>
 
           <tr>
-            <th>Measure</th>
-            <th>Can Be Used?</th>
-            <th>Why?</th>
+            <th scope="col">Measure</th>
+            <th scope="col">Can Be Used?</th>
+            <th scope="col">Why?</th>
           </tr>
 
         </thead>
@@ -382,9 +382,9 @@ translation_pair: center-for-ordinal-data
         <thead>
 
           <tr>
-            <th>Feature</th>
-            <th>Nominal</th>
-            <th>Ordinal</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Nominal</th>
+            <th scope="col">Ordinal</th>
           </tr>
 
         </thead>

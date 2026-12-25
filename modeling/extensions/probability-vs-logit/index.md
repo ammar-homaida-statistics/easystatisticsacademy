@@ -228,8 +228,8 @@ translation_pair: ext-probability-vs-logit
 
         <thead>
           <tr>
-            <th>Probability</th>
-            <th>Interpretation</th>
+            <th scope="col">Probability</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 
@@ -282,8 +282,8 @@ translation_pair: ext-probability-vs-logit
 
         <thead>
           <tr>
-            <th>Probability</th>
-            <th>Approximate Logit</th>
+            <th scope="col">Probability</th>
+            <th scope="col">Approximate Logit</th>
           </tr>
         </thead>
 

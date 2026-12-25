@@ -112,8 +112,8 @@ translation_pair: inf-sampling-bias-vs-statistical-bias
         <thead>
 
           <tr>
-            <th>Type of Bias</th>
-            <th>Source</th>
+            <th scope="col">Type of Bias</th>
+            <th scope="col">Source</th>
           </tr>
 
         </thead>
@@ -323,9 +323,9 @@ translation_pair: inf-sampling-bias-vs-statistical-bias
         <thead>
 
           <tr>
-            <th>Question</th>
-            <th>Sampling Bias</th>
-            <th>Statistical Bias</th>
+            <th scope="col">Question</th>
+            <th scope="col">Sampling Bias</th>
+            <th scope="col">Statistical Bias</th>
           </tr>
 
         </thead>
@@ -490,8 +490,8 @@ translation_pair: inf-sampling-bias-vs-statistical-bias
         <thead>
 
           <tr>
-            <th>Area</th>
-            <th>Main Concern</th>
+            <th scope="col">Area</th>
+            <th scope="col">Main Concern</th>
           </tr>
 
         </thead>

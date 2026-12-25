@@ -153,8 +153,8 @@ into compact interval summaries.
 
         <thead>
           <tr>
-            <th>Exam Score Interval</th>
-            <th>Frequency</th>
+            <th scope="col">Exam Score Interval</th>
+            <th scope="col">Frequency</th>
           </tr>
         </thead>
 
@@ -289,8 +289,8 @@ into compact interval summaries.
 
         <thead>
           <tr>
-            <th>Ungrouped Table</th>
-            <th>Grouped Table</th>
+            <th scope="col">Ungrouped Table</th>
+            <th scope="col">Grouped Table</th>
           </tr>
         </thead>
 
@@ -370,8 +370,8 @@ Interval choice strongly influences how distributions appear.
 
         <thead>
           <tr>
-            <th>Height (cm)</th>
-            <th>Frequency</th>
+            <th scope="col">Height (cm)</th>
+            <th scope="col">Frequency</th>
           </tr>
         </thead>
 

@@ -117,8 +117,8 @@ translation_pair: rep-outliers-and-exclusions
 <table>
 <thead>
 <tr>
-<th>الإحصاءة</th>
-<th>الحساسية للقيم الشاذة</th>
+<th scope="col">الإحصاءة</th>
+<th scope="col">الحساسية للقيم الشاذة</th>
 </tr>
 </thead>
 <tbody>

@@ -173,8 +173,8 @@ translation_pair: inf-standard-error-unit-of-uncertainty
         <thead>
 
           <tr>
-            <th>Standard Error</th>
-            <th>Interpretation</th>
+            <th scope="col">Standard Error</th>
+            <th scope="col">Interpretation</th>
           </tr>
 
         </thead>
@@ -459,8 +459,8 @@ translation_pair: inf-standard-error-unit-of-uncertainty
         <thead>
 
           <tr>
-            <th>Concept</th>
-            <th>Meaning</th>
+            <th scope="col">Concept</th>
+            <th scope="col">Meaning</th>
           </tr>
 
         </thead>

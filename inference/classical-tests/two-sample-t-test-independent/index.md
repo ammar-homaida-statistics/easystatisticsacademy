@@ -217,8 +217,8 @@ H_1:\mu_1-\mu_2\ne0
 
         <thead>
           <tr>
-            <th>Alternative Hypothesis</th>
-            <th>Interpretation</th>
+            <th scope="col">Alternative Hypothesis</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 
@@ -313,7 +313,7 @@ Do not use these fields for matched or before/after pairs; use the <a href="/inf
 <section id="esa-w-results" aria-live="polite" aria-atomic="true" aria-label="Welch two-sample results">
 <h3>Independent group summaries</h3>
 <div class="table-wrap"><table><caption>Welch independent-group sample statistics</caption>
-<thead><tr><th>Statistic</th><th>Group A</th><th>Group B</th></tr></thead>
+<thead><tr><th scope="col">Statistic</th><th scope="col">Group A</th><th scope="col">Group B</th></tr></thead>
 <tbody><tr><th scope="row">Sample size</th><td><output id="esa-w-n1"></output></td><td><output id="esa-w-n2"></output></td></tr>
 <tr><th scope="row">Sample mean</th><td><output id="esa-w-mean1"></output></td><td><output id="esa-w-mean2"></output></td></tr>
 <tr><th scope="row">Sample standard deviation (n−1)</th><td><output id="esa-w-sd1"></output></td><td><output id="esa-w-sd2"></output></td></tr></tbody></table></div>
@@ -581,9 +581,9 @@ H_0
         <thead>
 
           <tr>
-            <th>Feature</th>
-            <th>Paired t Test</th>
-            <th>Two-Sample t Test</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Paired t Test</th>
+            <th scope="col">Two-Sample t Test</th>
           </tr>
 
         </thead>

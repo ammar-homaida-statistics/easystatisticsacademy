@@ -123,8 +123,8 @@ translation_pair: ext-comparing-linear-and-logistic
 
         <thead>
           <tr>
-            <th>Model</th>
-            <th>Outcome Type</th>
+            <th scope="col">Model</th>
+            <th scope="col">Outcome Type</th>
           </tr>
         </thead>
 
@@ -230,9 +230,9 @@ translation_pair: ext-comparing-linear-and-logistic
 
         <thead>
           <tr>
-            <th>Feature</th>
-            <th>Linear Regression</th>
-            <th>Logistic Regression</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Linear Regression</th>
+            <th scope="col">Logistic Regression</th>
           </tr>
         </thead>
 
@@ -351,8 +351,8 @@ translation_pair: ext-comparing-linear-and-logistic
 
         <thead>
           <tr>
-            <th>Model</th>
-            <th>Typical Distribution</th>
+            <th scope="col">Model</th>
+            <th scope="col">Typical Distribution</th>
           </tr>
         </thead>
 
@@ -390,9 +390,9 @@ translation_pair: ext-comparing-linear-and-logistic
 
         <thead>
           <tr>
-            <th>Assumption</th>
-            <th>Linear</th>
-            <th>Logistic</th>
+            <th scope="col">Assumption</th>
+            <th scope="col">Linear</th>
+            <th scope="col">Logistic</th>
           </tr>
         </thead>
 
@@ -452,8 +452,8 @@ translation_pair: ext-comparing-linear-and-logistic
 
         <thead>
           <tr>
-            <th>Question</th>
-            <th>Appropriate Model</th>
+            <th scope="col">Question</th>
+            <th scope="col">Appropriate Model</th>
           </tr>
         </thead>
 

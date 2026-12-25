@@ -160,8 +160,8 @@ P\!\left(\lim_{n\to\infty}\bar X_n=\mu\right)=1
         <thead>
 
           <tr>
-            <th>القانون الضعيف</th>
-            <th>القانون القوي</th>
+            <th scope="col">القانون الضعيف</th>
+            <th scope="col">القانون القوي</th>
           </tr>
 
         </thead>

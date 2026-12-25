@@ -101,8 +101,8 @@ translation_pair: inf-estimators-vs-estimates
         <thead>
 
           <tr>
-            <th>المعلمة</th>
-            <th>المقدِّر</th>
+            <th scope="col">المعلمة</th>
+            <th scope="col">المقدِّر</th>
           </tr>
 
         </thead>
@@ -203,8 +203,8 @@ translation_pair: inf-estimators-vs-estimates
         <thead>
 
           <tr>
-            <th>قبل المعاينة</th>
-            <th>بعد المعاينة</th>
+            <th scope="col">قبل المعاينة</th>
+            <th scope="col">بعد المعاينة</th>
           </tr>
 
         </thead>

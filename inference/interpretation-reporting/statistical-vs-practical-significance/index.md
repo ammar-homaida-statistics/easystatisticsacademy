@@ -85,8 +85,8 @@ translation_pair: statistical-vs-practical-significance
 
         <thead>
           <tr>
-            <th>Question</th>
-            <th>Answer Provided By</th>
+            <th scope="col">Question</th>
+            <th scope="col">Answer Provided By</th>
           </tr>
         </thead>
 

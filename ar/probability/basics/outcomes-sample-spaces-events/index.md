@@ -93,8 +93,8 @@ translation_pair: basics-outcomes-sample-spaces-events
 
         <thead>
           <tr>
-            <th>التجربة</th>
-            <th>مثال على نتيجة</th>
+            <th scope="col">التجربة</th>
+            <th scope="col">مثال على نتيجة</th>
           </tr>
         </thead>
 
@@ -237,8 +237,8 @@ translation_pair: basics-outcomes-sample-spaces-events
 
         <thead>
           <tr>
-            <th>النوع</th>
-            <th>مثال</th>
+            <th scope="col">النوع</th>
+            <th scope="col">مثال</th>
           </tr>
         </thead>
 

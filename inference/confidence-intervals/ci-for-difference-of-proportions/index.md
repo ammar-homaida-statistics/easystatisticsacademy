@@ -156,8 +156,8 @@ p_1-p_2
 
         <thead>
           <tr>
-            <th>Difference</th>
-            <th>Interpretation</th>
+            <th scope="col">Difference</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 
@@ -671,9 +671,9 @@ p_1-p_2
         <thead>
 
           <tr>
-            <th>Feature</th>
-            <th>Means</th>
-            <th>Proportions</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Means</th>
+            <th scope="col">Proportions</th>
           </tr>
 
         </thead>

@@ -292,9 +292,9 @@ translation_pair: descriptive-variance
         <thead>
 
           <tr>
-            <th>Measure</th>
-            <th>Symbol</th>
-            <th>Denominator</th>
+            <th scope="col">Measure</th>
+            <th scope="col">Symbol</th>
+            <th scope="col">Denominator</th>
           </tr>
 
         </thead>

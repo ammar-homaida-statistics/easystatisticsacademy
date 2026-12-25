@@ -110,8 +110,8 @@ translation_pair: width-and-precision-what-controls
 
         <thead>
           <tr>
-            <th>Concept</th>
-            <th>Meaning</th>
+            <th scope="col">Concept</th>
+            <th scope="col">Meaning</th>
           </tr>
         </thead>
 
@@ -191,8 +191,8 @@ translation_pair: width-and-precision-what-controls
         <thead>
 
           <tr>
-            <th>Confidence Level</th>
-            <th>Approximate z*</th>
+            <th scope="col">Confidence Level</th>
+            <th scope="col">Approximate z*</th>
           </tr>
 
         </thead>
@@ -355,8 +355,8 @@ translation_pair: width-and-precision-what-controls
         <thead>
 
           <tr>
-            <th>Sample Size</th>
-            <th>Relative SE</th>
+            <th scope="col">Sample Size</th>
+            <th scope="col">Relative SE</th>
           </tr>
 
         </thead>

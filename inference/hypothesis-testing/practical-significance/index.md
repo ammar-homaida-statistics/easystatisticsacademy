@@ -133,8 +133,8 @@ translation_pair: practical-significance
 
         <thead>
           <tr>
-            <th>Concept</th>
-            <th>Question Answered</th>
+            <th scope="col">Concept</th>
+            <th scope="col">Question Answered</th>
           </tr>
         </thead>
 

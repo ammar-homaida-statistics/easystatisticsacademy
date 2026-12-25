@@ -5,6 +5,7 @@ description: "Read a confidence interval for an effect: location, width and the 
 permalink: /applied-statistics/effect-sizes/confidence-intervals-in-interpretation/
 sidebar: false
 learning_resource: true
+translation_pair: applied-intervals-in-interpretation
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +37,7 @@ learning_resource: true
 
     <h1>Confidence Intervals in Interpre<wbr>tation</h1>
 {% include lab-noscript.html %}
+    <p><a href="/ar/applied-statistics/effect-sizes/confidence-intervals-in-interpretation/" lang="ar" dir="rtl">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">An effect size without an interval hides how uncertain it is. An interval shows which effects are compatible with the data.</p>
     <p class="lead">This lesson turns the interval into a conclusion.</p>

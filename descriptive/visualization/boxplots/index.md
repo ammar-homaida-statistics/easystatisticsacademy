@@ -135,8 +135,8 @@ translation_pair: vis-boxplots
 
         <thead>
           <tr>
-            <th>Statistic</th>
-            <th>Description</th>
+            <th scope="col">Statistic</th>
+            <th scope="col">Description</th>
           </tr>
         </thead>
 
@@ -228,11 +228,11 @@ translation_pair: vis-boxplots
         <thead>
 
           <tr>
-            <th>Minimum</th>
-            <th>Q1</th>
-            <th>Median</th>
-            <th>Q3</th>
-            <th>Maximum</th>
+            <th scope="col">Minimum</th>
+            <th scope="col">Q1</th>
+            <th scope="col">Median</th>
+            <th scope="col">Q3</th>
+            <th scope="col">Maximum</th>
           </tr>
 
         </thead>
@@ -549,8 +549,8 @@ translation_pair: vis-boxplots
         <thead>
 
           <tr>
-            <th>Boxplot</th>
-            <th>Histogram</th>
+            <th scope="col">Boxplot</th>
+            <th scope="col">Histogram</th>
           </tr>
 
         </thead>

@@ -167,8 +167,8 @@ translation_pair: vis-histograms
 
         <thead>
           <tr>
-            <th>Score Range</th>
-            <th>Frequency</th>
+            <th scope="col">Score Range</th>
+            <th scope="col">Frequency</th>
           </tr>
         </thead>
 
@@ -239,8 +239,8 @@ translation_pair: vis-histograms
         <thead>
 
           <tr>
-            <th>Histogram</th>
-            <th>Bar Chart</th>
+            <th scope="col">Histogram</th>
+            <th scope="col">Bar Chart</th>
           </tr>
 
         </thead>

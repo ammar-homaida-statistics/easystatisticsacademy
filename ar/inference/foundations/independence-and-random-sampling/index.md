@@ -374,8 +374,8 @@ translation_pair: inf-independence-and-random-sampling
         <thead>
 
           <tr>
-            <th>المفهوم</th>
-            <th>الغرض</th>
+            <th scope="col">المفهوم</th>
+            <th scope="col">الغرض</th>
           </tr>
 
         </thead>

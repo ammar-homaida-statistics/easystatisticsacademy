@@ -21,7 +21,7 @@ translation_pair: dv-what-does-it-mean-to-describe-data
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>الدرجات</th></tr>
+<th scope="col">الدرجات</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -63,7 +63,7 @@ translation_pair: dv-what-does-it-mean-to-describe-data
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>السؤال</th><th>الأداة الشائعة</th></tr>
+<th scope="col">السؤال</th><th scope="col">الأداة الشائعة</th></tr>
 </thead>
 <tbody>
 <tr>

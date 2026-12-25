@@ -40,7 +40,7 @@ translation_pair: ts-common-table-mistakes
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>A</th><th>B</th></tr>
+<th scope="col">A</th><th scope="col">B</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -67,7 +67,7 @@ translation_pair: ts-common-table-mistakes
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>الفئة</th><th>النسبة المئوية</th></tr>
+<th scope="col">الفئة</th><th scope="col">النسبة المئوية</th></tr>
 </thead>
 <tbody>
 <tr>

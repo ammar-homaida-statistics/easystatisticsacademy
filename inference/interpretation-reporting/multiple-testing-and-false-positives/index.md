@@ -492,8 +492,8 @@ translation_pair: multiple-testing-and-false-positives
 
         <thead>
           <tr>
-            <th>Type</th>
-            <th>Purpose</th>
+            <th scope="col">Type</th>
+            <th scope="col">Purpose</th>
           </tr>
         </thead>
 
@@ -580,13 +580,13 @@ translation_pair: multiple-testing-and-false-positives
       <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Multiple testing decision table">
         <table style="min-width:610px;width:100%">
           <caption>Truth labels are available only in this simulation, not in real hypothesis testing.</caption>
-          <thead><tr><th>Hypothesis</th><th>Simulated truth</th><th>p-value</th><th>Raw</th><th>Bonferroni</th><th>BH</th></tr></thead>
+          <thead><tr><th scope="col">Hypothesis</th><th scope="col">Simulated truth</th><th scope="col">p-value</th><th scope="col">Raw</th><th scope="col">Bonferroni</th><th scope="col">BH</th></tr></thead>
           <tbody id="esa-mt-table"></tbody>
         </table>
       </div>
       <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="False discovery summary">
         <table style="min-width:475px;width:100%">
-          <thead><tr><th>Method</th><th>Rejections R</th><th>False positives V</th><th>Observed FDP = V/max(R, 1)</th></tr></thead>
+          <thead><tr><th scope="col">Method</th><th scope="col">Rejections R</th><th scope="col">False positives V</th><th scope="col">Observed FDP = V/max(R, 1)</th></tr></thead>
           <tbody id="esa-mt-summary"></tbody>
         </table>
       </div>

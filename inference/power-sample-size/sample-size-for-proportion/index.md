@@ -459,8 +459,8 @@ n_0\propto\frac{1}{E^2}
 
         <thead>
           <tr>
-            <th>Margin of Error</th>
-            <th>Relative Sample Size</th>
+            <th scope="col">Margin of Error</th>
+            <th scope="col">Relative Sample Size</th>
           </tr>
         </thead>
 

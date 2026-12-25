@@ -105,8 +105,8 @@ translation_pair: binomial-distribution
 
         <thead>
           <tr>
-            <th>Condition</th>
-            <th>Description</th>
+            <th scope="col">Condition</th>
+            <th scope="col">Description</th>
           </tr>
         </thead>
 
@@ -239,8 +239,8 @@ P(X=k)=\binom{n}{k}p^k(1-p)^{n-k},\quad k=0,\ldots,n
 
         <thead>
           <tr>
-            <th>Part</th>
-            <th>Meaning</th>
+            <th scope="col">Part</th>
+            <th scope="col">Meaning</th>
           </tr>
         </thead>
 
@@ -578,8 +578,8 @@ P(X=2)=3(0.5)^3=0.375
 
         <thead>
           <tr>
-            <th>Distribution</th>
-            <th>Models</th>
+            <th scope="col">Distribution</th>
+            <th scope="col">Models</th>
           </tr>
         </thead>
 

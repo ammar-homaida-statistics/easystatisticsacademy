@@ -149,8 +149,8 @@ translation_pair: basics-what-is-probability
         <thead>
 
           <tr>
-            <th>Probability</th>
-            <th>Meaning</th>
+            <th scope="col">Probability</th>
+            <th scope="col">Meaning</th>
           </tr>
 
         </thead>
@@ -211,8 +211,8 @@ translation_pair: basics-what-is-probability
         <thead>
 
           <tr>
-            <th>Probability</th>
-            <th>Percentage</th>
+            <th scope="col">Probability</th>
+            <th scope="col">Percentage</th>
           </tr>
 
         </thead>

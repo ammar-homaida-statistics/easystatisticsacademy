@@ -65,7 +65,7 @@ translation_pair: fnd-statistics
 <div style="margin:24px 0;"><div style="max-width:900px; margin:auto; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; background:#ffffff; border-radius:10px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,0.05); font-size:14px;">
 <thead style="background:#f1f3f5;">
 <tr>
-<th style="padding:14px 16px; text-align:right; font-weight:600;">المعلمة</th><th style="padding:14px 16px; text-align:right; font-weight:600;">الإحصاءة</th></tr>
+<th scope="col" style="padding:14px 16px; text-align:right; font-weight:600;">المعلمة</th><th scope="col" style="padding:14px 16px; text-align:right; font-weight:600;">الإحصاءة</th></tr>
 </thead>
 <tbody>
 <tr style="border-top:1px solid #e9ecef;">

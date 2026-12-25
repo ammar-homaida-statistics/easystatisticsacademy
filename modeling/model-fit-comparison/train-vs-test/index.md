@@ -236,9 +236,9 @@ translation_pair: train-vs-test
 
         <thead>
           <tr>
-            <th>Training Performance</th>
-            <th>Test Performance</th>
-            <th>Interpretation</th>
+            <th scope="col">Training Performance</th>
+            <th scope="col">Test Performance</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 

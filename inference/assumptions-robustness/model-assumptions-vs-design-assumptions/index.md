@@ -85,8 +85,8 @@ translation_pair: model-assumptions-vs-design-assumptions
 
         <thead>
           <tr>
-            <th>Type</th>
-            <th>Main Question</th>
+            <th scope="col">Type</th>
+            <th scope="col">Main Question</th>
           </tr>
         </thead>
 

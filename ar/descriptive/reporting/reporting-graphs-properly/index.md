@@ -57,8 +57,8 @@ translation_pair: rep-reporting-graphs-properly
 <table>
 <thead>
 <tr>
-<th>الهدف</th>
-<th>الرسم الموصى به</th>
+<th scope="col">الهدف</th>
+<th scope="col">الرسم الموصى به</th>
 </tr>
 </thead>
 <tbody>
@@ -182,8 +182,8 @@ translation_pair: rep-reporting-graphs-properly
 <table>
 <thead>
 <tr>
-<th>الأداة</th>
-<th>الأنسب لـ</th>
+<th scope="col">الأداة</th>
+<th scope="col">الأنسب لـ</th>
 </tr>
 </thead>
 <tbody>

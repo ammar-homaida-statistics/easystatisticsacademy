@@ -162,8 +162,8 @@ translation_pair: dv-measurement-scales
 
         <thead>
           <tr>
-            <th>Feature</th>
-            <th>Nominal Scale</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Nominal Scale</th>
           </tr>
         </thead>
 
@@ -224,8 +224,8 @@ translation_pair: dv-measurement-scales
 
         <thead>
           <tr>
-            <th>Feature</th>
-            <th>Ordinal Scale</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Ordinal Scale</th>
           </tr>
         </thead>
 
@@ -315,8 +315,8 @@ translation_pair: dv-measurement-scales
 
         <thead>
           <tr>
-            <th>Feature</th>
-            <th>Interval Scale</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Interval Scale</th>
           </tr>
         </thead>
 
@@ -397,8 +397,8 @@ while ratio scales contain meaningful zero values.
 
         <thead>
           <tr>
-            <th>Feature</th>
-            <th>Ratio Scale</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Ratio Scale</th>
           </tr>
         </thead>
 
@@ -442,8 +442,8 @@ while ratio scales contain meaningful zero values.
 
         <thead>
           <tr>
-            <th>Scale</th>
-            <th>Adds</th>
+            <th scope="col">Scale</th>
+            <th scope="col">Adds</th>
           </tr>
         </thead>
 
@@ -559,8 +559,8 @@ These settings influence available summaries and visualizations.
 
         <thead>
           <tr>
-            <th>Variable</th>
-            <th>Scale</th>
+            <th scope="col">Variable</th>
+            <th scope="col">Scale</th>
           </tr>
         </thead>
 

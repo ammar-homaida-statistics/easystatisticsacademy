@@ -102,8 +102,8 @@ translation_pair: sd-standard-error-and-estimators
         <thead>
 
           <tr>
-            <th>Population Quantity</th>
-            <th>Estimator</th>
+            <th scope="col">Population Quantity</th>
+            <th scope="col">Estimator</th>
           </tr>
 
         </thead>
@@ -347,8 +347,8 @@ translation_pair: sd-standard-error-and-estimators
         <thead>
 
           <tr>
-            <th>Standard Deviation</th>
-            <th>Standard Error</th>
+            <th scope="col">Standard Deviation</th>
+            <th scope="col">Standard Error</th>
           </tr>
 
         </thead>
@@ -431,8 +431,8 @@ translation_pair: sd-standard-error-and-estimators
         <thead>
 
           <tr>
-            <th>Sample Size</th>
-            <th>Effect on SE</th>
+            <th scope="col">Sample Size</th>
+            <th scope="col">Effect on SE</th>
           </tr>
 
         </thead>

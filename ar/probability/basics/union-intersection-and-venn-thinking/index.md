@@ -361,8 +361,8 @@ translation_pair: basics-union-intersection-and-venn-thinking
 
         <thead>
           <tr>
-            <th>الرمز</th>
-            <th>المعنى</th>
+            <th scope="col">الرمز</th>
+            <th scope="col">المعنى</th>
           </tr>
         </thead>
 

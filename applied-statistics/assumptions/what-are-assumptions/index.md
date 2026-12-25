@@ -219,8 +219,8 @@ translation_pair: what-are-assumptions
 
         <thead>
           <tr>
-            <th>Method</th>
-            <th>Typical Assumptions</th>
+            <th scope="col">Method</th>
+            <th scope="col">Typical Assumptions</th>
           </tr>
         </thead>
 

@@ -7,6 +7,9 @@ sidebar: false
 learning_resource: true
 translation_pair: effect-size
 ---
+<style>
+#main-content mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+</style>
 
 <!-- SAVE LESSON PROGRESS -->
 <script>
@@ -156,9 +159,9 @@ translation_pair: effect-size
 
         <thead>
           <tr>
-            <th>Question</th>
-            <th>Statistical Significance</th>
-            <th>Effect Size</th>
+            <th scope="col">Question</th>
+            <th scope="col">Statistical Significance</th>
+            <th scope="col">Effect Size</th>
           </tr>
         </thead>
 
@@ -243,7 +246,7 @@ translation_pair: effect-size
     <h2>Standardized Effect Sizes</h2>
 
     <p>
-      In many situations, researchers want a scale-free measure that allows comparisons across studies.
+      In many situations, researchers want a scale-free measure that helps to compare studies whose populations have a similar spread.
     </p>
 
     <p>
@@ -280,8 +283,8 @@ translation_pair: effect-size
 
         <thead>
           <tr>
-            <th>Approximate d</th>
-            <th>Interpretation</th>
+            <th scope="col">Approximate d</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 

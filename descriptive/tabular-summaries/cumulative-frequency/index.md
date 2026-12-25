@@ -145,8 +145,8 @@ translation_pair: ts-cumulative-frequency
 
         <thead>
           <tr>
-            <th>Score</th>
-            <th>Frequency</th>
+            <th scope="col">Score</th>
+            <th scope="col">Frequency</th>
           </tr>
         </thead>
 
@@ -197,9 +197,9 @@ while cumulative frequencies show how counts accumulate across values.
 
         <thead>
           <tr>
-            <th>Score</th>
-            <th>Frequency</th>
-            <th>Cumulative Frequency</th>
+            <th scope="col">Score</th>
+            <th scope="col">Frequency</th>
+            <th scope="col">Cumulative Frequency</th>
           </tr>
         </thead>
 
@@ -283,9 +283,9 @@ Each cumulative frequency adds the next frequency to the running total.
 
         <thead>
           <tr>
-            <th>Score</th>
-            <th>Percent</th>
-            <th>Cumulative Percent</th>
+            <th scope="col">Score</th>
+            <th scope="col">Percent</th>
+            <th scope="col">Cumulative Percent</th>
           </tr>
         </thead>
 
@@ -407,8 +407,8 @@ Each cumulative frequency adds the next frequency to the running total.
 
         <thead>
           <tr>
-            <th>Waiting Time (minutes)</th>
-            <th>Cumulative Percent</th>
+            <th scope="col">Waiting Time (minutes)</th>
+            <th scope="col">Cumulative Percent</th>
           </tr>
         </thead>
 

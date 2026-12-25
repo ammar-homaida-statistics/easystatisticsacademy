@@ -308,8 +308,8 @@ Trimmed means remove observations, whereas winsorized means replace them while k
         <thead>
 
           <tr>
-            <th>Trimmed Mean</th>
-            <th>Winsorized Mean</th>
+            <th scope="col">Trimmed Mean</th>
+            <th scope="col">Winsorized Mean</th>
           </tr>
 
         </thead>
@@ -487,8 +487,8 @@ Replacing extreme observations reduces their influence while retaining all data 
         <thead>
 
           <tr>
-            <th>Measure</th>
-            <th>Treatment of Outliers</th>
+            <th scope="col">Measure</th>
+            <th scope="col">Treatment of Outliers</th>
           </tr>
 
         </thead>

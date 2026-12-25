@@ -200,9 +200,9 @@ translation_pair: ev-applications
         <thead>
 
           <tr>
-            <th>Class</th>
-            <th>Mean</th>
-            <th>Standard Deviation</th>
+            <th scope="col">Class</th>
+            <th scope="col">Mean</th>
+            <th scope="col">Standard Deviation</th>
           </tr>
 
         </thead>
@@ -441,8 +441,8 @@ translation_pair: ev-applications
         <thead>
 
           <tr>
-            <th>Question</th>
-            <th>Tool</th>
+            <th scope="col">Question</th>
+            <th scope="col">Tool</th>
           </tr>
 
         </thead>
@@ -516,8 +516,8 @@ translation_pair: ev-applications
         <thead>
 
           <tr>
-            <th>Topic</th>
-            <th>Main Idea</th>
+            <th scope="col">Topic</th>
+            <th scope="col">Main Idea</th>
           </tr>
 
         </thead>

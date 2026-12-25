@@ -74,7 +74,7 @@ P(X=k)=\frac{e^{-\lambda}\lambda^k}{k!},
 
 <h2>فهم مكونات الصيغة</h2>
 <p>تجمع دالة الاحتمال ثلاثة عوامل تؤدي أدوارًا مختلفة:</p>
-<div class="table-wrap"><table><thead><tr><th>الحد</th><th>التفسير</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th scope="col">الحد</th><th scope="col">التفسير</th></tr></thead><tbody>
 <tr><td><span dir="ltr">e<sup>−λ</sup></span></td><td>عامل يضمن تطبيع الاحتمالات في مجموعها.</td></tr>
 <tr><td><span dir="ltr">λ<sup>k</sup></span></td><td>يعكس دور متوسط عدد الأحداث في احتمال العد المحدد.</td></tr>
 <tr><td><span dir="ltr">k!</span></td><td>عامل المضروب المرتبط بعدد الأحداث ويظهر في المقام.</td></tr>
@@ -137,7 +137,7 @@ n\to\infty,\quad p\to0,\quad np\to\lambda.
 <p>يجب في كل تطبيق مواءمة معدل الأحداث مع طول فترة الرصد أو مقدار التعرض، وفحص التغاير الزمني والتجمع والاعتماد.</p>
 
 <h2>المقارنة بين بواسون وذي الحدين</h2>
-<div class="table-wrap"><table><thead><tr><th>التوزيع</th><th>ما الذي يُنمذجه؟</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th scope="col">التوزيع</th><th scope="col">ما الذي يُنمذجه؟</th></tr></thead><tbody>
 <tr><td>ذو الحدين</td><td>عدد النجاحات ضمن عدد ثابت من تجارب برنولي المستقلة والمتساوية في احتمال النجاح.</td></tr>
 <tr><td>بواسون</td><td>عدد الأحداث خلال مجال محدد، بمتوسط عدد أحداث معين، ويمكن اشتقاقه من عملية بواسون عند تحقق شروطها.</td></tr>
 </tbody></table></div>

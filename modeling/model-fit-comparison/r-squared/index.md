@@ -147,8 +147,8 @@ translation_pair: model-fit-r-squared
 
         <thead>
           <tr>
-            <th>R² Value</th>
-            <th>Interpretation</th>
+            <th scope="col">R² Value</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 
@@ -320,8 +320,8 @@ translation_pair: model-fit-r-squared
 
         <thead>
           <tr>
-            <th>Context</th>
-            <th>Typical Expectations</th>
+            <th scope="col">Context</th>
+            <th scope="col">Typical Expectations</th>
           </tr>
         </thead>
 

@@ -102,8 +102,8 @@ translation_pair: fnd-statistical-questions
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
       <thead>
         <tr style="background:#f3f4f6;">
-          <th style="padding:10px; border:1px solid #ddd;">غير إحصائي</th>
-          <th style="padding:10px; border:1px solid #ddd;">إحصائي</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">غير إحصائي</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">إحصائي</th>
         </tr>
       </thead>
       <tbody>

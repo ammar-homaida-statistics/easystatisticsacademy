@@ -258,8 +258,8 @@ p=\tfrac12
         <thead>
 
           <tr>
-            <th>x</th>
-            <th>P(X=x)</th>
+            <th scope="col">x</th>
+            <th scope="col">P(X=x)</th>
           </tr>
 
         </thead>

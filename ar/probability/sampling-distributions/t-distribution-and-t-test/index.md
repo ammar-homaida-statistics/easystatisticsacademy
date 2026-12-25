@@ -156,9 +156,9 @@ translation_pair: sd-t-distribution
         <thead>
 
           <tr>
-            <th>الخاصية</th>
-            <th>التوزيع الطبيعي</th>
-            <th>توزيع <span dir="ltr">t</span></th>
+            <th scope="col">الخاصية</th>
+            <th scope="col">التوزيع الطبيعي</th>
+            <th scope="col">توزيع <span dir="ltr">t</span></th>
           </tr>
 
         </thead>

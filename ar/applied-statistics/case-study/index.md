@@ -223,7 +223,7 @@ ConfidenceInterval(low=np.float64(587.1015716483253), high=np.float64(776.092872
   </div>
 </div>
 <p>الذكر أثقل من شريكته بمقدار 682 غرامًا في المتوسط، وفترة الثقة 95% من 587 إلى 776 غرامًا. وهذا يساوي 20% من متوسط كتلة الإناث البالغ 3,370 غرامًا.</p>
-<p>القيمة الاحتمالية نحو <span dir="ltr" style="white-space:nowrap">10<sup>−22</sup></span>. وهي تدل على أن متوسط فرق يساوي الصفر لا يتفق مع هذه البيانات. لكنها لا تبيّن مقدار الفرق، بل يبيّنه التقدير وفترته. انظر <a href="/applied-statistics/effect-sizes/statistical-vs-practical-significance/" hreflang="en" lang="en" dir="ltr">Statistical vs Practical Significance (English)</a>.</p>
+<p>القيمة الاحتمالية نحو <span dir="ltr" style="white-space:nowrap">10<sup>−22</sup></span>. وهي تدل على أن متوسط فرق يساوي الصفر لا يتفق مع هذه البيانات. لكنها لا تبيّن مقدار الفرق، بل يبيّنه التقدير وفترته. انظر <a href="/ar/applied-statistics/effect-sizes/statistical-vs-practical-significance/">الدلالة الإحصائية مقابل الأهمية العملية</a>.</p>
 
 <h2 id="sensitivity">الخطوة 7: هل تعتمد الإجابة على اختياراتنا؟</h2>
 <p>يعيد تحليل الحساسية الحساب باختيارات معقولة أخرى، وهنا أيضًا باختيار غير مواتٍ.</p>

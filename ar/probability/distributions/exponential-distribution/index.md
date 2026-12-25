@@ -35,7 +35,7 @@ math: true
 
 <h2>العلاقة بتوزيع بواسون</h2>
 <p>يصف <a href="/ar/probability/distributions/poisson-distribution/">توزيع بواسون</a> <strong>عدد الأحداث</strong> في فترة زمنية، بينما يصف الأسي <strong>الانتظار بين الأحداث</strong> ضمن عملية بواسون المتجانسة بمعدل <span dir="ltr">λ</span>.</p>
-<div class="table-wrap"><table><thead><tr><th>التوزيع</th><th>السؤال</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th scope="col">التوزيع</th><th scope="col">السؤال</th></tr></thead><tbody>
 <tr><td>بواسون</td><td>كم حدثًا في مدة معينة؟</td></tr>
 <tr><td>الأسي</td><td>كم الوقت حتى الحدث القادم؟</td></tr>
 </tbody></table></div>
@@ -117,7 +117,7 @@ P(T>s+t\mid T>s)=P(T>t)=e^{-\lambda t},\quad s,t\ge0.
 
 <h2>العلاقة بالتوزيع الهندسي</h2>
 <p><a href="/ar/probability/distributions/geometric-distribution/">التوزيع الهندسي</a> يعدّ <strong>المحاولات المنفصلة</strong> حتى أول نجاح، بينما يمثل الأسي <strong>الزمن المستمر</strong> حتى الحدث القادم. كلا النموذجين يمتلك خاصية انعدام الذاكرة ضمن افتراضاته.</p>
-<div class="table-wrap"><table><thead><tr><th>الصفة</th><th>الهندسي</th><th>الأسي</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th scope="col">الصفة</th><th scope="col">الهندسي</th><th scope="col">الأسي</th></tr></thead><tbody>
 <tr><td>المتغير</td><td>عدد المحاولات حتى أول نجاح</td><td>الوقت حتى الحدث التالي</td></tr>
 <tr><td>القيم</td><td>أعداد صحيحة موجبة</td><td>أزمنة غير سالبة</td></tr>
 <tr><td>المعلمة</td><td>احتمال النجاح p</td><td>المعدل λ</td></tr>

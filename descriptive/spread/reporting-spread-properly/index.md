@@ -151,8 +151,8 @@ translation_pair: reporting-spread-properly
         <thead>
 
           <tr>
-            <th>Measure of Center</th>
-            <th>Common Measure of Spread</th>
+            <th scope="col">Measure of Center</th>
+            <th scope="col">Common Measure of Spread</th>
           </tr>
 
         </thead>
@@ -272,8 +272,8 @@ translation_pair: reporting-spread-properly
         <thead>
 
           <tr>
-            <th>Situation</th>
-            <th>Preferred Measure</th>
+            <th scope="col">Situation</th>
+            <th scope="col">Preferred Measure</th>
           </tr>
 
         </thead>
@@ -377,9 +377,9 @@ translation_pair: reporting-spread-properly
         <thead>
 
           <tr>
-            <th>Variable</th>
-            <th>Mean</th>
-            <th>SD</th>
+            <th scope="col">Variable</th>
+            <th scope="col">Mean</th>
+            <th scope="col">SD</th>
           </tr>
 
         </thead>

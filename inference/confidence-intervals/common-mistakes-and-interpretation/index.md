@@ -203,8 +203,8 @@ translation_pair: common-mistakes-and-interpretation
 
         <thead>
           <tr>
-            <th>Interval Type</th>
-            <th>Meaning</th>
+            <th scope="col">Interval Type</th>
+            <th scope="col">Meaning</th>
           </tr>
         </thead>
 

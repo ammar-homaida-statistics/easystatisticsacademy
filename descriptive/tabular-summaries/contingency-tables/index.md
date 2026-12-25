@@ -164,10 +164,10 @@ and cells contain frequencies for category combinations.
         <thead>
 
           <tr>
-            <th></th>
-            <th>Smoker</th>
-            <th>Non-Smoker</th>
-            <th>Total</th>
+            <th scope="col"></th>
+            <th scope="col">Smoker</th>
+            <th scope="col">Non-Smoker</th>
+            <th scope="col">Total</th>
           </tr>
 
         </thead>

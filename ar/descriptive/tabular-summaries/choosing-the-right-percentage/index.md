@@ -29,7 +29,7 @@ translation_pair: ts-choosing-the-right-percentage
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th></th><th>مدخّن</th><th>غير مدخّن</th><th>المجموع</th></tr>
+<th scope="col"></th><th scope="col">مدخّن</th><th scope="col">غير مدخّن</th><th scope="col">المجموع</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -89,7 +89,7 @@ translation_pair: ts-choosing-the-right-percentage
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>نوع النسبة المئوية</th><th>النتيجة</th></tr>
+<th scope="col">نوع النسبة المئوية</th><th scope="col">النتيجة</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -113,7 +113,7 @@ translation_pair: ts-choosing-the-right-percentage
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>السؤال</th><th>نوع النسبة المئوية</th></tr>
+<th scope="col">السؤال</th><th scope="col">نوع النسبة المئوية</th></tr>
 </thead>
 <tbody>
 <tr>

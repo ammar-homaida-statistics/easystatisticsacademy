@@ -174,8 +174,8 @@ translation_pair: ci-for-difference-of-means-independent
 
         <thead>
           <tr>
-            <th>Difference</th>
-            <th>Interpretation</th>
+            <th scope="col">Difference</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 

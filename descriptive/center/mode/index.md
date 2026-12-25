@@ -471,8 +471,8 @@ The three measures summarize different aspects of the same dataset.
         <thead>
 
           <tr>
-            <th>Measure</th>
-            <th>Value</th>
+            <th scope="col">Measure</th>
+            <th scope="col">Value</th>
           </tr>
 
         </thead>

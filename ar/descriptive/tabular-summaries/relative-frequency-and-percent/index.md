@@ -21,7 +21,7 @@ translation_pair: ts-relative-frequency-and-percent
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>الصف</th><th>عدد الطلاب الناجحين</th></tr>
+<th scope="col">الصف</th><th scope="col">عدد الطلاب الناجحين</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -69,7 +69,7 @@ translation_pair: ts-relative-frequency-and-percent
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>نظام التشغيل</th><th>التكرار</th></tr>
+<th scope="col">نظام التشغيل</th><th scope="col">التكرار</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -85,7 +85,7 @@ translation_pair: ts-relative-frequency-and-percent
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>نظام التشغيل</th><th>التكرار النسبي</th></tr>
+<th scope="col">نظام التشغيل</th><th scope="col">التكرار النسبي</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -106,7 +106,7 @@ translation_pair: ts-relative-frequency-and-percent
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>نظام التشغيل</th><th>النسبة المئوية</th></tr>
+<th scope="col">نظام التشغيل</th><th scope="col">النسبة المئوية</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -124,7 +124,7 @@ translation_pair: ts-relative-frequency-and-percent
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>الفئة</th><th>التكرار</th><th>التكرار النسبي</th><th>النسبة المئوية</th></tr>
+<th scope="col">الفئة</th><th scope="col">التكرار</th><th scope="col">التكرار النسبي</th><th scope="col">النسبة المئوية</th></tr>
 </thead>
 <tbody>
 <tr>

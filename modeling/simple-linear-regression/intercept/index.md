@@ -223,8 +223,8 @@ localStorage.setItem(KEY, JSON.stringify({
 
         <thead>
           <tr>
-            <th>Parameter</th>
-            <th>Role</th>
+            <th scope="col">Parameter</th>
+            <th scope="col">Role</th>
           </tr>
         </thead>
 

@@ -266,8 +266,8 @@ translation_pair: basics-modeling-randomness-mini-cases
         <thead>
 
           <tr>
-            <th>الموضوع</th>
-            <th>الفكرة الرئيسية</th>
+            <th scope="col">الموضوع</th>
+            <th scope="col">الفكرة الرئيسية</th>
           </tr>
 
         </thead>

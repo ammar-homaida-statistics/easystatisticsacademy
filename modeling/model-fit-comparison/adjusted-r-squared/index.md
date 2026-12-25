@@ -312,10 +312,10 @@ translation_pair: adjusted-r-squared
 
         <thead>
           <tr>
-            <th>Model</th>
-            <th>Predictors</th>
-            <th>R²</th>
-            <th>Adjusted R²</th>
+            <th scope="col">Model</th>
+            <th scope="col">Predictors</th>
+            <th scope="col">R²</th>
+            <th scope="col">Adjusted R²</th>
           </tr>
         </thead>
 
@@ -453,9 +453,9 @@ translation_pair: adjusted-r-squared
 
         <thead>
           <tr>
-            <th>Feature</th>
-            <th>R²</th>
-            <th>Adjusted R²</th>
+            <th scope="col">Feature</th>
+            <th scope="col">R²</th>
+            <th scope="col">Adjusted R²</th>
           </tr>
         </thead>
 

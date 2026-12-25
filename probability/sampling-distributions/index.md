@@ -395,8 +395,8 @@ translation_pair: sampling-distributions-hub
           <thead>
 
             <tr>
-              <th>Concept</th>
-              <th>Why it matters for inference</th>
+              <th scope="col">Concept</th>
+              <th scope="col">Why it matters for inference</th>
             </tr>
 
           </thead>

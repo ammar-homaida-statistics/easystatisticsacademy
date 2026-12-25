@@ -145,8 +145,8 @@ translation_pair: inf-sd-vs-se-common-confusion
         <thead>
 
           <tr>
-            <th>السؤال</th>
-            <th>الإجابة</th>
+            <th scope="col">السؤال</th>
+            <th scope="col">الإجابة</th>
           </tr>
 
         </thead>
@@ -338,8 +338,8 @@ translation_pair: inf-sd-vs-se-common-confusion
         <thead>
 
           <tr>
-            <th>التوزيع</th>
-            <th>مقياس الانتشار</th>
+            <th scope="col">التوزيع</th>
+            <th scope="col">مقياس الانتشار</th>
           </tr>
 
         </thead>
@@ -375,8 +375,8 @@ translation_pair: inf-sd-vs-se-common-confusion
         <thead>
 
           <tr>
-            <th>المقياس</th>
-            <th>الغرض</th>
+            <th scope="col">المقياس</th>
+            <th scope="col">الغرض</th>
           </tr>
 
         </thead>

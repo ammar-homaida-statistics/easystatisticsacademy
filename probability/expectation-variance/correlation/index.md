@@ -270,8 +270,8 @@ translation_pair: ev-correlation
         <thead>
 
           <tr>
-            <th>Correlation</th>
-            <th>Interpretation</th>
+            <th scope="col">Correlation</th>
+            <th scope="col">Interpretation</th>
           </tr>
 
         </thead>
@@ -513,12 +513,20 @@ translation_pair: ev-correlation
     <h2>Why Correlation Matters</h2>
 
     <p>
-      Correlation provides a standardized measure of dependence.
+      Correlation provides a standardized measure of linear dependence.
     </p>
 
     <p>
       Unlike covariance,
-      it can be interpreted consistently across different datasets and measurement scales.
+      it does not change when the units of measurement change.
+    </p>
+
+    <p>
+      It still depends on how widely X varies, so equal relationships can give different correlations.
+      Suppose Y = 0.8X + error, where the error has standard deviation 0.6 and is uncorrelated with X.
+      If X has standard deviation 1, the correlation is 0.80.
+      In a group where X has standard deviation 0.5, the line and the error are the same, but the correlation is only 0.55.
+      Compare correlations between datasets only when the spread of the variables is similar.
     </p>
 
     <p>

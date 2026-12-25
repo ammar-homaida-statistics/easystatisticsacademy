@@ -73,7 +73,7 @@ math: true
     </figure>
     <div class="table-wrap"><table>
       <caption>ملخص توزيع متوسطات العينات من المجتمع الأسي</caption>
-      <thead><tr><th>الكمية</th><th>القيمة</th></tr></thead>
+      <thead><tr><th scope="col">الكمية</th><th scope="col">القيمة</th></tr></thead>
       <tbody>
         <tr><td>عدد العينات المحاكاة</td><td id="esa-clt-count" dir="ltr">800</td></tr>
         <tr><td>متوسط المجتمع الحقيقي</td><td id="esa-clt-theory-mean" dir="ltr">1.0000</td></tr>

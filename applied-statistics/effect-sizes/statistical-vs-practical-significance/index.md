@@ -6,6 +6,7 @@ description: "Why a significant result can be unimportant and an important effec
 permalink: /applied-statistics/effect-sizes/statistical-vs-practical-significance/
 sidebar: false
 learning_resource: true
+translation_pair: applied-statistical-vs-practical
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +37,7 @@ learning_resource: true
     </div>
 
     <h1>Statistical vs Practical Significance</h1>
+    <p><a href="/ar/applied-statistics/effect-sizes/statistical-vs-practical-significance/" lang="ar" dir="rtl">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">“Significant” has two meanings. In a statistical report it says that the data are hard to reconcile with no effect.</p>
     <p class="lead">In everyday language it means important. Mixing the two leads to bad decisions.</p>

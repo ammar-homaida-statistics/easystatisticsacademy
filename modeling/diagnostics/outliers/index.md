@@ -201,8 +201,8 @@ translation_pair: diagnosing-outliers
 
         <thead>
           <tr>
-            <th>Concept</th>
-            <th>Meaning</th>
+            <th scope="col">Concept</th>
+            <th scope="col">Meaning</th>
           </tr>
         </thead>
 

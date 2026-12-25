@@ -238,8 +238,8 @@ translation_pair: assumption-robustness
 
         <thead>
           <tr>
-            <th>Assumption</th>
-            <th>Typical Robustness</th>
+            <th scope="col">Assumption</th>
+            <th scope="col">Typical Robustness</th>
           </tr>
         </thead>
 

@@ -154,9 +154,9 @@ localStorage.setItem(KEY, JSON.stringify({
 
         <thead>
           <tr>
-            <th>Question</th>
-            <th>Correlation</th>
-            <th>Regression</th>
+            <th scope="col">Question</th>
+            <th scope="col">Correlation</th>
+            <th scope="col">Regression</th>
           </tr>
         </thead>
 

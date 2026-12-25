@@ -159,8 +159,8 @@ translation_pair: fnd-statistical-thinking
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
       <thead>
         <tr style="background:#f3f4f6;">
-          <th style="padding:10px; border:1px solid #ddd;">التفكير الحتمي</th>
-          <th style="padding:10px; border:1px solid #ddd;">التفكير الإحصائي</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">التفكير الحتمي</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">التفكير الإحصائي</th>
         </tr>
       </thead>
       <tbody>

@@ -110,8 +110,8 @@ translation_pair: ci-and-test-connection
 
         <thead>
           <tr>
-            <th>Method</th>
-            <th>Main Question</th>
+            <th scope="col">Method</th>
+            <th scope="col">Main Question</th>
           </tr>
         </thead>
 
@@ -323,8 +323,8 @@ translation_pair: ci-and-test-connection
 
         <thead>
           <tr>
-            <th>Confidence Interval</th>
-            <th>Equivalent Test Level</th>
+            <th scope="col">Confidence Interval</th>
+            <th scope="col">Equivalent Test Level</th>
           </tr>
         </thead>
 
@@ -543,8 +543,8 @@ translation_pair: ci-and-test-connection
 
         <thead>
           <tr>
-            <th>Confidence Interval Result</th>
-            <th>p-Value Result</th>
+            <th scope="col">Confidence Interval Result</th>
+            <th scope="col">p-Value Result</th>
           </tr>
         </thead>
 

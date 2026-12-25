@@ -547,7 +547,7 @@ D_i=\frac{r_i^2}{p}\cdot\frac{h_{ii}}{1-h_{ii}}
       <h3>Diagnostics for every observation</h3>
       <div class="table-wrap" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain" tabindex="0" role="region" aria-label="Scrollable Cook distance diagnostic table"><table>
         <caption>Residuals, leverage and Cook's distance from the full OLS model</caption>
-        <thead><tr><th>Observation</th><th>Residual</th><th>Leverage</th><th>Cook's D</th></tr></thead>
+        <thead><tr><th scope="col">Observation</th><th scope="col">Residual</th><th scope="col">Leverage</th><th scope="col">Cook's D</th></tr></thead>
         <tbody id="esa-cook-table"></tbody>
       </table></div>
       <div class="concept-box" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain" tabindex="0" role="region" aria-label="Cook distance equation">

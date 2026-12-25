@@ -209,8 +209,8 @@ translation_pair: model-selection-thinking
 
         <thead>
           <tr>
-            <th>Consideration</th>
-            <th>Question</th>
+            <th scope="col">Consideration</th>
+            <th scope="col">Question</th>
           </tr>
         </thead>
 

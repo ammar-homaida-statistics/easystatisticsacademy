@@ -165,8 +165,8 @@ translation_pair: applied-assumption-violations
 
         <thead>
           <tr>
-            <th>Violation Severity</th>
-            <th>Potential Impact</th>
+            <th scope="col">Violation Severity</th>
+            <th scope="col">Potential Impact</th>
           </tr>
         </thead>
 

@@ -53,7 +53,7 @@ E_i=n p_i,\quad \sum_{i=1}^{k}p_i=1.
 <h3>المشاهَد والمتوقَّع حسب الفئة</h3>
 <svg id="esa-gof-chart" viewBox="0 0 540 205" role="img" aria-label="الأعمدة المشاهدة والمتوقعة بحسب الفئة"></svg>
 <p class="muted-mini">اللون الأخضر المزرق: المشاهَد؛ الرمادي: المتوقَّع.</p>
-<div class="table-wrap"><table><caption>مساهمة كل فئة في إحصائية بيرسون</caption><thead><tr><th>الفئة</th><th>المشاهَد</th><th>احتمال العدم</th><th>المتوقَّع</th><th>(O−E)²/E</th></tr></thead><tbody id="esa-gof-table"></tbody></table></div>
+<div class="table-wrap"><table><caption>مساهمة كل فئة في إحصائية بيرسون</caption><thead><tr><th scope="col">الفئة</th><th scope="col">المشاهَد</th><th scope="col">احتمال العدم</th><th scope="col">المتوقَّع</th><th scope="col">(O−E)²/E</th></tr></thead><tbody id="esa-gof-table"></tbody></table></div>
 <p>إجمالي المشاهدات: <output id="esa-gof-n">60</output>؛ إحصائية χ²: <output id="esa-gof-chi">1.600000</output>؛ درجات الحرية: <output id="esa-gof-df">5</output>؛ القيمة الاحتمالية: <output id="esa-gof-p">0.901249</output>.</p>
 <p id="esa-gof-warning" role="status" aria-live="polite">جميع التكرارات المتوقعة لا تقل عن 5.</p>
 <p id="esa-gof-decision">عند α=0.05 لا نرفض الفرضية الصفرية المحددة مسبقًا.</p>

@@ -1178,3 +1178,24 @@
 - id: hypothesis-testing-summary
   en: /inference/hypothesis-testing/summary/
   ar: /ar/inference/hypothesis-testing/summary/
+- id: effect-sizes-interpretation-hub
+  en: /applied-statistics/effect-sizes/
+  ar: /ar/applied-statistics/effect-sizes/
+- id: applied-what-is-effect-size
+  en: /applied-statistics/effect-sizes/what-is-effect-size/
+  ar: /ar/applied-statistics/effect-sizes/what-is-effect-size/
+- id: applied-statistical-vs-practical
+  en: /applied-statistics/effect-sizes/statistical-vs-practical-significance/
+  ar: /ar/applied-statistics/effect-sizes/statistical-vs-practical-significance/
+- id: applied-direction-and-strength
+  en: /applied-statistics/effect-sizes/direction-and-strength/
+  ar: /ar/applied-statistics/effect-sizes/direction-and-strength/
+- id: applied-intervals-in-interpretation
+  en: /applied-statistics/effect-sizes/confidence-intervals-in-interpretation/
+  ar: /ar/applied-statistics/effect-sizes/confidence-intervals-in-interpretation/
+- id: applied-interpretation-mistakes
+  en: /applied-statistics/effect-sizes/common-interpretation-mistakes/
+  ar: /ar/applied-statistics/effect-sizes/common-interpretation-mistakes/
+- id: software-two-categorical-variables
+  en: /software/two-categorical-variables/
+  ar: /ar/software/two-categorical-variables/

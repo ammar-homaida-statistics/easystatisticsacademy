@@ -127,8 +127,8 @@ translation_pair: mr-dummy-variables
 
         <thead>
           <tr>
-            <th>Value</th>
-            <th>Meaning</th>
+            <th scope="col">Value</th>
+            <th scope="col">Meaning</th>
           </tr>
         </thead>
 
@@ -177,8 +177,8 @@ translation_pair: mr-dummy-variables
 
         <thead>
           <tr>
-            <th>Group</th>
-            <th>Dummy Variable</th>
+            <th scope="col">Group</th>
+            <th scope="col">Dummy Variable</th>
           </tr>
         </thead>
 
@@ -280,8 +280,8 @@ translation_pair: mr-dummy-variables
 
         <thead>
           <tr>
-            <th>Category</th>
-            <th>Dummy Variable</th>
+            <th scope="col">Category</th>
+            <th scope="col">Dummy Variable</th>
           </tr>
         </thead>
 

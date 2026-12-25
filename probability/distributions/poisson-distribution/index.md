@@ -240,8 +240,8 @@ translation_pair: poisson-distribution
         <thead>
 
           <tr>
-            <th>Term</th>
-            <th>Role</th>
+            <th scope="col">Term</th>
+            <th scope="col">Role</th>
           </tr>
 
         </thead>
@@ -462,8 +462,8 @@ translation_pair: poisson-distribution
         <thead>
 
           <tr>
-            <th>Distribution</th>
-            <th>Models</th>
+            <th scope="col">Distribution</th>
+            <th scope="col">Models</th>
           </tr>
 
         </thead>

@@ -150,8 +150,8 @@ translation_pair: critical-values-z-and-t
         <thead>
 
           <tr>
-            <th>Confidence Level</th>
-            <th>Coverage Goal</th>
+            <th scope="col">Confidence Level</th>
+            <th scope="col">Coverage Goal</th>
           </tr>
 
         </thead>
@@ -228,8 +228,8 @@ P(-1.96\le Z\le1.96)\approx0.95,\qquad Z\sim N(0,1)
         <thead>
 
           <tr>
-            <th>Confidence Level</th>
-            <th>z Critical Value</th>
+            <th scope="col">Confidence Level</th>
+            <th scope="col">z Critical Value</th>
           </tr>
 
         </thead>
@@ -440,8 +440,8 @@ P(-1.96\le Z\le1.96)\approx0.95,\qquad Z\sim N(0,1)
         <thead>
 
           <tr>
-            <th>95% Confidence</th>
-            <th>Critical Value</th>
+            <th scope="col">95% Confidence</th>
+            <th scope="col">Critical Value</th>
           </tr>
 
         </thead>
@@ -482,8 +482,8 @@ P(-1.96\le Z\le1.96)\approx0.95,\qquad Z\sim N(0,1)
         <thead>
 
           <tr>
-            <th>Situation</th>
-            <th>Use</th>
+            <th scope="col">Situation</th>
+            <th scope="col">Use</th>
           </tr>
 
         </thead>

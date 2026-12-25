@@ -213,8 +213,8 @@ translation_pair: vis-bar-charts
 
         <thead>
           <tr>
-            <th>Blood Type</th>
-            <th>Frequency</th>
+            <th scope="col">Blood Type</th>
+            <th scope="col">Frequency</th>
           </tr>
         </thead>
 
@@ -362,8 +362,8 @@ translation_pair: vis-bar-charts
         <thead>
 
           <tr>
-            <th>Bar Chart</th>
-            <th>Histogram</th>
+            <th scope="col">Bar Chart</th>
+            <th scope="col">Histogram</th>
           </tr>
 
         </thead>

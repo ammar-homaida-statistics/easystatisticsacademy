@@ -121,8 +121,8 @@ translation_pair: mr-interactions
 
         <thead>
           <tr>
-            <th>Coefficient</th>
-            <th>Meaning when X₁X₂ is in the model</th>
+            <th scope="col">Coefficient</th>
+            <th scope="col">Meaning when X₁X₂ is in the model</th>
           </tr>
         </thead>
 

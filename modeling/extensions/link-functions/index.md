@@ -242,8 +242,8 @@ translation_pair: ext-link-functions
 
         <thead>
           <tr>
-            <th>Model</th>
-            <th>Link Function</th>
+            <th scope="col">Model</th>
+            <th scope="col">Link Function</th>
           </tr>
         </thead>
 

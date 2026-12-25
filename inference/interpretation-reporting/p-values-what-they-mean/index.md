@@ -369,8 +369,8 @@ translation_pair: p-values-what-they-mean
 
         <thead>
           <tr>
-            <th>P-Value</th>
-            <th>General Interpretation</th>
+            <th scope="col">P-Value</th>
+            <th scope="col">General Interpretation</th>
           </tr>
         </thead>
 

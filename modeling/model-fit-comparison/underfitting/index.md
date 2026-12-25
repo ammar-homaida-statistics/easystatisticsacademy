@@ -259,9 +259,9 @@ translation_pair: underfitting
 
         <thead>
           <tr>
-            <th>Feature</th>
-            <th>Underfitting</th>
-            <th>Overfitting</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Underfitting</th>
+            <th scope="col">Overfitting</th>
           </tr>
         </thead>
 

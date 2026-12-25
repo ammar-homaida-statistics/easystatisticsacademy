@@ -148,8 +148,8 @@ translation_pair: mr-model-structure
 
         <thead>
           <tr>
-            <th>Symbol</th>
-            <th>Meaning</th>
+            <th scope="col">Symbol</th>
+            <th scope="col">Meaning</th>
           </tr>
         </thead>
 

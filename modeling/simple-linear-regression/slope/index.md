@@ -258,8 +258,8 @@ localStorage.setItem(KEY, JSON.stringify({
 
         <thead>
           <tr>
-            <th>Feature</th>
-            <th>Meaning</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Meaning</th>
           </tr>
         </thead>
 

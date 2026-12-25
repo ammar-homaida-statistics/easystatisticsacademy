@@ -289,8 +289,8 @@ translation_pair: basics-independence-vs-disjointness
         <thead>
 
           <tr>
-            <th>Independent Events</th>
-            <th>Mutually Exclusive Events</th>
+            <th scope="col">Independent Events</th>
+            <th scope="col">Mutually Exclusive Events</th>
           </tr>
 
         </thead>

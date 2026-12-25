@@ -77,7 +77,7 @@ f_T(t)=\lambda e^{-\lambda t},\quad t\ge0.
 
 <h2>تفسير معلمة الشكل</h2>
 <p>إذا كان <span dir="ltr">α=r</span> عددًا صحيحًا موجبًا، يمثل <span dir="ltr">r</span> ترتيب الحدث المنتظَر في عملية بواسون المتجانسة. عند <span dir="ltr">r=2</span> ننتظر الحدث الثاني، وعند <span dir="ltr">r=5</span> ننتظر الخامس.</p>
-<div class="table-wrap"><table><thead><tr><th>الشكل</th><th>تفسيره في إرلانغ</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th scope="col">الشكل</th><th scope="col">تفسيره في إرلانغ</th></tr></thead><tbody>
 <tr><td dir="ltr">r=1</td><td>انتظار الحدث الأول: توزيع أسي</td></tr>
 <tr><td dir="ltr">r=3</td><td>انتظار الحدث الثالث</td></tr>
 <tr><td dir="ltr">r=5</td><td>انتظار الحدث الخامس</td></tr>

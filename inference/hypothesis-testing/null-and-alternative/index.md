@@ -198,8 +198,8 @@ H_a:\ \mu\neq500\ \mathrm{mL}
 
         <thead>
           <tr>
-            <th>Allowed in H₀</th>
-            <th>Not Used Alone in H₀</th>
+            <th scope="col">Allowed in H₀</th>
+            <th scope="col">Not Used Alone in H₀</th>
           </tr>
         </thead>
 
@@ -297,8 +297,8 @@ H_a:\ \mu<\mu_0
         <thead>
 
           <tr>
-            <th>Research Question</th>
-            <th>Alternative Form</th>
+            <th scope="col">Research Question</th>
+            <th scope="col">Alternative Form</th>
           </tr>
 
         </thead>
@@ -362,8 +362,8 @@ H_a:\ p>0.50
 
         <thead>
           <tr>
-            <th>Statistics</th>
-            <th>Courtroom Analogy</th>
+            <th scope="col">Statistics</th>
+            <th scope="col">Courtroom Analogy</th>
           </tr>
         </thead>
 

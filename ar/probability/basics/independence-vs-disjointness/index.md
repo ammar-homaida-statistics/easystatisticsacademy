@@ -183,8 +183,8 @@ translation_pair: basics-independence-vs-disjointness
         <thead>
 
           <tr>
-            <th>الأحداث المستقلة</th>
-            <th>الأحداث المتنافية</th>
+            <th scope="col">الأحداث المستقلة</th>
+            <th scope="col">الأحداث المتنافية</th>
           </tr>
 
         </thead>

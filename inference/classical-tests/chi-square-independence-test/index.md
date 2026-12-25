@@ -164,10 +164,10 @@ sidebar: false
         <thead>
 
           <tr>
-            <th></th>
-            <th>Prefers A</th>
-            <th>Prefers B</th>
-            <th>Total</th>
+            <th scope="col"></th>
+            <th scope="col">Prefers A</th>
+            <th scope="col">Prefers B</th>
+            <th scope="col">Total</th>
           </tr>
 
         </thead>
@@ -351,8 +351,8 @@ sidebar: false
 
         <thead>
           <tr>
-            <th>χ² Value</th>
-            <th>Interpretation</th>
+            <th scope="col">χ² Value</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 
@@ -571,9 +571,9 @@ sidebar: false
         <thead>
 
           <tr>
-            <th>Feature</th>
-            <th>Goodness-of-Fit</th>
-            <th>Independence Test</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Goodness-of-Fit</th>
+            <th scope="col">Independence Test</th>
           </tr>
 
         </thead>

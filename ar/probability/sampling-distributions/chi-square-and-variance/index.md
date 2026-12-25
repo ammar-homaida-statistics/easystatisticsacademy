@@ -471,8 +471,8 @@ translation_pair: sd-chi-square-and-variance
         <thead>
 
           <tr>
-            <th>التوزيع</th>
-            <th>الاستعمال الرئيس</th>
+            <th scope="col">التوزيع</th>
+            <th scope="col">الاستعمال الرئيس</th>
           </tr>
 
         </thead>

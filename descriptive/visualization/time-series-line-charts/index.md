@@ -400,8 +400,8 @@ translation_pair: vis-time-series-line-charts
         <thead>
 
           <tr>
-            <th>Line Chart</th>
-            <th>Bar Chart</th>
+            <th scope="col">Line Chart</th>
+            <th scope="col">Bar Chart</th>
           </tr>
 
         </thead>

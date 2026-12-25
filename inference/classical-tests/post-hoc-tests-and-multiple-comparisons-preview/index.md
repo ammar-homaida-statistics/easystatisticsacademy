@@ -281,8 +281,8 @@ P(\text{at least one false positive})
 
         <thead>
           <tr>
-            <th>Procedure</th>
-            <th>Main Purpose</th>
+            <th scope="col">Procedure</th>
+            <th scope="col">Main Purpose</th>
           </tr>
         </thead>
 
@@ -462,9 +462,9 @@ p_{ij}=P\!\left(Q_{k,\,N-k}\ge q_{ij}\right),\qquad
 
         <thead>
           <tr>
-            <th>Approach</th>
-            <th>Type I Error</th>
-            <th>Power</th>
+            <th scope="col">Approach</th>
+            <th scope="col">Type I Error</th>
+            <th scope="col">Power</th>
           </tr>
         </thead>
 

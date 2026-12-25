@@ -107,8 +107,8 @@ translation_pair: inf-practical-inference-what-can-we-claim
 
         <thead>
           <tr>
-            <th>Design Feature</th>
-            <th>Supports</th>
+            <th scope="col">Design Feature</th>
+            <th scope="col">Supports</th>
           </tr>
         </thead>
 
@@ -306,8 +306,8 @@ translation_pair: inf-practical-inference-what-can-we-claim
 
         <thead>
           <tr>
-            <th>Evidence</th>
-            <th>Reasonable Claim</th>
+            <th scope="col">Evidence</th>
+            <th scope="col">Reasonable Claim</th>
           </tr>
         </thead>
 

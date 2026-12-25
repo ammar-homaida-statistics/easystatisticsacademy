@@ -126,9 +126,9 @@ translation_pair: ev-applications
         <thead>
 
           <tr>
-            <th>الصف</th>
-            <th>المتوسط</th>
-            <th>الانحراف المعياري</th>
+            <th scope="col">الصف</th>
+            <th scope="col">المتوسط</th>
+            <th scope="col">الانحراف المعياري</th>
           </tr>
 
         </thead>
@@ -302,8 +302,8 @@ translation_pair: ev-applications
         <thead>
 
           <tr>
-            <th>السؤال</th>
-            <th>الأداة</th>
+            <th scope="col">السؤال</th>
+            <th scope="col">الأداة</th>
           </tr>
 
         </thead>
@@ -370,8 +370,8 @@ translation_pair: ev-applications
         <thead>
 
           <tr>
-            <th>الموضوع</th>
-            <th>الفكرة الرئيسية</th>
+            <th scope="col">الموضوع</th>
+            <th scope="col">الفكرة الرئيسية</th>
           </tr>
 
         </thead>

@@ -35,7 +35,7 @@ translation_pair: dv-valid-vs-invalid-operations
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>لون العينين</th><th>الرمز</th></tr>
+<th scope="col">لون العينين</th><th scope="col">الرمز</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -62,7 +62,7 @@ translation_pair: dv-valid-vs-invalid-operations
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>كمّي (Scale)</th><th>العمليات الصالحة</th></tr>
+<th scope="col">كمّي (Scale)</th><th scope="col">العمليات الصالحة</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -115,7 +115,7 @@ translation_pair: dv-valid-vs-invalid-operations
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>الرضا</th><th>الرمز</th></tr>
+<th scope="col">الرضا</th><th scope="col">الرمز</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -185,7 +185,7 @@ translation_pair: dv-valid-vs-invalid-operations
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>المتغير</th><th>هل للمتوسط معنى؟</th></tr>
+<th scope="col">المتغير</th><th scope="col">هل للمتوسط معنى؟</th></tr>
 </thead>
 <tbody>
 <tr>

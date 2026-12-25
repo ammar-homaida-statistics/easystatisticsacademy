@@ -123,8 +123,8 @@ translation_pair: checking-normality-what-and-why
 
         <thead>
           <tr>
-            <th>Method</th>
-            <th>Normality Typically Applies To</th>
+            <th scope="col">Method</th>
+            <th scope="col">Normality Typically Applies To</th>
           </tr>
         </thead>
 

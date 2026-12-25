@@ -39,7 +39,7 @@ translation_pair: dv-discrete-vs-continuous
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>المتغير</th><th>القيم الممكنة</th></tr>
+<th scope="col">المتغير</th><th scope="col">القيم الممكنة</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -68,7 +68,7 @@ translation_pair: dv-discrete-vs-continuous
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>المتغير</th><th>القيم الممكنة</th></tr>
+<th scope="col">المتغير</th><th scope="col">القيم الممكنة</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -88,7 +88,7 @@ translation_pair: dv-discrete-vs-continuous
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>منفصل</th><th>متصل</th></tr>
+<th scope="col">منفصل</th><th scope="col">متصل</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -153,7 +153,7 @@ translation_pair: dv-discrete-vs-continuous
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>المتغير</th><th>النوع</th></tr>
+<th scope="col">المتغير</th><th scope="col">النوع</th></tr>
 </thead>
 <tbody>
 <tr>

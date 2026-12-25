@@ -297,8 +297,8 @@ translation_pair: what-is-a-hypothesis-test
 
         <thead>
           <tr>
-            <th>Explanation</th>
-            <th>Meaning</th>
+            <th scope="col">Explanation</th>
+            <th scope="col">Meaning</th>
           </tr>
         </thead>
 

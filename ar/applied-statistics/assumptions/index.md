@@ -401,8 +401,8 @@ translation_pair: assumptions-validity-hub
       → العودة إلى الإحصاء التطبيقي
     </a>
 
-    <a class="btn" href="/applied-statistics/effect-sizes/" hreflang="en" lang="en" dir="ltr">
-      Next Block: Effect Sizes &amp; Interpretation (English)
+    <a class="btn" href="/ar/applied-statistics/effect-sizes/">
+      الوحدة التالية: أحجام الأثر والتفسير ←
     </a>
 
   </div>

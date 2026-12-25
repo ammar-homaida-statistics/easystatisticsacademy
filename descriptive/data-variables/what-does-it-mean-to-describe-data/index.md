@@ -88,7 +88,7 @@ translation_pair: dv-what-does-it-mean-to-describe-data
       <table>
         <thead>
           <tr>
-            <th>Scores</th>
+            <th scope="col">Scores</th>
           </tr>
         </thead>
         <tbody>
@@ -150,8 +150,8 @@ making patterns easier to understand than raw values alone.
       <table>
         <thead>
           <tr>
-            <th>Question</th>
-            <th>Common Tool</th>
+            <th scope="col">Question</th>
+            <th scope="col">Common Tool</th>
           </tr>
         </thead>
         <tbody>

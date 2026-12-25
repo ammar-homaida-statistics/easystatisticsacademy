@@ -16,3 +16,4 @@ exclude:
   - vendor/gems/
   - vendor/ruby/
   - navigation-map.md
+  - site-structure.md

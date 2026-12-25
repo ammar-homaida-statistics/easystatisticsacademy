@@ -172,7 +172,7 @@ s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}},\qquad n\ge 2
       </dl>
       <div role="region" tabindex="0" aria-label="Scrollable deviations table" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
         <table style="width:100%;min-width:480px"><caption>Individual contributions to the sum of squared deviations</caption>
-          <thead><tr><th>i</th><th>Observation</th><th>Deviation from mean</th><th>Squared deviation</th></tr></thead>
+          <thead><tr><th scope="col">i</th><th scope="col">Observation</th><th scope="col">Deviation from mean</th><th scope="col">Squared deviation</th></tr></thead>
           <tbody id="esa-sd-table"></tbody>
         </table>
       </div>
@@ -191,8 +191,8 @@ s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}},\qquad n\ge 2
 
         <thead>
           <tr>
-            <th>Measure</th>
-            <th>Symbol</th>
+            <th scope="col">Measure</th>
+            <th scope="col">Symbol</th>
           </tr>
         </thead>
 
@@ -474,7 +474,7 @@ s=\sqrt{\frac{\sum_{i=1}^{5}(10-10)^2}{5-1}}=0
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Interval around the population mean</th><th>Approximate percentage</th></tr>
+          <tr><th scope="col">Interval around the population mean</th><th scope="col">Approximate percentage</th></tr>
         </thead>
         <tbody>
           <tr><td>Mean ± 1 standard deviation</td><td>68% (about 68.27%)</td></tr>

@@ -185,7 +185,7 @@ translation_pair: missing-data
     <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Observed and missing data table">
       <table style="min-width:420px;width:100%">
         <caption>Missing entries are hidden from the estimator; the true values are shown for teaching only.</caption>
-        <thead><tr><th>Record</th><th>Observed group</th><th>True value</th><th>Available value</th><th>Mean-imputed value</th></tr></thead>
+        <thead><tr><th scope="col">Record</th><th scope="col">Observed group</th><th scope="col">True value</th><th scope="col">Available value</th><th scope="col">Mean-imputed value</th></tr></thead>
         <tbody id="esa-md-table"></tbody>
       </table>
     </div>

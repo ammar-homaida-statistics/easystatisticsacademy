@@ -163,7 +163,7 @@ E(p\mid\text{data})=\frac{10}{14}\approx0.714286.
 <p>النسبة المشاهدة هي <span dir="ltr">8/10=0.8</span>، لكنها لا تساوي بالضرورة المتوسط اللاحق الذي يتأثر بالتوزيع السابق. ويوضح ذلك الفرق بين <strong>النسبة المشاهدة</strong> و<strong>توزيع عدم اليقين حول احتمال النجاح</strong>.</p>
 
 <h2>العلاقة بتوزيعات أخرى</h2>
-<div class="table-wrap"><table><thead><tr><th>التوزيع</th><th>دوره المعتاد</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th scope="col">التوزيع</th><th scope="col">دوره المعتاد</th></tr></thead><tbody>
 <tr><td><a href="/ar/probability/distributions/binomial-distribution/">ذو الحدين</a></td><td>عدد النجاحات خلال عدد محدد من المحاولات المستقلة، عند احتمال نجاح ثابت</td></tr>
 <tr><td>برنولي</td><td>نتيجة محاولة ثنائية واحدة عند احتمال نجاح محدد</td></tr>
 <tr><td><a href="/ar/probability/distributions/gamma-distribution/">غاما</a></td><td>متغير موجب، ويتصل بدالة غاما المستخدمة في دالة بيتا</td></tr>

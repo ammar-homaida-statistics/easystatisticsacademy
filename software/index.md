@@ -105,7 +105,8 @@ sidebar: false
 
       <p><a class="btn btn-outline" href="/software/import-to-description/">Guide 1: from a CSV file to a description</a></p>
       <p><a class="btn btn-outline" href="/software/compare-two-groups/">Guide 2: comparing two groups</a></p>
-      <span class="pill">2 guides available · more planned</span>
+      <p><a class="btn btn-outline" href="/software/two-categorical-variables/">Guide 3: two categorical variables</a></p>
+      <span class="pill">3 guides available · more planned</span>
     </div>
 
     <!-- PYTHON -->
@@ -125,7 +126,8 @@ sidebar: false
 
       <p><a class="btn btn-outline" href="/software/import-to-description/">Guide 1: from a CSV file to a description</a></p>
       <p><a class="btn btn-outline" href="/software/compare-two-groups/">Guide 2: comparing two groups</a></p>
-      <span class="pill">2 guides available · more planned</span>
+      <p><a class="btn btn-outline" href="/software/two-categorical-variables/">Guide 3: two categorical variables</a></p>
+      <span class="pill">3 guides available · more planned</span>
     </div>
 
     <!-- EXCEL -->

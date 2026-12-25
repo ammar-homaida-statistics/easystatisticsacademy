@@ -22,8 +22,8 @@ translation_pair: vis-why-visualization-matters
 <table>
 <thead>
 <tr>
-<th>القسم</th>
-<th>عدد الموظفين</th>
+<th scope="col">القسم</th>
+<th scope="col">عدد الموظفين</th>
 </tr>
 </thead>
 <tbody>
@@ -84,8 +84,8 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <table>
 <thead>
 <tr>
-<th>الشهر</th>
-<th>المبيعات</th>
+<th scope="col">الشهر</th>
+<th scope="col">المبيعات</th>
 </tr>
 </thead>
 <tbody>

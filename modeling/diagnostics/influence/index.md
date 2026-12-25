@@ -157,8 +157,8 @@ translation_pair: influence
 
         <thead>
           <tr>
-            <th>Concept</th>
-            <th>Focus</th>
+            <th scope="col">Concept</th>
+            <th scope="col">Focus</th>
           </tr>
         </thead>
 

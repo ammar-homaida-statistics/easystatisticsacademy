@@ -205,10 +205,10 @@ translation_pair: fnd-measurement-scales
     <table style="width:100%; border-collapse:collapse;">
       <thead>
         <tr style="background:#f3f4f6;">
-          <th style="padding:10px; border:1px solid #ddd;">المقياس</th>
-          <th style="padding:10px; border:1px solid #ddd;">ترتيب</th>
-          <th style="padding:10px; border:1px solid #ddd;">فترات متساوية</th>
-          <th style="padding:10px; border:1px solid #ddd;">صفر حقيقي</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">المقياس</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">ترتيب</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">فترات متساوية</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">صفر حقيقي</th>
         </tr>
       </thead>
       <tbody>

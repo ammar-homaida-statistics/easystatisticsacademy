@@ -86,8 +86,8 @@ translation_pair: basics-what-is-probability
         <thead>
 
           <tr>
-            <th>الاحتمالات</th>
-            <th>المعنى</th>
+            <th scope="col">الاحتمالات</th>
+            <th scope="col">المعنى</th>
           </tr>
 
         </thead>
@@ -140,8 +140,8 @@ translation_pair: basics-what-is-probability
         <thead>
 
           <tr>
-            <th>الاحتمالات</th>
-            <th>النسبة المئوية</th>
+            <th scope="col">الاحتمالات</th>
+            <th scope="col">النسبة المئوية</th>
           </tr>
 
         </thead>

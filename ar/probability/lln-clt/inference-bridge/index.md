@@ -50,8 +50,8 @@ translation_pair: lln-inference-bridge
         <thead>
 
           <tr>
-            <th>الاحتمال</th>
-            <th>الإحصاء</th>
+            <th scope="col">الاحتمال</th>
+            <th scope="col">الإحصاء</th>
           </tr>
 
         </thead>
@@ -179,8 +179,8 @@ translation_pair: lln-inference-bridge
         <thead>
 
           <tr>
-            <th>المعلمة</th>
-            <th>التقدير النقطي</th>
+            <th scope="col">المعلمة</th>
+            <th scope="col">التقدير النقطي</th>
           </tr>
 
         </thead>

@@ -254,8 +254,8 @@ translation_pair: found-signal-noise
 
         <thead>
           <tr>
-            <th>Situation</th>
-            <th>Signal Strength</th>
+            <th scope="col">Situation</th>
+            <th scope="col">Signal Strength</th>
           </tr>
         </thead>
 

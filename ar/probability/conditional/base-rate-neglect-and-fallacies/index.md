@@ -44,7 +44,7 @@ P(D\mid +)=\frac{0.01(0.90)}{0.01(0.90)+0.99(0.05)}=\frac{0.009}{0.0585}\approx0
   <p><strong>الاحتمال الكلي للنتيجة الإيجابية:</strong> <output id="esa-bayes-plus-prob" dir="ltr">—</output>؛ <strong>وللنتيجة السلبية:</strong> <output id="esa-bayes-minus-prob" dir="ltr">—</output>.</p>
   <div class="table-wrap"><table>
     <caption>التكرارات المتوقعة من بين 10,000 فرد افتراضي (قد تكون كسوراً)</caption>
-    <thead><tr><th>الحالة الفعلية</th><th>نتيجة إيجابية</th><th>نتيجة سلبية</th></tr></thead>
+    <thead><tr><th scope="col">الحالة الفعلية</th><th scope="col">نتيجة إيجابية</th><th scope="col">نتيجة سلبية</th></tr></thead>
     <tbody>
       <tr><th scope="row">الحالة موجودة</th><td><output id="esa-bayes-tp" dir="ltr">—</output></td><td><output id="esa-bayes-fn" dir="ltr">—</output></td></tr>
       <tr><th scope="row">الحالة غير موجودة</th><td><output id="esa-bayes-fp" dir="ltr">—</output></td><td><output id="esa-bayes-tn" dir="ltr">—</output></td></tr>

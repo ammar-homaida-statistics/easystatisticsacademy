@@ -128,10 +128,10 @@ translation_pair: ts-choosing-the-right-percentage
 
         <thead>
           <tr>
-            <th></th>
-            <th>Smoker</th>
-            <th>Non-Smoker</th>
-            <th>Total</th>
+            <th scope="col"></th>
+            <th scope="col">Smoker</th>
+            <th scope="col">Non-Smoker</th>
+            <th scope="col">Total</th>
           </tr>
         </thead>
 
@@ -296,8 +296,8 @@ translation_pair: ts-choosing-the-right-percentage
 
         <thead>
           <tr>
-            <th>Percentage Type</th>
-            <th>Result</th>
+            <th scope="col">Percentage Type</th>
+            <th scope="col">Result</th>
           </tr>
         </thead>
 
@@ -358,8 +358,8 @@ The same frequency can produce different percentages depending on the denominato
 
         <thead>
           <tr>
-            <th>Question</th>
-            <th>Percentage Type</th>
+            <th scope="col">Question</th>
+            <th scope="col">Percentage Type</th>
           </tr>
         </thead>
 

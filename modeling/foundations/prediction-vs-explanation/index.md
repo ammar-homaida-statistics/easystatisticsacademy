@@ -241,9 +241,9 @@ translation_pair: found-prediction-vs-explanation
 
         <thead>
           <tr>
-            <th>Priority</th>
-            <th>Explanation</th>
-            <th>Prediction</th>
+            <th scope="col">Priority</th>
+            <th scope="col">Explanation</th>
+            <th scope="col">Prediction</th>
           </tr>
         </thead>
 
@@ -504,8 +504,8 @@ translation_pair: found-prediction-vs-explanation
 
         <thead>
           <tr>
-            <th>Problem</th>
-            <th>Primary Goal</th>
+            <th scope="col">Problem</th>
+            <th scope="col">Primary Goal</th>
           </tr>
         </thead>
 

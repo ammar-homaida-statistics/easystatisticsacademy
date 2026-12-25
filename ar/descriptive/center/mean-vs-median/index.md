@@ -94,7 +94,7 @@ math: true
   <script src="/js/mean-median-explorer.js" defer></script>
 
   <h2>الفرق الجوهري</h2>
-  <div class="table-wrap"><table><thead><tr><th>المتوسط الحسابي</th><th>الوسيط</th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th scope="col">المتوسط الحسابي</th><th scope="col">الوسيط</th></tr></thead><tbody>
   <tr><td>يعتمد على جميع القيم ومقاديرها</td><td>يعتمد على الترتيب والقيم الوسطى</td></tr>
   <tr><td>حساس للقيم المتطرفة</td><td>أكثر مقاومة للقيم المتطرفة</td></tr>
   <tr><td>يمثل نقطة التوازن الحسابية</td><td>يمثل موقع المنتصف في الترتيب</td></tr>
@@ -115,7 +115,7 @@ math: true
 
   <h2>المتوسط والوسيط بوصفهما مؤشرين لشكل التوزيع</h2>
   <img src="{{ 'descriptive/images/mean-median-skewness.png' | relative_url }}" width="1200" height="400" alt="مقارنة مواضع المتوسط والوسيط في توزيعات متناظرة وملتوية" style="margin-top:15px;max-width:100%;height:auto">
-  <div class="table-wrap"><table><thead><tr><th>العلاقة التقريبية</th><th>ما قد تشير إليه</th></tr></thead><tbody>
+  <div class="table-wrap"><table><thead><tr><th scope="col">العلاقة التقريبية</th><th scope="col">ما قد تشير إليه</th></tr></thead><tbody>
   <tr><td dir="ltr">Mean ≈ Median</td><td>تناظر تقريبي محتمل</td></tr>
   <tr><td dir="ltr">Mean &gt; Median</td><td>التواء موجب أو قيم كبيرة مؤثرة</td></tr>
   <tr><td dir="ltr">Mean &lt; Median</td><td>التواء سالب أو قيم صغيرة مؤثرة</td></tr>

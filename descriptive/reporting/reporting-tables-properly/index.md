@@ -317,9 +317,9 @@ translation_pair: rep-reporting-tables-properly
         <thead>
 
           <tr>
-            <th>Department</th>
-            <th>Employees</th>
-            <th>Average Salary (USD)</th>
+            <th scope="col">Department</th>
+            <th scope="col">Employees</th>
+            <th scope="col">Average Salary (USD)</th>
           </tr>
 
         </thead>

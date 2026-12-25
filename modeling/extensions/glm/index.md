@@ -173,8 +173,8 @@ translation_pair: ext-glm
 
         <thead>
           <tr>
-            <th>Outcome Type</th>
-            <th>Common Distribution</th>
+            <th scope="col">Outcome Type</th>
+            <th scope="col">Common Distribution</th>
           </tr>
         </thead>
 
@@ -415,9 +415,9 @@ translation_pair: ext-glm
 
         <thead>
           <tr>
-            <th>Model</th>
-            <th>Distribution</th>
-            <th>Link Function</th>
+            <th scope="col">Model</th>
+            <th scope="col">Distribution</th>
+            <th scope="col">Link Function</th>
           </tr>
         </thead>
 
@@ -473,8 +473,8 @@ translation_pair: ext-glm
 
         <thead>
           <tr>
-            <th>Outcome</th>
-            <th>Common GLM</th>
+            <th scope="col">Outcome</th>
+            <th scope="col">Common GLM</th>
           </tr>
         </thead>
 

@@ -5,6 +5,7 @@ description: "Eight frequent mistakes with p-values, confidence intervals and ef
 permalink: /applied-statistics/effect-sizes/common-interpretation-mistakes/
 sidebar: false
 learning_resource: true
+translation_pair: applied-interpretation-mistakes
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -35,6 +36,7 @@ learning_resource: true
     </div>
 
     <h1>Common Interpre<wbr>tation Mistakes</h1>
+    <p><a href="/ar/applied-statistics/effect-sizes/common-interpretation-mistakes/" lang="ar" dir="rtl">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">Most interpretation mistakes are easy to avoid once you have seen them with numbers.</p>
     <p class="lead">This lesson collects eight of them, each with a sentence you can use instead.</p>
@@ -79,7 +81,7 @@ learning_resource: true
 <p><strong>Better:</strong> “The data are compatible with effects from 0.03 to 7.97 points (95% CI).”</p>
 </div>
 <h2>6. Trusting the size of a significant result from a small study</h2>
-<p>Suppose the true effect is d = 0.20 and each group has 25 people. The test then has a power of only about 11%. The studies that reach significance have an average absolute effect of about 0.68, more than three times the truth. About 4% of them even have the wrong sign.</p>
+<p>Suppose the true effect is d = 0.20 and each group has 25 people. The test then has a power of only about 11%. In the studies that reach significance, the observed d is on average about 0.71 in absolute value, more than three times the truth. About 4% of them even have the wrong sign.</p>
 <p>Selecting significant results from small studies therefore produces effects that shrink when the study is repeated.</p>
 <div class="example-box">
 <p><strong>Better:</strong> “The estimate is imprecise and probably too large. A larger study is needed.”</p>

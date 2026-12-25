@@ -487,8 +487,8 @@ translation_pair: vis-density-curves
         <thead>
 
           <tr>
-            <th>Histogram</th>
-            <th>Density Curve</th>
+            <th scope="col">Histogram</th>
+            <th scope="col">Density Curve</th>
           </tr>
 
         </thead>

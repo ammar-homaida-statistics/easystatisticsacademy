@@ -353,8 +353,8 @@ translation_pair: inf-what-makes-good-estimator
         <thead>
 
           <tr>
-            <th>Estimator Type</th>
-            <th>Quality</th>
+            <th scope="col">Estimator Type</th>
+            <th scope="col">Quality</th>
           </tr>
 
         </thead>

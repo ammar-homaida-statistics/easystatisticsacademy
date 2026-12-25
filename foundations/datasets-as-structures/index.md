@@ -67,9 +67,9 @@ translation_pair: fnd-datasets-as-structures
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
       <thead>
         <tr style="background:#f3f4f6;">
-          <th style="padding:10px; border:1px solid #ddd;">Student</th>
-          <th style="padding:10px; border:1px solid #ddd;">Age</th>
-          <th style="padding:10px; border:1px solid #ddd;">Score</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">Student</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">Age</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">Score</th>
         </tr>
       </thead>
       <tbody>
@@ -234,9 +234,9 @@ translation_pair: fnd-datasets-as-structures
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
       <thead>
         <tr style="background:#f3f4f6;">
-          <th style="padding:10px; border:1px solid #ddd;">Student</th>
-          <th style="padding:10px; border:1px solid #ddd;">Exam 1</th>
-          <th style="padding:10px; border:1px solid #ddd;">Exam 2</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">Student</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">Exam 1</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">Exam 2</th>
         </tr>
       </thead>
       <tbody>
@@ -253,9 +253,9 @@ translation_pair: fnd-datasets-as-structures
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
       <thead>
         <tr style="background:#f3f4f6;">
-          <th style="padding:10px; border:1px solid #ddd;">Student</th>
-          <th style="padding:10px; border:1px solid #ddd;">Exam</th>
-          <th style="padding:10px; border:1px solid #ddd;">Score</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">Student</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">Exam</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">Score</th>
         </tr>
       </thead>
       <tbody>

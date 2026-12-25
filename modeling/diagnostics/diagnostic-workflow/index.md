@@ -452,8 +452,8 @@ translation_pair: diagnostic-workflow
 
         <thead>
           <tr>
-            <th>Diagnostic Area</th>
-            <th>Main Question</th>
+            <th scope="col">Diagnostic Area</th>
+            <th scope="col">Main Question</th>
           </tr>
         </thead>
 

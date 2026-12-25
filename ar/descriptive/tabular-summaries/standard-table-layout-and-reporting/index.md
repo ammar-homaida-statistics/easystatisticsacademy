@@ -50,7 +50,7 @@ translation_pair: ts-standard-table-layout-and-reporting
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>A</th><th>B</th><th>C</th></tr>
+<th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -73,7 +73,7 @@ translation_pair: ts-standard-table-layout-and-reporting
 <caption>تسجيل الطلاب بحسب البرنامج الأكاديمي</caption>
 <thead>
 <tr>
-<th>البرنامج</th><th>ذكر</th><th>أنثى</th><th>المجموع</th></tr>
+<th scope="col">البرنامج</th><th scope="col">ذكر</th><th scope="col">أنثى</th><th scope="col">المجموع</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -117,7 +117,7 @@ translation_pair: ts-standard-table-layout-and-reporting
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>المشارك</th><th>الوزن (كغ)</th><th>الطول (سم)</th></tr>
+<th scope="col">المشارك</th><th scope="col">الوزن (كغ)</th><th scope="col">الطول (سم)</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -157,7 +157,7 @@ translation_pair: ts-standard-table-layout-and-reporting
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>الإجابة</th><th>التكرار</th><th>النسبة المئوية</th></tr>
+<th scope="col">الإجابة</th><th scope="col">التكرار</th><th scope="col">النسبة المئوية</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -175,7 +175,7 @@ translation_pair: ts-standard-table-layout-and-reporting
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>الإجابة</th><th>التكرار</th></tr>
+<th scope="col">الإجابة</th><th scope="col">التكرار</th></tr>
 </thead>
 <tbody>
 <tr>

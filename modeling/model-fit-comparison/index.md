@@ -456,8 +456,8 @@ translation_pair: model-fit-comparison-hub
 
           <thead>
             <tr>
-              <th>Concept</th>
-              <th>Why it matters later</th>
+              <th scope="col">Concept</th>
+              <th scope="col">Why it matters later</th>
             </tr>
           </thead>
 

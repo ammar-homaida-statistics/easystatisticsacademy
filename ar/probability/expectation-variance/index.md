@@ -17,7 +17,7 @@ translation_pair: expectation-variance-hub
 <p class="lead">تطوّر هذه الوحدة الأدوات الرياضية المستعملة لتلخيص المتغيرات العشوائية ومقارنتها وتحليلها. وهي أفكار أساسية للاستدلال الإحصائي والانحدار وتعلم الآلة واتخاذ القرارات الكمية.</p>
 <p class="muted-mini">6 دروس • أسس رياضية • تبني على المتغيرات العشوائية • تمهّد للتوزيعات الشائعة</p>
 <div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/probability/">قسم الاحتمالات</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
-<div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">📐</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>التوقع والتباين من أهم المفاهيم في الاحتمالات والإحصاء. وهما يتيحان لنا قياس السلوك النموذجي وعدم اليقين والاعتماد والنتائج على المدى الطويل.</p></div></div>
+<div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">📐</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>التوقع والتباين من أهم المفاهيم في الاحتمالات والإحصاء. وهما يتيحان لنا قياس المتوسطات على المدى الطويل وعدم اليقين، وكذلك الاعتماد الخطي من خلال التغاير.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">
 <h2 class="panel-title">نظرة عامة على الوحدة</h2>
@@ -74,7 +74,7 @@ translation_pair: expectation-variance-hub
 <h2>موقع هذه الوحدة في الاحتمالات</h2>
 <p>تصف المتغيرات العشوائية عدم اليقين. وتطوّر هذه الوحدة الأدوات الرياضية المستعملة لتلخيص المتغيرات العشوائية ومقارنتها قبل دراسة التوزيعات الاحتمالية الرئيسية.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>المفهوم</th><th>لماذا يهمّ لاحقًا؟</th></tr></thead>
+<thead><tr><th scope="col">المفهوم</th><th scope="col">لماذا يهمّ لاحقًا؟</th></tr></thead>
 <tbody>
 <tr><td>التوقع</td><td>أساس التقدير والتنبؤ الإحصائي</td></tr>
 <tr><td>التباين</td><td>يقيس عدم اليقين وتباين المعاينة</td></tr>
@@ -88,7 +88,7 @@ translation_pair: expectation-variance-hub
 <div class="callout-copy"><h2>هدف هذه الوحدة</h2><ul class="bullets"><li>استعمال خطية التوقع بثقة</li><li>تطبيق قواعد التباين تطبيقًا صحيحًا</li><li>فهم متى تُجمع التباينات</li><li>تفسير التغاير تفسيرًا مناسبًا</li><li>تفسير الارتباط تفسيرًا صحيحًا وحذرًا</li><li>استعمال المتغيرات المؤشرة لتبسيط مسائل الاحتمالات</li><li>الاستعداد للتوزيعات الاحتمالية الشائعة</li></ul></div>
 <div class="callout-side">
 <div class="mini"><div class="mini-title">الوحدة التالية</div><div class="mini-body">تابع إلى <a href="/ar/probability/distributions/bernoulli-distribution/"><strong>التوزيعات الشائعة: توزيع برنولي</strong></a></div></div>
-<div class="mini"><div class="mini-title">الفكرة الأساسية</div><div class="mini-body">يصف التوقع السلوك النموذجي، ويصف التباين عدم اليقين.</div></div>
+<div class="mini"><div class="mini-title">الفكرة الأساسية</div><div class="mini-body">التوقع هو المتوسط على المدى الطويل، ويقيس التباين التشتت حوله. وليس من الضروري أن يكون التوقع قيمة نموذجية: فتوقع حجر نرد متوازن يساوي 3.5.</div></div>
 <div class="mini"><div class="mini-title">الانتقال الكبير</div><div class="mini-body">تصبح هذه الأدوات اللغة المستعملة لمقارنة النماذج الاحتمالية.</div></div>
 </div>
 </div></section>

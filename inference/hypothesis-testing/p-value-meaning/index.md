@@ -254,8 +254,8 @@ translation_pair: p-value-meaning
 
         <thead>
           <tr>
-            <th>p-Value</th>
-            <th>Interpretation</th>
+            <th scope="col">p-Value</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 
@@ -289,8 +289,8 @@ translation_pair: p-value-meaning
 
         <thead>
           <tr>
-            <th>p-Value</th>
-            <th>Interpretation</th>
+            <th scope="col">p-Value</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 
@@ -324,8 +324,8 @@ translation_pair: p-value-meaning
 
         <thead>
           <tr>
-            <th>p-Value</th>
-            <th>Illustrative interpretation (if the test is valid)</th>
+            <th scope="col">p-Value</th>
+            <th scope="col">Illustrative interpretation (if the test is valid)</th>
           </tr>
         </thead>
 

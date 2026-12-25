@@ -165,9 +165,9 @@ translation_pair: power-and-effect-size
         <thead>
 
           <tr>
-            <th>Reality</th>
-            <th>Reject H₀</th>
-            <th>Fail to Reject H₀</th>
+            <th scope="col">Reality</th>
+            <th scope="col">Reject H₀</th>
+            <th scope="col">Fail to Reject H₀</th>
           </tr>
 
         </thead>
@@ -478,8 +478,8 @@ translation_pair: power-and-effect-size
 
         <thead>
           <tr>
-            <th>Concept</th>
-            <th>Measures</th>
+            <th scope="col">Concept</th>
+            <th scope="col">Measures</th>
           </tr>
         </thead>
 

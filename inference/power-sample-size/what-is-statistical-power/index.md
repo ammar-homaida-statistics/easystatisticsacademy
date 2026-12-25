@@ -207,9 +207,9 @@ translation_pair: what-is-statistical-power
 
         <thead>
           <tr>
-            <th>Reality</th>
-            <th>Decision</th>
-            <th>Outcome</th>
+            <th scope="col">Reality</th>
+            <th scope="col">Decision</th>
+            <th scope="col">Outcome</th>
           </tr>
         </thead>
 
@@ -274,8 +274,8 @@ translation_pair: what-is-statistical-power
 
         <thead>
           <tr>
-            <th>Power</th>
-            <th>Interpretation</th>
+            <th scope="col">Power</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 

@@ -732,8 +732,8 @@ sidebar: false
           <thead>
 
             <tr>
-              <th>Test Family</th>
-              <th>Primary Use</th>
+              <th scope="col">Test Family</th>
+              <th scope="col">Primary Use</th>
             </tr>
 
           </thead>

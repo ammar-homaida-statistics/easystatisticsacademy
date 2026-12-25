@@ -610,8 +610,8 @@ translation_pair: inference-foundations-hub
           <thead>
 
             <tr>
-              <th>المفهوم</th>
-              <th>أهميته لاحقًا</th>
+              <th scope="col">المفهوم</th>
+              <th scope="col">أهميته لاحقًا</th>
             </tr>
 
           </thead>

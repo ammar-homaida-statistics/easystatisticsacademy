@@ -258,8 +258,8 @@ translation_pair: mr-multicollinearity
 
         <thead>
           <tr>
-            <th>Aspect</th>
-            <th>Effect of Multicollinearity</th>
+            <th scope="col">Aspect</th>
+            <th scope="col">Effect of Multicollinearity</th>
           </tr>
         </thead>
 

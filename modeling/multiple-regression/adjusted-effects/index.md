@@ -200,8 +200,8 @@ translation_pair: mr-adjusted-effects
 
         <thead>
           <tr>
-            <th>Model Type</th>
-            <th>Coefficient Interpretation</th>
+            <th scope="col">Model Type</th>
+            <th scope="col">Coefficient Interpretation</th>
           </tr>
         </thead>
 

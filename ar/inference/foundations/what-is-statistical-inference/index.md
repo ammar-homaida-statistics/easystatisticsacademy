@@ -111,8 +111,8 @@ translation_pair: inf-what-is-statistical-inference
         <thead>
 
           <tr>
-            <th>الإحصاء الوصفي</th>
-            <th>الاستدلال الإحصائي</th>
+            <th scope="col">الإحصاء الوصفي</th>
+            <th scope="col">الاستدلال الإحصائي</th>
           </tr>
 
         </thead>
@@ -253,8 +253,8 @@ translation_pair: inf-what-is-statistical-inference
         <thead>
 
           <tr>
-            <th>الهدف</th>
-            <th>السؤال</th>
+            <th scope="col">الهدف</th>
+            <th scope="col">السؤال</th>
           </tr>
 
         </thead>

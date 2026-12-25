@@ -147,9 +147,9 @@ translation_pair: found-parameters
 
         <thead>
           <tr>
-            <th>Quantity</th>
-            <th>Describes</th>
-            <th>Known?</th>
+            <th scope="col">Quantity</th>
+            <th scope="col">Describes</th>
+            <th scope="col">Known?</th>
           </tr>
         </thead>
 

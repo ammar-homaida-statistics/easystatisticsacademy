@@ -355,8 +355,8 @@ translation_pair: skewness-and-center-choice
         <thead>
 
           <tr>
-            <th>Situation</th>
-            <th>Preferred Measure</th>
+            <th scope="col">Situation</th>
+            <th scope="col">Preferred Measure</th>
           </tr>
 
         </thead>

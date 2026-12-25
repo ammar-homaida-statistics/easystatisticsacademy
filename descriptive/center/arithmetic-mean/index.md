@@ -129,8 +129,8 @@ $$
 
         <thead>
           <tr>
-            <th>Symbol</th>
-            <th>Meaning</th>
+            <th scope="col">Symbol</th>
+            <th scope="col">Meaning</th>
           </tr>
         </thead>
 
@@ -479,8 +479,8 @@ A single extreme observation can substantially change the mean.
         <thead>
 
           <tr>
-            <th>Measure</th>
-            <th>Notation</th>
+            <th scope="col">Measure</th>
+            <th scope="col">Notation</th>
           </tr>
 
         </thead>

@@ -154,8 +154,8 @@ variables are classified using measurement types such as:
 
         <thead>
           <tr>
-            <th>Variable</th>
-            <th>Possible Categories</th>
+            <th scope="col">Variable</th>
+            <th scope="col">Possible Categories</th>
           </tr>
         </thead>
 
@@ -214,8 +214,8 @@ variables are classified using measurement types such as:
 
         <thead>
           <tr>
-            <th>Variable</th>
-            <th>Example Values</th>
+            <th scope="col">Variable</th>
+            <th scope="col">Example Values</th>
           </tr>
         </thead>
 
@@ -268,8 +268,8 @@ variables are classified using measurement types such as:
 
         <thead>
           <tr>
-            <th>Categorical</th>
-            <th>Numerical</th>
+            <th scope="col">Categorical</th>
+            <th scope="col">Numerical</th>
           </tr>
         </thead>
 
@@ -381,9 +381,9 @@ but they still function as categorical labels.
 
         <thead>
           <tr>
-            <th>Variable</th>
-            <th>Meaning</th>
-            <th>Type</th>
+            <th scope="col">Variable</th>
+            <th scope="col">Meaning</th>
+            <th scope="col">Type</th>
           </tr>
         </thead>
 

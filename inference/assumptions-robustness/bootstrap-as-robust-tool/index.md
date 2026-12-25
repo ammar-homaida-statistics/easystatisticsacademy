@@ -436,9 +436,9 @@ translation_pair: bootstrap
 
         <thead>
           <tr>
-            <th>Feature</th>
-            <th>Classical Methods</th>
-            <th>Bootstrap Methods</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Classical Methods</th>
+            <th scope="col">Bootstrap Methods</th>
           </tr>
         </thead>
 

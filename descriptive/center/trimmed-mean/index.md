@@ -309,9 +309,9 @@ Common trimming levels remove equal percentages from both ends of the ordered da
         <thead>
 
           <tr>
-            <th>Measure</th>
-            <th>Uses All Data?</th>
-            <th>Resistant to Outliers?</th>
+            <th scope="col">Measure</th>
+            <th scope="col">Uses All Data?</th>
+            <th scope="col">Resistant to Outliers?</th>
           </tr>
 
         </thead>

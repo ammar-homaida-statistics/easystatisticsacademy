@@ -134,8 +134,8 @@ translation_pair: ev-indicators
         <thead>
 
           <tr>
-            <th>القيمة</th>
-            <th>الاحتمال</th>
+            <th scope="col">القيمة</th>
+            <th scope="col">الاحتمال</th>
           </tr>
         </thead>
 

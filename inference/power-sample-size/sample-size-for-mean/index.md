@@ -431,8 +431,8 @@ translation_pair: sample-size-for-mean
 
         <thead>
           <tr>
-            <th>Margin of Error</th>
-            <th>Relative Sample Size</th>
+            <th scope="col">Margin of Error</th>
+            <th scope="col">Relative Sample Size</th>
           </tr>
         </thead>
 
@@ -558,8 +558,8 @@ translation_pair: sample-size-for-mean
 
         <thead>
           <tr>
-            <th>Confidence Level</th>
-            <th>Critical Value</th>
+            <th scope="col">Confidence Level</th>
+            <th scope="col">Critical Value</th>
           </tr>
         </thead>
 

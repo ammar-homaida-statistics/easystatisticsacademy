@@ -99,7 +99,7 @@ translation_pair: model-comparison
 <h2>11. مقارنة عدة نماذج مرشحة</h2>
 <p>تأمّل ثلاثة نماذج متنافسة:</p>
 <div class="table-wrap"><table>
-<thead><tr><th>النموذج</th><th>عدد المتنبئات</th><th>R² المعدَّل</th></tr></thead>
+<thead><tr><th scope="col">النموذج</th><th scope="col">عدد المتنبئات</th><th scope="col">R² المعدَّل</th></tr></thead>
 <tbody dir="ltr">
 <tr><td>A</td><td>2</td><td>0.62</td></tr>
 <tr><td>B</td><td>5</td><td>0.71</td></tr>
@@ -131,7 +131,7 @@ translation_pair: model-comparison
 <h2>15. اختيار النموذج يعتمد على الهدف</h2>
 <p>قد تؤدي الأهداف المختلفة إلى اختيار نماذج مختلفة.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>الهدف</th><th>الأولوية الشائعة</th></tr></thead>
+<thead><tr><th scope="col">الهدف</th><th scope="col">الأولوية الشائعة</th></tr></thead>
 <tbody>
 <tr><td>التنبؤ</td><td>الدقة في المستقبل</td></tr>
 <tr><td>التفسير</td><td>قابلية التفسير</td></tr>

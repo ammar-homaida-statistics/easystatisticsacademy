@@ -109,8 +109,8 @@ translation_pair: tables-figures-and-visual-communication
 
         <thead>
           <tr>
-            <th>Format</th>
-            <th>Best For</th>
+            <th scope="col">Format</th>
+            <th scope="col">Best For</th>
           </tr>
         </thead>
 
@@ -532,8 +532,8 @@ translation_pair: tables-figures-and-visual-communication
 
         <thead>
           <tr>
-            <th>Goal</th>
-            <th>Common Choice</th>
+            <th scope="col">Goal</th>
+            <th scope="col">Common Choice</th>
           </tr>
         </thead>
 

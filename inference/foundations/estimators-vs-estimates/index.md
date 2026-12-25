@@ -130,8 +130,8 @@ translation_pair: inf-estimators-vs-estimates
         <thead>
 
           <tr>
-            <th>Parameter</th>
-            <th>Estimator</th>
+            <th scope="col">Parameter</th>
+            <th scope="col">Estimator</th>
           </tr>
 
         </thead>
@@ -235,8 +235,8 @@ translation_pair: inf-estimators-vs-estimates
         <thead>
 
           <tr>
-            <th>Before Sampling</th>
-            <th>After Sampling</th>
+            <th scope="col">Before Sampling</th>
+            <th scope="col">After Sampling</th>
           </tr>
 
         </thead>

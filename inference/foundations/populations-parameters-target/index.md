@@ -187,8 +187,8 @@ translation_pair: inf-populations-parameters-target
         <thead>
 
           <tr>
-            <th>Population</th>
-            <th>Sample</th>
+            <th scope="col">Population</th>
+            <th scope="col">Sample</th>
           </tr>
 
         </thead>
@@ -241,8 +241,8 @@ translation_pair: inf-populations-parameters-target
         <thead>
 
           <tr>
-            <th>Parameter</th>
-            <th>Meaning</th>
+            <th scope="col">Parameter</th>
+            <th scope="col">Meaning</th>
           </tr>
 
         </thead>
@@ -368,8 +368,8 @@ translation_pair: inf-populations-parameters-target
         <thead>
 
           <tr>
-            <th>Research Question</th>
-            <th>Target</th>
+            <th scope="col">Research Question</th>
+            <th scope="col">Target</th>
           </tr>
 
         </thead>
@@ -415,8 +415,8 @@ translation_pair: inf-populations-parameters-target
         <thead>
 
           <tr>
-            <th>Population Quantity</th>
-            <th>Sample Quantity</th>
+            <th scope="col">Population Quantity</th>
+            <th scope="col">Sample Quantity</th>
           </tr>
 
         </thead>

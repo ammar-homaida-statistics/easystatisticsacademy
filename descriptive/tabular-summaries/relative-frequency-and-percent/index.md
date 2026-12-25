@@ -93,8 +93,8 @@ translation_pair: ts-relative-frequency-and-percent
 
         <thead>
           <tr>
-            <th>Class</th>
-            <th>Students Passing</th>
+            <th scope="col">Class</th>
+            <th scope="col">Students Passing</th>
           </tr>
         </thead>
 
@@ -220,8 +220,8 @@ Relative frequency converts raw counts into proportions of the total sample.
 
         <thead>
           <tr>
-            <th>Operating System</th>
-            <th>Frequency</th>
+            <th scope="col">Operating System</th>
+            <th scope="col">Frequency</th>
           </tr>
         </thead>
 
@@ -258,8 +258,8 @@ Relative frequency converts raw counts into proportions of the total sample.
 
         <thead>
           <tr>
-            <th>Operating System</th>
-            <th>Relative Frequency</th>
+            <th scope="col">Operating System</th>
+            <th scope="col">Relative Frequency</th>
           </tr>
         </thead>
 
@@ -314,8 +314,8 @@ Relative frequency converts raw counts into proportions of the total sample.
 
         <thead>
           <tr>
-            <th>Operating System</th>
-            <th>Percent</th>
+            <th scope="col">Operating System</th>
+            <th scope="col">Percent</th>
           </tr>
         </thead>
 
@@ -359,10 +359,10 @@ Relative frequency converts raw counts into proportions of the total sample.
 
         <thead>
           <tr>
-            <th>Category</th>
-            <th>Frequency</th>
-            <th>Relative Frequency</th>
-            <th>Percent</th>
+            <th scope="col">Category</th>
+            <th scope="col">Frequency</th>
+            <th scope="col">Relative Frequency</th>
+            <th scope="col">Percent</th>
           </tr>
         </thead>
 

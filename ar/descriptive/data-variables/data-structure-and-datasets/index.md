@@ -56,7 +56,7 @@ translation_pair: dv-data-structure-and-datasets
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>مجموعة البيانات</th><th>ما تمثّله</th></tr>
+<th scope="col">مجموعة البيانات</th><th scope="col">ما تمثّله</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -88,7 +88,7 @@ translation_pair: dv-data-structure-and-datasets
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>رقم المريض</th><th>العمر</th><th>ضغط الدم</th><th>مدخّن</th></tr>
+<th scope="col">رقم المريض</th><th scope="col">العمر</th><th scope="col">ضغط الدم</th><th scope="col">مدخّن</th></tr>
 </thead>
 <tbody>
 <tr>

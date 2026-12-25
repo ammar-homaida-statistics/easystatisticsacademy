@@ -37,7 +37,7 @@ translation_pair: ts-grouped-frequency-tables
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>فترة درجة الامتحان</th><th>التكرار</th></tr>
+<th scope="col">فترة درجة الامتحان</th><th scope="col">التكرار</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -91,7 +91,7 @@ translation_pair: ts-grouped-frequency-tables
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>جدول غير مجمّع</th><th>جدول مجمّع</th></tr>
+<th scope="col">جدول غير مجمّع</th><th scope="col">جدول مجمّع</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -127,7 +127,7 @@ translation_pair: ts-grouped-frequency-tables
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>الطول (سم)</th><th>التكرار</th></tr>
+<th scope="col">الطول (سم)</th><th scope="col">التكرار</th></tr>
 </thead>
 <tbody>
 <tr>

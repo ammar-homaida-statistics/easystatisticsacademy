@@ -206,8 +206,8 @@ translation_pair: ev-indicators
         <thead>
 
           <tr>
-            <th>Value</th>
-            <th>Probability</th>
+            <th scope="col">Value</th>
+            <th scope="col">Probability</th>
           </tr>
         </thead>
 

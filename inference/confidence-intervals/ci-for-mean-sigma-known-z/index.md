@@ -180,8 +180,8 @@ translation_pair: ci-for-mean-sigma-known-z
 
         <thead>
           <tr>
-            <th>Symbol</th>
-            <th>Meaning</th>
+            <th scope="col">Symbol</th>
+            <th scope="col">Meaning</th>
           </tr>
         </thead>
 
@@ -222,8 +222,8 @@ translation_pair: ci-for-mean-sigma-known-z
         <thead>
 
           <tr>
-            <th>Confidence Level</th>
-            <th>z*</th>
+            <th scope="col">Confidence Level</th>
+            <th scope="col">z*</th>
           </tr>
 
         </thead>

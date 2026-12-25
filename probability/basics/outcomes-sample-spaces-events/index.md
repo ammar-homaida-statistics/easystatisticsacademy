@@ -149,8 +149,8 @@ translation_pair: basics-outcomes-sample-spaces-events
 
         <thead>
           <tr>
-            <th>Experiment</th>
-            <th>Example Outcome</th>
+            <th scope="col">Experiment</th>
+            <th scope="col">Example Outcome</th>
           </tr>
         </thead>
 
@@ -359,8 +359,8 @@ translation_pair: basics-outcomes-sample-spaces-events
 
         <thead>
           <tr>
-            <th>Type</th>
-            <th>Example</th>
+            <th scope="col">Type</th>
+            <th scope="col">Example</th>
           </tr>
         </thead>
 

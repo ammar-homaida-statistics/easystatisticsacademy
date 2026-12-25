@@ -178,9 +178,9 @@ math: true
         <thead>
 
           <tr>
-            <th>Reality</th>
-            <th>Reject H₀</th>
-            <th>Fail to Reject H₀</th>
+            <th scope="col">Reality</th>
+            <th scope="col">Reject H₀</th>
+            <th scope="col">Fail to Reject H₀</th>
           </tr>
 
         </thead>
@@ -378,8 +378,8 @@ math: true
 
         <thead>
           <tr>
-            <th>Statistical Decision</th>
-            <th>Medical Analogy</th>
+            <th scope="col">Statistical Decision</th>
+            <th scope="col">Medical Analogy</th>
           </tr>
         </thead>
 
@@ -465,7 +465,7 @@ math: true
   <p id="esa-errors-status" role="status" aria-live="polite"></p>
   <div class="table-wrap" style="width:100%;max-width:100%;min-width:0;overflow-x:auto"><table>
     <caption>Outcomes for <span id="esa-errors-n-rep">1000</span> tests in each scenario</caption>
-    <thead><tr><th>Reality</th><th>Reject H₀</th><th>Fail to reject H₀</th></tr></thead>
+    <thead><tr><th scope="col">Reality</th><th scope="col">Reject H₀</th><th scope="col">Fail to reject H₀</th></tr></thead>
     <tbody>
       <tr><th scope="row">H₀ true (μ = 0)</th><td>Type I error: <output id="esa-errors-fp">—</output></td><td>Correct decision: <output id="esa-errors-tn">—</output></td></tr>
       <tr><th scope="row">Alternative true (μ = Δ)</th><td>Correct detection: <output id="esa-errors-tp">—</output></td><td>Type II error: <output id="esa-errors-fn">—</output></td></tr>
@@ -473,7 +473,7 @@ math: true
   </table></div>
   <div class="table-wrap" style="width:100%;max-width:100%;min-width:0;overflow-x:auto"><table>
     <caption>Theoretical probabilities versus empirical simulation proportions</caption>
-    <thead><tr><th>Probability</th><th>Exact normal-model target</th><th>Simulated rate</th></tr></thead>
+    <thead><tr><th scope="col">Probability</th><th scope="col">Exact normal-model target</th><th scope="col">Simulated rate</th></tr></thead>
     <tbody>
       <tr><td>Type I error under H₀</td><td><output id="esa-errors-alpha-theory">—</output></td><td><output id="esa-errors-alpha-empirical">—</output></td></tr>
       <tr><td>Power under specified H₁</td><td><output id="esa-errors-power-theory">—</output></td><td><output id="esa-errors-power-empirical">—</output></td></tr>
@@ -521,8 +521,8 @@ math: true
 
         <thead>
           <tr>
-            <th>Statistics</th>
-            <th>Courtroom Analogy</th>
+            <th scope="col">Statistics</th>
+            <th scope="col">Courtroom Analogy</th>
           </tr>
         </thead>
 

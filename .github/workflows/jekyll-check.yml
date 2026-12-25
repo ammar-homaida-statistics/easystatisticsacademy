@@ -184,6 +184,8 @@ jobs:
         run: python -m unittest discover -s .github/scripts -p 'test_batch142_math.py' -v
       - name: Verify Batch 143 corrected distributions, lesson 3.6 and its lab, testing summary, page dates and Arabic Assumptions parity
         run: python -m unittest discover -s .github/scripts -p 'test_batch143_math.py' -v
+      - name: Verify Batch 144 corrections, software guide 3, header cells, search order and Arabic Effect Sizes parity
+        run: python -m unittest discover -s .github/scripts -p 'test_batch144_math.py' -v
       - name: Verify homepage Courses and Code Lab showcase links, counts and markup
         run: python -m unittest discover -s .github/scripts -p 'test_home_showcase.py' -v
       - name: Inventory mathematical placeholders and reject new damage
@@ -438,6 +440,8 @@ jobs:
         run: python .github/scripts/test_batch142_browser.py --site _site
       - name: Check Batch 143 collinearity lab, printable testing summary, corrected distributions and the Arabic Assumptions unit at 320/375 px
         run: python .github/scripts/test_batch143_browser.py --site _site
+      - name: Check Batch 144 Arabic interval lab, software guide 3, search order and the Arabic Effect Sizes unit at 320/375 px
+        run: python .github/scripts/test_batch144_browser.py --site _site
       - name: Check homepage Courses and Code Lab tabs, keyboard, no-JS fallback and widths
         run: python .github/scripts/test_home_showcase_browser.py --site _site
 

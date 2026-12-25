@@ -56,7 +56,7 @@ learning_resource: true
 <p id="esa-w-error" role="alert" hidden></p>
 <section id="esa-w-results" aria-live="polite" aria-atomic="true" aria-label="نتائج اختبار ويلش">
 <h4>النتائج الوصفية للمجموعتين</h4>
-<div class="table-wrap"><table><caption>الإحصاءات الوصفية</caption><thead><tr><th>المقياس</th><th>أ</th><th>ب</th></tr></thead><tbody>
+<div class="table-wrap"><table><caption>الإحصاءات الوصفية</caption><thead><tr><th scope="col">المقياس</th><th scope="col">أ</th><th scope="col">ب</th></tr></thead><tbody>
 <tr><th scope="row">حجم العينة</th><td><output id="esa-w-n1">—</output></td><td><output id="esa-w-n2">—</output></td></tr>
 <tr><th scope="row">المتوسط</th><td><output id="esa-w-mean1">—</output></td><td><output id="esa-w-mean2">—</output></td></tr>
 <tr><th scope="row">الانحراف المعياري للعينة</th><td><output id="esa-w-sd1">—</output></td><td><output id="esa-w-sd2">—</output></td></tr>
@@ -71,7 +71,7 @@ learning_resource: true
 <h4 id="esa-pool-heading">مقارنة مع اختبار التباين المشترك</h4>
 <p>تستخدم الطريقتان البيانات والفرضية نفسها؛ يفترض الاختبار المشترك تساوي التباينين السكانيين، خلافاً لويلش.</p>
 <div id="esa-w-pool-results" aria-live="polite" aria-atomic="true">
-<div class="table-wrap"><table><caption>مخرجات اختبار التباين المشترك</caption><thead><tr><th>المقياس</th><th>القيمة</th></tr></thead><tbody>
+<div class="table-wrap"><table><caption>مخرجات اختبار التباين المشترك</caption><thead><tr><th scope="col">المقياس</th><th scope="col">القيمة</th></tr></thead><tbody>
 <tr><th scope="row">الخطأ المعياري</th><td><output id="esa-w-pool-se">—</output></td></tr>
 <tr><th scope="row">درجات الحرية</th><td><output id="esa-w-pool-df">—</output></td></tr>
 <tr><th scope="row">إحصائية t</th><td><output id="esa-w-pool-t">—</output></td></tr>

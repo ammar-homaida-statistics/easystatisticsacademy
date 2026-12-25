@@ -142,8 +142,8 @@ translation_pair: dv-discrete-vs-continuous
 
         <thead>
           <tr>
-            <th>Variable</th>
-            <th>Possible Values</th>
+            <th scope="col">Variable</th>
+            <th scope="col">Possible Values</th>
           </tr>
         </thead>
 
@@ -214,8 +214,8 @@ translation_pair: dv-discrete-vs-continuous
 
         <thead>
           <tr>
-            <th>Variable</th>
-            <th>Possible Values</th>
+            <th scope="col">Variable</th>
+            <th scope="col">Possible Values</th>
           </tr>
         </thead>
 
@@ -260,8 +260,8 @@ translation_pair: dv-discrete-vs-continuous
 
         <thead>
           <tr>
-            <th>Discrete</th>
-            <th>Continuous</th>
+            <th scope="col">Discrete</th>
+            <th scope="col">Continuous</th>
           </tr>
         </thead>
 
@@ -422,8 +422,8 @@ while continuous variables are often visualized using distributions.
 
         <thead>
           <tr>
-            <th>Variable</th>
-            <th>Type</th>
+            <th scope="col">Variable</th>
+            <th scope="col">Type</th>
           </tr>
         </thead>
 

@@ -143,8 +143,8 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <table>
 <thead>
 <tr>
-<th>المخطط الخطي</th>
-<th>مخطط الأعمدة</th>
+<th scope="col">المخطط الخطي</th>
+<th scope="col">مخطط الأعمدة</th>
 </tr>
 </thead>
 <tbody>

@@ -138,8 +138,8 @@ translation_pair: inf-what-is-statistical-inference
         <thead>
 
           <tr>
-            <th>Descriptive Statistics</th>
-            <th>Statistical Inference</th>
+            <th scope="col">Descriptive Statistics</th>
+            <th scope="col">Statistical Inference</th>
           </tr>
 
         </thead>
@@ -281,8 +281,8 @@ translation_pair: inf-what-is-statistical-inference
         <thead>
 
           <tr>
-            <th>Goal</th>
-            <th>Question</th>
+            <th scope="col">Goal</th>
+            <th scope="col">Question</th>
           </tr>
 
         </thead>

@@ -324,8 +324,8 @@ translation_pair: sd-f-distribution
         <thead>
 
           <tr>
-            <th>F Value</th>
-            <th>Interpretation</th>
+            <th scope="col">F Value</th>
+            <th scope="col">Interpretation</th>
           </tr>
 
         </thead>
@@ -408,8 +408,8 @@ translation_pair: sd-f-distribution
         <thead>
 
           <tr>
-            <th>Distribution</th>
-            <th>Main Use</th>
+            <th scope="col">Distribution</th>
+            <th scope="col">Main Use</th>
           </tr>
 
         </thead>
