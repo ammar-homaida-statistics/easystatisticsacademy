@@ -4,6 +4,8 @@ title: Common Tests
 description: Learn the purpose of common statistical tests, when they are used, and how analysts match research questions to appropriate methods.
 permalink: /applied-statistics/method-selection/common-tests/
 sidebar: false
+learning_resource: true
+translation_pair: common-tests
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Common Tests</h1>
+    <p><a href="/ar/applied-statistics/method-selection/common-tests/" lang="ar" dir="rtl">اقرأ بالعربية: الاختبارات الشائعة</a></p>
 
     <p class="lead">
       Once a research question and variable types have been identified, the next step is selecting an appropriate statistical method.

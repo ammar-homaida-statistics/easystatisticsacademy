@@ -107,7 +107,7 @@ translation_pair: power-curve-and-tradeoffs
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">القوة المستهدفة</th><th scope="col">التفسير الشائع</th></tr></thead>
 <tbody>
-<tr><td dir="ltr">0.80</td><td>الحد الأدنى الأكثر استخدامًا</td></tr>
+<tr><td dir="ltr">0.80</td><td>هدف تخطيط شائع، وليس حدًّا أدنى عامًّا</td></tr>
 <tr><td dir="ltr">0.90</td><td>حماية أقوى من الخطأ من النوع الثاني</td></tr>
 <tr><td dir="ltr">0.95</td><td>قدرة اكتشاف عالية جدًا</td></tr>
 </tbody></table></div>

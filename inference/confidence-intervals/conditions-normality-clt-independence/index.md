@@ -103,24 +103,22 @@ translation_pair: conditions-normality-clt-independence
 
     </div>
 
-    <h2>The Three Major Conditions</h2>
+    <h2>The Two Main Conditions</h2>
 
     <p>
-      For confidence intervals involving means, three conditions are especially important:
+      For confidence intervals involving means, two conditions are especially important:
     </p>
 
     <ul class="bullets">
 
       <li>Independence</li>
 
-      <li>Normality</li>
-
-      <li>The Central Limit Theorem (CLT)</li>
+      <li>An approximately normal sampling distribution of the mean</li>
 
     </ul>
 
     <p>
-      Together they justify the sampling distribution used by confidence interval formulas.
+      The second condition can be met in two ways: the population is normal, or the sample is large enough for the Central Limit Theorem (CLT).
     </p>
 
     <h2>Condition 1: Independence</h2>
@@ -150,12 +148,11 @@ translation_pair: conditions-normality-clt-independence
     </p>
 
     <p>
-      If observations are strongly dependent,
-      the effective amount of information is smaller than the sample size suggests.
+      If observations are positively dependent, as in clusters or in repeated measurements over time, the effective amount of information is smaller than the sample size suggests.
     </p>
 
     <p>
-      Confidence intervals may become misleadingly narrow.
+      Confidence intervals then become misleadingly narrow. Negative dependence can have the opposite effect.
     </p>
 
     <h2>How Independence Is Often Achieved</h2>
@@ -196,10 +193,10 @@ translation_pair: conditions-normality-clt-independence
     </div>
 
     <p>
-      This helps justify treating observations as approximately independent.
+      Without replacement, the draws are slightly dependent, and the exact standard error contains the factor √((N − n)/(N − 1)). With 10% of the population this factor is about 0.95, so leaving it out makes the interval only about 5% too wide. The condition does not create independence: it says nothing about clusters or repeated measurements.
     </p>
 
-    <h2>Condition 2: Normality</h2>
+    <h2>Condition 2: A Normal Sampling Distribution</h2>
 
     <p>
       Confidence intervals for means are built using distributions that assume approximate normality.
@@ -261,7 +258,7 @@ translation_pair: conditions-normality-clt-independence
       another powerful result often rescues us.
     </p>
 
-    <h2>Condition 3: The Central Limit Theorem</h2>
+    <h2>The Second Way: The Central Limit Theorem</h2>
 
     <p>
       The Central Limit Theorem explains why confidence intervals work surprisingly well.
@@ -573,9 +570,9 @@ translation_pair: conditions-normality-clt-independence
 
         <li>Confidence intervals rely on assumptions</li>
 
-        <li>Independence is essential for valid standard errors</li>
+        <li>The usual standard errors need independent observations</li>
 
-        <li>The 10% condition helps justify approximate independence</li>
+        <li>Below 10% of the population, the dependence caused by sampling without replacement is negligible</li>
 
         <li>Normal populations produce normal sampling distributions</li>
 

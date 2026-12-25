@@ -178,6 +178,8 @@ jobs:
         run: python -m unittest discover -s .github/scripts -p 'test_batch139_math.py' -v
       - name: Verify Batch 140 leakage lab and lessons, corrected statements, Arabic Alternative Estimation, glossary and right-to-left symbols
         run: python -m unittest discover -s .github/scripts -p 'test_batch140_math.py' -v
+      - name: Verify Batch 141 corrected statements, focus contrast, correlated-errors lab and lesson 3.5, and Arabic Method Selection parity
+        run: python -m unittest discover -s .github/scripts -p 'test_batch141_math.py' -v
       - name: Verify homepage Courses and Code Lab showcase links, counts and markup
         run: python -m unittest discover -s .github/scripts -p 'test_home_showcase.py' -v
       - name: Inventory mathematical placeholders and reject new damage
@@ -426,6 +428,8 @@ jobs:
         run: python .github/scripts/test_batch139_browser.py --site _site
       - name: Check Batch 140 leakage lab and lessons, pinned MathJax, corrected lessons and the Arabic Alternative Estimation unit at 320/375 px
         run: python .github/scripts/test_batch140_browser.py --site _site
+      - name: Check Batch 141 correlated-errors lab, visible focus, corrected lessons and the Arabic Method Selection unit at 320/375 px
+        run: python .github/scripts/test_batch141_browser.py --site _site
       - name: Check homepage Courses and Code Lab tabs, keyboard, no-JS fallback and widths
         run: python .github/scripts/test_home_showcase_browser.py --site _site
 

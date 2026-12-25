@@ -49,7 +49,7 @@ translation_pair: precision-vs-detectability
     </p>
 
     <p class="lead">
-      In reality, some studies prioritize estimating parameters accurately, while others prioritize detecting meaningful effects.
+      In reality, some studies prioritize estimating parameters precisely, while others prioritize detecting meaningful effects.
     </p>
 
     <div class="hero-actions">
@@ -84,7 +84,7 @@ translation_pair: precision-vs-detectability
 
     <ul class="bullets">
 
-      <li>Estimating a parameter accurately</li>
+      <li>Estimating a parameter precisely</li>
 
       <li>Detecting an effect reliably</li>
 
@@ -107,11 +107,11 @@ translation_pair: precision-vs-detectability
     <h2>What Is Precision?</h2>
 
     <p>
-      Precision describes how accurately a parameter can be estimated.
+      Precision describes how little an estimate varies from sample to sample.
     </p>
 
     <p>
-      High precision means estimates vary little from sample to sample, so repeated estimates fall close to one another. They fall close to the true value only if the estimator is also unbiased: precision is about variability, not about systematic error.
+      With high precision, repeated estimates fall close to one another. They fall close to the true value only if the estimator is also unbiased: precision is about variability, not about systematic error.
     </p>
 
     <p>
@@ -214,7 +214,7 @@ translation_pair: precision-vs-detectability
 
           <tr>
             <td>Precision</td>
-            <td>Accurate estimation</td>
+            <td>Estimates with little sampling variation</td>
           </tr>
 
           <tr>
@@ -237,7 +237,7 @@ translation_pair: precision-vs-detectability
     <div class="example-box">
 
       <p>
-        How close is our estimate to the truth?
+        How much would our estimate vary from sample to sample?
       </p>
     </div>
 
@@ -490,7 +490,7 @@ translation_pair: precision-vs-detectability
     </ul>
 
     <p>
-      This approach supports both hypothesis testing and accurate estimation.
+      This approach supports both hypothesis testing and precise estimation.
     </p>
 
     <h2>Designing Around Meaningful Effects</h2>
@@ -548,7 +548,7 @@ translation_pair: precision-vs-detectability
     </p>
 
     <p>
-      Some emphasize estimating parameters accurately, while others emphasize detecting meaningful effects.
+      Some emphasize estimating parameters precisely, while others emphasize detecting meaningful effects.
     </p>
 
     <p>
@@ -560,7 +560,7 @@ translation_pair: precision-vs-detectability
       <strong>Core message:</strong>
 
       <p>
-        Precision focuses on how accurately a parameter can be estimated, while detectability focuses on the ability to discover real effects. Effective study design requires understanding which objective is most important for the research question.
+        Precision focuses on how much an estimate varies from sample to sample, while detectability focuses on the ability to discover real effects. Effective study design requires understanding which objective is most important for the research question.
       </p>
 
     </div>
@@ -589,7 +589,7 @@ translation_pair: precision-vs-detectability
 
         <li>Precision and detectability are related but distinct goals</li>
 
-        <li>Precision focuses on estimation accuracy</li>
+        <li>Precision focuses on low sampling variability, not on the absence of bias</li>
 
         <li>Detectability focuses on discovering real effects</li>
 

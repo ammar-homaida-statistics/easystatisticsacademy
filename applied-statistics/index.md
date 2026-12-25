@@ -4,6 +4,8 @@ title: Applied Statistics
 description: "Learn applied statistics correctly: choosing methods, understanding study design, checking assumptions, interpreting results, and reporting findings clearly."
 permalink: /applied-statistics/
 sidebar: false
+learning_resource: true
+translation_pair: applied-statistics-section
 ---
 
 <!-- HERO -->
@@ -22,6 +24,7 @@ sidebar: false
       </div>
 
       <h1>Applied Statistics</h1>
+      <p><a href="/ar/applied-statistics/" lang="ar" dir="rtl">اقرأ بالعربية: الإحصاء التطبيقي</a></p>
 
       <p class="lead">
         Learn how to use statistics correctly in real-world situations.

@@ -454,7 +454,7 @@ translation_pair: what-is-statistical-power
     <h2>Power and Scientific Reproducibility</h2>
 
     <p>
-      Low-powered studies contribute to replication problems because genuine effects may frequently be missed.
+      Low-powered studies contribute to replication problems in two ways. Genuine effects are often missed. And the estimates that do reach significance are too large on average, so a later study that is planned from them is often too small as well. The lesson <a href="/inference/power-sample-size/underpowered-studies/">Underpowered Studies</a> shows this with numbers.
     </p>
 
     <p>
@@ -550,3 +550,8 @@ translation_pair: what-is-statistical-power
   </div>
 
 </section>
+
+<style>
+/* MathJax keeps a hidden MathML copy for screen readers; its width must not widen the page on phones. */
+#main-content mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+</style>

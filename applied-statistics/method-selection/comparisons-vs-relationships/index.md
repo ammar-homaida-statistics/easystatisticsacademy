@@ -4,6 +4,8 @@ title: Comparisons vs Relationships
 description: Learn the difference between comparison questions and relationship questions, and how this distinction helps determine which statistical methods to use.
 permalink: /applied-statistics/method-selection/comparisons-vs-relationships/
 sidebar: false
+learning_resource: true
+translation_pair: comparisons-vs-relationships
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Comparisons vs Relationships</h1>
+    <p><a href="/ar/applied-statistics/method-selection/comparisons-vs-relationships/" lang="ar" dir="rtl">اقرأ بالعربية: المقارنات مقابل العلاقات</a></p>
 
     <p class="lead">
       After identifying variable types, analysts must determine the nature of the research question.

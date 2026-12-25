@@ -1118,3 +1118,24 @@
 - id: preprocessing-inside-the-split
   en: /machine-learning/split-and-leakage/preprocessing-inside-the-split/
   ar: /ar/machine-learning/split-and-leakage/preprocessing-inside-the-split/
+- id: applied-statistics-section
+  en: /applied-statistics/
+  ar: /ar/applied-statistics/
+- id: method-selection-hub
+  en: /applied-statistics/method-selection/
+  ar: /ar/applied-statistics/method-selection/
+- id: research-questions
+  en: /applied-statistics/method-selection/research-questions/
+  ar: /ar/applied-statistics/method-selection/research-questions/
+- id: variable-types
+  en: /applied-statistics/method-selection/variable-types/
+  ar: /ar/applied-statistics/method-selection/variable-types/
+- id: comparisons-vs-relationships
+  en: /applied-statistics/method-selection/comparisons-vs-relationships/
+  ar: /ar/applied-statistics/method-selection/comparisons-vs-relationships/
+- id: common-tests
+  en: /applied-statistics/method-selection/common-tests/
+  ar: /ar/applied-statistics/method-selection/common-tests/
+- id: decision-framework
+  en: /applied-statistics/method-selection/decision-framework/
+  ar: /ar/applied-statistics/method-selection/decision-framework/

@@ -3208,7 +3208,7 @@ class SearchTests(unittest.TestCase):
               r"\widehat{\operatorname{SE}}(\hat p)=\sqrt{\frac{\hat p(1-\hat p)}{n}}",
               r"\hat p\ \pm\ z_{1-\alpha/2}",
               r"n\hat p=500(0.62)=310"),
-             ("(0.5775, 0.6625)", "57.8% to 66.3%", "Wald", "Wilson")),
+             ("(0.5775, 0.6625)", "57.7% to 66.3%", "Wald", "Wilson")),
             ("/inference/confidence-intervals/ci-for-difference-of-proportions/", 14,
              (r"\hat p_1-\hat p_2",
               r"\widehat{\operatorname{SE}}(\hat p_1-\hat p_2)",

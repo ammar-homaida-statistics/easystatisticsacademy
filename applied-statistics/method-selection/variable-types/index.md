@@ -4,6 +4,8 @@ title: Variable Types
 description: Learn how different variable types influence statistical analysis and why identifying variable types is one of the most important steps in method selection.
 permalink: /applied-statistics/method-selection/variable-types/
 sidebar: false
+learning_resource: true
+translation_pair: variable-types
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Variable Types</h1>
+    <p><a href="/ar/applied-statistics/method-selection/variable-types/" lang="ar" dir="rtl">اقرأ بالعربية: أنواع المتغيرات</a></p>
 
     <p class="lead">
       Once a research question has been defined, one of the first tasks is identifying the types of variables involved.

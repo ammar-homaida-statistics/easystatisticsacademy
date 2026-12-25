@@ -1,0 +1,619 @@
+---
+layout: default
+title: "Correlated Errors: Clusters, Time Series and Generalized Least Squares — Regression Course, Lesson 3.5"
+description: "University-level lesson on correlated errors: design effects, Durbin–Watson, cluster-robust standard errors and generalized least squares, with proofs, a lab, R and Python."
+permalink: /courses/regression/module-3/correlated-errors/
+sidebar: false
+math: true
+learning_resource: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Course</span>
+      <span class="badge">Regression Analysis</span>
+      <span class="badge">Module 3 · Diagnostics</span>
+      <span class="badge">Lesson 3.5</span>
+    </div>
+    <h1>Lesson 3.5 — Correlated Errors</h1>
+    {% include lab-noscript.html %}
+    <p class="lead">What happens when errors are related over time or within groups, and what to do about it.</p>
+    <p class="muted-mini">Level: Intermediate · Study time: 50 min + exercises · Prerequisites: Lessons 2.4, 3.1 and 3.4 · Data: Auto MPG (UCI, CC BY 4.0)</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/courses/regression/module-3/">Module 3 lessons</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-3-5.py">Python script</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-3-5.R">R script</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol><li><a href="#learning-objectives">Learning objectives</a></li><li><a href="#motivation">Motivation</a></li><li><a href="#notation-for-this-lesson">Notation for this lesson</a></li><li><a href="#theory">Theory</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#common-misconceptions">Common misconceptions</a></li><li><a href="#key-takeaways">Key takeaways</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#references">References</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> Learning objectives</h2>
+<p>By the end of this lesson you will be able to:</p>
+<ol type="1">
+<li>say when correlated errors make the usual standard error too small, and when too large;</li>
+<li>calculate the effect of clusters on the precision of a slope;</li>
+<li>look for correlation in residuals, and know the limits of the Durbin–Watson statistic;</li>
+<li>calculate and explain cluster-robust standard errors;</li>
+<li>derive generalized least squares, and say when it helps.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> Motivation</h2>
+<p>A shop changes its website after week 20 and compares 20 weeks before with 20 weeks after. Good and bad weeks tend to come in runs, so the errors of neighbouring weeks are correlated. If this correlation is 0.6, a 95% interval for the effect of the change covers the true value in only about 67% of all studies.</p>
+<p>Now suppose that the shop uses the two versions in turns, one week each. With the same correlation, the usual interval covers the true effect almost always, because it is far too wide. So the correlation alone does not tell us what goes wrong. The design matters as much.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> Notation for this lesson</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Symbol</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\sigma^2\mathbf{R}\)</span></td>
+<td>covariance matrix of the errors; <span class="math inline">\(\mathbf{R}\)</span> contains their correlations</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\rho_k\)</span></td>
+<td>correlation of errors that are <span class="math inline">\(k\)</span> steps apart</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(u_i\)</span></td>
+<td><span class="math inline">\(x_i - \bar x\)</span> in a simple regression; <span class="math inline">\(S_{xx} = \sum u_i^2\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(G,\ m\)</span></td>
+<td>number of clusters, and size of a cluster</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{C}\)</span></td>
+<td><span class="math inline">\((\mathbf{X}^\top\mathbf{X})^{-1}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>Assumptions used in this lesson</strong>
+</p>
+<p>A0 and A1 hold: the mean function is right. A2 also holds unless we say otherwise. A3 is given up. The predictors are fixed, so the errors do not influence later values of <span class="math inline">\(x\)</span>.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> Theory</h2>
+<h3 data-number="4.1" id="two-sources"><span class="header-section-number">4.1</span> Two sources of correlation</h3>
+<p>Errors are correlated if cases share something that is not in the model. Two patterns are common.</p>
+<ul>
+<li><strong>Order in time or space.</strong> Neighbours share weather, demand or an instrument. The correlation fades with the distance. The simplest model is <span class="math inline">\(\rho_k = \rho^k\)</span>, called AR(1).</li>
+<li><strong>Clusters.</strong> Pupils of one class or cars of one maker share many conditions. The simplest model has the same correlation <span class="math inline">\(\rho\)</span> for every pair in a cluster and 0 between clusters.</li>
+</ul>
+<p>The estimates stay unbiased, as Lesson 3.1 showed. The standard errors are the problem.</p>
+<h3 data-number="4.2" id="what-happens"><span class="header-section-number">4.2</span> What happens to the slope</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 3.5.1 (Correlation over time)</strong>
+</p>
+<p>In a simple regression with error variance <span class="math inline">\(\sigma^2\)</span> and correlations <span class="math inline">\(\rho_k\)</span>, <span class="math display">\[\operatorname{Var}(\hat\beta_1) = \frac{\sigma^2}{S_{xx}}\Big(1 + 2\sum_{k=1}^{n-1}\rho_k r_k\Big),\]</span> where <span class="math inline">\(r_k = \sum_{i=1}^{n-k} u_i u_{i+k}/S_{xx}\)</span> is the autocorrelation of the predictor.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>The error of the slope is <span class="math inline">\(\sum_i u_i\varepsilon_i/S_{xx}\)</span>. Its variance is <span class="math display">\[\frac{\sigma^2}{S_{xx}^2}\sum_i\sum_j u_i u_j\,\rho_{|i-j|}.\]</span> The terms with <span class="math inline">\(i = j\)</span> add up to <span class="math inline">\(S_{xx}\)</span>. The pairs at distance <span class="math inline">\(k\)</span> occur twice and add up to <span class="math inline">\(2\rho_k r_k S_{xx}\)</span>.</p>
+</details>
+<p>The factor in brackets needs <strong>both</strong> correlations. If the errors and the predictor both move slowly, the products are positive and the variance grows. If the predictor changes its sign from one step to the next, the products are negative and the variance falls. If the predictor has no autocorrelation, correlated errors do little harm to its slope.</p>
+<p>The same idea holds for clusters.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 3.5.2 (Correlation in clusters)</strong>
+</p>
+<p>Let all clusters have <span class="math inline">\(m\)</span> cases, with error correlation <span class="math inline">\(\rho\)</span> inside and 0 between clusters. If <span class="math inline">\(x\)</span> is constant in each cluster, <span class="math display">\[\operatorname{Var}(\hat\beta_1) = \frac{\sigma^2}{S_{xx}}\big(1 + (m - 1)\rho\big).\]</span> If the mean of <span class="math inline">\(x\)</span> is the same in every cluster, the factor is <span class="math inline">\(1 - \rho\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Let <span class="math inline">\(U_g\)</span> be the sum of <span class="math inline">\(u_i\)</span> in cluster <span class="math inline">\(g\)</span>. Then <span class="math display">\[\sum_i\sum_j u_i u_j R_{ij} = (1 - \rho)S_{xx} + \rho\sum_g U_g^2.\]</span> If <span class="math inline">\(x\)</span> is constant in the clusters, <span class="math inline">\(\sum_g U_g^2 = m S_{xx}\)</span>, which gives the first factor. If all cluster means are equal, every <span class="math inline">\(U_g\)</span> is 0.</p>
+</details>
+<p>The first factor is the <strong>design effect</strong>. Moulton (1986) showed how misleading the usual standard errors become in this case. A small correlation is enough: with <span class="math inline">\(\rho = 0.05\)</span> and clusters of 100 cases the variance is almost six times as large. More cases in the same clusters hardly help. More clusters do.</p>
+<h3 data-number="4.3" id="finding-the-correlation"><span class="header-section-number">4.3</span> Finding the correlation</h3>
+<p>Plot the residuals in time order and look for long runs on one side of zero. A useful number is the Durbin–Watson statistic (Durbin and Watson 1950): <span class="math display">\[d = \frac{\sum_{i=2}^n (e_i - e_{i-1})^2}{\sum_{i=1}^n e_i^2} \approx 2(1 - \hat\rho_1).\]</span> Values near 2 show no correlation between neighbours. Values well below 2 show positive correlation. For clusters, compare the variation of the residuals between and within clusters. The intraclass correlation measures this.</p>
+<p>There are limits:</p>
+<ul>
+<li>The statistic needs a meaningful order. If the rows are sorted in another way, it says nothing about time.</li>
+<li>It sees only neighbours. A correlation at a distance of 12 months can stay hidden.</li>
+<li>A wrong mean function (A1) also produces runs. Check the form of the model first.</li>
+<li>Residuals are less correlated than the errors in short series, so the estimate <span class="math inline">\(\hat\rho_1\)</span> is usually too small if <span class="math inline">\(\rho\)</span> is positive.</li>
+</ul>
+<p>The structure of the data is the better guide. If whole classes were sampled or treated, use clusters, whatever a test says.</p>
+<h3 data-number="4.4" id="robust-standard-errors"><span class="header-section-number">4.4</span> Robust standard errors for correlated errors</h3>
+<p>HC3 from Lesson 3.4 allows unequal variances but assumes uncorrelated errors. For clusters, the terms are first added up inside each cluster:</p>
+<p><span class="math display">\[\mathbf{C}\Big(\sum_{g=1}^G \mathbf{s}_g\mathbf{s}_g^\top\Big)\mathbf{C}, \qquad \mathbf{s}_g = \sum_{i\in g}\mathbf{x}_i e_i.\]</span></p>
+<p>This matrix is usually multiplied by <span class="math inline">\(\tfrac{G}{G-1}\cdot\tfrac{n-1}{n-k}\)</span>, where <span class="math inline">\(k\)</span> is the number of coefficients. It needs no model for the correlation inside a cluster, but it needs <strong>many clusters</strong>. The number that counts is <span class="math inline">\(G\)</span>, not <span class="math inline">\(n\)</span>, and intervals use <span class="math inline">\(t\)</span> quantiles with <span class="math inline">\(G - 1\)</span> degrees of freedom. With few clusters, or clusters of very different size, even this can be too optimistic (Cameron and Miller 2015).</p>
+<p>For time series, Newey and West (1987) add products of neighbouring terms, with weights that fall to 0. Their standard error is right in long series. In short series it is often still too small, as the lab below shows.</p>
+<h3 data-number="4.5" id="generalized-least-squares"><span class="header-section-number">4.5</span> Generalized least squares</h3>
+<p>Robust standard errors keep the estimator. If <span class="math inline">\(\mathbf{R}\)</span> is known, there is a better one.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 3.5.3 (Generalized least squares, Aitken 1935)</strong>
+</p>
+<p>Let A0 and A1 hold, and let the errors have the covariance matrix <span class="math inline">\(\sigma^2\mathbf{R}\)</span> with a known, positive definite <span class="math inline">\(\mathbf{R}\)</span>. Then <span class="math display">\[\hat{\boldsymbol\beta}_G = (\mathbf{X}^\top\mathbf{R}^{-1}\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{R}^{-1}\mathbf{y}\]</span> is the best linear unbiased estimator. Its covariance matrix is <span class="math inline">\(\sigma^2(\mathbf{X}^\top\mathbf{R}^{-1}\mathbf{X})^{-1}\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Write <span class="math inline">\(\mathbf{R} = \mathbf{L}\mathbf{L}^\top\)</span> and multiply the model by <span class="math inline">\(\mathbf{L}^{-1}\)</span>. The new errors have the covariance matrix <span class="math inline">\(\sigma^2\mathbf{L}^{-1}\mathbf{R}(\mathbf{L}^{-1})^\top = \sigma^2\mathbf{I}\)</span>. So the Gauss–Markov theorem (Lesson 2.4) applies to the new model. Written in the original variables, its least squares estimator is <span class="math inline">\(\hat{\boldsymbol\beta}_G\)</span>.</p>
+</details>
+<p>Weighted least squares is the special case of a diagonal <span class="math inline">\(\mathbf{R}\)</span>. For AR(1) errors the transformation is simple. Every case from the second on is replaced by its difference to <span class="math inline">\(\rho\)</span> times the previous case, <span class="math inline">\(y_i - \rho y_{i-1}\)</span>, and in the same way for each column of <span class="math inline">\(\mathbf{X}\)</span>. The first case is multiplied by <span class="math inline">\(\sqrt{1 - \rho^2}\)</span>.</p>
+<p>In practice <span class="math inline">\(\rho\)</span> is estimated from the residuals. This is called feasible GLS. Theorem 3.5.3 then holds only approximately, for large samples. As with weights, a wrong <span class="math inline">\(\mathbf{R}\)</span> does not cause bias if A1 holds, but the reported standard errors are then wrong again.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> Worked example</h2>
+<h3 data-number="5.1" id="cars-from-the-same-maker"><span class="header-section-number">5.1</span> Cars from the same maker</h3>
+<p>We continue with the car model of Lesson 3.4. The 392 cars come from 30 makers, after seven spelling variants in the file are joined with the right name. Ford has 48 cars, and four makers have only one.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Term</th>
+<th scope="col">Estimate</th>
+<th scope="col">Usual SE</th>
+<th scope="col">HC3</th>
+<th scope="col">Cluster SE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Weight</td>
+<td>1.184</td>
+<td>0.076</td>
+<td>0.090</td>
+<td>0.096</td>
+</tr>
+<tr class="even">
+<td>Horse&shy;power</td>
+<td>0.805</td>
+<td>0.160</td>
+<td>0.235</td>
+<td>0.260</td>
+</tr>
+<tr class="odd">
+<td>Year</td>
+<td>−0.131</td>
+<td>0.009</td>
+<td>0.008</td>
+<td>0.009</td>
+</tr>
+<tr class="even">
+<td>Europe</td>
+<td>−0.231</td>
+<td>0.089</td>
+<td>0.081</td>
+<td>0.088</td>
+</tr>
+<tr class="odd">
+<td>Japan</td>
+<td>−0.137</td>
+<td>0.090</td>
+<td>0.072</td>
+<td>0.108</td>
+</tr>
+</tbody>
+</table></div>
+<p>For horsepower most of the change comes from unequal variances: 0.160 to 0.235. The clusters add a little more. For Japan the clusters matter most. All cars of one maker have the same value of this predictor, as in Theorem 3.5.2, and the standard error rises from 0.072 (HC3) to 0.108.</p>
+<p>The factor for a 95% interval also changes, from 1.966 to 2.045, because there are only 29 degrees of freedom. The interval for horsepower was 0.49 to 1.12. Now it is 0.27 to 1.34. And one warning remains: only six makers are Japanese, so the standard error for Japan rests on very few clusters.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto &lt;- transform(auto, use = 100 / mpg, w = weight / 1000, hp = horsepower / 100,
+                  year = model_year - 76, region = factor(origin))
+model &lt;- lm(use ~ w + hp + year + region, data = auto)
+X &lt;- model.matrix(model); n &lt;- nrow(X); k &lt;- ncol(X); e &lt;- residuals(model); C &lt;- solve(crossprod(X))
+maker &lt;- sub(&quot; .*&quot;, &quot;&quot;, auto$car_name)
+spelling &lt;- c(chevroelt = &quot;chevrolet&quot;, chevy = &quot;chevrolet&quot;, maxda = &quot;mazda&quot;, toyouta = &quot;toyota&quot;,
+              vokswagen = &quot;volkswagen&quot;, vw = &quot;volkswagen&quot;, mercedes = &quot;mercedes-benz&quot;)
+wrong &lt;- maker %in% names(spelling); maker[wrong] &lt;- spelling[maker[wrong]]
+g &lt;- factor(maker); G &lt;- nlevels(g); m &lt;- table(g)
+cluster_se &lt;- function(scores, C)                         # sum the scores within each maker first
+  sqrt(G / (G - 1) * (n - 1) / (n - k) * diag(C %*% crossprod(rowsum(scores, g)) %*% C))
+usual &lt;- sqrt(diag(vcov(model))); robust &lt;- cluster_se(X * e, C)
+hc3 &lt;- sqrt(diag(C %*% crossprod(X * (e / (1 - hatvalues(model)))) %*% C))
+c(makers = G, cars = n, largest = max(m), single = sum(m == 1))
+round(cbind(estimate = coef(model), usual, HC3 = hc3, cluster = robust, ratio = robust / usual), 3)
+round(qt(0.975, c(G - 1, n - k)), 3)
+# With the sandwich package: sqrt(diag(sandwich::vcovCL(model, cluster = g)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+names = [&quot;intercept&quot;, &quot;weight&quot;, &quot;horsepower&quot;, &quot;year&quot;, &quot;Europe&quot;, &quot;Japan&quot;]
+X = np.column_stack([np.ones(len(auto)), auto[&quot;weight&quot;] / 1000, auto[&quot;horsepower&quot;] / 100, auto[&quot;model_year&quot;] - 76,
+                     auto[&quot;origin&quot;] == 2, auto[&quot;origin&quot;] == 3]).astype(float)
+y = 100 / auto[&quot;mpg&quot;].to_numpy()                          # gallons per 100 miles
+n, k = X.shape
+spelling = {&quot;chevroelt&quot;: &quot;chevrolet&quot;, &quot;chevy&quot;: &quot;chevrolet&quot;, &quot;maxda&quot;: &quot;mazda&quot;, &quot;toyouta&quot;: &quot;toyota&quot;,
+            &quot;vokswagen&quot;: &quot;volkswagen&quot;, &quot;vw&quot;: &quot;volkswagen&quot;, &quot;mercedes&quot;: &quot;mercedes-benz&quot;}
+maker = auto[&quot;car_name&quot;].str.split().str[0].replace(spelling).to_numpy()
+makers, g = np.unique(maker, return_inverse=True)         # g: number of the cluster of each car
+G, m = len(makers), np.bincount(g)
+C = np.linalg.inv(X.T @ X)
+b = C @ X.T @ y
+e, h = y - X @ b, np.sum(X @ C * X, axis=1)
+usual = np.sqrt(e @ e / (n - k) * np.diag(C))
+hc3 = np.sqrt(np.diag(C @ (X.T * (e / (1 - h))**2) @ X @ C))
+def cluster_se(X, C, e):                                  # sum the scores within each maker first
+    scores = np.zeros((G, k))
+    np.add.at(scores, g, X * e[:, None])
+    return np.sqrt(G / (G - 1) * (n - 1) / (n - k) * np.diag(C @ scores.T @ scores @ C))
+robust = cluster_se(X, C, e)
+print(f&quot;{G} makers, {n} cars, largest cluster {m.max()}, clusters with one car {np.sum(m == 1)}&quot;)
+print(pd.DataFrame({&quot;estimate&quot;: b, &quot;usual&quot;: usual, &quot;HC3&quot;: hc3, &quot;cluster&quot;: robust,
+                    &quot;cluster/usual&quot;: robust / usual}, index=names).round(3).to_string())
+print(f&quot;factor for 95% intervals: {stats.t.ppf(0.975, G - 1):.3f} with {G - 1} df, {stats.t.ppf(0.975, n - k):.3f} with {n - k} df&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>30 makers, 392 cars, largest cluster 48, clusters with one car 4
+            estimate  usual    HC3  cluster  cluster/usual
+intercept      0.481  0.155  0.143    0.157          1.016
+weight         1.184  0.076  0.090    0.096          1.273
+horsepower     0.805  0.160  0.235    0.260          1.620
+year          -0.131  0.009  0.008    0.009          0.997
+Europe        -0.231  0.089  0.081    0.088          0.991
+Japan         -0.137  0.090  0.072    0.108          1.204
+factor for 95% intervals: 2.045 with 29 df, 1.966 with 386 df</code></pre>
+</details>
+</div>
+<h3 data-number="5.2" id="gls-example"><span class="header-section-number">5.2</span> Generalized least squares for the cars</h3>
+<p>The residuals have an intraclass correlation of 0.139 within makers. We use this value for every pair of cars from the same maker.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Term</th>
+<th scope="col">OLS</th>
+<th scope="col">Cluster SE</th>
+<th scope="col">GLS</th>
+<th scope="col">Usual SE (GLS)</th>
+<th scope="col">Cluster SE (GLS)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Weight</td>
+<td>1.184</td>
+<td>0.096</td>
+<td>1.169</td>
+<td>0.074</td>
+<td>0.099</td>
+</tr>
+<tr class="even">
+<td>Horse&shy;power</td>
+<td>0.805</td>
+<td>0.260</td>
+<td>0.910</td>
+<td>0.158</td>
+<td>0.263</td>
+</tr>
+<tr class="odd">
+<td>Year</td>
+<td>−0.131</td>
+<td>0.009</td>
+<td>−0.128</td>
+<td>0.009</td>
+<td>0.009</td>
+</tr>
+<tr class="even">
+<td>Europe</td>
+<td>−0.231</td>
+<td>0.088</td>
+<td>−0.235</td>
+<td>0.134</td>
+<td>0.092</td>
+</tr>
+<tr class="odd">
+<td>Japan</td>
+<td>−0.137</td>
+<td>0.108</td>
+<td>−0.056</td>
+<td>0.151</td>
+<td>0.114</td>
+</tr>
+</tbody>
+</table></div>
+<p>No estimate changes by more than one cluster standard error. The robust standard errors are about the same as before, so GLS brings no clear gain here. The reason is that our <span class="math inline">\(\mathbf{R}\)</span> is not right: it assumes equal variances, and Lesson 3.4 showed that they are not. This also explains why the usual standard errors of GLS cannot be trusted. For horsepower, 0.158 is much smaller than 0.263.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>ms &lt;- anova(lm(e ~ g))$&quot;Mean Sq&quot;
+m0 &lt;- (n - sum(m^2) / n) / (G - 1)
+rho &lt;- (ms[1] - ms[2]) / (ms[1] + (m0 - 1) * ms[2]); round(rho, 3)
+R &lt;- ifelse(outer(maker, maker, &quot;==&quot;), rho, 0); diag(R) &lt;- 1
+Ri &lt;- solve(R); Cg &lt;- solve(t(X) %*% Ri %*% X)
+bg &lt;- drop(Cg %*% t(X) %*% Ri %*% auto$use); eg &lt;- drop(auto$use - X %*% bg)
+model_se &lt;- sqrt(sum(eg * Ri %*% eg) / (n - k) * diag(Cg))
+round(cbind(OLS = coef(model), cluster = robust, GLS = bg, GLS_usual = model_se,
+            GLS_cluster = cluster_se(X * drop(Ri %*% eg), Cg)), 3)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>means = np.bincount(g, e) / m
+msb = np.sum(m * (means - e.mean())**2) / (G - 1)
+msw = np.sum((e - means[g])**2) / (n - G)
+m0 = (n - np.sum(m**2) / n) / (G - 1)
+rho = (msb - msw) / (msb + (m0 - 1) * msw)
+print(f&quot;intraclass correlation of the residuals: {rho:.3f}&quot;)
+R = np.where(g[:, None] == g[None, :], rho, 0.0)
+np.fill_diagonal(R, 1.0)
+Ri = np.linalg.inv(R)
+Cg = np.linalg.inv(X.T @ Ri @ X)
+bg = Cg @ X.T @ Ri @ y
+eg = y - X @ bg
+model_se = np.sqrt(eg @ Ri @ eg / (n - k) * np.diag(Cg))
+scores = np.zeros((G, k))
+np.add.at(scores, g, X * (Ri @ eg)[:, None])
+robust_gls = np.sqrt(G / (G - 1) * (n - 1) / (n - k) * np.diag(Cg @ scores.T @ scores @ Cg))
+print(pd.DataFrame({&quot;OLS&quot;: b, &quot;cluster&quot;: robust, &quot;GLS&quot;: bg, &quot;GLS_usual&quot;: model_se,
+                    &quot;GLS_cluster&quot;: robust_gls}, index=names).round(3).to_string())</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>intraclass correlation of the residuals: 0.139
+              OLS  cluster    GLS  GLS_usual  GLS_cluster
+intercept   0.481    0.157  0.383      0.171        0.117
+weight      1.184    0.096  1.169      0.074        0.099
+horsepower  0.805    0.260  0.910      0.158        0.263
+year       -0.131    0.009 -0.128      0.009        0.009
+Europe     -0.231    0.088 -0.235      0.134        0.092
+Japan      -0.137    0.108 -0.056      0.151        0.114</code></pre>
+</details>
+</div>
+<h3 data-number="5.3" id="three-designs"><span class="header-section-number">5.3</span> The same correlation, three designs</h3>
+<p>Now the weeks of the shop, with exact calculations. There are 40 observations with <span class="math inline">\(\rho_k = 0.6^k\)</span> and error variance 1.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Design</th>
+<th scope="col">True SD</th>
+<th scope="col">Reported SE</th>
+<th scope="col">Ratio</th>
+<th scope="col">SD of GLS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Trend</td>
+<td>0.991</td>
+<td>0.496</td>
+<td>2.00</td>
+<td>0.959</td>
+</tr>
+<tr class="even">
+<td>Before/<wbr>after</td>
+<td>0.586</td>
+<td>0.294</td>
+<td>2.00</td>
+<td>0.525</td>
+</tr>
+<tr class="odd">
+<td>Alter&shy;nating</td>
+<td>0.162</td>
+<td>0.307</td>
+<td>0.53</td>
+<td>0.160</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the trend and for the before/after comparison, the usual standard error is only half as large as it should be. For the alternating design it is almost twice too large. The alternating design is also much more precise: its true standard deviation is 0.162 instead of 0.586. A good design gains more here than any method of analysis. In practice, the order inside each pair of weeks should be random.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>n &lt;- 40; rho &lt;- 0.6; time &lt;- 0:(n - 1)
+R &lt;- rho^abs(outer(time, time, &quot;-&quot;))                      # AR(1) errors with variance 1
+designs &lt;- list(trend = time / (n - 1), &quot;before/after&quot; = as.numeric(time &gt;= n / 2), alternating = time %% 2)
+round(t(sapply(designs, function(x) {
+  X &lt;- cbind(1, x); C &lt;- solve(crossprod(X))
+  true &lt;- sqrt((C %*% t(X) %*% R %*% X %*% C)[2, 2])
+  s2 &lt;- sum(diag(R - X %*% C %*% t(X) %*% R)) / (n - 2)   # mean of the usual variance estimate
+  reported &lt;- sqrt(s2 * C[2, 2])
+  c(true_SD = true, reported_SE = reported, ratio = true / reported,
+    SD_of_GLS = sqrt(solve(t(X) %*% solve(R, X))[2, 2]))
+})), 3)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>n, rho = 40, 0.6
+t = np.arange(n)
+R = rho ** np.abs(t[:, None] - t[None, :])                # AR(1) errors with variance 1
+designs = {&quot;trend&quot;: t / (n - 1), &quot;before/after&quot;: (t &gt;= n / 2).astype(float), &quot;alternating&quot;: (t % 2).astype(float)}
+rows = {}
+for name, x in designs.items():
+    X = np.column_stack([np.ones(n), x])
+    C = np.linalg.inv(X.T @ X)
+    true = np.sqrt((C @ X.T @ R @ X @ C)[1, 1])
+    s2 = np.trace(R - X @ C @ X.T @ R) / (n - 2)          # mean of the usual variance estimate
+    gls = np.sqrt(np.linalg.inv(X.T @ np.linalg.solve(R, X))[1, 1])
+    rows[name] = [true, np.sqrt(s2 * C[1, 1]), true / np.sqrt(s2 * C[1, 1]), gls]
+print(pd.DataFrame(rows, index=[&quot;true SD&quot;, &quot;reported SE&quot;, &quot;ratio&quot;, &quot;SD of GLS&quot;]).T.round(3).to_string())
+
+import matplotlib.pyplot as plt
+grid = np.linspace(-0.8, 0.8, 81)
+fig, ax = plt.subplots(figsize=(6.8, 4.0))
+for (name, x), color, line in zip(designs.items(), [&quot;#1d4ed8&quot;, &quot;#0f766e&quot;, &quot;#c2410c&quot;], [&quot;-&quot;, &quot;--&quot;, &quot;:&quot;]):
+    X = np.column_stack([np.ones(n), x])
+    C = np.linalg.inv(X.T @ X)
+    ratio = []
+    for r in grid:
+        V = r ** np.abs(t[:, None] - t[None, :])
+        ratio.append(np.sqrt((C @ X.T @ V @ X @ C)[1, 1] / (np.trace(V - X @ C @ X.T @ V) / (n - 2) * C[1, 1])))
+    ax.plot(grid, ratio, line, color=color, linewidth=2, label=name)
+ax.axhline(1, color=&quot;#475569&quot;, linewidth=1)
+ax.set_xlabel(&quot;correlation of neighbouring errors&quot;); ax.set_ylabel(&quot;true SD / reported SE of the slope&quot;)
+ax.legend()
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>              true SD  reported SE  ratio  SD of GLS
+trend           0.991        0.496  1.999      0.959
+before/after    0.586        0.294  1.997      0.525
+alternating     0.162        0.307  0.526      0.160</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-3-5-fig1.png" alt="True standard deviation of the slope divided by its reported standard error, for 40 observations. For the trend and for the before/after design the ratio grows with the correlation. For the alternating design it falls." loading="lazy" width="1360" height="800">
+<figcaption>
+True standard deviation of the slope divided by its reported standard error, for 40 observations. For the trend and for the before/after design the ratio grows with the correlation. For the alternating design it falls.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.4" id="repair-lab"><span class="header-section-number">5.4</span> Can the interval be repaired?</h3>
+<div class="concept-box" id="esa-corr-lab" aria-labelledby="esa-corr-title" style="min-width:0;overflow-wrap:anywhere">
+<p class="esa-box-title" id="esa-corr-title"><strong>Interactive lab: one correlation, three designs, four intervals</strong></p>
+<p>The mean is 1 + 2<em>x</em>, and neighbouring errors have the correlation r. Choose how <em>x</em> changes over time. All results are for the slope.</p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+<label style="flex:1 1 180px">Design<select id="esa-corr-design" style="display:block;width:100%;max-width:240px"><option value="trend">Trend: x rises steadily</option><option value="step" selected>Before/after: x is 0, then 1</option><option value="turns">Alternating: x is 0, 1, 0, 1</option></select></label>
+<label style="flex:1 1 130px">Correlation r (−0.9 to 0.9)<input id="esa-corr-r" type="number" min="-0.9" max="0.9" step="any" value="0.6" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Observations (even, 10 to 200)<input id="esa-corr-n" type="number" min="10" max="200" step="2" value="40" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Random seed<input id="esa-corr-seed" type="number" min="1" max="2147483646" step="1" value="141" style="display:block;width:100%;max-width:150px"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-corr-new">New samples</button>
+<button type="button" class="btn btn-outline" id="esa-corr-reset">Reset</button>
+</div>
+<p id="esa-corr-status" role="status" aria-live="polite"></p>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Precision and coverage of four intervals for the slope">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>Precision and coverage for the slope</caption>
+<thead><tr><th scope="col">Method</th><th scope="col">True SD</th><th scope="col">Coverage</th></tr></thead>
+<tbody id="esa-corr-table"></tbody>
+</table>
+</div>
+<figure style="margin:0;max-width:460px"><svg id="esa-corr-chart" viewBox="0 0 360 210" role="img" aria-label="True standard deviation of the slope divided by the usual standard error" style="width:100%;height:auto"></svg>
+<figcaption>True standard deviation divided by the usual standard error, for every correlation. Dashed line: the usual standard error is right. Circle: your correlation. The true standard deviations are exact, except for GLS with an estimated r. That one and all coverages come from 4000 simulated samples.</figcaption>
+</figure>
+</div>
+<script src="/js/correlated-errors-lab.js" defer></script>
+<p>At the start, the usual interval covers 66.9%. Newey–West raises this to 79.5%, and GLS with an estimated correlation to 86.8%. Only GLS with the true correlation reaches 95%, and in practice nobody knows it. Now raise the number of observations to 200. The usual interval does not improve, while the two repaired intervals come closer to 95%. Then choose the alternating design and see which way the usual interval is wrong.</p>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> Common misconceptions</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>Misconceptions</strong>
+</p>
+<ol type="1">
+<li><strong>“Correlated errors bias the slope.”</strong> — They do not, if A1 holds and the predictors are fixed. This can fail if a predictor depends on earlier errors, for example if the last value of <span class="math inline">\(y\)</span> is used as a predictor.</li>
+<li><strong>“Correlated errors always make the standard error too small.”</strong> — In the alternating design it is too large.</li>
+<li><strong>“We have 1,000 cases, so precision is no problem.”</strong> — With 10 clusters and a predictor that is constant within them, the number that counts is 10.</li>
+<li><strong>“HC3 is robust, so it covers this case.”</strong> — HC3 assumes uncorrelated errors.</li>
+<li><strong>“The Durbin–Watson statistic is near 2, so there is no correlation.”</strong> — It checks only neighbours in the given order.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> Key takeaways</h2>
+<ul>
+<li>Correlated errors leave least squares unbiased but make the usual standard errors wrong, in either direction.</li>
+<li>The effect depends on the correlation of the errors <strong>and</strong> on the pattern of the predictor.</li>
+<li>For a predictor that is constant within clusters, the variance grows by the factor <span class="math inline">\(1 + (m - 1)\rho\)</span>.</li>
+<li>Cluster-robust standard errors need many clusters. Use <span class="math inline">\(G - 1\)</span> degrees of freedom.</li>
+<li>Generalized least squares is best if the correlation structure is known. With an estimated structure, use robust standard errors as well.</li>
+<li>Decide about clusters from the way the data were collected, not from a test.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> Exercises</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> A. Conceptual</h3>
+<p><strong>A.1</strong> (★). A study has 40 classes with 25 pupils each. A teaching method is assigned to whole classes, and the errors within a class have correlation 0.05. How large is the design effect, and how many independent pupils would give the same precision?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The design effect is <span class="math inline">\(1 + 24\cdot 0.05 = 2.2\)</span>. The 1,000 pupils are worth about <span class="math inline">\(1000/2.2 = 455\)</span> independent ones. The usual standard error is too small by the factor <span class="math inline">\(\sqrt{2.2} = 1.48\)</span>.</p>
+</details>
+<p><strong>A.2</strong> (★). A colleague sorts the rows of a time series by the response, finds a Durbin–Watson statistic of 0.3 and concludes that the errors are correlated over time. What do you answer?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The statistic compares neighbouring rows. After sorting by the response, neighbours are similar by construction, so the value says nothing about time. Restore the time order and calculate it again.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> B. Mathematical</h3>
+<p><strong>B.1</strong> (★★). All pairs of <span class="math inline">\(n\)</span> errors have the same correlation <span class="math inline">\(\rho &gt; 0\)</span>. Find the variance of the mean, and its limit for large <span class="math inline">\(n\)</span>.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The sum of all elements of <span class="math inline">\(\mathbf{R}\)</span> is <span class="math inline">\(n + n(n - 1)\rho\)</span>. So <span class="math display">\[\operatorname{Var}(\bar y) = \frac{\sigma^2}{n}\big(1 + (n - 1)\rho\big),\]</span> and the limit is <span class="math inline">\(\rho\sigma^2\)</span>. More cases from the same cluster never bring the variance to 0.</p>
+</details>
+<p><strong>B.2</strong> (★★). Show that <span class="math inline">\(d = 2(1 - \hat\rho_1) - (e_1^2 + e_n^2)/\sum e_i^2\)</span>, with <span class="math inline">\(\hat\rho_1 = \sum_{i=2}^n e_i e_{i-1}/\sum e_i^2\)</span>.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Expand the squares in the numerator of <span class="math inline">\(d\)</span>. The sum of <span class="math inline">\(e_i^2\)</span> from 2 to <span class="math inline">\(n\)</span> is the full sum without <span class="math inline">\(e_1^2\)</span>. The sum of <span class="math inline">\(e_{i-1}^2\)</span> is the full sum without <span class="math inline">\(e_n^2\)</span>. The mixed term is <span class="math inline">\(-2\sum e_i e_{i-1}\)</span>. Divide by <span class="math inline">\(\sum e_i^2\)</span>.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> C. Applied</h3>
+<p><strong>C.1</strong> (★★). A trial has 12 clinics with 10 patients each. The treatment is the same for a whole clinic. The analysis without clusters gives an effect of 0.8 with standard error 0.2. The intraclass correlation is 0.3. Give an approximate 95% interval that respects the clusters. The <span class="math inline">\(t\)</span> quantile with 11 degrees of freedom is 2.201.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The design effect is <span class="math inline">\(1 + 9\cdot 0.3 = 3.7\)</span>, so the standard error is about <span class="math inline">\(0.2\sqrt{3.7} = 0.385\)</span>. The interval is <span class="math inline">\(0.8 \pm 2.201\cdot 0.385\)</span>, or −0.05 to 1.65. Without clusters it would be 0.40 to 1.20. The evidence for an effect is much weaker than it seemed.</p>
+</details>
+<p><strong>C.2</strong> (★★). Three values in time order are 2, 3 and 5. The errors are AR(1) with <span class="math inline">\(\rho = 0.5\)</span>. Calculate the GLS estimate of a constant mean, and compare with the simple mean.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The transformed values are <span class="math inline">\(\sqrt{0.75}\cdot 2 = 1.732\)</span>, <span class="math inline">\(3 - 1 = 2\)</span> and <span class="math inline">\(5 - 1.5 = 3.5\)</span>. The column of ones becomes 0.866, 0.5 and 0.5. Least squares gives <span class="math display">\[\frac{0.866\cdot 1.732 + 0.5\cdot 2 + 0.5\cdot 3.5}{0.75 + 0.25 + 0.25} = \frac{4.25}{1.25} = 3.4.\]</span> The simple mean is 3.33. GLS gives the two ends more weight, because each has only one neighbour.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> References</h2>
+<ul>
+<li>Aitken, A. C. (1935). On least squares and linear combination of observations. <em>Proceedings of the Royal Society of Edinburgh</em>, 55, 42–48.</li>
+<li>Cameron, A. C., &amp; Miller, D. L. (2015). A practitioner’s guide to cluster-robust inference. <em>Journal of Human Resources</em>, 50(2), 317–372.</li>
+<li>Durbin, J., &amp; Watson, G. S. (1950). Testing for serial correlation in least squares regression: I. <em>Biometrika</em>, 37(3–4), 409–428.</li>
+<li>Moulton, B. R. (1986). Random group effects and the precision of regression estimates. <em>Journal of Econometrics</em>, 32(3), 385–397.</li>
+<li>Newey, W. K., &amp; West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. <em>Econometrica</em>, 55(3), 703–708.</li>
+<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/courses/regression/module-3/unequal-variances/">← Lesson 3.4: Unequal Variances</a>
+      <a class="btn" href="/courses/regression/module-3/">Module 3 lessons →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+</style>

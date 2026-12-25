@@ -93,7 +93,7 @@ paths_styles: true
     <div class="card">
       <h3>Module 3: Diagnostics</h3>
       <p>Assumptions, residual analysis, heteroscedasticity, autocorrelation, multicollinearity, and influence.</p>
-      <p class="muted-mini">Status: In progress · 4 lessons available</p>
+      <p class="muted-mini">Status: In progress · 5 lessons available</p>
       <a class="card-foot" href="/courses/regression/module-3/">Open Module 3 →</a>
     </div>
 
