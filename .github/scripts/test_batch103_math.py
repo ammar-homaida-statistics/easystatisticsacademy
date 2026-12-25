@@ -3,6 +3,7 @@ type I error of a naive z test) verified against direct covariance sums and a se
 simulation; Arabic lessons on practical significance (with the explorer in Arabic), the
 interval blueprint, the z interval for a mean, and independence (with the AR(1) lab).
 References: NumPy covariance sums, SciPy 1.18.1 (norm, t) and closed forms."""
+from esa_layout import layout_text
 import json
 import math
 import re
@@ -107,7 +108,7 @@ NEW={"practical-significance":"/inference/hypothesis-testing/practical-significa
 
 class ArabicLessons(unittest.TestCase):
     def test_pairs_and_links(self):
-        pr=pairs();layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8");home=page("/ar/")
+        pr=pairs();layout=layout_text(ROOT);home=page("/ar/")
         ids=[l.split(":",1)[1].strip() for l in (ROOT/"_data/translations.yml").read_text(encoding="utf-8").splitlines() if l.startswith("- id:")]
         self.assertEqual(len(ids),len(set(ids)))
         for pid,en in NEW.items():

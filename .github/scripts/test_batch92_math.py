@@ -1,4 +1,5 @@
 """Batch #92: independent residuals/GOF numerical references, route security and SEO."""
+from esa_layout import layout_text
 import json
 import math
 import subprocess
@@ -46,7 +47,7 @@ class Batch92Math(unittest.TestCase):
     def test_metadata_and_security(self):
         en=(ROOT/"inference/classical-tests/chi-square-goodness-of-fit/index.md").read_text()
         ar=(ROOT/"ar/inference/classical-tests/chi-square-goodness-of-fit/index.md").read_text()
-        layout=(ROOT/"_layouts/default.html").read_text()
+        layout=layout_text(ROOT)
         index=(ROOT/"modeling/simple-linear-regression/index.md").read_text()
         for s in (en,ar):
             self.assertIn("translation_pair: chi-square-gof",s)

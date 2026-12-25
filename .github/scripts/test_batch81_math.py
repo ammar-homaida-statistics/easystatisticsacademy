@@ -1,4 +1,5 @@
 """Batch #81 independent normal-Z power, PDF, bilingual and metadata benchmarks."""
+from esa_layout import layout_text
 import json
 import math
 import subprocess
@@ -48,7 +49,7 @@ class Batch81Benchmarks(unittest.TestCase):
         self.assertAlmostEqual(q["variance"],16/12)
 
     def test_bilingual_seo_branches(self):
-        layout=(ROOT/"_layouts/default.html").read_text()
+        layout=layout_text(ROOT)
         for name in ["what-is-a-random-variable","discrete-random-variables","continuous-random-variables"]:
             self.assertIn('page.translation_pair == "'+name+'"',layout)
             self.assertIn('/probability/random-variables/'+name+'/',layout)

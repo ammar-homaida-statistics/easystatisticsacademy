@@ -183,6 +183,10 @@ translation_pair: sensitivity-analysis-and-specification
       If conclusions remain similar, confidence increases.
     </p>
 
+    <p>
+      First check that the models estimate the same quantity. Education can change how much work experience a person has, so experience may lie on the path from education to income. The coefficient of education without experience then describes a total effect, and with experience a direct effect (which needs further assumptions). A difference between these two is not fragility: the models answer different questions.
+    </p>
+
     <h2>Why Stability Is Important</h2>
 
     <p>

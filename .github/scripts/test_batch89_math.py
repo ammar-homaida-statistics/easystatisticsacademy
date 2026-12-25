@@ -1,4 +1,5 @@
 """Batch #89: independent SciPy-referenced t and Monte Carlo fixtures, Reporting and bilingual metadata."""
+from esa_layout import layout_text
 import json
 import math
 from pathlib import Path
@@ -87,7 +88,7 @@ class Batch89Math(unittest.TestCase):
         for marker in ("lang: ar",'data-locale="ar"',r"\nu_W",r"s_p^2",
             'id="esa-w-pool-results"','id="esa-w-plot"', 'id="esa-w-error"'):
             self.assertIn(marker,arabic)
-        layout=(ROOT/"_layouts/default.html").read_text()
+        layout=layout_text(ROOT)
         self.assertIn('page.translation_pair == "independent-two-sample-t"',layout)
         self.assertIn("/ar/inference/classical-tests/two-sample-t-test-independent/",layout)
         self.assertIn("/ar/inference/classical-tests/two-sample-t-test-independent/",(ROOT/"ar/index.md").read_text())

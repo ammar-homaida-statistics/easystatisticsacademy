@@ -1,6 +1,7 @@
 """Batch #137: corrected Assumptions lessons, Arabic Estimator Properties, regression lessons 3.3 and 3.4 with the weights lab,
 self-check questions for three Inference units, keyboard access to scrolling tables and storage guards.
 Reference values come from closed forms, NumPy simulation (200,000 samples) and R 4.3.3, frozen here as constants."""
+from esa_layout import layout_text
 import html
 import json
 import math
@@ -136,7 +137,7 @@ class Quizzes(unittest.TestCase):
         for f in ("self-check.js","table-scroll.js"):
             src=(ROOT/"js"/f).read_text(encoding="utf-8")
             for bad in ("innerHTML","fetch(","eval(","localStorage"):self.assertNotIn(bad,src)
-        self.assertEqual((ROOT/"_layouts/default.html").read_text(encoding="utf-8").count('<script src="/js/table-scroll.js" defer></script>'),1)
+        self.assertEqual(layout_text(ROOT).count('<script src="/js/table-scroll.js" defer></script>'),1)
 
 class Arabic(unittest.TestCase):
     def main(self,t):
@@ -154,7 +155,7 @@ class Arabic(unittest.TestCase):
             tex=lambda t:sorted(re.sub(r"\s","",x) for g in re.findall(r"\\\[(.*?)\\\]|\\\((.*?)\\\)",t,re.S) for x in g if x);self.assertEqual(tex(en),tex(ar),u)
             self.assertNotIn("localStorage",raw);self.assertNotRegex("".join(tex(raw)),"[\u0600-\u06ff]")
     def test_pairs_and_links(self):
-        index=page("/ar/");layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8");data=(ROOT/"_data/translations.yml").read_text(encoding="utf-8")
+        index=page("/ar/");layout=layout_text(ROOT);data=(ROOT/"_data/translations.yml").read_text(encoding="utf-8")
         for u in PAIRS:
             en,ar=page(u),page("/ar"+u);pair=front(ar,"translation_pair");self.assertEqual(pair,front(en,"translation_pair"));self.assertEqual((front(ar,"lang"),front(ar,"permalink")),("ar","/ar"+u))
             self.assertEqual(layout.count('translation_pair == "%s"'%pair),1,pair);self.assertEqual(data.count("- id: %s\n  en: %s\n  ar: /ar%s\n"%(pair,u,u)),1,pair);self.assertEqual(len(re.findall(r"^- id: %s$"%re.escape(pair),data,re.M)),1,pair)

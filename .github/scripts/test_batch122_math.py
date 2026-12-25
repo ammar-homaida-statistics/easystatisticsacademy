@@ -2,6 +2,7 @@
 closed forms and frozen NumPy results (default_rng(122), 200,000 samples); numbers and wording on R-Squared, Correlation vs
 Regression, GLMs, Link Functions, Robustness, Slope and Regression Equation; four Arabic Multiple Regression lessons with
 their hub and five Arabic Simple Linear Regression lessons."""
+from esa_layout import layout_text
 import html
 import json
 import math
@@ -116,7 +117,7 @@ class Corrections(unittest.TestCase):
 
 class ArabicPages(unittest.TestCase):
     def test_pairs(self):
-        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8")
+        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=layout_text(ROOT)
         for i,en in {**PAIRS,**HUB}.items():
             fe,fa=front(en),front("/ar"+en)
             self.assertIn("- id: %s\n  en: %s\n  ar: /ar%s\n"%(i,en,en),y);self.assertEqual(layout.count('{%% elsif page.translation_pair == "%s" %%}'%i),1)

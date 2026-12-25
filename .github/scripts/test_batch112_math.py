@@ -3,6 +3,7 @@ example) in English and Arabic, the corrected IQR resistance example, five new A
 (train vs test, R-squared, overfitting, variance, IQR) with their pairs, hreflang branches,
 home links and chains, and the new residual-plot pattern explorer checked against frozen
 statsmodels 0.15.0 / NumPy 2.5.3 / SciPy 1.18.1 references and a frozen 1000-seed Monte Carlo."""
+from esa_layout import layout_text
 import json
 import math
 import re
@@ -125,7 +126,7 @@ class IqrResistance(unittest.TestCase):
 
 class NewArabicLessons(unittest.TestCase):
     def test_pairs_hreflang_home_and_links(self):
-        P=pairs();layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8")
+        P=pairs();layout=layout_text(ROOT)
         home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
         ids=[m.group(1) for m in re.finditer(r'^- id:\s*(\S+)\s*$',(ROOT/"_data/translations.yml").read_text(encoding="utf-8"),re.M)]
         self.assertEqual(len(ids),len(set(ids)))

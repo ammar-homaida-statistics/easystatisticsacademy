@@ -2,6 +2,7 @@
 matrix sandwich calculation and frozen SciPy 1.18.1 / NumPy references (100,000 samples per setting,
 default_rng(20261222)); the restored figures, formula and comparison table; the residual, leverage and
 influence worked examples; the location-and-scale wording; four new Arabic Shape lessons."""
+from esa_layout import layout_text
 import html
 import json
 import math
@@ -158,7 +159,7 @@ class DiagnosticsNumbers(unittest.TestCase):
 
 class ArabicShape(unittest.TestCase):
     def test_pairs_front_matter_hreflang_home(self):
-        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8");home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
+        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=layout_text(ROOT);home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
         for s in LESSONS:
             with self.subTest(slug=s):
                 en,ar=SH+s+"/","/ar"+SH+s+"/";fe,fa=front(en),front(ar)

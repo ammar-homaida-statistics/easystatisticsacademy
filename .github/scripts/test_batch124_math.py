@@ -1,6 +1,7 @@
 """Batch #124: smaller-model explorer (js/smaller-model-lab.js) against the exact formula and frozen NumPy simulation
 results; corrected wording and numbers on five Foundations lessons, two Extensions lessons and Robustness; the complete
 Arabic Modeling Foundations and Extensions units with their hubs."""
+from esa_layout import layout_text
 import html
 import json
 import math
@@ -94,7 +95,7 @@ class ArabicPages(unittest.TestCase):
                 self.assertEqual(t.count("{% include lab-noscript.html %}"),1)
                 for i in ids|{root}:self.assertEqual(t.count('id="%s"'%i),1,(u,i))
     def test_pairs(self):
-        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8")
+        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=layout_text(ROOT)
         for i,en in {**PAIRS,**HUBS}.items():
             fe,fa=front(en),front("/ar"+en)
             self.assertIn("- id: %s\n  en: %s\n  ar: /ar%s\n"%(i,en,en),y);self.assertEqual(layout.count('{%% elsif page.translation_pair == "%s" %%}'%i),1)

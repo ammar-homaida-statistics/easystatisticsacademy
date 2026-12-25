@@ -2,6 +2,7 @@
 Arabic lessons on null/alternative hypotheses, power and effect size, and outliers and
 influence; and a guard that keeps long words in page headings breakable on 320 px
 screens. References: SciPy 1.18.1 (norm, t, nct) and closed forms."""
+from esa_layout import layout_text
 import json
 import math
 import re
@@ -117,7 +118,7 @@ NEW={"null-and-alternative":"/inference/hypothesis-testing/null-and-alternative/
 
 class ArabicLessons(unittest.TestCase):
     def test_pairs_and_links(self):
-        pr=pairs();layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8")
+        pr=pairs();layout=layout_text(ROOT)
         home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
         for pid,en in NEW.items():
             ar="/ar"+en

@@ -246,11 +246,11 @@ translation_pair: heteroscedasticity-variance-issues
     <h2>Consequences of Heteroscedasticity</h2>
 
     <p>
-      Unequal variances do not always bias estimated means or regression coefficients.
+      Unequal variances alone do not bias sample means or least-squares regression coefficients: if the errors have mean zero at every value of the predictors, the estimates stay unbiased. In general, however, they are no longer the most precise linear unbiased estimates.
     </p>
 
     <p>
-      However, they can affect:
+      What becomes wrong is the usual estimate of uncertainty, and with it:
     </p>
 
     <ul class="bullets">

@@ -2,6 +2,7 @@
 SciPy 1.18.1 references (scipy.stats.binom/norm, full enumeration of both binomial supports) and
 against an independent pure-Python enumeration with math.comb; the corrected proportion lesson;
 Arabic lessons on sample size for a mean and for a proportion and on reporting assumptions."""
+from esa_layout import layout_text
 import json
 import math
 import re
@@ -150,7 +151,7 @@ class Pages(unittest.TestCase):
         new={"sample-size-for-mean":"/inference/power-sample-size/sample-size-for-mean/",
              "sample-size-for-proportion":"/inference/power-sample-size/sample-size-for-proportion/",
              "reporting-assumptions-and-limitations":"/inference/assumptions-robustness/reporting-assumptions-and-limitations/"}
-        pr=pairs();layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8");home=page("/ar/")
+        pr=pairs();layout=layout_text(ROOT);home=page("/ar/")
         ids=[l.split(":",1)[1].strip() for l in (ROOT/"_data/translations.yml").read_text(encoding="utf-8").splitlines() if l.startswith("- id:")]
         self.assertEqual(len(ids),len(set(ids)))
         for pid,en in new.items():

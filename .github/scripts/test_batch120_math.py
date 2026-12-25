@@ -2,6 +2,7 @@
 complete data; prediction interval explorer (js/prediction-interval-lab.js) against textbook formulas, SciPy t quantiles
 and frozen NumPy coverages (400,000 samples, default_rng(1)); numbers on Confounding, Prediction, Logistic Coefficients
 and Linearity; four Arabic Assumptions lessons, the Arabic Diagnostic Workflow and the Arabic Diagnostics hub."""
+from esa_layout import layout_text
 import html
 import json
 import math
@@ -129,7 +130,7 @@ class LogisticAndLinearity(unittest.TestCase):
 
 class ArabicPages(unittest.TestCase):
     def test_pairs(self):
-        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8")
+        y=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");layout=layout_text(ROOT)
         for i,en in {**PAIRS,**HUB}.items():
             fe,fa=front(en),front("/ar"+en)
             self.assertIn("- id: %s\n  en: %s\n  ar: /ar%s\n"%(i,en,en),y);self.assertEqual(layout.count('{%% elsif page.translation_pair == "%s" %%}'%i),1)

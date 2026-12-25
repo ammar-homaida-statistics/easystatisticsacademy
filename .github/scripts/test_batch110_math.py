@@ -3,6 +3,7 @@ penalty explorer checked against frozen NumPy 2.5.3 least-squares references and
 pure-Python normal-equations solve, plus a frozen 1000-seed Monte Carlo; the now-bilingual
 effect-size explorer; two new Arabic Block 6 lessons, their pairs, hreflang branches, home links
 and the Arabic chain."""
+from esa_layout import layout_text
 import json
 import math
 import re
@@ -209,7 +210,7 @@ class BilingualEffectSizeLab(unittest.TestCase):
 
 class ArabicPairs110(unittest.TestCase):
     def test_pairs_front_matter_and_hreflang(self):
-        p=pairs();layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8")
+        p=pairs();layout=layout_text(ROOT)
         home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
         for slug in NEW:
             with self.subTest(slug=slug):

@@ -1,0 +1,28 @@
+{%- comment -%}
+Breadcrumb structured data. Each step is a real page above the current one; a level without a page is left out.
+{%- endcomment -%}
+{%- assign crumb_parts = page.url | split: "/" -%}
+{%- assign crumb_last = page.url | slice: -1, 1 -%}
+{%- if crumb_last == "/" and crumb_parts.size > 1 and page.url != "/ar/" and page.robots_noindex != true -%}
+{%- assign crumb_path = "/" -%}
+{%- assign crumb_position = 1 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": {% if page.lang == "ar" %}"الرئيسية"{% else %}"Home"{% endif %}, "item": "{{ site.url }}{% if page.lang == "ar" %}/ar/{% else %}/{% endif %}"}
+    {%- for crumb_part in crumb_parts offset: 1 -%}
+      {%- assign crumb_path = crumb_path | append: crumb_part | append: "/" -%}
+      {%- if crumb_path != "/ar/" -%}
+        {%- if crumb_path == page.url -%}{%- assign crumb_page = page -%}{%- else -%}{%- assign crumb_page = site.pages | where: "url", crumb_path | first -%}{%- endif -%}
+        {%- if crumb_page -%}
+          {%- assign crumb_position = crumb_position | plus: 1 -%},
+    {"@type": "ListItem", "position": {{ crumb_position }}, "name": {{ crumb_page.title | jsonify }}, "item": {{ site.url | append: crumb_path | jsonify }}}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor %}
+  ]
+}
+</script>
+{%- endif -%}

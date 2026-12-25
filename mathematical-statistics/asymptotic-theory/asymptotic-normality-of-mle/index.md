@@ -4,6 +4,8 @@ title: "3. Asymptotic Normality of MLE"
 description: "Understand the asymptotic normal distribution of the maximum likelihood estimator and its role in inference."
 permalink: /mathematical-statistics/asymptotic-theory/asymptotic-normality-of-mle/
 sidebar: false
+learning_resource: true
+translation_pair: asymptotic-normality-of-mle
 ---
 
 <!-- Continue-reading tracking -->
@@ -47,6 +49,7 @@ sidebar: false
       </div>
 
       <h1>3. Asymptotic Normality of the MLE</h1>
+      <p><a href="/ar/mathematical-statistics/asymptotic-theory/asymptotic-normality-of-mle/" lang="ar" dir="rtl">اقرأ بالعربية: التقارب الطبيعي لمقدِّر الإمكان الأعظم</a></p>
 
       <p class="lead">
         Under regularity conditions, the maximum likelihood estimator

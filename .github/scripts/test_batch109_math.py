@@ -3,6 +3,7 @@
 independent checks of Hedges' J with math.lgamma and of the large-sample limit; restored
 Block 6 formulas and numbers; the bilingual multiple-testing lab; three new Arabic lessons,
 their pairs, hreflang branches, Arabic home links and the Arabic chain."""
+from esa_layout import layout_text
 import json
 import math
 import re
@@ -132,7 +133,7 @@ class RestoredBlock6(unittest.TestCase):
 
 class ArabicPairs(unittest.TestCase):
     def test_pairs_front_matter_and_hreflang(self):
-        p=pairs();layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8")
+        p=pairs();layout=layout_text(ROOT)
         home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
         for slug in NEW:
             with self.subTest(slug=slug):

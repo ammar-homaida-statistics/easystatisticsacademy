@@ -252,7 +252,7 @@ translation_pair: outliers-and-influence
     </p>
 
     <p>
-      Observations located far beyond the whiskers are often flagged for further investigation.
+      Observations beyond the whiskers (usually more than 1.5 interquartile ranges from the nearest quartile) are flagged for further investigation.
     </p>
 
     <p>
@@ -273,6 +273,10 @@ translation_pair: outliers-and-influence
     \[
     z_i=\frac{x_i-\bar x}{s},\quad s>0
     \]
+
+    <p>
+      An outlier also enters x̄ and s, so it hides itself (masking). In a sample of size n, |z| cannot exceed (n − 1)/√n. In the example above (n = 5), the value 100 has z = 1.788, and the largest possible value is 4/√5 = 1.789. The rule “|z| &gt; 3” can therefore never flag a value in a sample of this size.
+    </p>
 
 
     <h2>Outliers in Regression</h2>

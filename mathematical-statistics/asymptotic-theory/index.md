@@ -4,6 +4,8 @@ title: Asymptotic Theory
 description: Consistency, asymptotic normality, Slutsky’s theorem, and the delta method.
 permalink: /mathematical-statistics/asymptotic-theory/
 sidebar: false
+learning_resource: true
+translation_pair: asymptotic-theory-hub
 ---
 
 <section class="hero hero-lesson">
@@ -18,6 +20,7 @@ sidebar: false
       </div>
 
       <h1>Block 6 — Asymptotic Theory</h1>
+      <p><a href="/ar/mathematical-statistics/asymptotic-theory/" lang="ar" dir="rtl">اقرأ بالعربية: الوحدة 6 — النظرية التقاربية</a></p>
 
       <p class="lead">
         Learn the rigorous tools that justify approximation in inference:

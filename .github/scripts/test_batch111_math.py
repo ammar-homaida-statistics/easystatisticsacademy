@@ -3,6 +3,7 @@ train/test error explorer checked against frozen NumPy 2.5.3 least squares and S
 quad references plus closed forms and a frozen 1000-seed Monte Carlo, three Arabic Block 6
 lessons, the first Arabic Modeling lesson (adjusted R-squared with the bilingual explorer),
 their pairs, hreflang branches, home links and the Arabic chain."""
+from esa_layout import layout_text
 import json
 import math
 import re
@@ -127,7 +128,7 @@ class DescriptiveFixes(unittest.TestCase):
 
 class ArabicPages(unittest.TestCase):
     def test_pairs_hreflang_and_home(self):
-        P=pairs();layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8")
+        P=pairs();layout=layout_text(ROOT)
         home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
         items=[(s,B6+s+"/") for s in NEW_B6]+[("adjusted-r-squared",ADJ)]
         for pid,en in items:

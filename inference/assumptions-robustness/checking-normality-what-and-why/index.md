@@ -132,17 +132,17 @@ translation_pair: checking-normality-what-and-why
 
           <tr>
             <td>One-sample t-test</td>
-            <td>Population distribution or sampling distribution of the mean</td>
+            <td>The population (exact test); in large samples, approximate normality of the sample mean is enough</td>
           </tr>
 
           <tr>
             <td>Regression</td>
-            <td>Residuals (errors)</td>
+            <td>The errors, not the outcome or the predictors; residuals are used to check them</td>
           </tr>
 
           <tr>
             <td>ANOVA</td>
-            <td>Residuals within groups</td>
+            <td>The errors, that is, the values within each group</td>
           </tr>
 
         </tbody>
@@ -230,7 +230,7 @@ translation_pair: checking-normality-what-and-why
     </p>
 
     <p>
-      This provides protection against moderate departures from normality.
+      This provides protection against moderate departures from normality. How quickly it works depends on the population: strongly skewed or heavy-tailed populations need much larger samples, and no single sample size is always enough.
     </p>
 
     <h2>Graphical Assessment</h2>
@@ -358,7 +358,7 @@ translation_pair: checking-normality-what-and-why
     </ul>
 
     <p>
-      These procedures evaluate whether observed data are consistent with a normal distribution.
+      These procedures evaluate whether observed data are consistent with a normal distribution. The Kolmogorov–Smirnov test needs the Lilliefors correction when the mean and variance are estimated from the same sample; without it, the test rejects far too rarely.
     </p>
 
     <h2>Limitations of Formal Tests</h2>

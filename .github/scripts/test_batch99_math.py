@@ -3,6 +3,7 @@ Wilcoxon signed-rank laboratory, accurate normal tails in the last four
 approximate-erfc engines, and a site-wide rule that lets display formulas
 scroll on narrow screens. References: SciPy 1.18.1 (mannwhitneyu, wilcoxon,
 norm, lognorm, ttest_ind_from_stats), math.erfc and brute-force enumeration."""
+from esa_layout import layout_text
 import itertools
 import json
 import math
@@ -138,7 +139,7 @@ class ArabicLessons(unittest.TestCase):
         self.assertIn('href="/ar%s"'%url,e);self.assertIn('href="%s"'%url,a)
         yml=(ROOT/"_data/translations.yml").read_text(encoding="utf-8")
         self.assertIn("- id: %s\n  en: %s\n  ar: /ar%s"%(pair,url,url),yml)
-        self.assertIn('page.translation_pair == "%s"'%pair,(ROOT/"_layouts/default.html").read_text(encoding="utf-8"))
+        self.assertIn('page.translation_pair == "%s"'%pair,layout_text(ROOT))
         self.assertIn('href="/ar%s"'%url,(ROOT/"ar/index.md").read_text(encoding="utf-8"))
         for v in values:self.assertIn(v,a)
         return e,a

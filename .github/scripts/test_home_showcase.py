@@ -1,6 +1,7 @@
 """Homepage Courses and Code Lab showcase: every link resolves to a published
 page, the stated counts match the course and Code Lab pages, and the tabs are
 progressively enhanced (no tab roles in the static HTML panels)."""
+from esa_layout import layout_text
 import re
 import unittest
 from pathlib import Path
@@ -89,6 +90,6 @@ class Showcase(unittest.TestCase):
         css=(ROOT/"css/home.css").read_text(encoding="utf-8")
         self.assertIn(".esa-home-tablist",css);self.assertIn(".esa-home-panel[hidden] { display:none; }",css)
         self.assertNotIn("esa-home-go",(ROOT/"ar/index.md").read_text(encoding="utf-8"))
-        self.assertIn('href="/css/home.css?v=2"',(ROOT/"_layouts/default.html").read_text(encoding="utf-8"))
+        self.assertIn('href="/css/home.css?v=2"',layout_text(ROOT))
 
 if __name__=="__main__":unittest.main()

@@ -4,6 +4,8 @@ title: "4. Slutsky Theorem and Continuous Mapping"
 description: "Understand how asymptotic results combine and transform using Slutsky’s theorem and the continuous mapping theorem."
 permalink: /mathematical-statistics/asymptotic-theory/slutsky-theorem-and-continuous-mapping/
 sidebar: false
+learning_resource: true
+translation_pair: slutsky-theorem-and-continuous-mapping
 ---
 
 <!-- Continue-reading tracking -->
@@ -47,6 +49,7 @@ sidebar: false
       </div>
 
       <h1>4. Slutsky Theorem and Continuous Mapping</h1>
+      <p><a href="/ar/mathematical-statistics/asymptotic-theory/slutsky-theorem-and-continuous-mapping/" lang="ar" dir="rtl">اقرأ بالعربية: نظرية سلوتسكي ونظرية الدالة المستمرة</a></p>
 
       <p class="lead">
         Slutsky’s theorem and the continuous mapping theorem allow

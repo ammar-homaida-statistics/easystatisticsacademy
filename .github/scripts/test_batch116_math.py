@@ -4,6 +4,7 @@ and an independent NumPy simulation (200,000 samples, seed 20261211); Shape unit
 (Empirical Rule vs Chebyshev, normal / t3 / uniform coverage, Shiffler's maximum z bound, von Hippel's
 binomial counterexample, rebuilt Normal Distribution lesson, chain repair); five new Arabic Shape
 lessons; Arabic Center and Spread hubs; and a guard that every meta description is 70-200 characters."""
+from esa_layout import layout_text
 import html
 import json
 import math
@@ -155,7 +156,7 @@ class MetaDescriptions(unittest.TestCase):
 
 class ArabicPages(unittest.TestCase):
     def test_pairs_front_matter_hreflang_home(self):
-        p=pairs();layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8");home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
+        p=pairs();layout=layout_text(ROOT);home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
         allp=dict(NEW);allp.update(HUBS)
         for pid,en in allp.items():
             with self.subTest(pair=pid):

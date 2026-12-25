@@ -2,6 +2,7 @@
 What Is Variability / Range / Reporting Spread, the rebuilt Arabic bootstrap page, and the new
 bilingual bias-variance explorer checked against frozen NumPy 2.5.3 / SciPy 1.18.1 references
 (monomial least squares and adaptive quadrature, independent of the explorer's Legendre/QR code)."""
+from esa_layout import layout_text
 import json
 import math
 import re
@@ -124,7 +125,7 @@ class BiasVarianceLab(unittest.TestCase):
 
 class Pages(unittest.TestCase):
     def test_pairs_hreflang_and_home_links(self):
-        p=pairs();layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8");home=page("/ar/")
+        p=pairs();layout=layout_text(ROOT);home=page("/ar/")
         for pid,en in NEW.items():
             with self.subTest(pair=pid):
                 self.assertEqual(p[pid],{"en":en,"ar":"/ar"+en})

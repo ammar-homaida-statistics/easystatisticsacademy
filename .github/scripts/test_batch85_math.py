@@ -1,4 +1,5 @@
 """Batch #85: independent Wilson/Newcombe, chi-square, metadata and progress benchmarks."""
+from esa_layout import layout_text
 from pathlib import Path
 import json
 import math
@@ -104,7 +105,7 @@ class Batch85MathTests(unittest.TestCase):
         en="/inference/classical-tests/decision-framework-and-assumptions/"
         a=(ROOT/(ar.strip("/")+"/index.md")).read_text()
         e=(ROOT/(en.strip("/")+"/index.md")).read_text()
-        layout=(ROOT/"_layouts/default.html").read_text()
+        layout=layout_text(ROOT)
         for page in (a,e):
             self.assertIn("translation_pair: classical-tests-framework",page)
             self.assertIn("learning_resource: true",page)

@@ -1,4 +1,5 @@
 """Independent Batch #87 Student-t, practical threshold, GOF, secure progress and bilingual benchmarks."""
+from esa_layout import layout_text
 from pathlib import Path
 import json
 import math
@@ -84,7 +85,7 @@ class Batch87(unittest.TestCase):
         enroute="/inference/classical-tests/one-sample-t-test-for-mean/"
         ar=(ROOT/(arroute.strip("/")+"/index.md")).read_text()
         en=(ROOT/(enroute.strip("/")+"/index.md")).read_text()
-        layout=(ROOT/"_layouts/default.html").read_text()
+        layout=layout_text(ROOT)
         for doc in (ar,en):
             self.assertIn("translation_pair: one-sample-student-t-mean",doc)
             self.assertIn("learning_resource: true",doc)

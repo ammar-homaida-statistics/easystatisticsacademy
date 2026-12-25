@@ -1,4 +1,5 @@
 """Batch #82 independently calculated CDF and sensitivity references."""
+from esa_layout import layout_text
 import json
 import math
 import subprocess
@@ -53,7 +54,7 @@ class Batch82Benchmarks(unittest.TestCase):
     def test_arabic_pair_and_learningresource_scoping(self):
         en=(ROOT/"probability/random-variables/cumulative-distribution-function/index.md").read_text()
         ar=(ROOT/"ar/probability/random-variables/cumulative-distribution-function/index.md").read_text()
-        layout=(ROOT/"_layouts/default.html").read_text()
+        layout=layout_text(ROOT)
         for page in (en,ar):
             self.assertIn("learning_resource: true",page)
             self.assertIn("translation_pair: cumulative-distribution-function",page)

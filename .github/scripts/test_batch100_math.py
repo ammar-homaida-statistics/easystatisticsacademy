@@ -3,6 +3,7 @@ robust and nonparametric methods (with both rank laboratories), test statistics
 and one- versus two-sided tests; and a static guard against inline formulas that
 cannot fit a 320 px screen or contain doubled backslashes. References: SciPy
 1.18.1 (levene, norm) and closed-form normal quantiles."""
+from esa_layout import layout_text
 import json
 import math
 import re
@@ -100,7 +101,7 @@ ARP={"robust-alternatives":"/inference/assumptions-robustness/robust-alternative
 
 class ArabicLessons(unittest.TestCase):
     def test_pairs_front_matter_and_links(self):
-        pr=pairs();layout=(ROOT/"_layouts/default.html").read_text(encoding="utf-8")
+        pr=pairs();layout=layout_text(ROOT)
         home=(ROOT/"ar/index.md").read_text(encoding="utf-8")
         for pid,en in ARP.items():
             ar="/ar"+en
