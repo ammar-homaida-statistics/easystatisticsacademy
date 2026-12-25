@@ -407,7 +407,7 @@ P(D\mid +)=\frac{P(+\mid D)\,P(D)}{P(+)}
     </div>
 
     <p>
-      Strong evidence produces larger updates.
+      The size of the update depends on the likelihood ratio: how many times more probable the evidence is if the event is true than if it is false.
     </p>
 
     <h2>The Posterior Probability</h2>
@@ -438,7 +438,7 @@ P(D\mid +)=\frac{P(+\mid D)\,P(D)}{P(+)}
     </p>
 
     <p>
-      Rare events remain rare even when evidence appears convincing.
+      If an event is rare, the evidence must be strong before the event becomes probable. At a prevalence of 1%, a positive result must be 99 times as likely with the disease as without it to raise the probability to 50%.
     </p>
 
     <p>

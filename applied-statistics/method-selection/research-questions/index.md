@@ -4,6 +4,8 @@ title: Research Questions
 description: Learn how research questions guide statistical analysis, influence method selection, and shape every stage of an investigation.
 permalink: /applied-statistics/method-selection/research-questions/
 sidebar: false
+learning_resource: true
+translation_pair: research-questions
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Research Questions</h1>
+    <p><a href="/ar/applied-statistics/method-selection/research-questions/" lang="ar" dir="rtl">اقرأ بالعربية: أسئلة البحث</a></p>
 
     <p class="lead">
       Every statistical analysis begins with a question.

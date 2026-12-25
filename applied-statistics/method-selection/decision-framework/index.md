@@ -4,6 +4,8 @@ title: Decision Framework
 description: Learn a practical framework for selecting statistical methods by combining research questions, variable types, study goals, and analytical objectives.
 permalink: /applied-statistics/method-selection/decision-framework/
 sidebar: false
+learning_resource: true
+translation_pair: decision-framework
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,7 @@ sidebar: false
     </div>
 
     <h1>Decision Framework</h1>
+    <p><a href="/ar/applied-statistics/method-selection/decision-framework/" lang="ar" dir="rtl">اقرأ بالعربية: إطار اتخاذ القرار</a></p>
 
     <p class="lead">
       By now, you have seen that method selection depends on research questions, variable types, study goals, and analytical objectives.

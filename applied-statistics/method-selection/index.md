@@ -4,6 +4,8 @@ title: Block 1 — Choosing the Right Method
 description: Learn how to select appropriate statistical methods by understanding research questions, variable types, comparisons, relationships, and structured decision frameworks.
 permalink: /applied-statistics/method-selection/
 sidebar: false
+learning_resource: true
+translation_pair: method-selection-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -43,6 +45,7 @@ sidebar: false
       </div>
 
       <h1>Block 1 — Choosing the Right Method</h1>
+      <p><a href="/ar/applied-statistics/method-selection/" lang="ar" dir="rtl">اقرأ بالعربية: اختيار الطريقة المناسبة</a></p>
 
       <p class="lead">
         Applied statistics begins with choosing the correct method.

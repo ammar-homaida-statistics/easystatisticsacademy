@@ -780,7 +780,7 @@ translation_pair: power-curve-and-tradeoffs
 
           <tr>
             <td>0.80</td>
-            <td>Widely used minimum target</td>
+            <td>Common planning target, not a universal minimum</td>
           </tr>
 
           <tr>

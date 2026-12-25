@@ -48,7 +48,7 @@ translation_pair: applied-case-study
 <h2 id="question">الخطوة 1: السؤال</h2>
 <p>ذكور بطريق أديلي أثقل من الإناث عادةً. ونسأل هنا عن مقدار الفرق:</p>
 <p><strong>في الزوج المتكاثر، بكم يزيد وزن الذكر على وزن الأنثى في المتوسط؟</strong></p>
-<p>يحدد السؤال متغير النتيجة (كتلة الجسم بالغرام)، والمقارنة (الذكر والأنثى في العش نفسه)، والمقدار المطلوب تقديره (متوسط الفرق داخل الأزواج). وهو يسأل «كم؟» ولا يكتفي بالسؤال «هل يوجد فرق؟». انظر <a href="/applied-statistics/method-selection/research-questions/" hreflang="en" lang="en" dir="ltr">Research Questions (English)</a>.</p>
+<p>يحدد السؤال متغير النتيجة (كتلة الجسم بالغرام)، والمقارنة (الذكر والأنثى في العش نفسه)، والمقدار المطلوب تقديره (متوسط الفرق داخل الأزواج). وهو يسأل «كم؟» ولا يكتفي بالسؤال «هل يوجد فرق؟». انظر <a href="/ar/applied-statistics/method-selection/research-questions/">أسئلة البحث</a>.</p>
 
 <h2 id="data">الخطوة 2: البيانات والتصميم</h2>
 <p>قبل وضع البيض في كل موسم وضع الباحثون علامات على أعشاش للدراسة يوجد في كل منها زوج. وعندما صار في العش بيضة واحدة أمسكوا بالطائرين البالغين ووزنوهما وأخذوا عيّنة دم لتحديد الجنس.</p>
@@ -134,7 +134,7 @@ print(len(p))</code></pre>
 <p>يبقى 72 من 76 عشًّا. أما الأربعة الباقية، وكلها من 2007، فاستُبعدت للأسباب الآتية: طائر لم يُمسَك به، وعشّان بلا عيّنة دم، وفحص جنس واحد لم ينجح. وسنعود إليها في الخطوة 7.</p>
 
 <h2 id="method">الخطوة 4: الطريقة</h2>
-<p>نمر بالأسئلة الخمسة في <a href="/applied-statistics/method-selection/decision-framework/" hreflang="en" lang="en" dir="ltr">Decision Framework (English)</a>:</p>
+<p>نمر بالأسئلة الخمسة في <a href="/ar/applied-statistics/method-selection/decision-framework/">إطار اتخاذ القرار</a>:</p>
 <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="الأسئلة الخمسة لاختيار الطريقة وإجاباتها في هذه الدراسة">
 <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
 <thead><tr><th scope="col">السؤال</th><th scope="col">الإجابة هنا</th></tr></thead>

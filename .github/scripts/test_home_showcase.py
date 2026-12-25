@@ -24,7 +24,7 @@ def section():
 class Showcase(unittest.TestCase):
     def test_every_link_is_a_published_page(self):
         links=re.findall(r'href="(/[^"#?]*)"',section());pages=permalinks()
-        self.assertEqual(len(links),49)  # 3 + 3 actions, 9 + 12 + 4 regression lessons + 18 Code Lab exercises
+        self.assertEqual(len(links),50)  # 3 + 3 actions, 9 + 12 + 5 regression lessons + 18 Code Lab exercises
         for url in links:
             with self.subTest(url=url):self.assertIn(url,pages)
 
@@ -90,6 +90,6 @@ class Showcase(unittest.TestCase):
         css=(ROOT/"css/home.css").read_text(encoding="utf-8")
         self.assertIn(".esa-home-tablist",css);self.assertIn(".esa-home-panel[hidden] { display:none; }",css)
         self.assertNotIn("esa-home-go",(ROOT/"ar/index.md").read_text(encoding="utf-8"))
-        self.assertIn('href="/css/home.css?v=2"',layout_text(ROOT))
+        self.assertIn('href="/css/home.css?v=3"',layout_text(ROOT))
 
 if __name__=="__main__":unittest.main()

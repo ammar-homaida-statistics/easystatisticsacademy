@@ -283,6 +283,13 @@ lang: ar
 <p><a href="/ar/inference/foundations/independence-and-random-sampling/">الاستقلال والمعاينة العشوائية — درس عربي</a></p>
 <p><a href="/ar/inference/foundations/sampling-bias-vs-statistical-bias/">تحيز المعاينة مقابل التحيز الإحصائي — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/foundations/practical-inference-what-can-we-claim/">الاستدلال عمليًا — ماذا يمكننا أن ندّعي؟ — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/">الإحصاء التطبيقي — صفحة القسم بالعربية</a></p>
+<p><a href="/ar/applied-statistics/method-selection/">اختيار الطريقة المناسبة — صفحة الوحدة، خمسة دروس عربية</a></p>
+<p><a href="/ar/applied-statistics/method-selection/research-questions/">أسئلة البحث — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/method-selection/variable-types/">أنواع المتغيرات — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/method-selection/comparisons-vs-relationships/">المقارنات مقابل العلاقات — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/method-selection/common-tests/">الاختبارات الشائعة — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/method-selection/decision-framework/">إطار اتخاذ القرار — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/case-study/">دراسة حالة: من السؤال إلى التقرير — الإحصاء التطبيقي ببيانات حقيقية وبلغتي R وPython</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>

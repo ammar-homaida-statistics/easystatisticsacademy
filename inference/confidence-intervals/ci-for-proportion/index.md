@@ -402,7 +402,7 @@ p\in[0,1]
     <div class="example-box">
 
       <p>
-        57.8% to 66.3%
+        57.7% to 66.3%
       </p>
 
     </div>
@@ -422,7 +422,7 @@ p\in[0,1]
     </div>
 
     <p>
-      The interval suggests plausible values for the population proportion lie between about 57.8% and 66.3%.
+      The interval suggests plausible values for the population proportion lie between about 57.7% and 66.3%.
     </p>
 
     <h2>Conditions for Proportion Intervals</h2>
@@ -649,3 +649,8 @@ n(1-\hat p)=500(0.38)=190\ge10
   </div>
 
 </section>
+
+<style>
+/* MathJax keeps a hidden MathML copy for screen readers; its width must not widen the page on phones. */
+#main-content mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+</style>
