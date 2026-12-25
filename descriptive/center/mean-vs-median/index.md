@@ -217,7 +217,7 @@ translation_pair: mean-median
       Both measures produce the same result.
     </p>
 
-    <img src="{{ 'descriptive/images/mean-equals-median.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/mean-equals-median.png' | relative_url }}" width="900" height="350"
      alt="Mean and median in a symmetric distribution"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -243,7 +243,7 @@ For symmetric data, the mean and median are usually the same or very close.
 
     <h2>A Dataset With an Outlier</h2>
 
-    <img src="{{ 'descriptive/images/outlier-pulls-mean.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/outlier-pulls-mean.png' | relative_url }}" width="900" height="500"
      alt="Outlier affects the mean more than the median"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -482,7 +482,7 @@ The outlier shifts the mean toward the extreme value, while the median remains s
 
     <h2>Mean and Median as Indicators of Shape</h2>
 
-    <img src="{{ 'descriptive/images/mean-median-skewness.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/mean-median-skewness.png' | relative_url }}" width="1200" height="400"
      alt="Relationship between the mean and median in different distribution shapes"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -538,7 +538,7 @@ The relative positions of the mean and median provide clues about distribution s
 
     <h2>Income: A Famous Example</h2>
 
-    <img src="{{ 'descriptive/images/income-mean-vs-median.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/income-mean-vs-median.png' | relative_url }}" width="900" height="500"
      alt="Income distribution showing the difference between mean and median"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -608,7 +608,7 @@ A very high income increases the mean substantially, while the median remains cl
 
     <h2>Can One Be Better Than the Other?</h2>
 
-    <img src="{{ 'descriptive/images/mean-vs-median-decision-guide.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/mean-vs-median-decision-guide.png' | relative_url }}" width="900" height="500"
      alt="Decision guide for choosing between the mean and median"
      style="margin-top:15px; max-width:100%; height:auto;">
 

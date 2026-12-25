@@ -48,7 +48,7 @@ translation_pair: vis-why-visualization-matters
 </div>
 <p>الجدول مفيد، لكن معرفة الأحجام النسبية تتطلب مقارنة واعية.</p>
 <p>كثيرًا ما ينقل الرسم المعلومات نفسها على الفور تقريبًا.</p>
-<img src="{{ 'descriptive/images/table-vs-bar-chart.png' | relative_url }}"
+<img src="{{ 'descriptive/images/table-vs-bar-chart.png' | relative_url }}" width="1000" height="500"
 alt="جدول مقارنًا بمخطط أعمدة"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>كثيرًا ما تكون مقارنة المعلومات نفسها بصريًا أسهل من مقارنتها عدديًا.</p>
@@ -73,7 +73,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <li>القيم الشاذة</li>
 <li>أشكال التوزيعات</li>
 </ul>
-<img src="{{ 'descriptive/images/four-goals-of-visualization.png' | relative_url }}"
+<img src="{{ 'descriptive/images/four-goals-of-visualization.png' | relative_url }}" width="1200" height="500"
 alt="الأهداف الرئيسية للتمثيل البياني الإحصائي"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>تساعد أنواع الرسوم المختلفة على كشف أنواع مختلفة من الأنماط الإحصائية.</p>
@@ -99,7 +99,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </div>
 <p>توحي الأعداد بالنمو، لكن التعرف على الاتجاه بصريًا أسهل بكثير.</p>
 <p>يكشف المخطط الخطي الاتجاه الصاعد المنتظم فورًا، بينما يتطلب الجدول أن يقارن القارئ القيم بنفسه.</p>
-<img src="{{ 'descriptive/images/hidden-pattern-line-chart.png' | relative_url }}"
+<img src="{{ 'descriptive/images/hidden-pattern-line-chart.png' | relative_url }}" width="800" height="500"
 alt="اتجاه يكشفه مخطط خطي"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>كثيرًا ما تكشف المخططات الخطية اتجاهات تصعب رؤيتها في الجداول.</p>
@@ -232,7 +232,7 @@ plt.bar(departments, employees)
 plt.show()
 </code></pre>
 <div style="flex:1; min-width:min(300px, 100%);">
-<img src="{{ 'descriptive/images/python_bar_chart_output.png' | relative_url }}"
+<img src="{{ 'descriptive/images/python_bar_chart_output.png' | relative_url }}" width="737" height="505"
 alt="مخرجات Python: مخطط أعمدة"
 style="width:100%; height:auto;">
 <p style="text-align:center;">مخرجات مخطط الأعمدة</p>

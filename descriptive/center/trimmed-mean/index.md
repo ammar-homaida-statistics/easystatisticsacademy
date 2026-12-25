@@ -238,7 +238,7 @@ translation_pair: trimmed-mean
       This value better reflects where most observations are located.
     </p>
 
-    <img src="{{ 'descriptive/images/trimmed-mean-example.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/trimmed-mean-example.png' | relative_url }}" width="1000" height="450"
      alt="Dataset before and after trimming"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -248,7 +248,7 @@ The smallest and largest observations are removed before calculating the trimmed
 
     <h2>How Much Data Should Be Trimmed?</h2>
 
-    <img src="{{ 'descriptive/images/trimming-percentages.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/trimming-percentages.png' | relative_url }}" width="1000" height="300"
      alt="Illustration of common trimming percentages"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -416,7 +416,7 @@ A statistic is considered <strong>robust</strong> if it continues to provide rel
 
     <h2>Trimmed Mean and Skewed Data</h2>
 
-    <img src="{{ 'descriptive/images/trimmed-mean-robustness.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/trimmed-mean-robustness.png' | relative_url }}" width="900" height="500"
      alt="Trimmed mean is less affected by an outlier"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -478,7 +478,7 @@ The trimmed mean is less influenced by extreme values than the arithmetic mean.
 
     <h2>Mean, Median, and Trimmed Mean</h2>
 
-    <img src="{{ 'descriptive/images/mean-trimmed-median-comparison.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/mean-trimmed-median-comparison.png' | relative_url }}" width="900" height="500"
      alt="Comparison of mean, trimmed mean, and median"
      style="margin-top:15px; max-width:100%; height:auto;">
 

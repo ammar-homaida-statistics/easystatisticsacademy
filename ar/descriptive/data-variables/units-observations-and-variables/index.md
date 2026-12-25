@@ -122,7 +122,7 @@ translation_pair: dv-units-observations-and-variables
 <li>تمثّل الصفوف المشاهدات؛</li>
 <li>تمثّل الأعمدة المتغيرات.</li>
 </ul>
-<img src="{{ 'descriptive/images/SPSS_Data_View.png' | relative_url }}" alt="مخطط بنية مجموعة البيانات" style="margin-top:15px; max-width:100%; height:auto;">
+<img src="{{ 'descriptive/images/SPSS_Data_View.png' | relative_url }}" width="1885" height="840" alt="مخطط بنية مجموعة البيانات" style="margin-top:15px; max-width:100%; height:auto;">
 </div>
 
 <h2>6. لماذا يهمّ هذا التمييز؟</h2>

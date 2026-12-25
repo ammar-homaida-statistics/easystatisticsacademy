@@ -153,7 +153,7 @@ translation_pair: ts-relative-frequency-and-percent
 
     </div>
 
-    <img src="{{ 'descriptive/images/raw-vs-relative-frequency.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/raw-vs-relative-frequency.png' | relative_url }}" width="1000" height="500" 
      alt="Raw counts versus relative frequencies" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -199,7 +199,7 @@ allowing fair comparisons across different sample sizes.
       because they represent proportions.
     </p>
 
-    <img src="{{ 'descriptive/images/frequency-to-relative-frequency.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/frequency-to-relative-frequency.png' | relative_url }}" width="1000" height="450" 
      alt="Converting frequencies into relative frequencies" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -543,7 +543,7 @@ Relative frequency converts raw counts into proportions of the total sample.
 
 </div>
 
-<img src="{{ 'descriptive/images/percent-visualizations.png' | relative_url }}" 
+<img src="{{ 'descriptive/images/percent-visualizations.png' | relative_url }}" width="1000" height="500" 
      alt="Percentages visualized using charts" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -582,7 +582,7 @@ total = sum(counts)
 percentages = [x / total * 100 for x in counts]
 </code></pre>
 
-<img src="{{ 'descriptive/images/Python_relative-frequency-and-percent.png' | relative_url }}"
+<img src="{{ 'descriptive/images/Python_relative-frequency-and-percent.png' | relative_url }}" width="1902" height="158"
      alt="Python output: the percentages 60, 25 and 15"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -597,7 +597,7 @@ This example converts frequencies into proportions.
 counts / sum(counts)
 </code></pre>
 
-<img src="{{ 'descriptive/images/R_relative-frequency-and-percent.png' | relative_url }}"
+<img src="{{ 'descriptive/images/R_relative-frequency-and-percent.png' | relative_url }}" width="271" height="82"
      alt="R output: the proportions 0.60, 0.25 and 0.15"
      style="margin-top:15px; max-width:100%; height:auto;"> 
 

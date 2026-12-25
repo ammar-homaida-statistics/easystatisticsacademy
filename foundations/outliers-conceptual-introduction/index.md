@@ -85,7 +85,7 @@ translation_pair: fnd-outliers
     These extreme values can disproportionately affect summaries.
   </p>
 
-  <img src="{{ '/foundations/images/boxplot-outliers.png' | relative_url }}" 
+  <img src="{{ '/foundations/images/boxplot-outliers.png' | relative_url }}" width="600" height="400" 
      alt="Boxplot showing outliers" 
      style="margin-top:15px; max-width:100%; height:auto;">
      <p>

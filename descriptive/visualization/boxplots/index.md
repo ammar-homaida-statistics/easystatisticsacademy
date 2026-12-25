@@ -114,7 +114,7 @@ translation_pair: vis-boxplots
 
 </div>
 
-<img src="{{ 'descriptive/images/boxplot-anatomy.png' | relative_url }}"
+<img src="{{ 'descriptive/images/boxplot-anatomy.png' | relative_url }}" width="900" height="350"
      alt="Anatomy of a boxplot"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -173,7 +173,7 @@ translation_pair: vis-boxplots
 
     </div>
 
-    <img src="{{ 'descriptive/images/five-number-summary-boxplot.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/five-number-summary-boxplot.png' | relative_url }}" width="900" height="350"
      alt="Five-number summary visualized with a boxplot"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -421,7 +421,7 @@ translation_pair: vis-boxplots
 
     <h2>Detecting Outliers</h2>
 
-    <img src="{{ 'descriptive/images/boxplot-outlier-example.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/boxplot-outlier-example.png' | relative_url }}" width="900" height="350"
      alt="Boxplot showing an outlier"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -482,7 +482,7 @@ translation_pair: vis-boxplots
 
     <h2>Recognizing Skewness</h2>
 
-    <img src="{{ 'descriptive/images/symmetric-vs-skewed-boxplots.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/symmetric-vs-skewed-boxplots.png' | relative_url }}" width="1000" height="500"
      alt="Symmetric and skewed boxplots"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -506,7 +506,7 @@ translation_pair: vis-boxplots
 
     <h2>Comparing Groups</h2>
 
-    <img src="{{ 'descriptive/images/group-comparison-boxplots.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/group-comparison-boxplots.png' | relative_url }}" width="900" height="500"
      alt="Comparing groups using boxplots"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -589,7 +589,7 @@ translation_pair: vis-boxplots
 
     <h2>Histograms and Boxplots Together</h2>
 
-    <img src="{{ 'descriptive/images/histogram-vs-boxplot.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/histogram-vs-boxplot.png' | relative_url }}" width="1000" height="500"
      alt="Histogram and boxplot comparison"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -680,7 +680,7 @@ translation_pair: vis-boxplots
 </ul>
 
 <div style="flex:1; min-width:min(300px, 100%);">
-    <img src="{{ '/descriptive/images/spss_boxplot_output.png' | relative_url }}"
+    <img src="{{ '/descriptive/images/spss_boxplot_output.png' | relative_url }}" width="1211" height="822"
          alt="SPSS boxplot output"
          style="width:100%; height:auto;">
     <p style="text-align:center;">

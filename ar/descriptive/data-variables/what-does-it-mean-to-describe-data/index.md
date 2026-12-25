@@ -45,7 +45,7 @@ translation_pair: dv-what-does-it-mean-to-describe-data
 </tbody>
 </table>
 </div>
-<img src="{{ 'descriptive/images/exam-score-histogram.png' | relative_url }}" alt="مدرّج تكراري لدرجات الامتحان" style="margin-top:15px; max-width:100%; height:auto;">
+<img src="{{ 'descriptive/images/exam-score-histogram.png' | relative_url }}" width="700" height="500" alt="مدرّج تكراري لدرجات الامتحان" style="margin-top:15px; max-width:100%; height:auto;">
 <p>يكشف المدرّج التكراري فورًا التوزيع العام للدرجات، فتصبح الأنماط أسهل فهمًا من القيم الخام وحدها.</p>
 <p>النظر إلى القيم الخام وحدها صعب، فلا نستطيع أن نجيب مباشرةً عن أسئلة مثل:</p>
 <ul class="bullets">
@@ -135,7 +135,7 @@ translation_pair: dv-what-does-it-mean-to-describe-data
 </div>
 </div>
 <p>تمنح الملخصات العددية الدقة، وتكشف الرسوم أنماطًا وبنيةً وسلوكًا غير معتاد قد لا يظهر في الأرقام وحدها.</p>
-<img src="{{ '/descriptive/images/exam-score-boxplot.png' | relative_url }}" alt="مخطط الصندوق لدرجات الامتحان" style="margin-top:15px; max-width:100%; height:auto;">
+<img src="{{ '/descriptive/images/exam-score-boxplot.png' | relative_url }}" width="700" height="400" alt="مخطط الصندوق لدرجات الامتحان" style="margin-top:15px; max-width:100%; height:auto;">
 <p>تبرز المخططات المختلفة جوانب مختلفة من التوزيع. ومخططات الصندوق تبرز التشتت والمركز والقيم الشاذة المحتملة.</p>
 <div class="concept-box"><strong>ملاحظة مهمة:</strong><p>قد تعطي مجموعات بيانات مختلفة ملخصات عددية متشابهة مع أن توزيعاتها مختلفة جدًا.</p>
 </div>

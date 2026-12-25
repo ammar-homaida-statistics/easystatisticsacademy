@@ -53,7 +53,7 @@ math: true
   <p>المتوسط الحسابي:</p>
   <div dir="ltr">\[ \bar{x}=\frac{10+12+14+16+18}{5}=14 \]</div>
   <p>والوسيط هو القيمة الثالثة بعد الترتيب، أي <strong>14</strong>. في هذه المجموعة المتناظرة يتساوى المقياسان.</p>
-  <img src="{{ 'descriptive/images/mean-equals-median.png' | relative_url }}" alt="رسم يوضح تساوي المتوسط والوسيط في مثال لتوزيع متناظر" style="margin-top:15px;max-width:100%;height:auto">
+  <img src="{{ 'descriptive/images/mean-equals-median.png' | relative_url }}" width="900" height="350" alt="رسم يوضح تساوي المتوسط والوسيط في مثال لتوزيع متناظر" style="margin-top:15px;max-width:100%;height:auto">
 
   <h2>لماذا يتفقان كثيراً؟</h2>
   <p>في التوزيعات المتناظرة حول مركز، قد تتوازن القيم على جانبي المركز، فيتساوى المتوسط والوسيط أو يتقاربان. لكن التناظر لا يضمن أن يتساويا تماماً في كل عينة محدودة.</p>
@@ -64,7 +64,7 @@ math: true
   <p>المتوسط الحسابي الجديد:</p>
   <div dir="ltr">\[ \bar{x}=\frac{10+12+14+16+100}{5}=30.4 \]</div>
   <p>أما الوسيط فما يزال <strong>14</strong>. جذبت القيمة الكبيرة المتوسط نحو الأعلى، بينما بقي موقع القيمة الوسطى ثابتاً في هذا المثال.</p>
-  <img src="{{ 'descriptive/images/outlier-pulls-mean.png' | relative_url }}" alt="رسم يبيّن تأثير القيمة المتطرفة في المتوسط أكثر من الوسيط" style="margin-top:15px;max-width:100%;height:auto">
+  <img src="{{ 'descriptive/images/outlier-pulls-mean.png' | relative_url }}" width="900" height="500" alt="رسم يبيّن تأثير القيمة المتطرفة في المتوسط أكثر من الوسيط" style="margin-top:15px;max-width:100%;height:auto">
 
   <section id="esa-mean-median-explorer" class="concept-box" role="group" aria-labelledby="esa-mm-title" style="max-width:100%;min-width:0;overflow-wrap:anywhere">
     <h2 id="esa-mm-title">مختبر تفاعلي: المقارنة بين المتوسط والوسيط</h2>
@@ -114,7 +114,7 @@ math: true
   <p>عندما توجد قلة من القيم الصغيرة جداً، يمتد الذيل نحو اليسار. وفي كثير من الحالات يكون المتوسط أقل من الوسيط، بينما يبقى الوسيط أكثر مقاومة للقيم المتطرفة.</p>
 
   <h2>المتوسط والوسيط بوصفهما مؤشرين لشكل التوزيع</h2>
-  <img src="{{ 'descriptive/images/mean-median-skewness.png' | relative_url }}" alt="مقارنة مواضع المتوسط والوسيط في توزيعات متناظرة وملتوية" style="margin-top:15px;max-width:100%;height:auto">
+  <img src="{{ 'descriptive/images/mean-median-skewness.png' | relative_url }}" width="1200" height="400" alt="مقارنة مواضع المتوسط والوسيط في توزيعات متناظرة وملتوية" style="margin-top:15px;max-width:100%;height:auto">
   <div class="table-wrap"><table><thead><tr><th>العلاقة التقريبية</th><th>ما قد تشير إليه</th></tr></thead><tbody>
   <tr><td dir="ltr">Mean ≈ Median</td><td>تناظر تقريبي محتمل</td></tr>
   <tr><td dir="ltr">Mean &gt; Median</td><td>التواء موجب أو قيم كبيرة مؤثرة</td></tr>
@@ -126,7 +126,7 @@ math: true
   <p>افترض أن الدخل السنوي لخمسة أشخاص، بالدولار، هو:</p>
   <div class="example-box" dir="ltr">30,000; 35,000; 40,000; 45,000; 500,000</div>
   <p>المجموع <span dir="ltr">650,000</span>، لذا المتوسط <span dir="ltr">130,000</span> دولار، بينما الوسيط <span dir="ltr">40,000</span> دولار. ترفع القيمة الأخيرة المتوسط كثيراً، مع أن أربعة أشخاص من الخمسة يقل دخل كل منهم عن المتوسط. ولهذا يُستخدم الدخل الوسيط كثيراً لتمثيل دخل الفرد النموذجي.</p>
-  <img src="{{ 'descriptive/images/income-mean-vs-median.png' | relative_url }}" alt="رسم لتوزيع دخل يتضمن قيمة مرتفعة جداً تدفع المتوسط إلى الأعلى" style="margin-top:15px;max-width:100%;height:auto">
+  <img src="{{ 'descriptive/images/income-mean-vs-median.png' | relative_url }}" width="900" height="500" alt="رسم لتوزيع دخل يتضمن قيمة مرتفعة جداً تدفع المتوسط إلى الأعلى" style="margin-top:15px;max-width:100%;height:auto">
 
   <h2>متى نفضّل المتوسط الحسابي؟</h2>
   <ul class="bullets"><li>عندما تكون البيانات عددية ويكون المتوسط متسقاً مع سؤال البحث.</li><li>عندما يكون التوزيع قريباً من التناظر، ولا تهيمن القيم المتطرفة.</li><li>عندما نحتاج إلى استخدام مجاميع القيم أو خصائص المتوسط في تحليل لاحق.</li></ul>
@@ -135,7 +135,7 @@ math: true
   <ul class="bullets"><li>عندما يكون التوزيع ملتويًا بشدة أو توجد قيم متطرفة مؤثرة.</li><li>عندما نحتاج إلى وصف مشاهدة نموذجية بمقياس مقاوم.</li><li>عندما يكون ترتيب القيم أهم من الفروق في مقاديرها، مع مراعاة مستوى قياس المتغير.</li></ul>
 
   <h2>هل أحدهما أفضل دائماً؟</h2>
-  <img src="{{ 'descriptive/images/mean-vs-median-decision-guide.png' | relative_url }}" alt="مخطط لاتخاذ قرار بشأن اختيار المتوسط أو الوسيط وفق شكل البيانات وهدف التحليل" style="margin-top:15px;max-width:100%;height:auto">
+  <img src="{{ 'descriptive/images/mean-vs-median-decision-guide.png' | relative_url }}" width="900" height="500" alt="مخطط لاتخاذ قرار بشأن اختيار المتوسط أو الوسيط وفق شكل البيانات وهدف التحليل" style="margin-top:15px;max-width:100%;height:auto">
   <p>لا يوجد مقياس أفضل في جميع الظروف؛ فالقرار يعتمد على السؤال، وشكل التوزيع، ومستوى القياس، وطبيعة القيم المتطرفة. قد يكون من المفيد الإبلاغ عن كلا المقياسين مع وصف شكل البيانات.</p>
 
   <h2>أخطاء شائعة</h2>

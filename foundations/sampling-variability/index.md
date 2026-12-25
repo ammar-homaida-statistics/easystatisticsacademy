@@ -162,7 +162,7 @@ math: true
     Think of the population as a full distribution of values.
   </p>
 
-  <img src="{{ '/foundations/images/sampling-variability.png' | relative_url }}" alt="Sampling variability illustration" style="margin-top:15px;">
+  <img src="{{ '/foundations/images/sampling-variability.png' | relative_url }}" width="800" height="600" alt="Sampling variability illustration" style="margin-top:15px;">
 
   <p>
     Each sample captures only a part of that distribution.

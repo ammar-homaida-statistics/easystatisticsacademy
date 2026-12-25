@@ -373,7 +373,7 @@ translation_pair: dv-measurement-scales
       <li>Time duration</li>
     </ul>
 
-    <img src="{{ 'descriptive/images/interval-vs-ratio-zero.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/interval-vs-ratio-zero.png' | relative_url }}" width="1000" height="400" 
      alt="Interval versus ratio zero comparison" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -475,7 +475,7 @@ while ratio scales contain meaningful zero values.
 
     </div>
 
-    <img src="{{ 'descriptive/images/measurement-scale-hierarchy.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/measurement-scale-hierarchy.png' | relative_url }}" width="1000" height="300" 
      alt="Hierarchy of measurement scales" 
      style="margin-top:15px; max-width:100%; height:auto;">
 

@@ -115,7 +115,7 @@ translation_pair: vis-pie-charts
       Suppose a survey asks students about their preferred mode of transportation.
     </p>
 
-    <img src="{{ 'descriptive/images/transportation-pie-chart.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/transportation-pie-chart.png' | relative_url }}" width="800" height="600"
      alt="Pie chart of preferred transportation methods"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -332,7 +332,7 @@ translation_pair: vis-pie-charts
 
     </ul>
 
-    <img src="{{ 'descriptive/images/pie-chart-vs-bar-chart.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/pie-chart-vs-bar-chart.png' | relative_url }}" width="1000" height="500"
      alt="Pie chart compared with bar chart"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -434,7 +434,7 @@ Both graphs contain the same information, but bar charts often make comparisons 
       Every slice corresponds to:
     </p>
 
-    <img src="{{ 'descriptive/images/pie-chart-percentage-formula.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/pie-chart-percentage-formula.png' | relative_url }}" width="900" height="400"
      alt="Pie chart percentages are calculated from category counts divided by the total"
      style="margin-top:15px; max-width:100%; height:auto;">
 

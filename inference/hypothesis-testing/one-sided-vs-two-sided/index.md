@@ -211,7 +211,7 @@ translation_pair: one-sided-vs-two-sided
 
 
     <p>
-      Only unusually large observations provide evidence against H₀.
+      Only an unusually large sample mean provides evidence against H₀.
     </p>
 
     <h2>Left-Tailed Test</h2>
@@ -235,7 +235,7 @@ translation_pair: one-sided-vs-two-sided
 
 
     <p>
-      Only unusually small observations provide evidence against H₀.
+      Only an unusually small sample mean provides evidence against H₀.
     </p>
 
     <h2>The Tail Concept</h2>

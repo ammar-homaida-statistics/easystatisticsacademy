@@ -81,7 +81,7 @@ translation_pair: vis-histograms
 </div>
 <p>يحوّل المدرّج التكراري هذا الجدول إلى عرض مرئي لتوزيع الدرجات.</p>
 <h2>مثال على مدرّج تكراري</h2>
-<img src="{{ 'descriptive/images/exam-scores-histogram.png' | relative_url }}"
+<img src="{{ 'descriptive/images/exam-scores-histogram.png' | relative_url }}" width="900" height="500"
 alt="مدرّج تكراري لدرجات الامتحان"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>يحدد أطول عمود الفترة التي تحتوي على أكبر عدد من المشاهدات.</p>
@@ -115,7 +115,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </tbody>
 </table>
 </div>
-<img src="{{ 'descriptive/images/histogram-vs-bar-chart.png' | relative_url }}"
+<img src="{{ 'descriptive/images/histogram-vs-bar-chart.png' | relative_url }}" width="1000" height="500"
 alt="مدرّج تكراري مقارنًا بمخطط أعمدة"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>يستعمل كلاهما الأعمدة، لكن المدرّجات التكرارية تعرض توزيعات عددية بينما تقارن مخططات الأعمدة الفئات.</p>
@@ -192,7 +192,7 @@ role="img" aria-label="مدرّج تكراري بفترات متساوية ال�
 <p>إذا كانت الفترات قليلة جدًا، فقد تختفي بنية مهمة.</p>
 <p>يصبح المدرّج التكراري مبسّطًا أكثر من اللازم وقد يخفي أنماطًا ذات معنى.</p>
 <h2>فترات أكثر من اللازم</h2>
-<img src="{{ 'descriptive/images/bin-width-comparison.png' | relative_url }}"
+<img src="{{ 'descriptive/images/bin-width-comparison.png' | relative_url }}" width="1000" height="500"
 alt="فترات أقل من اللازم مقابل فترات أكثر من اللازم"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>إذا كانت الفترات كثيرة جدًا، يمتلئ الرسم بالضجيج.</p>
@@ -228,7 +228,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 <p>كثير من القياسات الطبيعية متماثلة تقريبًا.</p>
 <h2>التوزيعات الملتوية</h2>
-<img src="{{ 'descriptive/images/symmetric-vs-skewed-histograms.png' | relative_url }}"
+<img src="{{ 'descriptive/images/symmetric-vs-skewed-histograms.png' | relative_url }}" width="1000" height="500"
 alt="مدرّجات تكرارية متماثلة وملتوية"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>ليست كل التوزيعات متماثلة.</p>
@@ -239,7 +239,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 <p>بيانات الدخل مثال معروف على توزيع ملتوٍ نحو اليمين.</p>
 <h2>قمم متعددة</h2>
-<img src="{{ 'descriptive/images/bimodal-histogram.png' | relative_url }}"
+<img src="{{ 'descriptive/images/bimodal-histogram.png' | relative_url }}" width="900" height="500"
 alt="مدرّج تكراري بعدة قمم"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>تحتوي بعض المدرّجات التكرارية على أكثر من قمة.</p>

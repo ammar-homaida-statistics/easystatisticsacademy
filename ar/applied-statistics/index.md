@@ -135,17 +135,17 @@ translation_pair: applied-statistics-section
     <div class="card lesson-card lesson-block-card">
 
       <h3>
-        
+        <a href="/ar/applied-statistics/study-design/">
           الوحدة 2 — تصميم الدراسة وسياق البيانات
-        
+        </a>
       </h3>
 
       <p>
         افهم كيف تتولد البيانات: الدراسات التجريبية مقابل الدراسات الرصدية، والتصاميم الشائعة مثل الدراسات المقطعية ودراسات الأتراب ودراسات الحالات والشواهد.
       </p>
 
-      <a class="btn btn-outline" href="/applied-statistics/study-design/" hreflang="en" lang="en" dir="ltr">
-        Open Block 2 (English)
+      <a class="btn btn-outline" href="/ar/applied-statistics/study-design/">
+        افتح الوحدة
       </a>
 
     </div>

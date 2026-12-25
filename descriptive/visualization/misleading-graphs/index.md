@@ -159,7 +159,7 @@ translation_pair: vis-misleading-graphs
       the visual difference may appear enormous.
     </p>
 
-    <img src="{{ 'descriptive/images/truncated-axis-comparison.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/truncated-axis-comparison.png' | relative_url }}" width="1000" height="500"
      alt="Effect of truncating a graph axis"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -220,7 +220,7 @@ The same data can appear dramatically different depending on where the axis begi
 
     <h2>Misleading Technique #2: Unequal Scales</h2>
 
-    <img src="{{ 'descriptive/images/unequal-scale-example.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/unequal-scale-example.png' | relative_url }}" width="1000" height="500"
      alt="Example of unequal scales"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -248,7 +248,7 @@ The same data can appear dramatically different depending on where the axis begi
 
     <h2>Misleading Technique #3: Distorted Time Axes</h2>
 
-    <img src="{{ 'descriptive/images/distorted-time-axis.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/distorted-time-axis.png' | relative_url }}" width="1000" height="500"
      alt="Distorted time axis example"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -279,7 +279,7 @@ The same data can appear dramatically different depending on where the axis begi
 
     <h2>Misleading Technique #4: 3D Effects</h2>
 
-    <img src="{{ 'descriptive/images/3d-vs-2d-chart.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/3d-vs-2d-chart.png' | relative_url }}" width="1000" height="500"
      alt="Three-dimensional versus two-dimensional chart"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -309,7 +309,7 @@ The same data can appear dramatically different depending on where the axis begi
 
     <h2>Misleading Technique #5: Decorative Graphics</h2>
 
-    <img src="{{ 'descriptive/images/pictograph-example.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/pictograph-example.png' | relative_url }}" width="1000" height="500"
      alt="Decorative pictograph example"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -370,7 +370,7 @@ The same data can appear dramatically different depending on where the axis begi
 
     <h2>Misleading Technique #7: Missing Context</h2>
 
-    <img src="{{ 'descriptive/images/missing-context-graph.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/missing-context-graph.png' | relative_url }}" width="1000" height="500"
      alt="Graph without labels and context"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -402,7 +402,7 @@ The same data can appear dramatically different depending on where the axis begi
 
     <h2>Misleading Technique #8: Cherry-Picking Data</h2>
 
-    <img src="{{ 'descriptive/images/cherry-picking-example.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/cherry-picking-example.png' | relative_url }}" width="1000" height="500"
      alt="Cherry-picking data example"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -435,7 +435,7 @@ The same data can appear dramatically different depending on where the axis begi
 
     <h2>Misleading Technique #9: Wrong Graph Type</h2>
 
-    <img src="{{ 'descriptive/images/wrong-graph-type-example.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/wrong-graph-type-example.png' | relative_url }}" width="1000" height="500"
      alt="Wrong versus appropriate graph type"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -465,7 +465,7 @@ The same data can appear dramatically different depending on where the axis begi
 
     <h2>Misleading Technique #10: Ignoring Sample Size</h2>
 
-    <img src="{{ 'descriptive/images/sample-size-matters.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/sample-size-matters.png' | relative_url }}" width="900" height="400"
      alt="Identical percentages with different sample sizes"
      style="margin-top:15px; max-width:100%; height:auto;">
 

@@ -27,7 +27,7 @@ translation_pair: vis-pie-charts
 </div>
 <h2>مثال بسيط</h2>
 <p>لنفترض أن استطلاعًا سأل الطلاب عن وسيلة النقل المفضلة لديهم.</p>
-<img src="{{ 'descriptive/images/transportation-pie-chart.png' | relative_url }}"
+<img src="{{ 'descriptive/images/transportation-pie-chart.png' | relative_url }}" width="800" height="600"
 alt="مخطط دائري لوسائل النقل المفضلة"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>يُظهر الرسم فورًا كيف تنقسم المجموعة الكلية بين الفئات.</p>
@@ -108,7 +108,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <li>ترتيب الفئات أسهل</li>
 <li>عرض عدد كبير من الفئات أسهل</li>
 </ul>
-<img src="{{ 'descriptive/images/pie-chart-vs-bar-chart.png' | relative_url }}"
+<img src="{{ 'descriptive/images/pie-chart-vs-bar-chart.png' | relative_url }}" width="1000" height="500"
 alt="مخطط دائري مقارنًا بمخطط أعمدة"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>يحتوي الرسمان على المعلومات نفسها، لكن مخططات الأعمدة تسهّل المقارنة غالبًا.</p>
@@ -145,7 +145,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 <h2>المخططات الدائرية والنسب المئوية</h2>
 <p>يقابل كل قطاع:</p>
-<img src="{{ 'descriptive/images/pie-chart-percentage-formula.png' | relative_url }}"
+<img src="{{ 'descriptive/images/pie-chart-percentage-formula.png' | relative_url }}" width="900" height="400"
 alt="النسبة المئوية للقطاع = عدد الفئة مقسومًا على المجموع × 100%"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>يعكس حجم القطاع هذه النسبة المئوية.</p>

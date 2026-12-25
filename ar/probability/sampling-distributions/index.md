@@ -94,4 +94,57 @@ translation_pair: sampling-distributions-hub
 </div>
 </div></section>
 
+<section class="section" id="self-check" aria-labelledby="esa-samp-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-samp-check" data-self-check>
+    <h2 id="esa-samp-check-heading">اختبر فهمك: توزيعات المعاينة</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح، وعلى رابط الدرس لمراجعته. لا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="b" data-lesson="/ar/probability/sampling-distributions/what-is-a-sampling-distribution/" data-title="ما توزيع المعاينة؟">
+      <legend>1. ماذا يصف توزيع المعاينة للمتوسط؟</legend>
+      <label><input type="radio" name="esa-samp-check-1" value="a" data-why="هذا هو توزيع البيانات في العيّنة."> <span>القيم داخل عيّنة واحدة</span></label>
+      <label><input type="radio" name="esa-samp-check-1" value="b" data-why="توزيع المعاينة يخص إحصاءة، ويبيّن كيف تتغير من عيّنة إلى أخرى."> <span>متوسطات جميع العيّنات الممكنة من الحجم نفسه</span></label>
+      <label><input type="radio" name="esa-samp-check-1" value="c" data-why="هذا هو توزيع المجتمع، وهو لا يعتمد على حجم عيّنة."> <span>القيم في المجتمع</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/probability/sampling-distributions/standard-error-and-estimators/" data-title="الخطأ المعياري والمقدِّرات">
+      <legend>2. الخطأ المعياري للمتوسط هو 2 مع ⁦n = 100⁩ مشاهدة مستقلة. كم يصبح مع ⁦n = 400⁩ من المجتمع نفسه؟</legend>
+      <label><input type="radio" name="esa-samp-check-2" value="a" data-why="يتناسب الخطأ المعياري مع ⁦1/√n⁩. فأربعة أضعاف البيانات تخفضه إلى النصف."> <span>1</span></label>
+      <label><input type="radio" name="esa-samp-check-2" value="b" data-why="هذا ناتج القسمة على معامل زيادة n، لكن الخطأ المعياري لا ينخفض إلا مع الجذر التربيعي للعدد n."> <span>0.5</span></label>
+      <label><input type="radio" name="esa-samp-check-2" value="c" data-why="تزيد البيانات الإضافية دقة المتوسط ولا تنقصها."> <span>8</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/probability/sampling-distributions/z-statistic-and-ci/" data-title="إحصاءة z وفترات الثقة">
+      <legend>3. يعطي تقدير قدره 50 بخطأ معياري 3 فترة ثقة 95% من 44.12 إلى 55.88. أي عبارة صحيحة؟</legend>
+      <label><input type="radio" name="esa-samp-check-3" value="a" data-why="تتعلق الفترة بالمعلمة، لا بالمشاهدات المفردة."> <span>تقع 95% من البيانات بين 44.12 و55.88.</span></label>
+      <label><input type="radio" name="esa-samp-check-3" value="b" data-why="المعلمة ثابتة، ونسبة 95% تخص الطريقة لا فترة واحدة محسوبة."> <span>تقع المعلمة في هذه الفترة باحتمال 95%.</span></label>
+      <label><input type="radio" name="esa-samp-check-3" value="c" data-why="يصف مستوى الثقة نجاح الطريقة على المدى الطويل."> <span>الفترات المبنية بهذه الطريقة تضم المعلمة في نحو 95% من العيّنات.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/probability/sampling-distributions/t-distribution-and-t-test/" data-title="توزيع t واختبار t">
+      <legend>4. تأتي عيّنة صغيرة من مجتمع طبيعي مع σ مجهول. لماذا يُستخدم توزيع t للمتوسط؟</legend>
+      <label><input type="radio" name="esa-samp-check-4" value="a" data-why="يعطي التغير الإضافي الناتج عن تقدير σ توزيعَ t ذيوله الأثقل."> <span>لأن s يحل محل σ ويتغير من عيّنة إلى أخرى</span></label>
+      <label><input type="radio" name="esa-samp-check-4" value="b" data-why="متوسط العيّنة غير متحيز مهما كان حجمها."> <span>لأن المتوسط متحيز في العيّنات الصغيرة</span></label>
+      <label><input type="radio" name="esa-samp-check-4" value="c" data-why="المجتمع طبيعي هنا، وتوزيع t ليس تصحيحًا للالتواء."> <span>لأن المجتمع ملتوٍ</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/probability/sampling-distributions/chi-square-and-variance/" data-title="توزيع كاي تربيع والتباين">
+      <legend>5. تُبنى فترة ثقة 95% للتباين σ² بتوزيع كاي تربيع، لكن ذيول المجتمع أثقل بكثير من ذيول التوزيع الطبيعي. ماذا يحدث للتغطية في العيّنات الأكبر؟</legend>
+      <label><input type="radio" name="esa-samp-check-5" value="a" data-why="تفيد النظرية في حالة المتوسط. أما فترة كاي تربيع للتباين σ² فتعتمد على التوزيع الطبيعي مهما كان حجم العيّنة."> <span>تصل إلى 95% بفضل نظرية الحد المركزي.</span></label>
+      <label><input type="radio" name="esa-samp-check-5" value="b" data-why="يعتمد تباين S² على ذيول المجتمع، ولا تصلح العيّنة الأكبر ذلك."> <span>تبقى دون 95%.</span></label>
+      <label><input type="radio" name="esa-samp-check-5" value="c" data-why="يحدث هذا عندما تكون الذيول أخف من الطبيعي، لا عندما تكون أثقل."> <span>ترتفع فوق 95%.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/probability/sampling-distributions/f-distribution-and-anova-preview/" data-title="توزيع F ومدخل إلى تحليل التباين">
+      <legend>6. يعطي تحليل التباين لثلاث مجموعات ⁦F = 1.93⁩ و⁦p = 0.165⁩. ماذا تستنتج عند مستوى 5%؟</legend>
+      <label><input type="radio" name="esa-samp-check-6" value="a" data-why="لا تثبت النتيجة غير الدالة التساوي، فقد تكون العيّنة صغيرة جدًا."> <span>متوسطات المجتمعات الثلاثة متساوية.</span></label>
+      <label><input type="radio" name="esa-samp-check-6" value="b" data-why="لا يبيّن تحليل التباين أي المتوسطات تختلف، وهو هنا لا يُظهر فرقًا أصلًا."> <span>تختلف المجموعة ذات المتوسط الأكبر عن غيرها.</span></label>
+      <label><input type="radio" name="esa-samp-check-6" value="c" data-why="الفروق بهذا الحجم ليست غير مألوفة عندما تكون متوسطات المجتمعات متساوية."> <span>لا تُظهر البيانات فرقًا، لكن قد يوجد فرق.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">ابدأ من جديد</button>
+    <noscript><p class="esa-noscript" role="note">تتطلب التغذية الراجعة تفعيل JavaScript. الإجابات الصحيحة: 1: الخيار الثاني؛ 2: الخيار الأول؛ 3: الخيار الثالث؛ 4: الخيار الأول؛ 5: الخيار الثاني؛ 6: الخيار الثالث.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <section class="section section-slim"><div class="lesson-nav"><a class="btn btn-outline" href="/ar/probability/lln-clt/">→ الوحدة السابقة: قانون الأعداد الكبيرة ونظرية الحد المركزي</a><a class="btn" href="/ar/probability/sampling-distributions/what-is-a-sampling-distribution/">ابدأ بالدرس الأول ←</a></div></section>

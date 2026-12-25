@@ -152,7 +152,7 @@ translation_pair: vis-matching-graph-to-variable-type
       Different variable types require different visualizations.
     </p>
 
-    <img src="{{ 'descriptive/images/variable-type-graph-selection.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/variable-type-graph-selection.png' | relative_url }}" width="1200" height="500"
      alt="Choosing graphs based on variable type"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -215,7 +215,7 @@ Variable type provides the starting point for selecting an appropriate graph.
       Student majors:
     </p>
 
-    <img src="{{ 'descriptive/images/student-majors-bar-chart.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/student-majors-bar-chart.png' | relative_url }}" width="800" height="500"
      alt="Bar chart of student majors"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -382,7 +382,7 @@ Variable type provides the starting point for selecting an appropriate graph.
 
     <h2>Example: Time Series Data</h2>
 
-    <img src="{{ 'descriptive/images/monthly-sales-line-chart.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/monthly-sales-line-chart.png' | relative_url }}" width="900" height="500"
      alt="Line chart showing monthly sales over time"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -515,7 +515,7 @@ Variable type provides the starting point for selecting an appropriate graph.
 
     </div>
 
-    <img src="{{ 'descriptive/images/common-graph-types-overview.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/common-graph-types-overview.png' | relative_url }}" width="1200" height="500"
      alt="Common graph types overview"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -541,7 +541,7 @@ Different graphs are designed to answer different statistical questions.
       The best graph is the one that answers the statistical question most clearly.
     </p>
 
-    <img src="{{ 'descriptive/images/wrong-vs-correct-graph-choice.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/wrong-vs-correct-graph-choice.png' | relative_url }}" width="1000" height="500"
      alt="Wrong versus correct graph choice"
      style="margin-top:15px; max-width:100%; height:auto;">
 

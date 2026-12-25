@@ -290,6 +290,12 @@ lang: ar
 <p><a href="/ar/applied-statistics/method-selection/comparisons-vs-relationships/">المقارنات مقابل العلاقات — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/method-selection/common-tests/">الاختبارات الشائعة — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/method-selection/decision-framework/">إطار اتخاذ القرار — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/study-design/">تصميم الدراسة وسياق البيانات — صفحة الوحدة، خمسة دروس عربية</a></p>
+<p><a href="/ar/applied-statistics/study-design/experimental-vs-observational/">الدراسات التجريبية مقابل الدراسات الرصدية — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/study-design/common-designs/">تصاميم الدراسات الشائعة — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/study-design/sampling-representativeness/">المعاينة والتمثيل — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/study-design/bias-confounding/">التحيز والإرباك — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/study-design/design-and-conclusions/">التصميم والاستنتاجات — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/case-study/">دراسة حالة: من السؤال إلى التقرير — الإحصاء التطبيقي ببيانات حقيقية وبلغتي R وPython</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>

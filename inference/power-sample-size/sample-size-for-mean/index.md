@@ -140,7 +140,7 @@ translation_pair: sample-size-for-mean
     <div class="example-box">
 
       <p>
-        How large should the sample be so the estimate is accurate within a desired margin of error?
+        How large should the sample be so that the margin of error is no larger than a chosen value?
       </p>
     </div>
 
@@ -246,6 +246,10 @@ translation_pair: sample-size-for-mean
         Required sample size = 97
       </p>
     </div>
+
+    <p>
+      This margin assumes that σ is known. When σ is estimated from the sample, the interval uses the t distribution and its width changes from sample to sample. If the data are normal and σ really is 20, the average margin with n = 97 is 4.02, and only about 48% of samples give a margin of 4 or less. For 80% of samples, 110 observations are needed.
+    </p>
 
 
     <!-- INTERACTIVE PRECISION-BASED SAMPLE SIZE FOR A MEAN -->
@@ -400,7 +404,7 @@ translation_pair: sample-size-for-mean
     </p>
 
     <p>
-      Rounding down could fail to achieve the desired confidence or precision.
+      Rounding down makes the margin of error larger than the target: in the example, n = 96 gives 4.0008. The confidence level does not change.
     </p>
 
     <h2>The Effect of Margin of Error</h2>
@@ -608,6 +612,10 @@ translation_pair: sample-size-for-mean
 
     <p>
       to obtain a reasonable estimate.
+    </p>
+
+    <p>
+      A standard deviation from a small pilot study is itself uncertain, and it is more often too small than too large. With 10 normal observations it falls below σ in about 56% of samples. It is therefore wise to repeat the calculation with a larger value of σ.
     </p>
 
     <h2>Balancing Resources and Precision</h2>

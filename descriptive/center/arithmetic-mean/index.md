@@ -256,7 +256,7 @@ $$
 
     <h2>The Mean as a Balance Point</h2>
 
-    <img src="{{ 'descriptive/images/mean-balance-point.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/mean-balance-point.png' | relative_url }}" width="900" height="500"
      alt="Mean as the balance point of a distribution"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -361,7 +361,7 @@ The arithmetic mean can be viewed as the balance point of a distribution.
 
 </div>
 
-<img src="{{ 'descriptive/images/outlier-effect-on-mean.png' | relative_url }}"
+<img src="{{ 'descriptive/images/outlier-effect-on-mean.png' | relative_url }}" width="1000" height="500"
      alt="Effect of an outlier on the arithmetic mean"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -425,7 +425,7 @@ A single extreme observation can substantially change the mean.
 
     <h2>When the Mean Works Well</h2>
 
-    <img src="{{ 'descriptive/images/mean-symmetric-distribution.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/mean-symmetric-distribution.png' | relative_url }}" width="900" height="500"
      alt="Mean in a symmetric distribution"
      style="margin-top:15px; max-width:100%; height:auto;">
 

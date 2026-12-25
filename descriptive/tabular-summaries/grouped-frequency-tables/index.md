@@ -107,7 +107,7 @@ translation_pair: ts-grouped-frequency-tables
       Grouping values into intervals simplifies interpretation.
     </p>
 
-    <img src="{{ 'descriptive/images/raw-to-grouped-table.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/raw-to-grouped-table.png' | relative_url }}" width="1000" height="500" 
      alt="Raw numerical data transformed into grouped intervals" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -350,7 +350,7 @@ into compact interval summaries.
       Good grouping balances clarity and detail.
     </p>
 
-    <img src="{{ 'descriptive/images/too-many-vs-too-few-bins.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/too-many-vs-too-few-bins.png' | relative_url }}" width="1000" height="500" 
      alt="Too many versus too few grouping intervals" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -458,7 +458,7 @@ between 160 cm and 179 cm.
       Understanding grouped tables therefore helps interpret histograms later.
     </p>
 
-    <img src="{{ 'descriptive/images/grouped-table-to-histogram.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/grouped-table-to-histogram.png' | relative_url }}" width="1000" height="500" 
      alt="Grouped frequency table connected to histogram" 
      style="margin-top:15px; max-width:100%; height:auto;">
 

@@ -151,7 +151,7 @@ translation_pair: ts-standard-table-layout-and-reporting
 
     </ul>
 
-    <img src="{{ 'descriptive/images/table-components.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/table-components.png' | relative_url }}" width="1000" height="500"
      alt="Components of a statistical table"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -269,7 +269,7 @@ Professional tables contain clearly labeled components that support interpretati
       The table now communicates clearly and efficiently.
     </p>
 
-    <img src="{{ 'descriptive/images/poor-vs-good-table.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/poor-vs-good-table.png' | relative_url }}" width="1200" height="500"
      alt="Poor versus good table design"
      style="margin-top:15px; max-width:100%; height:auto;">
 

@@ -31,7 +31,7 @@ translation_pair: mode
 </div>
 
 <h2>1. ما المنوال؟</h2>
-<img src="{{ 'descriptive/images/mode-frequency-example.png' | relative_url }}" alt="المنوال هو القيمة الأكثر تكرارًا" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/mode-frequency-example.png' | relative_url }}" width="900" height="500" alt="المنوال هو القيمة الأكثر تكرارًا" style="margin-top:15px;max-width:100%;height:auto">
 <p>يمثّل العمود الأطول القيمة الأكثر تكرارًا، وهي المنوال.</p>
 <p><strong>المنوال</strong> هو القيمة التي تظهر أكثر من غيرها في البيانات. وبخلاف المتوسط والوسيط، يركّز المنوال كليًا على التكرار.</p>
 <div class="concept-box"><strong>الفكرة الأساسية:</strong><p>المنوال هو القيمة الأكثر شيوعًا في مجموعة البيانات.</p></div>
@@ -54,13 +54,13 @@ translation_pair: mode
 <p>تظهر كل قيمة مرة واحدة بالضبط، ولا تتكرر أي قيمة أكثر من غيرها. لذلك لا منوال لهذه البيانات.</p>
 
 <h2>6. قد يكون للبيانات أكثر من منوال</h2>
-<img src="{{ 'descriptive/images/no-mode-one-mode-bimodal.png' | relative_url }}" alt="بيانات بلا منوال وبمنوال واحد وبمنوالين" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/no-mode-one-mode-bimodal.png' | relative_url }}" width="1200" height="400" alt="بيانات بلا منوال وبمنوال واحد وبمنوالين" style="margin-top:15px;max-width:100%;height:auto">
 <p>يمكن أن تشترك عدة قيم في أعلى تكرار. مثال:</p>
 <div class="example-box"><p dir="ltr">2, 2, 5, 5, 8, 9</p></div>
 <p>تظهر القيمتان 2 و5 مرتين لكل منهما. إذن: المنوالان هما 2 و5.</p>
 
 <h2>7. التوزيعات ثنائية المنوال</h2>
-<img src="{{ 'descriptive/images/bimodal-distribution.png' | relative_url }}" alt="مدرج تكراري لتوزيع ثنائي المنوال" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/bimodal-distribution.png' | relative_url }}" width="900" height="500" alt="مدرج تكراري لتوزيع ثنائي المنوال" style="margin-top:15px;max-width:100%;height:auto">
 <p>تُسمّى البيانات التي لها منوالان <strong>ثنائية المنوال</strong>. وكثيرًا ما تدل التوزيعات ثنائية المنوال على:</p>
 <ul class="bullets">
 <li>وجود مجموعتين متمايزتين؛</li>
@@ -73,7 +73,7 @@ translation_pair: mode
 <p>تحتوي بعض البيانات على أكثر من منوالين، وتُسمّى <strong>توزيعات متعددة المنوالات</strong>. وقد تدل المنوالات المتعددة على وجود عدة مجتمعات فرعية داخل البيانات.</p>
 
 <h2>9. المنوال والبيانات الفئوية</h2>
-<img src="{{ 'descriptive/images/mode-categorical-example.png' | relative_url }}" alt="المنوال للمتغيرات الفئوية" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/mode-categorical-example.png' | relative_url }}" width="900" height="500" alt="المنوال للمتغيرات الفئوية" style="margin-top:15px;max-width:100%;height:auto">
 <p>في البيانات الفئوية يحدّد المنوال الفئة الأكثر شيوعًا.</p>
 <div class="concept-box"><strong>مثال على التفسير:</strong><p>إذا كان منوال طريقة الدفع المفضلة لدى العملاء هو <strong>بطاقة الائتمان</strong>، فهذا يعني أن بطاقات الائتمان تُستعمل أكثر من أي طريقة دفع أخرى في البيانات.</p></div>
 <p>ومن أهم مزايا المنوال أنه يصلح للمتغيرات الفئوية. تأمّل الألوان المفضلة الآتية:</p>
@@ -112,7 +112,7 @@ translation_pair: mode
 </ul>
 
 <h2>14. المنوال مقارنةً بالمتوسط والوسيط</h2>
-<img src="{{ 'descriptive/images/mean-median-mode-comparison.png' | relative_url }}" alt="مقارنة المتوسط الحسابي والوسيط والمنوال" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/mean-median-mode-comparison.png' | relative_url }}" width="900" height="500" alt="مقارنة المتوسط الحسابي والوسيط والمنوال" style="margin-top:15px;max-width:100%;height:auto">
 <p>تلخّص المقاييس الثلاثة جوانب مختلفة من البيانات نفسها. تأمّل:</p>
 <div class="example-box"><p dir="ltr">1, 2, 2, 3, 10</p></div>
 <div class="table-wrap"><table>

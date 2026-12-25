@@ -22,7 +22,7 @@ translation_pair: ts-common-table-mistakes
 <div class="concept-box"><strong>الفكرة الأساسية:</strong><p>يمكن لتحليل صحيح أن يُعرض عرضًا سيئًا.</p>
 </div>
 <p>يتطلب التواصل الإحصائي أكثر من حسابات صحيحة. فقد يكون الجدول صحيحًا رياضيًا ويقود القارئ مع ذلك إلى تفسير خاطئ.</p>
-<img src="{{ 'descriptive/images/bad-vs-good-table-design.png' | relative_url }}"
+<img src="{{ 'descriptive/images/bad-vs-good-table-design.png' | relative_url }}" width="1200" height="500"
      alt="تصميم سيئ مقابل تصميم جيد للجدول"
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>يمكن لخيارات التصميم الصغيرة أن تؤثر كثيرًا في سهولة فهم الجدول.</p>
@@ -94,7 +94,7 @@ translation_pair: ts-common-table-mistakes
 </ul>
 <p>تعطي التكرارات سياقًا مهمًا.</p>
 <h2>الخطأ 6: عرض التكرارات من دون النسب المئوية</h2>
-<img src="{{ 'descriptive/images/frequency-and-percent-together.png' | relative_url }}"
+<img src="{{ 'descriptive/images/frequency-and-percent-together.png' | relative_url }}" width="900" height="450"
      alt="عرض التكرارات والنسب المئوية معًا"
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>تعطي التكرارات الأعداد، وتعطي النسب المئوية السياق. ومعًا تدعمان تفسيرًا أفضل.</p>
@@ -173,7 +173,7 @@ translation_pair: ts-common-table-mistakes
 <div class="concept-box"><strong>الممارسة المهنية:</strong><p>يراجع المحللون ذوو الخبرة الجداول دائمًا قبل النشر، لأن أخطاء العرض قد تكون ضارة مثل أخطاء الحساب.</p>
 </div>
 <h2>قائمة تحقق مفيدة</h2>
-<img src="{{ 'descriptive/images/table-review-checklist.png' | relative_url }}"
+<img src="{{ 'descriptive/images/table-review-checklist.png' | relative_url }}" width="900" height="500"
      alt="قائمة تحقق لمراجعة الجداول الإحصائية"
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>تساعد المراجعة المنهجية للجدول على منع أخطاء العرض الشائعة.</p>

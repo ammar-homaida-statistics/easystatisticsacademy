@@ -276,7 +276,7 @@ P(\text{Pass})=0.90(0.60)+0.40(0.40)=0.54+0.16=0.70
 
     <p>
       Multiplication gives probabilities along branches,
-      while addition combines branches leading to the same outcome.
+      while addition combines paths leading to the same outcome.
     </p>
 
     <div class="concept-box">
@@ -284,7 +284,7 @@ P(\text{Pass})=0.90(0.60)+0.40(0.40)=0.54+0.16=0.70
       <strong>Useful memory rule:</strong>
 
       <p>
-        Multiply along branches. Add across branches.
+        Multiply along branches. Add across paths.
       </p>
 
     </div>

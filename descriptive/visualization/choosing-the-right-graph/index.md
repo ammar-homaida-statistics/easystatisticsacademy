@@ -122,7 +122,7 @@ translation_pair: vis-choosing-the-right-graph
       These questions usually determine the best visualization.
     </p>
 
-    <img src="{{ 'descriptive/images/graph-selection-flowchart.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/graph-selection-flowchart.png' | relative_url }}" width="1200" height="600"
      alt="Flowchart for selecting the appropriate graph"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -387,7 +387,7 @@ translation_pair: vis-choosing-the-right-graph
 
     </div>
 
-    <img src="{{ 'descriptive/images/graph-types-overview.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/graph-types-overview.png' | relative_url }}" width="1200" height="500"
      alt="Overview of common statistical graphs"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -411,7 +411,7 @@ translation_pair: vis-choosing-the-right-graph
 
     </ul>
 
-    <img src="{{ 'descriptive/images/same-data-different-graphs.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/same-data-different-graphs.png' | relative_url }}" width="1200" height="400"
      alt="Same data displayed using different graphs"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -425,7 +425,7 @@ Different visualizations emphasize different characteristics of the same dataset
 
     <h2>Think About the Audience</h2>
 
-    <img src="{{ 'descriptive/images/audience-and-graphs.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/audience-and-graphs.png' | relative_url }}" width="1000" height="500"
      alt="Different audiences may prefer different graphs"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -463,7 +463,7 @@ Different visualizations emphasize different characteristics of the same dataset
 
     <h2>Common Mistakes in Graph Selection</h2>
 
-    <img src="{{ 'descriptive/images/common-graph-selection-mistakes.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/common-graph-selection-mistakes.png' | relative_url }}" width="1000" height="500"
      alt="Examples of common graph selection mistakes"
      style="margin-top:15px; max-width:100%; height:auto;">
 

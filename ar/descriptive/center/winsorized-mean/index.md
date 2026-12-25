@@ -59,11 +59,11 @@ translation_pair: winsorized-mean
 \]
 </div></div>
 <p>وهذه النتيجة أقرب بكثير إلى مركز غالبية المشاهدات.</p>
-<img src="{{ 'descriptive/images/winsorization-example.png' | relative_url }}" alt="البيانات قبل الونسرة وبعدها" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/winsorization-example.png' | relative_url }}" width="1000" height="450" alt="البيانات قبل الونسرة وبعدها" style="margin-top:15px;max-width:100%;height:auto">
 <p>تحتفظ الونسرة بكل المشاهدات، لكنها تستبدل بالقيم المتطرفة أقرب القيم المتبقية.</p>
 
 <h2>5. المتوسط المشذَّب مقابل المتوسط المُونْسَر</h2>
-<img src="{{ 'descriptive/images/trimmed-vs-winsorized.png' | relative_url }}" alt="مقارنة المتوسط المشذَّب والمتوسط المُونْسَر" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/trimmed-vs-winsorized.png' | relative_url }}" width="1200" height="350" alt="مقارنة المتوسط المشذَّب والمتوسط المُونْسَر" style="margin-top:15px;max-width:100%;height:auto">
 <p>يحذف المتوسط المشذَّب المشاهدات، بينما يستبدلها المتوسط المُونْسَر مع إبقاء حجم العيّنة دون تغيير. والطريقتان متقاربتان لكنهما غير متطابقتين.</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">المتوسط المشذَّب</th><th scope="col">المتوسط المُونْسَر</th></tr></thead>
@@ -117,11 +117,11 @@ translation_pair: winsorized-mean
 <p>وهي شائعة خصوصًا في التمويل والاقتصاد والبحوث التطبيقية.</p>
 
 <h2>12. الونسرة في البيانات المالية</h2>
-<img src="{{ 'descriptive/images/winsorized-finance.png' | relative_url }}" alt="العوائد المالية قبل الونسرة وبعدها" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/winsorized-finance.png' | relative_url }}" width="900" height="500" alt="العوائد المالية قبل الونسرة وبعدها" style="margin-top:15px;max-width:100%;height:auto">
 <p>تقلّل الونسرة تأثير الأرباح والخسائر الكبيرة على نحو غير معتاد مع الحفاظ على عدد المشاهدات. فالعوائد المالية تتضمن أحيانًا أرباحًا أو خسائر كبيرة على نحو غير معتاد، وقد يونسر المحلّلون العوائد قبل حساب المتوسطات حتى لا يهيمن عدد قليل من المشاهدات المتطرفة على النتائج. وهذا يعطي غالبًا ملخصات أكثر استقرارًا.</p>
 
 <h2>13. المتوسط الحسابي والمتوسط المشذَّب والمتوسط المُونْسَر</h2>
-<img src="{{ 'descriptive/images/mean-vs-winsorized.png' | relative_url }}" alt="مقارنة المتوسط الحسابي والمتوسط المُونْسَر" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/mean-vs-winsorized.png' | relative_url }}" width="900" height="500" alt="مقارنة المتوسط الحسابي والمتوسط المُونْسَر" style="margin-top:15px;max-width:100%;height:auto">
 <p>استبدال المشاهدات المتطرفة يقلّل تأثيرها مع الاحتفاظ بكل نقاط البيانات.</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">المقياس</th><th scope="col">معالجة القيم المتطرفة</th></tr></thead>

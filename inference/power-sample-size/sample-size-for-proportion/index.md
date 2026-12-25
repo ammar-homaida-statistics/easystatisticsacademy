@@ -353,6 +353,7 @@ n_0=\frac{(1.96)^2(0.5)(0.5)}{(0.03)^2}\approx1067.111,\qquad n=\lceil n_0\rceil
         In particular, Wald coverage may be poor near p = 0 or p = 1.</p>
     </section>
     <style>
+#main-content mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
       #esa-proportion-calculator {max-width:100%; min-width:0; overflow-wrap:anywhere;}
       .esa-proportion-calculator-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0;}
       .esa-proportion-calculator-fields > div {min-width:0;}
@@ -487,7 +488,7 @@ n_0\propto\frac{1}{E^2}
     </div>
 
     <p>
-      Small gains in precision can require substantial increases in sample size.
+      Each time the margin of error is halved, the required sample size becomes four times as large.
     </p>
 
     <h2>Planning for Hypothesis Testing</h2>
@@ -587,7 +588,7 @@ n=\frac{\left[1.95996\sqrt{0.18795}+0.84162\sqrt{0.1879}\right]^2}{0.01^2}\appro
 \]
 
     <p>
-      Rounding up gives <strong>14,751 per group</strong>, or 29,502 participants in total, to detect a one-percentage-point increase. For 10% versus 20% the same formula gives only 199 per group: the required size grows roughly with 1/(p₁ − p₂)².
+      Rounding up gives <strong>14,751 per group</strong>, or 29,502 participants in total, to detect a one-percentage-point increase. For 10% versus 20% the same formula gives only 199 per group, a ratio of about 74. The factor 1/(p₁ − p₂)² alone would give 100. The rest comes from the variance p(1 − p), which is larger at 20% than at 11%.
     </p>
 
     <h2>Is the Approximate Formula Accurate?</h2>

@@ -4,6 +4,8 @@ title: Common Study Designs
 description: Learn about common study designs, including cross-sectional, cohort, case-control, longitudinal, and experimental designs, and understand when each is appropriate.
 permalink: /applied-statistics/study-design/common-designs/
 sidebar: false
+learning_resource: true
+translation_pair: common-study-designs
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Common Study Designs</h1>
+
+    <p><a href="/ar/applied-statistics/study-design/common-designs/" lang="ar" dir="rtl">اقرأ بالعربية: تصاميم الدراسات الشائعة</a></p>
 
     <p class="lead">
       Researchers use different study designs depending on the questions they want to answer and the practical constraints they face.

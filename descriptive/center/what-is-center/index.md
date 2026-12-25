@@ -93,7 +93,7 @@ translation_pair: what-is-center
 
     </div>
 
-    <img src="{{ 'descriptive/images/center-typical-value.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/center-typical-value.png' | relative_url }}" width="900" height="500"
      alt="Center represents the typical value in a dataset"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -243,7 +243,7 @@ Measures of center attempt to summarize where observations tend to cluster.
 
     </div>
 
-    <img src="{{ 'descriptive/images/same-center-different-spread.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/same-center-different-spread.png' | relative_url }}" width="1000" height="500"
      alt="Datasets with similar centers but different variability"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -262,7 +262,7 @@ Datasets can have similar centers while differing substantially in variability.
 
     <h2>The Three Major Measures of Center</h2>
 
-    <img src="{{ 'descriptive/images/three-measures-of-center.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/three-measures-of-center.png' | relative_url }}" width="1000" height="400"
      alt="Mean, median, and mode as measures of center"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -354,7 +354,7 @@ Datasets can have similar centers while differing substantially in variability.
 
     <h2>Center in Skewed Distributions</h2>
 
-    <img src="{{ 'descriptive/images/symmetric-vs-skewed-center.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/symmetric-vs-skewed-center.png' | relative_url }}" width="1000" height="500"
      alt="Center in symmetric and skewed distributions"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -401,7 +401,7 @@ Datasets can have similar centers while differing substantially in variability.
 
     <h2>Measures of Center in Everyday Life</h2>
 
-    <img src="{{ 'descriptive/images/everyday-measures-of-center.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/everyday-measures-of-center.png' | relative_url }}" width="1000" height="500"
      alt="Examples of measures of center in everyday life"
      style="margin-top:15px; max-width:100%; height:auto;">
 

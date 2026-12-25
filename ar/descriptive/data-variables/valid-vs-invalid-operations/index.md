@@ -76,7 +76,7 @@ translation_pair: dv-valid-vs-invalid-operations
 </tbody>
 </table>
 </div>
-<img src="{{ 'descriptive/images/valid-vs-invalid-operations.png' | relative_url }}" alt="العمليات الإحصائية الصالحة مقابل غير الصالحة" style="margin-top:15px; max-width:100%; height:auto;">
+<img src="{{ 'descriptive/images/valid-vs-invalid-operations.png' | relative_url }}" width="1000" height="500" alt="العمليات الإحصائية الصالحة مقابل غير الصالحة" style="margin-top:15px; max-width:100%; height:auto;">
 <p>تدعم مقاييس القياس المختلفة عمليات رياضية مختلفة.</p>
 
 <h2>4. المتغيرات الاسمية</h2>
@@ -176,7 +176,7 @@ translation_pair: dv-valid-vs-invalid-operations
 <p>مثال:</p>
 <div class="example-box"><p>يستطيع برنامج الجداول حساب متوسط الرمز البريدي، لكن النتيجة بلا معنى إحصائي.</p>
 </div>
-<img src="{{ 'descriptive/images/meaningful-vs-meaningless-mean.png' | relative_url }}" alt="متوسطات ذات معنى مقابل متوسطات بلا معنى" style="margin-top:15px; max-width:100%; height:auto;">
+<img src="{{ 'descriptive/images/meaningful-vs-meaningless-mean.png' | relative_url }}" width="1000" height="450" alt="متوسطات ذات معنى مقابل متوسطات بلا معنى" style="margin-top:15px; max-width:100%; height:auto;">
 <p>قد تحسب البرامج المتوسطات تلقائيًا حتى حين تكون النتيجة بلا معنى إحصائي.</p>
 <p>يتطلب التفكير الإحصائي الجيد التفسير، لا الحساب وحده.</p>
 

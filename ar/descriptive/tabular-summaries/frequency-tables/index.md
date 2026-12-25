@@ -52,7 +52,7 @@ translation_pair: ts-frequency-tables
 <li>تُظهر التركّز وعدم التوازن</li>
 <li>تهيّئ البيانات للرسوم والتحليل</li>
 </ul>
-<img src="{{ 'descriptive/images/raw-to-frequency-table.png' | relative_url }}" 
+<img src="{{ 'descriptive/images/raw-to-frequency-table.png' | relative_url }}" width="1000" height="500" 
      alt="تحويل المشاهدات الخام إلى جدول تكرار" 
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>تنظّم جداول التكرار المشاهدات المتكررة في ملخصات منظّمة.</p>
@@ -140,7 +140,7 @@ translation_pair: ts-frequency-tables
 </tbody>
 </table>
 </div>
-<img src="{{ 'descriptive/images/grouped-frequency-histogram.png' | relative_url }}" 
+<img src="{{ 'descriptive/images/grouped-frequency-histogram.png' | relative_url }}" width="900" height="500" 
      alt="جدول تكرار مجمّع ومدرّج تكراري" 
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>ترتبط جداول التكرار المجمّعة ارتباطًا وثيقًا بالمدرّجات التكرارية.</p>
@@ -165,7 +165,7 @@ translation_pair: ts-frequency-tables
 <li>المخططات الدائرية</li>
 <li>المضلعات التكرارية</li>
 </ul>
-<img src="{{ 'descriptive/images/frequency-table-to-bar-chart.png' | relative_url }}" 
+<img src="{{ 'descriptive/images/frequency-table-to-bar-chart.png' | relative_url }}" width="1000" height="500" 
      alt="تحويل جدول تكرار إلى مخطط أعمدة" 
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>تُبنى مخططات الأعمدة غالبًا مباشرةً من جداول التكرار.</p>
@@ -198,7 +198,7 @@ translation_pair: ts-frequency-tables
 
 table(drinks)
 </code></pre>
-<img src="{{ 'descriptive/images/R_Output_frequency tables_Coffee_Tea.png' | relative_url }}"
+<img src="{{ 'descriptive/images/R_Output_frequency tables_Coffee_Tea.png' | relative_url }}" width="462" height="122"
      alt="مخرجات R: جدول تكرار لأعداد القهوة والشاي"
      style="margin-top:15px; max-width:100%; height:auto;">
 <div class="summary-box">

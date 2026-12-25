@@ -163,7 +163,7 @@ translation_pair: vis-time-series-line-charts
       The upward movement suggests sales are increasing over time.
     </p>
 
-    <img src="{{ 'descriptive/images/monthly-sales-line-chart.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/monthly-sales-line-chart.png' | relative_url }}" width="900" height="500"
      alt="Monthly sales line chart"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -195,7 +195,7 @@ translation_pair: vis-time-series-line-charts
 
     <h2>Recognizing Trends</h2>
 
-    <img src="{{ 'descriptive/images/types-of-trends.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/types-of-trends.png' | relative_url }}" width="1200" height="400"
      alt="Upward, downward, and stable trends"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -228,7 +228,7 @@ translation_pair: vis-time-series-line-charts
 
     <h2>Short-Term Fluctuations</h2>
 
-    <img src="{{ 'descriptive/images/trend-vs-noise.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/trend-vs-noise.png' | relative_url }}" width="900" height="500"
      alt="Trend with short-term fluctuations"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -256,7 +256,7 @@ translation_pair: vis-time-series-line-charts
 
     <h2>Seasonality</h2>
 
-    <img src="{{ 'descriptive/images/seasonal-pattern.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/seasonal-pattern.png' | relative_url }}" width="900" height="500"
      alt="Seasonal pattern in a time series"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -302,7 +302,7 @@ translation_pair: vis-time-series-line-charts
 
     <h2>Cycles</h2>
 
-    <img src="{{ 'descriptive/images/cyclical-pattern.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/cyclical-pattern.png' | relative_url }}" width="900" height="500"
      alt="Cyclical pattern in a time series"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -331,7 +331,7 @@ translation_pair: vis-time-series-line-charts
 
     <h2>Sudden Changes</h2>
 
-    <img src="{{ 'descriptive/images/sudden-change-series.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/sudden-change-series.png' | relative_url }}" width="900" height="500"
      alt="Sudden change in a time series"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -361,7 +361,7 @@ translation_pair: vis-time-series-line-charts
 
     <h2>Comparing Multiple Time Series</h2>
 
-    <img src="{{ 'descriptive/images/multiple-time-series.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/multiple-time-series.png' | relative_url }}" width="900" height="500"
      alt="Multiple time series on one graph"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -389,7 +389,7 @@ translation_pair: vis-time-series-line-charts
 
     <h2>Line Charts vs Bar Charts</h2>
 
-    <img src="{{ 'descriptive/images/line-chart-vs-bar-chart.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/line-chart-vs-bar-chart.png' | relative_url }}" width="1000" height="500"
      alt="Line chart compared with bar chart"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -562,7 +562,7 @@ translation_pair: vis-time-series-line-charts
 </div>
 
  <div style="flex:1; min-width:min(300px, 100%);">
-    <img src="{{ 'descriptive/images/spss_line_chart_output.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/spss_line_chart_output.png' | relative_url }}" width="1155" height="667"
          alt="SPSS line chart output"
          style="width:100%; height:auto;">
     <p style="text-align:center;">

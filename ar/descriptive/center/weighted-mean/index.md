@@ -69,7 +69,7 @@ translation_pair: weighted-mean
 <p>وهذا يضمن أن المشاهدات ذات الأوزان الأكبر تسهم أكثر في المتوسط النهائي.</p>
 
 <h2>5. مثال: درجات المقرر</h2>
-<img src="{{ 'descriptive/images/course-grade-weights.png' | relative_url }}" alt="مكوّنات المقرر بأوزان مختلفة" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/course-grade-weights.png' | relative_url }}" width="900" height="500" alt="مكوّنات المقرر بأوزان مختلفة" style="margin-top:15px;max-width:100%;height:auto">
 <p>يسهم الاختبار النهائي بالحصة الأكبر في الدرجة الكلية للمقرر. لنفترض أن الطالب حصل على:</p>
 <div class="table-wrap"><table>
 <thead><tr><th scope="col">المكوّن</th><th scope="col">الدرجة</th><th scope="col">الوزن</th></tr></thead>
@@ -90,7 +90,7 @@ translation_pair: weighted-mean
 \]
 </div>
 <p>فالمتوسط العادي 80، والمتوسط المرجّح 77. ويعود الفرق إلى أن أدنى درجة حصلت على أكبر وزن.</p>
-<img src="{{ 'descriptive/images/arithmetic-vs-weighted-mean.png' | relative_url }}" alt="مقارنة المتوسط الحسابي والمتوسط المرجّح" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/arithmetic-vs-weighted-mean.png' | relative_url }}" width="900" height="450" alt="مقارنة المتوسط الحسابي والمتوسط المرجّح" style="margin-top:15px;max-width:100%;height:auto">
 <p>حين تختلف أهمية المشاهدات، ينتقل المتوسط المرجّح نحو القيم ذات الأوزان الأكبر.</p>
 
 <h2>7. متى تُستخدم المتوسطات المرجّحة؟</h2>
@@ -111,7 +111,7 @@ translation_pair: weighted-mean
 <p>في كثير من مؤشرات الأسهم تؤثر الشركات الكبيرة في المؤشر أكثر من الشركات الصغيرة، ويتحقق ذلك بالترجيح؛ فحجم الشركة يحدد مقدار تأثيرها في المتوسط الكلي.</p>
 
 <h2>10. الأوزان المتساوية تعطي المتوسط الحسابي</h2>
-<img src="{{ 'descriptive/images/equal-weights-arithmetic-mean.png' | relative_url }}" alt="الأوزان المتساوية تعطي المتوسط الحسابي" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/equal-weights-arithmetic-mean.png' | relative_url }}" width="900" height="400" alt="الأوزان المتساوية تعطي المتوسط الحسابي" style="margin-top:15px;max-width:100%;height:auto">
 <p>حين يكون لكل مشاهدة الوزن نفسه، يصبح المتوسط المرجّح هو المتوسط الحسابي العادي. لذلك يمكن النظر إلى المتوسط الحسابي على أنه حالة خاصة من المتوسط المرجّح.</p>
 
 <h2>11. اختيار أوزان مناسبة</h2>
@@ -146,7 +146,7 @@ translation_pair: weighted-mean
 <p>يستخدم المتوسط المرجّح كل مشاهدة، مثل المتوسط الحسابي، لذا يبقى حساسًا للقيم المتطرفة. والقيمة المتطرفة ذات الوزن الكبير قد يكون تأثيرها في النتيجة قويًا على نحو خاص.</p>
 
 <h2>15. تفسير المتوسط المرجّح</h2>
-<img src="{{ 'descriptive/images/large-weight-influence.png' | relative_url }}" alt="تأثير الوزن الكبير في المتوسط المرجّح" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/large-weight-influence.png' | relative_url }}" width="900" height="450" alt="تأثير الوزن الكبير في المتوسط المرجّح" style="margin-top:15px;max-width:100%;height:auto">
 <p>تسحب المشاهدات ذات الأوزان الأكبر المتوسطَ المرجّح نحو قيمها. وينبغي تفسير المتوسط المرجّح على أنه نقطة توازن تعكس الأوزان المعطاة؛ فالنتيجة تمثّل مركزًا مرجّحًا لا مركزًا بسيطًا.</p>
 
 <h2>16. المتوسط المرجّح مقابل المتوسط الحسابي</h2>

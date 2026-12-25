@@ -173,7 +173,7 @@ translation_pair: ts-why-tables-come-first
       <li>Communicate results clearly</li>
     </ul>
 
-    <img src="{{ 'descriptive/images/raw-to-table.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/raw-to-table.png' | relative_url }}" width="1000" height="500" 
      alt="Raw data transformed into organized table" 
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -360,7 +360,7 @@ when information is organized systematically.
       <li>Pie charts depend on category counts</li>
     </ul>
 
-    <img src="{{ 'descriptive/images/table-to-graph.png' | relative_url }}" 
+    <img src="{{ 'descriptive/images/table-to-graph.png' | relative_url }}" width="1000" height="500" 
      alt="Tables used to create graphs" 
      style="margin-top:15px; max-width:100%; height:auto;">
 

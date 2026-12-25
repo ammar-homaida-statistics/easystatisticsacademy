@@ -324,7 +324,7 @@ translation_pair: ts-choosing-the-right-percentage
 
     </div>
 
-    <img src="{{ 'descriptive/images/overall-row-column-percentages.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/overall-row-column-percentages.png' | relative_url }}" width="1200" height="450"
      alt="Overall, row, and column percentages"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -444,7 +444,7 @@ The same frequency can produce different percentages depending on the denominato
       Percentages reveal a very different story.
     </p>
 
-    <img src="{{ 'descriptive/images/frequencies-vs-percentages-comparison.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/frequencies-vs-percentages-comparison.png' | relative_url }}" width="1000" height="500"
      alt="Comparing frequencies and percentages"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -538,7 +538,7 @@ Raw frequencies and percentages can lead to very different conclusions.
 <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;">
 
   <div style="flex:1; min-width:min(300px,100%);">
-    <img src="{{ 'descriptive/images/spss_percentage_options.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/spss_percentage_options.png' | relative_url }}" width="612" height="561"
          alt="SPSS Crosstabs percentage options"
          style="width:100%; height:auto;">
     <p style="text-align:center;">
@@ -547,7 +547,7 @@ Raw frequencies and percentages can lead to very different conclusions.
   </div>
 
   <div style="flex:1; min-width:min(300px,100%);">
-    <img src="{{ 'descriptive/images/spss_percentage_output.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/spss_percentage_output.png' | relative_url }}" width="941" height="712"
          alt="SPSS percentage output"
          style="width:100%; height:auto;">
     <p style="text-align:center;">

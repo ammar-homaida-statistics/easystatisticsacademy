@@ -133,7 +133,7 @@ translation_pair: vis-why-visualization-matters
       A graph often communicates the same information almost instantly.
     </p>
 
-    <img src="{{ 'descriptive/images/table-vs-bar-chart.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/table-vs-bar-chart.png' | relative_url }}" width="1000" height="500"
      alt="Table compared with bar chart"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -200,7 +200,7 @@ The same information is often easier to compare visually than numerically.
 
     </ul>
 
-    <img src="{{ 'descriptive/images/four-goals-of-visualization.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/four-goals-of-visualization.png' | relative_url }}" width="1200" height="500"
      alt="Major goals of statistical visualization"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -253,7 +253,7 @@ Different graph types help reveal different kinds of statistical patterns.
   whereas the table requires the reader to compare values manually.
 </p>
 
-<img src="{{ 'descriptive/images/hidden-pattern-line-chart.png' | relative_url }}"
+<img src="{{ 'descriptive/images/hidden-pattern-line-chart.png' | relative_url }}" width="800" height="500"
      alt="Trend revealed by a line chart"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -575,7 +575,7 @@ plt.show()
 </code></pre>
 
 <div style="flex:1; min-width:min(300px, 100%);">
-    <img src="{{ 'descriptive/images/python_bar_chart_output.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/python_bar_chart_output.png' | relative_url }}" width="737" height="505"
          alt="Python chart output"
          style="width:100%; height:auto;">
     <p style="text-align:center;">

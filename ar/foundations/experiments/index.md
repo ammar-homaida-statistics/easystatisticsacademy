@@ -166,7 +166,7 @@ translation_pair: fnd-experiments
   </p>
 </div>
 
-<img src="{{ '/foundations/images/experiment-random-assignment.png' | relative_url }}" 
+<img src="{{ '/foundations/images/experiment-random-assignment.png' | relative_url }}" width="800" height="500" 
      alt="رسم يوضح التوزيع العشوائي للمشاركين على مجموعتين" 
      style="margin-top:15px; max-width:100%; height:auto;">
 

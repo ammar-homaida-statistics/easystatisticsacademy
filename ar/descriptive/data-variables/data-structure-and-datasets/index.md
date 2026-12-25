@@ -20,7 +20,7 @@ translation_pair: dv-data-structure-and-datasets
 <p><strong>مجموعة البيانات</strong> تجميع منظّم للبيانات.</p>
 <p>تُبنى معظم مجموعات البيانات على هيئة جداول فيها صفوف وأعمدة.</p>
 <p>مثال:</p>
-<img src="{{ 'descriptive/images/dataset-structure.png' | relative_url }}" alt="بنية مجموعة بيانات" style="margin-top:15px; max-width:100%; height:auto;">
+<img src="{{ 'descriptive/images/dataset-structure.png' | relative_url }}" width="900" height="500" alt="بنية مجموعة بيانات" style="margin-top:15px; max-width:100%; height:auto;">
 <p>تمثّل الصفوف عادةً المشاهدات، وتمثّل الأعمدة المتغيرات.</p>
 <p>يمثّل هذا الجدول مجموعة بيانات منظّمة.</p>
 
@@ -117,7 +117,7 @@ translation_pair: dv-data-structure-and-datasets
 <li>مشاهدات مكررة؛</li>
 <li>وحدات قياس مختلطة.</li>
 </ul>
-<img src="{{ 'descriptive/images/clean-vs-messy-data.png' | relative_url }}" alt="بنية بيانات نظيفة مقابل بنية غير مرتبة" style="margin-top:15px; max-width:100%; height:auto;">
+<img src="{{ 'descriptive/images/clean-vs-messy-data.png' | relative_url }}" width="1000" height="500" alt="بنية بيانات نظيفة مقابل بنية غير مرتبة" style="margin-top:15px; max-width:100%; height:auto;">
 <p>البنية الواضحة تحسّن الاتساق وتقلّل الأخطاء التحليلية.</p>
 <p>ويصبح التحليل الإحصائي صعبًا حين تكون بنية البيانات غير واضحة.</p>
 
@@ -165,7 +165,7 @@ data = pd.DataFrame({
     "GPA": [3.5, 3.9, 3.2]
 })
 </code></pre>
-<img src="{{ 'descriptive/images/Python_output_Create_dataset.png' | relative_url }}" alt="مخرجات Python تعرض DataFrame" style="margin-top:15px; max-width:100%; height:auto;">
+<img src="{{ 'descriptive/images/Python_output_Create_dataset.png' | relative_url }}" width="958" height="577" alt="مخرجات Python تعرض DataFrame" style="margin-top:15px; max-width:100%; height:auto;">
 <h3>مثال R</h3>
 <p>ينشئ هذا المثال مجموعة بيانات باستعمال data frame.</p>
 <pre dir="ltr"><code>data &lt;- data.frame(
@@ -173,7 +173,7 @@ data = pd.DataFrame({
   GPA = c(3.5, 3.9, 3.2)
 )
 </code></pre>
-<img src="{{ 'descriptive/images/R_output_Create_dataset.png' | relative_url }}" alt="مخرجات R تعرض data frame" style="margin-top:15px; max-width:100%; height:auto;">
+<img src="{{ 'descriptive/images/R_output_Create_dataset.png' | relative_url }}" width="200" height="127" alt="مخرجات R تعرض data frame" style="margin-top:15px; max-width:100%; height:auto;">
 <div class="summary-box"><h2>خلاصات الدرس</h2>
 <ul class="bullets">
 <li>مجموعة البيانات تجميع منظّم للبيانات؛</li>

@@ -34,7 +34,7 @@ translation_pair: vis-bar-charts
 </div>
 <h2>مثال بسيط</h2>
 <p>لنفترض أن استطلاعًا في صف دراسي سجّل المواد المفضلة لدى الطلاب.</p>
-<img src="{{ 'descriptive/images/favorite-subjects-bar-chart.png' | relative_url }}"
+<img src="{{ 'descriptive/images/favorite-subjects-bar-chart.png' | relative_url }}" width="900" height="500"
 alt="مخطط أعمدة للمواد المفضلة"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>يُظهر الرسم فورًا أن الرياضيات هي المادة الأكثر تفضيلًا.</p>
@@ -96,7 +96,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <h2>يمكن لمخططات الأعمدة عرض النسب المئوية</h2>
 <p>يمكن أن تمثّل الأعمدة النسب المئوية بدل التكرارات.</p>
 <p>مثال:</p>
-<img src="{{ 'descriptive/images/bar-chart-percentages.png' | relative_url }}"
+<img src="{{ 'descriptive/images/bar-chart-percentages.png' | relative_url }}" width="900" height="500"
 alt="مخطط أعمدة يعرض النسب المئوية"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>يبقى التفسير متشابهًا سواء استُعملت التكرارات أو النسب المئوية.</p>
@@ -115,7 +115,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>أسهل قراءة في الغالب عند كثرة الفئات.</p>
 </div>
 </div>
-<img src="{{ 'descriptive/images/vertical-vs-horizontal-bars.png' | relative_url }}"
+<img src="{{ 'descriptive/images/vertical-vs-horizontal-bars.png' | relative_url }}" width="1000" height="500"
 alt="مخططا أعمدة رأسي وأفقي"
 style="margin-top:15px; max-width:100%; height:auto;">
 <h2>ترتيب الفئات</h2>
@@ -155,7 +155,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </tbody>
 </table>
 </div>
-<img src="{{ 'descriptive/images/bar-chart-vs-histogram.png' | relative_url }}"
+<img src="{{ 'descriptive/images/bar-chart-vs-histogram.png' | relative_url }}" width="1000" height="500"
 alt="مخطط أعمدة مقارنًا بمدرّج تكراري"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>يتشابهان في المظهر، لكن لكل منهما غرضًا مختلفًا.</p>
@@ -176,7 +176,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <strong>تحذير:</strong>
 <p>المحاور المقطوعة من أكثر مصادر الرسوم المضللة شيوعًا.</p>
 </div>
-<img src="{{ 'descriptive/images/truncated-axis-example.png' | relative_url }}"
+<img src="{{ 'descriptive/images/truncated-axis-example.png' | relative_url }}" width="1000" height="500"
 alt="أثر قطع محور مخطط الأعمدة"
 style="margin-top:15px; max-width:100%; height:auto;">
 <h2>خطأ شائع: فئات أكثر من اللازم</h2>

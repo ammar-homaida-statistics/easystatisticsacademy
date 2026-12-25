@@ -136,7 +136,7 @@ translation_pair: ts-handling-missing-values
 
     </div>
 
-    <img src="{{ 'descriptive/images/complete-vs-missing-data.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/complete-vs-missing-data.png' | relative_url }}" width="1000" height="500"
      alt="Complete versus missing data"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -208,7 +208,7 @@ Missing values create gaps in otherwise complete datasets.
       <li>Missing blood pressure ≠ 0 mmHg</li>
     </ul>
 
-    <img src="{{ 'descriptive/images/missing-vs-zero.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/missing-vs-zero.png' | relative_url }}" width="900" height="400"
      alt="Missing values versus zero values"
      style="margin-top:15px; max-width:100%; height:auto;">
 

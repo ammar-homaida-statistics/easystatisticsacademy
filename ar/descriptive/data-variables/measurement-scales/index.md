@@ -144,7 +144,7 @@ translation_pair: dv-measurement-scales
 <li>المسافة</li>
 <li>المدة الزمنية</li>
 </ul>
-<img src="{{ 'descriptive/images/interval-vs-ratio-zero.png' | relative_url }}" alt="مقارنة بين الصفر في المقياس الفتري والمقياس النسبي" style="margin-top:15px; max-width:100%; height:auto;">
+<img src="{{ 'descriptive/images/interval-vs-ratio-zero.png' | relative_url }}" width="1000" height="400" alt="مقارنة بين الصفر في المقياس الفتري والمقياس النسبي" style="margin-top:15px; max-width:100%; height:auto;">
 <p>للمقاييس الفترية نقطة صفر اصطلاحية، وللمقاييس النسبية صفر ذو معنى.</p>
 <p>ولأن للمقاييس النسبية صفرًا حقيقيًا:</p>
 <ul class="bullets">
@@ -188,7 +188,7 @@ translation_pair: dv-measurement-scales
 </tbody>
 </table>
 </div>
-<img src="{{ 'descriptive/images/measurement-scale-hierarchy.png' | relative_url }}" alt="تسلسل مقاييس القياس" style="margin-top:15px; max-width:100%; height:auto;">
+<img src="{{ 'descriptive/images/measurement-scale-hierarchy.png' | relative_url }}" width="1000" height="300" alt="تسلسل مقاييس القياس" style="margin-top:15px; max-width:100%; height:auto;">
 <p>لكل مقياس أعلى جميع خصائص المقاييس السابقة، مع بنية رياضية إضافية.</p>
 
 <h2>8. لماذا يغيّر نوع المقياس التحليل الإحصائي؟</h2>

@@ -48,7 +48,7 @@ translation_pair: ts-why-tables-come-first
 <li>تلخيص التوزيعات</li>
 <li>عرض النتائج بوضوح</li>
 </ul>
-<img src="{{ 'descriptive/images/raw-to-table.png' | relative_url }}" 
+<img src="{{ 'descriptive/images/raw-to-table.png' | relative_url }}" width="1000" height="500" 
      alt="تحويل البيانات الخام إلى جدول منظّم" 
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>تحوّل الجداول المشاهدات المتفرقة إلى ملخصات منظّمة يسهل تفسيرها.</p>
@@ -120,7 +120,7 @@ translation_pair: ts-why-tables-come-first
 <li>تلخّص المدرّجات التكرارية القيم المجمّعة</li>
 <li>تعتمد المخططات الدائرية على أعداد الفئات</li>
 </ul>
-<img src="{{ 'descriptive/images/table-to-graph.png' | relative_url }}" 
+<img src="{{ 'descriptive/images/table-to-graph.png' | relative_url }}" width="1000" height="500" 
      alt="جداول تُستعمل لإنشاء رسوم بيانية" 
      style="margin-top:15px; max-width:100%; height:auto;">
 <p>تُبنى رسوم إحصائية كثيرة مباشرةً من جداول ملخّصة.</p>

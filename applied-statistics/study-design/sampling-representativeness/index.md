@@ -4,6 +4,8 @@ title: Sampling and Representativeness
 description: Learn why sampling matters, what makes a sample representative, and how sampling quality affects the validity of statistical conclusions.
 permalink: /applied-statistics/study-design/sampling-representativeness/
 sidebar: false
+learning_resource: true
+translation_pair: sampling-representativeness
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -40,6 +42,8 @@ sidebar: false
     </div>
 
     <h1>Sampling and Representa<wbr>tiveness</h1>
+
+    <p><a href="/ar/applied-statistics/study-design/sampling-representativeness/" lang="ar" dir="rtl">اقرأ بالعربية: المعاينة والتمثيل</a></p>
 
     <p class="lead">
       Researchers are usually interested in understanding entire populations, but collecting data from every individual is often impossible.

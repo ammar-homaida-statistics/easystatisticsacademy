@@ -42,7 +42,7 @@ translation_pair: vis-time-series-line-charts
 <h2>مثال بسيط</h2>
 <p>انظر إلى المبيعات الشهرية لمشروع صغير.</p>
 <p>يوحي الصعود بأن المبيعات تزداد عبر الزمن.</p>
-<img src="{{ 'descriptive/images/monthly-sales-line-chart.png' | relative_url }}"
+<img src="{{ 'descriptive/images/monthly-sales-line-chart.png' | relative_url }}" width="900" height="500"
 alt="مخطط خطي للمبيعات الشهرية"
 style="margin-top:15px; max-width:100%; height:auto;">
 <h2>لماذا تنجح المخططات الخطية؟</h2>
@@ -56,7 +56,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 <p>وهذا يجعل المخططات الخطية مثالية للبيانات الزمنية.</p>
 <h2>التعرف على الاتجاهات</h2>
-<img src="{{ 'descriptive/images/types-of-trends.png' | relative_url }}"
+<img src="{{ 'descriptive/images/types-of-trends.png' | relative_url }}" width="1200" height="400"
 alt="اتجاهات صاعدة وهابطة ومستقرة"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>من الأهداف الرئيسية للمخطط الخطي تحديد الاتجاهات.</p>
@@ -69,7 +69,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 <p>كثيرًا ما تعطي الاتجاهات معلومات قيّمة لاتخاذ القرار.</p>
 <h2>التقلبات القصيرة الأمد</h2>
-<img src="{{ 'descriptive/images/trend-vs-noise.png' | relative_url }}"
+<img src="{{ 'descriptive/images/trend-vs-noise.png' | relative_url }}" width="900" height="500"
 alt="اتجاه مع تقلبات قصيرة الأمد"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>ليس كل تغير جزءًا من اتجاه عام.</p>
@@ -81,7 +81,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 <p>يميّز الإحصائيون هذه التقلبات من الأنماط الطويلة الأمد.</p>
 <h2>الموسمية</h2>
-<img src="{{ 'descriptive/images/seasonal-pattern.png' | relative_url }}"
+<img src="{{ 'descriptive/images/seasonal-pattern.png' | relative_url }}" width="900" height="500"
 alt="نمط موسمي في سلسلة زمنية"
 style="margin-top:15px; max-width:100%; height:auto;">
 <div class="example-box">
@@ -99,7 +99,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 <p>كثيرًا ما تسهّل المخططات الخطية كشف السلوك الموسمي.</p>
 <h2>الدورات</h2>
-<img src="{{ 'descriptive/images/cyclical-pattern.png' | relative_url }}"
+<img src="{{ 'descriptive/images/cyclical-pattern.png' | relative_url }}" width="900" height="500"
 alt="نمط دوري في سلسلة زمنية"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>تشبه الدورات الموسمية، لكنها تحدث على فترات أطول وأقل انتظامًا.</p>
@@ -111,7 +111,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 <p>الدورات مهمة غالبًا في الاقتصاد والمالية.</p>
 <h2>التغيرات المفاجئة</h2>
-<img src="{{ 'descriptive/images/sudden-change-series.png' | relative_url }}"
+<img src="{{ 'descriptive/images/sudden-change-series.png' | relative_url }}" width="900" height="500"
 alt="تغير مفاجئ في سلسلة زمنية"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>تساعد رسوم السلاسل الزمنية على تحديد الأحداث غير المعتادة.</p>
@@ -124,7 +124,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 <p>تظهر هذه الأحداث غالبًا قفزاتٍ أو انخفاضاتٍ مفاجئة.</p>
 <h2>مقارنة عدة سلاسل زمنية</h2>
-<img src="{{ 'descriptive/images/multiple-time-series.png' | relative_url }}"
+<img src="{{ 'descriptive/images/multiple-time-series.png' | relative_url }}" width="900" height="500"
 alt="عدة سلاسل زمنية في رسم واحد"
 style="margin-top:15px; max-width:100%; height:auto;">
 <p>تُرصد أحيانًا عدة متغيرات عبر الزمن.</p>
@@ -136,7 +136,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 <p>يمكن عرض عدة خطوط على الرسم نفسه لمقارنة السلوك.</p>
 <h2>المخططات الخطية ومخططات الأعمدة</h2>
-<img src="{{ 'descriptive/images/line-chart-vs-bar-chart.png' | relative_url }}"
+<img src="{{ 'descriptive/images/line-chart-vs-bar-chart.png' | relative_url }}" width="1000" height="500"
 alt="مخطط خطي مقارنًا بمخطط أعمدة"
 style="margin-top:15px; max-width:100%; height:auto;">
 <div class="table-wrap">
@@ -224,7 +224,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>ينشئ SPSS مخططًا خطيًا يُظهر كيف يتغير المتغير عبر الزمن.</p>
 </div>
 <div style="flex:1; min-width:min(300px, 100%);">
-<img src="{{ 'descriptive/images/spss_line_chart_output.png' | relative_url }}"
+<img src="{{ 'descriptive/images/spss_line_chart_output.png' | relative_url }}" width="1155" height="667"
 alt="مخرجات SPSS: مخطط خطي"
 style="width:100%; height:auto;">
 <p style="text-align:center;">مخطط خطي يُظهر التغير عبر الزمن</p>

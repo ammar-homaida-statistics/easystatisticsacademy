@@ -110,7 +110,7 @@ translation_pair: ts-common-table-mistakes
   to incorrect interpretations.
 </p>
 
-<img src="{{ 'descriptive/images/bad-vs-good-table-design.png' | relative_url }}"
+<img src="{{ 'descriptive/images/bad-vs-good-table-design.png' | relative_url }}" width="1200" height="500"
      alt="Bad versus good table design"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -297,7 +297,7 @@ Small design choices can dramatically affect how easily readers understand a tab
 
     <h2>Mistake 6: Reporting Frequencies Without Percentages</h2>
 
-    <img src="{{ 'descriptive/images/frequency-and-percent-together.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/frequency-and-percent-together.png' | relative_url }}" width="900" height="450"
      alt="Reporting frequencies and percentages together"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -505,7 +505,7 @@ Together they support better interpretation.
 
     <h2>A Useful Checklist</h2>
 
-    <img src="{{ 'descriptive/images/table-review-checklist.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/table-review-checklist.png' | relative_url }}" width="900" height="500"
      alt="Checklist for reviewing statistical tables"
      style="margin-top:15px; max-width:100%; height:auto;">
 

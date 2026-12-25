@@ -204,7 +204,11 @@ translation_pair: ci-and-test-connection
     </div>
 
     <p>
-      This rule works for many common inferential procedures.
+      This rule is exact when the interval is built by inverting the same test, as with the z and t intervals for a mean. If the interval and the test use different standard errors, the two decisions can differ near the boundary.
+    </p>
+
+    <p>
+      Example: 16 successes in 100 trials and H₀: p = 0.10. The 95% Wald interval, 0.088 to 0.232, contains 0.10. The z test uses p₀ in its standard error, gives z = 2.00 and rejects H₀ at α = 0.05.
     </p>
 
     <h2>Example 1: Rejecting the Null</h2>
@@ -530,7 +534,7 @@ translation_pair: ci-and-test-connection
     <h2>The Relationship to p-Values</h2>
 
     <p>
-      Confidence intervals and p-values tell a consistent story.
+      When the interval comes from the same test, confidence intervals and p-values tell a consistent story.
     </p>
 
     <div class="table-wrap">

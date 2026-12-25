@@ -92,7 +92,7 @@ translation_pair: dv-nominal-vs-ordinal
 </tbody>
 </table>
 </div>
-<img src="{{ 'descriptive/images/nominal-vs-ordinal-visual.png' | relative_url }}" alt="الفئات الاسمية مقابل الفئات الرتبية" style="margin-top:15px; max-width:100%; height:auto;">
+<img src="{{ 'descriptive/images/nominal-vs-ordinal-visual.png' | relative_url }}" width="900" height="450" alt="الفئات الاسمية مقابل الفئات الرتبية" style="margin-top:15px; max-width:100%; height:auto;">
 <p>الفئات الاسمية تسميات غير مرتبة، والفئات الرتبية تحمل ترتيبًا ذا معنى.</p>
 
 <h2>5. الرتبي لا يعني العددي</h2>
@@ -197,7 +197,7 @@ translation_pair: dv-nominal-vs-ordinal
 <li>أوافق بشدة</li>
 </ul>
 <p>وفهم البنية الرتبية أساسي في الإحصاء التطبيقي وعلم البيانات.</p>
-<img src="{{ 'descriptive/images/likert-scale.png' | relative_url }}" alt="مثال على مقياس ليكرت" style="margin-top:15px; max-width:100%; height:auto;">
+<img src="{{ 'descriptive/images/likert-scale.png' | relative_url }}" width="900" height="220" alt="مثال على مقياس ليكرت" style="margin-top:15px; max-width:100%; height:auto;">
 <p>مقاييس ليكرت من الأمثلة الشائعة على القياس الرتبي.</p>
 <div class="concept-box"><strong>ملاحظة مهمة:</strong><p>تحديد البنية الرتبية تحديدًا صحيحًا يساعد على تجنب الدقة الزائفة في التحليل الإحصائي.</p>
 </div>

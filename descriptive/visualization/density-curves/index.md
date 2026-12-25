@@ -162,7 +162,7 @@ translation_pair: vis-density-curves
 
     </div>
 
-    <img src="{{ 'descriptive/images/histogram-vs-density-curve.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/histogram-vs-density-curve.png' | relative_url }}" width="900" height="500"
      alt="Histogram compared with density curve"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -299,7 +299,7 @@ translation_pair: vis-density-curves
       Total Area Under the Density Curve = 1
     </div>
 
-    <img src="{{ 'descriptive/images/area-under-density-curve.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/area-under-density-curve.png' | relative_url }}" width="900" height="500"
          alt="Area under a density curve"
          style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -403,7 +403,7 @@ translation_pair: vis-density-curves
 
     </div>
 
-    <img src="{{ 'descriptive/images/common-density-shapes.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/common-density-shapes.png' | relative_url }}" width="1200" height="500"
      alt="Common density curve shapes"
      style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -581,7 +581,7 @@ translation_pair: vis-density-curves
 
     </ul>
 
-    <img src="{{ 'descriptive/images/normal-density-curve.png' | relative_url }}"
+    <img src="{{ 'descriptive/images/normal-density-curve.png' | relative_url }}" width="900" height="500"
          alt="Histogram with normal curve"
          style="margin-top:15px; max-width:100%; height:auto;">
 
@@ -647,7 +647,7 @@ translation_pair: vis-density-curves
 
     <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap; margin-bottom: 20px;">
       <div style="flex:1; min-width:min(300px, 100%);">
-        <img src="{{ 'descriptive/images/spss_histogram_normal_curve.png' | relative_url }}"
+        <img src="{{ 'descriptive/images/spss_histogram_normal_curve.png' | relative_url }}" width="1085" height="637"
              alt="Histogram with normal curve"
              style="width:100%; height:auto;">
         <p style="text-align:center;">

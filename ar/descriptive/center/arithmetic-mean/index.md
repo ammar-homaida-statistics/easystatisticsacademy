@@ -69,7 +69,7 @@ translation_pair: arithmetic-mean
 <p>فمتوسط الدرجات 80.</p>
 
 <h2>6. المتوسط الحسابي نقطةَ اتزان</h2>
-<img src="{{ 'descriptive/images/mean-balance-point.png' | relative_url }}" alt="المتوسط الحسابي بوصفه نقطة اتزان التوزيع" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/mean-balance-point.png' | relative_url }}" width="900" height="500" alt="المتوسط الحسابي بوصفه نقطة اتزان التوزيع" style="margin-top:15px;max-width:100%;height:auto">
 <p>يمكن النظر إلى المتوسط الحسابي على أنه نقطة اتزان التوزيع.</p>
 <p>فالمتوسط ليس مجرد صيغة حسابية؛ بل له تفسير فيزيائي مهم. تخيّل أنك وضعت كل مشاهدة على خط الأعداد: يعمل المتوسط عندئذ نقطةَ اتزان للتوزيع، فتتوازن القيم الأصغر منه مع القيم الأكبر منه.</p>
 
@@ -97,7 +97,7 @@ translation_pair: arithmetic-mean
 \bar{x} = \frac{10 + 11 + 12 + 13 + 14}{5} = 12
 \]
 </div>
-<img src="{{ 'descriptive/images/outlier-effect-on-mean.png' | relative_url }}" alt="أثر قيمة متطرفة في المتوسط الحسابي" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/outlier-effect-on-mean.png' | relative_url }}" width="1000" height="500" alt="أثر قيمة متطرفة في المتوسط الحسابي" style="margin-top:15px;max-width:100%;height:auto">
 <p>قد تغيّر مشاهدة متطرفة واحدة المتوسط تغييرًا كبيرًا.</p>
 <p>لنستبدل الآن القيمة 14 بالقيمة 100:</p>
 <div class="example-box"><p dir="ltr">10, 11, 12, 13, 100</p></div>
@@ -115,7 +115,7 @@ translation_pair: arithmetic-mean
 <div class="concept-box"><strong>مهم:</strong><p>المتوسط الحسابي ليس مقاومًا للقيم المتطرفة.</p></div>
 
 <h2>11. متى يعمل المتوسط جيدًا؟</h2>
-<img src="{{ 'descriptive/images/mean-symmetric-distribution.png' | relative_url }}" alt="المتوسط الحسابي في توزيع متناظر" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/mean-symmetric-distribution.png' | relative_url }}" width="900" height="500" alt="المتوسط الحسابي في توزيع متناظر" style="margin-top:15px;max-width:100%;height:auto">
 <p>يعمل المتوسط الحسابي جيدًا خصوصًا عندما:</p>
 <ul class="bullets">
 <li>يكون التوزيع متناظرًا تقريبًا؛</li>

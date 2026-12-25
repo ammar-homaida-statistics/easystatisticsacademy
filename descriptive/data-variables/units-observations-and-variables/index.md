@@ -368,7 +368,7 @@ In SPSS Data View:
   <li>Columns represent variables</li>
 </ul>
 
-<img src="{{ 'descriptive/images/SPSS_Data_View.png' | relative_url }}" 
+<img src="{{ 'descriptive/images/SPSS_Data_View.png' | relative_url }}" width="1885" height="840" 
      alt="Dataset structure diagram" 
      style="margin-top:15px; max-width:100%; height:auto;">
 

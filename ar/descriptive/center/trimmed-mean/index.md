@@ -71,11 +71,11 @@ translation_pair: trimmed-mean
 \]
 </div></div>
 <p>وهذه القيمة تعكس موضع معظم المشاهدات على نحو أفضل.</p>
-<img src="{{ 'descriptive/images/trimmed-mean-example.png' | relative_url }}" alt="البيانات قبل التشذيب وبعده" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/trimmed-mean-example.png' | relative_url }}" width="1000" height="450" alt="البيانات قبل التشذيب وبعده" style="margin-top:15px;max-width:100%;height:auto">
 <p>تُحذف أصغر مشاهدة وأكبر مشاهدة قبل حساب المتوسط المشذَّب.</p>
 
 <h2>5. ما مقدار البيانات الذي يُشذَّب؟</h2>
-<img src="{{ 'descriptive/images/trimming-percentages.png' | relative_url }}" alt="نسب التشذيب الشائعة" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/trimming-percentages.png' | relative_url }}" width="1000" height="300" alt="نسب التشذيب الشائعة" style="margin-top:15px;max-width:100%;height:auto">
 <p>تحذف مستويات التشذيب الشائعة نسبًا متساوية من طرفي البيانات المرتبة. ولا توجد قاعدة واحدة، ومن الخيارات الشائعة:</p>
 <ul class="bullets">
 <li>المتوسط المشذَّب 5%؛</li>
@@ -127,7 +127,7 @@ translation_pair: trimmed-mean
 </ul>
 
 <h2>12. المتوسط المشذَّب والبيانات الملتوية</h2>
-<img src="{{ 'descriptive/images/trimmed-mean-robustness.png' | relative_url }}" alt="المتوسط المشذَّب أقل تأثرًا بالقيمة المتطرفة" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/trimmed-mean-robustness.png' | relative_url }}" width="900" height="500" alt="المتوسط المشذَّب أقل تأثرًا بالقيمة المتطرفة" style="margin-top:15px;max-width:100%;height:auto">
 <p>يتأثر المتوسط المشذَّب بالقيم المتطرفة أقل مما يتأثر بها المتوسط الحسابي. وفي التوزيعات شديدة الالتواء قد يقدّم المتوسط المشذَّب ملخصًا أكثر تمثيلًا من المتوسط الحسابي، إذ يقلّل تأثير الذيول المتطرفة مع الاحتفاظ بمعظم المشاهدات.</p>
 <div class="warning-box"><strong>هدف مختلف:</strong><p>في التوزيع الملتوي يصف المتوسط المشذَّب والمتوسط الحسابي والوسيط كمياتٍ مختلفة، ولا يكون المتوسط المشذَّب عندئذٍ تقديرًا لمتوسط المجتمع. لذا اذكر المقياس الذي استخدمته ونسبة التشذيب.</p></div>
 
@@ -144,7 +144,7 @@ translation_pair: trimmed-mean
 <p>ففي بعض المسابقات المحكَّمة قد تُحذف الدرجات المرتفعة والمنخفضة على نحو غير معتاد قبل حساب المتوسط، وهذا في جوهره متوسط مشذَّب.</p>
 
 <h2>14. المتوسط الحسابي والوسيط والمتوسط المشذَّب</h2>
-<img src="{{ 'descriptive/images/mean-trimmed-median-comparison.png' | relative_url }}" alt="مقارنة المتوسط الحسابي والمتوسط المشذَّب والوسيط" style="margin-top:15px;max-width:100%;height:auto">
+<img src="{{ 'descriptive/images/mean-trimmed-median-comparison.png' | relative_url }}" width="900" height="500" alt="مقارنة المتوسط الحسابي والمتوسط المشذَّب والوسيط" style="margin-top:15px;max-width:100%;height:auto">
 <p>يقع المتوسط المشذَّب عادةً بين المتوسط الحسابي والوسيط عند وجود قيم متطرفة. وتشكّل المقاييس الثلاثة تدرّجًا مفيدًا:</p>
 <ul class="bullets">
 <li>المتوسط الحسابي ← يستخدم كل المشاهدات؛</li>
