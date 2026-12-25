@@ -49,7 +49,7 @@ P(a\le X\le b)=\Phi\!\left(\frac{b-\mu}{\sigma}\right)-
 \]</div>
 <p>كذلك <span dir="ltr">P(X≤a)=Φ((a−μ)/σ)</span>، و<span dir="ltr">P(X≥b)=1−Φ((b−μ)/σ)</span>. بالنسبة للمتغير المستمر لا يؤثر استخدام المتراجحة الصارمة أو غير الصارمة عند الحد.</p>
 <h2>مثال عددي مُتحقَّق منه</h2>
-<p>افترض أن <span dir="ltr">X∼N(100,15²)</span>. الاحتمال بين 85 و115 هو احتمال أن يقع متغير طبيعي معياري بين −1 و+1:</p>
+<p>افترض أن <span dir="ltr">X∼N(100,15²)</span>. الاحتمال بين 85 و115 هو احتمال أن يقع متغير طبيعي معياري بين <span dir="ltr">−1</span> و<span dir="ltr">+1</span>:</p>
 <div class="esa-ar-normal-eq" dir="ltr" tabindex="0" role="region" aria-label="مثال 68 بالمئة">\[
 P(85\le X\le115)=\Phi(1)-\Phi(-1)\approx0.682689.
 \]</div>

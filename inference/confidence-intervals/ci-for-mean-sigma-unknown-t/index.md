@@ -137,7 +137,7 @@ translation_pair: ci-for-mean-sigma-unknown-t
     </p>
 
     <p>
-      Instead it follows a t distribution.
+      If the observations are independent and come from a normal population, it follows a t distribution with n − 1 degrees of freedom exactly. For other populations with finite variance the t distribution is an approximation, which usually improves as n grows.
     </p>
 
     <div class="concept-box">

@@ -4,6 +4,8 @@ title: "3. Bayesian Point Estimation (Preview)"
 description: "Introduce Bayesian estimation using prior, likelihood, and posterior; define MAP and posterior mean."
 permalink: /mathematical-statistics/alternative-estimation-methods/bayesian-point-estimation-preview/
 sidebar: false
+learning_resource: true
+translation_pair: bayesian-point-estimation-preview
 ---
 
 <!-- Continue-reading tracking -->
@@ -47,6 +49,7 @@ sidebar: false
       </div>
 
       <h1>3. Bayesian Point Estimation (Preview)</h1>
+      <p><a href="/ar/mathematical-statistics/alternative-estimation-methods/bayesian-point-estimation-preview/" lang="ar" dir="rtl">اقرأ بالعربية: التقدير النقطي البايزي (تمهيد)</a></p>
 
       <p class="lead">
         Bayesian estimation describes uncertainty about parameters by probability distributions

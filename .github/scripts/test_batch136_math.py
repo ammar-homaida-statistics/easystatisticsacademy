@@ -29,7 +29,7 @@ def balanced(case,t,u):
 class Glossary(unittest.TestCase):
     ROW=re.compile(r'<div id="([a-z0-9-]+)"><dt>(.*?)</dt><dd>(.*?) <a href="([^"]+)" aria-label="([^"]+)">([^<]+)</a></dd></div>')
     def test_same_terms_in_both_languages(self):
-        en,ar=self.ROW.findall(page(GL)),self.ROW.findall(page("/ar"+GL));self.assertEqual((len(en),len(ar)),(82,82));self.assertEqual(len({r[0] for r in en}),82)
+        en,ar=self.ROW.findall(page(GL)),self.ROW.findall(page("/ar"+GL));self.assertEqual((len(en),len(ar)),(92,92));self.assertEqual(len({r[0] for r in en}),92)
         for a,b in zip(en,ar):
             self.assertEqual(a[0],b[0]);self.assertEqual("/ar"+a[3],b[3])
             ta=re.fullmatch(r'(.*?) — <span lang="ar" dir="rtl">(.*?)</span>',a[1]);tb=re.fullmatch(r'(.*?) — <span lang="en" dir="ltr">(.*?)</span>',b[1]);self.assertEqual((ta[1],ta[2]),(tb[2],tb[1]),a[0])
@@ -37,7 +37,7 @@ class Glossary(unittest.TestCase):
             for r in (a,b):self.assertTrue(20<=len(text(r[2]))<=190,(r[0],len(text(r[2]))));self.assertTrue(text(r[2]).strip().endswith("."))
             self.assertRegex(ta[2],"[\u0600-\u06ff]")
         for t in (page(GL),page("/ar"+GL)):
-            topics=re.findall(r'data-topic="([a-z]+)"',t);self.assertEqual(topics,re.findall(r'<option value="([a-z]+)">',t));self.assertEqual(len(topics),6);self.assertIn("82",front(t,"description"))
+            topics=re.findall(r'data-topic="([a-z]+)"',t);self.assertEqual(topics,re.findall(r'<option value="([a-z]+)">',t));self.assertEqual(len(topics),6);self.assertIn("92",front(t,"description"))
     def test_filter(self):
         code=("global.window={};global.document={getElementById:()=>null};require(process.argv[1]);const g=window.esaGlossary;"
               "console.log(JSON.stringify(JSON.parse(process.argv[2]).map(([q,t])=>g.matches(q,t))));")

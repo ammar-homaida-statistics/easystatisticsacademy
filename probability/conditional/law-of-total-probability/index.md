@@ -342,7 +342,7 @@ P(\text{Pass})=0.90(0.60)+0.40(0.40)=0.54+0.16=0.70
     <div class="example-box">
 
       <p>
-        B₁, B₂, B₃, ..., Bₙ
+        B₁, B₂, B₃, ..., B<sub>m</sub>
       </p>
 
     </div>

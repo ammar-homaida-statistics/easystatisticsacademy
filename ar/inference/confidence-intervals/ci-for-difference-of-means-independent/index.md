@@ -73,7 +73,7 @@ translation_pair: ci-for-difference-of-means-independent
 <h3>الخطوة 2: الخطأ المعياري</h3>
 <div dir="ltr">\[\widehat{\operatorname{SE}}=\sqrt{\frac{10^2}{40}+\frac{12^2}{35}}\approx2.5718.\]</div>
 <h3>الخطوة 3: القيمة الحرجة</h3>
-<p>درجات حرية ويلش–ساترثويت هنا نحو <span dir="ltr">66.48</span>، والقيمة الحرجة ثنائية الطرف لـ 95% نحو <span dir="ltr">1.9963</span> (نقرّبها هنا إلى 2 للتوضيح).</p>
+<p>درجات حرية ويلش–ساترثويت هنا نحو <span dir="ltr">66.48</span>، والقيمة الحرجة ثنائية الطرف لـ 95% نحو <span dir="ltr">1.9963</span>.</p>
 <h3>الخطوة 4: هامش الخطأ</h3>
 <div dir="ltr">\[\text{ME}\approx1.9963\times2.5718\approx5.13.\]</div>
 <h3>الخطوة 5: بناء الفترة</h3>

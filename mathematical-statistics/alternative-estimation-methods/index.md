@@ -4,6 +4,8 @@ title: Alternative Estimation Methods
 description: Method of moments and estimation approaches beyond maximum likelihood.
 permalink: /mathematical-statistics/alternative-estimation-methods/
 sidebar: false
+learning_resource: true
+translation_pair: alternative-estimation-methods-hub
 ---
 
 <section class="hero hero-lesson">
@@ -17,6 +19,7 @@ sidebar: false
       </div>
 
       <h1>Block 7 — Alternative Estimation Methods</h1>
+      <p><a href="/ar/mathematical-statistics/alternative-estimation-methods/" lang="ar" dir="rtl">اقرأ بالعربية: الوحدة 7 — طرق تقدير بديلة</a></p>
       <p class="lead">
         Expand your estimation toolbox beyond likelihood maximization, starting with method of moments.
       </p>

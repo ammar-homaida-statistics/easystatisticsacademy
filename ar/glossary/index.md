@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "مسرد المصطلحات الإحصائية: عربي–إنجليزي"
-description: "مسرد قابل للبحث يضم 82 مصطلحًا إحصائيًا بالعربية والإنجليزية، مع تعريف قصير لكل مصطلح ورابط إلى الدرس الكامل."
+description: "مسرد قابل للبحث يضم 92 مصطلحًا إحصائيًا بالعربية والإنجليزية، مع تعريف قصير لكل مصطلح ورابط إلى الدرس الكامل."
 permalink: /ar/glossary/
 lang: ar
 sidebar: false
@@ -27,10 +27,10 @@ translation_pair: glossary
 <section class="hero hero-section">
   <div class="hero-card">
     <div class="hero-copy">
-      <div class="badge-row"><span class="badge">مسرد</span><span class="badge">عربي وإنجليزي</span><span class="badge">82 مصطلحًا</span></div>
+      <div class="badge-row"><span class="badge">مسرد</span><span class="badge">عربي وإنجليزي</span><span class="badge">92 مصطلحًا</span></div>
       <h1>مسرد المصطلحات الإحصائية</h1>
       <p><a href="/glossary/" lang="en" dir="ltr">English version</a></p>
-      <p class="lead">تعريفات قصيرة لـ 82 مصطلحًا إحصائيًا، مع الاسم الإنجليزي لكل مصطلح ورابط إلى الدرس الذي يشرحه.</p>
+      <p class="lead">تعريفات قصيرة لـ 92 مصطلحًا إحصائيًا، مع الاسم الإنجليزي لكل مصطلح ورابط إلى الدرس الذي يشرحه.</p>
       <p class="muted-mini">التعريفات مختصرة عمدًا. ويعطي الدرس الشروط والصيغ والأمثلة.</p>
       <noscript><p class="muted-mini">يحتاج البحث إلى JavaScript. ومن دونه تُعرض القائمة كاملة.</p></noscript>
     </div>
@@ -44,7 +44,7 @@ translation_pair: glossary
     <div><label for="esa-gloss-topic">الموضوع</label><select id="esa-gloss-topic"><option value="">كل الموضوعات</option><option value="foundations">البيانات وتصميم الدراسات</option><option value="descriptive">وصف البيانات</option><option value="probability">الاحتمالات</option><option value="inference">الاستدلال الإحصائي</option><option value="modeling">الانحدار والنماذج</option><option value="theory">نظرية التقدير</option></select></div>
     <div><button class="btn btn-outline" type="button" id="esa-gloss-reset">اعرض كل المصطلحات</button></div>
   </div>
-  <p id="esa-gloss-status" role="status" aria-live="polite">عدد المصطلحات المعروضة: 82</p>
+  <p id="esa-gloss-status" role="status" aria-live="polite">عدد المصطلحات المعروضة: 92</p>
 </section>
 
 
@@ -117,6 +117,7 @@ translation_pair: glossary
     <div id="standard-error"><dt>الخطأ المعياري — <span lang="en" dir="ltr">Standard error</span></dt><dd>الانحراف المعياري لتوزيع معاينة إحصاءة، أو تقدير له. <a href="/ar/inference/foundations/standard-error-unit-of-uncertainty/" aria-label="الدرس: الخطأ المعياري">الدرس</a></dd></div>
     <div id="confidence-interval"><dt>فترة الثقة — <span lang="en" dir="ltr">Confidence interval</span></dt><dd>فترة تنتجها طريقة تغطي المعلمة في نسبة محددة من العيّنات المتكررة. <a href="/ar/inference/confidence-intervals/what-is-a-confidence-interval/" aria-label="الدرس: فترة الثقة">الدرس</a></dd></div>
     <div id="margin-of-error"><dt>هامش الخطأ — <span lang="en" dir="ltr">Margin of error</span></dt><dd>نصف عرض فترة الثقة المتماثلة. <a href="/ar/inference/confidence-intervals/interval-blueprint-estimate-plus-minus/" aria-label="الدرس: هامش الخطأ">الدرس</a></dd></div>
+    <div id="confidence-level"><dt>مستوى الثقة — <span lang="en" dir="ltr">Confidence level</span></dt><dd>نسبة العيّنات المتكررة التي تغطي فيها طريقة الفترة المعلمة، إذا تحققت افتراضاتها. <a href="/ar/inference/confidence-intervals/critical-values-z-and-t/" aria-label="الدرس: مستوى الثقة">الدرس</a></dd></div>
     <div id="null-hypothesis"><dt>الفرضية الصفرية — <span lang="en" dir="ltr">Null hypothesis</span></dt><dd>العبارة المتعلقة بالمعلمة التي يقيّمها الاختبار. <a href="/ar/inference/hypothesis-testing/null-and-alternative/" aria-label="الدرس: الفرضية الصفرية">الدرس</a></dd></div>
     <div id="p-value"><dt>القيمة الاحتمالية — <span lang="en" dir="ltr">P-value</span></dt><dd>احتمال نتيجة متطرفة بقدر النتيجة المشاهدة أو أكثر، محسوبًا تحت الفرضية الصفرية والنموذج. <a href="/ar/inference/hypothesis-testing/p-value-meaning/" aria-label="الدرس: القيمة الاحتمالية">الدرس</a></dd></div>
     <div id="significance-level"><dt>مستوى الدلالة — <span lang="en" dir="ltr">Significance level</span></dt><dd>أكبر احتمال مقبول للخطأ من النوع الأول، ويُحدَّد قبل الاطلاع على البيانات. <a href="/ar/inference/hypothesis-testing/significance-level-alpha/" aria-label="الدرس: مستوى الدلالة">الدرس</a></dd></div>
@@ -127,6 +128,7 @@ translation_pair: glossary
     <div id="degrees-of-freedom"><dt>درجات الحرية — <span lang="en" dir="ltr">Degrees of freedom</span></dt><dd>عدد المعلومات المستقلة المتبقية لتقدير التشتت. <a href="/ar/probability/sampling-distributions/t-distribution-and-t-test/" aria-label="الدرس: درجات الحرية">الدرس</a></dd></div>
     <div id="anova"><dt>تحليل التباين — <span lang="en" dir="ltr">Analysis of variance</span></dt><dd>مقارنة عدة متوسطات من خلال التباين بين المجموعات وداخلها. <a href="/ar/inference/classical-tests/one-way-anova-f-test/" aria-label="الدرس: تحليل التباين">الدرس</a></dd></div>
     <div id="multiple-testing"><dt>الاختبارات المتعددة — <span lang="en" dir="ltr">Multiple testing</span></dt><dd>إجراء اختبارات كثيرة، مما يزيد احتمال نتيجة إيجابية كاذبة واحدة على الأقل. <a href="/ar/inference/interpretation-reporting/multiple-testing-and-false-positives/" aria-label="الدرس: الاختبارات المتعددة">الدرس</a></dd></div>
+    <div id="false-discovery-rate"><dt>معدل الاكتشافات الكاذبة — <span lang="en" dir="ltr">False discovery rate</span></dt><dd>النسبة المتوقعة للرفض الخاطئ بين كل حالات الرفض، وتُعد 0 إذا لم يُرفض شيء. <a href="/ar/inference/interpretation-reporting/multiple-testing-and-false-positives/" aria-label="الدرس: معدل الاكتشافات الكاذبة">الدرس</a></dd></div>
     <div id="bootstrap"><dt>بوتستراب — <span lang="en" dir="ltr">Bootstrap</span></dt><dd>تقدير عدم اليقين بإعادة المعاينة من البيانات المشاهدة مع الإرجاع. <a href="/ar/inference/assumptions-robustness/bootstrap-as-robust-tool/" aria-label="الدرس: بوتستراب">الدرس</a></dd></div>
     <div id="robustness"><dt>الحصانة — <span lang="en" dir="ltr">Robustness</span></dt><dd>ضآلة تغيّر نتائج الطريقة عند الإخلال المعتدل بافتراضاتها. <a href="/ar/inference/assumptions-robustness/assumptions-vs-robustness-mindset/" aria-label="الدرس: الحصانة">الدرس</a></dd></div>
   </dl>
@@ -141,7 +143,9 @@ translation_pair: glossary
     <div id="residual"><dt>البقية — <span lang="en" dir="ltr">Residual</span></dt><dd>القيمة المشاهدة ناقص القيمة الملائَمة. <a href="/ar/modeling/simple-linear-regression/residuals/" aria-label="الدرس: البقية">الدرس</a></dd></div>
     <div id="least-squares"><dt>المربعات الصغرى — <span lang="en" dir="ltr">Least squares</span></dt><dd>اختيار المعاملات التي تجعل مجموع مربعات البواقي أصغر ما يمكن. <a href="/ar/modeling/simple-linear-regression/least-squares/" aria-label="الدرس: المربعات الصغرى">الدرس</a></dd></div>
     <div id="r-squared"><dt>معامل التحديد — <span lang="en" dir="ltr">R-squared</span></dt><dd>نسبة تغيّر النتيجة في العيّنة التي يفسرها النموذج الملائَم. <a href="/ar/modeling/simple-linear-regression/r-squared/" aria-label="الدرس: معامل التحديد">الدرس</a></dd></div>
+    <div id="prediction-interval"><dt>فترة التنبؤ — <span lang="en" dir="ltr">Prediction interval</span></dt><dd>فترة لمشاهدة جديدة واحدة. وهي أعرض من فترة الثقة للمتوسط عند النقطة نفسها. <a href="/ar/modeling/simple-linear-regression/prediction/" aria-label="الدرس: فترة التنبؤ">الدرس</a></dd></div>
     <div id="homoscedasticity"><dt>تجانس التباين — <span lang="en" dir="ltr">Homoscedasticity</span></dt><dd>للأخطاء التباين نفسه عند كل قيم المتنبئات. <a href="/ar/modeling/assumptions/homoscedasticity/" aria-label="الدرس: تجانس التباين">الدرس</a></dd></div>
+    <div id="heteroscedasticity"><dt>عدم تجانس التباين — <span lang="en" dir="ltr">Heteroscedasticity</span></dt><dd>يتغير تباين الأخطاء مع المتنبئات أو المتوسط، فقد تكون الاختبارات والفترات المعتادة خاطئة. <a href="/ar/modeling/diagnostics/heteroscedasticity/" aria-label="الدرس: عدم تجانس التباين">الدرس</a></dd></div>
     <div id="leverage"><dt>الرفع — <span lang="en" dir="ltr">Leverage</span></dt><dd>بُعد قيم متنبئات المشاهدة عن مركز بقية المشاهدات، ومن ثم مدى قدرتها على جذب قيمتها الملائَمة. <a href="/ar/modeling/diagnostics/leverage/" aria-label="الدرس: الرفع">الدرس</a></dd></div>
     <div id="cooks-distance"><dt>مسافة كوك — <span lang="en" dir="ltr">Cook’s distance</span></dt><dd>مقياس لمقدار تغيّر كل القيم الملائَمة عند حذف مشاهدة واحدة. <a href="/ar/modeling/diagnostics/cooks-distance/" aria-label="الدرس: مسافة كوك">الدرس</a></dd></div>
     <div id="multicollinearity"><dt>التعددية الخطية — <span lang="en" dir="ltr">Multicollinearity</span></dt><dd>علاقات خطية قوية بين المتنبئات تجعل المعاملات المنفردة غير دقيقة. <a href="/ar/modeling/multiple-regression/multicollinearity/" aria-label="الدرس: التعددية الخطية">الدرس</a></dd></div>
@@ -162,7 +166,13 @@ translation_pair: glossary
     <div id="identifiability"><dt>قابلية التحديد — <span lang="en" dir="ltr">Identifiability</span></dt><dd>تعطي القيم المختلفة للمعلمة توزيعات مختلفة للبيانات. <a href="/ar/mathematical-statistics/statistical-models/parameter-space-and-identifiability/" aria-label="الدرس: قابلية التحديد">الدرس</a></dd></div>
     <div id="estimator-bias"><dt>تحيز المقدِّر — <span lang="en" dir="ltr">Bias of an estimator</span></dt><dd>القيمة المتوقعة للمقدِّر ناقص المعلمة. <a href="/ar/inference/foundations/bias-and-variance-intuition/" aria-label="الدرس: تحيز المقدِّر">الدرس</a></dd></div>
     <div id="mean-squared-error"><dt>متوسط مربع الخطأ — <span lang="en" dir="ltr">Mean squared error</span></dt><dd>تباين المقدِّر مضافًا إليه مربع تحيزه. <a href="/ar/inference/foundations/what-makes-good-estimator/" aria-label="الدرس: متوسط مربع الخطأ">الدرس</a></dd></div>
+    <div id="consistency"><dt>الاتساق — <span lang="en" dir="ltr">Consistency</span></dt><dd>يتقارب المقدِّر في الاحتمال إلى المعلمة كلما كبر حجم العيّنة. <a href="/ar/mathematical-statistics/estimator-properties/consistency-basic-idea/" aria-label="الدرس: الاتساق">الدرس</a></dd></div>
+    <div id="sufficiency"><dt>الكفاية — <span lang="en" dir="ltr">Sufficiency</span></dt><dd>تكون الإحصاءة كافية إذا كان توزيع البيانات بمعلومية قيمتها لا يتوقف على المعلمة. <a href="/ar/mathematical-statistics/estimator-properties/sufficiency-preview/" aria-label="الدرس: الكفاية">الدرس</a></dd></div>
     <div id="cramer-rao"><dt>حد كرامر–راو الأدنى — <span lang="en" dir="ltr">Cramér–Rao lower bound</span></dt><dd>بشروط الانتظام لا يقل تباين أي مقدِّر غير متحيز عن هذا الحد. <a href="/ar/mathematical-statistics/fisher-information-and-efficiency/cramer-rao-lower-bound/" aria-label="الدرس: حد كرامر–راو الأدنى">الدرس</a></dd></div>
+    <div id="asymptotic"><dt>تقاربي — <span lang="en" dir="ltr">Asymptotic</span></dt><dd>يصف النهاية عندما يكبر حجم العيّنة بلا حد. وهو تقريب عند أي عيّنة منتهية. <a href="/ar/mathematical-statistics/asymptotic-theory/modes-of-convergence-review/" aria-label="الدرس: تقاربي">الدرس</a></dd></div>
+    <div id="delta-method"><dt>طريقة دلتا — <span lang="en" dir="ltr">Delta method</span></dt><dd>تقرّب تباين دالة ملساء في مقدِّر بمربع المشتقة مضروبًا في تباين المقدِّر. <a href="/ar/mathematical-statistics/asymptotic-theory/delta-method/" aria-label="الدرس: طريقة دلتا">الدرس</a></dd></div>
+    <div id="method-of-moments"><dt>طريقة العزوم — <span lang="en" dir="ltr">Method of moments</span></dt><dd>تقدّر المعلمات بمساواة العزوم النظرية بعزوم العيّنة. <a href="/ar/mathematical-statistics/alternative-estimation-methods/method-of-moments/" aria-label="الدرس: طريقة العزوم">الدرس</a></dd></div>
+    <div id="shrinkage"><dt>الانكماش — <span lang="en" dir="ltr">Shrinkage</span></dt><dd>تحريك التقدير نحو هدف. وقد يعوّض انخفاض التباين عن التحيز المضاف. <a href="/ar/mathematical-statistics/alternative-estimation-methods/shrinkage-intuition-preview/" aria-label="الدرس: الانكماش">الدرس</a></dd></div>
   </dl>
 </section>
 </div>

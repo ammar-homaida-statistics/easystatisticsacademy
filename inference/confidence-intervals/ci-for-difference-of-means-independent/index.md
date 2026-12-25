@@ -367,17 +367,17 @@ translation_pair: ci-for-difference-of-means-independent
     </p>
 
     <p>
-      Welch–Satterthwaite degrees of freedom account for the two estimated variances and sample sizes; for these inputs they are approximately 66.48. The resulting two-sided t critical value is approximately 1.9963 (rounded to 2 here).
+      Welch–Satterthwaite degrees of freedom account for the two estimated variances and sample sizes; for these inputs they are approximately 66.48. The resulting two-sided t critical value is approximately 1.9963.
     </p>
 
     <p>
-      For illustration:
+      We use:
     </p>
 
     <div class="example-box">
 
       <p>
-        t* ≈ 2
+        t* ≈ 1.9963
       </p>
 
     </div>
@@ -390,7 +390,7 @@ translation_pair: ci-for-difference-of-means-independent
 
     
     \[
-    \text{Margin of error}\approx 2(2.5718)\approx5.14
+    \text{Margin of error}\approx 1.9963(2.5718)\approx5.13
     \]
 
 
@@ -402,7 +402,7 @@ translation_pair: ci-for-difference-of-means-independent
 
     
     \[
-    6\pm5.14\approx(0.86,\,11.14)
+    6\pm5.13\approx(0.87,\,11.13)
     \]
 
 
@@ -413,7 +413,7 @@ translation_pair: ci-for-difference-of-means-independent
     <div class="example-box">
 
       <p>
-        (0.86, 11.14)
+        (0.87, 11.13)
       </p>
 
     </div>
@@ -437,7 +437,7 @@ translation_pair: ci-for-difference-of-means-independent
     <div class="example-box">
 
       <p>
-        0.86 and 11.14
+        0.87 and 11.13
       </p>
 
     </div>
@@ -472,7 +472,7 @@ translation_pair: ci-for-difference-of-means-independent
     <div class="example-box">
 
       <p>
-        (0.86, 11.14)
+        (0.87, 11.13)
       </p>
 
     </div>

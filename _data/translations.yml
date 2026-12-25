@@ -1088,3 +1088,33 @@
 - id: confidence-intervals-summary
   en: /inference/confidence-intervals/summary/
   ar: /ar/inference/confidence-intervals/summary/
+- id: alternative-estimation-methods-hub
+  en: /mathematical-statistics/alternative-estimation-methods/
+  ar: /ar/mathematical-statistics/alternative-estimation-methods/
+- id: method-of-moments
+  en: /mathematical-statistics/alternative-estimation-methods/method-of-moments/
+  ar: /ar/mathematical-statistics/alternative-estimation-methods/method-of-moments/
+- id: estimating-equations-preview
+  en: /mathematical-statistics/alternative-estimation-methods/estimating-equations-preview/
+  ar: /ar/mathematical-statistics/alternative-estimation-methods/estimating-equations-preview/
+- id: bayesian-point-estimation-preview
+  en: /mathematical-statistics/alternative-estimation-methods/bayesian-point-estimation-preview/
+  ar: /ar/mathematical-statistics/alternative-estimation-methods/bayesian-point-estimation-preview/
+- id: shrinkage-intuition-preview
+  en: /mathematical-statistics/alternative-estimation-methods/shrinkage-intuition-preview/
+  ar: /ar/mathematical-statistics/alternative-estimation-methods/shrinkage-intuition-preview/
+- id: robustness-preview
+  en: /mathematical-statistics/alternative-estimation-methods/robustness-preview/
+  ar: /ar/mathematical-statistics/alternative-estimation-methods/robustness-preview/
+- id: split-and-leakage-hub
+  en: /machine-learning/split-and-leakage/
+  ar: /ar/machine-learning/split-and-leakage/
+- id: how-to-split-data
+  en: /machine-learning/split-and-leakage/how-to-split-data/
+  ar: /ar/machine-learning/split-and-leakage/how-to-split-data/
+- id: types-of-data-leakage
+  en: /machine-learning/split-and-leakage/types-of-data-leakage/
+  ar: /ar/machine-learning/split-and-leakage/types-of-data-leakage/
+- id: preprocessing-inside-the-split
+  en: /machine-learning/split-and-leakage/preprocessing-inside-the-split/
+  ar: /ar/machine-learning/split-and-leakage/preprocessing-inside-the-split/

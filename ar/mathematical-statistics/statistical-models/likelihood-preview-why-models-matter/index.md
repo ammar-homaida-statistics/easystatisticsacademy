@@ -120,9 +120,9 @@ math: true
     <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
       <thead><tr><th scope="col">الطريقة</th><th scope="col">ما تحتاج إليه</th></tr></thead>
       <tbody>
-        <tr><th scope="row"><a href="/mathematical-statistics/alternative-estimation-methods/method-of-moments/" hreflang="en" lang="en" dir="ltr">Method of moments (English)</a></th><td>صيغ لبعض العزوم</td></tr>
+        <tr><th scope="row"><a href="/ar/mathematical-statistics/alternative-estimation-methods/method-of-moments/">طريقة العزوم</a></th><td>صيغ لبعض العزوم</td></tr>
         <tr><th scope="row">المربعات الصغرى</th><td>نموذج للمتوسط</td></tr>
-        <tr><th scope="row"><a href="/mathematical-statistics/alternative-estimation-methods/estimating-equations-preview/" hreflang="en" lang="en" dir="ltr">Estimating equations (English)</a></th><td>معادلة قيمتها المتوقعة 0 عند القيمة الحقيقية</td></tr>
+        <tr><th scope="row"><a href="/ar/mathematical-statistics/alternative-estimation-methods/estimating-equations-preview/">معادلات التقدير</a></th><td>معادلة قيمتها المتوقعة 0 عند القيمة الحقيقية</td></tr>
       </tbody>
     </table>
   </div>

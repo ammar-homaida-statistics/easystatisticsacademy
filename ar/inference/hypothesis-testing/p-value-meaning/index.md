@@ -23,7 +23,7 @@ translation_pair: p-value-meaning
 <label for="esa-p-z">إحصائية Z المشاهدة <input id="esa-p-z" dir="ltr" type="number" min="-35" max="35" step="any" value="2" style="width:100%" inputmode="decimal"></label>
 <label for="esa-p-side">الفرضية البديلة<select id="esa-p-side" style="width:100%"><option value="two-sided">ثنائية الطرف (≠)</option><option value="right">من اليمين (&gt;)</option><option value="left">من اليسار (&lt;)</option></select></label>
 <label for="esa-p-alpha">مستوى الدلالة α<select id="esa-p-alpha" dir="ltr" style="width:100%"><option value=".01">0.01</option><option value=".05" selected>0.05</option><option value=".1">0.10</option></select></label></div>
-<p id="esa-p-error" role="alert" hidden>أدخل قيمة Z منتهية بين −35 و35.</p>
+<p id="esa-p-error" role="alert" hidden>أدخل قيمة Z منتهية بين <span dir="ltr">−35</span> و35.</p>
 <div id="esa-p-results" aria-live="polite"><p><strong>القيمة الاحتمالية:</strong> <output id="esa-p-prob" dir="ltr">—</output></p><p id="esa-p-decision"></p></div>
 <svg id="esa-p-chart" role="img" dir="ltr" viewBox="0 0 620 235" style="display:block;width:100%;height:auto" aria-label="توزيع المعاينة الطبيعي مع أطراف القيمة الاحتمالية المظللة"></svg>
 <button class="btn btn-outline" id="esa-p-reset" type="button">إعادة المثال</button>

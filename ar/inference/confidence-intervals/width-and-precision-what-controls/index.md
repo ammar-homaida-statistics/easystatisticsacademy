@@ -76,7 +76,7 @@ translation_pair: width-and-precision-what-controls
 <section id="esa-pr-results" aria-label="نتائج دقة فترة الثقة" aria-live="polite">
 <div class="table-wrap"><table><caption>نتائج تخطيط فترة الثقة (ست منازل عشرية)</caption><tbody>
 <tr><th scope="row">القيمة الحرجة الطبيعية z</th><td id="esa-pr-critical" dir="ltr">—</td></tr>
-<tr><th scope="row">الخطأ المعياري σ/√n</th><td id="esa-pr-stderr" dir="ltr">—</td></tr>
+<tr><th scope="row">الخطأ المعياري <span dir="ltr">σ/√n</span></th><td id="esa-pr-stderr" dir="ltr">—</td></tr>
 <tr><th scope="row">هامش الخطأ ±</th><td id="esa-pr-margin" dir="ltr">—</td></tr>
 <tr><th scope="row">العرض الكلي للفترة</th><td id="esa-pr-width" dir="ltr">—</td></tr>
 <tr><th scope="row">أصغر حجم عيّنة صحيح يحقق الهامش المستهدف</th><td id="esa-pr-needed" dir="ltr">—</td></tr>

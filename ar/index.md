@@ -14,7 +14,7 @@ lang: ar
 <p><a href="/ar/probability/"><strong>قسم الاحتمالات — صفحة القسم بسبع وحدات</strong></a></p>
 <p><a href="/ar/inference/"><strong>قسم الاستدلال الإحصائي — صفحة القسم بسبع وحدات</strong></a></p>
 <p><a href="/ar/modeling/"><strong>قسم النمذجة الإحصائية — صفحة القسم بسبع وحدات</strong></a></p>
-<p><a href="/ar/glossary/"><strong>مسرد المصطلحات الإحصائية — 82 مصطلحًا بالعربية والإنجليزية مع بحث</strong></a></p>
+<p><a href="/ar/glossary/"><strong>مسرد المصطلحات الإحصائية — 92 مصطلحًا بالعربية والإنجليزية مع بحث</strong></a></p>
 <p><a href="/ar/software/import-to-description/"><strong>البرمجيات، الدليل 1 — من ملف CSV إلى الوصف في R وPython</strong></a></p>
 <p><a href="/ar/software/compare-two-groups/"><strong>البرمجيات، الدليل 2 — مقارنة مجموعتين في R وPython</strong></a></p>
 <p><a href="/ar/inference/classical-tests/"><strong>قسم الاختبارات الإحصائية الكلاسيكية — جميع الدروس وأداة اختيار الاختبار</strong></a></p>
@@ -140,6 +140,10 @@ lang: ar
 <p><a href="/ar/modeling/extensions/link-functions/">دوال الربط — درس عربي في الفرق بين تحويل المتوسط وتحويل البيانات</a></p>
 <p><a href="/ar/modeling/extensions/comparing-linear-and-logistic/">مقارنة الانحدار الخطي بالانحدار اللوجستي — درس عربي مع مثال يلائم النموذجين على البيانات نفسها</a></p>
 <p><a href="/ar/modeling/extensions/bridge-to-machine-learning/">جسر إلى تعلم الآلة — درس عربي ختامي لوحدة التوسيعات</a></p>
+<p><a href="/ar/machine-learning/split-and-leakage/">تعلم الآلة، الوحدة 2 — تقسيم البيانات والتسرب — صفحة الوحدة بثلاثة دروس</a></p>
+<p><a href="/ar/machine-learning/split-and-leakage/how-to-split-data/">كيف نقسم البيانات؟ — درس عربي</a></p>
+<p><a href="/ar/machine-learning/split-and-leakage/types-of-data-leakage/">أنواع تسرب البيانات — درس عربي</a></p>
+<p><a href="/ar/machine-learning/split-and-leakage/preprocessing-inside-the-split/">المعالجة المسبقة داخل التقسيم — درس عربي مع مختبر تفاعلي وشيفرة</a></p>
 <p><a href="/ar/descriptive/data-variables/">الوحدة 1 — البيانات والمتغيرات: صفحة الوحدة بثمانية دروس عربية</a></p>
 <p><a href="/ar/descriptive/data-variables/what-does-it-mean-to-describe-data/">ماذا يعني وصف البيانات؟ — درس عربي يفتتح الإحصاء الوصفي</a></p>
 <p><a href="/ar/descriptive/data-variables/units-observations-and-variables/">الوحدات والمشاهدات والمتغيرات — درس عربي في بنية مجموعة البيانات</a></p>
@@ -327,6 +331,12 @@ lang: ar
 <p><a href="/ar/mathematical-statistics/asymptotic-theory/asymptotic-normality-of-mle/">التقارب الطبيعي لمقدِّر الإمكان الأعظم — درس عربي</a></p>
 <p><a href="/ar/mathematical-statistics/asymptotic-theory/slutsky-theorem-and-continuous-mapping/">نظرية سلوتسكي ونظرية الدالة المستمرة — درس عربي</a></p>
 <p><a href="/ar/mathematical-statistics/asymptotic-theory/delta-method/">طريقة دلتا — درس عربي مع مستكشف تفاعلي للتباين</a></p>
+<p><a href="/ar/mathematical-statistics/alternative-estimation-methods/">الإحصاء الرياضي، الوحدة 7 — طرق تقدير بديلة — صفحة الوحدة بخمسة دروس</a></p>
+<p><a href="/ar/mathematical-statistics/alternative-estimation-methods/method-of-moments/">طريقة العزوم — درس عربي</a></p>
+<p><a href="/ar/mathematical-statistics/alternative-estimation-methods/estimating-equations-preview/">معادلات التقدير (تمهيد) — درس عربي</a></p>
+<p><a href="/ar/mathematical-statistics/alternative-estimation-methods/bayesian-point-estimation-preview/">التقدير النقطي البايزي (تمهيد) — درس عربي</a></p>
+<p><a href="/ar/mathematical-statistics/alternative-estimation-methods/shrinkage-intuition-preview/">فكرة الانكماش (تمهيد) — درس عربي مع مستكشف تفاعلي</a></p>
+<p><a href="/ar/mathematical-statistics/alternative-estimation-methods/robustness-preview/">الحصانة (تمهيد) — درس عربي</a></p>
 <p><a href="/ar/probability/random-variables/">وحدة المتغيرات العشوائية — صفحة الوحدة بستة دروس</a></p>
 <ul><li><a href="/ar/probability/random-variables/expectation/">القيمة المتوقعة والتباين — درس عربي ومختبر تفاعلي</a></li><li><a href="/ar/probability/random-variables/cumulative-distribution-function/">دالة التوزيع التراكمي (CDF) — شرح عربي ومختبر برنولي والتوزيع المنتظم</a></li><li><a href="/ar/probability/random-variables/continuous-random-variables/">المتغيرات العشوائية المتصلة ودالة الكثافة — درس ومختبر تفاعلي</a></li><li><a href="/ar/probability/random-variables/discrete-random-variables/">المتغيرات العشوائية المنفصلة ودالة الكتلة الاحتمالية — مع مختبر تفاعلي</a></li><li><a href="/ar/probability/random-variables/what-is-a-random-variable/">ما المتغير العشوائي؟ — شرح عربي ومختبر رمي قطعتين</a></li><li><a href="/ar/probability/conditional/base-rate-neglect-and-fallacies/">إهمال المعدل الأساسي والمغالطات الاحتمالية — درس عربي مع مختبر بايز</a></li><li><a href="/ar/probability/conditional/tree-diagrams/">مخططات الشجرة الاحتمالية — شرح عربي ومختبر تفاعلي</a></li><li><a href="/ar/probability/conditional/multiplication-rule/">قاعدة الضرب في الاحتمالات — مع شجرة احتمالات تفاعلية</a></li><li><a href="/ar/probability/conditional/law-of-total-probability/">قانون الاحتمال الكلي — ثلاث مجموعات ومختبر تفاعلي</a></li><li><a href="/ar/inference/assumptions-robustness/bootstrap-as-robust-tool/">بوتستراب: إعادة المعاينة لتقدير عدم اليقين — مع مختبر تفاعلي</a></li><li><a href="/ar/foundations/sampling-variability/">تباين المعاينة — مع مختبر المحاكاة التفاعلي</a></li><li><a href="/ar/foundations/missing-data/">البيانات المفقودة — مع مختبر تفاعلي لآليات الفقد والانحياز</a></li><li><a href="/ar/descriptive/spread/standard-deviation/">الانحراف المعياري — مع مختبر تفاعلي للتباين والانحراف المعياري</a></li><li><a href="/ar/probability/lln-clt/central-limit-theorem/">نظرية الحد المركزي — مع مختبر محاكاة تفاعلي</a></li><li><a href="/ar/probability/conditional/bayes-theorem/">نظرية بايز — مع مختبر تفاعلي للاحتمالات اللاحقة</a></li><li><a href="/ar/inference/hypothesis-testing/type1-type2-errors/">أخطاء النوع الأول والثاني في اختبار الفرضيات — مع مختبر تفاعلي</a></li><li><a href="/ar/descriptive/spread/coefficient-of-variation/">معامل الاختلاف — درس ومختبر تفاعلي لمقارنة التشتت النسبي</a></li><li><a href="/ar/mathematical-statistics/fisher-information-and-efficiency/cramer-rao-lower-bound/">حد كرامر–راو الأدنى للتباين ومعلومات فيشر — مع مختبر تفاعلي</a></li><li><a href="/ar/inference/confidence-intervals/what-is-a-confidence-interval/">ما فترة الثقة؟ — مع مختبر تفاعلي لتغطية فترات الثقة</a></li></ul>
 <p><a href="/ar/descriptive/center/mean-vs-median/">المتوسط الحسابي والوسيط — مقارنة ومختبر تفاعلي</a></p>

@@ -4,6 +4,8 @@ title: "4. Shrinkage Intuition (Preview)"
 description: "Understand how introducing bias can reduce variance and improve overall estimation accuracy."
 permalink: /mathematical-statistics/alternative-estimation-methods/shrinkage-intuition-preview/
 sidebar: false
+learning_resource: true
+translation_pair: shrinkage-intuition-preview
 ---
 
 <!-- Continue-reading tracking -->
@@ -48,6 +50,7 @@ sidebar: false
 
       <h1>4. Shrinkage Intuition (Preview)</h1>
 {% include lab-noscript.html %}
+      <p><a href="/ar/mathematical-statistics/alternative-estimation-methods/shrinkage-intuition-preview/" lang="ar" dir="rtl">اقرأ بالعربية: فكرة الانكماش (تمهيد)</a></p>
 
       <p class="lead">
         Adding bias can sometimes reduce overall estimation error.

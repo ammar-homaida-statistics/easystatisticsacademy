@@ -319,8 +319,8 @@ e^{2\theta+v}(e^v-1).
 </p>
 
 <div class="pill-row" style="margin-top:1rem;">
-<a class="btn" href="/mathematical-statistics/alternative-estimation-methods/" hreflang="en" lang="en" dir="ltr">
-          Continue to Block 7 — Alternative Methods (English) →
+<a class="btn" href="/ar/mathematical-statistics/alternative-estimation-methods/">
+          تابع إلى الوحدة 7: طرق تقدير بديلة ←
         </a>
 </div>
 

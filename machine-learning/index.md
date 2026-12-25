@@ -49,7 +49,7 @@ sidebar: false
 
         <ol class="quickstart">
           <li>ML vs statistics</li>
-          <li>Train/test split</li>
+          <li><a href="/machine-learning/split-and-leakage/">Train/test split</a></li>
           <li>Evaluation metrics</li>
           <li>Bias–variance</li>
           <li>Cross-validation</li>
@@ -92,7 +92,7 @@ sidebar: false
         Learn how to split data correctly and avoid data leakage
         that invalidates model performance.
       </p>
-      <span class="pill">Coming soon</span>
+      <a class="btn btn-outline" href="/machine-learning/split-and-leakage/">Open the block: 3 lessons</a>
     </div>
 
     <!-- BLOCK 3 -->
