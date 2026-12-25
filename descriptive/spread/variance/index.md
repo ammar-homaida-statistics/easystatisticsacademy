@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Variance
+seo_title: "Variance of a Sample and a Population"
 description: Learn what variance is, how it measures variability, and why it forms the foundation for many advanced statistical methods.
 permalink: /descriptive/spread/variance/
 sidebar: false

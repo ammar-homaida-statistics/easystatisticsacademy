@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Robustness
+seo_title: "Robustness of Regression Models"
 description: Learn what robustness means in statistical modeling and why some regression conclusions remain reliable even when assumptions are imperfect.
 permalink: /modeling/assumptions/robustness/
 sidebar: false

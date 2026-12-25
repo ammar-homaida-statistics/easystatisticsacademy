@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "طريقة العزوم"
+seo_title: "طريقة العزوم في التقدير الإحصائي"
 description: "مساواة عزوم العيّنة بالعزوم النظرية لبناء المقدِّرات، مع مثال توزيع غاما وحالة يناقض فيها التقدير البيانات، ومقارنة بالإمكان الأعظم."
 permalink: /ar/mathematical-statistics/alternative-estimation-methods/method-of-moments/
 lang: ar

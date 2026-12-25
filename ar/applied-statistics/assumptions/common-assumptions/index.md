@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "الافتراضات الشائعة"
+seo_title: "الافتراضات الشائعة في الاختبارات الإحصائية"
 description: "درس عربي في أكثر الافتراضات الإحصائية ورودًا: الاستقلال والطبيعية وتساوي التباين والخطية والمعاينة العشوائية وموثوقية القياس."
 permalink: /ar/applied-statistics/assumptions/common-assumptions/
 lang: ar

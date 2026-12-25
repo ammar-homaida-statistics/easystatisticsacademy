@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "1. Method of Moments"
+seo_title: "Method of Moments Estimation"
 description: "Construct estimators by matching theoretical moments to sample moments."
 permalink: /mathematical-statistics/alternative-estimation-methods/method-of-moments/
 sidebar: false

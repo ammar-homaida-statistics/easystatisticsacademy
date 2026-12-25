@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Pie Charts
+seo_title: "Pie Charts: When to Use Them"
 description: Learn what pie charts are, when they should be used, their limitations, and why statisticians often prefer bar charts.
 permalink: /descriptive/visualization/pie-charts/
 sidebar: false

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "منحنيات الكثافة"
+seo_title: "منحنيات الكثافة في الإحصاء الوصفي"
 description: "درس عربي في منحنيات الكثافة: الفرق بين النموذج والتقدير، ودور عرض النطاق، ومعنى المساحة تحت المنحنى، مع مستكشف تفاعلي."
 permalink: /ar/descriptive/visualization/density-curves/
 lang: ar

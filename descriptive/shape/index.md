@@ -532,6 +532,60 @@ translation_pair: shape-hub
 
 </section>
 
+<!-- SELF-CHECK -->
+<section class="section" id="self-check" aria-labelledby="esa-shape-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-shape-check" data-self-check>
+    <h2 id="esa-shape-check-heading">Check Your Understanding: Shape and Standardization</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="b" data-lesson="/descriptive/shape/symmetry-and-skewness/" data-title="Symmetry and Skewness">
+      <legend>1. Most values are small, and a few are very large. What is this shape called?</legend>
+      <label><input type="radio" name="esa-shape-check-1" value="a" data-why="The name follows the longer tail, not the peak."> <span>Left-skewed, because the peak is on the left</span></label>
+      <label><input type="radio" name="esa-shape-check-1" value="b" data-why="The few very large values form a long right tail."> <span>Right-skewed, because the longer tail is on the right</span></label>
+      <label><input type="radio" name="esa-shape-check-1" value="c" data-why="One peak does not make a distribution symmetric. The two sides must mirror each other."> <span>Symmetric, because there is only one peak</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/descriptive/shape/skewness-and-center-choice/" data-title="Skewness and Center Choice">
+      <legend>2. The mean and the median of a dataset are equal. What does this prove about its shape?</legend>
+      <label><input type="radio" name="esa-shape-check-2" value="a" data-why="For 0, 3, 3, 3, 3, 3, 6 this is true, but asymmetric data can also have equal mean and median."> <span>The distribution is symmetric.</span></label>
+      <label><input type="radio" name="esa-shape-check-2" value="b" data-why="Many shapes that are not normal have equal mean and median."> <span>The distribution is normal.</span></label>
+      <label><input type="radio" name="esa-shape-check-2" value="c" data-why="For example, 1, 4, 5, 5, 10 has mean 5 and median 5 but is not symmetric."> <span>Nothing for certain, so look at a graph.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/descriptive/shape/empirical-rule/" data-title="Empirical Rule">
+      <legend>3. Scores are normal with mean 100 and standard deviation 15. About which share lies above 130?</legend>
+      <label><input type="radio" name="esa-shape-check-3" value="a" data-why="About 95% lie within 2 standard deviations, and the remaining 5% are split between the two tails."> <span>2.5%</span></label>
+      <label><input type="radio" name="esa-shape-check-3" value="b" data-why="This is the share in both tails together, below 70 and above 130."> <span>5%</span></label>
+      <label><input type="radio" name="esa-shape-check-3" value="c" data-why="This is about the share above 115, one standard deviation above the mean."> <span>16%</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/descriptive/shape/z-scores/" data-title="Z-Scores">
+      <legend>4. Lina scores 80 on test 1 (mean 70, SD 5) and 85 on test 2 (mean 75, SD 10). On which test is she better relative to the others?</legend>
+      <label><input type="radio" name="esa-shape-check-4" value="a" data-why="The raw scores come from tests with different means and spreads."> <span>Test 2, because 85 is more than 80</span></label>
+      <label><input type="radio" name="esa-shape-check-4" value="b" data-why="(80 − 70)/5 = 2 and (85 − 75)/10 = 1."> <span>Test 1, because its z-score is 2 and the other is 1</span></label>
+      <label><input type="radio" name="esa-shape-check-4" value="c" data-why="Ten points mean more on a test where the scores vary less."> <span>Equally good, because both scores are 10 points above the mean</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/descriptive/shape/standardization-when-and-when-not/" data-title="Standardization: When and When Not">
+      <legend>5. A strongly right-skewed variable is converted to z-scores. What does the new variable look like?</legend>
+      <label><input type="radio" name="esa-shape-check-5" value="a" data-why="Mean and standard deviation change, but the shape does not."> <span>Normal with mean 0 and standard deviation 1</span></label>
+      <label><input type="radio" name="esa-shape-check-5" value="b" data-why="Subtracting a number and dividing by a positive number cannot make a skewed variable symmetric."> <span>Symmetric, but not normal</span></label>
+      <label><input type="radio" name="esa-shape-check-5" value="c" data-why="Standardization changes location and scale only."> <span>Right-skewed as before, with mean 0 and standard deviation 1</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/descriptive/shape/tails-outliers-and-extremes/" data-title="Tails, Outliers, and Extremes">
+      <legend>6. One value lies far from all the others. What should you do first?</legend>
+      <label><input type="radio" name="esa-shape-check-6" value="a" data-why="Outliers can be errors, but they can also be the most informative cases."> <span>Check whether it is an error, and keep it if it is a genuine observation.</span></label>
+      <label><input type="radio" name="esa-shape-check-6" value="b" data-why="Deleting genuine values makes the spread look smaller than it is."> <span>Delete it, because it distorts the mean.</span></label>
+      <label><input type="radio" name="esa-shape-check-6" value="c" data-why="This invents a value and hides the real variability."> <span>Replace it by the mean of the other values.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: second option; 2: third option; 3: first option; 4: second option; 5: third option; 6: first option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- CONTINUE READING -->
 <script>
 (function () {

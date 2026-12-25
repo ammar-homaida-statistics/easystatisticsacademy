@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "أسئلة البحث"
+seo_title: "أسئلة البحث والطرق الإحصائية الملائمة"
 description: "درس عربي عن أسئلة البحث: كيف يوجّه السؤال المحدد جمع البيانات واختيار المتغيرات والطريقة الإحصائية، والفرق بين الارتباط والسببية."
 permalink: /ar/applied-statistics/method-selection/research-questions/
 lang: ar

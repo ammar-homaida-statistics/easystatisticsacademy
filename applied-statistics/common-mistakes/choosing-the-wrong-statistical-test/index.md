@@ -5,6 +5,7 @@ description: "Four test choices that change the conclusion: paired data, unequal
 permalink: /applied-statistics/common-mistakes/choosing-the-wrong-statistical-test/
 sidebar: false
 learning_resource: true
+translation_pair: mistakes-wrong-test
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -35,6 +36,7 @@ learning_resource: true
     </div>
 
     <h1>Choosing the Wrong Statistical Test</h1>
+    <p><a href="/ar/applied-statistics/common-mistakes/choosing-the-wrong-statistical-test/" lang="ar" dir="rtl">اقرأ بالعربية: اختيار الاختبار الإحصائي الخاطئ</a></p>
 
     <p class="lead">The wrong test can hide a clear effect or announce one that does not exist.</p>
     <p class="lead">Four examples show what goes wrong, and how the design of the study points to the right test.</p>

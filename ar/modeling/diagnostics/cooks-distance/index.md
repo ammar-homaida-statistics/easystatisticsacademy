@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "مسافة كوك"
+seo_title: "مسافة كوك في تشخيص الانحدار"
 description: "شرح عربي لمسافة كوك في الانحدار: الصيغة التي تجمع الرفع والبقية المعيارية، والقواعد التقريبية، وظاهرة الحجب بين مشاهدتين، مع مستكشف تفاعلي."
 permalink: /ar/modeling/diagnostics/cooks-distance/
 lang: ar

@@ -5,6 +5,7 @@ description: "A non-significant result can mean “no important effect” or “
 permalink: /applied-statistics/common-mistakes/misinterpreting-non-significant-results/
 sidebar: false
 learning_resource: true
+translation_pair: mistakes-non-significant
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -35,6 +36,7 @@ learning_resource: true
     </div>
 
     <h1>Misinterpre<wbr>ting Non-Significant Results</h1>
+    <p><a href="/ar/applied-statistics/common-mistakes/misinterpreting-non-significant-results/" lang="ar" dir="rtl">اقرأ بالعربية: سوء تفسير النتائج غير الدالّة</a></p>
 
     <p class="lead">“Not significant” is often reported as “no effect”. These are different statements.</p>
     <p class="lead">The confidence interval shows which of the two the data support.</p>

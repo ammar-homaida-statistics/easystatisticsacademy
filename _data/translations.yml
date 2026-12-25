@@ -1199,3 +1199,33 @@
 - id: software-two-categorical-variables
   en: /software/two-categorical-variables/
   ar: /ar/software/two-categorical-variables/
+- id: common-mistakes-hub
+  en: /applied-statistics/common-mistakes/
+  ar: /ar/applied-statistics/common-mistakes/
+- id: mistakes-wrong-test
+  en: /applied-statistics/common-mistakes/choosing-the-wrong-statistical-test/
+  ar: /ar/applied-statistics/common-mistakes/choosing-the-wrong-statistical-test/
+- id: mistakes-p-values
+  en: /applied-statistics/common-mistakes/misinterpreting-p-values/
+  ar: /ar/applied-statistics/common-mistakes/misinterpreting-p-values/
+- id: mistakes-multiple-comparisons
+  en: /applied-statistics/common-mistakes/multiple-comparisons-problem/
+  ar: /ar/applied-statistics/common-mistakes/multiple-comparisons-problem/
+- id: mistakes-non-significant
+  en: /applied-statistics/common-mistakes/misinterpreting-non-significant-results/
+  ar: /ar/applied-statistics/common-mistakes/misinterpreting-non-significant-results/
+- id: mistakes-overinterpretation
+  en: /applied-statistics/common-mistakes/overinterpretation-of-results/
+  ar: /ar/applied-statistics/common-mistakes/overinterpretation-of-results/
+- id: evaluation-metrics-hub
+  en: /machine-learning/evaluation-metrics/
+  ar: /ar/machine-learning/evaluation-metrics/
+- id: confusion-matrix-and-prevalence
+  en: /machine-learning/evaluation-metrics/confusion-matrix/
+  ar: /ar/machine-learning/evaluation-metrics/confusion-matrix/
+- id: roc-auc-and-thresholds
+  en: /machine-learning/evaluation-metrics/roc-auc-and-thresholds/
+  ar: /ar/machine-learning/evaluation-metrics/roc-auc-and-thresholds/
+- id: mae-and-rmse
+  en: /machine-learning/evaluation-metrics/mae-and-rmse/
+  ar: /ar/machine-learning/evaluation-metrics/mae-and-rmse/

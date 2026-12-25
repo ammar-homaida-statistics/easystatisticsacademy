@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "5. Delta Method"
+seo_title: "The Delta Method in Statistics"
 description: "Approximate the distribution of transformations of estimators using Taylor expansion."
 permalink: /mathematical-statistics/asymptotic-theory/delta-method/
 sidebar: false

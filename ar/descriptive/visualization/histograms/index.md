@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "المدرّجات التكرارية"
+seo_title: "المدرّجات التكرارية: الفترات والشكل والتفسير"
 description: "درس عربي في المدرّجات التكرارية: الفترات وأطوالها، والكثافة عند اختلاف الأطوال، والشكل والالتواء، مع مستكشف تفاعلي لعدد الفترات."
 permalink: /ar/descriptive/visualization/histograms/
 lang: ar

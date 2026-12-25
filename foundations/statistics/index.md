@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Statistics
+seo_title: "What Is a Statistic? Definition and Examples"
 description: Understanding what statistics are, why they vary, and how sample summaries relate to population truths.
 permalink: /foundations/statistics/
 section: foundations

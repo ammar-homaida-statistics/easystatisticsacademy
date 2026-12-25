@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Dummy Variables
+seo_title: "Dummy Variables in Regression"
 description: Learn how categorical variables are incorporated into regression models using dummy variables and how to interpret their coefficients.
 permalink: /modeling/multiple-regression/dummy-variables/
 sidebar: false

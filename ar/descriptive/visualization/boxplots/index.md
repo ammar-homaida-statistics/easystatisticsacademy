@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "المخططات الصندوقية"
+seo_title: "المخططات الصندوقية: قراءة الربيعات والقيم الشاذة"
 description: "درس عربي في المخططات الصندوقية: ملخص الأعداد الخمسة وطرق حساب الربيعات وسياجات توكي للقيم الشاذة، مع مستكشف تفاعلي."
 permalink: /ar/descriptive/visualization/boxplots/
 lang: ar

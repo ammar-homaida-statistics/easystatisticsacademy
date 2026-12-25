@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Common Assumptions
+seo_title: "Common Assumptions of Statistical Tests"
 description: Learn the most common assumptions encountered in applied statistics and understand why they appear across many statistical methods.
 permalink: /applied-statistics/assumptions/common-assumptions/
 sidebar: false

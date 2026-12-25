@@ -27,7 +27,7 @@ translation_pair: applied-interpretation-mistakes
 
     <div class="hero-actions">
       <a class="btn" href="/ar/applied-statistics/effect-sizes/confidence-intervals-in-interpretation/">→ الدرس السابق</a>
-      <a class="btn btn-outline" href="/applied-statistics/common-mistakes/" hreflang="en" lang="en" dir="ltr">Next Block: Common Mistakes &amp; Pitfalls (English)</a>
+      <a class="btn btn-outline" href="/ar/applied-statistics/common-mistakes/">الوحدة التالية: الأخطاء والمزالق الشائعة ←</a>
     </div>
 
   </div>
@@ -109,7 +109,7 @@ translation_pair: applied-interpretation-mistakes
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/applied-statistics/effect-sizes/confidence-intervals-in-interpretation/">→ السابق: فترات الثقة في التفسير</a>
-      <a class="btn" href="/applied-statistics/common-mistakes/" hreflang="en" lang="en" dir="ltr">Next Block: Common Mistakes &amp; Pitfalls (English)</a>
+      <a class="btn" href="/ar/applied-statistics/common-mistakes/">الوحدة التالية: الأخطاء والمزالق الشائعة ←</a>
 </div>
 
 </div>

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: المتوسط الحسابي
+seo_title: "المتوسط الحسابي: الصيغة وأمثلة محسوبة"
 description: "شرح عربي للمتوسط الحسابي: صيغته وحسابه خطوة بخطوة، وتفسيره نقطةَ اتزان للتوزيع، وحساسيته للقيم المتطرفة، والفرق بين متوسط العيّنة ومتوسط المجتمع، مع أمثلة SPSS وPython وR."
 permalink: /ar/descriptive/center/arithmetic-mean/
 lang: ar

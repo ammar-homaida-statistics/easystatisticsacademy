@@ -87,7 +87,7 @@ permalink: /learning-paths/advanced/
         <li>Model evaluation</li>
       </ul>
 
-      <p class="esa-advanced-study"><strong>Study now:</strong> <a href="/modeling/model-fit-comparison/train-vs-test/">training versus test evaluation</a> and <a href="/modeling/model-fit-comparison/overfitting/">overfitting</a> (published). Then study <a href="/machine-learning/split-and-leakage/">data splitting and leakage</a> (3 lessons). Lessons on supervised and unsupervised methods remain planned.</p>
+      <p class="esa-advanced-study"><strong>Study now:</strong> <a href="/modeling/model-fit-comparison/train-vs-test/">training versus test evaluation</a> and <a href="/modeling/model-fit-comparison/overfitting/">overfitting</a> (published). Then study <a href="/machine-learning/split-and-leakage/">data splitting and leakage</a> (3 lessons) and <a href="/machine-learning/evaluation-metrics/">evaluation metrics</a> (3 lessons). Lessons on supervised and unsupervised methods remain planned.</p>
       <p><strong>Checkpoint:</strong> Identify why tuning and evaluating on the same test data can lead to optimistic performance estimates.</p>
 
       <a class="card-foot" href="/machine-learning/">View curriculum overview →</a>

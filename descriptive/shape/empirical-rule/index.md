@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Empirical Rule
+seo_title: "The Empirical Rule (68–95–99.7)"
 description: Learn the Empirical Rule, the 68-95-99.7 rule for bell-shaped distributions, and how it helps interpret standard deviations and probabilities.
 permalink: /descriptive/shape/empirical-rule/
 sidebar: false

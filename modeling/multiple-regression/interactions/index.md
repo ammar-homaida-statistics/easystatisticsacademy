@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Interactions
+seo_title: "Interactions in Multiple Regression"
 description: Learn how interaction effects allow the relationship between a predictor and an outcome to depend on another predictor.
 permalink: /modeling/multiple-regression/interactions/
 sidebar: false

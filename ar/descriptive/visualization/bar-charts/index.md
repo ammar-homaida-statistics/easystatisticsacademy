@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "مخططات الأعمدة"
+seo_title: "مخططات الأعمدة: استخدامها وتصميمها"
 description: "درس عربي في مخططات الأعمدة: متى تُستعمل، وكيف تُرتَّب وتُفسَّر، والفرق بينها وبين المدرّج التكراري، وخطأ المحور المقطوع."
 permalink: /ar/descriptive/visualization/bar-charts/
 lang: ar

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Checking Assumptions
+seo_title: "Checking the Assumptions of Statistical Tests"
 description: Learn how analysts evaluate statistical assumptions using graphical diagnostics, numerical summaries, and practical reasoning before interpreting results.
 permalink: /applied-statistics/assumptions/checking/
 sidebar: false

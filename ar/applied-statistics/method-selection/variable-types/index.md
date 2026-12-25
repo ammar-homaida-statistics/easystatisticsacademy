@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "أنواع المتغيرات"
+seo_title: "أنواع المتغيرات واختيار الطريقة الإحصائية"
 description: "درس عربي عن أنواع المتغيرات الفئوية والعددية والرتبية والثنائية، وكيف يحدد نوع النتيجة الطريقة الإحصائية الملائمة."
 permalink: /ar/applied-statistics/method-selection/variable-types/
 lang: ar

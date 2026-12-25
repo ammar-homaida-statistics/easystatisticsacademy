@@ -146,6 +146,10 @@ lang: ar
 <p><a href="/ar/machine-learning/split-and-leakage/how-to-split-data/">كيف نقسم البيانات؟ — درس عربي</a></p>
 <p><a href="/ar/machine-learning/split-and-leakage/types-of-data-leakage/">أنواع تسرب البيانات — درس عربي</a></p>
 <p><a href="/ar/machine-learning/split-and-leakage/preprocessing-inside-the-split/">المعالجة المسبقة داخل التقسيم — درس عربي مع مختبر تفاعلي وشيفرة</a></p>
+<p><a href="/ar/machine-learning/evaluation-metrics/">تعلم الآلة، الوحدة 3 — مقاييس التقييم — صفحة الوحدة بثلاثة دروس</a></p>
+<p><a href="/ar/machine-learning/evaluation-metrics/confusion-matrix/">مصفوفة الالتباس والانتشار — درس عربي</a></p>
+<p><a href="/ar/machine-learning/evaluation-metrics/roc-auc-and-thresholds/">منحنى ROC والمساحة AUC واختيار العتبة — درس عربي مع مختبر تفاعلي</a></p>
+<p><a href="/ar/machine-learning/evaluation-metrics/mae-and-rmse/">أخطاء التنبؤات العددية (MAE وRMSE) — درس عربي مع شيفرة</a></p>
 <p><a href="/ar/descriptive/data-variables/">الوحدة 1 — البيانات والمتغيرات: صفحة الوحدة بثمانية دروس عربية</a></p>
 <p><a href="/ar/descriptive/data-variables/what-does-it-mean-to-describe-data/">ماذا يعني وصف البيانات؟ — درس عربي يفتتح الإحصاء الوصفي</a></p>
 <p><a href="/ar/descriptive/data-variables/units-observations-and-variables/">الوحدات والمشاهدات والمتغيرات — درس عربي في بنية مجموعة البيانات</a></p>
@@ -310,6 +314,12 @@ lang: ar
 <p><a href="/ar/applied-statistics/effect-sizes/direction-and-strength/">اتجاه الأثر وقوته — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/effect-sizes/confidence-intervals-in-interpretation/">فترات الثقة في التفسير — درس عربي مع مستكشف تفاعلي</a></p>
 <p><a href="/ar/applied-statistics/effect-sizes/common-interpretation-mistakes/">أخطاء التفسير الشائعة — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/common-mistakes/">الأخطاء والمزالق الشائعة — صفحة الوحدة، خمسة دروس عربية</a></p>
+<p><a href="/ar/applied-statistics/common-mistakes/choosing-the-wrong-statistical-test/">اختيار الاختبار الإحصائي الخاطئ — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/common-mistakes/misinterpreting-p-values/">سوء تفسير القيم الاحتمالية — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/common-mistakes/multiple-comparisons-problem/">مشكلة المقارنات المتعددة — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/common-mistakes/misinterpreting-non-significant-results/">سوء تفسير النتائج غير الدالّة — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/common-mistakes/overinterpretation-of-results/">المبالغة في تفسير النتائج — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/case-study/">دراسة حالة: من السؤال إلى التقرير — الإحصاء التطبيقي ببيانات حقيقية وبلغتي R وPython</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>

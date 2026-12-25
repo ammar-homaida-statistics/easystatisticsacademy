@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Mode
+seo_title: "Mode in Statistics: Definition and Examples"
 description: Learn what the mode is, how it is determined, and when it provides useful information about the most common value in a dataset.
 permalink: /descriptive/center/mode/
 sidebar: false

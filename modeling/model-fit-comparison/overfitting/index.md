@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Overfitting
+seo_title: "Overfitting in Statistical Models"
 description: Learn what overfitting is, why it occurs, how it affects predictive performance, and why balancing fit and generalization is essential in statistical modeling.
 permalink: /modeling/model-fit-comparison/overfitting/
 sidebar: false

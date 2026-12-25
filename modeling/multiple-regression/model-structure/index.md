@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Model Structure
+seo_title: "The Structure of a Multiple Regression Model"
 description: Learn the structure of the multiple regression model and how several predictors are combined to explain and predict an outcome.
 permalink: /modeling/multiple-regression/model-structure/
 sidebar: false

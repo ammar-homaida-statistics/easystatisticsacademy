@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "المخططات الدائرية"
+seo_title: "المخططات الدائرية: متى تُستخدم؟"
 description: "درس عربي في المخططات الدائرية: متى تناسب إظهار أجزاء الكلّ، ولماذا يكون مخطط الأعمدة أدق غالبًا في المقارنة بين الفئات."
 permalink: /ar/descriptive/visualization/pie-charts/
 lang: ar

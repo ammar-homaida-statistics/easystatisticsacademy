@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Experiments
+seo_title: "Experiments in Statistics"
 description: Learn how experiments support causal conclusions through control, treatments and random assignment, with a lab on chance imbalance between groups.
 permalink: /foundations/experiments/
 sidebar: false

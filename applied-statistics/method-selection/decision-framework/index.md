@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Decision Framework
+seo_title: "How to Choose a Statistical Test: A Framework"
 description: Learn a practical framework for selecting statistical methods by combining research questions, variable types, study goals, and analytical objectives.
 permalink: /applied-statistics/method-selection/decision-framework/
 sidebar: false

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Underfitting
+seo_title: "Underfitting in Statistical Models"
 description: Learn what underfitting is, why overly simple models can fail to capture important patterns, and how underfitting differs from overfitting.
 permalink: /modeling/model-fit-comparison/underfitting/
 sidebar: false

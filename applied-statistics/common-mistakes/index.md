@@ -4,6 +4,8 @@ title: Block 5 — Common Mistakes & Pitfalls
 description: Learn to identify and avoid common statistical mistakes, including misuse of tests, p-value misinterpretation, multiple comparisons, and overinterpretation of results.
 permalink: /applied-statistics/common-mistakes/
 sidebar: false
+learning_resource: true
+translation_pair: common-mistakes-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -41,6 +43,7 @@ sidebar: false
       </div>
 
       <h1>Block 5 — Common Mistakes & Pitfalls</h1>
+    <p><a href="/ar/applied-statistics/common-mistakes/" lang="ar" dir="rtl">اقرأ بالعربية: الوحدة 5 — الأخطاء والمزالق الشائعة</a></p>
 
       <p class="lead">
         Statistical methods can be applied incorrectly even when calculations are performed correctly.

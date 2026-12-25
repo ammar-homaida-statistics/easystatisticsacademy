@@ -1,6 +1,7 @@
 ---
 layout: default
 title: What Is Variability?
+seo_title: "What Is Variability in Statistics?"
 description: Learn what variability means, why it matters, and how statisticians measure the spread of data around a center.
 permalink: /descriptive/spread/what-is-variability/
 sidebar: false

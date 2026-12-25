@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Weighted Mean
+seo_title: "Weighted Mean: Formula and Examples"
 description: Learn how weighted means account for observations with different levels of importance and why they are widely used in education, economics, finance, and statistics.
 permalink: /descriptive/center/weighted-mean/
 sidebar: false

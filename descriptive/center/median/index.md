@@ -1,6 +1,7 @@
 ---
 layout: default 
 title: Median
+seo_title: "Median: How to Find and Interpret It"
 description: Learn what the median is, how it is calculated, and why it is often preferred when data contain outliers or skewed distributions.
 permalink: /descriptive/center/median/
 sidebar: false

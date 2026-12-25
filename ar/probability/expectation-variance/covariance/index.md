@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "التغاير"
+seo_title: "التغاير بين متغيرين عشوائيين"
 description: "ما التغاير؟ تعريفه وصيغته البديلة، ومعنى إشارته، وعلاقته بالاستقلال وبتباين المجموع، ولماذا يعتمد مقداره على وحدات القياس."
 permalink: /ar/probability/expectation-variance/covariance/
 lang: ar

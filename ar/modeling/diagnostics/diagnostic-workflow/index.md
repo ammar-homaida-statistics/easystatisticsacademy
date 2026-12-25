@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "سير العمل التشخيصي"
+seo_title: "سير العمل في تشخيص نموذج الانحدار"
 description: "درس عربي في سير عمل منهجي من إحدى عشرة خطوة لتقييم نموذج الانحدار: البواقي والافتراضات والاستقلال والرفع والتأثير، وأثر تعديل النموذج في القيم الاحتمالية."
 permalink: /ar/modeling/diagnostics/diagnostic-workflow/
 lang: ar

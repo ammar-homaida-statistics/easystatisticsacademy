@@ -361,7 +361,7 @@ learning_resource: true
     <h2>Interpreting Standard Deviation</h2>
 
     <p>
-      Standard deviation provides a typical distance from the mean.
+      Standard deviation is the root-mean-square distance from the mean. It is usually larger than the average distance.
     </p>
 
     <p>

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: What Is Center?
+seo_title: "What Is a Measure of Center?"
 description: Learn the concept of center in statistics and why summarizing the typical value of a dataset is one of the most important goals of descriptive analysis.
 permalink: /descriptive/center/what-is-center/
 sidebar: false

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Standard Deviation
+seo_title: "Standard Deviation: Formula and Meaning"
 description: Learn what standard deviation is, how it relates to variance, and why it is the most widely used measure of variability in statistics.
 permalink: /descriptive/spread/standard-deviation/
 sidebar: false
@@ -85,11 +86,11 @@ math: true
 
     <p>
       The <strong>standard deviation</strong>
-      measures the typical distance between observations and the mean.
+      summarizes how far observations lie from the mean.
     </p>
 
     <p>
-      It is derived directly from variance and provides a more interpretable measure of spread.
+      It is the square root of the variance, in the units of the data.
     </p>
 
     <div class="concept-box">
@@ -97,7 +98,7 @@ math: true
       <strong>Key idea:</strong>
 
       <p>
-        Standard deviation measures how far observations typically fall from the mean.
+        Standard deviation is a root-mean-square distance from the mean. Large deviations get extra weight, so it is not the average distance.
       </p>
 
     </div>
@@ -257,7 +258,13 @@ s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}},\qquad n\ge 2
     <h2>What Does Standard Deviation Tell Us?</h2>
 
     <p>
-      Standard deviation describes the typical amount by which observations differ from the mean.
+      Standard deviation describes how widely observations are spread around the mean.
+    </p>
+
+    <p>
+      It is not the average distance from the mean.
+      For 2, 4, 4, 4, 5, 5, 7, 9 the mean is 5 and the average distance from it is 1.5, but the population standard deviation is 2.
+      For the same data, the population standard deviation is never smaller than the average distance.
     </p>
 
     <p>
@@ -581,7 +588,7 @@ s=\sqrt{\frac{\sum_{i=1}^{5}(10-10)^2}{5-1}}=0
 
         <li>Standard deviation is the square root of variance</li>
 
-        <li>It measures the typical distance from the mean</li>
+        <li>It is a root-mean-square distance from the mean, not the average distance</li>
 
         <li>Standard deviation uses the same units as the original data</li>
 

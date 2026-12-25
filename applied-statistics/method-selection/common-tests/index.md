@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Common Tests
+seo_title: "Common Statistical Tests and When to Use Them"
 description: Learn the purpose of common statistical tests, when they are used, and how analysts match research questions to appropriate methods.
 permalink: /applied-statistics/method-selection/common-tests/
 sidebar: false

@@ -233,9 +233,10 @@ print(cross_val_score(model, X, y, cv=folds).mean())</code></pre>
   <div class="callout">
     <div class="callout-copy">
       <h2>التالي</h2>
-      <p style="margin:0;">أكملت هذه الوحدة. ووحدات أخرى في تعلم الآلة قيد الإعداد.</p>
+      <p style="margin:0;">أكملت هذه الوحدة. وتبيّن الوحدة التالية كيف نقيس جودة التنبؤات.</p>
       <div class="pill-row" style="margin-top:1rem;">
-        <a class="btn" href="/ar/machine-learning/split-and-leakage/">العودة إلى صفحة الوحدة</a>
+        <a class="btn" href="/ar/machine-learning/evaluation-metrics/">التالي: الوحدة 3 — مقاييس التقييم</a>
+        <a class="btn btn-outline" href="/ar/machine-learning/split-and-leakage/">العودة إلى صفحة الوحدة</a>
       </div>
     </div>
     <div class="callout-side">

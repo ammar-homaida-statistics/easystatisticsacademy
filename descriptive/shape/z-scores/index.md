@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Z-Scores
+seo_title: "Z-Scores: Formula and Interpretation"
 description: Learn what z-scores are, how they standardize observations, and how they help compare values across different distributions.
 permalink: /descriptive/shape/z-scores/
 sidebar: false

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "مخططات البواقي"
+seo_title: "مخططات البواقي في تشخيص الانحدار"
 description: "درس عربي في مخططات البواقي مع مستكشف تفاعلي: التبعثر العشوائي، والانحناء، والقِمع، والذيول الثقيلة، وما لا تكشفه هذه المخططات مثل عدم الاستقلال."
 permalink: /ar/modeling/diagnostics/residual-plots/
 lang: ar
