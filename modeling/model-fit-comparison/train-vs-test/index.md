@@ -390,7 +390,7 @@ translation_pair: train-vs-test
     </p>
 
     <p>
-      This motivates more advanced approaches such as cross-validation.
+      This motivates more advanced approaches such as cross-validation. For grouped or time-ordered data and for data leakage, see <a href="/machine-learning/split-and-leakage/">Train/Test Split and Leakage</a>.
     </p>
 
     <h2>Cross-Validation</h2>

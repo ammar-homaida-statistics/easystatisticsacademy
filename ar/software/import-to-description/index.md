@@ -196,7 +196,7 @@ dtype: int64</code></pre>
   <p class="clab-box-title">قاعدتان للتنظيف</p>
   <ul>
     <li>لا تحذف صفًا مكررًا إلا بعد التحقق من أنه الوحدة نفسها وقد أُدخلت مرتين. القيم الأربع هنا متساوية كلها، ويجب أن تظهر كل قيمة id مرة واحدة.</li>
-    <li>اجعل النص البرمجي يتوقف عند ظهور شيء غير متوقع. تؤدي <code>stopifnot()</code> و<code>assert</code> هذه المهمة: فكتابة جديدة مثل <span dir="ltr" style="white-space:nowrap">on-line</span> ستسبب خطأ ظاهرًا لا مجموعة ثالثة صامتة.</li>
+    <li>اجعل النص البرمجي يتوقف عند ظهور شيء غير متوقع. تؤدي <code dir="ltr">stopifnot()</code> و<code dir="ltr">assert</code> هذه المهمة: فكتابة جديدة مثل <span dir="ltr" style="white-space:nowrap">on-line</span> ستسبب خطأ ظاهرًا لا مجموعة ثالثة صامتة.</li>
   </ul>
 </div>
 <p>لم نملأ القيم المفقودة. تبقى مفقودة، ويُذكر عدد القيم المستخدمة مع كل نتيجة.</p>
@@ -275,12 +275,12 @@ online     10  68.2  9.02    68.0</code></pre>
 <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
 <thead><tr><th scope="col">الموضوع</th><th scope="col">R</th><th scope="col">pandas</th></tr></thead>
 <tbody>
-<tr><th scope="row">المتوسط مع قيم مفقودة</th><td>تعطي <code>mean(x)</code> القيمة <code>NA</code></td><td>تتجاوزها <code>x.mean()</code></td></tr>
-<tr><th scope="row">الانحراف المعياري</th><td>تقسم <code>sd()</code> على <span dir="ltr" style="white-space:nowrap">n − 1</span></td><td>تقسم <code>std()</code> على <span dir="ltr" style="white-space:nowrap">n − 1</span></td></tr>
-<tr><th scope="row">NumPy</th><td>—</td><td>تقسم <code>np.std()</code> على <span dir="ltr" style="white-space:nowrap">n</span> افتراضيًا</td></tr>
-<tr><th scope="row">خلية نصية فارغة</th><td><code>""</code> في العمود النصي</td><td>مفقودة</td></tr>
+<tr><th scope="row">المتوسط مع قيم مفقودة</th><td>تعطي <code dir="ltr">mean(x)</code> القيمة <code dir="ltr">NA</code></td><td>تتجاوزها <code dir="ltr">x.mean()</code></td></tr>
+<tr><th scope="row">الانحراف المعياري</th><td>تقسم <code dir="ltr">sd()</code> على <span dir="ltr" style="white-space:nowrap">n − 1</span></td><td>تقسم <code dir="ltr">std()</code> على <span dir="ltr" style="white-space:nowrap">n − 1</span></td></tr>
+<tr><th scope="row">NumPy</th><td>—</td><td>تقسم <code dir="ltr">np.std()</code> على <span dir="ltr" style="white-space:nowrap">n</span> افتراضيًا</td></tr>
+<tr><th scope="row">خلية نصية فارغة</th><td><code dir="ltr">""</code> في العمود النصي</td><td>مفقودة</td></tr>
 <tr><th scope="row">المئين الافتراضي</th><td>النوع 7، خطي</td><td>خطي، القيم نفسها</td></tr>
-<tr><th scope="row">نوع النص</th><td><code>chr</code></td><td><code>str</code>، و<code>object</code> قبل <span dir="ltr" style="white-space:nowrap">pandas 3</span></td></tr>
+<tr><th scope="row">نوع النص</th><td><code dir="ltr">chr</code></td><td><code dir="ltr">str</code>، و<code dir="ltr">object</code> قبل <span dir="ltr" style="white-space:nowrap">pandas 3</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -295,14 +295,14 @@ online     10  68.2  9.02    68.0</code></pre>
   <p>73.25 من 20 درجة، لا 72.37 من 19. فالطالب صاحب أعلى درجة يُحسب مرتين.</p>
 </details>
 <details class="clab-answer">
-  <summary>3. لماذا يستخدم النص البرمجي <code>trimws()</code> أو <code>str.strip()</code>؟</summary>
+  <summary>3. لماذا يستخدم النص البرمجي <code dir="ltr">trimws()</code> أو <code dir="ltr">str.strip()</code>؟</summary>
   <p>يحتوي أحد الصفوف على Online وبعدها مسافة. تبدو الكلمة نفسها على الشاشة، لكنها فئة مختلفة بالنسبة إلى الحاسوب.</p>
 </details>
 
 <h2 id="references">المراجع</h2>
 <ul>
-  <li>وثائق R: ‏<code>?read.csv</code> و<code>?quantile</code> و<code>?duplicated</code>.</li>
-  <li>وثائق pandas: ‏<code>pandas.read_csv</code> و<code>DataFrame.drop_duplicates</code> و<code>Series.std</code>.</li>
+  <li>وثائق R: ‏<code dir="ltr">?read.csv</code> و<code dir="ltr">?quantile</code> و<code dir="ltr">?duplicated</code>.</li>
+  <li>وثائق pandas: ‏<code dir="ltr">pandas.read_csv</code> و<code dir="ltr">DataFrame.drop_duplicates</code> و<code dir="ltr">Series.std</code>.</li>
 </ul>
 
   <div class="lesson-nav">

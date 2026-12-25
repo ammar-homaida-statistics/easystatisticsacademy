@@ -4,6 +4,8 @@ title: "5. Robustness (Preview)"
 description: "Understand how estimation behaves under model misspecification and why robustness matters."
 permalink: /mathematical-statistics/alternative-estimation-methods/robustness-preview/
 sidebar: false
+learning_resource: true
+translation_pair: robustness-preview
 ---
 
 <!-- Continue-reading tracking -->
@@ -47,6 +49,7 @@ sidebar: false
       </div>
 
       <h1>5. Robustness (Preview)</h1>
+      <p><a href="/ar/mathematical-statistics/alternative-estimation-methods/robustness-preview/" lang="ar" dir="rtl">اقرأ بالعربية: الحصانة (تمهيد)</a></p>
 
       <p class="lead">
         Real data rarely satisfy the model assumptions exactly.

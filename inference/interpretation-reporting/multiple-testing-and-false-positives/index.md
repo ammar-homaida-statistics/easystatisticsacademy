@@ -430,7 +430,7 @@ translation_pair: multiple-testing-and-false-positives
     </p>
 
     <p>
-      FDR methods aim to limit the proportion of false positives among declared discoveries.
+      FDR methods aim to limit the expected proportion of false positives among declared discoveries: its average over repeated experiments, not the proportion in any single one.
     </p>
 
     <h2>Why FDR Became Important</h2>
@@ -526,7 +526,7 @@ translation_pair: multiple-testing-and-false-positives
     </p>
 
     <p>
-      Genuine effects should be observable across multiple independent studies.
+      A genuine effect is expected to reappear in the estimates of independent studies, but not to be statistically significant in every one of them. If each of two studies has power 0.80, both are significant with probability 0.80 × 0.80 = 0.64. Compare estimates and intervals, not only significance.
     </p>
 
     <h2>Reporting Multiple Tests Transparently</h2>

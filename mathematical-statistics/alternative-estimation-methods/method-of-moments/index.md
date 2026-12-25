@@ -4,6 +4,8 @@ title: "1. Method of Moments"
 description: "Construct estimators by matching theoretical moments to sample moments."
 permalink: /mathematical-statistics/alternative-estimation-methods/method-of-moments/
 sidebar: false
+learning_resource: true
+translation_pair: method-of-moments
 ---
 
 <!-- Continue-reading tracking -->
@@ -47,6 +49,7 @@ sidebar: false
       </div>
 
       <h1>1. Method of Moments</h1>
+      <p><a href="/ar/mathematical-statistics/alternative-estimation-methods/method-of-moments/" lang="ar" dir="rtl">اقرأ بالعربية: طريقة العزوم</a></p>
 
       <p class="lead">
         The method of moments constructs estimators by matching

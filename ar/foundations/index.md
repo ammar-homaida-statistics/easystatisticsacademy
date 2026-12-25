@@ -29,7 +29,7 @@ translation_pair: foundations-section
         35 درسًا • المفاهيم أولًا • دون متطلبات سابقة
       </p>
 
-      <p class="muted-mini"><a href="/ar/glossary/">مسرد المصطلحات الإحصائية: 82 مصطلحًا بالعربية والإنجليزية</a></p>
+      <p class="muted-mini"><a href="/ar/glossary/">مسرد المصطلحات الإحصائية: 92 مصطلحًا بالعربية والإنجليزية</a></p>
 
       <div class="hero-actions">
         <a class="btn" href="#lessons">ابدأ الأسس</a>

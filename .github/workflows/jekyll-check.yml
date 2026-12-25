@@ -176,6 +176,8 @@ jobs:
         run: python -m unittest discover -s .github/scripts -p 'test_batch138_math.py' -v
       - name: Verify Batch 139 robustness corrections, Arabic Asymptotic Theory, software guide 2, interval summary and layout data
         run: python -m unittest discover -s .github/scripts -p 'test_batch139_math.py' -v
+      - name: Verify Batch 140 leakage lab and lessons, corrected statements, Arabic Alternative Estimation, glossary and right-to-left symbols
+        run: python -m unittest discover -s .github/scripts -p 'test_batch140_math.py' -v
       - name: Verify homepage Courses and Code Lab showcase links, counts and markup
         run: python -m unittest discover -s .github/scripts -p 'test_home_showcase.py' -v
       - name: Inventory mathematical placeholders and reject new damage
@@ -217,8 +219,16 @@ jobs:
         run: python -m unittest discover -s .github/scripts -p 'test_seo.py' -v
       - name: Report SEO metadata and indexability issues
         run: python .github/scripts/audit_seo.py --site _site --baseline .github/seo-baseline.json --max-reported 45
+      # Batch 140: the browser jobs render formulas with this copy instead of the CDN (see .github/scripts/ci/sitecustomize.py).
+      - name: Fetch the pinned MathJax release and verify its checksum
+        run: |
+          npm pack --silent mathjax@3.2.2
+          echo "06df9249553c7811b6ef30a155ec0e89c62ced7b1db78d2a9b8f94a47c97ee4d3f3bd36588f73ec7bee4d7f144b0fb2328f64626fb5164cd6f3be81e5b43a11b  mathjax-3.2.2.tgz" | sha512sum --check --strict
+          mkdir pinned-mathjax
+          tar -xzf mathjax-3.2.2.tgz -C pinned-mathjax --strip-components=1
+          test -s pinned-mathjax/es5/tex-mml-chtml.js
       - name: Pack the built site
-        run: tar -czf site.tar.gz _site
+        run: tar -czf site.tar.gz _site pinned-mathjax
       - name: Share the built site with the browser jobs
         uses: actions/upload-artifact@v7
         with:
@@ -232,6 +242,9 @@ jobs:
     needs: site
     runs-on: ubuntu-24.04
     timeout-minutes: 50
+    env:
+      ESA_MATHJAX_DIR: ${{ github.workspace }}/pinned-mathjax
+      PYTHONPATH: ${{ github.workspace }}/.github/scripts/ci
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -307,6 +320,9 @@ jobs:
     needs: site
     runs-on: ubuntu-24.04
     timeout-minutes: 50
+    env:
+      ESA_MATHJAX_DIR: ${{ github.workspace }}/pinned-mathjax
+      PYTHONPATH: ${{ github.workspace }}/.github/scripts/ci
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -358,6 +374,9 @@ jobs:
     needs: site
     runs-on: ubuntu-24.04
     timeout-minutes: 50
+    env:
+      ESA_MATHJAX_DIR: ${{ github.workspace }}/pinned-mathjax
+      PYTHONPATH: ${{ github.workspace }}/.github/scripts/ci
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -405,6 +424,8 @@ jobs:
         run: python .github/scripts/test_batch138_browser.py --site _site
       - name: Check Batch 139 labs, guide 2, printable summary, page heads and the Arabic Asymptotic Theory unit at 320/375 px
         run: python .github/scripts/test_batch139_browser.py --site _site
+      - name: Check Batch 140 leakage lab and lessons, pinned MathJax, corrected lessons and the Arabic Alternative Estimation unit at 320/375 px
+        run: python .github/scripts/test_batch140_browser.py --site _site
       - name: Check homepage Courses and Code Lab tabs, keyboard, no-JS fallback and widths
         run: python .github/scripts/test_home_showcase_browser.py --site _site
 
@@ -413,6 +434,9 @@ jobs:
     needs: site
     runs-on: ubuntu-24.04
     timeout-minutes: 50
+    env:
+      ESA_MATHJAX_DIR: ${{ github.workspace }}/pinned-mathjax
+      PYTHONPATH: ${{ github.workspace }}/.github/scripts/ci
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6

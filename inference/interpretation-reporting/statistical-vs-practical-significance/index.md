@@ -325,7 +325,7 @@ translation_pair: statistical-vs-practical-significance
     </p>
 
     <p>
-      Unlike p-values, effect sizes directly address practical importance.
+      Unlike a p-value, an effect size says how large the effect is. Whether that size matters in practice still depends on the context: costs, risks and the smallest difference worth acting on.
     </p>
 
     <p>

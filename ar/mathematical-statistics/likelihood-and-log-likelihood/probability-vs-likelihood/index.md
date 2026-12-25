@@ -121,7 +121,7 @@ math: true
     في المثال، المساحة تحت <span dir="ltr" style="white-space:nowrap">L(p)</span> عندما تتغير <span dir="ltr" style="white-space:nowrap">p</span> من 0 إلى 1 هي <span dir="ltr" style="white-space:nowrap">1/11 = 0.091</span>، لا 1. فالإمكان <strong>ليس</strong> توزيعًا احتماليًا للمعلمة.
   </p>
   <div class="card">
-    <strong>خطأ شائع.</strong> «إمكان <span dir="ltr" style="white-space:nowrap">p = 0.7</span> هو 0.267، إذن احتمال أن يكون <span dir="ltr" style="white-space:nowrap">p = 0.7</span> هو 26.7%.» العدد 0.267 هو احتمال البيانات إذا كان <span dir="ltr" style="white-space:nowrap">p = 0.7</span>. أما احتمال المعلمة فيحتاج إلى توزيع قبلي، كما في <a href="/mathematical-statistics/alternative-estimation-methods/bayesian-point-estimation-preview/" hreflang="en" lang="en" dir="ltr">Bayesian estimation (English)</a>.
+    <strong>خطأ شائع.</strong> «إمكان <span dir="ltr" style="white-space:nowrap">p = 0.7</span> هو 0.267، إذن احتمال أن يكون <span dir="ltr" style="white-space:nowrap">p = 0.7</span> هو 26.7%.» العدد 0.267 هو احتمال البيانات إذا كان <span dir="ltr" style="white-space:nowrap">p = 0.7</span>. أما احتمال المعلمة فيحتاج إلى توزيع قبلي، كما في <a href="/ar/mathematical-statistics/alternative-estimation-methods/bayesian-point-estimation-preview/">درس التقدير البايزي</a>.
   </div>
 </section>
 

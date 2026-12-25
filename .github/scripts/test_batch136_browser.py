@@ -79,22 +79,22 @@ class Browser136(unittest.TestCase):
         for width in (320,375):self.page.set_viewport_size({"width":width,"height":820});self.fit("main",width)
 
     def test_glossary_filter(self):
-        for prefix,cases,none,full in (("",(("cramer",["cramer-rao"]),("standard error",["standard-error"]),("المقدر",None)),"No term matches","82 terms shown"),
-                                       ("/ar",(("الوسيط",None),("احصاءة",None),("boxplot",["boxplot"])),"لا يوجد مصطلح مطابق","82")):
+        for prefix,cases,none,full in (("",(("cramer",["cramer-rao"]),("standard error",["standard-error"]),("المقدر",None)),"No term matches","92 terms shown"),
+                                       ("/ar",(("الوسيط",None),("احصاءة",None),("boxplot",["boxplot"])),"لا يوجد مصطلح مطابق","92")):
             for width in (320,375):
                 self.page.set_viewport_size({"width":width,"height":820});self.visit(prefix+GL);q=self.page.locator("#esa-gloss-q");status=self.page.locator("#esa-gloss-status");shown=self.page.locator("#esa-gloss dl > div:visible")
-                expect(shown).to_have_count(82);expect(status).to_contain_text(full);self.fit("#esa-gloss",width)
+                expect(shown).to_have_count(92);expect(status).to_contain_text(full);self.fit("#esa-gloss",width)
                 for text,ids in cases:
                     q.fill(text);n=shown.count();self.assertTrue(0<n<15,(text,n));expect(status).to_contain_text(str(n))
                     if ids:self.assertEqual(shown.evaluate_all("e=>e.map(x=>x.id)"),ids)
                     self.assertEqual(self.page.locator("#esa-gloss [data-topic]:visible").count(),len(set(shown.evaluate_all("e=>e.map(x=>x.closest('[data-topic]').id)"))))
                 q.fill("zzz");expect(shown).to_have_count(0);expect(status).to_contain_text(none);self.fit("#esa-gloss",width)
-                reset=self.page.locator("#esa-gloss-reset");reset.focus();self.page.keyboard.press("Enter");expect(shown).to_have_count(82);expect(q).to_be_focused();expect(q).to_have_value("")
-                self.page.locator("#esa-gloss-topic").select_option("theory");expect(shown).to_have_count(8)
-                self.page.evaluate("()=>{location.hash='median'}");expect(self.page.locator("#median")).to_be_visible();expect(shown).to_have_count(82)
+                reset=self.page.locator("#esa-gloss-reset");reset.focus();self.page.keyboard.press("Enter");expect(shown).to_have_count(92);expect(q).to_be_focused();expect(q).to_have_value("")
+                self.page.locator("#esa-gloss-topic").select_option("theory");expect(shown).to_have_count(14)
+                self.page.evaluate("()=>{location.hash='median'}");expect(self.page.locator("#median")).to_be_visible();expect(shown).to_have_count(92)
     def test_glossary_without_javascript(self):
         ctx=self.browser.new_context(java_script_enabled=False,viewport={"width":375,"height":820});page=ctx.new_page();page.goto(self.origin+GL)
-        self.assertEqual(page.locator("#esa-gloss dl > div:visible").count(),82);expect(page.locator("#esa-gloss-controls")).to_be_hidden();ctx.close()
+        self.assertEqual(page.locator("#esa-gloss dl > div:visible").count(),92);expect(page.locator("#esa-gloss-controls")).to_be_hidden();ctx.close()
     def test_guide_tabs(self):
         for prefix in ("","/ar"):
             self.visit(prefix+GD);self.assertEqual(self.page.locator(".clab-tabs.is-enhanced").count(),6)

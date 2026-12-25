@@ -4,6 +4,8 @@ title: "2. Estimating Equations (Preview)"
 description: "Generalize estimation using equations; connect method of moments to modern estimation frameworks."
 permalink: /mathematical-statistics/alternative-estimation-methods/estimating-equations-preview/
 sidebar: false
+learning_resource: true
+translation_pair: estimating-equations-preview
 ---
 
 <!-- Continue-reading tracking -->
@@ -47,6 +49,7 @@ sidebar: false
       </div>
 
       <h1>2. Estimating Equations (Preview)</h1>
+      <p><a href="/ar/mathematical-statistics/alternative-estimation-methods/estimating-equations-preview/" lang="ar" dir="rtl">اقرأ بالعربية: معادلات التقدير (تمهيد)</a></p>
 
       <p class="lead">
         Many estimators are defined as solutions to equations.

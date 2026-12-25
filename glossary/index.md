@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Statistics Glossary: English and Arabic Terms"
-description: "A searchable glossary of 82 statistical terms in English and Arabic, each with a short definition and a link to the full lesson."
+description: "A searchable glossary of 92 statistical terms in English and Arabic, each with a short definition and a link to the full lesson."
 permalink: /glossary/
 sidebar: false
 learning_resource: true
@@ -26,10 +26,10 @@ translation_pair: glossary
 <section class="hero hero-section">
   <div class="hero-card">
     <div class="hero-copy">
-      <div class="badge-row"><span class="badge">Glossary</span><span class="badge">English and Arabic</span><span class="badge">82 terms</span></div>
+      <div class="badge-row"><span class="badge">Glossary</span><span class="badge">English and Arabic</span><span class="badge">92 terms</span></div>
       <h1>Statistics Glossary</h1>
       <p><a href="/ar/glossary/" lang="ar" dir="rtl">اقرأ بالعربية: مسرد المصطلحات الإحصائية</a></p>
-      <p class="lead">Short definitions of 82 statistical terms, each with its Arabic name and a link to the lesson that explains it.</p>
+      <p class="lead">Short definitions of 92 statistical terms, each with its Arabic name and a link to the lesson that explains it.</p>
       <p class="muted-mini">Definitions are kept short. The lesson gives the conditions, formulas and examples.</p>
       <noscript><p class="muted-mini">The search needs JavaScript. Without it the full list is shown.</p></noscript>
     </div>
@@ -43,7 +43,7 @@ translation_pair: glossary
     <div><label for="esa-gloss-topic">Topic</label><select id="esa-gloss-topic"><option value="">All topics</option><option value="foundations">Data and study design</option><option value="descriptive">Describing data</option><option value="probability">Probability</option><option value="inference">Statistical inference</option><option value="modeling">Regression and models</option><option value="theory">Estimation theory</option></select></div>
     <div><button class="btn btn-outline" type="button" id="esa-gloss-reset">Show all terms</button></div>
   </div>
-  <p id="esa-gloss-status" role="status" aria-live="polite">82 terms shown</p>
+  <p id="esa-gloss-status" role="status" aria-live="polite">92 terms shown</p>
 </section>
 
 
@@ -116,6 +116,7 @@ translation_pair: glossary
     <div id="standard-error"><dt>Standard error — <span lang="ar" dir="rtl">الخطأ المعياري</span></dt><dd>The standard deviation of a statistic’s sampling distribution, or an estimate of it. <a href="/inference/foundations/standard-error-unit-of-uncertainty/" aria-label="Lesson: Standard error">Lesson</a></dd></div>
     <div id="confidence-interval"><dt>Confidence interval — <span lang="ar" dir="rtl">فترة الثقة</span></dt><dd>An interval from a method that covers the parameter in a stated share of repeated samples. <a href="/inference/confidence-intervals/what-is-a-confidence-interval/" aria-label="Lesson: Confidence interval">Lesson</a></dd></div>
     <div id="margin-of-error"><dt>Margin of error — <span lang="ar" dir="rtl">هامش الخطأ</span></dt><dd>Half the width of a symmetric confidence interval. <a href="/inference/confidence-intervals/interval-blueprint-estimate-plus-minus/" aria-label="Lesson: Margin of error">Lesson</a></dd></div>
+    <div id="confidence-level"><dt>Confidence level — <span lang="ar" dir="rtl">مستوى الثقة</span></dt><dd>The share of repeated samples in which the interval method covers the parameter, if its assumptions hold. <a href="/inference/confidence-intervals/critical-values-z-and-t/" aria-label="Lesson: Confidence level">Lesson</a></dd></div>
     <div id="null-hypothesis"><dt>Null hypothesis — <span lang="ar" dir="rtl">الفرضية الصفرية</span></dt><dd>The statement about the parameter that a test evaluates. <a href="/inference/hypothesis-testing/null-and-alternative/" aria-label="Lesson: Null hypothesis">Lesson</a></dd></div>
     <div id="p-value"><dt>P-value — <span lang="ar" dir="rtl">القيمة الاحتمالية</span></dt><dd>The probability, calculated under the null hypothesis and the model, of a result at least as extreme as the observed one. <a href="/inference/hypothesis-testing/p-value-meaning/" aria-label="Lesson: P-value">Lesson</a></dd></div>
     <div id="significance-level"><dt>Significance level — <span lang="ar" dir="rtl">مستوى الدلالة</span></dt><dd>The largest probability of a type I error that is accepted, chosen before the data are seen. <a href="/inference/hypothesis-testing/significance-level-alpha/" aria-label="Lesson: Significance level">Lesson</a></dd></div>
@@ -126,6 +127,7 @@ translation_pair: glossary
     <div id="degrees-of-freedom"><dt>Degrees of freedom — <span lang="ar" dir="rtl">درجات الحرية</span></dt><dd>The number of independent pieces of information left for estimating variability. <a href="/probability/sampling-distributions/t-distribution-and-t-test/" aria-label="Lesson: Degrees of freedom">Lesson</a></dd></div>
     <div id="anova"><dt>Analysis of variance — <span lang="ar" dir="rtl">تحليل التباين</span></dt><dd>A comparison of several means through variation between and within groups. <a href="/inference/classical-tests/one-way-anova-f-test/" aria-label="Lesson: Analysis of variance">Lesson</a></dd></div>
     <div id="multiple-testing"><dt>Multiple testing — <span lang="ar" dir="rtl">الاختبارات المتعددة</span></dt><dd>Carrying out many tests, which raises the chance of at least one false positive. <a href="/inference/interpretation-reporting/multiple-testing-and-false-positives/" aria-label="Lesson: Multiple testing">Lesson</a></dd></div>
+    <div id="false-discovery-rate"><dt>False discovery rate — <span lang="ar" dir="rtl">معدل الاكتشافات الكاذبة</span></dt><dd>The expected proportion of false rejections among all rejections, counted as 0 when nothing is rejected. <a href="/inference/interpretation-reporting/multiple-testing-and-false-positives/" aria-label="Lesson: False discovery rate">Lesson</a></dd></div>
     <div id="bootstrap"><dt>Bootstrap — <span lang="ar" dir="rtl">بوتستراب</span></dt><dd>Estimating uncertainty by resampling the observed data with replacement. <a href="/inference/assumptions-robustness/bootstrap-as-robust-tool/" aria-label="Lesson: Bootstrap">Lesson</a></dd></div>
     <div id="robustness"><dt>Robustness — <span lang="ar" dir="rtl">الحصانة</span></dt><dd>How little a method’s results change when its assumptions fail moderately. <a href="/inference/assumptions-robustness/assumptions-vs-robustness-mindset/" aria-label="Lesson: Robustness">Lesson</a></dd></div>
   </dl>
@@ -140,7 +142,9 @@ translation_pair: glossary
     <div id="residual"><dt>Residual — <span lang="ar" dir="rtl">البقية</span></dt><dd>The observed value minus the fitted value. <a href="/modeling/simple-linear-regression/residuals/" aria-label="Lesson: Residual">Lesson</a></dd></div>
     <div id="least-squares"><dt>Least squares — <span lang="ar" dir="rtl">المربعات الصغرى</span></dt><dd>Choosing the coefficients that minimize the sum of squared residuals. <a href="/modeling/simple-linear-regression/least-squares/" aria-label="Lesson: Least squares">Lesson</a></dd></div>
     <div id="r-squared"><dt>R-squared — <span lang="ar" dir="rtl">معامل التحديد</span></dt><dd>The share of the outcome’s variation in the sample that the fitted model accounts for. <a href="/modeling/simple-linear-regression/r-squared/" aria-label="Lesson: R-squared">Lesson</a></dd></div>
+    <div id="prediction-interval"><dt>Prediction interval — <span lang="ar" dir="rtl">فترة التنبؤ</span></dt><dd>An interval for one new observation. It is wider than the confidence interval for the mean at the same point. <a href="/modeling/simple-linear-regression/prediction/" aria-label="Lesson: Prediction interval">Lesson</a></dd></div>
     <div id="homoscedasticity"><dt>Homoscedasticity — <span lang="ar" dir="rtl">تجانس التباين</span></dt><dd>The errors have the same variance at all predictor values. <a href="/modeling/assumptions/homoscedasticity/" aria-label="Lesson: Homoscedasticity">Lesson</a></dd></div>
+    <div id="heteroscedasticity"><dt>Heteroscedasticity — <span lang="ar" dir="rtl">عدم تجانس التباين</span></dt><dd>The error variance changes with the predictors or the mean, so the usual tests and intervals can be wrong. <a href="/modeling/diagnostics/heteroscedasticity/" aria-label="Lesson: Heteroscedasticity">Lesson</a></dd></div>
     <div id="leverage"><dt>Leverage — <span lang="ar" dir="rtl">الرفع</span></dt><dd>How far an observation’s predictor values lie from the center of the others, and so how strongly it can pull its own fit. <a href="/modeling/diagnostics/leverage/" aria-label="Lesson: Leverage">Lesson</a></dd></div>
     <div id="cooks-distance"><dt>Cook’s distance — <span lang="ar" dir="rtl">مسافة كوك</span></dt><dd>A measure of how much all fitted values change when one observation is removed. <a href="/modeling/diagnostics/cooks-distance/" aria-label="Lesson: Cook’s distance">Lesson</a></dd></div>
     <div id="multicollinearity"><dt>Multicollinearity — <span lang="ar" dir="rtl">التعددية الخطية</span></dt><dd>Strong linear relationships among predictors, which make separate coefficients imprecise. <a href="/modeling/multiple-regression/multicollinearity/" aria-label="Lesson: Multicollinearity">Lesson</a></dd></div>
@@ -161,7 +165,13 @@ translation_pair: glossary
     <div id="identifiability"><dt>Identifiability — <span lang="ar" dir="rtl">قابلية التحديد</span></dt><dd>Different parameter values give different distributions of the data. <a href="/mathematical-statistics/statistical-models/parameter-space-and-identifiability/" aria-label="Lesson: Identifiability">Lesson</a></dd></div>
     <div id="estimator-bias"><dt>Bias of an estimator — <span lang="ar" dir="rtl">تحيز المقدِّر</span></dt><dd>The expected value of the estimator minus the parameter. <a href="/inference/foundations/bias-and-variance-intuition/" aria-label="Lesson: Bias of an estimator">Lesson</a></dd></div>
     <div id="mean-squared-error"><dt>Mean squared error — <span lang="ar" dir="rtl">متوسط مربع الخطأ</span></dt><dd>The variance of an estimator plus the square of its bias. <a href="/inference/foundations/what-makes-good-estimator/" aria-label="Lesson: Mean squared error">Lesson</a></dd></div>
+    <div id="consistency"><dt>Consistency — <span lang="ar" dir="rtl">الاتساق</span></dt><dd>The estimator converges in probability to the parameter as the sample size grows. <a href="/mathematical-statistics/estimator-properties/consistency-basic-idea/" aria-label="Lesson: Consistency">Lesson</a></dd></div>
+    <div id="sufficiency"><dt>Sufficiency — <span lang="ar" dir="rtl">الكفاية</span></dt><dd>A statistic is sufficient if the distribution of the data given its value does not depend on the parameter. <a href="/mathematical-statistics/estimator-properties/sufficiency-preview/" aria-label="Lesson: Sufficiency">Lesson</a></dd></div>
     <div id="cramer-rao"><dt>Cramér–Rao lower bound — <span lang="ar" dir="rtl">حد كرامر–راو الأدنى</span></dt><dd>Under regularity conditions, no unbiased estimator has a variance below this bound. <a href="/mathematical-statistics/fisher-information-and-efficiency/cramer-rao-lower-bound/" aria-label="Lesson: Cramér–Rao lower bound">Lesson</a></dd></div>
+    <div id="asymptotic"><dt>Asymptotic — <span lang="ar" dir="rtl">تقاربي</span></dt><dd>Describes the limit as the sample size grows without bound. For a finite sample it is an approximation. <a href="/mathematical-statistics/asymptotic-theory/modes-of-convergence-review/" aria-label="Lesson: Asymptotic">Lesson</a></dd></div>
+    <div id="delta-method"><dt>Delta method — <span lang="ar" dir="rtl">طريقة دلتا</span></dt><dd>Approximates the variance of a smooth function of an estimator by the squared derivative times the estimator’s variance. <a href="/mathematical-statistics/asymptotic-theory/delta-method/" aria-label="Lesson: Delta method">Lesson</a></dd></div>
+    <div id="method-of-moments"><dt>Method of moments — <span lang="ar" dir="rtl">طريقة العزوم</span></dt><dd>Estimates parameters by setting the theoretical moments equal to the sample moments. <a href="/mathematical-statistics/alternative-estimation-methods/method-of-moments/" aria-label="Lesson: Method of moments">Lesson</a></dd></div>
+    <div id="shrinkage"><dt>Shrinkage — <span lang="ar" dir="rtl">الانكماش</span></dt><dd>Moving an estimate toward a target. The added bias can be repaid by a smaller variance. <a href="/mathematical-statistics/alternative-estimation-methods/shrinkage-intuition-preview/" aria-label="Lesson: Shrinkage">Lesson</a></dd></div>
   </dl>
 </section>
 </div>
