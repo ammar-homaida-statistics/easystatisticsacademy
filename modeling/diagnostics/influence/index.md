@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Influence
+seo_title: "Influential Observations in Regression"
 description: Learn what influence means in regression diagnostics, how influential observations affect models, and why influence differs from both outliers and leverage.
 permalink: /modeling/diagnostics/influence/
 sidebar: false

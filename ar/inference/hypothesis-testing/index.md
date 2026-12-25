@@ -16,7 +16,7 @@ translation_pair: hypothesis-testing-hub
 <p class="lead">يوفر اختبار الفرضيات إطارًا رسميًا لتقييم الأدلة واتخاذ القرارات في ظل عدم اليقين.</p>
 <p class="lead">تطوّر هذه الوحدة منطق الاختبار من المبادئ الأولى، مع التركيز على النماذج الصفرية والقيم الاحتمالية ومعدلات الخطأ وتفسير الأدلة الإحصائية.</p>
 <p class="muted-mini">10 دروس • التفكير الاستدلالي الجوهري • تبني على فترات الثقة • تمهّد للاختبارات الكلاسيكية</p>
-<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/inference/">قسم الاستدلال الإحصائي</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
+<div class="hero-actions"><a class="btn" href="#lessons">افتح الدروس</a><a class="btn btn-outline" href="/ar/inference/hypothesis-testing/summary/">ملخص للطباعة</a><a class="btn btn-outline" href="/ar/inference/">قسم الاستدلال الإحصائي</a><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a></div>
 <div class="hero-highlight"><div class="hero-highlight-icon" aria-hidden="true">⚖️</div><div><strong>لماذا تهمّ هذه الوحدة؟</strong><p>اختبار الفرضيات من أكثر أدوات الإحصاء استخدامًا. وفهم منطقه ضروري لتفسير الأدلة العلمية وتقييم الادعاءات وتجنب المفاهيم الإحصائية الخاطئة الشائعة.</p></div></div>
 </div>
 <div class="hero-panel"><div class="panel-card">

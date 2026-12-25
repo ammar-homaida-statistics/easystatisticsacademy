@@ -15,7 +15,7 @@ math: true
 {% include lab-noscript.html %}
 <p><a href="/probability/distributions/normal-distribution/" lang="en" dir="ltr">English — Normal Distribution</a></p>
 <p class="lead">يُعد التوزيع الطبيعي أحد أكثر النماذج الاحتمالية استخدامًا في الإحصاء. يساعدنا هذا الدرس على فهم منحنى الجرس، والكثافة، والتحويل المعياري، وكيفية حساب احتمالات الفترات والذيلين بدقة.</p>
-<div class="hero-actions"><a class="btn btn-outline" href="/ar/probability/distributions/uniform-distribution/">← التوزيع المنتظم بالعربية</a>
+<div class="hero-actions"><a class="btn btn-outline" href="/ar/probability/distributions/beta-distribution/">→ توزيع بيتا بالعربية</a>
 <a class="btn btn-outline" href="/probability/distributions/normal-distribution/" lang="en" dir="ltr">English lesson</a></div>
 </div></section>
 <section class="section"><div class="content-narrow">
@@ -88,7 +88,7 @@ P(85\le X\le115)=\Phi(1)-\Phi(-1)\approx0.682689.
 <tbody><tr><td dir="ltr">μ ± 1σ</td><td>68.27%</td></tr><tr><td dir="ltr">μ ± 2σ</td><td>95.45%</td></tr><tr><td dir="ltr">μ ± 3σ</td><td>99.73%</td></tr></tbody></table></div>
 <p>هذه النسب تخص النموذج الطبيعي؛ لا تُستخدم قاعدة ثابتة لجميع أشكال البيانات أو لضمان نتائج عينات صغيرة.</p>
 <h2>الارتباط بنظرية الحد المركزي</h2>
-<p>تحت شروط مناسبة تتقارب توزيعات متوسطات العينات نحو التوزيع الطبيعي عندما يزداد حجم العينة. لا يعني ذلك أن البيانات الأصلية تصبح طبيعية، كما أن الاعتماد الشديد أو الذيول الثقيلة جدًا قد يتطلب عناية أو شروطًا إضافية.</p>
+<p>إذا كانت المشاهدات مستقلة ومن التوزيع نفسه، وكان تباينه منتهيًا وموجبًا، يقترب توزيع متوسط العينة، بعد توحيده معياريًا، من التوزيع الطبيعي المعياري عندما يزداد حجم العينة. لا يعني ذلك أن البيانات الأصلية تصبح طبيعية، كما أن الاعتماد الشديد أو الذيول الثقيلة جدًا قد يتطلب عناية أو شروطًا إضافية.</p>
 <h2>متى يكون التوزيع الطبيعي غير ملائم؟</h2>
 <p>قد تكون المتغيرات محدودة أو موجبة فقط أو شديدة الالتواء، وقد تكون البيانات متعددة المنوال أو مليئة بقيم متطرفة؛ لذلك ينبغي مراجعة شكل البيانات وسياق القياس والافتراضات قبل اختيار النموذج.</p>
 <div class="summary-box"><h2>خلاصة الدرس</h2><ul class="bullets">
@@ -97,8 +97,10 @@ P(85\le X\le115)=\Phi(1)-\Phi(-1)\approx0.682689.
 <li>التحويل المعياري ينتج N(0,1) إذا كان المتغير الأصلي طبيعيًا.</li>
 <li>قاعدة 68–95–99.7 تقريبية وتصح تحت افتراض التوزيع الطبيعي.</li>
 <li>يجب التحقق من ملاءمة النموذج عند التطبيق.</li></ul></div>
-<div class="lesson-nav"><a class="btn btn-outline" href="/ar/probability/distributions/uniform-distribution/">← التوزيع المنتظم</a>
-<a class="btn" href="/probability/distributions/normal-distribution/" lang="en" dir="ltr">English lesson →</a></div>
+<div class="lesson-nav">
+<a class="btn btn-outline" href="/ar/probability/distributions/beta-distribution/">→ السابق: توزيع بيتا</a>
+<a class="btn" href="/ar/probability/distributions/lognormal-distribution/">التالي: التوزيع اللوغاريتمي الطبيعي ←</a>
+</div>
 </div></section>
 <style>
 #esa-normal-probability-explorer{box-sizing:border-box;max-width:100%;min-width:0;overflow-wrap:anywhere}

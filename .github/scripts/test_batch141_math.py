@@ -96,7 +96,7 @@ class Lesson35(unittest.TestCase):
         for x in ("horsepower     0.805  0.160  0.235    0.260          1.620","intraclass correlation of the residuals: 0.139","before/after    0.586        0.294  1.997      0.525"):self.assertIn(x,html.unescape(t))
     def test_navigation(self):
         self.assertIn('href="%s">Lesson 3.5'%L35,course("/courses/regression/module-3/unequal-variances/"));self.assertIn("unequal-variances/\">← Lesson 3.4",course(L35))
-        m=page("/courses/regression/module-3/");self.assertIn('href="%s"'%L35,m);self.assertEqual(m.count("Status: In preparation"),1);self.assertIn("5 lessons available",page("/courses/regression/"))
+        m=page("/courses/regression/module-3/");self.assertIn('href="%s"'%L35,m);self.assertNotIn("In preparation",m);self.assertIn("6 of 6 lessons available",page("/courses/regression/"))  # 3.6 completes Module 3 (batch #143)
         t=course(L35);ids=re.findall(r'\bid="([^"]+)"',t);self.assertEqual(len(ids),len(set(ids)))
         for a in re.findall(r'href="#([^"]+)"',t):self.assertIn(a,ids)
         self.assertTrue(70<=len(front(t,"description"))<=200)

@@ -80,6 +80,8 @@ E(X)=0(1-p)+1(p)=p.
 <li>المتوسط يساوي p والتباين يساوي p(1−p).</li>
 <li>مجموع تجارب برنولي المستقلة المتطابقة يتبع توزيعًا ذا الحدين.</li>
 </ul></div>
-<div class="lesson-nav"><a class="btn btn-outline" href="/ar/probability/distributions/binomial-distribution/">التالي: التوزيع ذو الحدين ←</a>
-<a class="btn" lang="en" dir="ltr" href="/probability/distributions/bernoulli-distribution/">English lesson →</a></div>
+<div class="lesson-nav">
+<a class="btn btn-outline" href="/ar/probability/distributions/">→ وحدة التوزيعات الشائعة</a>
+<a class="btn" href="/ar/probability/distributions/binomial-distribution/">التالي: التوزيع ذو الحدين ←</a>
+</div>
 </div></section>

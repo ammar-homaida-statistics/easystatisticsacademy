@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "التأثير"
+seo_title: "المشاهدات المؤثرة في الانحدار"
 description: "درس عربي في المشاهدات المؤثرة في الانحدار: الفرق بين التأثير والرفع والقيم الشاذة، ومنطق حذف مشاهدة واحدة، ومثال محسوب يغيّر الميل من 2 إلى 0.7."
 permalink: /ar/modeling/diagnostics/influence/
 lang: ar

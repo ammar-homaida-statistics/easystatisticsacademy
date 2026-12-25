@@ -5,6 +5,8 @@ seo_title: Why Assumptions Matter in Applied Statistics
 description: Learn why statistical assumptions matter, how violations can affect results, and why assumption checking is an important part of statistical practice.
 permalink: /applied-statistics/assumptions/why-assumptions-matter/
 sidebar: false
+learning_resource: true
+translation_pair: why-assumptions-matter
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,7 @@ sidebar: false
     </div>
 
     <h1>Why Assumptions Matter</h1>
+    <p><a href="/ar/applied-statistics/assumptions/why-assumptions-matter/" lang="ar" dir="rtl">اقرأ بالعربية: لماذا تهم الافتراضات؟</a></p>
 
     <p class="lead">
       Statistical assumptions are not merely technical details.

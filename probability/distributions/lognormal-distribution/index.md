@@ -149,7 +149,8 @@ math: true
     </div>
 
     <p>
-      Repeated multiplication naturally leads to lognormal behavior.
+      The logarithm of a product is a sum of logarithms. If many independent positive factors are multiplied and the variance of their logarithms is finite,
+      the Central Limit Theorem makes this sum approximately normal, so the product is approximately lognormal.
     </p>
 
     <h2>Examples of Lognormal Variables</h2>
@@ -226,7 +227,7 @@ math: true
 
       <li>Only positive values are possible.</li>
 
-      <li>Strong right skewness is common.</li>
+      <li>The distribution is always right-skewed, slightly for small σ and strongly for large σ.</li>
 
       <li>Large values occur occasionally.</li>
 
@@ -480,7 +481,8 @@ math: true
     </ul>
 
     <p>
-      Lognormal distributions appear whenever growth occurs through repeated multiplicative effects.
+      Multiplicative growth is a reason to consider a lognormal model, not a proof that it fits. Strongly dependent factors, a few dominant factors
+      or a lower limit on size can lead to other distributions, some with heavier tails. Check the logarithms of the data.
     </p>
 
     <h2>Why the Lognormal Distribution Matters</h2>
@@ -535,7 +537,7 @@ math: true
 
         <li>Lognormal distributions are positive and right-skewed</li>
 
-        <li>They naturally model multiplicative growth processes</li>
+        <li>They can arise when many independent positive factors are multiplied</li>
 
         <li>Mean, median, and mode are not equal</li>
 

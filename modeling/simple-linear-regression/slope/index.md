@@ -1,6 +1,7 @@
 ---
 layout: default
 title: The Slope
+seo_title: "The Slope in Simple Linear Regression"
 description: Learn how to interpret the slope in simple linear regression and why it is one of the most important quantities in a regression model.
 permalink: /modeling/simple-linear-regression/slope/
 sidebar: false

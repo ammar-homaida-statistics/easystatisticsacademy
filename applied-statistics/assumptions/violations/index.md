@@ -5,6 +5,8 @@ seo_title: Assumption Violations in Applied Statistical Analysis
 description: Learn what assumption violations are, why they occur, and how they can affect statistical analyses and conclusions.
 permalink: /applied-statistics/assumptions/violations/
 sidebar: false
+learning_resource: true
+translation_pair: applied-assumption-violations
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -41,6 +43,7 @@ sidebar: false
     </div>
 
     <h1>Assumption Violations</h1>
+    <p><a href="/ar/applied-statistics/assumptions/violations/" lang="ar" dir="rtl">اقرأ بالعربية: مخالفة الافتراضات</a></p>
 
     <p class="lead">
       Statistical assumptions are rarely satisfied perfectly in real-world data.

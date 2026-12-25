@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Leverage
+seo_title: "Leverage in Regression Diagnostics"
 description: Learn what leverage means in regression diagnostics, how high-leverage observations arise, and why they can have a large impact on regression models.
 permalink: /modeling/diagnostics/leverage/
 sidebar: false

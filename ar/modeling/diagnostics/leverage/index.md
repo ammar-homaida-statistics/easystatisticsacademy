@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "الرفع"
+seo_title: "الرفع في تشخيص الانحدار"
 description: "شرح عربي للرفع في تشخيص الانحدار: مصفوفة القبعة وصيغة الرفع وحدوده وقاعدة 2p/n ومثال محسوب، ولماذا لا يعني الرفع العالي تأثيرًا بالضرورة."
 permalink: /ar/modeling/diagnostics/leverage/
 lang: ar

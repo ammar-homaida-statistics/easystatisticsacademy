@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Independence
+seo_title: "The Independence Assumption in Regression"
 description: Learn the independence assumption in regression, why dependent observations create problems, and how analysts detect and address violations.
 permalink: /modeling/assumptions/independence/
 sidebar: false

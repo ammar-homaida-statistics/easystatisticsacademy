@@ -4,6 +4,8 @@ title: Block 3 — Assumptions & Validity
 description: Learn what statistical assumptions are, why they matter, how violations affect results, and how to evaluate assumptions in applied statistical work.
 permalink: /applied-statistics/assumptions/
 sidebar: false
+learning_resource: true
+translation_pair: assumptions-validity-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -43,6 +45,7 @@ sidebar: false
       </div>
 
       <h1>Block 3 — Assumptions & Validity</h1>
+    <p><a href="/ar/applied-statistics/assumptions/" lang="ar" dir="rtl">اقرأ هذه الوحدة بالعربية</a></p>
 
       <p class="lead">
         Statistical methods are not universally valid.

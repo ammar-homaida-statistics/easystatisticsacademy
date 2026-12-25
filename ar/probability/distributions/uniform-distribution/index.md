@@ -16,7 +16,7 @@ math: true
 {% include lab-noscript.html %}
 <p><a href="/probability/distributions/uniform-distribution/" lang="en" dir="ltr">English — Uniform Distribution</a></p>
 <p class="lead">إذا كان لكل الفترات المتساوية الطول داخل مجال محدد الاحتمال نفسه، فإن التوزيع المنتظم المستمر نموذج طبيعي لبداية فهم دوال الكثافة والمساحات الاحتمالية.</p>
-<div class="hero-actions"><a class="btn btn-outline" href="/ar/probability/distributions/beta-distribution/">← توزيع بيتا بالعربية</a>
+<div class="hero-actions"><a class="btn btn-outline" href="/ar/probability/distributions/hypergeometric-distribution/">→ التوزيع فوق الهندسي بالعربية</a>
 <a class="btn btn-outline" href="/probability/distributions/uniform-distribution/" lang="en" dir="ltr">English lesson</a></div>
 </div></section>
 
@@ -191,8 +191,10 @@ E(X)=\frac{0+10}{2}=5.
 <li>احتمال النقطة المفردة يساوي صفرًا، رغم أن للكثافة ارتفاعًا موجبًا داخل المجال.</li>
 <li>لا تخلط بين التوزيع المنتظم المستمر والمنفصل.</li></ul></div>
 
-<div class="lesson-nav"><a class="btn btn-outline" href="/ar/probability/distributions/beta-distribution/">← توزيع بيتا</a>
-<a class="btn" href="/probability/distributions/uniform-distribution/" lang="en" dir="ltr">English — Uniform Distribution →</a></div>
+<div class="lesson-nav">
+<a class="btn btn-outline" href="/ar/probability/distributions/hypergeometric-distribution/">→ السابق: التوزيع فوق الهندسي</a>
+<a class="btn" href="/ar/probability/distributions/exponential-distribution/">التالي: التوزيع الأسي ←</a>
+</div>
 </div></section>
 <style>
 .esa-uniform-equation{box-sizing:border-box;max-width:100%;min-width:0;overflow-x:auto;direction:ltr}

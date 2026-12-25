@@ -42,8 +42,8 @@ translation_pair: design-and-conclusions
       </a>
 
       <a class="btn btn-outline"
-         href="/applied-statistics/assumptions/" hreflang="en" lang="en" dir="ltr">
-         Next: Assumptions (English)
+         href="/ar/applied-statistics/assumptions/">
+         التالي: الافتراضات ←
       </a>
 
     </div>
@@ -513,8 +513,8 @@ translation_pair: design-and-conclusions
       </a>
 
       <a class="btn"
-         href="/applied-statistics/assumptions/" hreflang="en" lang="en" dir="ltr">
-         Next: Assumptions (English)
+         href="/ar/applied-statistics/assumptions/">
+         التالي: الافتراضات ←
       </a>
 
     </div>

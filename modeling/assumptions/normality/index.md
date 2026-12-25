@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Normality
+seo_title: "The Normality Assumption in Regression"
 description: Learn what the normality assumption in regression applies to, when it matters, and how to check it with residuals and an interactive Q–Q plot.
 permalink: /modeling/assumptions/normality/
 sidebar: false

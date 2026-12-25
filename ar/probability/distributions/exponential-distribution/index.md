@@ -151,8 +151,8 @@ P(T>s+t\mid T>s)=P(T>t)=e^{-\lambda t},\quad s,t\ge0.
 <li>خاصية انعدام الذاكرة والعلاقة ببواسون والهندسي ترتبطان بافتراضات النموذج.</li>
 </ul></div>
 <div class="lesson-nav">
-<a class="btn btn-outline" href="/ar/probability/distributions/poisson-distribution/">← بواسون بالعربية</a>
-<a class="btn" href="/ar/probability/distributions/gamma-distribution/">توزيع غاما ←</a>
+<a class="btn btn-outline" href="/ar/probability/distributions/uniform-distribution/">→ السابق: التوزيع المنتظم</a>
+<a class="btn" href="/ar/probability/distributions/gamma-distribution/">التالي: توزيع غاما ←</a>
 </div>
 </div></section>
 <style>

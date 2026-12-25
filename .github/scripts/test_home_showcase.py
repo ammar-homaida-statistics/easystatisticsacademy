@@ -24,7 +24,7 @@ def section():
 class Showcase(unittest.TestCase):
     def test_every_link_is_a_published_page(self):
         links=re.findall(r'href="(/[^"#?]*)"',section());pages=permalinks()
-        self.assertEqual(len(links),53)  # 3 + 3 actions, 9 + 12 + 5 regression lessons + 18 + 3 Code Lab exercises
+        self.assertEqual(len(links),54)  # 3 + 3 actions, 9 + 12 + 6 regression lessons + 18 + 3 Code Lab exercises
         for url in links:
             with self.subTest(url=url):self.assertIn(url,pages)
 

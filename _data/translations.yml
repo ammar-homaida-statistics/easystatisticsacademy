@@ -1157,3 +1157,24 @@
 - id: design-and-conclusions
   en: /applied-statistics/study-design/design-and-conclusions/
   ar: /ar/applied-statistics/study-design/design-and-conclusions/
+- id: assumptions-validity-hub
+  en: /applied-statistics/assumptions/
+  ar: /ar/applied-statistics/assumptions/
+- id: what-are-assumptions
+  en: /applied-statistics/assumptions/what-are-assumptions/
+  ar: /ar/applied-statistics/assumptions/what-are-assumptions/
+- id: why-assumptions-matter
+  en: /applied-statistics/assumptions/why-assumptions-matter/
+  ar: /ar/applied-statistics/assumptions/why-assumptions-matter/
+- id: common-assumptions
+  en: /applied-statistics/assumptions/common-assumptions/
+  ar: /ar/applied-statistics/assumptions/common-assumptions/
+- id: applied-assumption-violations
+  en: /applied-statistics/assumptions/violations/
+  ar: /ar/applied-statistics/assumptions/violations/
+- id: checking-assumptions
+  en: /applied-statistics/assumptions/checking/
+  ar: /ar/applied-statistics/assumptions/checking/
+- id: hypothesis-testing-summary
+  en: /inference/hypothesis-testing/summary/
+  ar: /ar/inference/hypothesis-testing/summary/

@@ -401,8 +401,8 @@ translation_pair: study-design-hub
       → العودة إلى الإحصاء التطبيقي
     </a>
 
-    <a class="btn" href="/applied-statistics/assumptions/" hreflang="en" lang="en" dir="ltr">
-      Next Block: Assumptions & Validity (English)
+    <a class="btn" href="/ar/applied-statistics/assumptions/">
+      الوحدة التالية: الافتراضات والصلاحية ←
     </a>
 
   </div>

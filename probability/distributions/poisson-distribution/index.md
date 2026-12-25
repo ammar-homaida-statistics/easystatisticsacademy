@@ -135,8 +135,6 @@ translation_pair: poisson-distribution
 
       <li>Counts in disjoint intervals are independent (independent increments).</li>
 
-      <li>The average rate remains constant.</li>
-
       <li>Two or more events in a sufficiently short interval have probability negligible relative to its duration.</li>
 
     </ul>

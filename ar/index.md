@@ -42,6 +42,7 @@ lang: ar
 <p><a href="/ar/inference/assumptions-robustness/heteroscedasticity-variance-issues/">عدم تجانس التباين — درس عربي ومختبر ليفين وبراون–فورسايث</a></p>
 <p><a href="/ar/inference/confidence-intervals/">وحدة فترات الثقة — صفحة الوحدة باثني عشر درسًا</a></p>
 <p><a href="/ar/inference/confidence-intervals/summary/">فترات الثقة — ملخص قصير للطباعة</a></p>
+<p><a href="/ar/inference/hypothesis-testing/summary/">اختبار الفرضيات — ملخص قصير للطباعة</a></p>
 <p><a href="/ar/inference/confidence-intervals/critical-values-z-and-t/">القيم الحرجة لتوزيعي z وt — درس عربي مع جدول مدقَّق</a></p>
 <p><a href="/ar/inference/hypothesis-testing/practical-significance/">الأهمية العملية — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/confidence-intervals/interval-blueprint-estimate-plus-minus/">مخطط فترة الثقة: التقدير ± هامش الخطأ — درس عربي</a></p>
@@ -296,6 +297,12 @@ lang: ar
 <p><a href="/ar/applied-statistics/study-design/sampling-representativeness/">المعاينة والتمثيل — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/study-design/bias-confounding/">التحيز والإرباك — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/study-design/design-and-conclusions/">التصميم والاستنتاجات — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/assumptions/">الافتراضات والصلاحية — صفحة الوحدة، خمسة دروس عربية</a></p>
+<p><a href="/ar/applied-statistics/assumptions/what-are-assumptions/">ما الافتراضات الإحصائية؟ — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/assumptions/why-assumptions-matter/">لماذا تهم الافتراضات؟ — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/assumptions/common-assumptions/">الافتراضات الشائعة — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/assumptions/violations/">مخالفة الافتراضات — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/assumptions/checking/">فحص الافتراضات — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/case-study/">دراسة حالة: من السؤال إلى التقرير — الإحصاء التطبيقي ببيانات حقيقية وبلغتي R وPython</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>

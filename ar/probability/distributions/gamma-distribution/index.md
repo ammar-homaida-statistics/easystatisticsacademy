@@ -103,6 +103,7 @@ E(T)=\frac{4}{2}=2\ \text{minutes}.
 \operatorname{SD}(T)=\frac{\sqrt{\alpha}}{\lambda}.
 \]</div>
 <p>يقاس التباين بالزمن المربع، بينما يقاس الانحراف المعياري بالزمن. عند <span dir="ltr">r=4</span> و<span dir="ltr">λ=2/minute</span> يكون التباين <strong>1 دقيقة²</strong> والانحراف المعياري <strong>1 دقيقة</strong>.</p>
+<p>إذا ثبت المعدل ازداد التباين بزيادة الشكل، لكن التشتت النسبي ينخفض: فالانحراف المعياري مقسومًا على المتوسط يساوي <span dir="ltr">1/√α</span>، أي 1 عندما <span dir="ltr">α = 1</span>، و0.5 عندما <span dir="ltr">α = 4</span>، و0.25 عندما <span dir="ltr">α = 16</span>.</p>
 
 <h2>شكل توزيع غاما</h2>
 <p>عندما يكون الشكل أقل من الواحد تنخفض الكثافة من قيمة مرتفعة جدًا قرب الصفر. وعند الشكل الذي يساوي واحدًا نحصل على الكثافة الأسية المتناقصة. وعند الشكل الأكبر من الواحد يبدأ المنحنى من الصفر ثم يصل إلى قمة ويهبط تدريجيًا، ويصبح أكثر تماثلًا نسبيًا بزيادة الشكل.</p>
@@ -204,8 +205,10 @@ P(T>t)=e^{-\lambda t}\sum_{j=0}^{r-1}\frac{(\lambda t)^j}{j!},
 <li>عندما يكون الشكل صحيحًا موجبًا، يكون إرلانغ نموذجًا للانتظار حتى الحدث رقم <span dir="ltr">r</span> في عملية بواسون متجانسة.</li>
 <li>للمعلمات غير الصحيحة تفسير توزيعي صحيح، ولكن ليس «حدثًا كسريًا» في عملية العدّ.</li>
 </ul></div>
-<div class="lesson-nav"><a class="btn btn-outline" href="/ar/probability/distributions/exponential-distribution/">← التوزيع الأسي</a>
-<a class="btn" href="/probability/distributions/gamma-distribution/" lang="en" dir="ltr">English — Gamma Distribution →</a></div>
+<div class="lesson-nav">
+<a class="btn btn-outline" href="/ar/probability/distributions/exponential-distribution/">→ السابق: التوزيع الأسي</a>
+<a class="btn" href="/ar/probability/distributions/beta-distribution/">التالي: توزيع بيتا ←</a>
+</div>
 </div></section>
 <style>
 .esa-gamma-equation{box-sizing:border-box;max-width:100%;min-width:0;overflow-x:auto;direction:ltr}

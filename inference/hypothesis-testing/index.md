@@ -71,6 +71,10 @@ translation_pair: hypothesis-testing-hub
           Open Lessons
         </a>
 
+        <a class="btn btn-outline" href="/inference/hypothesis-testing/summary/">
+          Printable Summary
+        </a>
+
         <a class="btn btn-outline" href="/inference/">
           Back to Statistical Inference
         </a>

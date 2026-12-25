@@ -581,7 +581,7 @@ translation_pair: negative-binomial-distribution
     <h2>The Shape of the Distribution</h2>
 
     <p>
-      Negative binomial distributions are generally right-skewed.
+      For 0 &lt; p &lt; 1, negative binomial distributions are right-skewed.
     </p>
 
     <p>
@@ -590,7 +590,10 @@ translation_pair: negative-binomial-distribution
     </p>
 
     <p>
-      The skewness becomes more pronounced when success probabilities are small.
+      A smaller success probability makes the waiting times longer and more spread out,
+      but not more skewed. The skewness is (2 − p)/√(r(1 − p)). For r = 3 it is 1.16 when p = 0.05,
+      1.22 when p = 0.5 and 2.01 when p = 0.9. When success is likely, most of the probability lies at the minimum
+      r, and only a tail to the right remains. The skewness falls as r increases.
     </p>
 
     <h2>The Limitation</h2>
