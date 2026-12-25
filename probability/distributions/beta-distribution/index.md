@@ -538,8 +538,8 @@ translation_pair: beta-distribution
         <thead>
 
           <tr>
-            <th>Distribution</th>
-            <th>Relationship</th>
+            <th scope="col">Distribution</th>
+            <th scope="col">Relationship</th>
           </tr>
 
         </thead>

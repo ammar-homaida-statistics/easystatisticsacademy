@@ -277,8 +277,8 @@ Datasets can have similar centers while differing substantially in variability.
         <thead>
 
           <tr>
-            <th>Measure</th>
-            <th>Description</th>
+            <th scope="col">Measure</th>
+            <th scope="col">Description</th>
           </tr>
 
         </thead>

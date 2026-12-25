@@ -222,8 +222,8 @@ P(A\mid B)=\frac{P(B\mid A)\,P(A)}{P(B)}
         <thead>
 
           <tr>
-            <th>Term</th>
-            <th>Meaning</th>
+            <th scope="col">Term</th>
+            <th scope="col">Meaning</th>
           </tr>
 
         </thead>
@@ -354,7 +354,7 @@ P(D\mid +)=\frac{P(+\mid D)\,P(D)}{P(+)}
   <p><strong>Probability of a positive result:</strong> <output id="esa-bayes-plus-prob">—</output>; <strong>of a negative result:</strong> <output id="esa-bayes-minus-prob">—</output>.</p>
   <div class="table-wrap"><table>
     <caption>Expected outcomes per 10,000 hypothetical individuals (may be fractional)</caption>
-    <thead><tr><th>Actual condition</th><th>Positive result</th><th>Negative result</th></tr></thead>
+    <thead><tr><th scope="col">Actual condition</th><th scope="col">Positive result</th><th scope="col">Negative result</th></tr></thead>
     <tbody>
       <tr><th scope="row">Condition present</th><td><output id="esa-bayes-tp">—</output></td><td><output id="esa-bayes-fn">—</output></td></tr>
       <tr><th scope="row">Condition absent</th><td><output id="esa-bayes-fp">—</output></td><td><output id="esa-bayes-tn">—</output></td></tr>

@@ -53,7 +53,7 @@ translation_pair: dv-measurement-scales
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>الخاصية</th><th>المقياس الاسمي</th></tr>
+<th scope="col">الخاصية</th><th scope="col">المقياس الاسمي</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -81,7 +81,7 @@ translation_pair: dv-measurement-scales
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>الخاصية</th><th>المقياس الرتبي</th></tr>
+<th scope="col">الخاصية</th><th scope="col">المقياس الرتبي</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -117,7 +117,7 @@ translation_pair: dv-measurement-scales
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>الخاصية</th><th>المقياس الفتري</th></tr>
+<th scope="col">الخاصية</th><th scope="col">المقياس الفتري</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -154,7 +154,7 @@ translation_pair: dv-measurement-scales
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>الخاصية</th><th>المقياس النسبي</th></tr>
+<th scope="col">الخاصية</th><th scope="col">المقياس النسبي</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -174,7 +174,7 @@ translation_pair: dv-measurement-scales
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>كمّي (Scale)</th><th>ما يضيفه</th></tr>
+<th scope="col">كمّي (Scale)</th><th scope="col">ما يضيفه</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -220,7 +220,7 @@ translation_pair: dv-measurement-scales
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>المتغير</th><th>كمّي (Scale)</th></tr>
+<th scope="col">المتغير</th><th scope="col">كمّي (Scale)</th></tr>
 </thead>
 <tbody>
 <tr>

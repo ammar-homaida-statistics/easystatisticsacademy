@@ -138,8 +138,8 @@ translation_pair: underpowered-studies
 
         <thead>
           <tr>
-            <th>Power</th>
-            <th>Typical Interpretation</th>
+            <th scope="col">Power</th>
+            <th scope="col">Typical Interpretation</th>
           </tr>
         </thead>
 

@@ -104,8 +104,8 @@ translation_pair: rep-how-to-write-a-summary-paragraph
 <table>
 <thead>
 <tr>
-<th>الجمهور</th>
-<th>الأسلوب المفضل</th>
+<th scope="col">الجمهور</th>
+<th scope="col">الأسلوب المفضل</th>
 </tr>
 </thead>
 <tbody>

@@ -209,10 +209,10 @@ translation_pair: fnd-measurement-scales
     <table style="width:100%; border-collapse:collapse;">
       <thead>
         <tr style="background:#f3f4f6;">
-          <th style="padding:10px; border:1px solid #ddd;">Scale</th>
-          <th style="padding:10px; border:1px solid #ddd;">Order</th>
-          <th style="padding:10px; border:1px solid #ddd;">Equal intervals</th>
-          <th style="padding:10px; border:1px solid #ddd;">True zero</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">Scale</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">Order</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">Equal intervals</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">True zero</th>
         </tr>
       </thead>
       <tbody>

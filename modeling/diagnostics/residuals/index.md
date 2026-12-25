@@ -351,8 +351,8 @@ translation_pair: diagnostics-residuals
 
         <thead>
           <tr>
-            <th>Term</th>
-            <th>Meaning</th>
+            <th scope="col">Term</th>
+            <th scope="col">Meaning</th>
           </tr>
         </thead>
 

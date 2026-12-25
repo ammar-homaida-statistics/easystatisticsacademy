@@ -317,8 +317,8 @@ translation_pair: test-statistic-standardization
 
         <thead>
           <tr>
-            <th>Statistic Magnitude</th>
-            <th>Interpretation</th>
+            <th scope="col">Statistic Magnitude</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 
@@ -357,8 +357,8 @@ translation_pair: test-statistic-standardization
 
         <thead>
           <tr>
-            <th>Value</th>
-            <th>Meaning</th>
+            <th scope="col">Value</th>
+            <th scope="col">Meaning</th>
           </tr>
         </thead>
 

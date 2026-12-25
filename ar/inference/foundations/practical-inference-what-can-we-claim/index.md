@@ -82,8 +82,8 @@ translation_pair: inf-practical-inference-what-can-we-claim
 
         <thead>
           <tr>
-            <th>سمة التصميم</th>
-            <th>تدعم</th>
+            <th scope="col">سمة التصميم</th>
+            <th scope="col">تدعم</th>
           </tr>
         </thead>
 
@@ -277,8 +277,8 @@ translation_pair: inf-practical-inference-what-can-we-claim
 
         <thead>
           <tr>
-            <th>الدليل</th>
-            <th>الادعاء المعقول</th>
+            <th scope="col">الدليل</th>
+            <th scope="col">الادعاء المعقول</th>
           </tr>
         </thead>
 

@@ -130,8 +130,8 @@ translation_pair: dv-nominal-vs-ordinal
 
         <thead>
           <tr>
-            <th>Variable</th>
-            <th>Categories</th>
+            <th scope="col">Variable</th>
+            <th scope="col">Categories</th>
           </tr>
         </thead>
 
@@ -185,8 +185,8 @@ translation_pair: dv-nominal-vs-ordinal
 
         <thead>
           <tr>
-            <th>Variable</th>
-            <th>Ordered Categories</th>
+            <th scope="col">Variable</th>
+            <th scope="col">Ordered Categories</th>
           </tr>
         </thead>
 
@@ -241,8 +241,8 @@ translation_pair: dv-nominal-vs-ordinal
 
         <thead>
           <tr>
-            <th>Nominal</th>
-            <th>Ordinal</th>
+            <th scope="col">Nominal</th>
+            <th scope="col">Ordinal</th>
           </tr>
         </thead>
 
@@ -300,8 +300,8 @@ while ordinal categories contain meaningful ranking information.
 
         <thead>
           <tr>
-            <th>Response</th>
-            <th>Code</th>
+            <th scope="col">Response</th>
+            <th scope="col">Code</th>
           </tr>
         </thead>
 
@@ -451,8 +451,8 @@ Choosing the correct measurement level affects available analyses and graphs.
 
         <thead>
           <tr>
-            <th>Patient</th>
-            <th>Satisfaction</th>
+            <th scope="col">Patient</th>
+            <th scope="col">Satisfaction</th>
           </tr>
         </thead>
 

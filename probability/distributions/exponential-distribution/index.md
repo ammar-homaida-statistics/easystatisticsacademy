@@ -140,8 +140,8 @@ translation_pair: exponential-distribution
         <thead>
 
           <tr>
-            <th>Distribution</th>
-            <th>Models</th>
+            <th scope="col">Distribution</th>
+            <th scope="col">Models</th>
           </tr>
 
         </thead>
@@ -440,8 +440,8 @@ translation_pair: exponential-distribution
         <thead>
 
           <tr>
-            <th>Distribution</th>
-            <th>Waiting-Time Type</th>
+            <th scope="col">Distribution</th>
+            <th scope="col">Waiting-Time Type</th>
           </tr>
 
         </thead>

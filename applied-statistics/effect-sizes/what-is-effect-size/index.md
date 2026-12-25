@@ -6,6 +6,7 @@ permalink: /applied-statistics/effect-sizes/what-is-effect-size/
 sidebar: false
 learning_resource: true
 math: true
+translation_pair: applied-what-is-effect-size
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +37,7 @@ math: true
     </div>
 
     <h1>What Is an Effect Size?</h1>
+    <p><a href="/ar/applied-statistics/effect-sizes/what-is-effect-size/" lang="ar" dir="rtl">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">A p-value tells you how surprising the data would be if there were no effect. It does not tell you how large the effect is.</p>
     <p class="lead">An effect size answers that second question.</p>

@@ -242,8 +242,8 @@ translation_pair: ext-odds
 
         <thead>
           <tr>
-            <th>Probability</th>
-            <th>Odds</th>
+            <th scope="col">Probability</th>
+            <th scope="col">Odds</th>
           </tr>
         </thead>
 

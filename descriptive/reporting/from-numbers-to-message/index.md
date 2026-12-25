@@ -160,8 +160,8 @@ translation_pair: rep-from-numbers-to-message
         <thead>
 
           <tr>
-            <th>Level</th>
-            <th>Example</th>
+            <th scope="col">Level</th>
+            <th scope="col">Example</th>
           </tr>
 
         </thead>

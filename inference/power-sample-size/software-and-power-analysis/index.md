@@ -169,8 +169,8 @@ translation_pair: software-and-power-analysis
 
         <thead>
           <tr>
-            <th>Software</th>
-            <th>Typical Use</th>
+            <th scope="col">Software</th>
+            <th scope="col">Typical Use</th>
           </tr>
         </thead>
 
@@ -395,8 +395,8 @@ translation_pair: software-and-power-analysis
 
         <thead>
           <tr>
-            <th>Effect Size</th>
-            <th>Required Sample Size</th>
+            <th scope="col">Effect Size</th>
+            <th scope="col">Required Sample Size</th>
           </tr>
         </thead>
 

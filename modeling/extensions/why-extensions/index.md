@@ -364,8 +364,8 @@ translation_pair: ext-why-extensions
 
         <thead>
           <tr>
-            <th>Model</th>
-            <th>Common Use</th>
+            <th scope="col">Model</th>
+            <th scope="col">Common Use</th>
           </tr>
         </thead>
 

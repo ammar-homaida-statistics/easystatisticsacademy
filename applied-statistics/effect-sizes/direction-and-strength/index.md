@@ -6,6 +6,7 @@ permalink: /applied-statistics/effect-sizes/direction-and-strength/
 sidebar: false
 learning_resource: true
 math: true
+translation_pair: applied-direction-and-strength
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +37,7 @@ math: true
     </div>
 
     <h1>Direction and Strength of Effects</h1>
+    <p><a href="/ar/applied-statistics/effect-sizes/direction-and-strength/" lang="ar" dir="rtl">اقرأ هذا الدرس بالعربية</a></p>
 
     <p class="lead">Two readers can look at the same number and tell opposite stories. The reason is often the sign, the reference group or the scale.</p>
     <p class="lead">This lesson shows how to read direction and strength without mistakes.</p>

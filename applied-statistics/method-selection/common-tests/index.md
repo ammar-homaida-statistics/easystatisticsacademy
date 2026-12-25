@@ -282,8 +282,8 @@ translation_pair: common-tests
 
         <thead>
           <tr>
-            <th>Method</th>
-            <th>Typical Purpose</th>
+            <th scope="col">Method</th>
+            <th scope="col">Typical Purpose</th>
           </tr>
         </thead>
 

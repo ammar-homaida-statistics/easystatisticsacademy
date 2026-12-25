@@ -325,8 +325,8 @@ E[\widehat\theta]=\theta
         <thead>
 
           <tr>
-            <th>نوع المقدِّر</th>
-            <th>الجودة</th>
+            <th scope="col">نوع المقدِّر</th>
+            <th scope="col">الجودة</th>
           </tr>
 
         </thead>

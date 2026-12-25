@@ -171,9 +171,9 @@ Professional tables contain clearly labeled components that support interpretati
 
         <thead>
           <tr>
-            <th>A</th>
-            <th>B</th>
-            <th>C</th>
+            <th scope="col">A</th>
+            <th scope="col">B</th>
+            <th scope="col">C</th>
           </tr>
         </thead>
 
@@ -230,10 +230,10 @@ Professional tables contain clearly labeled components that support interpretati
         <thead>
 
           <tr>
-            <th>Program</th>
-            <th>Male</th>
-            <th>Female</th>
-            <th>Total</th>
+            <th scope="col">Program</th>
+            <th scope="col">Male</th>
+            <th scope="col">Female</th>
+            <th scope="col">Total</th>
           </tr>
 
         </thead>
@@ -350,9 +350,9 @@ Good table design improves clarity, context, and interpretation.
         <thead>
 
           <tr>
-            <th>Participant</th>
-            <th>Weight (kg)</th>
-            <th>Height (cm)</th>
+            <th scope="col">Participant</th>
+            <th scope="col">Weight (kg)</th>
+            <th scope="col">Height (cm)</th>
           </tr>
 
         </thead>
@@ -460,9 +460,9 @@ Good table design improves clarity, context, and interpretation.
         <thead>
 
           <tr>
-            <th>Response</th>
-            <th>Frequency</th>
-            <th>Percent</th>
+            <th scope="col">Response</th>
+            <th scope="col">Frequency</th>
+            <th scope="col">Percent</th>
           </tr>
 
         </thead>
@@ -513,8 +513,8 @@ Good table design improves clarity, context, and interpretation.
         <thead>
 
           <tr>
-            <th>Response</th>
-            <th>Frequency</th>
+            <th scope="col">Response</th>
+            <th scope="col">Frequency</th>
           </tr>
 
         </thead>

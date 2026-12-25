@@ -237,7 +237,7 @@ print(f"difference {diff:.2f}, pooled SD {sp:.2f}, d {diff / sp:.2f}, g {hedges:
 
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/ar/software/import-to-description/">→ الدليل 1: الاستيراد والوصف</a>
-    <a class="btn" href="/ar/applied-statistics/case-study/">التالي: دراسة حالة ببيانات مزدوجة ←</a>
+    <a class="btn" href="/ar/software/two-categorical-variables/">التالي: الدليل 3، متغيران فئويان ←</a>
   </div>
 </div>
 </section>

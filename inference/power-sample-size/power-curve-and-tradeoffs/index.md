@@ -571,9 +571,9 @@ translation_pair: power-curve-and-tradeoffs
 
         <thead>
           <tr>
-            <th>Change</th>
-            <th>Power</th>
-            <th>Type I Error Risk</th>
+            <th scope="col">Change</th>
+            <th scope="col">Power</th>
+            <th scope="col">Type I Error Risk</th>
           </tr>
         </thead>
 
@@ -647,9 +647,9 @@ translation_pair: power-curve-and-tradeoffs
 
         <thead>
           <tr>
-            <th>Study</th>
-            <th>Sample Size</th>
-            <th>Power</th>
+            <th scope="col">Study</th>
+            <th scope="col">Sample Size</th>
+            <th scope="col">Power</th>
           </tr>
         </thead>
 
@@ -771,8 +771,8 @@ translation_pair: power-curve-and-tradeoffs
 
         <thead>
           <tr>
-            <th>Power</th>
-            <th>Typical Interpretation</th>
+            <th scope="col">Power</th>
+            <th scope="col">Typical Interpretation</th>
           </tr>
         </thead>
 

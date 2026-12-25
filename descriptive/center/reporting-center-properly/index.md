@@ -225,8 +225,8 @@ translation_pair: reporting-center-properly
         <thead>
 
           <tr>
-            <th>Data Type</th>
-            <th>Common Measure(s)</th>
+            <th scope="col">Data Type</th>
+            <th scope="col">Common Measure(s)</th>
           </tr>
 
         </thead>

@@ -164,9 +164,9 @@ translation_pair: fnd-discrete-vs-continuous-data
     <table style="width:100%; border-collapse:collapse;">
       <thead>
         <tr style="background:#f3f4f6;">
-          <th style="padding:10px; border:1px solid #ddd;">الخاصية</th>
-          <th style="padding:10px; border:1px solid #ddd;">منفصلة</th>
-          <th style="padding:10px; border:1px solid #ddd;">متصلة</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">الخاصية</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">منفصلة</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">متصلة</th>
         </tr>
       </thead>
       <tbody>

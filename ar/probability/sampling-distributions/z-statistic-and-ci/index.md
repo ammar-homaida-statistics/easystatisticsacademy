@@ -135,8 +135,8 @@ translation_pair: sd-z-statistic-and-ci
         <thead>
 
           <tr>
-            <th>قيمة <span dir="ltr">z</span></th>
-            <th>التفسير</th>
+            <th scope="col">قيمة <span dir="ltr">z</span></th>
+            <th scope="col">التفسير</th>
           </tr>
 
         </thead>
@@ -415,8 +415,8 @@ translation_pair: sd-z-statistic-and-ci
         <thead>
 
           <tr>
-            <th>مستوى الثقة</th>
-            <th>المضاعِف التقريبي</th>
+            <th scope="col">مستوى الثقة</th>
+            <th scope="col">المضاعِف التقريبي</th>
           </tr>
 
         </thead>

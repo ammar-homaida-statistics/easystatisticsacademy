@@ -122,8 +122,8 @@ translation_pair: bias-and-confounding
 
         <thead>
           <tr>
-            <th>Type of Error</th>
-            <th>Effect</th>
+            <th scope="col">Type of Error</th>
+            <th scope="col">Effect</th>
           </tr>
         </thead>
 
@@ -310,12 +310,12 @@ translation_pair: bias-and-confounding
       Successes and totals are whole counts, and each stratum total must be positive.</p>
       <div role="region" tabindex="0" aria-label="Editable group successes and totals" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
         <table style="min-width:560px;width:100%">
-          <thead><tr><th>Stratum</th><th>Group</th><th>Successes</th><th>Total observations</th><th>Rate</th></tr></thead>
+          <thead><tr><th scope="col">Stratum</th><th scope="col">Group</th><th scope="col">Successes</th><th scope="col">Total observations</th><th scope="col">Rate</th></tr></thead>
           <tbody>
-            <tr><th>Stratum 1 (easier)</th><td>A</td><td><input id="esa-sp-a1-s" type="number" min="0" max="10000" step="1" value="81" aria-label="Group A easier stratum successes" style="max-width:100%;width:90px"></td><td><input id="esa-sp-a1-n" type="number" min="1" max="10000" step="1" value="87" aria-label="Group A easier stratum total" style="max-width:100%;width:90px"></td><td id="esa-sp-a1-rate">—</td></tr>
-            <tr><th>Stratum 1 (easier)</th><td>B</td><td><input id="esa-sp-b1-s" type="number" min="0" max="10000" step="1" value="234" aria-label="Group B easier stratum successes" style="max-width:100%;width:90px"></td><td><input id="esa-sp-b1-n" type="number" min="1" max="10000" step="1" value="270" aria-label="Group B easier stratum total" style="max-width:100%;width:90px"></td><td id="esa-sp-b1-rate">—</td></tr>
-            <tr><th>Stratum 2 (harder)</th><td>A</td><td><input id="esa-sp-a2-s" type="number" min="0" max="10000" step="1" value="192" aria-label="Group A harder stratum successes" style="max-width:100%;width:90px"></td><td><input id="esa-sp-a2-n" type="number" min="1" max="10000" step="1" value="263" aria-label="Group A harder stratum total" style="max-width:100%;width:90px"></td><td id="esa-sp-a2-rate">—</td></tr>
-            <tr><th>Stratum 2 (harder)</th><td>B</td><td><input id="esa-sp-b2-s" type="number" min="0" max="10000" step="1" value="55" aria-label="Group B harder stratum successes" style="max-width:100%;width:90px"></td><td><input id="esa-sp-b2-n" type="number" min="1" max="10000" step="1" value="80" aria-label="Group B harder stratum total" style="max-width:100%;width:90px"></td><td id="esa-sp-b2-rate">—</td></tr>
+            <tr><th scope="row">Stratum 1 (easier)</th><td>A</td><td><input id="esa-sp-a1-s" type="number" min="0" max="10000" step="1" value="81" aria-label="Group A easier stratum successes" style="max-width:100%;width:90px"></td><td><input id="esa-sp-a1-n" type="number" min="1" max="10000" step="1" value="87" aria-label="Group A easier stratum total" style="max-width:100%;width:90px"></td><td id="esa-sp-a1-rate">—</td></tr>
+            <tr><th scope="row">Stratum 1 (easier)</th><td>B</td><td><input id="esa-sp-b1-s" type="number" min="0" max="10000" step="1" value="234" aria-label="Group B easier stratum successes" style="max-width:100%;width:90px"></td><td><input id="esa-sp-b1-n" type="number" min="1" max="10000" step="1" value="270" aria-label="Group B easier stratum total" style="max-width:100%;width:90px"></td><td id="esa-sp-b1-rate">—</td></tr>
+            <tr><th scope="row">Stratum 2 (harder)</th><td>A</td><td><input id="esa-sp-a2-s" type="number" min="0" max="10000" step="1" value="192" aria-label="Group A harder stratum successes" style="max-width:100%;width:90px"></td><td><input id="esa-sp-a2-n" type="number" min="1" max="10000" step="1" value="263" aria-label="Group A harder stratum total" style="max-width:100%;width:90px"></td><td id="esa-sp-a2-rate">—</td></tr>
+            <tr><th scope="row">Stratum 2 (harder)</th><td>B</td><td><input id="esa-sp-b2-s" type="number" min="0" max="10000" step="1" value="55" aria-label="Group B harder stratum successes" style="max-width:100%;width:90px"></td><td><input id="esa-sp-b2-n" type="number" min="1" max="10000" step="1" value="80" aria-label="Group B harder stratum total" style="max-width:100%;width:90px"></td><td id="esa-sp-b2-rate">—</td></tr>
           </tbody>
         </table>
       </div>
@@ -327,12 +327,12 @@ translation_pair: bias-and-confounding
       <p id="esa-sp-status" role="status" aria-live="polite"></p>
       <div role="region" tabindex="0" aria-label="Pooled and standardized rates" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
         <table style="min-width:500px;width:100%">
-          <thead><tr><th>Comparison</th><th>Group A</th><th>Group B</th><th>Higher rate</th></tr></thead>
+          <thead><tr><th scope="col">Comparison</th><th scope="col">Group A</th><th scope="col">Group B</th><th scope="col">Higher rate</th></tr></thead>
           <tbody>
-            <tr><th>Stratum 1</th><td id="esa-sp-a1-out">—</td><td id="esa-sp-b1-out">—</td><td id="esa-sp-winner1">—</td></tr>
-            <tr><th>Stratum 2</th><td id="esa-sp-a2-out">—</td><td id="esa-sp-b2-out">—</td><td id="esa-sp-winner2">—</td></tr>
-            <tr><th>Pooled (all observations)</th><td id="esa-sp-a-pooled">—</td><td id="esa-sp-b-pooled">—</td><td id="esa-sp-winner-pooled">—</td></tr>
-            <tr><th>Equal-stratum standardized (50% each)</th><td id="esa-sp-a-standard">—</td><td id="esa-sp-b-standard">—</td><td id="esa-sp-winner-standard">—</td></tr>
+            <tr><th scope="row">Stratum 1</th><td id="esa-sp-a1-out">—</td><td id="esa-sp-b1-out">—</td><td id="esa-sp-winner1">—</td></tr>
+            <tr><th scope="row">Stratum 2</th><td id="esa-sp-a2-out">—</td><td id="esa-sp-b2-out">—</td><td id="esa-sp-winner2">—</td></tr>
+            <tr><th scope="row">Pooled (all observations)</th><td id="esa-sp-a-pooled">—</td><td id="esa-sp-b-pooled">—</td><td id="esa-sp-winner-pooled">—</td></tr>
+            <tr><th scope="row">Equal-stratum standardized (50% each)</th><td id="esa-sp-a-standard">—</td><td id="esa-sp-b-standard">—</td><td id="esa-sp-winner-standard">—</td></tr>
           </tbody>
         </table>
       </div>
@@ -444,8 +444,8 @@ translation_pair: bias-and-confounding
 
         <thead>
           <tr>
-            <th>Concept</th>
-            <th>Description</th>
+            <th scope="col">Concept</th>
+            <th scope="col">Description</th>
           </tr>
         </thead>
 

@@ -281,8 +281,8 @@ translation_pair: gamma-distribution
         <thead>
 
           <tr>
-            <th>Shape α</th>
-            <th>Interpretation</th>
+            <th scope="col">Shape α</th>
+            <th scope="col">Interpretation</th>
           </tr>
 
         </thead>
@@ -549,8 +549,8 @@ translation_pair: gamma-distribution
         <thead>
 
           <tr>
-            <th>Distribution</th>
-            <th>Relationship</th>
+            <th scope="col">Distribution</th>
+            <th scope="col">Relationship</th>
           </tr>
 
         </thead>

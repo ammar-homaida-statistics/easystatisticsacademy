@@ -333,8 +333,8 @@ translation_pair: outliers-and-influence
 
         <thead>
           <tr>
-            <th>Concept</th>
-            <th>Main Idea</th>
+            <th scope="col">Concept</th>
+            <th scope="col">Main Idea</th>
           </tr>
         </thead>
 

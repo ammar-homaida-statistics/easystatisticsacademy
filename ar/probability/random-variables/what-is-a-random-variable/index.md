@@ -34,7 +34,7 @@ math: true
 <p id="esa-rv-error" role="alert" hidden>احتمال الصورة يجب أن يكون بين الصفر والواحد.</p>
 <div id="esa-rv-results" aria-live="polite">
 <div class="table-wrap"><table><caption>النتائج الأولية والقيم العددية واحتمالاتها</caption>
-<thead><tr><th>النتيجة</th><th>قيمة X</th><th>احتمال النتيجة</th></tr></thead><tbody>
+<thead><tr><th scope="col">النتيجة</th><th scope="col">قيمة X</th><th scope="col">احتمال النتيجة</th></tr></thead><tbody>
 <tr><th scope="row" dir="ltr">TT</th><td><output id="esa-rv-tt-x">0</output></td><td><output id="esa-rv-tt-p">0.2500</output></td></tr>
 <tr><th scope="row" dir="ltr">TH</th><td><output id="esa-rv-th-x">1</output></td><td><output id="esa-rv-th-p">0.2500</output></td></tr>
 <tr><th scope="row" dir="ltr">HT</th><td><output id="esa-rv-ht-x">1</output></td><td><output id="esa-rv-ht-p">0.2500</output></td></tr>

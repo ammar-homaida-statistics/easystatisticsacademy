@@ -121,8 +121,8 @@ translation_pair: design-and-conclusions
 
         <thead>
           <tr>
-            <th>Design Type</th>
-            <th>Primary Conclusion</th>
+            <th scope="col">Design Type</th>
+            <th scope="col">Primary Conclusion</th>
           </tr>
         </thead>
 
@@ -353,8 +353,8 @@ translation_pair: design-and-conclusions
 
         <thead>
           <tr>
-            <th>Concept</th>
-            <th>Question</th>
+            <th scope="col">Concept</th>
+            <th scope="col">Question</th>
           </tr>
         </thead>
 

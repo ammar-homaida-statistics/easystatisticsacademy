@@ -64,7 +64,7 @@ translation_pair: what-is-center
 <img src="{{ 'descriptive/images/three-measures-of-center.png' | relative_url }}" width="1000" height="400" alt="المتوسط الحسابي والوسيط والمنوال بوصفها مقاييس للمركز" style="margin-top:15px;max-width:100%;height:auto">
 <p>يستخدم الإحصاء عادةً ثلاثة مقاييس للمركز:</p>
 <div class="table-wrap"><table>
-<thead><tr><th>المقياس</th><th>الوصف</th></tr></thead>
+<thead><tr><th scope="col">المقياس</th><th scope="col">الوصف</th></tr></thead>
 <tbody>
 <tr><td>المتوسط الحسابي</td><td>المعدّل الحسابي للقيم</td></tr>
 <tr><td>الوسيط</td><td>المشاهدة الوسطى</td></tr>

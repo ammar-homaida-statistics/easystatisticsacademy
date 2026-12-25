@@ -204,8 +204,8 @@ translation_pair: ci-for-mean-sigma-unknown-t
 
         <thead>
           <tr>
-            <th>Symbol</th>
-            <th>Meaning</th>
+            <th scope="col">Symbol</th>
+            <th scope="col">Meaning</th>
           </tr>
         </thead>
 
@@ -427,9 +427,9 @@ translation_pair: ci-for-mean-sigma-unknown-t
         <thead>
 
           <tr>
-            <th>Feature</th>
-            <th>z Interval</th>
-            <th>t Interval</th>
+            <th scope="col">Feature</th>
+            <th scope="col">z Interval</th>
+            <th scope="col">t Interval</th>
           </tr>
 
         </thead>

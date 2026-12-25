@@ -368,8 +368,8 @@ translation_pair: rep-mini-case-study-end-to-end
         <thead>
 
           <tr>
-            <th>Topic</th>
-            <th>Application</th>
+            <th scope="col">Topic</th>
+            <th scope="col">Application</th>
           </tr>
 
         </thead>

@@ -164,8 +164,8 @@ H_1:p_1\ne p_2
 
         <thead>
           <tr>
-            <th>Alternative</th>
-            <th>Interpretation</th>
+            <th scope="col">Alternative</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 
@@ -263,7 +263,7 @@ p_1-p_2
 <p id="esa-2p-error" role="alert" hidden></p>
 <div id="esa-2p-results" aria-live="polite" aria-atomic="true">
 <div class="table-wrap"><table><caption>Two independent observed sample proportions</caption>
-<thead><tr><th>Measure</th><th>Group A</th><th>Group B</th></tr></thead>
+<thead><tr><th scope="col">Measure</th><th scope="col">Group A</th><th scope="col">Group B</th></tr></thead>
 <tbody><tr><th scope="row">Observed proportion</th><td><output id="esa-2p-p1"></output></td><td><output id="esa-2p-p2"></output></td></tr></tbody>
 </table></div>
 <p><strong>Difference p̂₁−p̂₂:</strong> <output id="esa-2p-diff"></output>.
@@ -538,9 +538,9 @@ H_0
         <thead>
 
           <tr>
-            <th>Feature</th>
-            <th>One-Proportion Z</th>
-            <th>Two-Proportion Z</th>
+            <th scope="col">Feature</th>
+            <th scope="col">One-Proportion Z</th>
+            <th scope="col">Two-Proportion Z</th>
           </tr>
 
         </thead>

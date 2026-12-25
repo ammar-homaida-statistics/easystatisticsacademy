@@ -42,8 +42,8 @@ translation_pair: checking-assumptions
       </a>
 
       <a class="btn btn-outline"
-         href="/applied-statistics/effect-sizes/" hreflang="en" lang="en" dir="ltr">
-         Next: Effect Sizes (English)
+         href="/ar/applied-statistics/effect-sizes/">
+         التالي: أحجام الأثر ←
       </a>
 
     </div>
@@ -501,8 +501,8 @@ translation_pair: checking-assumptions
       </a>
 
       <a class="btn"
-         href="/applied-statistics/effect-sizes/" hreflang="en" lang="en" dir="ltr">
-         Next: Effect Sizes (English)
+         href="/ar/applied-statistics/effect-sizes/">
+         التالي: أحجام الأثر ←
       </a>
 
     </div>

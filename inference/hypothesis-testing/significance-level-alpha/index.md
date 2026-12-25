@@ -174,8 +174,8 @@ translation_pair: significance-level-alpha
 
         <thead>
           <tr>
-            <th>α</th>
-            <th>Usage</th>
+            <th scope="col">α</th>
+            <th scope="col">Usage</th>
           </tr>
         </thead>
 
@@ -309,8 +309,8 @@ p=0.18>\alpha=0.05
 
         <thead>
           <tr>
-            <th>Decision</th>
-            <th>Meaning</th>
+            <th scope="col">Decision</th>
+            <th scope="col">Meaning</th>
           </tr>
         </thead>
 
@@ -359,8 +359,8 @@ p=0.18>\alpha=0.05
 
         <thead>
           <tr>
-            <th>Confidence Level</th>
-            <th>Equivalent α</th>
+            <th scope="col">Confidence Level</th>
+            <th scope="col">Equivalent α</th>
           </tr>
         </thead>
 

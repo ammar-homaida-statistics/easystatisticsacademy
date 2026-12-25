@@ -121,8 +121,8 @@ translation_pair: interpreting-effect-sizes
 
         <thead>
           <tr>
-            <th>Measure</th>
-            <th>Main Question</th>
+            <th scope="col">Measure</th>
+            <th scope="col">Main Question</th>
           </tr>
         </thead>
 
@@ -179,7 +179,9 @@ translation_pair: interpreting-effect-sizes
     </p>
 
     <p>
-      Standardized effect sizes remove units and place effects on a common scale.
+      Standardized effect sizes remove units and express effects in standard deviations.
+      This makes studies comparable only when their populations have a similar spread:
+      a gain of 4 points is d = 0.40 where the standard deviation is 10, and d = 0.80 where it is 5.
     </p>
 
     <h2>Cohen's d</h2>
@@ -216,8 +218,8 @@ translation_pair: interpreting-effect-sizes
 
         <thead>
           <tr>
-            <th>Cohen's d</th>
-            <th>Traditional Interpretation</th>
+            <th scope="col">Cohen's d</th>
+            <th scope="col">Traditional Interpretation</th>
           </tr>
         </thead>
 
@@ -609,7 +611,7 @@ translation_pair: interpreting-effect-sizes
 
         <li>Raw effect sizes retain original measurement units</li>
 
-        <li>Standardized effect sizes allow comparison across studies</li>
+        <li>Standardized effect sizes help to compare studies with different scales, if their populations have a similar spread</li>
 
         <li>Cohen's d is a common measure of standardized mean differences; Hedges' g corrects its small-sample bias</li>
 

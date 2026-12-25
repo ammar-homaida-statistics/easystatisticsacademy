@@ -139,8 +139,8 @@ translation_pair: vis-choosing-the-right-graph
         <thead>
 
           <tr>
-            <th>Variable Type</th>
-            <th>Examples</th>
+            <th scope="col">Variable Type</th>
+            <th scope="col">Examples</th>
           </tr>
 
         </thead>
@@ -186,8 +186,8 @@ translation_pair: vis-choosing-the-right-graph
         <thead>
 
           <tr>
-            <th>Goal</th>
-            <th>Recommended Graph</th>
+            <th scope="col">Goal</th>
+            <th scope="col">Recommended Graph</th>
           </tr>
 
         </thead>
@@ -229,8 +229,8 @@ translation_pair: vis-choosing-the-right-graph
         <thead>
 
           <tr>
-            <th>Goal</th>
-            <th>Recommended Graph</th>
+            <th scope="col">Goal</th>
+            <th scope="col">Recommended Graph</th>
           </tr>
 
         </thead>
@@ -272,8 +272,8 @@ translation_pair: vis-choosing-the-right-graph
         <thead>
 
           <tr>
-            <th>Question</th>
-            <th>Recommended Graph</th>
+            <th scope="col">Question</th>
+            <th scope="col">Recommended Graph</th>
           </tr>
 
         </thead>
@@ -312,8 +312,8 @@ translation_pair: vis-choosing-the-right-graph
         <thead>
 
           <tr>
-            <th>Question</th>
-            <th>Recommended Graph</th>
+            <th scope="col">Question</th>
+            <th scope="col">Recommended Graph</th>
           </tr>
 
         </thead>
@@ -554,8 +554,8 @@ Choosing the correct graph follows the same principles discussed in this lesson.
 
 <thead>
 <tr>
-<th>Goal</th>
-<th>SPSS Graph</th>
+<th scope="col">Goal</th>
+<th scope="col">SPSS Graph</th>
 </tr>
 </thead>
 

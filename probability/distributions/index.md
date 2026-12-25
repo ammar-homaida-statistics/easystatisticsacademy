@@ -592,8 +592,8 @@ translation_pair: distributions-hub
           <thead>
 
             <tr>
-              <th>Distribution Family</th>
-              <th>Typical Use</th>
+              <th scope="col">Distribution Family</th>
+              <th scope="col">Typical Use</th>
             </tr>
 
           </thead>

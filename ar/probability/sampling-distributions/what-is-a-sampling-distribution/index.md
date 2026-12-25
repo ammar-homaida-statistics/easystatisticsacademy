@@ -163,8 +163,8 @@ translation_pair: sd-what-is-sampling-distribution
         <thead>
 
           <tr>
-            <th>توزيع المجتمع</th>
-            <th>توزيع المعاينة</th>
+            <th scope="col">توزيع المجتمع</th>
+            <th scope="col">توزيع المعاينة</th>
           </tr>
 
         </thead>

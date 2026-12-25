@@ -201,8 +201,8 @@ commonly used in statistical datasets.
 
         <thead>
           <tr>
-            <th>Dataset</th>
-            <th>Represents</th>
+            <th scope="col">Dataset</th>
+            <th scope="col">Represents</th>
           </tr>
         </thead>
 
@@ -283,10 +283,10 @@ and columns for variables.
 
         <thead>
           <tr>
-            <th>Patient ID</th>
-            <th>Age</th>
-            <th>Blood Pressure</th>
-            <th>Smoker</th>
+            <th scope="col">Patient ID</th>
+            <th scope="col">Age</th>
+            <th scope="col">Blood Pressure</th>
+            <th scope="col">Smoker</th>
           </tr>
         </thead>
 

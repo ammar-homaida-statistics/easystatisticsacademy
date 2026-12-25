@@ -262,8 +262,8 @@ translation_pair: comparisons-vs-relationships
 
         <thead>
           <tr>
-            <th>Question</th>
-            <th>Focus</th>
+            <th scope="col">Question</th>
+            <th scope="col">Focus</th>
           </tr>
         </thead>
 
@@ -298,8 +298,8 @@ translation_pair: comparisons-vs-relationships
 
         <thead>
           <tr>
-            <th>Question</th>
-            <th>Focus</th>
+            <th scope="col">Question</th>
+            <th scope="col">Focus</th>
           </tr>
         </thead>
 

@@ -567,8 +567,8 @@ translation_pair: ev-variance-rules
         <thead>
 
           <tr>
-            <th>Quantity</th>
-            <th>Addition Rule</th>
+            <th scope="col">Quantity</th>
+            <th scope="col">Addition Rule</th>
           </tr>
 
         </thead>

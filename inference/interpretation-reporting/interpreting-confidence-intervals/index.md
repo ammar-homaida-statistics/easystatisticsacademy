@@ -239,8 +239,8 @@ translation_pair: interpreting-confidence-intervals
 
         <thead>
           <tr>
-            <th>Interval Width</th>
-            <th>Interpretation</th>
+            <th scope="col">Interval Width</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 
@@ -278,8 +278,8 @@ translation_pair: interpreting-confidence-intervals
 
         <thead>
           <tr>
-            <th>Confidence Level</th>
-            <th>Typical Width</th>
+            <th scope="col">Confidence Level</th>
+            <th scope="col">Typical Width</th>
           </tr>
         </thead>
 

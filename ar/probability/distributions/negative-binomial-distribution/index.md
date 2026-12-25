@@ -170,7 +170,7 @@ E[X]=\frac{5}{0.25}=20.
 <script src="{{ '/js/negative-binomial-waiting-explorer.js' | relative_url }}" defer></script>
 
 <h2>مقارنة الهندسي والسالب ذي الحدين</h2>
-<div class="table-wrap"><table><thead><tr><th>التوزيع</th><th>ما الذي ينمذجه؟</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th scope="col">التوزيع</th><th scope="col">ما الذي ينمذجه؟</th></tr></thead><tbody>
 <tr><td>الهندسي</td><td>عدد المحاولات حتى أول نجاح فقط.</td></tr>
 <tr><td>السالب ذو الحدين</td><td>عدد المحاولات حتى تحقيق <span dir="ltr">r</span> نجاحات.</td></tr>
 </tbody></table></div>

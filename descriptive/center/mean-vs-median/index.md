@@ -146,8 +146,8 @@ translation_pair: mean-median
         <thead>
 
           <tr>
-            <th>Measure</th>
-            <th>Definition</th>
+            <th scope="col">Measure</th>
+            <th scope="col">Definition</th>
           </tr>
 
         </thead>
@@ -352,8 +352,8 @@ The outlier shifts the mean toward the extreme value, while the median remains s
         <thead>
 
           <tr>
-            <th>Mean</th>
-            <th>Median</th>
+            <th scope="col">Mean</th>
+            <th scope="col">Median</th>
           </tr>
 
         </thead>
@@ -501,8 +501,8 @@ The relative positions of the mean and median provide clues about distribution s
         <thead>
 
           <tr>
-            <th>Relationship</th>
-            <th>Possible Interpretation</th>
+            <th scope="col">Relationship</th>
+            <th scope="col">Possible Interpretation</th>
           </tr>
 
         </thead>

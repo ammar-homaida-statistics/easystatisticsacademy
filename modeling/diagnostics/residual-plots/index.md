@@ -366,8 +366,8 @@ translation_pair: residual-plots
 
         <thead>
           <tr>
-            <th>Pattern</th>
-            <th>Possible Interpretation</th>
+            <th scope="col">Pattern</th>
+            <th scope="col">Possible Interpretation</th>
           </tr>
         </thead>
 

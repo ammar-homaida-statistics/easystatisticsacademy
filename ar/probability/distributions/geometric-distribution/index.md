@@ -201,7 +201,7 @@ P(X=11\mid X>10)=\frac12.
 <p>هذه هي <strong>مغالطة المقامر</strong>. في التجارب المستقلة لا يتغير احتمال النجاح بسبب ما وقع في الماضي.</p>
 
 <h2>التوزيع الهندسي مقابل التوزيع ذي الحدين</h2>
-<div class="table-wrap"><table><thead><tr><th>التوزيع</th><th>السؤال</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th scope="col">التوزيع</th><th scope="col">السؤال</th></tr></thead><tbody>
 <tr><td>ذو الحدين</td><td>كم نجاحًا يحدث ضمن عدد <strong>ثابت</strong> من المحاولات؟</td></tr>
 <tr><td>الهندسي</td><td>كم محاولة نحتاج حتى وقوع <strong>أول نجاح</strong>؟</td></tr>
 </tbody></table></div>

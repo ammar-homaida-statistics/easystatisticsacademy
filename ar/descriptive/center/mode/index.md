@@ -116,7 +116,7 @@ translation_pair: mode
 <p>تلخّص المقاييس الثلاثة جوانب مختلفة من البيانات نفسها. تأمّل:</p>
 <div class="example-box"><p dir="ltr">1, 2, 2, 3, 10</p></div>
 <div class="table-wrap"><table>
-<thead><tr><th>المقياس</th><th>القيمة</th></tr></thead>
+<thead><tr><th scope="col">المقياس</th><th scope="col">القيمة</th></tr></thead>
 <tbody dir="ltr">
 <tr><td dir="rtl">المنوال</td><td>2</td></tr>
 <tr><td dir="rtl">الوسيط</td><td>2</td></tr>

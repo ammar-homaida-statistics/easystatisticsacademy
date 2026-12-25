@@ -71,7 +71,7 @@ s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}},\qquad n\ge 2
 <div role="region" tabindex="0" aria-label="جدول الانحرافات القابل للتمرير" style="max-width:100%;overflow-x:auto;overscroll-behavior-x:contain">
 <table style="width:100%;min-width:480px">
 <caption>إسهام كل مشاهدة في مجموع مربعات الانحرافات</caption>
-<thead><tr><th>الترتيب</th><th>القيمة</th><th>الانحراف عن المتوسط</th><th>مربع الانحراف</th></tr></thead><tbody id="esa-sd-table"></tbody>
+<thead><tr><th scope="col">الترتيب</th><th scope="col">القيمة</th><th scope="col">الانحراف عن المتوسط</th><th scope="col">مربع الانحراف</th></tr></thead><tbody id="esa-sd-table"></tbody>
 </table></div>
 <p><strong>وحدات القياس:</strong> إذا قسنا الأطوال بالسنتيمتر كان الانحراف المعياري بالسنتيمتر،
 في حين يُقاس التباين بالسنتيمتر المربع. تكون القيمتان صفراً إذا تساوت المشاهدات.
@@ -80,7 +80,7 @@ s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}},\qquad n\ge 2
 </section><script src="/js/standard-deviation-lab.js" defer></script>
 
 <h2>الصلة بين التباين والانحراف المعياري</h2>
-<div class="table-wrap"><table><thead><tr><th>المقياس</th><th>الرمز</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th scope="col">المقياس</th><th scope="col">الرمز</th></tr></thead><tbody>
 <tr><td>تباين العينة</td><td dir="ltr">s²</td></tr>
 <tr><td>الانحراف المعياري للعينة</td><td dir="ltr">s</td></tr>
 <tr><td>تباين المجتمع</td><td dir="ltr">σ²</td></tr>
@@ -132,7 +132,7 @@ s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}},\qquad n\ge 2
 <h2>القاعدة التجريبية 68–95–99.7</h2>
 <p>في <strong>التوزيع الطبيعي</strong> المتماثل ذي الشكل الجرسي، تقع تقريباً النسب التالية
 من المشاهدات حول متوسط المجتمع:</p>
-<div class="table-wrap"><table><thead><tr><th>المجال حول المتوسط</th><th>النسبة التقريبية</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th scope="col">المجال حول المتوسط</th><th scope="col">النسبة التقريبية</th></tr></thead><tbody>
 <tr><td>المتوسط ± انحراف معياري واحد</td><td>68%</td></tr>
 <tr><td>المتوسط ± انحرافين معياريين</td><td>95%</td></tr>
 <tr><td>المتوسط ± ثلاثة انحرافات معيارية</td><td>99.7%</td></tr>

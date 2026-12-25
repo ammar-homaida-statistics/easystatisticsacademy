@@ -318,9 +318,9 @@ translation_pair: model-comparison
 
         <thead>
           <tr>
-            <th>Model</th>
-            <th>Predictors</th>
-            <th>Adjusted R²</th>
+            <th scope="col">Model</th>
+            <th scope="col">Predictors</th>
+            <th scope="col">Adjusted R²</th>
           </tr>
         </thead>
 
@@ -430,8 +430,8 @@ translation_pair: model-comparison
 
         <thead>
           <tr>
-            <th>Goal</th>
-            <th>Common Priority</th>
+            <th scope="col">Goal</th>
+            <th scope="col">Common Priority</th>
           </tr>
         </thead>
 

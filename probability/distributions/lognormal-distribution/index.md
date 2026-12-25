@@ -405,9 +405,9 @@ math: true
         <thead>
 
           <tr>
-            <th>Feature</th>
-            <th>Normal</th>
-            <th>Lognormal</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Normal</th>
+            <th scope="col">Lognormal</th>
           </tr>
 
         </thead>

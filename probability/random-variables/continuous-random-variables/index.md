@@ -195,8 +195,8 @@ math: true
         <thead>
 
           <tr>
-            <th>Discrete</th>
-            <th>Continuous</th>
+            <th scope="col">Discrete</th>
+            <th scope="col">Continuous</th>
           </tr>
 
         </thead>

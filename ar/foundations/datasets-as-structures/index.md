@@ -69,9 +69,9 @@ translation_pair: fnd-datasets-as-structures
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
       <thead>
         <tr style="background:#f3f4f6;">
-          <th style="padding:10px; border:1px solid #ddd;">الطالب</th>
-          <th style="padding:10px; border:1px solid #ddd;">العمر</th>
-          <th style="padding:10px; border:1px solid #ddd;">الدرجة</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">الطالب</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">العمر</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">الدرجة</th>
         </tr>
       </thead>
       <tbody>
@@ -230,9 +230,9 @@ translation_pair: fnd-datasets-as-structures
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
       <thead>
         <tr style="background:#f3f4f6;">
-          <th style="padding:10px; border:1px solid #ddd;">الطالب</th>
-          <th style="padding:10px; border:1px solid #ddd;">الاختبار 1</th>
-          <th style="padding:10px; border:1px solid #ddd;">الاختبار 2</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">الطالب</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">الاختبار 1</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">الاختبار 2</th>
         </tr>
       </thead>
       <tbody>
@@ -249,9 +249,9 @@ translation_pair: fnd-datasets-as-structures
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
       <thead>
         <tr style="background:#f3f4f6;">
-          <th style="padding:10px; border:1px solid #ddd;">الطالب</th>
-          <th style="padding:10px; border:1px solid #ddd;">الاختبار</th>
-          <th style="padding:10px; border:1px solid #ddd;">الدرجة</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">الطالب</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">الاختبار</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">الدرجة</th>
         </tr>
       </thead>
       <tbody>

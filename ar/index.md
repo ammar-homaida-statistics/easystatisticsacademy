@@ -17,6 +17,7 @@ lang: ar
 <p><a href="/ar/glossary/"><strong>مسرد المصطلحات الإحصائية — 92 مصطلحًا بالعربية والإنجليزية مع بحث</strong></a></p>
 <p><a href="/ar/software/import-to-description/"><strong>البرمجيات، الدليل 1 — من ملف CSV إلى الوصف في R وPython</strong></a></p>
 <p><a href="/ar/software/compare-two-groups/"><strong>البرمجيات، الدليل 2 — مقارنة مجموعتين في R وPython</strong></a></p>
+<p><a href="/ar/software/two-categorical-variables/"><strong>البرمجيات، الدليل 3 — متغيران فئويان في R وPython</strong></a></p>
 <p><a href="/ar/inference/classical-tests/"><strong>قسم الاختبارات الإحصائية الكلاسيكية — جميع الدروس وأداة اختيار الاختبار</strong></a></p>
 <p><a href="/ar/inference/classical-tests/post-hoc-tests-and-multiple-comparisons-preview/">الاختبارات اللاحقة والمقارنات المتعددة — توكي–كريمر وبونفيروني وهولم مع مختبرين تفاعليين</a></p>
 <p><a href="/ar/inference/classical-tests/one-way-anova-f-test/">تحليل التباين الأحادي واختبار F — مع تحليل ويلش ومختبر تفاعلي</a></p>
@@ -303,6 +304,12 @@ lang: ar
 <p><a href="/ar/applied-statistics/assumptions/common-assumptions/">الافتراضات الشائعة — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/assumptions/violations/">مخالفة الافتراضات — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/assumptions/checking/">فحص الافتراضات — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/effect-sizes/">أحجام الأثر والتفسير — صفحة الوحدة، خمسة دروس عربية</a></p>
+<p><a href="/ar/applied-statistics/effect-sizes/what-is-effect-size/">ما حجم الأثر؟ — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/effect-sizes/statistical-vs-practical-significance/">الدلالة الإحصائية مقابل الأهمية العملية — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/effect-sizes/direction-and-strength/">اتجاه الأثر وقوته — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/effect-sizes/confidence-intervals-in-interpretation/">فترات الثقة في التفسير — درس عربي مع مستكشف تفاعلي</a></p>
+<p><a href="/ar/applied-statistics/effect-sizes/common-interpretation-mistakes/">أخطاء التفسير الشائعة — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/case-study/">دراسة حالة: من السؤال إلى التقرير — الإحصاء التطبيقي ببيانات حقيقية وبلغتي R وPython</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>

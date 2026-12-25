@@ -491,8 +491,8 @@ translation_pair: negative-binomial-distribution
         <thead>
 
           <tr>
-            <th>Distribution</th>
-            <th>Models</th>
+            <th scope="col">Distribution</th>
+            <th scope="col">Models</th>
           </tr>
 
         </thead>

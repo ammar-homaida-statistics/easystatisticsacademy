@@ -90,8 +90,8 @@ translation_pair: lln-inference-bridge
         <thead>
 
           <tr>
-            <th>Probability</th>
-            <th>Statistics</th>
+            <th scope="col">Probability</th>
+            <th scope="col">Statistics</th>
           </tr>
 
         </thead>
@@ -282,8 +282,8 @@ translation_pair: lln-inference-bridge
         <thead>
 
           <tr>
-            <th>Parameter</th>
-            <th>Point Estimate</th>
+            <th scope="col">Parameter</th>
+            <th scope="col">Point Estimate</th>
           </tr>
 
         </thead>

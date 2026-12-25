@@ -114,8 +114,8 @@ translation_pair: rep-mini-case-study-end-to-end
 <table>
 <thead>
 <tr>
-<th>الموضوع</th>
-<th>التطبيق</th>
+<th scope="col">الموضوع</th>
+<th scope="col">التطبيق</th>
 </tr>
 </thead>
 <tbody>

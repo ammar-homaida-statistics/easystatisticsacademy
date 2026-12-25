@@ -192,8 +192,8 @@ H_1:p\ne p_0
 
         <thead>
           <tr>
-            <th>Alternative Hypothesis</th>
-            <th>Interpretation</th>
+            <th scope="col">Alternative Hypothesis</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 
@@ -329,7 +329,7 @@ Z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}
 <strong>Normal p-value:</strong> <output id="esa-op-pvalue"></output>.</p>
 <p><strong>Estimated (Wald) SE:</strong> <output id="esa-op-seWald"></output>.</p>
 <div class="table-wrap"><table><caption>Approximate two-sided 95% confidence intervals for the population proportion</caption>
-<thead><tr><th>Interval method</th><th>Lower limit</th><th>Upper limit</th></tr></thead>
+<thead><tr><th scope="col">Interval method</th><th scope="col">Lower limit</th><th scope="col">Upper limit</th></tr></thead>
 <tbody>
 <tr><th scope="row">Wald</th><td><output id="esa-op-waldLower"></output></td><td><output id="esa-op-waldUpper"></output></td></tr>
 <tr><th scope="row">Wilson score</th><td><output id="esa-op-wilsonLower"></output></td><td><output id="esa-op-wilsonUpper"></output></td></tr>

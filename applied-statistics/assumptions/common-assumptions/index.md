@@ -255,8 +255,8 @@ translation_pair: common-assumptions
 
         <thead>
           <tr>
-            <th>Assumption</th>
-            <th>Main Concern</th>
+            <th scope="col">Assumption</th>
+            <th scope="col">Main Concern</th>
           </tr>
         </thead>
 

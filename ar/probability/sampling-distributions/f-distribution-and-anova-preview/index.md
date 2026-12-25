@@ -303,8 +303,8 @@ translation_pair: sd-f-distribution
         <thead>
 
           <tr>
-            <th>قيمة <span dir="ltr">F</span></th>
-            <th>التفسير</th>
+            <th scope="col">قيمة <span dir="ltr">F</span></th>
+            <th scope="col">التفسير</th>
           </tr>
 
         </thead>
@@ -387,8 +387,8 @@ translation_pair: sd-f-distribution
         <thead>
 
           <tr>
-            <th>التوزيع</th>
-            <th>الاستعمال الرئيس</th>
+            <th scope="col">التوزيع</th>
+            <th scope="col">الاستعمال الرئيس</th>
           </tr>
 
         </thead>

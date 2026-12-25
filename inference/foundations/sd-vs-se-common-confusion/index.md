@@ -170,8 +170,8 @@ translation_pair: inf-sd-vs-se-common-confusion
         <thead>
 
           <tr>
-            <th>Question</th>
-            <th>Answer</th>
+            <th scope="col">Question</th>
+            <th scope="col">Answer</th>
           </tr>
 
         </thead>
@@ -363,8 +363,8 @@ translation_pair: inf-sd-vs-se-common-confusion
         <thead>
 
           <tr>
-            <th>Distribution</th>
-            <th>Spread Measure</th>
+            <th scope="col">Distribution</th>
+            <th scope="col">Spread Measure</th>
           </tr>
 
         </thead>
@@ -400,8 +400,8 @@ translation_pair: inf-sd-vs-se-common-confusion
         <thead>
 
           <tr>
-            <th>Measure</th>
-            <th>Purpose</th>
+            <th scope="col">Measure</th>
+            <th scope="col">Purpose</th>
           </tr>
 
         </thead>

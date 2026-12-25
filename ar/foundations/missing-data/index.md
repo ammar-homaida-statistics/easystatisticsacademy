@@ -77,7 +77,7 @@ translation_pair: missing-data
 <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="جدول القيم المشاهدة والمفقودة">
 <table style="min-width:420px;width:100%">
 <caption>تُعرض القيم الحقيقية للتوضيح، لكنها لا تدخل في حساب المتوسط المبني على المشاهدات إذا كانت مفقودة.</caption>
-<thead><tr><th>السجل</th><th>المجموعة المشاهدة</th><th>القيمة الحقيقية</th><th>القيمة المتاحة</th><th>القيمة بعد الإكمال</th></tr></thead>
+<thead><tr><th scope="col">السجل</th><th scope="col">المجموعة المشاهدة</th><th scope="col">القيمة الحقيقية</th><th scope="col">القيمة المتاحة</th><th scope="col">القيمة بعد الإكمال</th></tr></thead>
 <tbody id="esa-md-table"></tbody></table>
 </div>
 <p id="esa-md-notes"></p>

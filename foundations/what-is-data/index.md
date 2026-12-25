@@ -139,9 +139,9 @@ translation_pair: fnd-what-is-data
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
       <thead>
         <tr style="background:#f3f4f6;">
-          <th style="padding:10px; border:1px solid #ddd;">Student</th>
-          <th style="padding:10px; border:1px solid #ddd;">Height</th>
-          <th style="padding:10px; border:1px solid #ddd;">Score</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">Student</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">Height</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">Score</th>
         </tr>
       </thead>
       <tbody>

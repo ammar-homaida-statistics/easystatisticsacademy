@@ -68,8 +68,8 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <table>
 <thead>
 <tr>
-<th>فصيلة الدم</th>
-<th>التكرار</th>
+<th scope="col">فصيلة الدم</th>
+<th scope="col">التكرار</th>
 </tr>
 </thead>
 <tbody>
@@ -135,8 +135,8 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <table>
 <thead>
 <tr>
-<th>مخطط الأعمدة</th>
-<th>المدرّج التكراري</th>
+<th scope="col">مخطط الأعمدة</th>
+<th scope="col">المدرّج التكراري</th>
 </tr>
 </thead>
 <tbody>

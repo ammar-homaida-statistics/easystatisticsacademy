@@ -225,8 +225,8 @@ translation_pair: inf-statistics-as-random-variables
         <thead>
 
           <tr>
-            <th>المعلمة</th>
-            <th>الإحصاءة</th>
+            <th scope="col">المعلمة</th>
+            <th scope="col">الإحصاءة</th>
           </tr>
 
         </thead>

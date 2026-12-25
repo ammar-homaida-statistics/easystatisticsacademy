@@ -116,8 +116,8 @@ using functions like COUNTIF().
 
         <thead>
           <tr>
-            <th>Drink</th>
-            <th>Frequency</th>
+            <th scope="col">Drink</th>
+            <th scope="col">Frequency</th>
           </tr>
         </thead>
 
@@ -218,8 +218,8 @@ Frequency tables organize repeated observations into structured summaries.
 
         <thead>
           <tr>
-            <th>Blood Type</th>
-            <th>Frequency</th>
+            <th scope="col">Blood Type</th>
+            <th scope="col">Frequency</th>
           </tr>
         </thead>
 
@@ -284,8 +284,8 @@ the distribution of blood types in the sample.
 
         <thead>
           <tr>
-            <th>Children</th>
-            <th>Frequency</th>
+            <th scope="col">Children</th>
+            <th scope="col">Frequency</th>
           </tr>
         </thead>
 
@@ -377,8 +377,8 @@ the distribution of blood types in the sample.
 
         <thead>
           <tr>
-            <th>Exam Score Interval</th>
-            <th>Frequency</th>
+            <th scope="col">Exam Score Interval</th>
+            <th scope="col">Frequency</th>
           </tr>
         </thead>
 

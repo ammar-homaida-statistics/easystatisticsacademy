@@ -179,8 +179,8 @@ H_1:\mu\ne\mu_0
 
         <thead>
           <tr>
-            <th>Alternative Hypothesis</th>
-            <th>Test Type</th>
+            <th scope="col">Alternative Hypothesis</th>
+            <th scope="col">Test Type</th>
           </tr>
         </thead>
 
@@ -568,9 +568,9 @@ t_{1-\alpha/2,n-1}\ \text{is the t critical value with }n-1\text{ degrees of fre
         <thead>
 
           <tr>
-            <th>Feature</th>
-            <th>Z Test</th>
-            <th>t Test</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Z Test</th>
+            <th scope="col">t Test</th>
           </tr>
 
         </thead>

@@ -255,8 +255,8 @@ translation_pair: inf-statistics-as-random-variables
         <thead>
 
           <tr>
-            <th>Parameter</th>
-            <th>Statistic</th>
+            <th scope="col">Parameter</th>
+            <th scope="col">Statistic</th>
           </tr>
 
         </thead>

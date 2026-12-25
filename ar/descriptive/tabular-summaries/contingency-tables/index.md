@@ -47,7 +47,7 @@ translation_pair: ts-contingency-tables
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th></th><th>مدخّن</th><th>غير مدخّن</th><th>المجموع</th></tr>
+<th scope="col"></th><th scope="col">مدخّن</th><th scope="col">غير مدخّن</th><th scope="col">المجموع</th></tr>
 </thead>
 <tbody>
 <tr>

@@ -162,8 +162,8 @@ math: true
         <thead>
 
           <tr>
-            <th>Parameter</th>
-            <th>Meaning</th>
+            <th scope="col">Parameter</th>
+            <th scope="col">Meaning</th>
           </tr>
 
         </thead>
@@ -447,9 +447,9 @@ P(X=x)=\frac{\binom{K}{x}\binom{N-K}{n-x}}{\binom{N}{n}},
         <thead>
 
           <tr>
-            <th>Feature</th>
-            <th>Binomial</th>
-            <th>Hypergeometric</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Binomial</th>
+            <th scope="col">Hypergeometric</th>
           </tr>
 
         </thead>

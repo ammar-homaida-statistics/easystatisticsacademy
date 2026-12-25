@@ -26,7 +26,7 @@ translation_pair: ts-frequency-tables
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>المشروب</th><th>التكرار</th></tr>
+<th scope="col">المشروب</th><th scope="col">التكرار</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -64,7 +64,7 @@ translation_pair: ts-frequency-tables
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>فصيلة الدم</th><th>التكرار</th></tr>
+<th scope="col">فصيلة الدم</th><th scope="col">التكرار</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -88,7 +88,7 @@ translation_pair: ts-frequency-tables
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>عدد الأطفال</th><th>التكرار</th></tr>
+<th scope="col">عدد الأطفال</th><th scope="col">التكرار</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -124,7 +124,7 @@ translation_pair: ts-frequency-tables
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>فترة درجة الامتحان</th><th>التكرار</th></tr>
+<th scope="col">فترة درجة الامتحان</th><th scope="col">التكرار</th></tr>
 </thead>
 <tbody>
 <tr>

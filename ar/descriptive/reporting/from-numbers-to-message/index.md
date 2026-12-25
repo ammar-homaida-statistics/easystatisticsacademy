@@ -42,8 +42,8 @@ translation_pair: rep-from-numbers-to-message
 <table>
 <thead>
 <tr>
-<th>المستوى</th>
-<th>مثال</th>
+<th scope="col">المستوى</th>
+<th scope="col">مثال</th>
 </tr>
 </thead>
 <tbody>

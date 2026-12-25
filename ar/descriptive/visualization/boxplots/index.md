@@ -38,8 +38,8 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <table>
 <thead>
 <tr>
-<th>الإحصاءة</th>
-<th>الوصف</th>
+<th scope="col">الإحصاءة</th>
+<th scope="col">الوصف</th>
 </tr>
 </thead>
 <tbody>
@@ -88,11 +88,11 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <table>
 <thead>
 <tr>
-<th>الحد الأدنى</th>
-<th>Q1</th>
-<th>الوسيط</th>
-<th>Q3</th>
-<th>الحد الأعلى</th>
+<th scope="col">الحد الأدنى</th>
+<th scope="col">Q1</th>
+<th scope="col">الوسيط</th>
+<th scope="col">Q3</th>
+<th scope="col">الحد الأعلى</th>
 </tr>
 </thead>
 <tbody>
@@ -241,8 +241,8 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <table>
 <thead>
 <tr>
-<th>المخطط الصندوقي</th>
-<th>المدرّج التكراري</th>
+<th scope="col">المخطط الصندوقي</th>
+<th scope="col">المدرّج التكراري</th>
 </tr>
 </thead>
 <tbody>

@@ -275,9 +275,9 @@ translation_pair: aic-bic
 
         <thead>
           <tr>
-            <th>Model</th>
-            <th>AIC</th>
-            <th>BIC</th>
+            <th scope="col">Model</th>
+            <th scope="col">AIC</th>
+            <th scope="col">BIC</th>
           </tr>
         </thead>
 
@@ -349,9 +349,9 @@ translation_pair: aic-bic
 
         <thead>
           <tr>
-            <th>Feature</th>
-            <th>AIC</th>
-            <th>BIC</th>
+            <th scope="col">Feature</th>
+            <th scope="col">AIC</th>
+            <th scope="col">BIC</th>
           </tr>
         </thead>
 

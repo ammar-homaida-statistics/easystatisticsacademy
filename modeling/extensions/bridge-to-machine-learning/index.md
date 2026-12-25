@@ -190,8 +190,8 @@ translation_pair: ext-bridge-to-machine-learning
 
         <thead>
           <tr>
-            <th>Statistical Concept</th>
-            <th>Machine Learning Equivalent</th>
+            <th scope="col">Statistical Concept</th>
+            <th scope="col">Machine Learning Equivalent</th>
           </tr>
         </thead>
 
@@ -374,8 +374,8 @@ translation_pair: ext-bridge-to-machine-learning
 
         <thead>
           <tr>
-            <th>Goal</th>
-            <th>Common Preference</th>
+            <th scope="col">Goal</th>
+            <th scope="col">Common Preference</th>
           </tr>
         </thead>
 

@@ -95,10 +95,10 @@ translation_pair: dv-units-observations-and-variables
 
         <thead>
           <tr>
-            <th>Student</th>
-            <th>Age</th>
-            <th>Major</th>
-            <th>GPA</th>
+            <th scope="col">Student</th>
+            <th scope="col">Age</th>
+            <th scope="col">Major</th>
+            <th scope="col">GPA</th>
           </tr>
         </thead>
 
@@ -230,10 +230,10 @@ while columns represent variables.
 
         <thead>
           <tr>
-            <th>Student</th>
-            <th>Age</th>
-            <th>Major</th>
-            <th>GPA</th>
+            <th scope="col">Student</th>
+            <th scope="col">Age</th>
+            <th scope="col">Major</th>
+            <th scope="col">GPA</th>
           </tr>
         </thead>
 
@@ -311,8 +311,8 @@ while columns represent variables.
 
         <thead>
           <tr>
-            <th>Dataset Part</th>
-            <th>Meaning</th>
+            <th scope="col">Dataset Part</th>
+            <th scope="col">Meaning</th>
           </tr>
         </thead>
 
@@ -409,10 +409,10 @@ In SPSS Data View:
 
         <thead>
           <tr>
-            <th>Patient ID</th>
-            <th>Age</th>
-            <th>Blood Pressure</th>
-            <th>Smoker</th>
+            <th scope="col">Patient ID</th>
+            <th scope="col">Age</th>
+            <th scope="col">Blood Pressure</th>
+            <th scope="col">Smoker</th>
           </tr>
         </thead>
 

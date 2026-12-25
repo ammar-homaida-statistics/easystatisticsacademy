@@ -205,8 +205,8 @@ translation_pair: precision-vs-detectability
 
         <thead>
           <tr>
-            <th>Goal</th>
-            <th>Main Focus</th>
+            <th scope="col">Goal</th>
+            <th scope="col">Main Focus</th>
           </tr>
         </thead>
 
@@ -428,8 +428,8 @@ translation_pair: precision-vs-detectability
 
         <thead>
           <tr>
-            <th>Study Type</th>
-            <th>Primary Goal</th>
+            <th scope="col">Study Type</th>
+            <th scope="col">Primary Goal</th>
           </tr>
         </thead>
 

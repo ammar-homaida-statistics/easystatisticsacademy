@@ -438,8 +438,8 @@ translation_pair: inf-inference-pipeline-estimator-se-ci-test
         <thead>
 
           <tr>
-            <th>Goal</th>
-            <th>Main Output</th>
+            <th scope="col">Goal</th>
+            <th scope="col">Main Output</th>
           </tr>
 
         </thead>

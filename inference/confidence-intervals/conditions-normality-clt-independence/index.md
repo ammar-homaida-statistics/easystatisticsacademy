@@ -299,8 +299,8 @@ translation_pair: conditions-normality-clt-independence
         <thead>
 
           <tr>
-            <th>Sample Size</th>
-            <th>Normal Approximation</th>
+            <th scope="col">Sample Size</th>
+            <th scope="col">Normal Approximation</th>
           </tr>
 
         </thead>

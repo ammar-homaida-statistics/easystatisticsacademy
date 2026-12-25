@@ -44,7 +44,7 @@ translation_pair: dv-categorical-vs-numerical
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>المتغير</th><th>الفئات الممكنة</th></tr>
+<th scope="col">المتغير</th><th scope="col">الفئات الممكنة</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -67,7 +67,7 @@ translation_pair: dv-categorical-vs-numerical
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>المتغير</th><th>أمثلة على القيم</th></tr>
+<th scope="col">المتغير</th><th scope="col">أمثلة على القيم</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -92,7 +92,7 @@ translation_pair: dv-categorical-vs-numerical
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>فئوي</th><th>عددي</th></tr>
+<th scope="col">فئوي</th><th scope="col">عددي</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -133,7 +133,7 @@ translation_pair: dv-categorical-vs-numerical
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>المتغير</th><th>المعنى</th><th>النوع</th></tr>
+<th scope="col">المتغير</th><th scope="col">المعنى</th><th scope="col">النوع</th></tr>
 </thead>
 <tbody>
 <tr>

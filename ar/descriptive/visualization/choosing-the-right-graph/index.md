@@ -41,8 +41,8 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <table>
 <thead>
 <tr>
-<th>نوع المتغير</th>
-<th>أمثلة</th>
+<th scope="col">نوع المتغير</th>
+<th scope="col">أمثلة</th>
 </tr>
 </thead>
 <tbody>
@@ -68,8 +68,8 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <table>
 <thead>
 <tr>
-<th>الهدف</th>
-<th>الرسم الموصى به</th>
+<th scope="col">الهدف</th>
+<th scope="col">الرسم الموصى به</th>
 </tr>
 </thead>
 <tbody>
@@ -91,8 +91,8 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <table>
 <thead>
 <tr>
-<th>الهدف</th>
-<th>الرسم الموصى به</th>
+<th scope="col">الهدف</th>
+<th scope="col">الرسم الموصى به</th>
 </tr>
 </thead>
 <tbody>
@@ -117,8 +117,8 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <table>
 <thead>
 <tr>
-<th>السؤال</th>
-<th>الرسم الموصى به</th>
+<th scope="col">السؤال</th>
+<th scope="col">الرسم الموصى به</th>
 </tr>
 </thead>
 <tbody>
@@ -136,8 +136,8 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <table>
 <thead>
 <tr>
-<th>السؤال</th>
-<th>الرسم الموصى به</th>
+<th scope="col">السؤال</th>
+<th scope="col">الرسم الموصى به</th>
 </tr>
 </thead>
 <tbody>
@@ -256,8 +256,8 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <table>
 <thead>
 <tr>
-<th>الهدف</th>
-<th>الرسم في SPSS</th>
+<th scope="col">الهدف</th>
+<th scope="col">الرسم في SPSS</th>
 </tr>
 </thead>
 <tbody>

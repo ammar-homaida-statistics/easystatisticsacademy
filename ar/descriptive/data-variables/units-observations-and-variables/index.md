@@ -22,7 +22,7 @@ translation_pair: dv-units-observations-and-variables
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>الطالب</th><th>العمر</th><th>التخصص</th><th>المعدل التراكمي (GPA)</th></tr>
+<th scope="col">الطالب</th><th scope="col">العمر</th><th scope="col">التخصص</th><th scope="col">المعدل التراكمي (GPA)</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -72,7 +72,7 @@ translation_pair: dv-units-observations-and-variables
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>الطالب</th><th>العمر</th><th>التخصص</th><th>المعدل التراكمي (GPA)</th></tr>
+<th scope="col">الطالب</th><th scope="col">العمر</th><th scope="col">التخصص</th><th scope="col">المعدل التراكمي (GPA)</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -102,7 +102,7 @@ translation_pair: dv-units-observations-and-variables
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>جزء البيانات</th><th>المعنى</th></tr>
+<th scope="col">جزء البيانات</th><th scope="col">المعنى</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -141,7 +141,7 @@ translation_pair: dv-units-observations-and-variables
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>رقم المريض</th><th>العمر</th><th>ضغط الدم</th><th>مدخّن</th></tr>
+<th scope="col">رقم المريض</th><th scope="col">العمر</th><th scope="col">ضغط الدم</th><th scope="col">مدخّن</th></tr>
 </thead>
 <tbody>
 <tr>

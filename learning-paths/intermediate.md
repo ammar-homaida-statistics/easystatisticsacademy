@@ -134,7 +134,7 @@ permalink: /learning-paths/intermediate/
         <li>End-to-end analysis</li>
       </ul>
 
-      <p class="muted-mini">The software guides cover <a href="/software/import-to-description/">import and description</a> and <a href="/software/compare-two-groups/">comparing two groups</a> in R and Python; more tutorials are planned. Also use the <a href="/applied-statistics/practice/">Applied Statistics practice overview</a> to connect the concepts.</p>
+      <p class="muted-mini">The software guides cover <a href="/software/import-to-description/">import and description</a>, <a href="/software/compare-two-groups/">comparing two groups</a> and <a href="/software/two-categorical-variables/">two categorical variables</a> in R and Python; more tutorials are planned. Also use the <a href="/applied-statistics/practice/">Applied Statistics practice overview</a> to connect the concepts.</p>
       <a class="card-foot" href="/software/">View Software Curriculum →</a>
     </div>
 

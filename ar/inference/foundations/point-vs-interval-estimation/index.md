@@ -96,8 +96,8 @@ translation_pair: inf-point-vs-interval-estimation
         <thead>
 
           <tr>
-            <th>الطريقة</th>
-            <th>الناتج</th>
+            <th scope="col">الطريقة</th>
+            <th scope="col">الناتج</th>
           </tr>
 
         </thead>
@@ -145,8 +145,8 @@ translation_pair: inf-point-vs-interval-estimation
         <thead>
 
           <tr>
-            <th>المعلمة</th>
-            <th>التقدير النقطي</th>
+            <th scope="col">المعلمة</th>
+            <th scope="col">التقدير النقطي</th>
           </tr>
 
         </thead>
@@ -307,8 +307,8 @@ translation_pair: inf-point-vs-interval-estimation
         <thead>
 
           <tr>
-            <th>التقدير النقطي</th>
-            <th>التقدير بفترة</th>
+            <th scope="col">التقدير النقطي</th>
+            <th scope="col">التقدير بفترة</th>
           </tr>
 
         </thead>
@@ -390,8 +390,8 @@ translation_pair: inf-point-vs-interval-estimation
         <thead>
 
           <tr>
-            <th>عرض الفترة</th>
-            <th>التفسير</th>
+            <th scope="col">عرض الفترة</th>
+            <th scope="col">التفسير</th>
           </tr>
 
         </thead>

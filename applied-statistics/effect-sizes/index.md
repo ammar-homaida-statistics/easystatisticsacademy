@@ -4,6 +4,8 @@ title: Block 4 — Effect Sizes & Interpretation
 description: Learn how to interpret statistical results using effect sizes, practical significance, confidence intervals, and meaningful interpretation beyond p-values.
 permalink: /applied-statistics/effect-sizes/
 sidebar: false
+learning_resource: true
+translation_pair: effect-sizes-interpretation-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -41,6 +43,7 @@ sidebar: false
       </div>
 
       <h1>Block 4 — Effect Sizes & Interpre<wbr>tation</h1>
+    <p><a href="/ar/applied-statistics/effect-sizes/" lang="ar" dir="rtl">اقرأ هذه الوحدة بالعربية</a></p>
 
       <p class="lead">
         Statistical significance does not necessarily imply importance.
@@ -356,8 +359,8 @@ sidebar: false
           <thead>
 
             <tr>
-              <th>Concept</th>
-              <th>Why it matters later</th>
+              <th scope="col">Concept</th>
+              <th scope="col">Why it matters later</th>
             </tr>
 
           </thead>

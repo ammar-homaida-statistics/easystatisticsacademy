@@ -190,8 +190,8 @@ translation_pair: sd-what-is-sampling-distribution
         <thead>
 
           <tr>
-            <th>Population Distribution</th>
-            <th>Sampling Distribution</th>
+            <th scope="col">Population Distribution</th>
+            <th scope="col">Sampling Distribution</th>
           </tr>
 
         </thead>

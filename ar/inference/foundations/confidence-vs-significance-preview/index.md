@@ -76,8 +76,8 @@ translation_pair: inf-confidence-vs-significance-preview
 
         <thead>
           <tr>
-            <th>الهدف</th>
-            <th>الأداة</th>
+            <th scope="col">الهدف</th>
+            <th scope="col">الأداة</th>
           </tr>
         </thead>
 

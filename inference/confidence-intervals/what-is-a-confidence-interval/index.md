@@ -455,8 +455,8 @@ translation_pair: confidence-interval-introduction
         <thead>
 
           <tr>
-            <th>Point Estimate</th>
-            <th>Confidence Interval</th>
+            <th scope="col">Point Estimate</th>
+            <th scope="col">Confidence Interval</th>
           </tr>
 
         </thead>

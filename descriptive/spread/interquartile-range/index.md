@@ -115,8 +115,8 @@ translation_pair: interquartile-range
         <thead>
 
           <tr>
-            <th>Quartile</th>
-            <th>Description</th>
+            <th scope="col">Quartile</th>
+            <th scope="col">Description</th>
           </tr>
 
         </thead>
@@ -384,8 +384,8 @@ translation_pair: interquartile-range
         <thead>
 
           <tr>
-            <th>Range</th>
-            <th>IQR</th>
+            <th scope="col">Range</th>
+            <th scope="col">IQR</th>
           </tr>
 
         </thead>

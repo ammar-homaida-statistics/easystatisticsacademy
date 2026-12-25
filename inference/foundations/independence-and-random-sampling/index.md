@@ -404,8 +404,8 @@ translation_pair: inf-independence-and-random-sampling
         <thead>
 
           <tr>
-            <th>Concept</th>
-            <th>Purpose</th>
+            <th scope="col">Concept</th>
+            <th scope="col">Purpose</th>
           </tr>
 
         </thead>

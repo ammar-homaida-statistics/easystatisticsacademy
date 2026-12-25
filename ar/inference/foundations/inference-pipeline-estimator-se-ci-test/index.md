@@ -415,8 +415,8 @@ T=\frac{\hat\theta-\theta_0}{\operatorname{SE}(\hat\theta)}
         <thead>
 
           <tr>
-            <th>الهدف</th>
-            <th>الناتج الرئيسي</th>
+            <th scope="col">الهدف</th>
+            <th scope="col">الناتج الرئيسي</th>
           </tr>
 
         </thead>

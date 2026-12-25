@@ -218,10 +218,10 @@ translation_pair: ci-for-paired-mean-difference
 
         <thead>
           <tr>
-            <th>Person</th>
-            <th>Before</th>
-            <th>After</th>
-            <th>Difference</th>
+            <th scope="col">Person</th>
+            <th scope="col">Before</th>
+            <th scope="col">After</th>
+            <th scope="col">Difference</th>
           </tr>
         </thead>
 
@@ -662,8 +662,8 @@ translation_pair: ci-for-paired-mean-difference
         <thead>
 
           <tr>
-            <th>Design</th>
-            <th>Analyzes</th>
+            <th scope="col">Design</th>
+            <th scope="col">Analyzes</th>
           </tr>
 
         </thead>

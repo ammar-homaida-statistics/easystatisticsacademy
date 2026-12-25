@@ -437,8 +437,8 @@ translation_pair: ev-variance-rules
         <thead>
 
           <tr>
-            <th>الكمية</th>
-            <th>قاعدة الجمع</th>
+            <th scope="col">الكمية</th>
+            <th scope="col">قاعدة الجمع</th>
           </tr>
 
         </thead>

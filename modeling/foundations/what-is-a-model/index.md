@@ -220,8 +220,8 @@ translation_pair: found-what-is-a-model
 
         <thead>
           <tr>
-            <th>Purpose</th>
-            <th>Goal</th>
+            <th scope="col">Purpose</th>
+            <th scope="col">Goal</th>
           </tr>
         </thead>
 

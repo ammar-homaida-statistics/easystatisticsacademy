@@ -87,8 +87,8 @@ translation_pair: inf-sampling-bias-vs-statistical-bias
         <thead>
 
           <tr>
-            <th>نوع التحيز</th>
-            <th>المصدر</th>
+            <th scope="col">نوع التحيز</th>
+            <th scope="col">المصدر</th>
           </tr>
 
         </thead>
@@ -296,9 +296,9 @@ translation_pair: inf-sampling-bias-vs-statistical-bias
         <thead>
 
           <tr>
-            <th>السؤال</th>
-            <th>تحيز المعاينة</th>
-            <th>التحيز الإحصائي</th>
+            <th scope="col">السؤال</th>
+            <th scope="col">تحيز المعاينة</th>
+            <th scope="col">التحيز الإحصائي</th>
           </tr>
 
         </thead>
@@ -457,8 +457,8 @@ translation_pair: inf-sampling-bias-vs-statistical-bias
         <thead>
 
           <tr>
-            <th>المجال</th>
-            <th>مصدر القلق الرئيسي</th>
+            <th scope="col">المجال</th>
+            <th scope="col">مصدر القلق الرئيسي</th>
           </tr>
 
         </thead>

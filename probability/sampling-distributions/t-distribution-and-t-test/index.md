@@ -177,9 +177,9 @@ translation_pair: sd-t-distribution
         <thead>
 
           <tr>
-            <th>Feature</th>
-            <th>Normal Distribution</th>
-            <th>t Distribution</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Normal Distribution</th>
+            <th scope="col">t Distribution</th>
           </tr>
 
         </thead>

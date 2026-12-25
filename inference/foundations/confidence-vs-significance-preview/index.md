@@ -101,8 +101,8 @@ translation_pair: inf-confidence-vs-significance-preview
 
         <thead>
           <tr>
-            <th>Goal</th>
-            <th>Tool</th>
+            <th scope="col">Goal</th>
+            <th scope="col">Tool</th>
           </tr>
         </thead>
 

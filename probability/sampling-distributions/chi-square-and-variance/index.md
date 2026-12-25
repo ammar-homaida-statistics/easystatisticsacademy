@@ -484,8 +484,8 @@ translation_pair: sd-chi-square-and-variance
         <thead>
 
           <tr>
-            <th>Distribution</th>
-            <th>Main Use</th>
+            <th scope="col">Distribution</th>
+            <th scope="col">Main Use</th>
           </tr>
 
         </thead>

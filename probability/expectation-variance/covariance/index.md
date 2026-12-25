@@ -263,7 +263,7 @@ translation_pair: ev-covariance
     <h2>Covariance and Independence</h2>
 
     <p>
-      If two random variables are independent:
+      If two random variables with finite means are independent:
     </p>
 
     
@@ -414,8 +414,8 @@ translation_pair: ev-covariance
         <thead>
 
           <tr>
-            <th>Covariance</th>
-            <th>Interpretation</th>
+            <th scope="col">Covariance</th>
+            <th scope="col">Interpretation</th>
           </tr>
 
         </thead>
@@ -504,7 +504,7 @@ translation_pair: ev-covariance
 
         <li>Zero covariance indicates no linear tendency</li>
 
-        <li>Independent variables have covariance equal to zero</li>
+        <li>Independent variables with finite means have covariance equal to zero</li>
 
         <li>Covariance affects the variance of sums</li>
 

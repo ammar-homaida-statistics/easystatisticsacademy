@@ -160,11 +160,11 @@ sidebar: false
         <thead>
 
           <tr>
-            <th>City</th>
-            <th>Product A</th>
-            <th>Product B</th>
-            <th>Product C</th>
-            <th>Total</th>
+            <th scope="col">City</th>
+            <th scope="col">Product A</th>
+            <th scope="col">Product B</th>
+            <th scope="col">Product C</th>
+            <th scope="col">Total</th>
           </tr>
 
         </thead>
@@ -294,8 +294,8 @@ sidebar: false
 
         <thead>
           <tr>
-            <th>χ² Value</th>
-            <th>Interpretation</th>
+            <th scope="col">χ² Value</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 
@@ -559,9 +559,9 @@ sidebar: false
         <thead>
 
           <tr>
-            <th>Feature</th>
-            <th>Independence Test</th>
-            <th>Homogeneity Test</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Independence Test</th>
+            <th scope="col">Homogeneity Test</th>
           </tr>
 
         </thead>

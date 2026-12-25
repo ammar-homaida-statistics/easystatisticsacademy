@@ -406,8 +406,8 @@ Z=\frac{X-\mu}{\sigma}\sim N(0,1)
         <thead>
 
           <tr>
-            <th>Z-Score</th>
-            <th>Interpretation</th>
+            <th scope="col">Z-Score</th>
+            <th scope="col">Interpretation</th>
           </tr>
 
         </thead>
@@ -458,8 +458,8 @@ Z=\frac{X-\mu}{\sigma}\sim N(0,1)
         <thead>
 
           <tr>
-            <th>Range</th>
-            <th>Approximate Probability</th>
+            <th scope="col">Range</th>
+            <th scope="col">Approximate Probability</th>
           </tr>
 
         </thead>

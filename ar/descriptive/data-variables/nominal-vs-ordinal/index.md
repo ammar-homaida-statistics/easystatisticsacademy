@@ -34,7 +34,7 @@ translation_pair: dv-nominal-vs-ordinal
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>المتغير</th><th>الفئات</th></tr>
+<th scope="col">المتغير</th><th scope="col">الفئات</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -56,7 +56,7 @@ translation_pair: dv-nominal-vs-ordinal
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>المتغير</th><th>الفئات المرتبة</th></tr>
+<th scope="col">المتغير</th><th scope="col">الفئات المرتبة</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -78,7 +78,7 @@ translation_pair: dv-nominal-vs-ordinal
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>اسمي (Nominal)</th><th>رتبي (Ordinal)</th></tr>
+<th scope="col">اسمي (Nominal)</th><th scope="col">رتبي (Ordinal)</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -101,7 +101,7 @@ translation_pair: dv-nominal-vs-ordinal
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>الإجابة</th><th>الرمز</th></tr>
+<th scope="col">الإجابة</th><th scope="col">الرمز</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -163,7 +163,7 @@ translation_pair: dv-nominal-vs-ordinal
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>المريض</th><th>الرضا</th></tr>
+<th scope="col">المريض</th><th scope="col">الرضا</th></tr>
 </thead>
 <tbody>
 <tr>

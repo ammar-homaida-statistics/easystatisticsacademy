@@ -104,9 +104,9 @@ translation_pair: ts-handling-missing-values
 
         <thead>
           <tr>
-            <th>Participant</th>
-            <th>Age</th>
-            <th>Income</th>
+            <th scope="col">Participant</th>
+            <th scope="col">Age</th>
+            <th scope="col">Income</th>
           </tr>
         </thead>
 
@@ -243,8 +243,8 @@ A missing value indicates unknown information.
 
         <thead>
           <tr>
-            <th>Representation</th>
-            <th>Example</th>
+            <th scope="col">Representation</th>
+            <th scope="col">Example</th>
           </tr>
         </thead>
 
@@ -388,9 +388,9 @@ Mean = (3000 + 3500 + 4000) / 3 = 3500
 
         <thead>
           <tr>
-            <th>Variable</th>
-            <th>Valid Responses</th>
-            <th>Missing Responses</th>
+            <th scope="col">Variable</th>
+            <th scope="col">Valid Responses</th>
+            <th scope="col">Missing Responses</th>
           </tr>
         </thead>
 

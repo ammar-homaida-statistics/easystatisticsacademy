@@ -76,9 +76,9 @@ translation_pair: fnd-variables
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
       <thead>
         <tr style="background:#f3f4f6;">
-          <th style="padding:10px; border:1px solid #ddd;">الطالب</th>
-          <th style="padding:10px; border:1px solid #ddd;">الطول</th>
-          <th style="padding:10px; border:1px solid #ddd;">الدرجة</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">الطالب</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">الطول</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">الدرجة</th>
         </tr>
       </thead>
       <tbody>
@@ -203,9 +203,9 @@ translation_pair: fnd-variables
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
       <thead>
         <tr style="background:#f3f4f6;">
-          <th style="padding:10px; border:1px solid #ddd;">الشخص</th>
-          <th style="padding:10px; border:1px solid #ddd;">العمر</th>
-          <th style="padding:10px; border:1px solid #ddd;">الدخل</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">الشخص</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">العمر</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">الدخل</th>
         </tr>
       </thead>
       <tbody>

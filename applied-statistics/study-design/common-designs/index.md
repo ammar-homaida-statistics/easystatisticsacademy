@@ -384,8 +384,8 @@ translation_pair: common-study-designs
 
         <thead>
           <tr>
-            <th>Design</th>
-            <th>Primary Purpose</th>
+            <th scope="col">Design</th>
+            <th scope="col">Primary Purpose</th>
           </tr>
         </thead>
 

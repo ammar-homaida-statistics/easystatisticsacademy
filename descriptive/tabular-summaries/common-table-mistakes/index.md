@@ -156,8 +156,8 @@ Small design choices can dramatically affect how easily readers understand a tab
 
         <thead>
           <tr>
-            <th>A</th>
-            <th>B</th>
+            <th scope="col">A</th>
+            <th scope="col">B</th>
           </tr>
         </thead>
 
@@ -221,8 +221,8 @@ Small design choices can dramatically affect how easily readers understand a tab
 
         <thead>
           <tr>
-            <th>Category</th>
-            <th>Percent</th>
+            <th scope="col">Category</th>
+            <th scope="col">Percent</th>
           </tr>
         </thead>
 

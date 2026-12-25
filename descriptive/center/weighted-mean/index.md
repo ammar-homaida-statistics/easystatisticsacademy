@@ -190,8 +190,8 @@ translation_pair: weighted-mean
 
         <thead>
           <tr>
-            <th>Symbol</th>
-            <th>Meaning</th>
+            <th scope="col">Symbol</th>
+            <th scope="col">Meaning</th>
           </tr>
         </thead>
 
@@ -257,9 +257,9 @@ The final examination contributes the largest share to the overall course grade.
         <thead>
 
           <tr>
-            <th>Component</th>
-            <th>Score</th>
-            <th>Weight</th>
+            <th scope="col">Component</th>
+            <th scope="col">Score</th>
+            <th scope="col">Weight</th>
           </tr>
 
         </thead>
@@ -531,8 +531,8 @@ Observations with larger weights pull the weighted mean closer to their values.
         <thead>
 
           <tr>
-            <th>Arithmetic Mean</th>
-            <th>Weighted Mean</th>
+            <th scope="col">Arithmetic Mean</th>
+            <th scope="col">Weighted Mean</th>
           </tr>
 
         </thead>

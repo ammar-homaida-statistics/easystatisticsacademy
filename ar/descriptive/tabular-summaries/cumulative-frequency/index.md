@@ -36,7 +36,7 @@ translation_pair: ts-cumulative-frequency
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>الدرجة</th><th>التكرار</th></tr>
+<th scope="col">الدرجة</th><th scope="col">التكرار</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -58,7 +58,7 @@ translation_pair: ts-cumulative-frequency
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>الدرجة</th><th>التكرار</th><th>التكرار التراكمي</th></tr>
+<th scope="col">الدرجة</th><th scope="col">التكرار</th><th scope="col">التكرار التراكمي</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -92,7 +92,7 @@ translation_pair: ts-cumulative-frequency
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>الدرجة</th><th>النسبة المئوية</th><th>النسبة المئوية التراكمية</th></tr>
+<th scope="col">الدرجة</th><th scope="col">النسبة المئوية</th><th scope="col">النسبة المئوية التراكمية</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -136,7 +136,7 @@ translation_pair: ts-cumulative-frequency
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>وقت الانتظار (دقيقة)</th><th>النسبة المئوية التراكمية</th></tr>
+<th scope="col">وقت الانتظار (دقيقة)</th><th scope="col">النسبة المئوية التراكمية</th></tr>
 </thead>
 <tbody>
 <tr>

@@ -246,8 +246,8 @@ P\!\left(\lim_{n\to\infty}\bar X_n=\mu\right)=1
         <thead>
 
           <tr>
-            <th>Weak Law</th>
-            <th>Strong Law</th>
+            <th scope="col">Weak Law</th>
+            <th scope="col">Strong Law</th>
           </tr>
 
         </thead>

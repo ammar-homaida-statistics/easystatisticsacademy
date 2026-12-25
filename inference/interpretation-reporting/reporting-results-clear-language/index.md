@@ -189,8 +189,8 @@ translation_pair: reporting-results-clear-language
 
         <thead>
           <tr>
-            <th>Technical Phrase</th>
-            <th>Clearer Alternative</th>
+            <th scope="col">Technical Phrase</th>
+            <th scope="col">Clearer Alternative</th>
           </tr>
         </thead>
 
@@ -354,8 +354,8 @@ translation_pair: reporting-results-clear-language
 
         <thead>
           <tr>
-            <th>Potentially Misleading</th>
-            <th>Safer Alternative</th>
+            <th scope="col">Potentially Misleading</th>
+            <th scope="col">Safer Alternative</th>
           </tr>
         </thead>
 
@@ -421,8 +421,8 @@ translation_pair: reporting-results-clear-language
 
         <thead>
           <tr>
-            <th>Audience</th>
-            <th>Typical Style</th>
+            <th scope="col">Audience</th>
+            <th scope="col">Typical Style</th>
           </tr>
         </thead>
 

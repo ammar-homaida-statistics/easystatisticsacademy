@@ -285,9 +285,9 @@ translation_pair: symmetry-and-skewness
         <thead>
 
           <tr>
-            <th>Characteristic</th>
-            <th>Symmetric</th>
-            <th>Skewed</th>
+            <th scope="col">Characteristic</th>
+            <th scope="col">Symmetric</th>
+            <th scope="col">Skewed</th>
           </tr>
 
         </thead>

@@ -78,6 +78,7 @@
     // Favor exact and contiguous matches. Only if a phrase is absent, match
     // every unique query word across title/content, irrespective of word order.
     // Index normalization remains a one-time operation after fetch.
+    // Within the same rank, pages in the language of the current page come first.
     const terms = [...new Set(q.split(" ").filter(Boolean))];
     const matches = pages.map((page) => {
       const title = page.normalizedTitle;
@@ -88,9 +89,9 @@
         terms.length > 1 && terms.every(term => title.includes(term)) ? 3 :
         content.includes(q) ? 4 :
         terms.length > 1 && terms.every(term => title.includes(term) || content.includes(term)) ? 5 : 6;
-      return { page, rank };
+      return { page, rank, foreign: page.url.startsWith("/ar/") === AR ? 0 : 1 };
     }).filter((match) => match.rank < 6)
-      .sort((a, b) => a.rank - b.rank).slice(0, 8);
+      .sort((a, b) => a.rank - b.rank || a.foreign - b.foreign).slice(0, 8);
 
     if (!matches.length) return message(AR ? "لم يُعثر على نتائج." : "No results found.");
     box.replaceChildren();

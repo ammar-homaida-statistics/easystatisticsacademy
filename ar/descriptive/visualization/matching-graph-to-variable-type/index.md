@@ -169,8 +169,8 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <table>
 <thead>
 <tr>
-<th>الهدف</th>
-<th>الرسم الشائع</th>
+<th scope="col">الهدف</th>
+<th scope="col">الرسم الشائع</th>
 </tr>
 </thead>
 <tbody>

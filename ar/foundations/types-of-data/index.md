@@ -160,8 +160,8 @@ translation_pair: fnd-types-of-data
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
       <thead>
         <tr style="background:#f3f4f6;">
-          <th style="padding:10px; border:1px solid #ddd;">المتغير</th>
-          <th style="padding:10px; border:1px solid #ddd;">النوع</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">المتغير</th>
+          <th scope="col" style="padding:10px; border:1px solid #ddd;">النوع</th>
         </tr>
       </thead>
       <tbody>

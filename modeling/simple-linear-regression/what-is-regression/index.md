@@ -168,8 +168,8 @@ localStorage.setItem(KEY, JSON.stringify({
 
         <thead>
           <tr>
-            <th>Role</th>
-            <th>Description</th>
+            <th scope="col">Role</th>
+            <th scope="col">Description</th>
           </tr>
         </thead>
 
@@ -347,8 +347,8 @@ localStorage.setItem(KEY, JSON.stringify({
 
         <thead>
           <tr>
-            <th>Model Type</th>
-            <th>Number of Predictors</th>
+            <th scope="col">Model Type</th>
+            <th scope="col">Number of Predictors</th>
           </tr>
         </thead>
 

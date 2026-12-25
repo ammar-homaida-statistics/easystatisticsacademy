@@ -479,8 +479,8 @@ learning_resource: true
         <thead>
 
           <tr>
-            <th>Step</th>
-            <th>Purpose</th>
+            <th scope="col">Step</th>
+            <th scope="col">Purpose</th>
           </tr>
 
         </thead>

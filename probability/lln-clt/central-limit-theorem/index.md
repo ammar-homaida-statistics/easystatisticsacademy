@@ -321,7 +321,7 @@ math: true
   </figure>
   <div class="table-wrap"><table>
     <caption>Sampling distribution summary (exponential population)</caption>
-    <thead><tr><th>Quantity</th><th>Value</th></tr></thead>
+    <thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead>
     <tbody>
       <tr><td>Simulated samples</td><td id="esa-clt-count">800</td></tr>
       <tr><td>True population mean μ</td><td id="esa-clt-theory-mean">1.0000</td></tr>
@@ -346,8 +346,8 @@ math: true
         <thead>
 
           <tr>
-            <th>Sample Size</th>
-            <th>Sampling Distribution</th>
+            <th scope="col">Sample Size</th>
+            <th scope="col">Sampling Distribution</th>
           </tr>
 
         </thead>
@@ -481,8 +481,8 @@ math: true
         <thead>
 
           <tr>
-            <th>Theorem</th>
-            <th>Main Question</th>
+            <th scope="col">Theorem</th>
+            <th scope="col">Main Question</th>
           </tr>
 
         </thead>

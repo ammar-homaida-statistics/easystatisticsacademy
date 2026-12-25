@@ -110,8 +110,8 @@ translation_pair: interval-blueprint-estimate-plus-minus
 
         <thead>
           <tr>
-            <th>Component</th>
-            <th>Purpose</th>
+            <th scope="col">Component</th>
+            <th scope="col">Purpose</th>
           </tr>
         </thead>
 
@@ -341,8 +341,8 @@ translation_pair: interval-blueprint-estimate-plus-minus
 
         <thead>
           <tr>
-            <th>Goal</th>
-            <th>Effect on Interval Width</th>
+            <th scope="col">Goal</th>
+            <th scope="col">Effect on Interval Width</th>
           </tr>
         </thead>
 
@@ -380,8 +380,8 @@ translation_pair: interval-blueprint-estimate-plus-minus
 
         <thead>
           <tr>
-            <th>Interval Width</th>
-            <th>Meaning</th>
+            <th scope="col">Interval Width</th>
+            <th scope="col">Meaning</th>
           </tr>
         </thead>
 

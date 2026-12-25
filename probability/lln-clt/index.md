@@ -393,8 +393,8 @@ translation_pair: lln-clt-hub
           <thead>
 
             <tr>
-              <th>Concept</th>
-              <th>Main idea</th>
+              <th scope="col">Concept</th>
+              <th scope="col">Main idea</th>
             </tr>
 
           </thead>

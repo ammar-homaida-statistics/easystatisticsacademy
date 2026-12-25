@@ -147,9 +147,9 @@ translation_pair: chi-square-gof
 
         <thead>
           <tr>
-            <th>Category</th>
-            <th>Observed</th>
-            <th>Expected</th>
+            <th scope="col">Category</th>
+            <th scope="col">Observed</th>
+            <th scope="col">Expected</th>
           </tr>
         </thead>
 
@@ -327,8 +327,8 @@ E_i=120\times\frac16=20
 
         <thead>
           <tr>
-            <th>χ² Value</th>
-            <th>Interpretation</th>
+            <th scope="col">χ² Value</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 
@@ -362,9 +362,9 @@ E_i=120\times\frac16=20
 
         <thead>
           <tr>
-            <th>Face</th>
-            <th>Observed</th>
-            <th>Expected</th>
+            <th scope="col">Face</th>
+            <th scope="col">Observed</th>
+            <th scope="col">Expected</th>
           </tr>
         </thead>
 
@@ -416,7 +416,7 @@ E_i=120\times\frac16=20
         <p class="muted-mini"><strong>Legend:</strong> teal = observed; grey = expected.</p>
         <div class="table-wrap"><table>
           <caption>Category contributions to Pearson's chi-square statistic</caption>
-          <thead><tr><th>Category</th><th>Observed</th><th>Null probability</th><th>Expected</th><th>(O−E)²/E</th></tr></thead>
+          <thead><tr><th scope="col">Category</th><th scope="col">Observed</th><th scope="col">Null probability</th><th scope="col">Expected</th><th scope="col">(O−E)²/E</th></tr></thead>
           <tbody id="esa-gof-table"></tbody>
         </table></div>
         <p><strong>Total observations:</strong> <output id="esa-gof-n">60</output>.
@@ -618,9 +618,9 @@ H_0:\ p_i=p_i^{(0)}\quad(i=1,\ldots,k)
         <thead>
 
           <tr>
-            <th>Feature</th>
-            <th>Proportion Tests</th>
-            <th>Goodness-of-Fit Test</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Proportion Tests</th>
+            <th scope="col">Goodness-of-Fit Test</th>
           </tr>
 
         </thead>

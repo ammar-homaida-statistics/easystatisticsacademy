@@ -126,8 +126,8 @@ class EffectSizes(unittest.TestCase):
         self.assertAlmostEqual(two(3/math.sqrt(2)),0.034,places=3)
         for a,b in ((2.5,0.012),(1,0.32),(15/math.sqrt(200),0.29)):self.assertAlmostEqual(two(a),b,delta=0.003)
         for s in ("0.03 to 7.97","2.03 to 5.97","0.61 to 1.39","−10.79 to 26.79","−0.02 to 1.02","0.88 to 2.55"):self.assertIn(s,t["confidence-intervals-in-interpretation"])
-        # NumPy, 2,000,000 studies, d = 0.2, n = 25 per group: power 0.1065, mean |estimate| given significance 0.6804, wrong sign 0.0375
-        for s in ("about 11%","about 0.68","About 4%"):self.assertIn(s,t["common-interpretation-mistakes"])
+        # NumPy, 2,000,000 studies, d = 0.2, n = 25 per group: power 0.1065, mean |difference|/sigma given significance 0.6804, mean |observed d| 0.713 (#144), wrong sign 0.0375
+        for s in ("about 11%","about 0.71","About 4%"):self.assertIn(s,t["common-interpretation-mistakes"])
         x=[-2,-1,0,1,2];self.assertEqual(sum(a*(a*a-2) for a in x),0)
     def test_hub_and_order(self):
         hub=page(EFF);self.assertNotIn("lanned",hub);self.assertEqual(re.findall(r'<h3>\s*<a href="%s([a-z-]+)/">'%EFF,hub),list(LESSONS))

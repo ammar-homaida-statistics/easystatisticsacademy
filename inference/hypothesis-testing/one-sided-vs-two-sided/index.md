@@ -262,8 +262,8 @@ translation_pair: one-sided-vs-two-sided
 
         <thead>
           <tr>
-            <th>Test Type</th>
-            <th>Evidence Location</th>
+            <th scope="col">Test Type</th>
+            <th scope="col">Evidence Location</th>
           </tr>
         </thead>
 
@@ -473,9 +473,9 @@ translation_pair: one-sided-vs-two-sided
         <thead>
 
           <tr>
-            <th>Feature</th>
-            <th>One-Sided</th>
-            <th>Two-Sided</th>
+            <th scope="col">Feature</th>
+            <th scope="col">One-Sided</th>
+            <th scope="col">Two-Sided</th>
           </tr>
 
         </thead>

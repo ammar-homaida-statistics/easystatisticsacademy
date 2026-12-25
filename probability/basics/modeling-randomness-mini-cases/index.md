@@ -424,8 +424,8 @@ translation_pair: basics-modeling-randomness-mini-cases
         <thead>
 
           <tr>
-            <th>Topic</th>
-            <th>Main Idea</th>
+            <th scope="col">Topic</th>
+            <th scope="col">Main Idea</th>
           </tr>
 
         </thead>

@@ -260,8 +260,8 @@ translation_pair: one-way-anova
 
         <thead>
           <tr>
-            <th>F Value</th>
-            <th>Interpretation</th>
+            <th scope="col">F Value</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 
@@ -300,8 +300,8 @@ translation_pair: one-way-anova
 
         <thead>
           <tr>
-            <th>Group</th>
-            <th>Sample Mean</th>
+            <th scope="col">Group</th>
+            <th scope="col">Sample Mean</th>
           </tr>
         </thead>
 
@@ -363,10 +363,10 @@ translation_pair: one-way-anova
         <h3>Observed data and means</h3>
         <svg id="esa-anova-chart" viewBox="0 0 410 220" role="img" aria-label="Observed sample points and group means"></svg>
         <div class="table-wrap"><table><caption>Descriptive summaries by group (SD uses n−1)</caption>
-          <thead><tr><th>Group</th><th>n</th><th>Mean</th><th>Sample SD</th></tr></thead>
+          <thead><tr><th scope="col">Group</th><th scope="col">n</th><th scope="col">Mean</th><th scope="col">Sample SD</th></tr></thead>
           <tbody id="esa-anova-groups"></tbody></table></div>
         <div class="table-wrap"><table><caption>One-way ANOVA decomposition</caption>
-          <thead><tr><th>Source</th><th>Sum of squares</th><th>df</th><th>Mean square</th></tr></thead>
+          <thead><tr><th scope="col">Source</th><th scope="col">Sum of squares</th><th scope="col">df</th><th scope="col">Mean square</th></tr></thead>
           <tbody>
             <tr><th scope="row">Between</th><td><output id="esa-anova-ssb">26.000000</output></td><td><output id="esa-anova-dfb">2</output></td><td><output id="esa-anova-msb">13.000000</output></td></tr>
             <tr><th scope="row">Within</th><td><output id="esa-anova-ssw">6.000000</output></td><td><output id="esa-anova-dfw">6</output></td><td><output id="esa-anova-msw">1.000000</output></td></tr>
@@ -416,10 +416,10 @@ translation_pair: one-way-anova
         <thead>
 
           <tr>
-            <th>Source</th>
-            <th>SS</th>
-            <th>df</th>
-            <th>MS</th>
+            <th scope="col">Source</th>
+            <th scope="col">SS</th>
+            <th scope="col">df</th>
+            <th scope="col">MS</th>
           </tr>
 
         </thead>
@@ -607,9 +607,9 @@ translation_pair: one-way-anova
         <thead>
 
           <tr>
-            <th>Feature</th>
-            <th>Multiple t Tests</th>
-            <th>ANOVA</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Multiple t Tests</th>
+            <th scope="col">ANOVA</th>
           </tr>
 
         </thead>

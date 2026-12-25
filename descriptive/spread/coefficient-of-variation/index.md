@@ -107,9 +107,9 @@ translation_pair: coefficient-of-variation
 
         <thead>
           <tr>
-            <th>Investment</th>
-            <th>Mean Return</th>
-            <th>Standard Deviation</th>
+            <th scope="col">Investment</th>
+            <th scope="col">Mean Return</th>
+            <th scope="col">Standard Deviation</th>
           </tr>
         </thead>
 
@@ -311,9 +311,9 @@ translation_pair: coefficient-of-variation
         <thead>
 
           <tr>
-            <th>Dataset</th>
-            <th>Mean</th>
-            <th>SD</th>
+            <th scope="col">Dataset</th>
+            <th scope="col">Mean</th>
+            <th scope="col">SD</th>
           </tr>
 
         </thead>
@@ -500,8 +500,8 @@ translation_pair: coefficient-of-variation
         <thead>
 
           <tr>
-            <th>Standard Deviation</th>
-            <th>Coefficient of Variation</th>
+            <th scope="col">Standard Deviation</th>
+            <th scope="col">Coefficient of Variation</th>
           </tr>
 
         </thead>

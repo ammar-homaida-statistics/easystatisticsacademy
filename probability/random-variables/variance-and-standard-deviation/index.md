@@ -440,8 +440,8 @@ learning_resource: true
         <thead>
 
           <tr>
-            <th>Measure</th>
-            <th>Describes</th>
+            <th scope="col">Measure</th>
+            <th scope="col">Describes</th>
           </tr>
 
         </thead>
@@ -509,8 +509,8 @@ learning_resource: true
         <thead>
 
           <tr>
-            <th>Topic</th>
-            <th>Main Idea</th>
+            <th scope="col">Topic</th>
+            <th scope="col">Main Idea</th>
           </tr>
 
         </thead>

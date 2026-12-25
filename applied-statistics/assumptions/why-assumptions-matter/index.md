@@ -352,8 +352,8 @@ translation_pair: why-assumptions-matter
 
         <thead>
           <tr>
-            <th>Method</th>
-            <th>Potential Consequence of Violations</th>
+            <th scope="col">Method</th>
+            <th scope="col">Potential Consequence of Violations</th>
           </tr>
         </thead>
 

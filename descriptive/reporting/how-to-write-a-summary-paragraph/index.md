@@ -336,8 +336,8 @@ translation_pair: rep-how-to-write-a-summary-paragraph
         <thead>
 
           <tr>
-            <th>Audience</th>
-            <th>Preferred Style</th>
+            <th scope="col">Audience</th>
+            <th scope="col">Preferred Style</th>
           </tr>
 
         </thead>

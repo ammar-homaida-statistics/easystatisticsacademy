@@ -358,8 +358,8 @@ translation_pair: rep-outliers-and-exclusions
         <thead>
 
           <tr>
-            <th>Statistic</th>
-            <th>Sensitivity to Outliers</th>
+            <th scope="col">Statistic</th>
+            <th scope="col">Sensitivity to Outliers</th>
           </tr>
 
         </thead>

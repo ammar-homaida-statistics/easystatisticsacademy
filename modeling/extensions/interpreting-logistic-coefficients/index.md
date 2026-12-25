@@ -229,8 +229,8 @@ translation_pair: ext-interpreting-logistic-coefficients
 
         <thead>
           <tr>
-            <th>Coefficient</th>
-            <th>Effect on Odds</th>
+            <th scope="col">Coefficient</th>
+            <th scope="col">Effect on Odds</th>
           </tr>
         </thead>
 
@@ -297,8 +297,8 @@ translation_pair: ext-interpreting-logistic-coefficients
 
         <thead>
           <tr>
-            <th>Odds Ratio</th>
-            <th>Interpretation</th>
+            <th scope="col">Odds Ratio</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 

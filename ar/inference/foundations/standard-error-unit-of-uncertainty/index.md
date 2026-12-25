@@ -145,8 +145,8 @@ translation_pair: inf-standard-error-unit-of-uncertainty
         <thead>
 
           <tr>
-            <th>الخطأ المعياري</th>
-            <th>التفسير</th>
+            <th scope="col">الخطأ المعياري</th>
+            <th scope="col">التفسير</th>
           </tr>
 
         </thead>
@@ -433,8 +433,8 @@ n
         <thead>
 
           <tr>
-            <th>المفهوم</th>
-            <th>المعنى</th>
+            <th scope="col">المفهوم</th>
+            <th scope="col">المعنى</th>
           </tr>
 
         </thead>

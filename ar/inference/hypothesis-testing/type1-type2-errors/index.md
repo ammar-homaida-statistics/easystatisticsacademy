@@ -34,7 +34,7 @@ math: true
 <h2>القراران الممكنان</h2>
 <p>يؤدي الاختبار إلى أحد قرارين: <strong>رفض فرضية العدم</strong> أو <strong>عدم رفضها</strong>. وعدم الرفض لا يساوي إثبات صحتها.</p>
 <h2>جدول القرارات والأخطاء</h2>
-<div class="table-wrap"><table><thead><tr><th>الحقيقة</th><th>رفض فرضية العدم</th><th>عدم رفض فرضية العدم</th></tr></thead>
+<div class="table-wrap"><table><thead><tr><th scope="col">الحقيقة</th><th scope="col">رفض فرضية العدم</th><th scope="col">عدم رفض فرضية العدم</th></tr></thead>
 <tbody><tr><th scope="row">فرضية العدم صحيحة</th><td>خطأ من النوع الأول</td><td>قرار صحيح</td></tr><tr><th scope="row">فرضية العدم خاطئة</th><td>كشف صحيح للأثر</td><td>خطأ من النوع الثاني</td></tr></tbody></table></div>
 <p>من أصل أربع حالات محتملة للواقع والقرار، حالتان صحيحتان وحالتان تمثلان أخطاء إحصائية.</p>
 <h2>الخطأ من النوع الأول</h2>
@@ -60,7 +60,7 @@ math: true
 <h2>لماذا يكون الخطأ من النوع الثاني أعقد؟</h2>
 <p>يمكن تحديد مستوى الخطأ من النوع الأول في ظل فرضية العدم، أما <span dir="ltr">β(θ)</span> فيختلف باختلاف مقدار ابتعاد المعلمة الفعلية عن القيم الواردة في فرضية العدم؛ لذلك لا يوجد عادةً رقم ثابت واحد يعبّر عن هذا الاحتمال لجميع البدائل.</p>
 <h2>تشبيه باستخدام الاختبارات الطبية</h2>
-<div class="table-wrap"><table><thead><tr><th>المفهوم الإحصائي</th><th>التشبيه الطبي</th></tr></thead>
+<div class="table-wrap"><table><thead><tr><th scope="col">المفهوم الإحصائي</th><th scope="col">التشبيه الطبي</th></tr></thead>
 <tbody><tr><td>خطأ النوع الأول</td><td>الحكم خطأً بوجود مرض لدى شخص سليم</td></tr><tr><td>خطأ النوع الثاني</td><td>عدم الكشف عن المرض لدى شخص مصاب</td></tr></tbody></table></div>
 <p>هذا تشبيه تعليمي للقرار الخاطئ، ولا يعني أن اختبار الفرضيات واختبار التشخيص الطبي لهما النموذج الاحتمالي نفسه.</p>
 <h2>المفاضلة بين الخطأين</h2>
@@ -86,12 +86,12 @@ math: true
 <p id="esa-errors-status" role="status" aria-live="polite"></p>
 <div class="table-wrap" style="width:100%;max-width:100%;min-width:0;overflow-x:auto"><table>
 <caption>نتائج <span id="esa-errors-n-rep">1000</span> اختبار عند كل حالة</caption>
-<thead><tr><th>الحقيقة</th><th>رفض فرضية العدم</th><th>عدم رفضها</th></tr></thead>
+<thead><tr><th scope="col">الحقيقة</th><th scope="col">رفض فرضية العدم</th><th scope="col">عدم رفضها</th></tr></thead>
 <tbody><tr><th scope="row">العدم صحيح (μ = 0)</th><td>خطأ نوع أول: <output id="esa-errors-fp">—</output></td><td>قرار صحيح: <output id="esa-errors-tn">—</output></td></tr>
 <tr><th scope="row">البديل صحيح (μ = Δ)</th><td>كشف صحيح: <output id="esa-errors-tp">—</output></td><td>خطأ نوع ثانٍ: <output id="esa-errors-fn">—</output></td></tr></tbody></table></div>
 <div class="table-wrap" style="width:100%;max-width:100%;min-width:0;overflow-x:auto"><table>
 <caption>الاحتمالات النظرية ومعدلات المحاكاة</caption>
-<thead><tr><th>المقياس</th><th>القيمة النظرية الدقيقة</th><th>معدل المحاكاة</th></tr></thead>
+<thead><tr><th scope="col">المقياس</th><th scope="col">القيمة النظرية الدقيقة</th><th scope="col">معدل المحاكاة</th></tr></thead>
 <tbody><tr><td>خطأ النوع الأول</td><td><output id="esa-errors-alpha-theory">—</output></td><td><output id="esa-errors-alpha-empirical">—</output></td></tr>
 <tr><td>القوة الإحصائية عند البديل المحدد</td><td><output id="esa-errors-power-theory">—</output></td><td><output id="esa-errors-power-empirical">—</output></td></tr>
 <tr><td>خطأ النوع الثاني عند البديل المحدد</td><td><output id="esa-errors-beta-theory">—</output></td><td><output id="esa-errors-beta-empirical">—</output></td></tr></tbody></table></div>
@@ -107,7 +107,7 @@ math: true
 <h2>كيف يساعد حجم العينة؟</h2>
 <p>يساعد ازدياد حجم العينة غالباً على تقليل عدم اليقين وتسهيل اكتشاف الأثر الحقيقي، وبالتالي قد يخفض خطأ النوع الثاني ويزيد القوة الإحصائية، بشرط ثبات افتراضات النموذج.</p>
 <h2>تشبيه المحكمة</h2>
-<div class="table-wrap"><table><thead><tr><th>المفهوم الإحصائي</th><th>مثال المحكمة</th></tr></thead>
+<div class="table-wrap"><table><thead><tr><th scope="col">المفهوم الإحصائي</th><th scope="col">مثال المحكمة</th></tr></thead>
 <tbody><tr><td>خطأ النوع الأول</td><td>إدانة شخص بريء</td></tr><tr><td>خطأ النوع الثاني</td><td>تبرئة شخص مذنب</td></tr></tbody></table></div>
 <p>يعكس التشبيه المفاضلة الأخلاقية والعملية بين نوعين مختلفين من الأخطاء، لكنه ليس مساواة بين الإجراءات القضائية والنماذج الإحصائية.</p>
 <h2>أي الخطأين أشد ضرراً؟</h2>

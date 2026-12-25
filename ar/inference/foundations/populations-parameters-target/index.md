@@ -161,8 +161,8 @@ translation_pair: inf-populations-parameters-target
         <thead>
 
           <tr>
-            <th>المجتمع</th>
-            <th>العيّنة</th>
+            <th scope="col">المجتمع</th>
+            <th scope="col">العيّنة</th>
           </tr>
 
         </thead>
@@ -215,8 +215,8 @@ translation_pair: inf-populations-parameters-target
         <thead>
 
           <tr>
-            <th>المعلمة</th>
-            <th>المعنى</th>
+            <th scope="col">المعلمة</th>
+            <th scope="col">المعنى</th>
           </tr>
 
         </thead>
@@ -342,8 +342,8 @@ translation_pair: inf-populations-parameters-target
         <thead>
 
           <tr>
-            <th>سؤال البحث</th>
-            <th>الهدف الاستدلالي</th>
+            <th scope="col">سؤال البحث</th>
+            <th scope="col">الهدف الاستدلالي</th>
           </tr>
 
         </thead>
@@ -389,8 +389,8 @@ translation_pair: inf-populations-parameters-target
         <thead>
 
           <tr>
-            <th>كمية في المجتمع</th>
-            <th>كمية في العيّنة</th>
+            <th scope="col">كمية في المجتمع</th>
+            <th scope="col">كمية في العيّنة</th>
           </tr>
 
         </thead>

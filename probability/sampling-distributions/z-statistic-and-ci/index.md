@@ -157,8 +157,8 @@ translation_pair: sd-z-statistic-and-ci
         <thead>
 
           <tr>
-            <th>Z Value</th>
-            <th>Interpretation</th>
+            <th scope="col">Z Value</th>
+            <th scope="col">Interpretation</th>
           </tr>
 
         </thead>
@@ -428,8 +428,8 @@ translation_pair: sd-z-statistic-and-ci
         <thead>
 
           <tr>
-            <th>Confidence Level</th>
-            <th>Approximate Multiplier</th>
+            <th scope="col">Confidence Level</th>
+            <th scope="col">Approximate Multiplier</th>
           </tr>
 
         </thead>

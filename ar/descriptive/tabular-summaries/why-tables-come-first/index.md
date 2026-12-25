@@ -74,7 +74,7 @@ translation_pair: ts-why-tables-come-first
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>نظام التشغيل</th><th>العدد</th></tr>
+<th scope="col">نظام التشغيل</th><th scope="col">العدد</th></tr>
 </thead>
 <tbody>
 <tr>

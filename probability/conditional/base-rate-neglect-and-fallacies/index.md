@@ -472,8 +472,8 @@ math: true
         <thead>
 
           <tr>
-            <th>Topic</th>
-            <th>Main Idea</th>
+            <th scope="col">Topic</th>
+            <th scope="col">Main Idea</th>
           </tr>
 
         </thead>

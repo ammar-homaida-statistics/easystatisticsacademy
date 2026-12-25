@@ -155,8 +155,8 @@ H_1:\mu\ne\mu_0
 
         <thead>
           <tr>
-            <th>Alternative</th>
-            <th>Test Type</th>
+            <th scope="col">Alternative</th>
+            <th scope="col">Test Type</th>
           </tr>
         </thead>
 
@@ -227,8 +227,8 @@ Z=\frac{\bar X-\mu_0}{\sigma/\sqrt{n}}
 
         <thead>
           <tr>
-            <th>z Value</th>
-            <th>Interpretation</th>
+            <th scope="col">z Value</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 

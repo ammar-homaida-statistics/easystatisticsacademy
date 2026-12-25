@@ -22,7 +22,7 @@ translation_pair: ts-handling-missing-values
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>المشارك</th><th>العمر</th><th>الدخل</th></tr>
+<th scope="col">المشارك</th><th scope="col">العمر</th><th scope="col">الدخل</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -74,7 +74,7 @@ translation_pair: ts-handling-missing-values
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>التمثيل</th><th>مثال</th></tr>
+<th scope="col">التمثيل</th><th scope="col">مثال</th></tr>
 </thead>
 <tbody>
 <tr>
@@ -124,7 +124,7 @@ translation_pair: ts-handling-missing-values
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>المتغير</th><th>الإجابات الصالحة</th><th>الإجابات المفقودة</th></tr>
+<th scope="col">المتغير</th><th scope="col">الإجابات الصالحة</th><th scope="col">الإجابات المفقودة</th></tr>
 </thead>
 <tbody>
 <tr>

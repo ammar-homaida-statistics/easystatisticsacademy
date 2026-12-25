@@ -260,8 +260,8 @@ translation_pair: leverage
 
         <thead>
           <tr>
-            <th>Diagnostic Feature</th>
-            <th>What It Measures</th>
+            <th scope="col">Diagnostic Feature</th>
+            <th scope="col">What It Measures</th>
           </tr>
         </thead>
 

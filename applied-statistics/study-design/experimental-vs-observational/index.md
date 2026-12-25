@@ -259,8 +259,8 @@ translation_pair: experimental-vs-observational
 
         <thead>
           <tr>
-            <th>Study Type</th>
-            <th>Primary Strength</th>
+            <th scope="col">Study Type</th>
+            <th scope="col">Primary Strength</th>
           </tr>
         </thead>
 

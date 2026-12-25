@@ -100,7 +100,7 @@ T=\frac{4.2-0}{0.836660/\sqrt5}\approx11.224972,\qquad df=4.
 <svg id="esa-pt-plot" viewBox="0 0 620 175" role="img" aria-label="مخطط القياسات قبل وبعد لكل زوج" style="display:block;width:100%;height:auto;max-width:100%"></svg>
 <p class="muted-mini">الدوائر الرمادية: قبل؛ والدوائر الخضراء: بعد. يصل الخط قياسي كل زوج.</p>
 <p id="esa-pt-plot-limit" class="muted-mini"></p>
-<div class="table-wrap"><table><caption>الأزواج وفروقها</caption><thead><tr><th>الزوج</th><th>قبل</th><th>بعد</th><th>بعد − قبل</th></tr></thead><tbody id="esa-pt-table"></tbody></table></div>
+<div class="table-wrap"><table><caption>الأزواج وفروقها</caption><thead><tr><th scope="col">الزوج</th><th scope="col">قبل</th><th scope="col">بعد</th><th scope="col">بعد − قبل</th></tr></thead><tbody id="esa-pt-table"></tbody></table></div>
 <p>عدد الأزواج: <output id="esa-pt-n">—</output>؛ متوسط الفرق: <output id="esa-pt-mean">—</output>؛ الانحراف المعياري للفروق: <output id="esa-pt-sd">—</output>.</p>
 <p>الخطأ المعياري: <output id="esa-pt-se">—</output>؛ إحصائية t: <output id="esa-pt-t">—</output>؛ درجات الحرية: <output id="esa-pt-df">—</output>؛ القيمة الاحتمالية: <output id="esa-pt-p">—</output>.</p>
 <p>قيمة t الحرجة عند 95%: <output id="esa-pt-critical">—</output>؛ فترة الثقة ثنائية الطرف: [<output id="esa-pt-lower">—</output>, <output id="esa-pt-upper">—</output>].</p>

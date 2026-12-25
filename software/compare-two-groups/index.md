@@ -236,7 +236,7 @@ print(f"difference {diff:.2f}, pooled SD {sp:.2f}, d {diff / sp:.2f}, g {hedges:
 
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/software/import-to-description/">← Guide 1: import and description</a>
-    <a class="btn" href="/applied-statistics/case-study/">Next: a case study with paired data →</a>
+    <a class="btn" href="/software/two-categorical-variables/">Next: Guide 3, two categorical variables →</a>
   </div>
 </div>
 </section>

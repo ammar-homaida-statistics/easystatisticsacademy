@@ -192,8 +192,8 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <table>
 <thead>
 <tr>
-<th>المدرّج التكراري</th>
-<th>منحنى الكثافة</th>
+<th scope="col">المدرّج التكراري</th>
+<th scope="col">منحنى الكثافة</th>
 </tr>
 </thead>
 <tbody>

@@ -189,8 +189,8 @@ localStorage.setItem(KEY, JSON.stringify({
 
         <thead>
           <tr>
-            <th>Residual</th>
-            <th>Squared Residual</th>
+            <th scope="col">Residual</th>
+            <th scope="col">Squared Residual</th>
           </tr>
         </thead>
 
@@ -362,8 +362,8 @@ localStorage.setItem(KEY, JSON.stringify({
 
         <thead>
           <tr>
-            <th>Residual</th>
-            <th>Squared Value</th>
+            <th scope="col">Residual</th>
+            <th scope="col">Squared Value</th>
           </tr>
         </thead>
 

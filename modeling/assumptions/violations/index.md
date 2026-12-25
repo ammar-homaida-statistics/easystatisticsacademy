@@ -135,8 +135,8 @@ translation_pair: assumption-violations
 
         <thead>
           <tr>
-            <th>Violation</th>
-            <th>Common Consequence</th>
+            <th scope="col">Violation</th>
+            <th scope="col">Common Consequence</th>
           </tr>
         </thead>
 

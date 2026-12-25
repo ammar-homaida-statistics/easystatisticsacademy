@@ -122,8 +122,8 @@ translation_pair: inf-point-vs-interval-estimation
         <thead>
 
           <tr>
-            <th>Method</th>
-            <th>Output</th>
+            <th scope="col">Method</th>
+            <th scope="col">Output</th>
           </tr>
 
         </thead>
@@ -171,8 +171,8 @@ translation_pair: inf-point-vs-interval-estimation
         <thead>
 
           <tr>
-            <th>Parameter</th>
-            <th>Point Estimate</th>
+            <th scope="col">Parameter</th>
+            <th scope="col">Point Estimate</th>
           </tr>
 
         </thead>
@@ -336,8 +336,8 @@ translation_pair: inf-point-vs-interval-estimation
         <thead>
 
           <tr>
-            <th>Point Estimation</th>
-            <th>Interval Estimation</th>
+            <th scope="col">Point Estimation</th>
+            <th scope="col">Interval Estimation</th>
           </tr>
 
         </thead>
@@ -417,8 +417,8 @@ translation_pair: inf-point-vs-interval-estimation
         <thead>
 
           <tr>
-            <th>Interval Width</th>
-            <th>Interpretation</th>
+            <th scope="col">Interval Width</th>
+            <th scope="col">Interpretation</th>
           </tr>
 
         </thead>

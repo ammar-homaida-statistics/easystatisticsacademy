@@ -579,8 +579,8 @@ translation_pair: geometric-distribution
         <thead>
 
           <tr>
-            <th>Distribution</th>
-            <th>Question Answered</th>
+            <th scope="col">Distribution</th>
+            <th scope="col">Question Answered</th>
           </tr>
 
         </thead>

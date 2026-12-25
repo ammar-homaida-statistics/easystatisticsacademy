@@ -96,9 +96,9 @@ translation_pair: rep-reporting-tables-properly
 <table>
 <thead>
 <tr>
-<th>القسم</th>
-<th>الموظفون</th>
-<th>متوسط الراتب (بالدولار)</th>
+<th scope="col">القسم</th>
+<th scope="col">الموظفون</th>
+<th scope="col">متوسط الراتب (بالدولار)</th>
 </tr>
 </thead>
 <tbody>

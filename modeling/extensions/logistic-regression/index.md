@@ -426,8 +426,8 @@ translation_pair: ext-logistic-regression
 
         <thead>
           <tr>
-            <th>Predicted Probability</th>
-            <th>Classification</th>
+            <th scope="col">Predicted Probability</th>
+            <th scope="col">Classification</th>
           </tr>
         </thead>
 

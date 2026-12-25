@@ -303,8 +303,8 @@ translation_pair: inf-bias-and-variance-intuition
         <thead>
 
           <tr>
-            <th>المفهوم</th>
-            <th>السؤال</th>
+            <th scope="col">المفهوم</th>
+            <th scope="col">السؤال</th>
           </tr>
 
         </thead>
@@ -336,9 +336,9 @@ translation_pair: inf-bias-and-variance-intuition
         <thead>
 
           <tr>
-            <th>التحيز</th>
-            <th>التباين</th>
-            <th>الجودة</th>
+            <th scope="col">التحيز</th>
+            <th scope="col">التباين</th>
+            <th scope="col">الجودة</th>
           </tr>
 
         </thead>

@@ -247,8 +247,8 @@ that are easier to interpret.
 
         <thead>
           <tr>
-            <th>Operating System</th>
-            <th>Count</th>
+            <th scope="col">Operating System</th>
+            <th scope="col">Count</th>
           </tr>
         </thead>
 

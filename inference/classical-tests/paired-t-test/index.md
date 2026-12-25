@@ -197,8 +197,8 @@ H_1:\mu_D\ne0
 
         <thead>
           <tr>
-            <th>Alternative Hypothesis</th>
-            <th>Interpretation</th>
+            <th scope="col">Alternative Hypothesis</th>
+            <th scope="col">Interpretation</th>
           </tr>
         </thead>
 
@@ -237,10 +237,10 @@ H_1:\mu_D\ne0
 
         <thead>
           <tr>
-            <th>Person</th>
-            <th>Before</th>
-            <th>After</th>
-            <th>Difference</th>
+            <th scope="col">Person</th>
+            <th scope="col">Before</th>
+            <th scope="col">After</th>
+            <th scope="col">Difference</th>
           </tr>
         </thead>
 
@@ -342,7 +342,7 @@ H_1:\mu_D\ne0
         <p id="esa-pt-plot-limit" class="muted-mini"></p>
         <div class="table-wrap"><table>
           <caption>Observed before and after measurements and paired differences</caption>
-          <thead><tr><th>Pair</th><th>Before</th><th>After</th><th>After − Before</th></tr></thead>
+          <thead><tr><th scope="col">Pair</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">After − Before</th></tr></thead>
           <tbody id="esa-pt-table"></tbody>
         </table></div>
         <p><strong>Number of pairs:</strong> <output id="esa-pt-n">5</output>.
@@ -650,9 +650,9 @@ t=\frac{\bar D-0}{s_D/\sqrt n}
         <thead>
 
           <tr>
-            <th>Feature</th>
-            <th>Paired t Test</th>
-            <th>Independent t Test</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Paired t Test</th>
+            <th scope="col">Independent t Test</th>
           </tr>
 
         </thead>

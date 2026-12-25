@@ -79,8 +79,8 @@ translation_pair: sd-standard-error-and-estimators
         <thead>
 
           <tr>
-            <th>مقدار المجتمع</th>
-            <th>المقدِّر</th>
+            <th scope="col">مقدار المجتمع</th>
+            <th scope="col">المقدِّر</th>
           </tr>
 
         </thead>
@@ -327,8 +327,8 @@ translation_pair: sd-standard-error-and-estimators
         <thead>
 
           <tr>
-            <th>الانحراف المعياري</th>
-            <th>الخطأ المعياري</th>
+            <th scope="col">الانحراف المعياري</th>
+            <th scope="col">الخطأ المعياري</th>
           </tr>
 
         </thead>
@@ -408,8 +408,8 @@ translation_pair: sd-standard-error-and-estimators
         <thead>
 
           <tr>
-            <th>حجم العيّنة</th>
-            <th>الأثر في الخطأ المعياري</th>
+            <th scope="col">حجم العيّنة</th>
+            <th scope="col">الأثر في الخطأ المعياري</th>
           </tr>
 
         </thead>

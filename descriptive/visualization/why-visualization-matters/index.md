@@ -91,8 +91,8 @@ translation_pair: vis-why-visualization-matters
 
         <thead>
           <tr>
-            <th>Department</th>
-            <th>Employees</th>
+            <th scope="col">Department</th>
+            <th scope="col">Employees</th>
           </tr>
         </thead>
 
@@ -224,8 +224,8 @@ Different graph types help reveal different kinds of statistical patterns.
 
         <thead>
           <tr>
-            <th>Month</th>
-            <th>Sales</th>
+            <th scope="col">Month</th>
+            <th scope="col">Sales</th>
           </tr>
         </thead>
 

@@ -471,8 +471,8 @@ Variable type provides the starting point for selecting an appropriate graph.
         <thead>
 
           <tr>
-            <th>Goal</th>
-            <th>Common Graph</th>
+            <th scope="col">Goal</th>
+            <th scope="col">Common Graph</th>
           </tr>
 
         </thead>

@@ -352,8 +352,8 @@ translation_pair: variable-types
 
         <thead>
           <tr>
-            <th>Variable</th>
-            <th>Type</th>
+            <th scope="col">Variable</th>
+            <th scope="col">Type</th>
           </tr>
         </thead>
 

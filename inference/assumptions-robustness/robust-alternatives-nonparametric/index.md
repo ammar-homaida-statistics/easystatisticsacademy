@@ -156,9 +156,9 @@ translation_pair: robust-alternatives
 
         <thead>
           <tr>
-            <th>Feature</th>
-            <th>Parametric Methods</th>
-            <th>Nonparametric Methods</th>
+            <th scope="col">Feature</th>
+            <th scope="col">Parametric Methods</th>
+            <th scope="col">Nonparametric Methods</th>
           </tr>
         </thead>
 
@@ -214,8 +214,8 @@ translation_pair: robust-alternatives
 
         <thead>
           <tr>
-            <th>Statistic</th>
-            <th>Sensitivity to Outliers</th>
+            <th scope="col">Statistic</th>
+            <th scope="col">Sensitivity to Outliers</th>
           </tr>
         </thead>
 

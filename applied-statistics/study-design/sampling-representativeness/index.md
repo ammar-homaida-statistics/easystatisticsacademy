@@ -121,8 +121,8 @@ translation_pair: sampling-representativeness
 
         <thead>
           <tr>
-            <th>Concept</th>
-            <th>Example</th>
+            <th scope="col">Concept</th>
+            <th scope="col">Example</th>
           </tr>
         </thead>
 

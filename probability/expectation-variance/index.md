@@ -88,8 +88,8 @@ translation_pair: expectation-variance-hub
           <p>
             Expectation and variance are among the most important concepts
             in all of probability and statistics.
-            They allow us to quantify typical behavior,
-            uncertainty, dependence, and long-run outcomes.
+            They allow us to quantify long-run averages,
+            uncertainty, and, through covariance, linear dependence.
           </p>
 
         </div>
@@ -397,8 +397,8 @@ translation_pair: expectation-variance-hub
           <thead>
 
             <tr>
-              <th>Concept</th>
-              <th>Why it matters later</th>
+              <th scope="col">Concept</th>
+              <th scope="col">Why it matters later</th>
             </tr>
 
           </thead>
@@ -489,7 +489,7 @@ translation_pair: expectation-variance-hub
         <div class="mini-title">Core idea</div>
 
         <div class="mini-body">
-          Expectation describes typical behavior while variance describes uncertainty.
+          Expectation is the long-run average, and variance measures the spread around it. The expectation need not be a typical value: a fair die has expectation 3.5.
         </div>
 
       </div>

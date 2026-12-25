@@ -128,8 +128,8 @@ translation_pair: dv-valid-vs-invalid-operations
 
         <thead>
           <tr>
-            <th>Eye Color</th>
-            <th>Code</th>
+            <th scope="col">Eye Color</th>
+            <th scope="col">Code</th>
           </tr>
         </thead>
 
@@ -193,8 +193,8 @@ and statistical operations.
 
         <thead>
           <tr>
-            <th>Scale</th>
-            <th>Valid Operations</th>
+            <th scope="col">Scale</th>
+            <th scope="col">Valid Operations</th>
           </tr>
         </thead>
 
@@ -313,8 +313,8 @@ Different measurement scales support different mathematical operations.
 
         <thead>
           <tr>
-            <th>Satisfaction</th>
-            <th>Code</th>
+            <th scope="col">Satisfaction</th>
+            <th scope="col">Code</th>
           </tr>
         </thead>
 
@@ -487,8 +487,8 @@ even when the result has no statistical meaning.
 
         <thead>
           <tr>
-            <th>Variable</th>
-            <th>Meaningful Mean?</th>
+            <th scope="col">Variable</th>
+            <th scope="col">Meaningful Mean?</th>
           </tr>
         </thead>
 

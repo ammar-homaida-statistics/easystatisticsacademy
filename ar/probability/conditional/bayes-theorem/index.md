@@ -55,7 +55,7 @@ P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)},\quad P(B)>0.
 \]
 </div>
 <div class="table-wrap"><table>
-<thead><tr><th>الرمز</th><th>المعنى</th></tr></thead>
+<thead><tr><th scope="col">الرمز</th><th scope="col">المعنى</th></tr></thead>
 <tbody>
 <tr><td dir="ltr">P(A)</td><td>الاحتمال الأولي للحدث قبل مشاهدة الدليل</td></tr>
 <tr><td dir="ltr">P(B | A)</td><td>احتمال مشاهدة الدليل إذا تحقق الحدث</td></tr>
@@ -103,7 +103,7 @@ P(+\mid D^c)=\frac{0.05-0.95(0.01)}{0.99}
   <p><strong>الاحتمال الكلي للنتيجة الإيجابية:</strong> <output id="esa-bayes-plus-prob" dir="ltr">—</output>؛ <strong>وللنتيجة السلبية:</strong> <output id="esa-bayes-minus-prob" dir="ltr">—</output>.</p>
   <div class="table-wrap"><table>
     <caption>التكرارات المتوقعة من بين 10,000 فرد افتراضي (قد تكون كسوراً)</caption>
-    <thead><tr><th>الحالة الفعلية</th><th>نتيجة إيجابية</th><th>نتيجة سلبية</th></tr></thead>
+    <thead><tr><th scope="col">الحالة الفعلية</th><th scope="col">نتيجة إيجابية</th><th scope="col">نتيجة سلبية</th></tr></thead>
     <tbody>
       <tr><th scope="row">الحالة موجودة</th><td><output id="esa-bayes-tp" dir="ltr">—</output></td><td><output id="esa-bayes-fn" dir="ltr">—</output></td></tr>
       <tr><th scope="row">الحالة غير موجودة</th><td><output id="esa-bayes-fp" dir="ltr">—</output></td><td><output id="esa-bayes-tn" dir="ltr">—</output></td></tr>
