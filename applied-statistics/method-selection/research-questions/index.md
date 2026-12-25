@@ -323,6 +323,11 @@ sidebar: false
             <td>Can future outcomes be predicted?</td>
           </tr>
 
+          <tr>
+            <td>Causal effect</td>
+            <td>Does the treatment change the outcome?</td>
+          </tr>
+
         </tbody>
 
       </table>
@@ -443,7 +448,7 @@ sidebar: false
     </p>
 
     <p>
-      Refinement often improves analytical clarity.
+      Refinement before the data are analyzed improves clarity. A question that was chosen after seeing the results is different: the same data cannot both suggest it and confirm it. Report such an analysis as exploratory.
     </p>
 
     <h2>Common Mistakes</h2>

@@ -4,6 +4,8 @@ title: "1. Fisher Information (Definition)"
 description: "Define Fisher information via expected curvature and score variance, and interpret it as a measure of precision."
 permalink: /mathematical-statistics/fisher-information-and-efficiency/fisher-information-definition/
 sidebar: false
+learning_resource: true
+translation_pair: fisher-information-definition
 ---
 
 <!-- ✅ Update continue-reading keys -->
@@ -47,6 +49,7 @@ sidebar: false
       </div>
 
       <h1>1. Fisher Information (Definition)</h1>
+      <p><a href="/ar/mathematical-statistics/fisher-information-and-efficiency/fisher-information-definition/" lang="ar" dir="rtl">اقرأ بالعربية: معلومات فيشر (التعريف)</a></p>
 
       <p class="lead">
         Fisher information measures how sharply the log-likelihood is curved, on average,

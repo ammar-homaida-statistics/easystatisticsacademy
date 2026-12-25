@@ -1046,3 +1046,21 @@
 - id: sufficiency-preview
   en: /mathematical-statistics/estimator-properties/sufficiency-preview/
   ar: /ar/mathematical-statistics/estimator-properties/sufficiency-preview/
+- id: fisher-information-hub
+  en: /mathematical-statistics/fisher-information-and-efficiency/
+  ar: /ar/mathematical-statistics/fisher-information-and-efficiency/
+- id: fisher-information-definition
+  en: /mathematical-statistics/fisher-information-and-efficiency/fisher-information-definition/
+  ar: /ar/mathematical-statistics/fisher-information-and-efficiency/fisher-information-definition/
+- id: efficiency-and-achieving-the-bound
+  en: /mathematical-statistics/fisher-information-and-efficiency/efficiency-and-achieving-the-bound/
+  ar: /ar/mathematical-statistics/fisher-information-and-efficiency/efficiency-and-achieving-the-bound/
+- id: information-additivity-and-iid
+  en: /mathematical-statistics/fisher-information-and-efficiency/information-additivity-and-iid/
+  ar: /ar/mathematical-statistics/fisher-information-and-efficiency/information-additivity-and-iid/
+- id: information-and-mle-connection-preview
+  en: /mathematical-statistics/fisher-information-and-efficiency/information-and-mle-connection-preview/
+  ar: /ar/mathematical-statistics/fisher-information-and-efficiency/information-and-mle-connection-preview/
+- id: applied-case-study
+  en: /applied-statistics/case-study/
+  ar: /ar/applied-statistics/case-study/

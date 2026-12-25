@@ -662,6 +662,9 @@ class SearchTests(unittest.TestCase):
             content_type="application/json", body=json.dumps(fixture)
         ))
         self.open()
+        # The index is loaded when the search field is first used (Batch #138).
+        self.input.fill("statistics")
+        expect(self.results.locator("a.search-item")).to_have_count(8)
         initial_calls = self.page.evaluate("window.__esaNormalizations")
         self.assertGreaterEqual(initial_calls, 160,
                                 "Index fields were not normalized during load")
@@ -4295,6 +4298,7 @@ class SearchTests(unittest.TestCase):
     def test_keyboard_and_outside_dismissal(self):
         self.open()
         self.input.fill("variance")
+        expect(self.results.locator("a").first).to_be_visible()  # first use loads the index (Batch #138)
         self.input.press("Tab")
         expect(self.results.locator("a").first).to_be_focused()
         self.page.keyboard.press("Escape")

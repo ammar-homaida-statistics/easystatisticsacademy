@@ -138,7 +138,7 @@ sidebar: false
     </p>
 
     <p>
-      It is typically used to compare the means of two groups.
+      It compares two means. The two-sample version needs two independent groups. If the same units are measured twice, or the units come in matched pairs, use the <a href="/inference/classical-tests/paired-t-test/">paired t-test</a>, which analyzes the difference within each pair.
     </p>
 
     <p>
@@ -174,7 +174,7 @@ sidebar: false
     </div>
 
     <p>
-      ANOVA is often used when comparing multiple group means simultaneously.
+      ANOVA tests whether all the means are equal. A small p-value does not say which means differ. That needs comparisons between groups, with a correction for making several of them.
     </p>
 
     <h2>Chi-Square Tests</h2>
@@ -195,13 +195,13 @@ sidebar: false
     </div>
 
     <p>
-      These tests evaluate whether categorical variables appear related.
+      These tests evaluate whether two categorical variables are related. They do not measure how strong the relationship is, and they need expected counts that are not too small. For small counts, use <a href="/inference/classical-tests/fisher-exact-vs-chi-square/">Fisher’s exact test</a>.
     </p>
 
     <h2>Correlation</h2>
 
     <p>
-      Correlation measures the strength and direction of association between numerical variables.
+      Pearson’s correlation measures the strength and direction of the linear association between two numerical variables. A strong curved relationship can have a correlation near 0.
     </p>
 
     <p>
@@ -222,7 +222,7 @@ sidebar: false
     <h2>Regression</h2>
 
     <p>
-      Regression extends relationship analysis by modeling how outcomes change as predictors change.
+      Regression estimates how the mean of an outcome differs between units with different values of the predictors.
     </p>
 
     <p>
@@ -232,12 +232,12 @@ sidebar: false
     <div class="example-box">
 
       <p>
-        How much does income increase with each additional year of education?
+        How much higher is the average income for each additional year of education?
       </p>
     </div>
 
     <p>
-      Regression supports explanation, prediction, and adjustment for multiple variables.
+      Regression is used for description, for prediction, and for adjustment when several variables act together.
     </p>
 
     <div class="concept-box">
@@ -245,7 +245,7 @@ sidebar: false
       <strong>Key insight:</strong>
 
       <p>
-        Correlation describes relationships, while regression models and explains them.
+        Correlation summarizes a linear association in one number. Regression gives an equation for the mean outcome. Neither shows by itself that one variable causes the other. A causal explanation needs a suitable design, such as random assignment, or strong assumptions about confounding.
       </p>
 
     </div>
@@ -288,12 +288,17 @@ sidebar: false
 
           <tr>
             <td>t-Test</td>
-            <td>Compare two means</td>
+            <td>Compare the means of two independent groups</td>
+          </tr>
+
+          <tr>
+            <td>Paired t-Test</td>
+            <td>Compare two means measured in pairs</td>
           </tr>
 
           <tr>
             <td>ANOVA</td>
-            <td>Compare multiple means</td>
+            <td>Compare the means of three or more groups</td>
           </tr>
 
           <tr>
@@ -303,7 +308,7 @@ sidebar: false
 
           <tr>
             <td>Correlation</td>
-            <td>Measure relationships</td>
+            <td>Measure linear association</td>
           </tr>
 
           <tr>
@@ -375,18 +380,18 @@ sidebar: false
     </p>
 
     <p>
-      Examples include:
+      The assumptions differ from method to method. Examples include:
     </p>
 
     <ul class="bullets">
 
-      <li>Independent observations</li>
+      <li>Independent observations: the two-sample t-test, ANOVA, chi-square tests, and ordinary regression</li>
 
-      <li>Normality</li>
+      <li>Normal data within groups, or samples large enough for the means: t-tests and ANOVA</li>
 
-      <li>Equal variances</li>
+      <li>Equal variances: classical ANOVA and the pooled t-test, but not Welch’s t-test</li>
 
-      <li>Linear relationships</li>
+      <li>A linear relationship: Pearson’s correlation and linear regression</li>
 
     </ul>
 
@@ -441,7 +446,7 @@ sidebar: false
     </ul>
 
     <p>
-      Method selection is often refined as analysis progresses.
+      Reasons for such changes should come from the design and from diagnostic plots, not from the p-value. Trying several tests and reporting the one with the smallest p-value makes false positives more likely. Report every analysis you tried.
     </p>
 
     <div class="concept-box">
@@ -528,15 +533,15 @@ sidebar: false
 
         <li>A small set of methods accounts for many common analyses</li>
 
-        <li>t-tests compare two group means</li>
+        <li>t-tests compare two means, from independent groups or from pairs</li>
 
         <li>ANOVA compares means across multiple groups</li>
 
         <li>Chi-square tests analyze categorical associations</li>
 
-        <li>Correlation measures relationships between numerical variables</li>
+        <li>Correlation measures linear association between numerical variables</li>
 
-        <li>Regression models and explains relationships</li>
+        <li>Regression estimates how the mean outcome changes with the predictors; it does not prove a cause</li>
 
         <li>Logistic regression is used for binary outcomes</li>
 

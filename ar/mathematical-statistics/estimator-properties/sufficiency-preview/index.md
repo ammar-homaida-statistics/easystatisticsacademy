@@ -190,8 +190,8 @@ math: true
       </p>
 
       <div class="pill-row" style="margin-top:1rem;">
-        <a class="btn" href="/mathematical-statistics/fisher-information-and-efficiency/" hreflang="en" lang="en" dir="ltr">
-          Continue to Block 5 — Fisher Information (English) →
+        <a class="btn" href="/ar/mathematical-statistics/fisher-information-and-efficiency/">
+          تابع إلى الوحدة 5: معلومات فيشر ←
         </a>
       </div>
     </div>

@@ -4,6 +4,8 @@ title: "5. Information and MLE Connection (Preview)"
 description: "Preview how Fisher information determines the asymptotic variance of the maximum likelihood estimator."
 permalink: /mathematical-statistics/fisher-information-and-efficiency/information-and-mle-connection-preview/
 sidebar: false
+learning_resource: true
+translation_pair: information-and-mle-connection-preview
 ---
 
 <!-- ✅ Update continue-reading keys -->
@@ -47,6 +49,7 @@ sidebar: false
       </div>
 
       <h1>5. Information and MLE Connection (Preview)</h1>
+      <p><a href="/ar/mathematical-statistics/fisher-information-and-efficiency/information-and-mle-connection-preview/" lang="ar" dir="rtl">اقرأ بالعربية: المعلومات ومقدِّر الإمكان الأعظم (تمهيد)</a></p>
 
       <p class="lead">
         Under regularity conditions, the maximum likelihood estimator
