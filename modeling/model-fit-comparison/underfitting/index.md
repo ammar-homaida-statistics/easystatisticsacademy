@@ -201,7 +201,7 @@ translation_pair: underfitting
     </p>
 
     <p>
-      This makes underfitting easier to detect.
+      But weak performance alone does not prove underfitting. If the outcome contains much noise, even the correct model performs weakly. Suppose y = x + 3ε, where x and ε are independent with variance 1. The correct model, a straight line, explains only 1/(1 + 9) = 10% of the variance, in training data and in new data. No better model exists.
     </p>
 
     <div class="concept-box">
@@ -249,7 +249,7 @@ translation_pair: underfitting
     </ul>
 
     <p>
-      These symptoms suggest that the model is too simple.
+      Only the visible patterns point directly to a model that is too simple. Large residuals and low explanatory power can also come from noise that no model can remove. To tell the two apart, look at the residual plots and check whether a more flexible model predicts new data better.
     </p>
 
     <h2>Underfitting vs Overfitting</h2>
@@ -500,7 +500,7 @@ translation_pair: underfitting
 
         <li>Underfitted models often perform poorly even on training data</li>
 
-        <li>Large residuals and visible residual patterns are common warning signs</li>
+        <li>Visible residual patterns are the clearest warning sign; large residuals alone can also be noise</li>
 
         <li>Missing predictors and restrictive model forms can cause underfitting</li>
 

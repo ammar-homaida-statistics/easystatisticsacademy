@@ -79,7 +79,7 @@ class Lessons(unittest.TestCase):
                 src=(ROOT/BLOCK[3].strip("/")/f).read_text(encoding="utf-8");b=[html.unescape(x) for x in re.findall(r'<pre class="%s"[^>]*><code>(.*?)</code></pre>'%cls,t,re.S)];self.assertEqual("\n\n".join(b)+"\n",src)
                 for o in out:self.assertIn("<code>%s</code>"%o,t)
     def test_overview_links_the_block(self):
-        t=page("/machine-learning/");self.assertEqual(t.count('href="%s"'%ML),2);self.assertEqual(t.count("Coming soon"),4)
+        t=page("/machine-learning/");self.assertEqual(t.count('href="%s"'%ML),2);self.assertEqual(t.count("Coming soon"),3)
         for p in ("","/ar"):self.assertIn('href="%s%s"'%(p,ML),page(p+"/modeling/model-fit-comparison/train-vs-test/"))
 
 class Parity(unittest.TestCase):
@@ -119,9 +119,9 @@ class RightToLeft(unittest.TestCase):
             self.assertEqual(re.findall(r"(?<![\w/])\d+\s*/\s*[nN√]\w*|√\s?[nN]\b|(?<=[\u0600-\u06ff]\s)[−-]\d",t),[],f)
 
 class PinnedMathJax(unittest.TestCase):
-    def test_workflow(self):
-        w=(ROOT/".github/workflows/jekyll-check.yml").read_text(encoding="utf-8");self.assertEqual(w.count("ESA_MATHJAX_DIR: ${{ github.workspace }}/pinned-mathjax"),4);self.assertEqual(w.count("PYTHONPATH: ${{ github.workspace }}/.github/scripts/ci"),4)
-        self.assertIn("npm pack --silent mathjax@3.2.2",w);self.assertRegex(w,r'echo "[0-9a-f]{128}  mathjax-3\.2\.2\.tgz" \| sha512sum --check --strict');self.assertIn("tar -czf site.tar.gz _site pinned-mathjax",w)
+    def test_workflow_needs_no_second_copy(self):
+        """Batch 149 removed the download of batch 140: the browser jobs use the copy in js/vendor (checksum in test_batch148_math)."""
+        w=(ROOT/".github/workflows/jekyll-check.yml").read_text(encoding="utf-8");[self.assertNotIn(x,w) for x in ("mathjax@","ESA_MATHJAX_DIR","sitecustomize")];self.assertFalse((ROOT/".github/scripts/ci/sitecustomize.py").exists())
     def test_pages_load_the_copy_on_the_site(self):
         """Since batch 148 the formula library is served from the site (checksum in test_batch148_math)."""
         src=re.search(r'script\.src = "([^"]+)"',(ROOT/"_layouts/default.html").read_text(encoding="utf-8"))[1];self.assertTrue(src.startswith("/js/vendor/mathjax-3.2.2/"));self.assertTrue((ROOT/src.strip("/")).is_file())

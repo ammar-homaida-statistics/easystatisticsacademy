@@ -229,9 +229,10 @@ baseline MAE 2.60  RMSE 3.00  R2 0.00</code></pre>
   <div class="callout">
     <div class="callout-copy">
       <h2>Next</h2>
-      <p style="margin:0;">You have completed the block. More Machine Learning blocks are in preparation.</p>
+      <p style="margin:0;">You have completed the block. Block 5 is the next published one.</p>
       <div class="pill-row" style="margin-top:1rem;">
-        <a class="btn" href="/machine-learning/evaluation-metrics/">Back to the block overview</a>
+        <a class="btn" href="/machine-learning/cross-validation/">Block 5: Cross-Validation</a>
+        <a class="btn btn-outline" href="/machine-learning/evaluation-metrics/">Back to the block overview</a>
       </div>
     </div>
     <div class="callout-side">

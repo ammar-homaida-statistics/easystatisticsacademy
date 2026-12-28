@@ -3,12 +3,15 @@ layout: default
 title: Intermediate Learning Path
 description: Strengthen your understanding of statistical inference, modeling, and real-world data analysis.
 permalink: /learning-paths/intermediate/
+learning_resource: true
+translation_pair: intermediate-path-hub
 ---
 
 <section class="hero hero-section">
   <div class="content-narrow">
 
     <h1>Intermediate Learning Path</h1>
+    <p><a href="/ar/learning-paths/intermediate/" lang="ar" dir="rtl">اقرأ بالعربية: المسار المتوسط</a></p>
 
     <p class="lead">
       Move beyond the basics and develop real analytical skills.

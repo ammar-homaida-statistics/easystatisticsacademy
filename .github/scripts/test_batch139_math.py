@@ -152,7 +152,7 @@ class Layout(unittest.TestCase):
         raw=(ROOT/"_layouts/default.html").read_text(encoding="utf-8");self.assertNotIn("page.translation_pair ==",raw);self.assertEqual(raw.count('hreflang="'),3)
         rows=pairs(ROOT);data=(ROOT/"_data/translations.yml").read_text(encoding="utf-8");self.assertEqual(len(rows),data.count("- id: "));self.assertEqual(len({r[0] for r in rows}),len(rows))
         at={}  # by permalink, because one folder name differs from its address
-        for f in ROOT.rglob("index.*"):
+        for f in {*ROOT.rglob("index.*"),*(ROOT/"learning-paths").glob("*.md")}:
             s=f.read_text(encoding="utf-8");m=re.match(r"---\n(.*?)\n---",s,re.S)
             if m and "translation_pair:" in m[1]:at[re.search(r"^permalink: (\S+)",m[1],re.M)[1]]=re.search(r"^translation_pair: (\S+)",m[1],re.M)[1]
         for i,en,ar in rows:self.assertEqual(ar,"/ar"+en,i);self.assertEqual((at[en],at[ar]),(i,i))

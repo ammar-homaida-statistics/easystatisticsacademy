@@ -211,7 +211,7 @@ translation_pair: train-vs-test
     </ul>
 
     <p>
-      The gap between the two provides evidence that the model has learned noise rather than signal.
+      A gap alone does not prove overfitting, because on average a fitted model does somewhat better on its own training data than on new data. A model overfits if a simpler model predicts new data better.
     </p>
 
     <h2>Underfitting Revealed</h2>
@@ -253,13 +253,13 @@ translation_pair: train-vs-test
           <tr>
             <td>High</td>
             <td>Low</td>
-            <td>Overfitting</td>
+            <td>Overfitting is likely; compare with a simpler model</td>
           </tr>
 
           <tr>
             <td>Low</td>
             <td>Low</td>
-            <td>Underfitting</td>
+            <td>Underfitting, or an outcome with much noise</td>
           </tr>
 
         </tbody>
@@ -322,11 +322,11 @@ translation_pair: train-vs-test
     </p>
 
     <p>
-      Small gaps suggest that learned patterns extend beyond the training data.
+      A small gap means that the training error is an honest description of the model. It does not mean that the model is good: a useless model can have a small gap.
     </p>
 
     <p>
-      Large gaps suggest that the model may not generalize well.
+      A large gap alone does not mean that a simpler model is better. Suppose ten independent normal predictors with variance 1 each have a coefficient of 0.5, the noise has variance 1, and 60 cases are used for training. A model with only one of the predictors has expected errors of 3.14 in training and 3.36 on new cases, a gap of 0.22. The model with all ten has 0.82 and 1.23, a larger gap of 0.41, and yet it predicts far better. Compare models by their error on new data, not by the gap.
     </p>
 
     <h2>Choosing Performance Metrics</h2>
@@ -390,7 +390,7 @@ translation_pair: train-vs-test
     </p>
 
     <p>
-      This motivates more advanced approaches such as cross-validation. For grouped or time-ordered data and for data leakage, see <a href="/machine-learning/split-and-leakage/">Train/Test Split and Leakage</a>.
+      This motivates more advanced approaches such as cross-validation. For grouped or time-ordered data and for data leakage, see <a href="/machine-learning/split-and-leakage/">Train/Test Split and Leakage</a>. For the details of the method, see <a href="/machine-learning/cross-validation/">Cross-Validation</a>.
     </p>
 
     <h2>Cross-Validation</h2>
@@ -446,11 +446,11 @@ translation_pair: train-vs-test
     </p>
 
     <p>
-      This encourages models that generalize effectively.
+      This encourages models that generalize effectively, but it uses up the test data. The test result of the chosen model is then too good on average. If 20 useless classifiers guess the classes of 200 test cases, the best of them is right in 56.6% of the cases on average, not in 50%.
     </p>
 
     <p>
-      Predictive reliability becomes the central criterion.
+      So choose the model with a validation set or with cross-validation inside the training data, and use the test set once at the end. See <a href="/machine-learning/cross-validation/nested-cross-validation/">Nested Cross-Validation</a>.
     </p>
 
     <h2>The Bigger Picture</h2>
@@ -505,7 +505,7 @@ translation_pair: train-vs-test
 
         <li>Overfitting often appears as high training performance and lower test performance</li>
 
-        <li>Underfitting often produces poor performance on both datasets</li>
+        <li>Underfitting often produces poor performance on both datasets, but so does a noisy outcome</li>
 
         <li>The generalization gap reflects differences between training and test performance</li>
 

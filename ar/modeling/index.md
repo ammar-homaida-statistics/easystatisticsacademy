@@ -33,7 +33,7 @@ translation_pair: modeling-section
 
       <div class="hero-actions">
         <a class="btn" href="#blocks">ابدأ التعلّم</a>
-        <a class="btn btn-outline" href="/learning-paths/" hreflang="en" lang="en" dir="ltr">Next: Learning Paths (English)</a>
+        <a class="btn btn-outline" href="/ar/learning-paths/">التالي: مسارات التعلّم</a>
       </div>
 
       <div class="hero-highlight">
@@ -304,6 +304,24 @@ translation_pair: modeling-section
       <a class="btn btn-outline" href="/ar/modeling/extensions/">
         افتح الوحدة
       </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section section-slim">
+
+  <div class="callout">
+
+    <div class="callout-copy">
+
+      <h2>دراسة حالة ببيانات حقيقية</h2>
+
+      <p>اتبع تحليلًا واحدًا من السؤال إلى التقرير: التنبؤ بجنس البطاريق بالانحدار اللوجستي، مع اختبار النموذج على أعشاش لم يرها، بلغتي R وPython.</p>
+
+      <a class="btn" href="/ar/modeling/case-study/">افتح دراسة الحالة</a>
 
     </div>
 

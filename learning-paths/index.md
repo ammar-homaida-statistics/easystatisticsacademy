@@ -3,6 +3,8 @@ layout: default
 title: Learning Paths
 description: Structured learning paths in statistics — from beginner to advanced, with clear progression and real understanding.
 permalink: /learning-paths/
+learning_resource: true
+translation_pair: learning-paths-section
 sidebar: false
 paths_styles: true
 ---
@@ -13,6 +15,7 @@ paths_styles: true
 <section class="esa-paths-hero" aria-labelledby="esa-paths-title">
   <p class="esa-paths-eyebrow">A clear route through statistics</p>
   <h1 id="esa-paths-title">Your next step in statistics starts here.</h1>
+  <p><a style="color:#fff" href="/ar/learning-paths/" lang="ar" dir="rtl">اقرأ بالعربية: مسارات التعلّم</a></p>
   <p class="esa-paths-lead">
     Choose a level, follow a thoughtful learning order, and connect statistical ideas
     to real applications. Move from data fundamentals to inference, modeling, and beyond.
@@ -126,7 +129,7 @@ paths_styles: true
     <div class="card">
       <h3>Machine Learning</h3>
       <p>Statistical perspective on ML methods.</p>
-      <p class="muted-mini">Curriculum overview: 3 lessons on data splitting and leakage are published; more are planned.</p>
+      <p class="muted-mini">Curriculum overview: three blocks are published, with 3 lessons each on data splitting, evaluation metrics and cross-validation; more are planned.</p>
       <a class="card-foot" href="/machine-learning/">View ML overview →</a>
     </div>
 
