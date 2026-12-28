@@ -6,6 +6,7 @@ description: "Why a small p-value does not mean a useful effect: sample size, sm
 permalink: /applied-statistics/practice/practical-vs-statistical-significance/
 sidebar: false
 learning_resource: true
+translation_pair: practice-practical-significance
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -36,6 +37,7 @@ learning_resource: true
     </div>
 
     <h1>Practical vs Statistical Significance</h1>
+    <p><a href="/ar/applied-statistics/practice/practical-vs-statistical-significance/" lang="ar" dir="rtl">اقرأ بالعربية: الأهمية العملية والدلالة الإحصائية في القرارات</a></p>
 
     <p class="lead">Statistical significance asks whether an effect could be zero. Practical significance asks whether it is large enough to matter.</p>
     <p class="lead">The two questions can have different answers in both directions.</p>

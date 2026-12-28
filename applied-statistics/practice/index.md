@@ -4,6 +4,8 @@ title: Block 7 — From Analysis to Practice
 description: Learn how to translate statistical findings into decisions, account for uncertainty, recognize limitations, and connect analysis to real-world applications.
 permalink: /applied-statistics/practice/
 sidebar: false
+learning_resource: true
+translation_pair: practice-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -41,6 +43,7 @@ sidebar: false
       </div>
 
       <h1>Block 7 — From Analysis to Practice</h1>
+    <p><a href="/ar/applied-statistics/practice/" lang="ar" dir="rtl">اقرأ بالعربية: الوحدة 7 — من التحليل إلى الممارسة</a></p>
 
       <p class="lead">
         Statistical analysis is valuable only when it contributes to real-world understanding and decision-making.

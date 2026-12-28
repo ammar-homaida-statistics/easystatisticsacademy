@@ -432,8 +432,8 @@ theory:
 <strong>Misconceptions</strong>
 </p>
 <ol type="1">
-<li><strong>“<span class="math inline">\(\operatorname{Cov}(\boldsymbol\varepsilon) = \sigma^2\mathbf{I}\)</span> means the errors are independent.”</strong> — It means uncorrelated with equal variances. Independence follows only with normality (Theorem 2.2.3c).</li>
-<li><strong>“Uncorrelated random variables are independent.”</strong> — Only for jointly normal variables. (<span class="math inline">\(Z\)</span> and <span class="math inline">\(Z^2 - 1\)</span> with <span class="math inline">\(Z \sim N(0,1)\)</span> are uncorrelated but dependent.)</li>
+<li><strong>“<span class="math inline">\(\operatorname{Cov}(\boldsymbol\varepsilon) = \sigma^2\mathbf{I}\)</span> means the errors are independent.”</strong> — It means uncorrelated with equal variances, which is weaker. If the errors are jointly normal, independence follows (Theorem 2.2.3c). Otherwise it is an additional assumption.</li>
+<li><strong>“Uncorrelated random variables are independent.”</strong> — Not in general. (<span class="math inline">\(Z\)</span> and <span class="math inline">\(Z^2 - 1\)</span> with <span class="math inline">\(Z \sim N(0,1)\)</span> are uncorrelated but dependent.) For jointly normal variables the statement is true. It also holds in some other cases, for example for two variables that take only the values 0 and 1.</li>
 <li><strong>“<span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> is invertible whenever <span class="math inline">\(n &gt; p + 1\)</span>.”</strong> — Enough observations are necessary, not sufficient: the columns must also be linearly independent.</li>
 <li><strong>“<span class="math inline">\((\mathbf{AB})^\top = \mathbf{A}^\top\mathbf{B}^\top\)</span>.”</strong> — The order reverses: <span class="math inline">\((\mathbf{AB})^\top = \mathbf{B}^\top\mathbf{A}^\top\)</span>.</li>
 <li><strong>“A huge condition number of <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> always means collinearity.”</strong> — It can be caused by the scale or location of the columns; centring and scaling remove that part (worked example).</li>

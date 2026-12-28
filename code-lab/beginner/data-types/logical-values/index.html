@@ -164,7 +164,7 @@ print(working.mean())</code></pre>
 <h2 id="why">8 Why it matters</h2>
 <div class="clab-box clab-box--ai">
   <p class="clab-box-title">Old code that now fails, and old code that never worked</p>
-  <p>Before R 4.3, <code>&amp;&amp;</code> on a vector silently used only the first element, so older scripts (and AI suggestions trained on them) could select the wrong rows without any error. If you meet <code>&amp;&amp;</code> or <code>and</code> applied to a whole column, read it as a bug.</p>
+  <p>Before R 4.3, <code>&amp;&amp;</code> on a vector used only the first element: silently before R 4.2, and with a warning in R 4.2. So older scripts (and AI suggestions trained on them) could select the wrong rows without any error. If you meet <code>&amp;&amp;</code> or <code>and</code> applied to a whole column, read it as a bug.</p>
 </div>
 
 <h2 id="further">9 Going further</h2>

@@ -374,7 +374,7 @@ translation_pair: applied-reporting-hub
 
     <a class="btn btn-outline" href="/ar/applied-statistics/">→ العودة إلى الإحصاء التطبيقي</a>
 
-    <a class="btn" href="/applied-statistics/practice/" hreflang="en" lang="en" dir="ltr">Next Block: From Analysis to Practice (English)</a>
+    <a class="btn" href="/ar/applied-statistics/practice/">الوحدة التالية: من التحليل إلى الممارسة ←</a>
 
   </div>
 

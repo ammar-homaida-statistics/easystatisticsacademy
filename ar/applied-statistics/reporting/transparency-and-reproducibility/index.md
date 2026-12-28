@@ -27,7 +27,7 @@ translation_pair: transparency-and-reproducibility
 
     <div class="hero-actions">
       <a class="btn" href="/ar/applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/">→ الدرس السابق</a>
-      <a class="btn btn-outline" href="/applied-statistics/practice/" hreflang="en" lang="en" dir="ltr">Next Block: From Analysis to Practice (English)</a>
+      <a class="btn btn-outline" href="/ar/applied-statistics/practice/">الوحدة التالية: من التحليل إلى الممارسة ←</a>
     </div>
 
   </div>
@@ -142,7 +142,7 @@ print(np.percentile(means, [2.5, 97.5]))
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/">→ السابق: عرض أحجام الأثر وفترات الثقة</a>
-<a class="btn" href="/applied-statistics/practice/" hreflang="en" lang="en" dir="ltr">Next Block: From Analysis to Practice (English)</a>
+<a class="btn" href="/ar/applied-statistics/practice/">الوحدة التالية: من التحليل إلى الممارسة ←</a>
 </div>
 
 </div>

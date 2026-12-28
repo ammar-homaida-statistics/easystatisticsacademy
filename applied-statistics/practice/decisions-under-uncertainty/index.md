@@ -5,6 +5,7 @@ description: "Decide when the effect is uncertain: expected net benefit, probabi
 permalink: /applied-statistics/practice/decisions-under-uncertainty/
 sidebar: false
 learning_resource: true
+translation_pair: decisions-under-uncertainty
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -37,6 +38,7 @@ learning_resource: true
     <h1>Decisions Under Uncertainty</h1>
 
     {% include lab-noscript.html %}
+    <p><a href="/ar/applied-statistics/practice/decisions-under-uncertainty/" lang="ar" dir="rtl">اقرأ بالعربية: القرارات في ظل عدم اليقين</a></p>
 
     <p class="lead">Uncertainty does not go away before a decision has to be made. Waiting is also a decision, and it has a cost.</p>
     <p class="lead">This lesson gives two simple tools: expected net benefit and a probability threshold.</p>

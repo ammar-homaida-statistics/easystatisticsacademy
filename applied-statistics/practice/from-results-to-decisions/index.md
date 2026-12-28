@@ -5,6 +5,7 @@ description: "Turn a statistical result into a decision: name the options, find 
 permalink: /applied-statistics/practice/from-results-to-decisions/
 sidebar: false
 learning_resource: true
+translation_pair: from-results-to-decisions
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -35,6 +36,7 @@ learning_resource: true
     </div>
 
     <h1>From Results to Decisions</h1>
+    <p><a href="/ar/applied-statistics/practice/from-results-to-decisions/" lang="ar" dir="rtl">اقرأ بالعربية: من النتائج إلى القرارات</a></p>
 
     <p class="lead">An analysis estimates an effect. A decision chooses between options. The second step needs information that is not in the data.</p>
     <p class="lead">This lesson shows which information that is, and in which order to use it.</p>

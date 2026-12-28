@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Statistics Glossary: English and Arabic Terms"
-description: "A searchable glossary of 102 statistical terms in English and Arabic, each with a short definition and a link to the full lesson."
+description: "A searchable glossary of 103 statistical terms in English and Arabic, each with a short definition and a link to the full lesson."
 permalink: /glossary/
 sidebar: false
 learning_resource: true
@@ -26,10 +26,10 @@ translation_pair: glossary
 <section class="hero hero-section">
   <div class="hero-card">
     <div class="hero-copy">
-      <div class="badge-row"><span class="badge">Glossary</span><span class="badge">English and Arabic</span><span class="badge">102 terms</span></div>
+      <div class="badge-row"><span class="badge">Glossary</span><span class="badge">English and Arabic</span><span class="badge">103 terms</span></div>
       <h1>Statistics Glossary</h1>
       <p><a href="/ar/glossary/" lang="ar" dir="rtl">اقرأ بالعربية: مسرد المصطلحات الإحصائية</a></p>
-      <p class="lead">Short definitions of 102 statistical terms, each with its Arabic name and a link to the lesson that explains it.</p>
+      <p class="lead">Short definitions of 103 statistical terms, each with its Arabic name and a link to the lesson that explains it.</p>
       <p class="muted-mini">Definitions are kept short. The lesson gives the conditions, formulas and examples.</p>
       <noscript><p class="muted-mini">The search needs JavaScript. Without it the full list is shown.</p></noscript>
     </div>
@@ -43,7 +43,7 @@ translation_pair: glossary
     <div><label for="esa-gloss-topic">Topic</label><select id="esa-gloss-topic"><option value="">All topics</option><option value="foundations">Data and study design</option><option value="descriptive">Describing data</option><option value="probability">Probability</option><option value="inference">Statistical inference</option><option value="modeling">Regression and models</option><option value="theory">Estimation theory</option></select></div>
     <div><button class="btn btn-outline" type="button" id="esa-gloss-reset">Show all terms</button></div>
   </div>
-  <p id="esa-gloss-status" role="status" aria-live="polite">102 terms shown</p>
+  <p id="esa-gloss-status" role="status" aria-live="polite">103 terms shown</p>
 </section>
 
 
@@ -131,6 +131,7 @@ translation_pair: glossary
     <div id="bootstrap"><dt>Bootstrap — <span lang="ar" dir="rtl">بوتستراب</span></dt><dd>Estimating uncertainty by resampling the observed data with replacement. <a href="/inference/assumptions-robustness/bootstrap-as-robust-tool/" aria-label="Lesson: Bootstrap">Lesson</a></dd></div>
     <div id="robustness"><dt>Robustness — <span lang="ar" dir="rtl">الحصانة</span></dt><dd>How little a method’s results change when its assumptions fail moderately. <a href="/inference/assumptions-robustness/assumptions-vs-robustness-mindset/" aria-label="Lesson: Robustness">Lesson</a></dd></div>
     <div id="risk-ratio"><dt>Risk ratio — <span lang="ar" dir="rtl">نسبة الخطر</span></dt><dd>The probability of an outcome in one group divided by its probability in another. <a href="/applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/" aria-label="Lesson: Risk ratio">Lesson</a></dd></div>
+    <div id="e-value"><dt>E-value — <span lang="ar" dir="rtl">القيمة E</span></dt><dd>The smallest risk ratio that an unmeasured common cause would need, with exposure and with outcome, to explain an observed association completely. <a href="/applied-statistics/practice/understanding-limitations/" aria-label="Lesson: E-value">Lesson</a></dd></div>
     <div id="reproducibility"><dt>Reproducibility — <span lang="ar" dir="rtl">قابلية إعادة الإنتاج</span></dt><dd>The same data and the same code give the same numbers. It does not show that the analysis is right. <a href="/applied-statistics/reporting/transparency-and-reproducibility/" aria-label="Lesson: Reproducibility">Lesson</a></dd></div>
   </dl>
 </section>

@@ -5,6 +5,7 @@ description: "How subject knowledge enters an analysis before, during and after 
 permalink: /applied-statistics/practice/context-and-domain-knowledge/
 sidebar: false
 learning_resource: true
+translation_pair: context-and-domain-knowledge
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -35,6 +36,7 @@ learning_resource: true
     </div>
 
     <h1>Context and Domain Knowledge</h1>
+    <p><a href="/ar/applied-statistics/practice/context-and-domain-knowledge/" lang="ar" dir="rtl">اقرأ بالعربية: السياق والمعرفة بالمجال</a></p>
 
     <p class="lead">The same number can be good news in one setting and useless in another. The calculation does not know the setting.</p>
     <p class="lead">Domain knowledge supplies it. It also needs rules, so that it does not become a way to explain any result.</p>

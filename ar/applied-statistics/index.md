@@ -234,8 +234,8 @@ translation_pair: applied-statistics-section
         اربط النتائج الإحصائية بالقرارات الواقعية، بحيث تكون الاستنتاجات مبررة وقابلة للتطبيق ومتسقة مع سؤال البحث الأصلي.
       </p>
 
-      <a class="btn btn-outline" href="/applied-statistics/practice/" hreflang="en" lang="en" dir="ltr">
-        Open Block 7 (English)
+      <a class="btn btn-outline" href="/ar/applied-statistics/practice/">
+        افتح الوحدة
       </a>
 
     </div>

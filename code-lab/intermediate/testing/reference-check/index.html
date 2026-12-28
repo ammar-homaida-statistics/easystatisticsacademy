@@ -1,0 +1,253 @@
+---
+layout: default
+title: "One Match Is Not Enough: Check Against a Reference — Code Lab, Exercise 8.3"
+description: "Intermediate R and Python exercise: compare your own Welch test with t.test() and SciPy on hundreds of random data sets, and find an error that one example hides."
+permalink: /code-lab/intermediate/testing/reference-check/
+sidebar: false
+learning_resource: true
+---
+{% include code-lab-styles.html %}
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Code Lab</span>
+      <span class="badge">Intermediate</span>
+      <span class="badge">Group 8 · Testing functions</span>
+      <span class="badge">Exercise 8.3</span>
+    </div>
+    <h1>Exercise 8.3 — One Match Is Not Enough: Check Against a Reference</h1>
+    <p class="lead">When a trusted function exists, compare yours with it. One data set can agree by luck, so use many, and let them differ.</p>
+    <p class="muted-mini">Difficulty: <span class="clab-stars" aria-label="2 of 3">★★☆</span> · Time: 30 min · Prerequisites: Exercises 7.1, 8.1 and 8.2</p>
+    <ul class="clab-chips" aria-label="Languages and skills">
+      <li class="clab-chip-r">R</li>
+      <li class="clab-chip-py">Python · NumPy · SciPy</li>
+      <li>testing</li>
+      <li>reference function</li>
+      <li>Welch test</li>
+    </ul>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/code-lab/intermediate/">Intermediate exercises</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol>
+  <li><a href="#goal">Goal</a></li>
+  <li><a href="#predict">Predict first</a></li>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#task">Your task</a></li>
+  <li><a href="#hints">Hints</a></li>
+  <li><a href="#solution">Solution</a></li>
+  <li><a href="#check">Check yourself</a></li>
+  <li><a href="#why">Why it matters</a></li>
+  <li><a href="#further">Going further</a></li>
+  <li><a href="#references">References</a></li>
+</ol></details></nav>
+
+<section>
+<div class="content-narrow clab">
+{% raw %}
+
+<h2 id="goal">1 Goal</h2>
+<p>By the end of this exercise you will be able to:</p>
+<ol>
+  <li>compare a function with a trusted implementation;</li>
+  <li>create random test data that vary in every relevant way;</li>
+  <li>report the largest difference instead of a single comparison.</li>
+</ol>
+
+<h2 id="predict">2 Predict first</h2>
+<div class="clab-box clab-box--predict">
+  <p class="clab-box-title">This function should give the p-value of the Welch test. It uses the wrong degrees of freedom, n₁ + n₂ − 2. Does it agree with the reference for these data?</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>my_p &lt;- function(x, y) {
+  se &lt;- sqrt(var(x) / length(x) + var(y) / length(y))
+  t &lt;- (mean(x) - mean(y)) / se
+  2 * pt(-abs(t), df = length(x) + length(y) - 2)
+}
+
+x &lt;- c(1, 2, 3)
+y &lt;- c(4, 5, 6)
+all.equal(my_p(x, y), t.test(x, y)$p.value)</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+from scipy import stats
+
+def my_p(x, y):
+    se = np.sqrt(np.var(x, ddof=1) / len(x) + np.var(y, ddof=1) / len(y))
+    t = (np.mean(x) - np.mean(y)) / se
+    return 2 * stats.t.sf(abs(t), df=len(x) + len(y) - 2)
+
+x, y = [1, 2, 3], [4, 5, 6]
+reference = stats.ttest_ind(x, y, equal_var=False).pvalue
+print(bool(np.isclose(my_p(x, y), reference)))</code></pre>
+    </div>
+  </div>
+  <details class="clab-answer">
+    <summary>Show the answer</summary>
+    <p>Yes. Both groups have three values and the same variance. In this special case the Welch degrees of freedom are exactly n₁ + n₂ − 2 = 4, so the wrong function gives the right answer. The example hides the error.</p>
+    <p><strong>R:</strong></p>
+<pre class="clab-output"><code>[1] TRUE</code></pre>
+    <p><strong>Python:</strong></p>
+<pre class="clab-output"><code>True</code></pre>
+  </details>
+</div>
+
+<h2 id="idea">3 The idea</h2>
+<p>A <strong>reference</strong> is an implementation that many people use and check, such as <code>t.test()</code> in R or <code>scipy.stats.ttest_ind()</code> in Python. Your function should agree with it up to rounding error.</p>
+<p>Vary everything the formula depends on: here both sample sizes, both standard deviations and the difference of the means. Balanced, equal or round examples are the ones where different formulas agree.</p>
+<p>Summarize by the <strong>largest</strong> difference. An average hides one bad case among 500. For p-values, a largest difference below 10<sup>−10</sup> is only rounding. Set a seed, so that a failing case can be found again.</p>
+
+<h2 id="task">4 Your task</h2>
+<div class="clab-box clab-box--task">
+  <p class="clab-box-title">Five hundred comparisons</p>
+  <p>Write the correct Welch p-value. With aᵢ = sᵢ²/nᵢ the degrees of freedom are (a₁ + a₂)² / (a₁²/(n₁ − 1) + a₂²/(n₂ − 1)). Then write <code>largest_gap(f)</code>: draw 500 pairs of normal samples with sizes from 3 to 30, standard deviations from 0.5 to 5 and means 0 and 1, and return the largest difference between <code>f</code> and the reference. Apply it to the wrong and to the correct function, with seed 147.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R — starter code</p>
+<pre class="r"><code>p_wrong &lt;- function(x, y) {
+  se &lt;- sqrt(var(x) / length(x) + var(y) / length(y))
+  t &lt;- (mean(x) - mean(y)) / se
+  2 * pt(-abs(t), df = length(x) + length(y) - 2)
+}
+
+# Your code: p_right &lt;- function(x, y) { ... }</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python — starter code</p>
+<pre class="python"><code>import numpy as np
+from scipy import stats
+
+# Your code: def p_right(x, y): ...</code></pre>
+    </div>
+  </div>
+</div>
+
+<h2 id="hints">5 Hints</h2>
+<details class="clab-hint">
+  <summary>Hint 1</summary>
+  <p>In R, <code>t.test(x, y)</code> is the Welch test by default. In SciPy you must write <code>equal_var=False</code>.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 2</summary>
+  <p>A random size from 3 to 30 is <code>sample(3:30, 1)</code> in R and <code>rng.integers(3, 31)</code> in NumPy, where the upper end is not included.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 3</summary>
+  <p>Pass the function as an argument, as in Exercise 8.1, so that the same loop tests both versions.</p>
+</details>
+
+<h2 id="solution">6 Solution</h2>
+<details class="clab-solution">
+  <summary>Show the solution</summary>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>p_wrong &lt;- function(x, y) {
+  se &lt;- sqrt(var(x) / length(x) + var(y) / length(y))
+  t &lt;- (mean(x) - mean(y)) / se
+  2 * pt(-abs(t), df = length(x) + length(y) - 2)
+}
+p_right &lt;- function(x, y) {
+  a &lt;- var(x) / length(x)
+  b &lt;- var(y) / length(y)
+  t &lt;- (mean(x) - mean(y)) / sqrt(a + b)
+  df &lt;- (a + b)^2 / (a^2 / (length(x) - 1) + b^2 / (length(y) - 1))
+  2 * pt(-abs(t), df)
+}
+largest_gap &lt;- function(f, reps = 500) {
+  gaps &lt;- replicate(reps, {
+    x &lt;- rnorm(sample(3:30, 1), mean = 0, sd = runif(1, 0.5, 5))
+    y &lt;- rnorm(sample(3:30, 1), mean = 1, sd = runif(1, 0.5, 5))
+    abs(f(x, y) - t.test(x, y)$p.value)
+  })
+  max(gaps)
+}
+
+set.seed(147)
+largest_gap(p_wrong) &gt; 0.01
+largest_gap(p_right) &lt; 1e-10</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[1] TRUE
+[1] TRUE</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+from scipy import stats
+
+def p_wrong(x, y):
+    se = np.sqrt(np.var(x, ddof=1) / len(x) + np.var(y, ddof=1) / len(y))
+    t = (np.mean(x) - np.mean(y)) / se
+    return 2 * stats.t.sf(abs(t), df=len(x) + len(y) - 2)
+
+def p_right(x, y):
+    a = np.var(x, ddof=1) / len(x)
+    b = np.var(y, ddof=1) / len(y)
+    t = (np.mean(x) - np.mean(y)) / np.sqrt(a + b)
+    df = (a + b)**2 / (a**2 / (len(x) - 1) + b**2 / (len(y) - 1))
+    return 2 * stats.t.sf(abs(t), df)
+
+def largest_gap(f, rng, reps=500):
+    gaps = []
+    for _ in range(reps):
+        x = rng.normal(0, rng.uniform(0.5, 5), size=rng.integers(3, 31))
+        y = rng.normal(1, rng.uniform(0.5, 5), size=rng.integers(3, 31))
+        gaps.append(abs(f(x, y) - stats.ttest_ind(x, y, equal_var=False).pvalue))
+    return float(max(gaps))
+
+rng = np.random.default_rng(147)
+print(largest_gap(p_wrong, rng) &gt; 0.01)
+print(largest_gap(p_right, rng) &lt; 1e-10)</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>True
+True</code></pre>
+    </div>
+  </div>
+  <p>With these seeds the largest gap of the wrong function is about 0.12 in R and 0.10 in Python, which is enough to change a conclusion. The correct function differs from the reference by less than 10<sup>−15</sup>.</p>
+</details>
+
+<h2 id="check">7 Check yourself</h2>
+<div class="clab-box clab-box--check">
+  <p class="clab-box-title">Your answer is correct if</p>
+  <ul>
+  <li>the wrong function shows a largest gap well above 0.01;</li>
+  <li>the largest gap of the correct function is below 10<sup>−10</sup>;</li>
+  <li>a second seed leads to the same two conclusions.</li>
+  </ul>
+</div>
+
+<h2 id="why">8 Why it matters</h2>
+<div class="clab-box clab-box--ai">
+  <p class="clab-box-title">The reference must answer the same question</p>
+  <p>Two correct functions can differ because their defaults differ: divisor n or n − 1, equal or unequal variances, one or two sides, a continuity correction. If the gap is not tiny, first compare the definitions in the two help pages. Only then look for an error in the code.</p>
+</div>
+
+<h2 id="further">9 Going further</h2>
+<ul>
+  <li><strong>Both:</strong> give all samples the same size and the same standard deviation. How large is the gap of the wrong function now?</li>
+  <li><strong>Both:</strong> return the data set with the largest gap as well. What is special about it?</li>
+  <li><strong>Both:</strong> the lesson <a href="/inference/classical-tests/two-sample-t-test-independent/">Two-Sample t Test</a> explains when the Welch version is needed.</li>
+</ul>
+
+<h2 id="references">10 References</h2>
+<ul>
+  <li>R documentation: <code>?t.test</code>.</li>
+  <li>SciPy documentation. <em>scipy.stats.ttest_ind</em>. https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html</li>
+  <li>Welch BL (1947). The generalization of ‘Student’s’ problem when several different population variances are involved. <em>Biometrika</em> 34(1–2), 28–35.</li>
+</ul>
+
+{% endraw %}
+  <div class="lesson-nav">
+    <a class="btn btn-outline" href="/code-lab/intermediate/testing/edge-cases/">← Exercise 8.2: Edge cases</a>
+    <a class="btn" href="/code-lab/intermediate/">Intermediate exercises →</a>
+  </div>
+</div>
+</section>
+
+<script src="/js/code-lab.js" defer></script>
