@@ -258,7 +258,7 @@ translation_pair: residual-plots
     <script src="/js/residual-pattern-lab.js" defer></script>
 
     <p>
-      This type of pattern generally suggests that the model is capturing the relationship appropriately.
+      Random scatter like that of the linear scenario shows no sign of a wrong form or a changing variance.
     </p>
 
     <h2>Looking for Patterns</h2>
@@ -460,7 +460,7 @@ translation_pair: residual-plots
     </p>
 
     <p>
-      This iterative process continues until the model adequately represents the data.
+      This cycle shows what a model misses. But every revision guided by the data changes the meaning of the final p-values and intervals, so do not repeat it until the plot looks good. Report the revisions, and confirm important results with new data. See <a href="/modeling/multiple-regression/model-building/">Model Building</a>.
     </p>
 
     <p>

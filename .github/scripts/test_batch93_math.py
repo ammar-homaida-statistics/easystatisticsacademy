@@ -119,7 +119,7 @@ class Batch93Math(unittest.TestCase):
 class Batch93TranslationPairs(unittest.TestCase):
     def test_every_pair_is_complete_reciprocal_and_declared(self):
         pages={}
-        for path in ROOT.rglob("*.md"):
+        for path in [*ROOT.rglob("*.md"),*(ROOT/"code-lab").rglob("*.html")]:  # Code Lab exercises are HTML files (#150)
             if any(part.startswith(("_",".")) for part in path.relative_to(ROOT).parts):continue
             fm=front_matter(path)
             if "translation_pair" in fm:

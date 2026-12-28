@@ -21,7 +21,7 @@ lang: ar
 <p><a href="/ar/learning-paths/intermediate/">مسار التعلّم المتوسط</a></p>
 <p><a href="/ar/learning-paths/advanced/">مسار التعلّم المتقدم</a></p>
 <p><a href="/ar/software/"><strong>قسم البرمجيات الإحصائية — صفحة القسم بأربعة أدلة</strong></a></p>
-<p><a href="/ar/glossary/"><strong>مسرد المصطلحات الإحصائية — 103 مصطلحات بالعربية والإنجليزية مع بحث</strong></a></p>
+<p><a href="/ar/glossary/"><strong>مسرد المصطلحات الإحصائية — 115 مصطلحًا بالعربية والإنجليزية مع بحث</strong></a></p>
 <p><a href="/ar/software/import-to-description/"><strong>البرمجيات، الدليل 1 — من ملف CSV إلى الوصف في R وPython</strong></a></p>
 <p><a href="/ar/software/compare-two-groups/"><strong>البرمجيات، الدليل 2 — مقارنة مجموعتين في R وPython</strong></a></p>
 <p><a href="/ar/software/two-categorical-variables/"><strong>البرمجيات، الدليل 3 — متغيران فئويان في R وPython</strong></a></p>
@@ -347,6 +347,10 @@ lang: ar
 <p><a href="/ar/applied-statistics/practice/understanding-limitations/">فهم القيود — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/practice/context-and-domain-knowledge/">السياق والمعرفة بالمجال — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/case-study/">دراسة حالة: من السؤال إلى التقرير — الإحصاء التطبيقي ببيانات حقيقية وبلغتي R وPython</a></p>
+<p><a href="/ar/code-lab/"><strong>مختبر البرمجة — تمارين في R وPython</strong></a></p>
+<p><a href="/ar/code-lab/beginner/vectors-and-arrays/recycling-and-broadcasting/">التمرين 1.1: إعادة التدوير والبث</a></p>
+<p><a href="/ar/code-lab/beginner/vectors-and-arrays/missing-values/">التمرين 1.2: القيم المفقودة</a></p>
+<p><a href="/ar/code-lab/beginner/vectors-and-arrays/comparing-decimals/">التمرين 1.3: مقارنة الأعداد العشرية</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-independence-test/">اختبار كاي تربيع للاستقلال — درس عربي ومختبر تفاعلي لجدول 2 × 2</a></p>

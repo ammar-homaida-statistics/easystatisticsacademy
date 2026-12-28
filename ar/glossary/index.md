@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "مسرد المصطلحات الإحصائية: عربي–إنجليزي"
-description: "مسرد قابل للبحث يضم 103 مصطلحات إحصائية بالعربية والإنجليزية، مع تعريف قصير لكل مصطلح ورابط إلى الدرس الكامل."
+description: "مسرد قابل للبحث يضم 115 مصطلحًا إحصائيًا بالعربية والإنجليزية، مع تعريف قصير لكل مصطلح ورابط إلى الدرس الكامل."
 permalink: /ar/glossary/
 lang: ar
 sidebar: false
@@ -27,10 +27,10 @@ translation_pair: glossary
 <section class="hero hero-section">
   <div class="hero-card">
     <div class="hero-copy">
-      <div class="badge-row"><span class="badge">مسرد</span><span class="badge">عربي وإنجليزي</span><span class="badge">103 مصطلحات</span></div>
+      <div class="badge-row"><span class="badge">مسرد</span><span class="badge">عربي وإنجليزي</span><span class="badge">115 مصطلحًا</span></div>
       <h1>مسرد المصطلحات الإحصائية</h1>
       <p><a href="/glossary/" lang="en" dir="ltr">English version</a></p>
-      <p class="lead">تعريفات قصيرة لـ 103 مصطلحات إحصائية، مع الاسم الإنجليزي لكل مصطلح ورابط إلى الدرس الذي يشرحه.</p>
+      <p class="lead">تعريفات قصيرة لـ 115 مصطلحًا إحصائيًا، مع الاسم الإنجليزي لكل مصطلح ورابط إلى الدرس الذي يشرحه.</p>
       <p class="muted-mini">التعريفات مختصرة عمدًا. ويعطي الدرس الشروط والصيغ والأمثلة.</p>
       <noscript><p class="muted-mini">يحتاج البحث إلى JavaScript. ومن دونه تُعرض القائمة كاملة.</p></noscript>
     </div>
@@ -44,7 +44,7 @@ translation_pair: glossary
     <div><label for="esa-gloss-topic">الموضوع</label><select id="esa-gloss-topic"><option value="">كل الموضوعات</option><option value="foundations">البيانات وتصميم الدراسات</option><option value="descriptive">وصف البيانات</option><option value="probability">الاحتمالات</option><option value="inference">الاستدلال الإحصائي</option><option value="modeling">الانحدار والنماذج</option><option value="theory">نظرية التقدير</option></select></div>
     <div><button class="btn btn-outline" type="button" id="esa-gloss-reset">اعرض كل المصطلحات</button></div>
   </div>
-  <p id="esa-gloss-status" role="status" aria-live="polite">عدد المصطلحات المعروضة: 103</p>
+  <p id="esa-gloss-status" role="status" aria-live="polite">عدد المصطلحات المعروضة: 115</p>
 </section>
 
 
@@ -152,10 +152,22 @@ translation_pair: glossary
     <div id="leverage"><dt>الرفع — <span lang="en" dir="ltr">Leverage</span></dt><dd>بُعد قيم متنبئات المشاهدة عن مركز بقية المشاهدات، ومن ثم مدى قدرتها على جذب قيمتها الملائَمة. <a href="/ar/modeling/diagnostics/leverage/" aria-label="الدرس: الرفع">الدرس</a></dd></div>
     <div id="cooks-distance"><dt>مسافة كوك — <span lang="en" dir="ltr">Cook’s distance</span></dt><dd>مقياس لمقدار تغيّر كل القيم الملائَمة عند حذف مشاهدة واحدة. <a href="/ar/modeling/diagnostics/cooks-distance/" aria-label="الدرس: مسافة كوك">الدرس</a></dd></div>
     <div id="multicollinearity"><dt>التعددية الخطية — <span lang="en" dir="ltr">Multicollinearity</span></dt><dd>علاقات خطية قوية بين المتنبئات تجعل المعاملات المنفردة غير دقيقة. <a href="/ar/modeling/multiple-regression/multicollinearity/" aria-label="الدرس: التعددية الخطية">الدرس</a></dd></div>
+    <div id="variance-inflation-factor"><dt>عامل تضخم التباين — <span lang="en" dir="ltr">Variance inflation factor</span></dt><dd>عدد المرات التي يكبر بها تباين المعامل مقارنةً بحالة عدم ارتباط متنبئه بالمتنبئات الأخرى. <a href="/ar/modeling/multiple-regression/multicollinearity/" aria-label="الدرس: عامل تضخم التباين">الدرس</a></dd></div>
+    <div id="dummy-variable"><dt>المتغير الصوري — <span lang="en" dir="ltr">Dummy variable</span></dt><dd>متغير قيمته 0 أو 1 يدل على فئة. ويحتاج عامل عدد فئاته k، مع وجود حد ثابت، إلى متغيرات صورية عددها أقل من k بواحد. <a href="/ar/modeling/multiple-regression/dummy-variables/" aria-label="الدرس: المتغير الصوري">الدرس</a></dd></div>
+    <div id="mediator"><dt>المتغير الوسيط — <span lang="en" dir="ltr">Mediator</span></dt><dd>متغير يقع على الطريق من السبب إلى النتيجة. والتعديل به يحذف الجزء من الأثر الذي يمر عبره. <a href="/ar/modeling/multiple-regression/confounding/" aria-label="الدرس: المتغير الوسيط">الدرس</a></dd></div>
+    <div id="collider"><dt>المتغير المصادم — <span lang="en" dir="ltr">Collider</span></dt><dd>متغير يؤثر فيه المتنبئ والنتيجة معًا. وقد يُحدث التعديل به ارتباطًا زائفًا. <a href="/ar/modeling/multiple-regression/confounding/" aria-label="الدرس: المتغير المصادم">الدرس</a></dd></div>
     <div id="interaction"><dt>التفاعل — <span lang="en" dir="ltr">Interaction</span></dt><dd>يتوقف أثر متنبئ على قيمة متنبئ آخر. <a href="/ar/modeling/multiple-regression/interactions/" aria-label="الدرس: التفاعل">الدرس</a></dd></div>
     <div id="odds-ratio"><dt>نسبة الأرجحية — <span lang="en" dir="ltr">Odds ratio</span></dt><dd>أرجحية الحدث في مجموعة مقسومة على أرجحيته في مجموعة أخرى. <a href="/ar/modeling/extensions/odds/" aria-label="الدرس: نسبة الأرجحية">الدرس</a></dd></div>
     <div id="logistic-regression"><dt>الانحدار اللوجستي — <span lang="en" dir="ltr">Logistic regression</span></dt><dd>نموذج خطي في لوغاريتم أرجحية نتيجة ثنائية. <a href="/ar/modeling/extensions/logistic-regression/" aria-label="الدرس: الانحدار اللوجستي">الدرس</a></dd></div>
+    <div id="link-function"><dt>دالة الربط — <span lang="en" dir="ltr">Link function</span></dt><dd>دالة متوسط النتيجة التي يساويها النموذج الخطي المعمَّم بالمتنبئ الخطي. <a href="/ar/modeling/extensions/link-functions/" aria-label="الدرس: دالة الربط">الدرس</a></dd></div>
+    <div id="overdispersion"><dt>فرط التشتت — <span lang="en" dir="ltr">Overdispersion</span></dt><dd>تتغير بيانات العدّ أكثر مما يسمح به النموذج، مثل تباين أكبر من المتوسط في انحدار بواسون. <a href="/ar/modeling/extensions/glm/" aria-label="الدرس: فرط التشتت">الدرس</a></dd></div>
+    <div id="robust-standard-error"><dt>الخطأ المعياري الحصين — <span lang="en" dir="ltr">Robust standard error</span></dt><dd>خطأ معياري يبقى صالحًا في العيّنات الكبيرة حين لا يكون تباين الأخطاء ثابتًا. <a href="/ar/modeling/diagnostics/heteroscedasticity/" aria-label="الدرس: الخطأ المعياري الحصين">الدرس</a></dd></div>
     <div id="overfitting"><dt>فرط الملاءمة — <span lang="en" dir="ltr">Overfitting</span></dt><dd>يتبع النموذج ضجيج بياناته فيكون تنبؤه بالبيانات الجديدة أسوأ. <a href="/ar/modeling/model-fit-comparison/overfitting/" aria-label="الدرس: فرط الملاءمة">الدرس</a></dd></div>
+    <div id="underfitting"><dt>نقص الملاءمة — <span lang="en" dir="ltr">Underfitting</span></dt><dd>نموذج أبسط من اللازم يفوته من البنية ما يمكن للبيانات أن تُظهره. <a href="/ar/modeling/model-fit-comparison/underfitting/" aria-label="الدرس: نقص الملاءمة">الدرس</a></dd></div>
+    <div id="adjusted-r-squared"><dt>معامل التحديد المعدَّل — <span lang="en" dir="ltr">Adjusted R-squared</span></dt><dd>معامل التحديد بعد تصحيحه لعدد المعاملات. ولا يرتفع عند إضافة متنبئ إلا إذا تجاوزت القيمة المطلقة لإحصاءة t له 1. <a href="/ar/modeling/model-fit-comparison/adjusted-r-squared/" aria-label="الدرس: معامل التحديد المعدَّل">الدرس</a></dd></div>
+    <div id="aic"><dt>معيار أكايكي للمعلومات — <span lang="en" dir="ltr">Akaike information criterion</span></dt><dd>يُختصر AIC: مقياس للملاءمة يُضاف إليه 2 لكل معلمة. ويقارن النماذج بحسب جودة تنبؤها المتوقعة ببيانات جديدة. <a href="/ar/modeling/model-fit-comparison/aic-bic/" aria-label="الدرس: معيار أكايكي للمعلومات">الدرس</a></dd></div>
+    <div id="bic"><dt>معيار المعلومات البايزي — <span lang="en" dir="ltr">Bayesian information criterion</span></dt><dd>يُختصر BIC: يشبه AIC، لكن كلفة كل معلمة هي لوغاريتم حجم العيّنة، فيفضّل النماذج الأصغر. <a href="/ar/modeling/model-fit-comparison/aic-bic/" aria-label="الدرس: معيار المعلومات البايزي">الدرس</a></dd></div>
+    <div id="cross-validation"><dt>التحقق المتقاطع — <span lang="en" dir="ltr">Cross-validation</span></dt><dd>التنبؤ بكل حالة بنموذج لُوئم من دونها، ثم حساب متوسط الأخطاء. <a href="/ar/machine-learning/cross-validation/k-fold-cross-validation/" aria-label="الدرس: التحقق المتقاطع">الدرس</a></dd></div>
     <div id="data-leakage"><dt>تسرب البيانات — <span lang="en" dir="ltr">Data leakage</span></dt><dd>دخول معلومات من بيانات الاختبار، أو من وقت لاحق للتنبؤ، إلى تدريب النموذج. <a href="/ar/machine-learning/split-and-leakage/types-of-data-leakage/" aria-label="الدرس: تسرب البيانات">الدرس</a></dd></div>
     <div id="prevalence"><dt>الانتشار — <span lang="en" dir="ltr">Prevalence</span></dt><dd>نسبة الوحدات التي لديها الحالة. <a href="/ar/machine-learning/evaluation-metrics/confusion-matrix/" aria-label="الدرس: الانتشار">الدرس</a></dd></div>
     <div id="sensitivity"><dt>الحساسية — <span lang="en" dir="ltr">Sensitivity</span></dt><dd>نسبة الوحدات التي لديها الحالة ويصنّفها الاختبار أو النموذج موجبة. <a href="/ar/machine-learning/evaluation-metrics/confusion-matrix/" aria-label="الدرس: الحساسية">الدرس</a></dd></div>

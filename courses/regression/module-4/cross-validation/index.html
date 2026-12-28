@@ -1,0 +1,660 @@
+---
+layout: default
+title: "Cross-Validation for Linear Models — Regression Course, Lesson 4.2"
+description: "University-level lesson on cross-validation in regression: left-out errors from one fit, the link to AIC, single and repeated folds, grouped folds, a lab, R and Python."
+permalink: /courses/regression/module-4/cross-validation/
+sidebar: false
+math: true
+learning_resource: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Course</span>
+      <span class="badge">Regression Analysis</span>
+      <span class="badge">Module 4 · Selection</span>
+      <span class="badge">Lesson 4.2</span>
+    </div>
+    <h1>Lesson 4.2 — Cross-<wbr>Validation</h1>
+    {% include lab-noscript.html %}
+    <p class="lead">Hide some cases, predict them, and compare models by the errors. What this estimates, how the folds change the choice, and why the question decides which cases to hide.</p>
+    <p class="muted-mini">Level: Intermediate · Study time: 50 min + exercises · Prerequisites: Lessons 3.2, 3.5 and 4.1 · Data: Auto MPG (UCI, CC BY 4.0)</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/courses/regression/module-4/">Module 4 lessons</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-4-2.py">Python script</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-4-2.R">R script</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol><li><a href="#learning-objectives">Learning objectives</a></li><li><a href="#motivation">Motivation</a></li><li><a href="#notation-for-this-lesson">Notation for this lesson</a></li><li><a href="#theory">Theory</a></li><li><a href="#worked-example">Worked example</a></li><li><a href="#common-misconceptions">Common misconceptions</a></li><li><a href="#key-takeaways">Key takeaways</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#references">References</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> Learning objectives</h2>
+<p>By the end of this lesson you will be able to:</p>
+<ol type="1">
+<li>calculate the errors of all left-out cases from a single least-squares fit;</li>
+<li>say what the leave-one-out error estimates, and compare it with the error for the same data;</li>
+<li>explain how the number of folds and the number of splits change the choice of a model;</li>
+<li>choose folds that match the question: single cases, whole groups, or later years;</li>
+<li>judge a complete selection procedure, not only the model that won.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> Motivation</h2>
+<p>The criteria of Lesson 4.1 add a price for each coefficient to the fit. Cross-validation takes another route. It hides some cases, fits the model to the rest, and predicts the hidden ones. It needs no formula for the penalty and works for almost every method.</p>
+<p>But it leaves a decision to us: which cases do we hide together? For the cars of this course the answer matters. If we hide single cars, the largest model wins. If we hide whole makers or predict the next year, a model with three predictors is better.</p>
+<p>The basic procedure, with an example of ten cases, is in the lesson <a href="/machine-learning/cross-validation/k-fold-cross-validation/">K-Fold Cross-Validation</a>. Here we study the theory for least squares.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> Notation for this lesson</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Symbol</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(k\)</span></td>
+<td>number of regression coefficients of a candidate model, with the intercept</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(K\)</span></td>
+<td>number of folds</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(D\)</span></td>
+<td>a set of cases that are left out together</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{X}_D\)</span>, <span class="math inline">\(\mathbf{y}_D\)</span>, <span class="math inline">\(\mathbf{e}_D\)</span></td>
+<td>rows of <span class="math inline">\(\mathbf{X}\)</span>, responses and residuals of these cases, from the fit to all cases</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{H}_{DD}\)</span></td>
+<td>the part of the hat matrix with the rows and columns of <span class="math inline">\(D\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{d}_D\)</span></td>
+<td>errors of the predictions for <span class="math inline">\(D\)</span> from the fit without <span class="math inline">\(D\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathrm{CV}_1\)</span>, <span class="math inline">\(\mathrm{CV}_K\)</span></td>
+<td>mean squared error of the left-out cases with single cases or <span class="math inline">\(K\)</span> folds</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\lambda\)</span></td>
+<td>share of the cases used for fitting; <span class="math inline">\(1 - 1/K\)</span> with <span class="math inline">\(K\)</span> equal folds</td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>Assumptions used in this lesson</strong>
+</p>
+<p>Theorem 4.2.1 needs only A0, and full rank must remain after the cases are left out. If a fold contains all cars of a category, the rest cannot estimate its coefficient. Theorem 4.2.2 uses A1 to A3 for the candidate.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> Theory</h2>
+<h3 data-number="4.1" id="one-fit"><span class="header-section-number">4.1</span> One fit for all folds</h3>
+<p>Theorem 3.2.3 gave the error of one left-out case from a single fit. The same is true for a whole fold.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 4.2.1 (Leaving out a set of cases)</strong>
+</p>
+<p>If the model without the cases in <span class="math inline">\(D\)</span> has full rank, then <span class="math display">\[\mathbf{d}_D = (\mathbf{I} - \mathbf{H}_{DD})^{-1}\mathbf{e}_D.\]</span> For a single case this is <span class="math inline">\(e_i/(1 - h_{ii})\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Let <span class="math inline">\(\mathbf{b}_*\)</span> be the estimate without <span class="math inline">\(D\)</span>. Its normal equations are those of all cases minus the part of <span class="math inline">\(D\)</span>: <span class="math display">\[(\mathbf{X}^\top\mathbf{X} - \mathbf{X}_D^\top\mathbf{X}_D)\mathbf{b}_* = \mathbf{X}^\top\mathbf{y} - \mathbf{X}_D^\top\mathbf{y}_D.\]</span> With <span class="math inline">\(\mathbf{X}^\top\mathbf{y} = \mathbf{X}^\top\mathbf{X}\mathbf{b}\)</span> this becomes <span class="math display">\[\mathbf{X}^\top\mathbf{X}(\mathbf{b}_* - \mathbf{b}) = -\mathbf{X}_D^\top\mathbf{d}_D.\]</span></p>
+<p>Multiply by <span class="math inline">\(\mathbf{X}_D(\mathbf{X}^\top\mathbf{X})^{-1}\)</span>. The right side is <span class="math inline">\(-\mathbf{H}_{DD}\mathbf{d}_D\)</span>. The left side is the change of the predictions for <span class="math inline">\(D\)</span>, which is <span class="math inline">\(\mathbf{e}_D - \mathbf{d}_D\)</span>. Hence <span class="math inline">\(\mathbf{e}_D = (\mathbf{I} - \mathbf{H}_{DD})\mathbf{d}_D\)</span>.</p>
+</details>
+<p>So cross-validation of a least-squares model needs one fit and one small system of equations per fold. The sum of the squared single-case errors is PRESS (Allen 1974), and <span class="math inline">\(\mathrm{CV}_1 = \mathrm{PRESS}/n\)</span>. The shortcut has a limit: it is valid only if the predictors were fixed before the folds were made. If the variables were chosen with all cases, every fold has already helped to choose.</p>
+<h3 data-number="4.2" id="what-it-estimates"><span class="header-section-number">4.2</span> What the leave-one-out error estimates</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 4.2.2 (Mean of the leave-one-out error)</strong>
+</p>
+<p>If the candidate is correct, then <span class="math display">\[E(\mathrm{CV}_1) = \frac{\sigma^2}{n}\sum_{i=1}^{n}\frac{1}{1 - h_{ii}} \ge \frac{\sigma^2}{1 - k/n}.\]</span> The error for the same data has the mean <span class="math inline">\(\sigma^2(1 - k/n)\)</span>. New responses at the same predictor values are predicted with the mean squared error <span class="math inline">\(\sigma^2(1 + k/n)\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>The residual <span class="math inline">\(e_i\)</span> has mean 0 and variance <span class="math inline">\(\sigma^2(1 - h_{ii})\)</span>. So <span class="math inline">\(e_i/(1 - h_{ii})\)</span> has mean 0 and variance <span class="math inline">\(\sigma^2/(1 - h_{ii})\)</span>. The function <span class="math inline">\(1/(1 - h)\)</span> is convex and the average leverage is <span class="math inline">\(k/n\)</span>; Jensen’s inequality gives the lower bound. The other two results are Theorem 4.1.1 with <span class="math inline">\(B = 0\)</span>, divided by <span class="math inline">\(n\)</span>.</p>
+</details>
+<p>The same data give an error that is too small. The leave-one-out error is slightly too large as an estimate for new responses at the same predictor values, because <span class="math inline">\(1/(1 - k/n) &gt; 1 + k/n\)</span>. It describes a harder task: each case is predicted by a model that did not see it. For our largest model, with <span class="math inline">\(n = 392\)</span> and <span class="math inline">\(k = 9\)</span>, the three factors of <span class="math inline">\(\sigma^2\)</span> are 0.977, 1.023 and 1.024. With <span class="math inline">\(n = 20\)</span> and <span class="math inline">\(k = 6\)</span> they are 0.70, 1.30 and at least 1.43.</p>
+<h3 data-number="4.3" id="link-to-aic"><span class="header-section-number">4.3</span> The link to AIC</h3>
+<p>Replace every leverage by the average <span class="math inline">\(k/n\)</span>. The result is generalized cross-validation (Golub, Heath and Wahba 1979): <span class="math display">\[\mathrm{GCV} = \frac{\mathrm{SSE}/n}{(1 - k/n)^2}.\]</span> Its logarithm shows the relation to the last lesson. For small <span class="math inline">\(k/n\)</span>, <span class="math display">\[n\log\mathrm{GCV} \approx n\log\tilde\sigma^2 + 2k,\]</span> and this is AIC up to a constant. Stone (1977) proved in general that AIC and leaving out one case, with the log-likelihood as the measure, choose the same model in large samples. So leaving out single cases has the strength and the weakness of AIC: good predictions, but useless predictors stay in the model.</p>
+<h3 data-number="4.4" id="choosing-with-folds"><span class="header-section-number">4.4</span> Choosing with folds</h3>
+<p>How often does a useless predictor stay? The answer depends on the share <span class="math inline">\(\lambda\)</span> of cases used for fitting, and on whether we average over many random splits.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 4.2.3 (Limit for t, large samples)</strong>
+</p>
+<p>Two nested models differ by one coefficient with the <span class="math inline">\(t\)</span> statistic <span class="math inline">\(t\)</span>. The errors have constant variance, and <span class="math inline">\(t\)</span> stays bounded as <span class="math inline">\(n\)</span> grows. The cross-validation error is averaged over all splits that use the share <span class="math inline">\(\lambda\)</span> for fitting. Then for large <span class="math inline">\(n\)</span> the larger model wins if and only if <span class="math display">\[t^2 &gt; 1 + \frac{1}{\lambda}.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>The other predictors can be removed first, because their estimates add only terms that vanish as <span class="math inline">\(n\)</span> grows. So let the smaller model be <span class="math inline">\(y = \varepsilon\)</span> with variance 1 and the larger one <span class="math inline">\(y = \beta x + \varepsilon\)</span>, where <span class="math inline">\(x\)</span> has mean square 1. Let <span class="math inline">\(S\)</span> be the sum of <span class="math inline">\(x_iy_i\)</span> over all cases and <span class="math inline">\(S_T\)</span> the sum over the <span class="math inline">\(\lambda n\)</span> cases used for fitting. Then <span class="math inline">\(t^2 \approx S^2/n\)</span>, and the slope is <span class="math inline">\(b \approx S_T/(\lambda n)\)</span>.</p>
+<p>On the other cases the larger model changes the sum of squared errors by about <span class="math display">\[(1 - \lambda)n\,b^2 - 2b(S - S_T).\]</span> Over all splits of the same data, <span class="math inline">\(S_T\)</span> has mean <span class="math inline">\(\lambda S\)</span> and variance of about <span class="math inline">\(\lambda(1 - \lambda)n\)</span>. The average of the first term is therefore <span class="math inline">\((1 - \lambda)\{t^2 + (1 - \lambda)/\lambda\}\)</span>, and that of the second is <span class="math inline">\(-2(1 - \lambda)(t^2 - 1)\)</span>. The sum is <span class="math display">\[(1 - \lambda)\Big(1 + \frac{1}{\lambda} - t^2\Big).\]</span> The larger model wins if this is negative.</p>
+</details>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Method</th>
+<th scope="col">Keeps the predictor if |<em>t</em>| is above</th>
+<th scope="col">Chance to keep a useless one</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One case at a time</td>
+<td>1.41</td>
+<td>15.7%</td>
+</tr>
+<tr class="even">
+<td>90% for fitting, all splits</td>
+<td>1.45</td>
+<td>14.6%</td>
+</tr>
+<tr class="odd">
+<td>50% for fitting, all splits</td>
+<td>1.73</td>
+<td>8.3%</td>
+</tr>
+<tr class="even">
+<td>20% for fitting, all splits</td>
+<td>2.45</td>
+<td>1.4%</td>
+</tr>
+<tr class="odd">
+<td>10 folds, one split</td>
+<td>—</td>
+<td>18.0%</td>
+</tr>
+<tr class="even">
+<td>5 folds, one split</td>
+<td>—</td>
+<td>20.8%</td>
+</tr>
+<tr class="odd">
+<td>2 folds, one split</td>
+<td>—</td>
+<td>33.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two effects work against each other. A smaller share for fitting is stricter. But a single split adds chance, and with few folds this chance is large: one split into two halves keeps a useless predictor in one of three samples, more often than leaving out single cases. The last three rows have no fixed limit, because the result depends on the split. Averaging over many splits removes this chance.</p>
+<p>Shao (1993) showed what consistency needs: the share <span class="math inline">\(\lambda\)</span> must go to 0 while <span class="math inline">\(\lambda n\)</span> still grows. With 5 or 10 folds the share stays fixed, so a useless predictor always has a chance to stay. The strict choice has its price. The models are then judged as if they were fitted to a small sample, and weak but real predictors are lost.</p>
+<h3 data-number="4.5" id="rules-for-folds"><span class="header-section-number">4.5</span> Rules for the folds</h3>
+<ul>
+<li><strong>Hide what will be new.</strong> If the model will be used for new makers, patients or schools, leave out whole makers, patients or schools. If it will be used for the future, fit to the past and predict what follows.</li>
+<li><strong>Repeat the split.</strong> With 5 or 10 folds use several random splits and report the average. The spread between the splits shows how much was chance; it is not a standard error for new data.</li>
+<li><strong>Put every step inside.</strong> The choice of variables, transformations and penalties must be repeated in each fold. The lesson <a href="/machine-learning/cross-validation/nested-cross-validation/">Nested Cross-Validation</a> shows the general scheme.</li>
+<li><strong>Same cases for all candidates</strong>, and the same folds, so that differences do not come from the split.</li>
+</ul>
+<p>As in Lesson 4.1, a small prediction error does not say which variables are confounders. Cross-validation cannot choose an adjustment set for a causal question.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> Worked example</h2>
+<h3 data-number="5.1" id="five-models"><span class="header-section-number">5.1</span> Five models, one fit each</h3>
+<p>We take the five models of Lesson 4.1 for fuel use in gallons per 100 miles. The table shows mean squared errors. The column for 10 folds is the average over 100 random splits.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Model</th>
+<th scope="col"><span class="math inline">\(k\)</span></th>
+<th scope="col">Same data</th>
+<th scope="col">One car left out</th>
+<th scope="col">10 folds</th>
+<th scope="col">Lowest and highest split</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Weight</td>
+<td>2</td>
+<td>0.598</td>
+<td>0.605</td>
+<td>0.605</td>
+<td>0.601 to 0.614</td>
+</tr>
+<tr class="even">
+<td>+ horse&shy;power, year</td>
+<td>4</td>
+<td>0.329</td>
+<td>0.338</td>
+<td>0.339</td>
+<td>0.334 to 0.347</td>
+</tr>
+<tr class="odd">
+<td>+ origin</td>
+<td>6</td>
+<td>0.323</td>
+<td>0.335</td>
+<td>0.335</td>
+<td>0.330 to 0.343</td>
+</tr>
+<tr class="even">
+<td>+ displace&shy;ment, cylinders</td>
+<td>8</td>
+<td>0.316</td>
+<td>0.334</td>
+<td>0.335</td>
+<td>0.327 to 0.346</td>
+</tr>
+<tr class="odd">
+<td>+ acceler&shy;ation</td>
+<td>9</td>
+<td>0.313</td>
+<td>0.333</td>
+<td>0.334</td>
+<td>0.325 to 0.347</td>
+</tr>
+</tbody>
+</table></div>
+<p>From three predictors to seven, the error for the same data falls by 5.0%. The leave-one-out error falls by only 1.5%. And for one and the same model, the lowest and the highest split are further apart than the averages of the last four models. A single split into 10 folds cannot rank them.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto &lt;- transform(auto, use = 100 / mpg, w = weight / 1000, hp = horsepower / 100, year = model_year - 76,
+                  disp = displacement / 100, cyl = cylinders, acc = acceleration, origin = factor(origin))
+terms &lt;- c(&quot;w&quot;, &quot;hp&quot;, &quot;year&quot;, &quot;disp&quot;, &quot;cyl&quot;, &quot;acc&quot;, &quot;origin&quot;)
+n &lt;- nrow(auto)
+fit &lt;- function(names, data = auto) lm(reformulate(if (length(names)) names else &quot;1&quot;, &quot;use&quot;), data = data)
+cv &lt;- function(m, fold) {                                 # mean squared error of the cases left out
+  e &lt;- resid(m); Q &lt;- qr.Q(m$qr)
+  sum(sapply(split(seq_along(e), fold), function(D)
+    sum(solve(diag(length(D)) - tcrossprod(Q[D, , drop = FALSE]), e[D])^2))) / length(e)
+}
+loo &lt;- function(m) mean((resid(m) / (1 - hatvalues(m)))^2)
+
+set.seed(42)
+splits &lt;- replicate(100, sample(rep(1:10, length.out = n)), simplify = FALSE)
+five &lt;- list(&quot;w&quot;, c(&quot;w&quot;, &quot;hp&quot;, &quot;year&quot;), c(&quot;w&quot;, &quot;hp&quot;, &quot;year&quot;, &quot;origin&quot;),
+             c(&quot;w&quot;, &quot;hp&quot;, &quot;year&quot;, &quot;disp&quot;, &quot;cyl&quot;, &quot;origin&quot;), terms)
+print(do.call(rbind, lapply(five, function(names) {
+  m &lt;- fit(names); tenfold &lt;- sapply(splits, function(s) cv(m, s))
+  data.frame(model = paste(names, collapse = &quot; &quot;), k = length(coef(m)), data = mean(resid(m)^2),
+             LOO = loo(m), tenfold = mean(tenfold), lowest = min(tenfold), highest = max(tenfold))
+})), digits = 4)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>from itertools import combinations
+import numpy as np
+import pandas as pd
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+y = 100 / auto[&quot;mpg&quot;].to_numpy()                          # gallons per 100 miles
+n = len(y)
+terms = {&quot;w&quot;: [auto[&quot;weight&quot;] / 1000], &quot;hp&quot;: [auto[&quot;horsepower&quot;] / 100],
+         &quot;year&quot;: [auto[&quot;model_year&quot;] - 76], &quot;disp&quot;: [auto[&quot;displacement&quot;] / 100],
+         &quot;cyl&quot;: [auto[&quot;cylinders&quot;]], &quot;acc&quot;: [auto[&quot;acceleration&quot;]],
+         &quot;origin&quot;: [auto[&quot;origin&quot;] == 2, auto[&quot;origin&quot;] == 3]}
+
+def design(names):
+    return np.column_stack([np.ones(n)] + [np.asarray(v, float) for t in names for v in terms[t]])
+
+def fit(names, rows=slice(None)):                         # residuals and an orthonormal basis Q, so H = QQ&#x27;
+    Q, v = np.linalg.qr(design(names)[rows])[0], y[rows]
+    return v - Q @ (Q.T @ v), Q
+
+def cv(model, fold):                                      # mean squared error of the cases left out
+    e, Q = model
+    total = 0
+    for f in np.unique(fold):
+        D = fold == f
+        total += np.sum(np.linalg.solve(np.eye(D.sum()) - Q[D] @ Q[D].T, e[D])**2)
+    return total / n
+
+def loo(model):
+    e, Q = model
+    return np.mean((e / (1 - np.sum(Q**2, axis=1)))**2)
+
+rng = np.random.default_rng(42)
+splits = [rng.permutation(np.arange(n) % 10) for _ in range(100)]
+five = [[&quot;w&quot;], [&quot;w&quot;, &quot;hp&quot;, &quot;year&quot;], [&quot;w&quot;, &quot;hp&quot;, &quot;year&quot;, &quot;origin&quot;],
+        [&quot;w&quot;, &quot;hp&quot;, &quot;year&quot;, &quot;disp&quot;, &quot;cyl&quot;, &quot;origin&quot;], list(terms)]
+rows = []
+for names in five:
+    m = fit(names)
+    tenfold = [cv(m, s) for s in splits]
+    rows.append([&quot; &quot;.join(names), m[1].shape[1], np.mean(m[0]**2), loo(m),
+                 np.mean(tenfold), min(tenfold), max(tenfold)])
+print(pd.DataFrame(rows, columns=[&quot;model&quot;, &quot;k&quot;, &quot;data&quot;, &quot;LOO&quot;, &quot;tenfold&quot;, &quot;lowest&quot;, &quot;highest&quot;])
+      .to_string(index=False, float_format=&quot;{:.4f}&quot;.format))</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>                        model  k   data    LOO  tenfold  lowest  highest
+                            w  2 0.5984 0.6049   0.6053  0.6010   0.6143
+                    w hp year  4 0.3289 0.3383   0.3387  0.3343   0.3465
+             w hp year origin  6 0.3230 0.3346   0.3351  0.3300   0.3431
+    w hp year disp cyl origin  8 0.3160 0.3339   0.3349  0.3266   0.3456
+w hp year disp cyl acc origin  9 0.3126 0.3330   0.3340  0.3252   0.3468</code></pre>
+</details>
+</div>
+<h3 data-number="5.2" id="price-of-choosing"><span class="header-section-number">5.2</span> 128 models and the price of choosing</h3>
+<p>Among all 128 models, leaving out one car prefers all seven predictors, exactly like AIC. How sure is this? The model with three predictors has an error that is larger by 0.0052, with a standard error of about 0.0083 for this difference. The data do not separate the two. In 20 random splits into 10 folds, five different models win.</p>
+<p>The smallest value in the table, 0.333, belongs to a winner. It is the lowest of 128 numbers, so it tends to be too low. To judge the whole recipe we repeat the choice inside every fold: with 90% of the cars we compare all 128 models, take the best one, and predict the other 10%. The error of this recipe is 0.349. That is 4.8% more, and also more than the 0.339 of the fixed model with three predictors. (This last comparison flatters the small model a little, because Lesson 4.1 found it with the same cars.)</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>subsets &lt;- unlist(lapply(0:7, function(r) combn(terms, r, simplify = FALSE)), recursive = FALSE)
+models &lt;- lapply(subsets, fit)
+left_out &lt;- sapply(models, loo)
+for (i in order(left_out)[1:4]) cat(sprintf(&quot;%.4f  %s\n&quot;, left_out[i], paste(subsets[[i]], collapse = &quot; &quot;)))
+winners &lt;- sapply(splits[1:20], function(s) which.min(sapply(models, cv, fold = s)))
+length(unique(winners))
+
+loss &lt;- function(m) (resid(m) / (1 - hatvalues(m)))^2     # squared error of each car when it is left out
+d &lt;- loss(fit(five[[2]])) - loss(fit(five[[5]]))
+c(difference = mean(d), se = sd(d) / sqrt(n))
+
+recipe &lt;- function(fold) mean(unlist(lapply(1:10, function(f) {   # repeat the whole choice inside every fold
+  inside &lt;- auto[fold != f, ]; outside &lt;- auto[fold == f, ]
+  inner &lt;- lapply(subsets, fit, data = inside)
+  best &lt;- inner[[which.min(sapply(inner, loo))]]
+  (outside$use - predict(best, outside))^2
+})))
+c(smallest = min(left_out), recipe = mean(sapply(splits[1:20], recipe)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>subsets = [list(m) for r in range(8) for m in combinations(terms, r)]
+models = [fit(m) for m in subsets]
+left_out = np.array([loo(m) for m in models])
+for i in np.argsort(left_out)[:4]:
+    print(f&quot;{left_out[i]:.4f}  {&#x27; &#x27;.join(subsets[i])}&quot;)
+winners = [np.argmin([cv(m, s) for m in models]) for s in splits[:20]]
+print(&quot;different winners in 20 random splits:&quot;, len(set(winners)))
+
+def loss(model):                                          # squared error of each car when it is left out
+    return (model[0] / (1 - np.sum(model[1]**2, axis=1)))**2
+
+d = loss(fit(five[1])) - loss(fit(five[4]))
+print(f&quot;three predictors minus all seven: {d.mean():.4f}, standard error {d.std(ddof=1) / np.sqrt(n):.4f}&quot;)
+
+def recipe(fold):                                         # repeat the whole choice inside every fold
+    total = 0
+    for f in np.unique(fold):
+        D = fold == f
+        inner = [fit(m, ~D) for m in subsets]
+        best = subsets[np.argmin([loo(m) for m in inner])]
+        b = np.linalg.lstsq(design(best)[~D], y[~D], rcond=None)[0]
+        total += np.sum((y[D] - design(best)[D] @ b)**2)
+    return total / n
+
+honest = [recipe(s) for s in splits[:20]]
+print(f&quot;smallest value in the table {left_out.min():.4f}, error of the whole recipe {np.mean(honest):.4f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>0.3330  w hp year disp cyl acc origin
+0.3339  w hp year disp cyl origin
+0.3343  w hp year acc origin
+0.3346  w hp year origin
+different winners in 20 random splits: 5
+three predictors minus all seven: 0.0052, standard error 0.0083
+smallest value in the table 0.3330, error of the whole recipe 0.3490</code></pre>
+</details>
+</div>
+<p>R uses other random splits, so its results for 10 folds differ a little: 0.347 for the recipe.</p>
+<h3 data-number="5.3" id="folds-and-question"><span class="header-section-number">5.3</span> Folds that respect the question</h3>
+<p>Lesson 3.5 showed that cars of one maker resemble each other. If one Ford is left out, 47 others stay in the data. This does not tell us how well we would predict a maker that we have never seen. We compare three questions.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Left out</th>
+<th scope="col">Weight, horse&shy;power, year</th>
+<th scope="col">All seven</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Single cars</td>
+<td>0.338</td>
+<td><strong>0.333</strong></td>
+</tr>
+<tr class="even">
+<td>Whole makers</td>
+<td><strong>0.347</strong></td>
+<td>0.355</td>
+</tr>
+<tr class="odd">
+<td>The next year</td>
+<td><strong>0.269</strong></td>
+<td>0.305</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the last row the model is fitted to all years before and predicts the cars of the next year, from 1976 to 1982. The ranking changes. The four extra predictors help for more cars of the same makers and years, but not for new makers or new years. Part of what they describe belongs to these makers and years only.</p>
+<p>Compare the two models within a row, not the rows with each other: the last row contains only 212 of the 392 cars. And be careful with the size of the differences. There are only 30 makers and seven predicted years.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>maker &lt;- sub(&quot; .*&quot;, &quot;&quot;, auto$car_name)
+spelling &lt;- c(chevroelt = &quot;chevrolet&quot;, chevy = &quot;chevrolet&quot;, maxda = &quot;mazda&quot;, toyouta = &quot;toyota&quot;,
+              vokswagen = &quot;volkswagen&quot;, vw = &quot;volkswagen&quot;, mercedes = &quot;mercedes-benz&quot;)
+wrong &lt;- maker %in% names(spelling); maker[wrong] &lt;- spelling[maker[wrong]]
+forward &lt;- function(names) unlist(lapply(76:82, function(a) {     # fit to the years before, predict the next year
+  new &lt;- auto[auto$model_year == a, ]
+  new$use - predict(fit(names, auto[auto$model_year &lt; a, ]), new)
+}))
+for (names in five[c(2, 5)]) {
+  m &lt;- fit(names); e &lt;- forward(names)
+  cat(sprintf(&quot;%s: single cars %.4f, whole makers %.4f, next year %.4f\n&quot;,
+              paste(names, collapse = &quot; &quot;), loo(m), cv(m, maker), mean(e^2)))
+}
+cat(&quot;cars predicted one year ahead:&quot;, length(e), &quot;\n&quot;)
+
+errors &lt;- sapply(five[-1], function(names) {
+  m &lt;- fit(names); c(mean(resid(m)^2), loo(m), cv(m, maker))
+})
+matplot(t(errors), type = &quot;b&quot;, pch = c(16, 15, 18), lty = 1, col = c(&quot;#64748b&quot;, &quot;#1d4ed8&quot;, &quot;#b45309&quot;), xaxt = &quot;n&quot;,
+        xlab = &quot;&quot;, ylab = &quot;mean squared error&quot;, ylim = c(0.31, 0.37))
+axis(1, 1:4, c(&quot;w, hp, year&quot;, &quot;+ origin&quot;, &quot;+ disp, cyl&quot;, &quot;+ acc&quot;))
+legend(&quot;topleft&quot;, c(&quot;same data&quot;, &quot;single cars left out&quot;, &quot;whole makers left out&quot;), pch = c(16, 15, 18),
+       col = c(&quot;#64748b&quot;, &quot;#1d4ed8&quot;, &quot;#b45309&quot;), bty = &quot;n&quot;)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>spelling = {&quot;chevroelt&quot;: &quot;chevrolet&quot;, &quot;chevy&quot;: &quot;chevrolet&quot;, &quot;maxda&quot;: &quot;mazda&quot;, &quot;toyouta&quot;: &quot;toyota&quot;,
+            &quot;vokswagen&quot;: &quot;volkswagen&quot;, &quot;vw&quot;: &quot;volkswagen&quot;, &quot;mercedes&quot;: &quot;mercedes-benz&quot;}
+maker = auto[&quot;car_name&quot;].str.split().str[0].replace(spelling).to_numpy()
+year = auto[&quot;model_year&quot;].to_numpy()
+
+def forward(names):                                       # fit to the years before, predict the next year
+    X, e = design(names), []
+    for a in range(76, 83):
+        old, new = year &lt; a, year == a
+        e.append(y[new] - X[new] @ np.linalg.lstsq(X[old], y[old], rcond=None)[0])
+    return np.concatenate(e)
+
+for names in (five[1], five[4]):
+    m, e = fit(names), forward(names)
+    print(f&quot;{&#x27; &#x27;.join(names)}: single cars {loo(m):.4f}, whole makers {cv(m, maker):.4f}, next year {np.mean(e**2):.4f}&quot;)
+print(&quot;cars predicted one year ahead:&quot;, len(e))
+
+import matplotlib.pyplot as plt
+position = np.arange(len(five))
+series = [(&quot;same data&quot;, [np.mean(fit(m)[0]**2) for m in five], &quot;o-&quot;, &quot;#64748b&quot;),
+          (&quot;single cars left out&quot;, [loo(fit(m)) for m in five], &quot;s-&quot;, &quot;#1d4ed8&quot;),
+          (&quot;whole makers left out&quot;, [cv(fit(m), maker) for m in five], &quot;D-&quot;, &quot;#b45309&quot;)]
+plt.figure(figsize=(8, 4.2))
+for label, values, style, color in series:
+    plt.plot(position[1:], values[1:], style, color=color, label=label)
+    plt.plot(position[1:][np.argmin(values[1:])], min(values[1:]), &quot;o&quot;, markersize=17, fillstyle=&quot;none&quot;, color=color)
+plt.xticks(position[1:], [&quot;weight,\nhorsepower,\nyear&quot;, &quot;+ origin&quot;, &quot;+ displacement,\ncylinders&quot;, &quot;+ acceleration&quot;])
+plt.ylabel(&quot;mean squared error&quot;)
+plt.legend()
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>w hp year: single cars 0.3383, whole makers 0.3475, next year 0.2692
+w hp year disp cyl acc origin: single cars 0.3330, whole makers 0.3552, next year 0.3047
+cars predicted one year ahead: 212</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-4-2-fig1.png" alt="Three lines show the mean squared error of four models with 4, 6, 8 and 9 coefficients. For the same data and for single cars left out the error falls until the largest model. For whole makers left out it is lowest for the smallest of the four models and rises to the largest." loading="lazy" width="1360" height="714">
+<figcaption>
+Error of four of the five models of Section 5.1 (the model with weight alone lies far above). The circle marks the smallest value of each line. Leaving out single cars prefers the largest model, leaving out whole makers the smallest one shown.
+</figcaption>
+</figure>
+</details>
+</div>
+<p>No row is the right one in general. Before you calculate anything, write down for which cases the model will be used. This sentence chooses the folds.</p>
+<h3 data-number="5.4" id="folds-lab"><span class="header-section-number">5.4</span> One split or many?</h3>
+<div class="concept-box" id="esa-fold-lab" aria-labelledby="esa-fold-title" style="min-width:0;overflow-wrap:anywhere">
+<p class="esa-box-title" id="esa-fold-title"><strong>Interactive lab: 400 studies, six possible predictors</strong></p>
+<p>As in Lesson 4.1, six independent predictors with variance 1 enter in a fixed order. The first two have the slopes 0.5 and 0.3. You choose the third. The last three are useless. The error variance is 1. Three methods choose the number of predictors: leaving out one case at a time, one random split into folds, and the average over 20 random splits.</p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+<label style="flex:1 1 130px">Cases per study (30 to 300)<input id="esa-fold-n" type="number" min="30" max="300" step="1" value="100" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Third slope (0 to 1)<input id="esa-fold-b" type="number" min="0" max="1" step="any" value="0" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Number of folds (2 to 10)<input id="esa-fold-k" type="number" min="2" max="10" step="1" value="2" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Random seed<input id="esa-fold-seed" type="number" min="1" max="2147483646" step="1" value="150" style="display:block;width:100%;max-width:150px"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-fold-new">New samples</button>
+<button type="button" class="btn btn-outline" id="esa-fold-reset">Reset</button>
+</div>
+<p id="esa-fold-status" role="status" aria-live="polite"></p>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Share of studies in which each method chooses each number of predictors">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>How often each size is chosen</caption>
+<thead><tr><th scope="col">Predictors</th><th scope="col">One case</th><th scope="col">Folds, once</th><th scope="col">Folds, 20×</th></tr></thead>
+<tbody id="esa-fold-table"></tbody>
+</table>
+</div>
+<figure style="margin:0;max-width:460px"><svg id="esa-fold-chart" viewBox="0 0 340 242" role="img" aria-label="Share of studies for each number of predictors" style="width:100%;height:auto"></svg>
+<figcaption>Dashed frame: the true model. “Average error” is the mean squared error for new cases. The smallest possible value is 1, the error variance.</figcaption>
+</figure>
+</div>
+<script src="/js/fold-choice-lab.js" defer></script>
+<p>At the start the third slope is 0 and we use two folds. Leaving out one case finds the true model in 66.0% of the studies. One split into two halves finds it in only 50.0%, and the average over 20 splits in 74.0%. This is the pattern of Section 4.4.</p>
+<p>With 10 folds the three methods are close: 66.0%, 63.5% and 67.7%. With 300 cases and two folds the values are 71.2%, 56.7% and 85.0%.</p>
+<p>Now set the third slope to 0.2, with 40 cases and two folds. The third predictor is real but weak. Leaving out one case finds it more often, 27.8% against 19.8% for the 20 splits. The strict method now loses. In every setting the average errors are close to each other. Prediction suffers little when the choice is slightly wrong.</p>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> Common misconceptions</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>Misconceptions</strong>
+</p>
+<ol type="1">
+<li><strong>“Cross-validation has no assumptions.”</strong> — It assumes that the left-out cases resemble the cases for which the model will be used.</li>
+<li><strong>“Fewer folds are stricter, so they protect better against useless predictors.”</strong> — Only if you average over many splits. One split into two halves is the worst method in our table.</li>
+<li><strong>“The cross-validation error of the winner is an honest estimate.”</strong> — It is the smallest of many numbers. Judge the whole recipe.</li>
+<li><strong>“I selected the variables first and then used 10 folds.”</strong> — The folds have then already influenced the choice.</li>
+<li><strong>“Leaving out one case needs <em>n</em> fits.”</strong> — For least squares one fit is enough.</li>
+<li><strong>“The model with the smallest error is the true one.”</strong> — Leaving out single cases keeps useless predictors, like AIC.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> Key takeaways</h2>
+<ul>
+<li>The errors of a left-out set are <span class="math inline">\((\mathbf{I} - \mathbf{H}_{DD})^{-1}\mathbf{e}_D\)</span>. One fit serves all folds.</li>
+<li>For a correct model the leave-one-out error is slightly too large, and the error for the same data is too small.</li>
+<li>Leaving out one case behaves like AIC. Averaged over all splits, the limit for <span class="math inline">\(t^2\)</span> is <span class="math inline">\(1 + 1/\lambda\)</span>.</li>
+<li>A single split adds chance. Repeat it.</li>
+<li>For the cars, single cases prefer seven predictors; new makers and new years prefer three.</li>
+<li>Repeat the whole selection inside each fold, and choose the folds from the purpose.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> Exercises</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> A. Conceptual</h3>
+<p><strong>A.1</strong> (★). A report uses 5 folds with one random split and chooses 12 predictors. With a new split the same program chooses 9. Is the program wrong? What should the report do?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>No. The choice depends on the split, and several models have nearly the same error. The report should average over many splits, say how much the results vary, and call the choice uncertain. If prediction is the goal, either model may do.</p>
+</details>
+<p><strong>A.2</strong> (★). A study has 60 patients with 10 visits each. The folds are made from the 600 visits. The model will be used for new patients. What is wrong?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Visits of one patient are in the training part and in the left-out part. The model can recognize patients instead of learning the relationship, and the error is too small for new patients. Leave out whole patients.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> B. Mathematical</h3>
+<p><strong>B.1</strong> (★). For the model with an intercept only, show that <span class="math inline">\(\mathrm{CV}_1 = \frac{n}{n-1}s^2\)</span>, where <span class="math inline">\(s^2\)</span> is the sample variance.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Here <span class="math inline">\(h_{ii} = 1/n\)</span>, so the left-out error is <span class="math inline">\(e_i\,n/(n - 1)\)</span>. The mean of the squares is <span class="math inline">\(\frac{n^2}{(n-1)^2}\cdot\frac{\mathrm{SSE}}{n}\)</span>. With <span class="math inline">\(\mathrm{SSE} = (n - 1)s^2\)</span> the result follows. It agrees with Theorem 4.2.2, because <span class="math inline">\(E(s^2) = \sigma^2\)</span>.</p>
+</details>
+<p><strong>B.2</strong> (★★★). Use the setting of the derivation of Theorem 4.2.3 with one split into two halves and a useless predictor. Show that the larger model wins with probability 1/3 in large samples.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Let <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span> be the sums <span class="math inline">\(S\)</span> of the two halves, divided by <span class="math inline">\(\sqrt{n/2}\)</span>. They are independent standard normal variables. The slope from the first half is <span class="math inline">\(u/\sqrt{n/2}\)</span>, and it changes the error sum of the second half by <span class="math inline">\(u^2 - 2uv\)</span>. The other direction gives <span class="math inline">\(v^2 - 2uv\)</span>. The larger model wins if <span class="math display">\[u^2 + v^2 - 4uv &lt; 0.\]</span> Put <span class="math inline">\(p = (u + v)/\sqrt2\)</span> and <span class="math inline">\(q = (u - v)/\sqrt2\)</span>, again independent standard normal. The condition becomes <span class="math inline">\(3q^2 &lt; p^2\)</span>, that is, <span class="math inline">\(|q/p| &lt; 1/\sqrt3\)</span>. The angle of the point <span class="math inline">\((p, q)\)</span> is uniform, and the condition holds within 30° of the <span class="math inline">\(p\)</span> axis. This is one third of all directions.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> C. Applied</h3>
+<p><strong>C.1</strong> (★★). Calculate GCV for the five models of Section 5.1. Does it give the same order as leaving out one car?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The values are 0.6045, 0.3357, 0.3331, 0.3293 and 0.3274. The order is the same. GCV is a little smaller than <span class="math inline">\(\mathrm{CV}_1\)</span> for each model, most of all for the largest one (0.3274 against 0.3330). In these data, cars with high leverage also have rather large residuals, and GCV does not see this.</p>
+</details>
+<p><strong>C.2</strong> (★★). Use 300 cases, a third slope of 0 and 2 folds in the lab. Compare the share of the average over 20 splits with Section 4.4. Why is it not 100% − 8.3%?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The average over 20 splits finds the true model in 85.0% of the studies. Four useless predictors can enter, not one: the lab compares the model with two predictors with four larger ones. Also, 20 splits are not all splits, so a little chance remains. A strong predictor is never missed here, so nearly all errors are models that are too large.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> References</h2>
+<ul>
+<li>Allen, D. M. (1974). The relationship between variable selection and data augmentation and a method for prediction. <em>Technometrics</em>, 16(1), 125–127.</li>
+<li>Golub, G. H., Heath, M., &amp; Wahba, G. (1979). Generalized cross-validation as a method for choosing a good ridge parameter. <em>Technometrics</em>, 21(2), 215–223.</li>
+<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</li>
+<li>Shao, J. (1993). Linear model selection by cross-validation. <em>Journal of the American Statistical Association</em>, 88(422), 486–494.</li>
+<li>Stone, M. (1977). An asymptotic equivalence of choice of model by cross-validation and Akaike’s criterion. <em>Journal of the Royal Statistical Society, Series B</em>, 39(1), 44–47.</li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/courses/regression/module-4/selection-criteria/">← Lesson 4.1: Selection Criteria</a>
+      <a class="btn" href="/courses/regression/module-4/">Module 4 lessons →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+</style>

@@ -151,7 +151,7 @@ translation_pair: software-section
     <div class="callout-side">
       <div class="mini">
         <div class="mini-title">للتدريب</div>
-        <div class="mini-body">حلّ مهام قصيرة في <a href="/code-lab/" hreflang="en" lang="en" dir="ltr"><strong>Code Lab (English)</strong></a></div>
+        <div class="mini-body">حلّ مهام قصيرة في <a href="/ar/code-lab/"><strong>مختبر البرمجة</strong></a></div>
       </div>
       <div class="mini">
         <div class="mini-title">مهم</div>

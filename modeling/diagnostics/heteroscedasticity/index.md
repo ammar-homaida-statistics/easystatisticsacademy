@@ -47,7 +47,7 @@ translation_pair: diagnosing-heteroscedasticity
     <p><a href="/ar/modeling/diagnostics/heteroscedasticity/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية: تشخيص عدم تجانس التباين</a></p>
 
     <p class="lead">
-      A key regression assumption is that residual variability remains approximately constant across the range of predictions.
+      A key regression assumption is that the errors have the same variance for all values of the predictors.
     </p>
 
     <p class="lead">
@@ -81,11 +81,11 @@ translation_pair: diagnosing-heteroscedasticity
     <h2>What Is Heteroscedasticity?</h2>
 
     <p>
-      Heteroscedasticity occurs when the variability of residuals changes across different levels of fitted values or predictor values.
+      Heteroscedasticity occurs when the variance of the errors changes with the predictors or with the mean of the outcome.
     </p>
 
     <p>
-      Instead of maintaining a roughly constant spread, residuals become wider or narrower in certain regions of the data.
+      The errors cannot be observed, so we look for the change in the residuals: their spread becomes wider or narrower in certain regions of the data. Small differences are normal. Even with constant error variance, a residual has the variance σ²(1 − h), which is smaller for cases with high leverage h.
     </p>
 
     <div class="concept-box">
@@ -93,7 +93,7 @@ translation_pair: diagnosing-heteroscedasticity
       <strong>Main idea:</strong>
 
       <p>
-        Heteroscedasticity means that residual variance is not constant throughout the dataset.
+        Heteroscedasticity means that the error variance is not constant. The spread of the residuals is the evidence, not the definition.
       </p>
 
     </div>
@@ -553,7 +553,7 @@ translation_pair: diagnosing-heteroscedasticity
     <h2>The Bigger Picture</h2>
 
     <p>
-      Constant residual variance is an important assumption supporting reliable statistical inference.
+      Constant error variance is an important assumption supporting reliable statistical inference.
     </p>
 
     <p>
@@ -569,7 +569,7 @@ translation_pair: diagnosing-heteroscedasticity
       <strong>Core message:</strong>
 
       <p>
-        Heteroscedasticity occurs when residual variability changes across the range of predictions. Although coefficient estimates may remain reasonable, uncertainty estimates can become unreliable, making diagnostic evaluation essential.
+        Heteroscedasticity occurs when the error variance changes across the range of predictions, and a changing spread of the residuals is its usual sign. Although coefficient estimates may remain reasonable, uncertainty estimates can become unreliable, making diagnostic evaluation essential.
       </p>
 
     </div>
@@ -596,7 +596,7 @@ translation_pair: diagnosing-heteroscedasticity
 
       <ul class="bullets">
 
-        <li>Heteroscedasticity means residual variance changes across the data range</li>
+        <li>Heteroscedasticity means that the error variance changes; the residuals show it</li>
 
         <li>Residual plots are the primary diagnostic tool for detecting heteroscedasticity</li>
 
