@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Statistics Glossary: English and Arabic Terms"
-description: "A searchable glossary of 103 statistical terms in English and Arabic, each with a short definition and a link to the full lesson."
+description: "A searchable glossary of 115 statistical terms in English and Arabic, each with a short definition and a link to the full lesson."
 permalink: /glossary/
 sidebar: false
 learning_resource: true
@@ -26,10 +26,10 @@ translation_pair: glossary
 <section class="hero hero-section">
   <div class="hero-card">
     <div class="hero-copy">
-      <div class="badge-row"><span class="badge">Glossary</span><span class="badge">English and Arabic</span><span class="badge">103 terms</span></div>
+      <div class="badge-row"><span class="badge">Glossary</span><span class="badge">English and Arabic</span><span class="badge">115 terms</span></div>
       <h1>Statistics Glossary</h1>
       <p><a href="/ar/glossary/" lang="ar" dir="rtl">اقرأ بالعربية: مسرد المصطلحات الإحصائية</a></p>
-      <p class="lead">Short definitions of 103 statistical terms, each with its Arabic name and a link to the lesson that explains it.</p>
+      <p class="lead">Short definitions of 115 statistical terms, each with its Arabic name and a link to the lesson that explains it.</p>
       <p class="muted-mini">Definitions are kept short. The lesson gives the conditions, formulas and examples.</p>
       <noscript><p class="muted-mini">The search needs JavaScript. Without it the full list is shown.</p></noscript>
     </div>
@@ -43,7 +43,7 @@ translation_pair: glossary
     <div><label for="esa-gloss-topic">Topic</label><select id="esa-gloss-topic"><option value="">All topics</option><option value="foundations">Data and study design</option><option value="descriptive">Describing data</option><option value="probability">Probability</option><option value="inference">Statistical inference</option><option value="modeling">Regression and models</option><option value="theory">Estimation theory</option></select></div>
     <div><button class="btn btn-outline" type="button" id="esa-gloss-reset">Show all terms</button></div>
   </div>
-  <p id="esa-gloss-status" role="status" aria-live="polite">103 terms shown</p>
+  <p id="esa-gloss-status" role="status" aria-live="polite">115 terms shown</p>
 </section>
 
 
@@ -151,10 +151,22 @@ translation_pair: glossary
     <div id="leverage"><dt>Leverage — <span lang="ar" dir="rtl">الرفع</span></dt><dd>How far an observation’s predictor values lie from the center of the others, and so how strongly it can pull its own fit. <a href="/modeling/diagnostics/leverage/" aria-label="Lesson: Leverage">Lesson</a></dd></div>
     <div id="cooks-distance"><dt>Cook’s distance — <span lang="ar" dir="rtl">مسافة كوك</span></dt><dd>A measure of how much all fitted values change when one observation is removed. <a href="/modeling/diagnostics/cooks-distance/" aria-label="Lesson: Cook’s distance">Lesson</a></dd></div>
     <div id="multicollinearity"><dt>Multicollinearity — <span lang="ar" dir="rtl">التعددية الخطية</span></dt><dd>Strong linear relationships among predictors, which make separate coefficients imprecise. <a href="/modeling/multiple-regression/multicollinearity/" aria-label="Lesson: Multicollinearity">Lesson</a></dd></div>
+    <div id="variance-inflation-factor"><dt>Variance inflation factor — <span lang="ar" dir="rtl">عامل تضخم التباين</span></dt><dd>How many times larger the variance of a coefficient is than if its predictor were uncorrelated with the others. <a href="/modeling/multiple-regression/multicollinearity/" aria-label="Lesson: Variance inflation factor">Lesson</a></dd></div>
+    <div id="dummy-variable"><dt>Dummy variable — <span lang="ar" dir="rtl">المتغير الصوري</span></dt><dd>A 0/1 variable that marks a category. A factor with k categories needs k minus one of them beside an intercept. <a href="/modeling/multiple-regression/dummy-variables/" aria-label="Lesson: Dummy variable">Lesson</a></dd></div>
+    <div id="mediator"><dt>Mediator — <span lang="ar" dir="rtl">المتغير الوسيط</span></dt><dd>A variable on the path from cause to outcome. Adjusting for it removes the part of the effect that works through it. <a href="/modeling/multiple-regression/confounding/" aria-label="Lesson: Mediator">Lesson</a></dd></div>
+    <div id="collider"><dt>Collider — <span lang="ar" dir="rtl">المتغير المصادم</span></dt><dd>A variable caused by both the predictor and the outcome. Adjusting for it can create a false association. <a href="/modeling/multiple-regression/confounding/" aria-label="Lesson: Collider">Lesson</a></dd></div>
     <div id="interaction"><dt>Interaction — <span lang="ar" dir="rtl">التفاعل</span></dt><dd>The effect of one predictor depends on the value of another. <a href="/modeling/multiple-regression/interactions/" aria-label="Lesson: Interaction">Lesson</a></dd></div>
     <div id="odds-ratio"><dt>Odds ratio — <span lang="ar" dir="rtl">نسبة الأرجحية</span></dt><dd>The odds in one group divided by the odds in another. <a href="/modeling/extensions/odds/" aria-label="Lesson: Odds ratio">Lesson</a></dd></div>
     <div id="logistic-regression"><dt>Logistic regression — <span lang="ar" dir="rtl">الانحدار اللوجستي</span></dt><dd>A model that is linear in the log-odds of a binary outcome. <a href="/modeling/extensions/logistic-regression/" aria-label="Lesson: Logistic regression">Lesson</a></dd></div>
+    <div id="link-function"><dt>Link function — <span lang="ar" dir="rtl">دالة الربط</span></dt><dd>The function of the mean outcome that a generalized linear model sets equal to the linear predictor. <a href="/modeling/extensions/link-functions/" aria-label="Lesson: Link function">Lesson</a></dd></div>
+    <div id="overdispersion"><dt>Overdispersion — <span lang="ar" dir="rtl">فرط التشتت</span></dt><dd>Counts vary more than the model allows, for example more than their mean in Poisson regression. <a href="/modeling/extensions/glm/" aria-label="Lesson: Overdispersion">Lesson</a></dd></div>
+    <div id="robust-standard-error"><dt>Robust standard error — <span lang="ar" dir="rtl">الخطأ المعياري الحصين</span></dt><dd>A standard error that stays valid in large samples when the error variance is not constant. <a href="/modeling/diagnostics/heteroscedasticity/" aria-label="Lesson: Robust standard error">Lesson</a></dd></div>
     <div id="overfitting"><dt>Overfitting — <span lang="ar" dir="rtl">فرط الملاءمة</span></dt><dd>A model follows the noise of its data and predicts new data worse. <a href="/modeling/model-fit-comparison/overfitting/" aria-label="Lesson: Overfitting">Lesson</a></dd></div>
+    <div id="underfitting"><dt>Underfitting — <span lang="ar" dir="rtl">نقص الملاءمة</span></dt><dd>A model is too simple and misses structure that the data could show. <a href="/modeling/model-fit-comparison/underfitting/" aria-label="Lesson: Underfitting">Lesson</a></dd></div>
+    <div id="adjusted-r-squared"><dt>Adjusted R-squared — <span lang="ar" dir="rtl">معامل التحديد المعدَّل</span></dt><dd>R-squared with a correction for the number of coefficients. It rises only if a new predictor has an absolute t above 1. <a href="/modeling/model-fit-comparison/adjusted-r-squared/" aria-label="Lesson: Adjusted R-squared">Lesson</a></dd></div>
+    <div id="aic"><dt>Akaike information criterion — <span lang="ar" dir="rtl">معيار أكايكي للمعلومات</span></dt><dd>AIC: a fit measure plus 2 for each parameter. It compares models by how well they would predict new data. <a href="/modeling/model-fit-comparison/aic-bic/" aria-label="Lesson: Akaike information criterion">Lesson</a></dd></div>
+    <div id="bic"><dt>Bayesian information criterion — <span lang="ar" dir="rtl">معيار المعلومات البايزي</span></dt><dd>BIC: like AIC, but each parameter costs the logarithm of the sample size, so it prefers smaller models. <a href="/modeling/model-fit-comparison/aic-bic/" aria-label="Lesson: Bayesian information criterion">Lesson</a></dd></div>
+    <div id="cross-validation"><dt>Cross-validation — <span lang="ar" dir="rtl">التحقق المتقاطع</span></dt><dd>Predicting each case with a model fitted without it, and averaging the errors. <a href="/machine-learning/cross-validation/k-fold-cross-validation/" aria-label="Lesson: Cross-validation">Lesson</a></dd></div>
     <div id="data-leakage"><dt>Data leakage — <span lang="ar" dir="rtl">تسرب البيانات</span></dt><dd>Information from the test data, or from after the time of prediction, enters the training of a model. <a href="/machine-learning/split-and-leakage/types-of-data-leakage/" aria-label="Lesson: Data leakage">Lesson</a></dd></div>
     <div id="prevalence"><dt>Prevalence — <span lang="ar" dir="rtl">الانتشار</span></dt><dd>The share of units that have the condition. <a href="/machine-learning/evaluation-metrics/confusion-matrix/" aria-label="Lesson: Prevalence">Lesson</a></dd></div>
     <div id="sensitivity"><dt>Sensitivity — <span lang="ar" dir="rtl">الحساسية</span></dt><dd>The share of units with the condition that a test or model marks as positive. <a href="/machine-learning/evaluation-metrics/confusion-matrix/" aria-label="Lesson: Sensitivity">Lesson</a></dd></div>

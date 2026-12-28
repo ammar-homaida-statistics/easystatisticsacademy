@@ -79,11 +79,11 @@ translation_pair: mr-why-multiple
     <h2>The Limitation of One Predictor</h2>
 
     <p>
-      Simple linear regression assumes that a single predictor contains enough information to explain variation in an outcome.
+      Simple linear regression describes how the mean of an outcome changes with one predictor. It does not assume that this predictor explains most of the variation. Its slope can be estimated correctly even when R-squared is small.
     </p>
 
     <p>
-      While useful for learning fundamental concepts, this assumption is often unrealistic.
+      The limitation lies elsewhere. One predictor often leaves much variation unexplained, and its slope mixes in the effects of related variables that were left out.
     </p>
 
     <p>
@@ -173,7 +173,7 @@ translation_pair: mr-why-multiple
     </p>
 
     <p>
-      Including multiple relevant predictors often improves interpretation.
+      Including the confounders in the model removes this distortion. Other added variables can create one, as the lesson on confounding shows.
     </p>
 
     <div class="concept-box">

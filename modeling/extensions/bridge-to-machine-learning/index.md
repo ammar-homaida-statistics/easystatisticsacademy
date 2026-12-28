@@ -504,7 +504,21 @@ translation_pair: ext-bridge-to-machine-learning
     </p>
 
     <p>
-      From here, you can return to the Learning Paths page and continue exploring additional areas of statistics and data analysis.
+      The Machine Learning section continues from here. Three of its blocks are published:
+    </p>
+
+    <ul class="bullets">
+
+      <li><a href="/machine-learning/split-and-leakage/">Train/test split</a>, and how information can leak from the test data</li>
+
+      <li><a href="/machine-learning/evaluation-metrics/">Evaluation metrics</a>, for classes, probabilities and numbers</li>
+
+      <li><a href="/machine-learning/cross-validation/">Cross-validation</a>, including the choice between many models</li>
+
+    </ul>
+
+    <p>
+      You can also return to the Learning Paths page and continue with other areas of statistics and data analysis.
     </p>
 
     <!-- TAKEAWAYS -->

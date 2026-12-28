@@ -222,12 +222,10 @@ translation_pair: diagnostics-residuals
     <h2>Good Models and Residuals</h2>
 
     <p>
-      A good regression model typically produces residuals that:
+      A regression model with a suitable form typically produces residuals that:
     </p>
 
     <ul class="bullets">
-
-      <li>Are relatively small</li>
 
       <li>Have no obvious pattern</li>
 
@@ -238,7 +236,7 @@ translation_pair: diagnostics-residuals
     </ul>
 
     <p>
-      These characteristics suggest that the model has captured the main structure of the data.
+      These characteristics suggest that the model has captured the main structure of the data. Small size is not on the list. If the outcome varies a lot for reasons that the predictors do not contain, even the correct model has large residuals. Small residuals can also come from overfitting.
     </p>
 
     <h2>Large Residuals</h2>
@@ -494,7 +492,7 @@ translation_pair: diagnostics-residuals
 
         <li>Residuals are central to regression diagnostics</li>
 
-        <li>Good models typically produce small, pattern-free residuals</li>
+        <li>A suitable model leaves residuals without a pattern; their size depends on the noise in the outcome</li>
 
         <li>Large residuals may indicate outliers or model problems</li>
 

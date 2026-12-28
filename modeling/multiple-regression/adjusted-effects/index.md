@@ -261,7 +261,7 @@ translation_pair: mr-adjusted-effects
     </p>
 
     <p>
-      This terminology reflects the fact that each coefficient represents only part of the overall relationship.
+      The word partial refers to the comparison: one predictor changes while the other predictors in the model are held fixed, as in a partial derivative.
     </p>
 
     <p>
@@ -411,7 +411,7 @@ translation_pair: mr-adjusted-effects
     <h2>Adjusted Does Not Mean Causal</h2>
 
     <p>
-      Adjustment improves interpretation, but it does not automatically establish causation.
+      Adjustment changes the question that a coefficient answers. It does not automatically establish causation, and adjusting for the wrong variable can move the coefficient away from the causal effect.
     </p>
 
     <p>
@@ -431,7 +431,7 @@ translation_pair: mr-adjusted-effects
       <strong>Important caution:</strong>
 
       <p>
-        Adjusted effects are often more informative than unadjusted effects, but they should not automatically be interpreted as causal effects.
+        Adjusted effects answer a different question from unadjusted effects. Which one is needed depends on the purpose, and neither should automatically be interpreted as a causal effect.
       </p>
 
     </div>
@@ -548,7 +548,7 @@ translation_pair: mr-adjusted-effects
 
         <li>The adjusted slope equals the slope on the part of the predictor that the others do not explain</li>
 
-        <li>Adjustment improves interpretation but does not automatically imply causation</li>
+        <li>Adjustment changes the question a coefficient answers; it does not imply causation</li>
 
         <li>Understanding adjusted effects is essential for interpreting multiple regression models</li>
 

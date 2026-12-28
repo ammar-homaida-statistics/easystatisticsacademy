@@ -43,11 +43,11 @@
 
         {% if esa_ar %}<a href="/ar/"{% if page.url == '/ar/' %} class="is-active" aria-current="page"{% endif %}>الرئيسية</a>{% else %}<a href="/"{% if page.url == '/' %} class="is-active" aria-current="page"{% endif %}>Home</a>{% endif %}
 
-        <a href="/learning-paths/beginner/"{% if page.url == '/learning-paths/beginner/' %} class="is-active" aria-current="page"{% endif %}{% if esa_ar %} hreflang="en">المبتدئ{% else %}>Beginner{% endif %}</a>
-        <a href="/learning-paths/intermediate/"{% if page.url == '/learning-paths/intermediate/' %} class="is-active" aria-current="page"{% endif %}{% if esa_ar %} hreflang="en">المتوسط{% else %}>Intermediate{% endif %}</a>
-        <a href="/learning-paths/advanced/"{% if page.url == '/learning-paths/advanced/' %} class="is-active" aria-current="page"{% endif %}{% if esa_ar %} hreflang="en">المتقدم{% else %}>Advanced{% endif %}</a>
+        <a href="{% if esa_ar %}/ar{% endif %}/learning-paths/beginner/"{% if page.url == '/learning-paths/beginner/' or page.url == '/ar/learning-paths/beginner/' %} class="is-active" aria-current="page"{% endif %}{% if esa_ar %}>المبتدئ{% else %}>Beginner{% endif %}</a>
+        <a href="{% if esa_ar %}/ar{% endif %}/learning-paths/intermediate/"{% if page.url == '/learning-paths/intermediate/' or page.url == '/ar/learning-paths/intermediate/' %} class="is-active" aria-current="page"{% endif %}{% if esa_ar %}>المتوسط{% else %}>Intermediate{% endif %}</a>
+        <a href="{% if esa_ar %}/ar{% endif %}/learning-paths/advanced/"{% if page.url == '/learning-paths/advanced/' or page.url == '/ar/learning-paths/advanced/' %} class="is-active" aria-current="page"{% endif %}{% if esa_ar %}>المتقدم{% else %}>Advanced{% endif %}</a>
 
-        <a href="/learning-paths/"{% if page.url == '/learning-paths/' %} class="is-active" aria-current="page"{% endif %}{% if esa_ar %} hreflang="en">مسارات التعلم{% else %}>Paths{% endif %}</a>
+        <a href="{% if esa_ar %}/ar{% endif %}/learning-paths/"{% if page.url == '/learning-paths/' or page.url == '/ar/learning-paths/' %} class="is-active" aria-current="page"{% endif %}{% if esa_ar %}>مسارات التعلم{% else %}>Paths{% endif %}</a>
 
         <a href="/courses/"{% if page.url == '/courses/' %} class="is-active" aria-current="page"{% endif %}{% if esa_ar %} hreflang="en">الدورات{% else %}>Courses{% endif %}</a>
 

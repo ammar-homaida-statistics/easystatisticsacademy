@@ -1307,3 +1307,15 @@
 - id: advanced-path-hub
   en: /learning-paths/advanced/
   ar: /ar/learning-paths/advanced/
+- id: code-lab-section
+  en: /code-lab/
+  ar: /ar/code-lab/
+- id: codelab-recycling-and-broadcasting
+  en: /code-lab/beginner/vectors-and-arrays/recycling-and-broadcasting/
+  ar: /ar/code-lab/beginner/vectors-and-arrays/recycling-and-broadcasting/
+- id: codelab-missing-values
+  en: /code-lab/beginner/vectors-and-arrays/missing-values/
+  ar: /ar/code-lab/beginner/vectors-and-arrays/missing-values/
+- id: codelab-comparing-decimals
+  en: /code-lab/beginner/vectors-and-arrays/comparing-decimals/
+  ar: /ar/code-lab/beginner/vectors-and-arrays/comparing-decimals/
