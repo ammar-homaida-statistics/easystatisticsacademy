@@ -21,7 +21,7 @@ translation_pair: code-lab-section
     write your own solution, open hints only when you need them, and check your answer
     against a verified result. Exercises grow from first steps to advanced statistical computing.
   </p>
-  <p><a href="/ar/code-lab/" lang="ar" dir="rtl" style="color:#fff;text-decoration:underline">اقرأ بالعربية: مختبر البرمجة</a></p>
+  <p><a style="color:#fff;text-decoration:underline" href="/ar/code-lab/" lang="ar" dir="rtl">اقرأ بالعربية: مختبر البرمجة</a></p>
   <div class="esa-paths-actions">
     <a class="esa-paths-button esa-paths-button--primary" href="/code-lab/beginner/">Start with Beginner →</a>
     <a class="esa-paths-button esa-paths-button--secondary" href="#levels">See all levels</a>

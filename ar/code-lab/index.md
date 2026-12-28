@@ -23,7 +23,7 @@ translation_pair: code-lab-section
     ولا تفتح التلميحات إلا عند الحاجة، ثم قارن إجابتك بنتيجة متحقَّق منها.
     وتتدرج التمارين من الخطوات الأولى إلى الحوسبة الإحصائية المتقدمة.
   </p>
-  <p><a href="/code-lab/" lang="en" dir="ltr" style="color:#fff;text-decoration:underline">English version</a></p>
+  <p><a style="color:#fff;text-decoration:underline" href="/code-lab/" lang="en" dir="ltr">English version</a></p>
   <div class="esa-paths-actions">
     <a class="esa-paths-button esa-paths-button--primary" href="/ar/code-lab/beginner/vectors-and-arrays/recycling-and-broadcasting/">ابدأ بالتمرين 1.1 ←</a>
     <a class="esa-paths-button esa-paths-button--secondary" href="#levels">كل المستويات</a>
