@@ -188,6 +188,8 @@ jobs:
         run: python -m unittest discover -s .github/scripts -p 'test_batch144_math.py' -v
       - name: Verify Batch 145 corrections, evaluation metrics, self-checks, search titles and Arabic Common Mistakes unit
         run: python -m unittest discover -s .github/scripts -p 'test_batch145_math.py' -v
+      - name: Verify Batch 146 corrections, selection criteria lesson and lab, glossary terms and Arabic Reporting unit
+        run: python -m unittest discover -s .github/scripts -p 'test_batch146_math.py' -v
       - name: Verify homepage Courses and Code Lab showcase links, counts and markup
         run: python -m unittest discover -s .github/scripts -p 'test_home_showcase.py' -v
       - name: Inventory mathematical placeholders and reject new damage
@@ -446,6 +448,8 @@ jobs:
         run: python .github/scripts/test_batch144_browser.py --site _site
       - name: Check Batch 145 pages, threshold lab, self-checks and widths
         run: python .github/scripts/test_batch145_browser.py --site _site
+      - name: Check Batch 146 pages, selection lab, pinned MathJax, print button and widths
+        run: python .github/scripts/test_batch146_browser.py --site _site
       - name: Check homepage Courses and Code Lab tabs, keyboard, no-JS fallback and widths
         run: python .github/scripts/test_home_showcase_browser.py --site _site
 

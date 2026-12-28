@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "مسرد المصطلحات الإحصائية: عربي–إنجليزي"
-description: "مسرد قابل للبحث يضم 92 مصطلحًا إحصائيًا بالعربية والإنجليزية، مع تعريف قصير لكل مصطلح ورابط إلى الدرس الكامل."
+description: "مسرد قابل للبحث يضم 102 مصطلح إحصائي بالعربية والإنجليزية، مع تعريف قصير لكل مصطلح ورابط إلى الدرس الكامل."
 permalink: /ar/glossary/
 lang: ar
 sidebar: false
@@ -27,10 +27,10 @@ translation_pair: glossary
 <section class="hero hero-section">
   <div class="hero-card">
     <div class="hero-copy">
-      <div class="badge-row"><span class="badge">مسرد</span><span class="badge">عربي وإنجليزي</span><span class="badge">92 مصطلحًا</span></div>
+      <div class="badge-row"><span class="badge">مسرد</span><span class="badge">عربي وإنجليزي</span><span class="badge">102 مصطلح</span></div>
       <h1>مسرد المصطلحات الإحصائية</h1>
       <p><a href="/glossary/" lang="en" dir="ltr">English version</a></p>
-      <p class="lead">تعريفات قصيرة لـ 92 مصطلحًا إحصائيًا، مع الاسم الإنجليزي لكل مصطلح ورابط إلى الدرس الذي يشرحه.</p>
+      <p class="lead">تعريفات قصيرة لـ 102 مصطلح إحصائي، مع الاسم الإنجليزي لكل مصطلح ورابط إلى الدرس الذي يشرحه.</p>
       <p class="muted-mini">التعريفات مختصرة عمدًا. ويعطي الدرس الشروط والصيغ والأمثلة.</p>
       <noscript><p class="muted-mini">يحتاج البحث إلى JavaScript. ومن دونه تُعرض القائمة كاملة.</p></noscript>
     </div>
@@ -44,7 +44,7 @@ translation_pair: glossary
     <div><label for="esa-gloss-topic">الموضوع</label><select id="esa-gloss-topic"><option value="">كل الموضوعات</option><option value="foundations">البيانات وتصميم الدراسات</option><option value="descriptive">وصف البيانات</option><option value="probability">الاحتمالات</option><option value="inference">الاستدلال الإحصائي</option><option value="modeling">الانحدار والنماذج</option><option value="theory">نظرية التقدير</option></select></div>
     <div><button class="btn btn-outline" type="button" id="esa-gloss-reset">اعرض كل المصطلحات</button></div>
   </div>
-  <p id="esa-gloss-status" role="status" aria-live="polite">عدد المصطلحات المعروضة: 92</p>
+  <p id="esa-gloss-status" role="status" aria-live="polite">عدد المصطلحات المعروضة: 102</p>
 </section>
 
 
@@ -131,6 +131,8 @@ translation_pair: glossary
     <div id="false-discovery-rate"><dt>معدل الاكتشافات الكاذبة — <span lang="en" dir="ltr">False discovery rate</span></dt><dd>النسبة المتوقعة للرفض الخاطئ بين كل حالات الرفض، وتُعد 0 إذا لم يُرفض شيء. <a href="/ar/inference/interpretation-reporting/multiple-testing-and-false-positives/" aria-label="الدرس: معدل الاكتشافات الكاذبة">الدرس</a></dd></div>
     <div id="bootstrap"><dt>بوتستراب — <span lang="en" dir="ltr">Bootstrap</span></dt><dd>تقدير عدم اليقين بإعادة المعاينة من البيانات المشاهدة مع الإرجاع. <a href="/ar/inference/assumptions-robustness/bootstrap-as-robust-tool/" aria-label="الدرس: بوتستراب">الدرس</a></dd></div>
     <div id="robustness"><dt>الحصانة — <span lang="en" dir="ltr">Robustness</span></dt><dd>ضآلة تغيّر نتائج الطريقة عند الإخلال المعتدل بافتراضاتها. <a href="/ar/inference/assumptions-robustness/assumptions-vs-robustness-mindset/" aria-label="الدرس: الحصانة">الدرس</a></dd></div>
+    <div id="risk-ratio"><dt>نسبة الخطر — <span lang="en" dir="ltr">Risk ratio</span></dt><dd>احتمال النتيجة في مجموعة مقسومًا على احتمالها في مجموعة أخرى. <a href="/ar/applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/" aria-label="الدرس: نسبة الخطر">الدرس</a></dd></div>
+    <div id="reproducibility"><dt>قابلية إعادة الإنتاج — <span lang="en" dir="ltr">Reproducibility</span></dt><dd>تعطي البيانات نفسها والشيفرة نفسها الأعداد نفسها. ولا يعني ذلك أن التحليل صحيح. <a href="/ar/applied-statistics/reporting/transparency-and-reproducibility/" aria-label="الدرس: قابلية إعادة الإنتاج">الدرس</a></dd></div>
   </dl>
 </section>
 
@@ -153,6 +155,14 @@ translation_pair: glossary
     <div id="odds-ratio"><dt>نسبة الأرجحية — <span lang="en" dir="ltr">Odds ratio</span></dt><dd>أرجحية الحدث في مجموعة مقسومة على أرجحيته في مجموعة أخرى. <a href="/ar/modeling/extensions/odds/" aria-label="الدرس: نسبة الأرجحية">الدرس</a></dd></div>
     <div id="logistic-regression"><dt>الانحدار اللوجستي — <span lang="en" dir="ltr">Logistic regression</span></dt><dd>نموذج خطي في لوغاريتم أرجحية نتيجة ثنائية. <a href="/ar/modeling/extensions/logistic-regression/" aria-label="الدرس: الانحدار اللوجستي">الدرس</a></dd></div>
     <div id="overfitting"><dt>فرط الملاءمة — <span lang="en" dir="ltr">Overfitting</span></dt><dd>يتبع النموذج ضجيج بياناته فيكون تنبؤه بالبيانات الجديدة أسوأ. <a href="/ar/modeling/model-fit-comparison/overfitting/" aria-label="الدرس: فرط الملاءمة">الدرس</a></dd></div>
+    <div id="data-leakage"><dt>تسرب البيانات — <span lang="en" dir="ltr">Data leakage</span></dt><dd>دخول معلومات من بيانات الاختبار، أو من وقت لاحق للتنبؤ، إلى تدريب النموذج. <a href="/ar/machine-learning/split-and-leakage/types-of-data-leakage/" aria-label="الدرس: تسرب البيانات">الدرس</a></dd></div>
+    <div id="prevalence"><dt>الانتشار — <span lang="en" dir="ltr">Prevalence</span></dt><dd>نسبة الوحدات التي لديها الحالة. <a href="/ar/machine-learning/evaluation-metrics/confusion-matrix/" aria-label="الدرس: الانتشار">الدرس</a></dd></div>
+    <div id="sensitivity"><dt>الحساسية — <span lang="en" dir="ltr">Sensitivity</span></dt><dd>نسبة الوحدات التي لديها الحالة ويصنّفها الاختبار أو النموذج موجبة. <a href="/ar/machine-learning/evaluation-metrics/confusion-matrix/" aria-label="الدرس: الحساسية">الدرس</a></dd></div>
+    <div id="specificity"><dt>النوعية — <span lang="en" dir="ltr">Specificity</span></dt><dd>نسبة الوحدات التي ليست لديها الحالة ويصنّفها الاختبار أو النموذج سالبة. <a href="/ar/machine-learning/evaluation-metrics/confusion-matrix/" aria-label="الدرس: النوعية">الدرس</a></dd></div>
+    <div id="positive-predictive-value"><dt>القيمة التنبؤية الموجبة — <span lang="en" dir="ltr">Positive predictive value</span></dt><dd>نسبة النتائج الموجبة الصحيحة، وتُسمى بالإنجليزية <span dir="ltr">precision</span> أيضًا. وتعتمد على الانتشار. <a href="/ar/machine-learning/evaluation-metrics/confusion-matrix/" aria-label="الدرس: القيمة التنبؤية الموجبة">الدرس</a></dd></div>
+    <div id="auc"><dt>المساحة تحت منحنى ROC — <span lang="en" dir="ltr">Area under the ROC curve</span></dt><dd>احتمال أن تحصل حالة عشوائية لديها الصفة على درجة أعلى من حالة عشوائية ليست لديها. ويُحسب التعادل نصفًا. <a href="/ar/machine-learning/evaluation-metrics/roc-auc-and-thresholds/" aria-label="الدرس: المساحة تحت منحنى ROC">الدرس</a></dd></div>
+    <div id="calibration"><dt>المعايرة — <span lang="en" dir="ltr">Calibration</span></dt><dd>توافق الاحتمالات المتنبأ بها مع النسب المشاهدة: من الحالات التي قُدّر احتمالها بنسبة 20% تحدث النتيجة في نحو 20%. <a href="/ar/machine-learning/evaluation-metrics/roc-auc-and-thresholds/" aria-label="الدرس: المعايرة">الدرس</a></dd></div>
+    <div id="rmse"><dt>جذر متوسط مربع الخطأ — <span lang="en" dir="ltr">Root mean squared error</span></dt><dd>الجذر التربيعي لمتوسط مربع خطأ التنبؤ، بوحدات النتيجة نفسها. <a href="/ar/machine-learning/evaluation-metrics/mae-and-rmse/" aria-label="الدرس: جذر متوسط مربع الخطأ">الدرس</a></dd></div>
   </dl>
 </section>
 

@@ -14,7 +14,7 @@ lang: ar
 <p><a href="/ar/probability/"><strong>قسم الاحتمالات — صفحة القسم بسبع وحدات</strong></a></p>
 <p><a href="/ar/inference/"><strong>قسم الاستدلال الإحصائي — صفحة القسم بسبع وحدات</strong></a></p>
 <p><a href="/ar/modeling/"><strong>قسم النمذجة الإحصائية — صفحة القسم بسبع وحدات</strong></a></p>
-<p><a href="/ar/glossary/"><strong>مسرد المصطلحات الإحصائية — 92 مصطلحًا بالعربية والإنجليزية مع بحث</strong></a></p>
+<p><a href="/ar/glossary/"><strong>مسرد المصطلحات الإحصائية — 102 مصطلح بالعربية والإنجليزية مع بحث</strong></a></p>
 <p><a href="/ar/software/import-to-description/"><strong>البرمجيات، الدليل 1 — من ملف CSV إلى الوصف في R وPython</strong></a></p>
 <p><a href="/ar/software/compare-two-groups/"><strong>البرمجيات، الدليل 2 — مقارنة مجموعتين في R وPython</strong></a></p>
 <p><a href="/ar/software/two-categorical-variables/"><strong>البرمجيات، الدليل 3 — متغيران فئويان في R وPython</strong></a></p>
@@ -320,6 +320,12 @@ lang: ar
 <p><a href="/ar/applied-statistics/common-mistakes/multiple-comparisons-problem/">مشكلة المقارنات المتعددة — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/common-mistakes/misinterpreting-non-significant-results/">سوء تفسير النتائج غير الدالّة — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/common-mistakes/overinterpretation-of-results/">المبالغة في تفسير النتائج — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/reporting/">إعداد تقارير النتائج — صفحة الوحدة، خمسة دروس عربية</a></p>
+<p><a href="/ar/applied-statistics/reporting/writing-statistical-statements/">كتابة العبارات الإحصائية — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/reporting/presenting-results-in-tables/">عرض النتائج في الجداول — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/reporting/presenting-results-in-figures/">عرض النتائج في الأشكال — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/">عرض أحجام الأثر وفترات الثقة — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/reporting/transparency-and-reproducibility/">الشفافية وقابلية إعادة الإنتاج — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/case-study/">دراسة حالة: من السؤال إلى التقرير — الإحصاء التطبيقي ببيانات حقيقية وبلغتي R وPython</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>

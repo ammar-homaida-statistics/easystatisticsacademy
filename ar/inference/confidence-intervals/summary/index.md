@@ -10,6 +10,7 @@ translation_pair: confidence-intervals-summary
 math: true
 ---
 <style>
+#esa-print-summary[hidden]{display:none}
 .esa-ci-cards .card{min-width:0}
 .esa-cv :is(th,td){text-align:center!important}
 @media print{@page{size:A4;margin:11mm 12mm}.esa-lesson-toc,noscript{display:none!important}.hero-card{padding:6px 12px!important}main{font-size:9.5pt!important;line-height:1.35!important}.lead{font-size:10pt!important}.esa-cv :is(th,td){padding:2px 6px!important}main li{margin:0!important}.esa-ci-cards{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}.esa-ci-cards .card{break-inside:avoid;padding:8px!important}.esa-ci-cards .esa-math-ltr{overflow:visible!important}.lesson-nav,.badge-row{display:none!important}main p,main ul,main h2,main h3{margin-top:.35em!important;margin-bottom:.35em!important}main section{padding:0!important;margin:0 0 .6em!important}}

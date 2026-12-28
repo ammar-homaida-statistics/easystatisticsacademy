@@ -1217,6 +1217,24 @@
 - id: mistakes-overinterpretation
   en: /applied-statistics/common-mistakes/overinterpretation-of-results/
   ar: /ar/applied-statistics/common-mistakes/overinterpretation-of-results/
+- id: applied-reporting-hub
+  en: /applied-statistics/reporting/
+  ar: /ar/applied-statistics/reporting/
+- id: writing-statistical-statements
+  en: /applied-statistics/reporting/writing-statistical-statements/
+  ar: /ar/applied-statistics/reporting/writing-statistical-statements/
+- id: presenting-results-in-tables
+  en: /applied-statistics/reporting/presenting-results-in-tables/
+  ar: /ar/applied-statistics/reporting/presenting-results-in-tables/
+- id: presenting-results-in-figures
+  en: /applied-statistics/reporting/presenting-results-in-figures/
+  ar: /ar/applied-statistics/reporting/presenting-results-in-figures/
+- id: reporting-effect-sizes-and-intervals
+  en: /applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/
+  ar: /ar/applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/
+- id: transparency-and-reproducibility
+  en: /applied-statistics/reporting/transparency-and-reproducibility/
+  ar: /ar/applied-statistics/reporting/transparency-and-reproducibility/
 - id: evaluation-metrics-hub
   en: /machine-learning/evaluation-metrics/
   ar: /ar/machine-learning/evaluation-metrics/

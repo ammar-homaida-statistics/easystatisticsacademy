@@ -216,8 +216,8 @@ translation_pair: applied-statistics-section
         تعلّم كيف تعرض النتائج بوضوح باستخدام الجداول والأشكال ولغة إحصائية صحيحة لجمهور أكاديمي وتطبيقي.
       </p>
 
-      <a class="btn btn-outline" href="/applied-statistics/reporting/" hreflang="en" lang="en" dir="ltr">
-        Open Block 6 (English)
+      <a class="btn btn-outline" href="/ar/applied-statistics/reporting/">
+        افتح الوحدة
       </a>
 
     </div>

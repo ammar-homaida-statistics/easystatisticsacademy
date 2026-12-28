@@ -104,7 +104,7 @@ class Practice(unittest.TestCase):
         self.assertAlmostEqual(1/(.20-.15),20);self.assertAlmostEqual(1/(.002-.001),1000);self.assertAlmostEqual(1e7*.001,10000)
     def test_limitation_numbers(self):
         t=text(page(PR+LESSONS[3]))
-        for v,m,d in ((100,"70.3","3.9"),(69.1,"69.1","5.1"),(40,"67.9","6.3")):x=(48*69.1+2*v)/50;self.assertEqual((f"{x:.1f}",f"{74.2-x:.1f}"),(m,d));self.assertIn("%s %s"%(m,d),t)
+        for v,m,d in ((100,"70.3","3.9"),(69.1,"69.1","5.1"),(0,"66.3","7.9")):x=(48*69.1+2*v)/50;self.assertEqual((f"{x:.1f}",f"{74.2-x:.1f}"),(m,d));self.assertIn("%s %s"%(m,d),t)
         for rr,x in ((2,"3.41"),(1.2,"1.69")):self.assertEqual(f"{rr+math.sqrt(rr*(rr-1)):.2f}",x);self.assertIn(x,t)
     def test_context_numbers(self):
         t=text(page(PR+LESSONS[4]))

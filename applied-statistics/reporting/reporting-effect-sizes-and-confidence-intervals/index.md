@@ -5,6 +5,7 @@ description: "Report effects in original units, give absolute and relative measu
 permalink: /applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/
 sidebar: false
 learning_resource: true
+translation_pair: reporting-effect-sizes-and-intervals
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -35,6 +36,7 @@ learning_resource: true
     </div>
 
     <h1>Reporting Effect Sizes and Confidence Intervals</h1>
+    <p><a href="/ar/applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/" lang="ar" dir="rtl">اقرأ بالعربية: عرض أحجام الأثر وفترات الثقة</a></p>
 
     <p class="lead">An effect size answers “how much?”. Its interval answers “how precisely do we know it?”.</p>
     <p class="lead">Readers need both, in units that they understand.</p>

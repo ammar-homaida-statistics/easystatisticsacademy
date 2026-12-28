@@ -4,6 +4,8 @@ title: Block 6 — Reporting Results
 description: Learn how to communicate statistical findings clearly using proper statistical language, tables, figures, effect sizes, and transparent reporting practices.
 permalink: /applied-statistics/reporting/
 sidebar: false
+learning_resource: true
+translation_pair: applied-reporting-hub
 ---
 
 <!-- SAVE BLOCK PROGRESS -->
@@ -41,6 +43,7 @@ sidebar: false
       </div>
 
       <h1>Block 6 — Reporting Results</h1>
+    <p><a href="/ar/applied-statistics/reporting/" lang="ar" dir="rtl">اقرأ بالعربية: الوحدة 6 — إعداد تقارير النتائج</a></p>
 
       <p class="lead">
         Statistical results are valuable only when they are communicated clearly,

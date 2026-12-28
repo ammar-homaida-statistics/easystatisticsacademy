@@ -92,7 +92,7 @@ learning_resource: true
 <li><strong>A1 (Correct mean function).</strong> <span class="math inline">\(E(\varepsilon_i) = 0\)</span> for all <span class="math inline">\(i\)</span>, i.e. <span class="math inline">\(E(y_i) = \beta_0 + \beta_1 x_i\)</span>.</li>
 <li><strong>A2 (Constant variance).</strong> <span class="math inline">\(\operatorname{Var}(\varepsilon_i) = \sigma^2\)</span> for all <span class="math inline">\(i\)</span>.</li>
 <li><strong>A3 (Uncorrelated errors).</strong> <span class="math inline">\(\operatorname{Cov}(\varepsilon_i, \varepsilon_j) = 0\)</span> for <span class="math inline">\(i \ne j\)</span>.</li>
-<li><strong>A4 (Normality).</strong> <span class="math inline">\(\varepsilon_i \sim N(0, \sigma^2)\)</span>; together with A1–A3 this makes the errors independent.</li>
+<li><strong>A4 (Normality).</strong> The errors are <em>jointly</em> normal. Together with A1–A3 this makes them independent, each with <span class="math inline">\(\varepsilon_i \sim N(0, \sigma^2)\)</span>.</li>
 </ul>
 <p>Each result below states which of A1–A4 it uses. Why these assumptions, and what each one is needed for: <a href="/courses/regression/module-1/what-is-regression/#assumptions-and-what-they-are-used-for">Lesson 1.1, Assumptions</a>.</p>
 </div>
@@ -157,7 +157,7 @@ Derivation
 <li><strong>It is positive by chance.</strong> If <span class="math inline">\(\beta_1 = 0\)</span> and the errors are normal, <span class="math inline">\(R^2\)</span> has a <span class="math inline">\(\text{Beta}\bigl(\tfrac12, \tfrac{n-2}{2}\bigr)\)</span> distribution with mean <span class="math inline">\(1/(n-1)\)</span>: about 0.11 for <span class="math inline">\(n = 10\)</span> (Exercise C.2).</li>
 <li><strong>It is not comparable across responses.</strong> <span class="math inline">\(R^2\)</span> for mpg and <span class="math inline">\(R^2\)</span> for <span class="math inline">\(\log(\text{mpg})\)</span> measure proportions of different variances.</li>
 <li><strong>It does not measure predictive accuracy for new data.</strong> That is a question for Module 4 (cross-validation).</li>
-<li><strong>It never decreases when predictors are added</strong> — the motivation for adjusted <span class="math inline">\(R^2\)</span> in Module 4.</li>
+<li><strong>It never decreases when predictors are added</strong> — the motivation for adjusted <span class="math inline">\(R^2\)</span> (<a href="/courses/regression/module-4/selection-criteria/">Lesson 4.1</a>).</li>
 </ol>
 </div>
 <h2 class="esa-lesson-anchor" data-number="5" id="worked-examples"><span class="header-section-number">5</span> Worked examples</h2>
@@ -358,7 +358,7 @@ Anscombe’s quartet: four data sets with the same least-squares line and the sa
 <h3 data-number="5.3" id="the-range-of-x-matters"><span class="header-section-number">5.3</span> The range of <span class="math inline">\(x\)</span> matters</h3>
 <p>Restricting the Auto MPG data to cars weighing between 2000 and 3500 lb (246 cars) halves the standard deviation of weight (0.847 → 0.434 thousand lb) and lowers <span class="math inline">\(R^2\)</span> from 0.692 to 0.442, although <span class="math inline">\(\hat\sigma\)</span> changes little (4.34 → 4.76 mpg). The slope also changes, from <span class="math inline">\(-7.68\)</span> to <span class="math inline">\(-9.74\)</span>; under an exactly linear model it would not change systematically — here it does because the true mean function is curved and is steepest in the middle of the weight range (Lesson 1.1). This is Exercise C.3.</p>
 <h3 data-number="5.4" id="different-responses-different-r2"><span class="header-section-number">5.4</span> Different responses, different <span class="math inline">\(R^2\)</span></h3>
-<p>The fits of Lesson 1.5 on weight gave <span class="math inline">\(R^2 = 0.692\)</span> for mpg, <span class="math inline">\(0.767\)</span> for <span class="math inline">\(\log(\text{mpg})\)</span> and <span class="math inline">\(0.784\)</span> for litres per 100 km. These numbers do <strong>not</strong> show which model is best: each is the proportion of a different total sum of squares. Comparing models for different response scales requires other tools (residual plots, back-transformed prediction errors; Modules 3–4).</p>
+<p>The fits of Lesson 1.5 on weight gave <span class="math inline">\(R^2 = 0.692\)</span> for mpg, <span class="math inline">\(0.767\)</span> for <span class="math inline">\(\log(\text{mpg})\)</span> and <span class="math inline">\(0.784\)</span> for litres per 100 km. These numbers do <strong>not</strong> show which model is best: each is the proportion of a different total sum of squares. Comparing models for different response scales requires other tools (residual plots, back-transformed prediction errors; Lesson 2.12).</p>
 <h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> Common misconceptions</h2>
 <div class="example-box esa-callout-caution">
 <p class="esa-box-title">
@@ -368,7 +368,7 @@ Anscombe’s quartet: four data sets with the same least-squares line and the sa
 <li><strong>“<span class="math inline">\(R^2 = 0.69\)</span> means the model is 69% correct.”</strong> — <span class="math inline">\(R^2\)</span> is a proportion of variance accounted for by the fitted line, not a measure of correctness.</li>
 <li><strong>“A high <span class="math inline">\(R^2\)</span> means a straight line is appropriate.”</strong> — Anscombe II has <span class="math inline">\(R^2 = 0.67\)</span> and is an exact curve.</li>
 <li><strong>“A low <span class="math inline">\(R^2\)</span> means <span class="math inline">\(x\)</span> has no effect on <span class="math inline">\(y\)</span>.”</strong> — A precisely estimated, important slope can coexist with a low <span class="math inline">\(R^2\)</span> when <span class="math inline">\(\sigma\)</span> is large or the range of <span class="math inline">\(x\)</span> is narrow.</li>
-<li><strong>“The model with the higher <span class="math inline">\(R^2\)</span> is better.”</strong> — Not across different response scales, and not across models with different numbers of predictors (Module 4).</li>
+<li><strong>“The model with the higher <span class="math inline">\(R^2\)</span> is better.”</strong> — Not across different response scales, and not across models with different numbers of predictors (Lesson 4.1).</li>
 <li><strong>“<span class="math inline">\(R^2\)</span> is a property of the relationship.”</strong> — It is a property of the relationship <strong>and</strong> the design: the spread of <span class="math inline">\(x\)</span> in the sample.</li>
 </ol>
 </div>
@@ -409,7 +409,7 @@ Solution
 <summary>
 Solution
 </summary>
-<p><span class="esa-long-math"><span class="math inline">\(\hat\sigma^2 = \mathrm{SSE}/(n-2) = \mathrm{SST}(1 - R^2)/(n-2) = (n-1)s_y^2(1 - R^2)/(n-2)\)</span>.</span> In multiple regression <span class="esa-long-math"><span class="math inline">\(\hat\sigma^2 = (n-1)s_y^2(1 - R^2)/(n-p-1)\)</span>:</span> adding a predictor decreases <span class="math inline">\(1 - R^2\)</span> but also decreases the denominator by one, so <span class="math inline">\(\hat\sigma^2\)</span> increases if the relative decrease in <span class="math inline">\(1 - R^2\)</span> is smaller than <span class="math inline">\(1/(n-p-1)\)</span>. This is the idea behind adjusted <span class="math inline">\(R^2\)</span> (Module 4).</p>
+<p><span class="esa-long-math"><span class="math inline">\(\hat\sigma^2 = \mathrm{SSE}/(n-2) = \mathrm{SST}(1 - R^2)/(n-2) = (n-1)s_y^2(1 - R^2)/(n-2)\)</span>.</span> In multiple regression <span class="esa-long-math"><span class="math inline">\(\hat\sigma^2 = (n-1)s_y^2(1 - R^2)/(n-p-1)\)</span>:</span> adding a predictor decreases <span class="math inline">\(1 - R^2\)</span> but also decreases the denominator by one, so <span class="math inline">\(\hat\sigma^2\)</span> increases if the relative decrease in <span class="math inline">\(1 - R^2\)</span> is smaller than <span class="math inline">\(1/(n-p-1)\)</span>. This is the idea behind adjusted <span class="math inline">\(R^2\)</span> (Lesson 4.1).</p>
 </details>
 <p><strong>B.3</strong> (★★★). Under <span class="math inline">\(H_0\!: \beta_1 = 0\)</span> with normal errors, it is known that <span class="math inline">\(R^2 \sim \text{Beta}\bigl(\tfrac12, \tfrac{n-2}{2}\bigr)\)</span>. Find <span class="math inline">\(E(R^2)\)</span> and explain why a “small” <span class="math inline">\(R^2\)</span> can still be statistically significant when <span class="math inline">\(n\)</span> is large.</p>
 <details class="esa-solution">

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Statistics Glossary: English and Arabic Terms"
-description: "A searchable glossary of 92 statistical terms in English and Arabic, each with a short definition and a link to the full lesson."
+description: "A searchable glossary of 102 statistical terms in English and Arabic, each with a short definition and a link to the full lesson."
 permalink: /glossary/
 sidebar: false
 learning_resource: true
@@ -26,10 +26,10 @@ translation_pair: glossary
 <section class="hero hero-section">
   <div class="hero-card">
     <div class="hero-copy">
-      <div class="badge-row"><span class="badge">Glossary</span><span class="badge">English and Arabic</span><span class="badge">92 terms</span></div>
+      <div class="badge-row"><span class="badge">Glossary</span><span class="badge">English and Arabic</span><span class="badge">102 terms</span></div>
       <h1>Statistics Glossary</h1>
       <p><a href="/ar/glossary/" lang="ar" dir="rtl">اقرأ بالعربية: مسرد المصطلحات الإحصائية</a></p>
-      <p class="lead">Short definitions of 92 statistical terms, each with its Arabic name and a link to the lesson that explains it.</p>
+      <p class="lead">Short definitions of 102 statistical terms, each with its Arabic name and a link to the lesson that explains it.</p>
       <p class="muted-mini">Definitions are kept short. The lesson gives the conditions, formulas and examples.</p>
       <noscript><p class="muted-mini">The search needs JavaScript. Without it the full list is shown.</p></noscript>
     </div>
@@ -43,7 +43,7 @@ translation_pair: glossary
     <div><label for="esa-gloss-topic">Topic</label><select id="esa-gloss-topic"><option value="">All topics</option><option value="foundations">Data and study design</option><option value="descriptive">Describing data</option><option value="probability">Probability</option><option value="inference">Statistical inference</option><option value="modeling">Regression and models</option><option value="theory">Estimation theory</option></select></div>
     <div><button class="btn btn-outline" type="button" id="esa-gloss-reset">Show all terms</button></div>
   </div>
-  <p id="esa-gloss-status" role="status" aria-live="polite">92 terms shown</p>
+  <p id="esa-gloss-status" role="status" aria-live="polite">102 terms shown</p>
 </section>
 
 
@@ -130,6 +130,8 @@ translation_pair: glossary
     <div id="false-discovery-rate"><dt>False discovery rate — <span lang="ar" dir="rtl">معدل الاكتشافات الكاذبة</span></dt><dd>The expected proportion of false rejections among all rejections, counted as 0 when nothing is rejected. <a href="/inference/interpretation-reporting/multiple-testing-and-false-positives/" aria-label="Lesson: False discovery rate">Lesson</a></dd></div>
     <div id="bootstrap"><dt>Bootstrap — <span lang="ar" dir="rtl">بوتستراب</span></dt><dd>Estimating uncertainty by resampling the observed data with replacement. <a href="/inference/assumptions-robustness/bootstrap-as-robust-tool/" aria-label="Lesson: Bootstrap">Lesson</a></dd></div>
     <div id="robustness"><dt>Robustness — <span lang="ar" dir="rtl">الحصانة</span></dt><dd>How little a method’s results change when its assumptions fail moderately. <a href="/inference/assumptions-robustness/assumptions-vs-robustness-mindset/" aria-label="Lesson: Robustness">Lesson</a></dd></div>
+    <div id="risk-ratio"><dt>Risk ratio — <span lang="ar" dir="rtl">نسبة الخطر</span></dt><dd>The probability of an outcome in one group divided by its probability in another. <a href="/applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/" aria-label="Lesson: Risk ratio">Lesson</a></dd></div>
+    <div id="reproducibility"><dt>Reproducibility — <span lang="ar" dir="rtl">قابلية إعادة الإنتاج</span></dt><dd>The same data and the same code give the same numbers. It does not show that the analysis is right. <a href="/applied-statistics/reporting/transparency-and-reproducibility/" aria-label="Lesson: Reproducibility">Lesson</a></dd></div>
   </dl>
 </section>
 
@@ -152,6 +154,14 @@ translation_pair: glossary
     <div id="odds-ratio"><dt>Odds ratio — <span lang="ar" dir="rtl">نسبة الأرجحية</span></dt><dd>The odds in one group divided by the odds in another. <a href="/modeling/extensions/odds/" aria-label="Lesson: Odds ratio">Lesson</a></dd></div>
     <div id="logistic-regression"><dt>Logistic regression — <span lang="ar" dir="rtl">الانحدار اللوجستي</span></dt><dd>A model that is linear in the log-odds of a binary outcome. <a href="/modeling/extensions/logistic-regression/" aria-label="Lesson: Logistic regression">Lesson</a></dd></div>
     <div id="overfitting"><dt>Overfitting — <span lang="ar" dir="rtl">فرط الملاءمة</span></dt><dd>A model follows the noise of its data and predicts new data worse. <a href="/modeling/model-fit-comparison/overfitting/" aria-label="Lesson: Overfitting">Lesson</a></dd></div>
+    <div id="data-leakage"><dt>Data leakage — <span lang="ar" dir="rtl">تسرب البيانات</span></dt><dd>Information from the test data, or from after the time of prediction, enters the training of a model. <a href="/machine-learning/split-and-leakage/types-of-data-leakage/" aria-label="Lesson: Data leakage">Lesson</a></dd></div>
+    <div id="prevalence"><dt>Prevalence — <span lang="ar" dir="rtl">الانتشار</span></dt><dd>The share of units that have the condition. <a href="/machine-learning/evaluation-metrics/confusion-matrix/" aria-label="Lesson: Prevalence">Lesson</a></dd></div>
+    <div id="sensitivity"><dt>Sensitivity — <span lang="ar" dir="rtl">الحساسية</span></dt><dd>The share of units with the condition that a test or model marks as positive. <a href="/machine-learning/evaluation-metrics/confusion-matrix/" aria-label="Lesson: Sensitivity">Lesson</a></dd></div>
+    <div id="specificity"><dt>Specificity — <span lang="ar" dir="rtl">النوعية</span></dt><dd>The share of units without the condition that a test or model marks as negative. <a href="/machine-learning/evaluation-metrics/confusion-matrix/" aria-label="Lesson: Specificity">Lesson</a></dd></div>
+    <div id="positive-predictive-value"><dt>Positive predictive value — <span lang="ar" dir="rtl">القيمة التنبؤية الموجبة</span></dt><dd>The share of positive results that are correct, also called precision. It depends on the prevalence. <a href="/machine-learning/evaluation-metrics/confusion-matrix/" aria-label="Lesson: Positive predictive value">Lesson</a></dd></div>
+    <div id="auc"><dt>Area under the ROC curve — <span lang="ar" dir="rtl">المساحة تحت منحنى ROC</span></dt><dd>The probability that a random case with the condition scores higher than a random case without it. Ties count as half. <a href="/machine-learning/evaluation-metrics/roc-auc-and-thresholds/" aria-label="Lesson: Area under the ROC curve">Lesson</a></dd></div>
+    <div id="calibration"><dt>Calibration — <span lang="ar" dir="rtl">المعايرة</span></dt><dd>Predicted probabilities agree with observed shares: of the cases predicted at 20%, about 20% have the outcome. <a href="/machine-learning/evaluation-metrics/roc-auc-and-thresholds/" aria-label="Lesson: Calibration">Lesson</a></dd></div>
+    <div id="rmse"><dt>Root mean squared error — <span lang="ar" dir="rtl">جذر متوسط مربع الخطأ</span></dt><dd>The square root of the mean squared prediction error, in the units of the outcome. <a href="/machine-learning/evaluation-metrics/mae-and-rmse/" aria-label="Lesson: Root mean squared error">Lesson</a></dd></div>
   </dl>
 </section>
 

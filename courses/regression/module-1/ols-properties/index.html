@@ -88,7 +88,7 @@ learning_resource: true
 <li><strong>A1 (Correct mean function).</strong> <span class="math inline">\(E(\varepsilon_i) = 0\)</span> for all <span class="math inline">\(i\)</span>, i.e. <span class="math inline">\(E(y_i) = \beta_0 + \beta_1 x_i\)</span>.</li>
 <li><strong>A2 (Constant variance).</strong> <span class="math inline">\(\operatorname{Var}(\varepsilon_i) = \sigma^2\)</span> for all <span class="math inline">\(i\)</span>.</li>
 <li><strong>A3 (Uncorrelated errors).</strong> <span class="math inline">\(\operatorname{Cov}(\varepsilon_i, \varepsilon_j) = 0\)</span> for <span class="math inline">\(i \ne j\)</span>.</li>
-<li><strong>A4 (Normality).</strong> <span class="math inline">\(\varepsilon_i \sim N(0, \sigma^2)\)</span>; together with A1–A3 this makes the errors independent.</li>
+<li><strong>A4 (Normality).</strong> The errors are <em>jointly</em> normal. Together with A1–A3 this makes them independent, each with <span class="math inline">\(\varepsilon_i \sim N(0, \sigma^2)\)</span>.</li>
 </ul>
 <p>Each result below states which of A1–A4 it uses. Why these assumptions, and what each one is needed for: <a href="/courses/regression/module-1/what-is-regression/#assumptions-and-what-they-are-used-for">Lesson 1.1, Assumptions</a>.</p>
 </div>
@@ -176,7 +176,7 @@ Derivation
 <ul>
 <li>It compares OLS only with <strong>linear</strong> and <strong>unbiased</strong> estimators. A biased estimator can have smaller mean squared error — the starting point for ridge and Liu estimation in Module 5.</li>
 <li>It needs <strong>no normality</strong>. Under normal errors a stronger result holds: OLS has minimum variance among <em>all</em> unbiased estimators.</li>
-<li>If A2 or A3 fails, OLS is still unbiased (under A1) but no longer BLUE; weighted or generalised least squares can do better (Module 3).</li>
+<li>If A2 or A3 fails, OLS is still unbiased (under A1) but in general no longer BLUE; weighted or generalised least squares can do better (Module 3).</li>
 </ul>
 </div>
 <h3 data-number="4.5" id="estimating-sigma2"><span class="header-section-number">4.5</span> Estimating <span class="math inline">\(\sigma^2\)</span></h3>

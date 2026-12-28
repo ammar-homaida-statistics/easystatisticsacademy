@@ -149,7 +149,7 @@ y_i = \beta_0 + \beta_1 x_i + \varepsilon_i ,
 <li><strong>A1 (Correct mean function).</strong> <span class="math inline">\(E(\varepsilon_i) = 0\)</span> for all <span class="math inline">\(i\)</span>, i.e. <span class="math inline">\(E(y_i) = \beta_0 + \beta_1 x_i\)</span>.</li>
 <li><strong>A2 (Constant variance).</strong> <span class="math inline">\(\operatorname{Var}(\varepsilon_i) = \sigma^2\)</span> for all <span class="math inline">\(i\)</span>.</li>
 <li><strong>A3 (Uncorrelated errors).</strong> <span class="math inline">\(\operatorname{Cov}(\varepsilon_i, \varepsilon_j) = 0\)</span> for <span class="math inline">\(i \ne j\)</span>.</li>
-<li><strong>A4 (Normality).</strong> <span class="math inline">\(\varepsilon_i \sim N(0, \sigma^2)\)</span>; together with A1–A3 this makes the errors independent.</li>
+<li><strong>A4 (Normality).</strong> The errors are <em>jointly</em> normal. Together with A1–A3 this makes them independent, each with <span class="math inline">\(\varepsilon_i \sim N(0, \sigma^2)\)</span>.</li>
 </ul>
 </div>
 <p>Not every result needs every assumption. This table is the map for Module 1:</p>
@@ -194,7 +194,7 @@ y_i = \beta_0 + \beta_1 x_i + \varepsilon_i ,
 </tr>
 </tbody>
 </table></div>
-<p>Two clarifications prevent common errors. First, A4 concerns the <strong>errors</strong>, not the marginal distribution of <span class="math inline">\(y\)</span> or <span class="math inline">\(x\)</span>: <span class="math inline">\(y\)</span> is not identically distributed under the model, because its mean depends on <span class="math inline">\(x_i\)</span>. Second, A1–A4 are statements about the data-generating process; they cannot be “proved” from data, only checked for gross violations (Module 3).</p>
+<p>Three clarifications prevent common errors. First, A4 concerns the <strong>errors</strong>, not the marginal distribution of <span class="math inline">\(y\)</span> or <span class="math inline">\(x\)</span>: <span class="math inline">\(y\)</span> is not identically distributed under the model, because its mean depends on <span class="math inline">\(x_i\)</span>. Second, A1–A4 are statements about the data-generating process; they cannot be “proved” from data, only checked for gross violations (Module 3). Third, the word “jointly” in A4 is needed. Take one standard normal variable <span class="math inline">\(z\)</span> and independent random signs <span class="math inline">\(s_i = \pm 1\)</span>, and set <span class="math inline">\(\varepsilon_i = \sigma s_i z\)</span>. Each error is <span class="math inline">\(N(0, \sigma^2)\)</span> and the errors are uncorrelated, but they are not independent: they all have the same absolute value. For jointly normal errors, uncorrelated does mean independent.</p>
 <h3 data-number="4.5" id="purposes-of-regression"><span class="header-section-number">4.5</span> Purposes of regression</h3>
 <p>Regression is used for three related but distinct purposes:</p>
 <ul>
@@ -411,7 +411,7 @@ Fuel economy against weight (Auto MPG, n = 398). Large points: mean mpg within 5
 <h3 data-number="5.3" id="interpretation"><span class="header-section-number">5.3</span> Interpretation</h3>
 <ul>
 <li><strong>A clear statistical relationship.</strong> Mean mpg falls steadily from 33.2 in the lightest band to 12.4 in the heaviest, while cars of similar weight still differ by many mpg.</li>
-<li><strong>Close to linear, but not exactly.</strong> The drop between consecutive bands is largest in the middle (about 5 mpg per 500 lb between 2000 and 3500 lb) and smaller at the heavy end (about 2–3 mpg per 500 lb). The conditional mean is slightly <strong>curved</strong>. A straight line is a useful first approximation, and Lessons 1.3–1.6 use it; Module 3 shows how to detect and model the curvature.</li>
+<li><strong>Close to linear, but not exactly.</strong> The drop between consecutive bands is largest in the middle (about 5 mpg per 500 lb between 2000 and 3500 lb) and smaller at the heavy end (about 2–3 mpg per 500 lb). The conditional mean is slightly <strong>curved</strong>. A straight line is a useful first approximation, and Lessons 1.3–1.6 use it; Lesson 2.11 shows how to detect and model curvature.</li>
 <li><strong>Non-constant spread.</strong> The standard deviation of mpg within bands falls from about 4.5–6 mpg for light cars to about 1.6 mpg for the heaviest. Assumption A2 is therefore doubtful here; Lessons 1.7–1.8 show why this matters for inference and prediction intervals.</li>
 <li><strong>Association, not causation.</strong> These are observational data, and weight is strongly correlated with engine size. The relationship describes how mpg varies with weight across these cars; it does not say how much a given car’s mpg would change if weight were added to it.</li>
 </ul>
