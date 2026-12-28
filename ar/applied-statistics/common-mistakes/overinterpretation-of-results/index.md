@@ -27,7 +27,7 @@ translation_pair: mistakes-overinterpretation
 
     <div class="hero-actions">
       <a class="btn" href="/ar/applied-statistics/common-mistakes/misinterpreting-non-significant-results/">→ الدرس السابق</a>
-      <a class="btn btn-outline" href="/applied-statistics/reporting/" hreflang="en" lang="en" dir="ltr">Next Block: Reporting Results (English)</a>
+      <a class="btn btn-outline" href="/ar/applied-statistics/reporting/">الوحدة التالية: إعداد تقارير النتائج ←</a>
     </div>
 
   </div>
@@ -123,7 +123,7 @@ translation_pair: mistakes-overinterpretation
 
 <div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/applied-statistics/common-mistakes/misinterpreting-non-significant-results/">→ السابق: سوء تفسير النتائج غير الدالّة</a>
-<a class="btn" href="/applied-statistics/reporting/" hreflang="en" lang="en" dir="ltr">Next Block: Reporting Results (English)</a>
+<a class="btn" href="/ar/applied-statistics/reporting/">الوحدة التالية: إعداد تقارير النتائج ←</a>
 </div>
 
 </div>

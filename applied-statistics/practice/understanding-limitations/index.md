@@ -75,7 +75,7 @@ learning_resource: true
 <thead><tr><th scope="col">Weak limitation</th><th scope="col">Useful limitation</th></tr></thead>
 <tbody>
 <tr><td>“The sample was small.”</td><td>“The interval runs from 1.0 to 9.2 points, so the gain could be too small to matter.”</td></tr>
-<tr><td>“Some data were missing.”</td><td>“Two of 50 students in the standard group missed the exam. Under extreme assumptions the difference is between 3.9 and 6.3 points.”</td></tr>
+<tr><td>“Some data were missing.”</td><td>“Two of 50 students in the standard group missed the exam. Under extreme assumptions the difference is between 3.9 and 7.9 points.”</td></tr>
 <tr><td>“The study was observational.”</td><td>“Participants had higher incomes. We adjusted for income, but not for motivation, which could explain part of the difference.”</td></tr>
 </tbody>
 </table>
@@ -88,7 +88,7 @@ learning_resource: true
 <tbody>
 <tr><td>100 points</td><td>70.3</td><td>3.9</td></tr>
 <tr><td>Equal to the group mean</td><td>69.1</td><td>5.1</td></tr>
-<tr><td>40 points</td><td>67.9</td><td>6.3</td></tr>
+<tr><td>0 points</td><td>66.3</td><td>7.9</td></tr>
 </tbody>
 </table>
 </div>

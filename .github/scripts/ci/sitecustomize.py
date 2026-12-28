@@ -2,7 +2,7 @@
 
 The pages load MathJax from cdn.jsdelivr.net. The tests' own "https://**" route does not match that address, so every browser job
 depended on the network and on whatever version the CDN served. When ESA_MATHJAX_DIR names an unpacked mathjax package, every
-browser context answers requests for mathjax@3 from that folder. Test files and pages are unchanged. Python imports this module by
+browser context answers requests for mathjax@3 (pages use mathjax@3.2.2 since batch #146) from that folder. Test files and pages are unchanged. Python imports this module by
 itself because the workflow puts its folder on PYTHONPATH; without ESA_MATHJAX_DIR it does nothing.
 """
 import os
@@ -10,7 +10,7 @@ import re
 import sys
 from pathlib import Path
 
-URL = re.compile(r"^https://cdn\.jsdelivr\.net/npm/mathjax@3/(es5/[A-Za-z0-9_./-]+)$")
+URL = re.compile(r"^https://cdn\.jsdelivr\.net/npm/mathjax@3(?:\.2\.2)?/(es5/[A-Za-z0-9_./-]+)$")
 TYPES = {".js": "application/javascript", ".json": "application/json", ".woff": "font/woff"}
 
 

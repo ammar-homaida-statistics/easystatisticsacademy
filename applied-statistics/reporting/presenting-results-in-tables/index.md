@@ -5,6 +5,7 @@ description: "Build tables that can be read without the text: a clear title, uni
 permalink: /applied-statistics/reporting/presenting-results-in-tables/
 sidebar: false
 learning_resource: true
+translation_pair: presenting-results-in-tables
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -35,6 +36,7 @@ learning_resource: true
     </div>
 
     <h1>Presenting Results in Tables</h1>
+    <p><a href="/ar/applied-statistics/reporting/presenting-results-in-tables/" lang="ar" dir="rtl">اقرأ بالعربية: عرض النتائج في الجداول</a></p>
 
     <p class="lead">A table is the right choice when readers need exact values.</p>
     <p class="lead">A good table can be understood without reading the text around it.</p>

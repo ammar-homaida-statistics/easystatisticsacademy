@@ -505,7 +505,7 @@ class SearchTests(unittest.TestCase):
         scripts = self.page.locator('script[src*="tex-mml-chtml.js"]')
         expect(scripts).to_have_count(1)
         expect(scripts).to_have_attribute(
-            "src", "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+            "src", "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"
         )
         self.assertTrue(scripts.evaluate("(node) => node.async"),
                         "Dynamically loaded MathJax script should be async")

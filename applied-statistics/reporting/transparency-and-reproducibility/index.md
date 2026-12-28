@@ -5,6 +5,7 @@ description: "What to report and share so that others can check a result: partic
 permalink: /applied-statistics/reporting/transparency-and-reproducibility/
 sidebar: false
 learning_resource: true
+translation_pair: transparency-and-reproducibility
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -35,6 +36,7 @@ learning_resource: true
     </div>
 
     <h1>Transparency and Reproduci<wbr>bility</h1>
+    <p><a href="/ar/applied-statistics/reporting/transparency-and-reproducibility/" lang="ar" dir="rtl">اقرأ بالعربية: الشفافية وقابلية إعادة الإنتاج</a></p>
 
     <p class="lead">Readers can trust a result more when they can see how it was obtained.</p>
     <p class="lead">This lesson lists what to report and what to share.</p>
@@ -122,6 +124,7 @@ print(np.percentile(means, [2.5, 97.5]))
 </div>
 <p>The same seed gives the same interval again, with the same software version. A different seed changes it slightly. If the change matters for the conclusion, use more bootstrap samples.</p>
 <p>Do not try several seeds and report the most convenient one.</p>
+<p>The seed does not make the method accurate. With 12 values the percentile interval is usually too short. In a simulation with 20,000 samples of 12 values, the 95% percentile interval contained the true mean in 91% of the samples from a normal population and in 87% of the samples from an exponential one. The t interval reached 95% and 91%. For these waiting times it runs from 12.0 to 20.5.</p>
 <h2>Use a Reporting Guideline</h2>
 <div class="table-wrap">
 <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">

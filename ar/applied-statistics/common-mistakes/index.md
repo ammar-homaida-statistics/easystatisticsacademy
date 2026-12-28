@@ -360,7 +360,7 @@ translation_pair: common-mistakes-hub
 
     <a class="btn btn-outline" href="/ar/applied-statistics/">→ العودة إلى الإحصاء التطبيقي</a>
 
-    <a class="btn" href="/applied-statistics/reporting/" hreflang="en" lang="en" dir="ltr">Next Block: Reporting Results (English)</a>
+    <a class="btn" href="/ar/applied-statistics/reporting/">الوحدة التالية: إعداد تقارير النتائج ←</a>
 
   </div>
 

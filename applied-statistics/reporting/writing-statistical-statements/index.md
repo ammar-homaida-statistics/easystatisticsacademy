@@ -5,6 +5,7 @@ description: "How to write a result so that a reader can check it: groups, numbe
 permalink: /applied-statistics/reporting/writing-statistical-statements/
 sidebar: false
 learning_resource: true
+translation_pair: writing-statistical-statements
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -35,6 +36,7 @@ learning_resource: true
     </div>
 
     <h1>Writing Statistical Statements</h1>
+    <p><a href="/ar/applied-statistics/reporting/writing-statistical-statements/" lang="ar" dir="rtl">اقرأ بالعربية: كتابة العبارات الإحصائية</a></p>
 
     <p class="lead">A statistical statement should let the reader see what was compared, how large the difference is and how uncertain it is.</p>
     <p class="lead">This lesson builds one sentence step by step and lists the wording problems to avoid.</p>

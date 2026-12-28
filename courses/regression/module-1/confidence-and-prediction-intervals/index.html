@@ -93,7 +93,7 @@ learning_resource: true
 <li><strong>A1 (Correct mean function).</strong> <span class="math inline">\(E(\varepsilon_i) = 0\)</span> for all <span class="math inline">\(i\)</span>, i.e. <span class="math inline">\(E(y_i) = \beta_0 + \beta_1 x_i\)</span>.</li>
 <li><strong>A2 (Constant variance).</strong> <span class="math inline">\(\operatorname{Var}(\varepsilon_i) = \sigma^2\)</span> for all <span class="math inline">\(i\)</span>.</li>
 <li><strong>A3 (Uncorrelated errors).</strong> <span class="math inline">\(\operatorname{Cov}(\varepsilon_i, \varepsilon_j) = 0\)</span> for <span class="math inline">\(i \ne j\)</span>.</li>
-<li><strong>A4 (Normality).</strong> <span class="math inline">\(\varepsilon_i \sim N(0, \sigma^2)\)</span>; together with A1–A3 this makes the errors independent.</li>
+<li><strong>A4 (Normality).</strong> The errors are <em>jointly</em> normal. Together with A1–A3 this makes them independent, each with <span class="math inline">\(\varepsilon_i \sim N(0, \sigma^2)\)</span>.</li>
 </ul>
 <p>Each result below states which of A1–A4 it uses. Why these assumptions, and what each one is needed for: <a href="/courses/regression/module-1/what-is-regression/#assumptions-and-what-they-are-used-for">Lesson 1.1, Assumptions</a>.</p>
 </div>
@@ -415,7 +415,7 @@ Auto MPG: least-squares line with pointwise 95% confidence band for the mean (da
 </tr>
 </tbody>
 </table></div>
-<p>Overall coverage looks fine, but it hides a systematic failure: the interval is <strong>too narrow for light cars</strong> and <strong>too wide for heavy cars</strong>, because it uses one <span class="math inline">\(\hat\sigma\)</span> for all weights while the real spread shrinks with weight (Lesson 1.1). For a buyer of a light car, the advertised “95%” interval is closer to 90%. Prediction intervals are only as good as the variance assumption behind them; Module 3 shows how to model non-constant variance or transform the response.</p>
+<p>Overall coverage looks fine, but it hides a systematic failure: the interval is <strong>too narrow for light cars</strong> and <strong>too wide for heavy cars</strong>, because it uses one <span class="math inline">\(\hat\sigma\)</span> for all weights while the real spread shrinks with weight (Lesson 1.1). For a buyer of a light car, the advertised “95%” interval is closer to 90%. Prediction intervals are only as good as the variance assumption behind them; Lesson 3.4 shows how to model non-constant variance, and Lesson 2.12 uses another scale for the response.</p>
 <h2 class="esa-lesson-anchor" data-number="7" id="common-misconceptions"><span class="header-section-number">7</span> Common misconceptions</h2>
 <div class="example-box esa-callout-caution">
 <p class="esa-box-title">
@@ -520,7 +520,7 @@ Hint
 <summary>
 Solution
 </summary>
-<p>mpg scale: 0.942 overall; 0.896, 0.939, 0.992 by weight third. Log scale (exponentiated limits): 0.945 overall; 0.933, 0.931, 0.970 by weight third. The log transformation makes the spread more nearly constant (the Breusch–Pagan <span class="math inline">\(p\)</span>-value on the log scale is 0.09), so coverage becomes more even across weights — the light-car shortfall shrinks from 0.896 to 0.933 — but it is not perfect: the heaviest third is still over-covered. Module 3 treats transformations and variance modelling systematically.</p>
+<p>mpg scale: 0.942 overall; 0.896, 0.939, 0.992 by weight third. Log scale (exponentiated limits): 0.945 overall; 0.933, 0.931, 0.970 by weight third. The log transformation makes the spread more nearly constant (the Breusch–Pagan <span class="math inline">\(p\)</span>-value on the log scale is 0.09), so coverage becomes more even across weights — the light-car shortfall shrinks from 0.896 to 0.933 — but it is not perfect: the heaviest third is still over-covered. Lesson 2.12 compares scales for the response, and Lesson 3.4 models the variance.</p>
 </details>
 <h2 class="esa-lesson-anchor" data-number="10" id="references"><span class="header-section-number">10</span> References</h2>
 <ul>

@@ -5,6 +5,7 @@ description: "Choose a figure by its message, show the data in small samples, la
 permalink: /applied-statistics/reporting/presenting-results-in-figures/
 sidebar: false
 learning_resource: true
+translation_pair: presenting-results-in-figures
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -35,6 +36,7 @@ learning_resource: true
     </div>
 
     <h1>Presenting Results in Figures</h1>
+    <p><a href="/ar/applied-statistics/reporting/presenting-results-in-figures/" lang="ar" dir="rtl">اقرأ بالعربية: عرض النتائج في الأشكال</a></p>
 
     <p class="lead">A figure should show one message quickly and honestly.</p>
     <p class="lead">This lesson covers the choice of figure, error bars, overlapping intervals and captions.</p>
