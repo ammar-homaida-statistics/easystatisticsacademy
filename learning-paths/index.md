@@ -129,7 +129,7 @@ paths_styles: true
     <div class="card">
       <h3>Machine Learning</h3>
       <p>Statistical perspective on ML methods.</p>
-      <p class="muted-mini">Three blocks are published, with 3 lessons each on data splitting, evaluation metrics and cross-validation; more are planned.</p>
+      <p class="muted-mini">Curriculum overview: three blocks are published, with 3 lessons each on data splitting, evaluation metrics and cross-validation; more are planned.</p>
       <a class="card-foot" href="/machine-learning/">View ML overview →</a>
     </div>
 

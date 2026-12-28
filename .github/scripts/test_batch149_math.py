@@ -174,6 +174,6 @@ class LearningPaths(unittest.TestCase):
     def test_lesson_counts(self):
         """The three published Machine Learning blocks have three lessons each."""
         ds=[d for d in (ROOT/"machine-learning").iterdir() if d.is_dir()];self.assertEqual(sorted(len([x for x in d.iterdir() if x.is_dir()]) for d in ds),[3,3,3])
-        self.assertIn("Three blocks are published, with 3 lessons each",raw("learning-paths/index.md"));self.assertIn("three blocks with 3 lessons each",raw("learning-paths/advanced.md"));self.assertIn("3 of 6 blocks available",page("/machine-learning/"));self.assertEqual(page("/machine-learning/").count("Coming soon"),3)
+        self.assertIn("Curriculum overview: three blocks are published, with 3 lessons each",raw("learning-paths/index.md"));self.assertIn("three blocks with 3 lessons each",raw("learning-paths/advanced.md"));self.assertIn("3 of 6 blocks available",page("/machine-learning/"));self.assertEqual(page("/machine-learning/").count("Coming soon"),3)
 
 if __name__=="__main__":unittest.main()
