@@ -30,7 +30,7 @@ translation_pair: software-section
 
       <div class="hero-actions">
         <a class="btn" href="#blocks">اعرض الأدلة</a>
-        <a class="btn btn-outline" href="/learning-paths/" hreflang="en" lang="en" dir="ltr">Learning Paths (English)</a>
+        <a class="btn btn-outline" href="/ar/learning-paths/">مسارات التعلّم</a>
       </div>
 
     </div>

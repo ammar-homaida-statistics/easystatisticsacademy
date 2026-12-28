@@ -103,8 +103,8 @@ class Browser96(unittest.TestCase):
             # Residuals in Batch #118, Cook's Distance in Batch #119 and Diagnostic Workflow in
             # Batch #120, and Model Building in
             # Batch #122, Why Extensions in Batch #123 and Bridge to Machine Learning in
-            # Batch #124, so use Learning Paths, which is still English-only.)
-            self.visit("/learning-paths/")
+            # Batch #124, Learning Paths in Batch #149, so use Courses, which is still English-only.)
+            self.visit("/courses/")
             expect(self.page.locator('[role="group"][aria-label="Language selection"]').locator("a")).to_have_count(1)
 
     def test_arabic_toc_and_search_messages(self):

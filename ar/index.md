@@ -15,7 +15,11 @@ lang: ar
 <p><a href="/ar/inference/"><strong>قسم الاستدلال الإحصائي — صفحة القسم بسبع وحدات</strong></a></p>
 <p><a href="/ar/modeling/"><strong>قسم النمذجة الإحصائية — صفحة القسم بسبع وحدات</strong></a></p>
 <p><a href="/ar/mathematical-statistics/"><strong>قسم الإحصاء الرياضي — صفحة القسم بسبع وحدات</strong></a></p>
-<p><a href="/ar/machine-learning/"><strong>قسم تعلم الآلة — صفحة القسم بوحدتين متاحتين</strong></a></p>
+<p><a href="/ar/machine-learning/"><strong>قسم تعلم الآلة — صفحة القسم بثلاث وحدات متاحة</strong></a></p>
+<p><a href="/ar/learning-paths/"><strong>مسارات التعلّم — ثلاثة مسارات من المبتدئ إلى المتقدم</strong></a></p>
+<p><a href="/ar/learning-paths/beginner/">مسار التعلّم للمبتدئين</a></p>
+<p><a href="/ar/learning-paths/intermediate/">مسار التعلّم المتوسط</a></p>
+<p><a href="/ar/learning-paths/advanced/">مسار التعلّم المتقدم</a></p>
 <p><a href="/ar/software/"><strong>قسم البرمجيات الإحصائية — صفحة القسم بأربعة أدلة</strong></a></p>
 <p><a href="/ar/glossary/"><strong>مسرد المصطلحات الإحصائية — 103 مصطلحات بالعربية والإنجليزية مع بحث</strong></a></p>
 <p><a href="/ar/software/import-to-description/"><strong>البرمجيات، الدليل 1 — من ملف CSV إلى الوصف في R وPython</strong></a></p>
@@ -146,6 +150,7 @@ lang: ar
 <p><a href="/ar/modeling/extensions/glm/">النماذج الخطية المعمَّمة (GLMs) — درس عربي ومستكشف تفاعلي لفرط التشتت في انحدار بواسون</a></p>
 <p><a href="/ar/modeling/extensions/link-functions/">دوال الربط — درس عربي في الفرق بين تحويل المتوسط وتحويل البيانات</a></p>
 <p><a href="/ar/modeling/extensions/comparing-linear-and-logistic/">مقارنة الانحدار الخطي بالانحدار اللوجستي — درس عربي مع مثال يلائم النموذجين على البيانات نفسها</a></p>
+<p><a href="/ar/modeling/case-study/">دراسة حالة — التنبؤ بجنس البطاريق بالانحدار اللوجستي في R وPython</a></p>
 <p><a href="/ar/modeling/extensions/bridge-to-machine-learning/">جسر إلى تعلم الآلة — درس عربي ختامي لوحدة التوسيعات</a></p>
 <p><a href="/ar/machine-learning/split-and-leakage/">تعلم الآلة، الوحدة 2 — تقسيم البيانات والتسرب — صفحة الوحدة بثلاثة دروس</a></p>
 <p><a href="/ar/machine-learning/split-and-leakage/how-to-split-data/">كيف نقسم البيانات؟ — درس عربي</a></p>
@@ -155,6 +160,10 @@ lang: ar
 <p><a href="/ar/machine-learning/evaluation-metrics/confusion-matrix/">مصفوفة الالتباس والانتشار — درس عربي</a></p>
 <p><a href="/ar/machine-learning/evaluation-metrics/roc-auc-and-thresholds/">منحنى ROC والمساحة AUC واختيار العتبة — درس عربي مع مختبر تفاعلي</a></p>
 <p><a href="/ar/machine-learning/evaluation-metrics/mae-and-rmse/">أخطاء التنبؤات العددية (MAE وRMSE) — درس عربي مع شيفرة</a></p>
+<p><a href="/ar/machine-learning/cross-validation/">تعلم الآلة، الوحدة 5 — التحقق المتقاطع — صفحة الوحدة بثلاثة دروس</a></p>
+<p><a href="/ar/machine-learning/cross-validation/k-fold-cross-validation/">التحقق المتقاطع بعدد k من الطيات — درس عربي مع شيفرة</a></p>
+<p><a href="/ar/machine-learning/cross-validation/repeated-and-grouped-cross-validation/">التحقق المتقاطع المتكرر والطبقي وحسب المجموعات — درس عربي</a></p>
+<p><a href="/ar/machine-learning/cross-validation/nested-cross-validation/">التحقق المتقاطع المتداخل — درس عربي مع مختبر تفاعلي</a></p>
 <p><a href="/ar/descriptive/data-variables/">الوحدة 1 — البيانات والمتغيرات: صفحة الوحدة بثمانية دروس عربية</a></p>
 <p><a href="/ar/descriptive/data-variables/what-does-it-mean-to-describe-data/">ماذا يعني وصف البيانات؟ — درس عربي يفتتح الإحصاء الوصفي</a></p>
 <p><a href="/ar/descriptive/data-variables/units-observations-and-variables/">الوحدات والمشاهدات والمتغيرات — درس عربي في بنية مجموعة البيانات</a></p>

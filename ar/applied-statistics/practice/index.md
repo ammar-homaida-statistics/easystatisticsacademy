@@ -372,7 +372,7 @@ translation_pair: practice-hub
   <div class="lesson-nav">
 
     <a class="btn btn-outline" href="/ar/applied-statistics/">→ العودة إلى الإحصاء التطبيقي</a>
-      <a class="btn" href="/learning-paths/" hreflang="en" lang="en" dir="ltr">Return to Learning Paths (English)</a>
+      <a class="btn" href="/ar/learning-paths/">العودة إلى مسارات التعلّم</a>
 
   </div>
 

@@ -6917,8 +6917,8 @@ class SearchTests(unittest.TestCase):
         # Residuals in Batch #118, Cook's Distance in Batch #119 and Diagnostic Workflow in
         # Batch #120, and Model Building in
         # Batch #122, Why Extensions in Batch #123 and Bridge to Machine Learning in Batch #124, so use
-        # Learning Paths, which is still English-only).
-        self.page.goto(self.origin+"/learning-paths/",wait_until="networkidle")
+        # Learning Paths until Batch #149 paired it, and now Courses, which is still English-only).
+        self.page.goto(self.origin+"/courses/",wait_until="networkidle")
         header=self.page.locator(".site-header")
         self.assertLessEqual(header.evaluate("e=>e.getBoundingClientRect().height"),125)
         arabic=self.page.get_by_role("group",name="Language selection").locator('a[lang="ar"]')

@@ -139,11 +139,11 @@ translation_pair: aic-bic
     </p>
 
     <p>
-      AIC estimates how much information is lost when a model is used to represent reality.
+      AIC compares models by the information that is lost when they are used in place of the process that produced the data. The loss itself remains unknown. AIC estimates it up to a constant that is the same for all models, so only differences between models have a meaning.
     </p>
 
     <p>
-      Models with less information loss are generally preferred.
+      Put differently, AIC estimates how well a fitted model would predict new data from the same source, measured by the log-likelihood. The term 2k corrects for the fact that the model was fitted to the data that are now used to judge it.
     </p>
 
     <h2>What Is BIC?</h2>
@@ -157,7 +157,7 @@ translation_pair: aic-bic
     </p>
 
     <p>
-      However, BIC applies a stronger penalty for additional parameters, especially in large samples.
+      However, BIC comes from another question. It is an approximation, for large samples, to −2 times the logarithm of the probability of the data under a model, averaged over its parameters (the marginal likelihood). This leads to a stronger penalty for additional parameters, especially in large samples.
     </p>
 
     <h2>The General Idea</h2>
@@ -250,7 +250,7 @@ translation_pair: aic-bic
     </p>
 
     <p>
-      In a normal linear regression, k counts the coefficients and the error variance σ². Software packages differ in which constants and parameters they include, so compare AIC or BIC values only when they were computed by the same method on the same observations.
+      In a normal linear regression, k counts the coefficients and the error variance σ². Software packages differ in which constants and parameters they include, so compare AIC or BIC values only when they were computed by the same method on the same observations and for the same outcome variable. A model for y and a model for log(y) cannot be compared directly.
     </p>
 
     <h2>How To Interpret Them</h2>
@@ -376,9 +376,9 @@ translation_pair: aic-bic
           </tr>
 
           <tr>
-            <td>Depends on sample size</td>
-            <td>Indirectly</td>
-            <td>Directly</td>
+            <td>Penalty depends on sample size</td>
+            <td>No: 2 per parameter</td>
+            <td>Yes: ln(n) per parameter</td>
           </tr>
 
         </tbody>
@@ -446,12 +446,12 @@ translation_pair: aic-bic
     </p>
 
     <p>
-      They do not directly evaluate:
+      AIC does estimate predictive quality, but only for new data from the same source, for reasonably large samples and for candidate models fixed in advance. Neither criterion evaluates:
     </p>
 
     <ul class="bullets">
 
-      <li>Prediction on future data</li>
+      <li>Prediction under conditions that differ from those of the sample</li>
 
       <li>Assumption validity</li>
 

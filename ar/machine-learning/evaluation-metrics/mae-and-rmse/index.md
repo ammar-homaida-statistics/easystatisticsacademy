@@ -230,9 +230,10 @@ baseline MAE 2.60  RMSE 3.00  R2 0.00</code></pre>
   <div class="callout">
     <div class="callout-copy">
       <h2>التالي</h2>
-      <p style="margin:0;">أكملت هذه الوحدة. ووحدات أخرى في تعلم الآلة قيد الإعداد.</p>
+      <p style="margin:0;">أكملت هذه الوحدة. الوحدة 5 هي التالية بين الوحدات المنشورة.</p>
       <div class="pill-row" style="margin-top:1rem;">
-        <a class="btn" href="/ar/machine-learning/evaluation-metrics/">العودة إلى صفحة الوحدة</a>
+        <a class="btn" href="/ar/machine-learning/cross-validation/">الوحدة 5: التحقق المتقاطع</a>
+        <a class="btn btn-outline" href="/ar/machine-learning/evaluation-metrics/">العودة إلى صفحة الوحدة</a>
       </div>
     </div>
     <div class="callout-side">

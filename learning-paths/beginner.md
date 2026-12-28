@@ -3,12 +3,15 @@ layout: default
 title: Beginner Learning Path
 description: A complete step-by-step beginner path to learn statistics correctly — from foundations to modeling.
 permalink: /learning-paths/beginner/
+learning_resource: true
+translation_pair: beginner-path-hub
 ---
 
 <section class="hero hero-section">
   <div class="content-narrow">
 
     <h1>Beginner Learning Path</h1>
+    <p><a href="/ar/learning-paths/beginner/" lang="ar" dir="rtl">اقرأ بالعربية: مسار المبتدئين</a></p>
 
     <p class="lead">
       Start from zero and build a correct, structured understanding of statistics.

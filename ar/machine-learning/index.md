@@ -30,7 +30,7 @@ translation_pair: machine-learning-section
       </p>
 
       <p class="muted-mini">
-        وحدتان متاحتان من 6 • التقييم أولًا • مبني على النمذجة
+        ثلاث وحدات متاحة من 6 • التقييم أولًا • مبني على النمذجة
       </p>
 
       <div class="hero-actions">
@@ -54,7 +54,7 @@ translation_pair: machine-learning-section
           <li><a href="/ar/machine-learning/split-and-leakage/">تقسيم التدريب والاختبار</a></li>
           <li><a href="/ar/machine-learning/evaluation-metrics/">مقاييس التقييم</a></li>
           <li>التحيز والتباين</li>
-          <li>التحقق المتقاطع</li>
+          <li><a href="/ar/machine-learning/cross-validation/">التحقق المتقاطع</a></li>
           <li>مقارنة النماذج</li>
         </ol>
 
@@ -118,7 +118,7 @@ translation_pair: machine-learning-section
       <p>
         التحقق بطيات متعددة والتحقق المتكرر من أجل اختيار النماذج وتقييمها بصورة موثوقة.
       </p>
-      <span class="pill">قريبًا</span>
+      <a class="btn btn-outline" href="/ar/machine-learning/cross-validation/">افتح الوحدة: 3 دروس</a>
     </div>
 
     <!-- BLOCK 6 -->

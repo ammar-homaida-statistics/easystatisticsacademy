@@ -35,8 +35,8 @@ translation_pair: applied-statistics-section
           المتطلب السابق: النمذجة الإحصائية
         </a>
 
-        <a class="btn btn-outline" href="/learning-paths/" hreflang="en" lang="en" dir="ltr">
-          Next: Learning Paths (English)
+        <a class="btn btn-outline" href="/ar/learning-paths/">
+          التالي: مسارات التعلّم
         </a>
 
       </div>

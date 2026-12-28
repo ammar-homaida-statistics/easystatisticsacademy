@@ -30,7 +30,7 @@ translation_pair: machine-learning-section
       </p>
 
       <p class="muted-mini">
-        2 of 6 blocks available • Evaluation-first • Built on modeling
+        3 of 6 blocks available • Evaluation-first • Built on modeling
       </p>
 
       <div class="hero-actions">
@@ -55,7 +55,7 @@ translation_pair: machine-learning-section
           <li><a href="/machine-learning/split-and-leakage/">Train/test split</a></li>
           <li><a href="/machine-learning/evaluation-metrics/">Evaluation metrics</a></li>
           <li>Bias–variance</li>
-          <li>Cross-validation</li>
+          <li><a href="/machine-learning/cross-validation/">Cross-validation</a></li>
           <li>Model comparison</li>
         </ol>
 
@@ -125,7 +125,7 @@ translation_pair: machine-learning-section
         k-fold and repeated validation techniques for reliable
         model selection and evaluation.
       </p>
-      <span class="pill">Coming soon</span>
+      <a class="btn btn-outline" href="/machine-learning/cross-validation/">Open the block: 3 lessons</a>
     </div>
 
     <!-- BLOCK 6 -->

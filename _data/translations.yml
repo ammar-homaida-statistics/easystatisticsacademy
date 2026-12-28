@@ -1280,3 +1280,30 @@
 - id: software-simple-linear-regression
   en: /software/simple-linear-regression/
   ar: /ar/software/simple-linear-regression/
+- id: cross-validation-hub
+  en: /machine-learning/cross-validation/
+  ar: /ar/machine-learning/cross-validation/
+- id: k-fold-cross-validation
+  en: /machine-learning/cross-validation/k-fold-cross-validation/
+  ar: /ar/machine-learning/cross-validation/k-fold-cross-validation/
+- id: repeated-and-grouped-cross-validation
+  en: /machine-learning/cross-validation/repeated-and-grouped-cross-validation/
+  ar: /ar/machine-learning/cross-validation/repeated-and-grouped-cross-validation/
+- id: nested-cross-validation
+  en: /machine-learning/cross-validation/nested-cross-validation/
+  ar: /ar/machine-learning/cross-validation/nested-cross-validation/
+- id: modeling-case-study
+  en: /modeling/case-study/
+  ar: /ar/modeling/case-study/
+- id: learning-paths-section
+  en: /learning-paths/
+  ar: /ar/learning-paths/
+- id: beginner-path-hub
+  en: /learning-paths/beginner/
+  ar: /ar/learning-paths/beginner/
+- id: intermediate-path-hub
+  en: /learning-paths/intermediate/
+  ar: /ar/learning-paths/intermediate/
+- id: advanced-path-hub
+  en: /learning-paths/advanced/
+  ar: /ar/learning-paths/advanced/

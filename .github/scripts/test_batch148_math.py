@@ -113,7 +113,7 @@ class SelfChecks(unittest.TestCase):
 class MathJax(unittest.TestCase):
     V=ROOT/"js/vendor/mathjax-3.2.2"
     def test_copy_is_unchanged(self):
-        """Combined checksum of the 94 files, computed from the npm package whose sha512 the workflow verifies."""
+        """Combined checksum of the 94 files, computed from the npm package mathjax-3.2.2.tgz (sha512 06df9249553c78…e5b43a11b, checked by the workflow until batch 149)."""
         files=sorted(p.relative_to(self.V).as_posix() for p in self.V.rglob("*") if p.is_file());h=hashlib.sha256()
         for f in files:h.update(f.encode()+b"\0"+hashlib.sha256((self.V/f).read_bytes()).hexdigest().encode()+b"\n")
         self.assertEqual((len(files),h.hexdigest()),(94,"38fd53dd4a996efac9105f186a13c217d14b191aedbb5b29bfb77062b903a63c"));self.assertIn("Apache License",(self.V/"LICENSE").read_text(encoding="utf-8"))

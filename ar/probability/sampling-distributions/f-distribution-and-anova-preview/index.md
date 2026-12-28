@@ -38,8 +38,8 @@ translation_pair: sd-f-distribution
       </a>
 
       <a class="btn btn-outline"
-         href="/learning-paths/" hreflang="en">
-         إنهاء مسار الاحتمالات (بالإنجليزية) ←
+         href="/ar/learning-paths/">
+         إنهاء مسار الاحتمالات ←
       </a>
 
     </div>
@@ -523,8 +523,8 @@ translation_pair: sd-f-distribution
       </a>
 
       <a class="btn"
-         href="/learning-paths/" hreflang="en">
-         العودة إلى مسارات التعلم (بالإنجليزية) ←
+         href="/ar/learning-paths/">
+         العودة إلى مسارات التعلم ←
       </a>
 
     </div>

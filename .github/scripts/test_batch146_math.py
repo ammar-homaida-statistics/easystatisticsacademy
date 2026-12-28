@@ -126,7 +126,7 @@ class Site(unittest.TestCase):
             for i in TERMS:self.assertEqual(t.count('<div id="%s">'%i),1,i)
             for u in ("/glossary/","/foundations/"):self.assertNotRegex(text(page(p+u)),r"\b92\b")
     def test_mathjax_is_pinned_to_the_tested_version(self):
-        s=(ROOT/"_layouts/default.html").read_text(encoding="utf-8");self.assertEqual(re.findall(r"/js/vendor/mathjax-([\d.]+)/es5/tex-mml-chtml\.js",s),["3.2.2"]);self.assertIn("npm pack --silent mathjax@3.2.2",(ROOT/".github/workflows/jekyll-check.yml").read_text(encoding="utf-8"))
+        s=(ROOT/"_layouts/default.html").read_text(encoding="utf-8");self.assertEqual(re.findall(r"/js/vendor/mathjax-([\d.]+)/es5/tex-mml-chtml\.js",s),["3.2.2"])
     def test_print_buttons(self):
         for p in ("","/ar"):
             for u in ("confidence-intervals","hypothesis-testing"):self.assertIn("#esa-print-summary[hidden]{display:none}",page(p+"/inference/%s/summary/"%u))

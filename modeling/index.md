@@ -384,6 +384,25 @@ translation_pair: modeling-section
 
 </section>
 
+<!-- CASE STUDY -->
+<section class="section section-slim">
+
+  <div class="callout">
+
+    <div class="callout-copy">
+
+      <h2>Case study with real data</h2>
+
+      <p>Follow one analysis from the question to the report: predicting the sex of penguins with logistic regression, tested on nests the model has not seen, in R and Python.</p>
+
+      <a class="btn" href="/modeling/case-study/">Open the case study</a>
+
+    </div>
+
+  </div>
+
+</section>
+
 <!-- GOALS -->
 <section class="section section-slim">
 

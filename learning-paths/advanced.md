@@ -3,12 +3,15 @@ layout: default
 title: Advanced Learning Path
 description: Explore advanced statistical theory, machine learning, and high-level modeling techniques.
 permalink: /learning-paths/advanced/
+learning_resource: true
+translation_pair: advanced-path-hub
 ---
 
 <section class="hero hero-section">
   <div class="content-narrow">
 
     <h1>Advanced Learning Path</h1>
+    <p><a href="/ar/learning-paths/advanced/" lang="ar" dir="rtl">اقرأ بالعربية: المسار المتقدم</a></p>
 
     <p class="lead">
       This path focuses on deep theory, advanced modeling, and machine learning.
@@ -68,7 +71,7 @@ permalink: /learning-paths/advanced/
         <li>Complex regression</li>
       </ul>
 
-      <p class="esa-advanced-study"><strong>Study:</strong> <a href="/modeling/extensions/logistic-regression/">logistic regression</a>, <a href="/modeling/extensions/interpreting-logistic-coefficients/">odds-ratio interpretation</a>, and <a href="/modeling/extensions/glm/">generalized linear models</a>.</p>
+      <p class="esa-advanced-study"><strong>Study:</strong> <a href="/modeling/extensions/logistic-regression/">logistic regression</a>, <a href="/modeling/extensions/interpreting-logistic-coefficients/">odds-ratio interpretation</a>, and <a href="/modeling/extensions/glm/">generalized linear models</a>. Then follow the <a href="/modeling/case-study/">case study with penguin data</a>.</p>
       <p><strong>Checkpoint:</strong> Explain why logistic coefficients are log-odds effects rather than changes in probability.</p>
 
       <a class="card-foot" href="/modeling/extensions/">Explore modeling extensions →</a>
@@ -78,7 +81,7 @@ permalink: /learning-paths/advanced/
     <div class="card">
       <div class="pill">Step 3</div>
       <h3>Machine Learning</h3>
-      <p class="muted-mini">Curriculum overview: 3 lessons are published; more are planned.</p>
+      <p class="muted-mini">Curriculum overview: three blocks with 3 lessons each are published; more are planned.</p>
       <p>Learn statistical foundations of ML methods.</p>
 
       <ul class="bullets">
@@ -87,7 +90,7 @@ permalink: /learning-paths/advanced/
         <li>Model evaluation</li>
       </ul>
 
-      <p class="esa-advanced-study"><strong>Study now:</strong> <a href="/modeling/model-fit-comparison/train-vs-test/">training versus test evaluation</a> and <a href="/modeling/model-fit-comparison/overfitting/">overfitting</a> (published). Then study <a href="/machine-learning/split-and-leakage/">data splitting and leakage</a> (3 lessons) and <a href="/machine-learning/evaluation-metrics/">evaluation metrics</a> (3 lessons). Lessons on supervised and unsupervised methods remain planned.</p>
+      <p class="esa-advanced-study"><strong>Study now:</strong> <a href="/modeling/model-fit-comparison/train-vs-test/">training versus test evaluation</a> and <a href="/modeling/model-fit-comparison/overfitting/">overfitting</a> (published). Then study <a href="/machine-learning/split-and-leakage/">data splitting and leakage</a> (3 lessons), <a href="/machine-learning/evaluation-metrics/">evaluation metrics</a> (3 lessons) and <a href="/machine-learning/cross-validation/">cross-validation</a> (3 lessons). Lessons on supervised and unsupervised methods remain planned.</p>
       <p><strong>Checkpoint:</strong> Identify why tuning and evaluating on the same test data can lead to optimistic performance estimates.</p>
 
       <a class="card-foot" href="/machine-learning/">View curriculum overview →</a>
