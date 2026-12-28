@@ -2,7 +2,7 @@
 layout: default
 title: مختبر البرمجة
 seo_title: "مختبر البرمجة: تمارين الإحصاء في R وPython"
-description: "تمارين عملية في R وPython للإحصاء: توقّع المخرجات، واكتب الشيفرة، واستعن بالتلميحات، ثم تحقق من إجابتك. ثلاثة تمارين متاحة بالعربية."
+description: "تمارين عملية في R وPython للإحصاء: توقّع المخرجات، واكتب الشيفرة، واستعن بالتلميحات، ثم تحقق من إجابتك. تسعة تمارين متاحة بالعربية."
 permalink: /ar/code-lab/
 lang: ar
 sidebar: false
@@ -34,7 +34,7 @@ translation_pair: code-lab-section
 <section class="section" id="exercises">
   <div class="section-head">
     <h2>التمارين المتاحة بالعربية</h2>
-    <p>المجموعة 1 من المستوى المبتدئ: المتجهات والمصفوفات. وبقية التمارين متاحة بالإنجليزية، وتُترجم تدريجيًا.</p>
+    <p>المجموعات 1 و2 و3 من المستوى المبتدئ: المتجهات والمصفوفات، وأنواع البيانات، وإطارات البيانات. وبقية التمارين متاحة بالإنجليزية، وتُترجم تدريجيًا.</p>
   </div>
 
   <div class="grid grid-3">
@@ -53,6 +53,36 @@ translation_pair: code-lab-section
       <p>لماذا تفشل المقارنة التامة، وكيف تستعمل هامش سماح.</p>
       <a class="card-foot" href="/ar/code-lab/beginner/vectors-and-arrays/comparing-decimals/">افتح التمرين 1.3 ←</a>
     </div>
+    <div class="card">
+      <h3>2.1 العوامل والفئات</h3>
+      <p>لماذا يعيد تحويل العامل إلى أعداد رموزًا لا قيمًا، وكيف تستعيد القيم الأصلية.</p>
+      <a class="card-foot" href="/ar/code-lab/beginner/data-types/factors-and-categories/">افتح التمرين 2.1 ←</a>
+    </div>
+    <div class="card">
+      <h3>2.2 نص كان ينبغي أن يكون أعدادًا</h3>
+      <p>كيف تحوّل قيمة نصية واحدة عمودًا كاملًا إلى نص، وكيف تعدّ ما ضاع عند إعادته.</p>
+      <a class="card-foot" href="/ar/code-lab/beginner/data-types/text-to-numbers/">افتح التمرين 2.2 ←</a>
+    </div>
+    <div class="card">
+      <h3>2.3 القيم المنطقية</h3>
+      <p>العدّ والنسب بقيم TRUE وFALSE، والجمع بين شرطين من دون أخطاء.</p>
+      <a class="card-foot" href="/ar/code-lab/beginner/data-types/logical-values/">افتح التمرين 2.3 ←</a>
+    </div>
+    <div class="card">
+      <h3>3.1 ترشيح الصفوف مع قيم مفقودة</h3>
+      <p>ما يفعله الترشيح بالقيم المفقودة في R وpandas، وكيف تذكر من استُبعد.</p>
+      <a class="card-foot" href="/ar/code-lab/beginner/data-frames/filtering-rows-with-missing-values/">افتح التمرين 3.1 ←</a>
+    </div>
+    <div class="card">
+      <h3>3.2 الملخصات حسب المجموعات</h3>
+      <p>المجموعة المفقودة التي تختفي من الجدول، وكيف تُظهرها.</p>
+      <a class="card-foot" href="/ar/code-lab/beginner/data-frames/grouped-summaries/">افتح التمرين 3.2 ←</a>
+    </div>
+    <div class="card">
+      <h3>3.3 دمج الجداول</h3>
+      <p>صفوف تختفي وصفوف تتكرر عند الدمج، وفحصان يكشفان ذلك.</p>
+      <a class="card-foot" href="/ar/code-lab/beginner/data-frames/joining-tables/">افتح التمرين 3.3 ←</a>
+    </div>
   </div>
 </section>
 
@@ -69,7 +99,7 @@ translation_pair: code-lab-section
       <span class="clab-level-badge">المستوى 1</span>
       <h3>المبتدئ</h3>
       <p>المتجهات والمصفوفات، وأنواع البيانات، وإطارات البيانات، والملخصات والرسوم. أكثر سلوكيات R وPython مفاجأةً للمستخدمين الجدد.</p>
-      <p class="muted-mini">الحالة: متاح · 18 تمرينًا (3 منها بالعربية)</p>
+      <p class="muted-mini">الحالة: متاح · 18 تمرينًا (9 منها بالعربية)</p>
       <a class="card-foot" href="/code-lab/beginner/" hreflang="en" lang="en" dir="ltr">Open Beginner (English) →</a>
     </div>
 
@@ -77,7 +107,7 @@ translation_pair: code-lab-section
       <span class="clab-level-badge">المستوى 2</span>
       <h3>المتوسط</h3>
       <p>كتابة الدوال واختبارها، والمحاكاة ومونت كارلو، والجبر الخطي العددي للانحدار، وتصحيح شيفرة لم تكتبها أنت.</p>
-      <p class="muted-mini">الحالة: متاح · 6 تمارين</p>
+      <p class="muted-mini">الحالة: متاح · 9 تمارين</p>
       <a class="card-foot" href="/code-lab/intermediate/" hreflang="en" lang="en" dir="ltr">Open Intermediate (English) →</a>
     </div>
 

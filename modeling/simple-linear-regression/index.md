@@ -558,6 +558,59 @@ translation_pair: simple-linear-regression-hub
 
 </section>
 
+<section class="section" id="self-check" aria-labelledby="esa-slr-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-slr-check" data-self-check>
+    <h2 id="esa-slr-check-heading">Check Your Understanding: Simple Linear Regression</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="c" data-lesson="/modeling/simple-linear-regression/slope/" data-title="The Slope">
+      <legend>1. The least-squares line has slope 0. What can you conclude?</legend>
+      <label><input type="radio" name="esa-slr-check-1" value="a" data-why="For y = x² with x spread evenly from −1 to 1 the slope is 0, although x determines y."> <span>The outcome does not depend on the predictor in any way.</span></label>
+      <label><input type="radio" name="esa-slr-check-1" value="b" data-why="If both variables vary, the correlation is defined, and it is 0 as well."> <span>The correlation is not defined.</span></label>
+      <label><input type="radio" name="esa-slr-check-1" value="c" data-why="The slope describes only the straight-line part of a relationship. Look at the plot."> <span>There is no linear trend in these data, but a curved one is possible.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/modeling/simple-linear-regression/intercept/" data-title="The Intercept">
+      <legend>2. House sizes in the data run from 80 to 400 m². The intercept of the price model is −20,000. What does it mean?</legend>
+      <label><input type="radio" name="esa-slr-check-2" value="a" data-why="No house has size 0, and 0 lies far outside the data."> <span>It positions the line, but it is not the price of a real house.</span></label>
+      <label><input type="radio" name="esa-slr-check-2" value="b" data-why="An intercept without a real meaning does not make the model wrong inside the range of the data."> <span>The model is wrong, because prices cannot be negative.</span></label>
+      <label><input type="radio" name="esa-slr-check-2" value="c" data-why="The smallest house has 80 m², not 0. Its predicted price also includes 80 times the slope."> <span>The smallest house costs −20,000.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/modeling/simple-linear-regression/residuals/" data-title="Residuals">
+      <legend>3. The residuals show no pattern at all. What does this tell you?</legend>
+      <label><input type="radio" name="esa-slr-check-3" value="a" data-why="An important predictor may be missing. If it is unrelated to the predictors in the model, the residuals still look random."> <span>The model explains most of the variation.</span></label>
+      <label><input type="radio" name="esa-slr-check-3" value="b" data-why="A plot without a pattern concerns the form of the model, not the amount of variation explained."> <span>There is no sign of a wrong form for the predictors in the model.</span></label>
+      <label><input type="radio" name="esa-slr-check-3" value="c" data-why="The errors can be large and still have no pattern."> <span>The model will predict new cases accurately.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/modeling/simple-linear-regression/r-squared/" data-title="R-Squared">
+      <legend>4. You fit a line to two points with different x and y values. What is R²?</legend>
+      <label><input type="radio" name="esa-slr-check-4" value="a" data-why="A line passes through any two such points. This says nothing about a third case."> <span>Always 1</span></label>
+      <label><input type="radio" name="esa-slr-check-4" value="b" data-why="With two points R² is 1, whatever the population looks like."> <span>The squared correlation in the population</span></label>
+      <label><input type="radio" name="esa-slr-check-4" value="c" data-why="With only two points the strength of the relationship cannot show."> <span>It depends on how strong the relationship is</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/modeling/simple-linear-regression/correlation-vs-regression/" data-title="Correlation vs Regression">
+      <legend>5. The slope of y on x is 0.6 and the correlation is 0.775. What is the slope of x on y?</legend>
+      <label><input type="radio" name="esa-slr-check-5" value="a" data-why="The second regression line is not the first one turned around, unless the correlation is 1 or −1."> <span>1 / 0.6 = 1.667</span></label>
+      <label><input type="radio" name="esa-slr-check-5" value="b" data-why="The two slopes are equal only if both variables have the same standard deviation."> <span>0.6</span></label>
+      <label><input type="radio" name="esa-slr-check-5" value="c" data-why="The product of the two slopes is r² = 0.6, so the other slope is 0.6 / 0.6 = 1.0."> <span>About 1.0</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/modeling/simple-linear-regression/prediction/" data-title="Prediction">
+      <legend>6. The sample grows from 50 to 5,000 students. What happens to the 95% prediction interval for one new student?</legend>
+      <label><input type="radio" name="esa-slr-check-6" value="a" data-why="That is true of the confidence interval for the mean, not of the interval for one new case."> <span>Its width shrinks toward 0.</span></label>
+      <label><input type="radio" name="esa-slr-check-6" value="b" data-why="The variance of the new student’s own error does not depend on the sample size."> <span>It becomes only slightly narrower.</span></label>
+      <label><input type="radio" name="esa-slr-check-6" value="c" data-why="The factor √100 = 10 applies to the interval for the mean."> <span>It becomes ten times narrower.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: third option; 2: first option; 3: second option; 4: first option; 5: third option; 6: second option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- NAVIGATION -->
 
 <section class="section section-slim">

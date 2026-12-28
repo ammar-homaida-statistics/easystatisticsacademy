@@ -108,6 +108,59 @@ translation_pair: assumptions-hub
 </div>
 </div></section>
 
+<section class="section" id="self-check" aria-labelledby="esa-assump-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-assump-check" data-self-check>
+    <h2 id="esa-assump-check-heading">اختبر فهمك: افتراضات النموذج</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح، وعلى رابط الدرس لمراجعته. لا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="b" data-lesson="/ar/modeling/assumptions/independence/" data-title="الاستقلال">
+      <legend>1. ترتفع المبيعات بانتظام خلال 50 شهرًا، فتتقارب قيم الأشهر المتجاورة. والنموذج يحتوي على الاتجاه الزمني. هل خولف افتراض الاستقلال؟</legend>
+      <label><input type="radio" name="esa-assump-check-1" value="a" data-why="يتعلق الافتراض بالأخطاء لا بالنتيجة. والاتجاه موجود في النموذج أصلًا."> <span>نعم، لأن المبيعات ذات ارتباط ذاتي.</span></label>
+      <label><input type="radio" name="esa-assump-check-1" value="b" data-why="افحص البواقي بالترتيب الزمني، مثلًا بإحصاءة دوربن–واتسون."> <span>ليس بالضرورة: المهم هو هل ترتبط الأخطاء حول الاتجاه بعضها ببعض.</span></label>
+      <label><input type="radio" name="esa-assump-check-1" value="c" data-why="قد تبقى الأخطاء حول الاتجاه ذات ارتباط ذاتي."> <span>لا، لأن السلاسل الزمنية تصبح مستقلة دائمًا حين يدخل الاتجاه النموذج.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/modeling/assumptions/linearity/" data-title="الخطية">
+      <legend>2. أي نموذج يمكن ملاءمته مباشرة بالمربعات الصغرى الاعتيادية؟</legend>
+      <label><input type="radio" name="esa-assump-check-2" value="a" data-why="هو خطي في المعاملات، مع أنه منحنٍ في X."> <span>متوسط Y يساوي ⁦β₀ + β₁ ln(X)⁩</span></label>
+      <label><input type="radio" name="esa-assump-check-2" value="b" data-why="يقع β₁ داخل الدالة الأسية، فالنموذج ليس خطيًا في المعاملات."> <span>متوسط Y يساوي ⁦β₀ exp(β₁X)⁩</span></label>
+      <label><input type="radio" name="esa-assump-check-2" value="c" data-why="تشير كلمة «خطي» إلى المعاملات، لا إلى الشكل في X."> <span>لا هذا ولا ذاك، لأن كليهما منحنٍ في X</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/modeling/assumptions/homoscedasticity/" data-title="تجانس التباين">
+      <legend>3. يزداد تباين الأخطاء مع الدخل. فيمَ يؤثر ذلك أساسًا؟</legend>
+      <label><input type="radio" name="esa-assump-check-3" value="a" data-why="عدم تساوي التباينات وحده لا يجعل ميل المربعات الصغرى متحيزًا."> <span>في تقدير الميل، إذ يصبح متحيزًا</span></label>
+      <label><input type="radio" name="esa-assump-check-3" value="b" data-why="قد تبقى الأخطاء المعيارية الاعتيادية خاطئة في العيّنات الكبيرة أيضًا."> <span>لا يؤثر في شيء إذا كانت العيّنة كبيرة</span></label>
+      <label><input type="radio" name="esa-assump-check-3" value="c" data-why="الأخطاء المعيارية الحصينة علاج شائع، وهي لا تغيّر المعاملات."> <span>في الأخطاء المعيارية الاعتيادية والفترات والقيم الاحتمالية</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/modeling/assumptions/normality/" data-title="الطبيعية">
+      <legend>4. الأخطاء ملتوية بوضوح، و⁦n = 5,000⁩. أي نتيجة تحتاج إلى أكبر قدر من الحذر؟</legend>
+      <label><input type="radio" name="esa-assump-check-4" value="a" data-why="في عيّنة بهذا الحجم تحميها عادةً نظرية النهاية المركزية."> <span>فترة الثقة للميل</span></label>
+      <label><input type="radio" name="esa-assump-check-4" value="b" data-why="تعتمد على شكل الأخطاء عند كل حجم عيّنة."> <span>فترة التنبؤ لحالة جديدة واحدة</span></label>
+      <label><input type="radio" name="esa-assump-check-4" value="c" data-why="لا تحتاج المربعات الصغرى إلى أخطاء طبيعية لتقدير الميل."> <span>تقدير الميل نفسه</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/modeling/assumptions/outliers/" data-title="القيم الشاذة">
+      <legend>5. إحدى النتائج أعلى بمقدار 30 نقطة بسبب خطأ في الإدخال. أين يغيّر ذلك الميل أكثر؟</legend>
+      <label><input type="radio" name="esa-assump-check-5" value="a" data-why="للنقاط البعيدة عن متوسط x رفع عالٍ."> <span>عند طرف مدى x</span></label>
+      <label><input type="radio" name="esa-assump-check-5" value="b" data-why="هناك يرفع الخط كله ويترك الميل من دون تغير يُذكر."> <span>في وسط مدى x</span></label>
+      <label><input type="radio" name="esa-assump-check-5" value="c" data-why="الخطأ نفسه يغيّر الميل من 4 إلى 5.36 عند الطرف في مثال الدرس، ولا يغيّره إطلاقًا في الوسط."> <span>الموقع لا يهم، لأن الخطأ واحد</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/modeling/assumptions/robustness/" data-title="الحصانة">
+      <legend>6. أي مشكلة تعالجها زيادة حجم العيّنة وحدها؟</legend>
+      <label><input type="radio" name="esa-assump-check-6" value="a" data-why="يستقر التقدير على أفضل خط مستقيم، لا على المنحنى."> <span>خط مستقيم لوئم على منحنى</span></label>
+      <label><input type="radio" name="esa-assump-check-6" value="b" data-why="تضيق الفترة، لكنها تبقى أضيق مما تسمح به معلومات البيانات."> <span>الأخطاء المعيارية المعتادة مع مشاهدات مترابطة ترابطًا موجبًا</span></label>
+      <label><input type="radio" name="esa-assump-check-6" value="c" data-why="تجعل نظرية النهاية المركزية التقديرات طبيعية تقريبًا."> <span>أخطاء غير طبيعية بدرجة معتدلة، عند اختبار المعاملات</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">ابدأ من جديد</button>
+    <noscript><p class="esa-noscript" role="note">يحتاج التصحيح إلى JavaScript. الإجابات الصحيحة: 1: الخيار الثاني؛ 2: الخيار الأول؛ 3: الخيار الثالث؛ 4: الخيار الثاني؛ 5: الخيار الأول؛ 6: الخيار الثالث.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <section class="section section-slim"><div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/modeling/multiple-regression/">→ الوحدة السابقة: الانحدار المتعدد</a>
 <a class="btn" href="/ar/modeling/diagnostics/">الوحدة التالية: تشخيص نماذج الانحدار ←</a>

@@ -188,7 +188,7 @@ np.float64(0.30000000000000004)
 {% endraw %}
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/ar/code-lab/beginner/vectors-and-arrays/missing-values/">→ السابق: التمرين 1.2، القيم المفقودة</a>
-    <a class="btn" href="/code-lab/beginner/data-types/factors-and-categories/" hreflang="en" lang="en" dir="ltr">Exercise 2.1: Factors and categories (English) →</a>
+    <a class="btn" href="/ar/code-lab/beginner/data-types/factors-and-categories/">التالي: التمرين 2.1، العوامل والفئات ←</a>
   </div>
 </div>
 </section>

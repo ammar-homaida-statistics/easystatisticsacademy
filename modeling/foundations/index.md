@@ -482,6 +482,59 @@ translation_pair: modeling-foundations-hub
 
 </section>
 
+<section class="section" id="self-check" aria-labelledby="esa-mfound-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-mfound-check" data-self-check>
+    <h2 id="esa-mfound-check-heading">Check Your Understanding: Modeling Foundations</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="b" data-lesson="/modeling/foundations/what-is-a-model/" data-title="What Is a Model?">
+      <legend>1. A model of house prices uses only the size of the house. It ignores the neighborhood. What follows?</legend>
+      <label><input type="radio" name="esa-mfound-check-1" value="a" data-why="No model includes everything. A model is judged by whether it answers its question well enough."> <span>The model is useless until every influence is included.</span></label>
+      <label><input type="radio" name="esa-mfound-check-1" value="b" data-why="The error term ε collects everything that house size does not explain."> <span>It can still be useful, and the effect of the neighborhood is part of the error term.</span></label>
+      <label><input type="radio" name="esa-mfound-check-1" value="c" data-why="Leaving a variable out says nothing about its effect."> <span>The neighborhood has no effect on prices.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/modeling/foundations/variables/" data-title="Variables">
+      <legend>2. Postal codes are stored as numbers such as 6010 and 34000. What kind of variable is this?</legend>
+      <label><input type="radio" name="esa-mfound-check-2" value="a" data-why="Digits alone do not make a variable quantitative. The average of two postal codes means nothing."> <span>Quantitative and continuous</span></label>
+      <label><input type="radio" name="esa-mfound-check-2" value="b" data-why="A larger code does not mean more of anything, so there is no natural order."> <span>Categorical and ordinal</span></label>
+      <label><input type="radio" name="esa-mfound-check-2" value="c" data-why="The digits are labels of places, without a natural order."> <span>Categorical and nominal</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/modeling/foundations/signal-noise/" data-title="Signal and Noise">
+      <legend>3. Exam scores have standard deviation 10. You predict a new student’s score with the mean of 400 students. How large is the typical error of this prediction?</legend>
+      <label><input type="radio" name="esa-mfound-check-3" value="a" data-why="It is 10 √(1 + 1/400) = 10.01. More data makes the mean precise, but one score still varies by 10 points."> <span>About 10 points</span></label>
+      <label><input type="radio" name="esa-mfound-check-3" value="b" data-why="10 / √400 = 0.5 is the error of the mean, not of one new score."> <span>About 0.5 points</span></label>
+      <label><input type="radio" name="esa-mfound-check-3" value="c" data-why="A larger sample does not make individual scores less noisy."> <span>Almost 0, because 400 is a large sample</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/modeling/foundations/parameters/" data-title="Parameters">
+      <legend>4. In one study a slope is 6 points per hour. The same line is then written per minute, with slope 0.1. What has changed?</legend>
+      <label><input type="radio" name="esa-mfound-check-4" value="a" data-why="Strength is about how closely the points follow the line, and the line is the same."> <span>The relationship has become weaker.</span></label>
+      <label><input type="radio" name="esa-mfound-check-4" value="b" data-why="60 minutes × 0.1 gives the same 6 points as 1 hour × 6."> <span>The predictions have changed.</span></label>
+      <label><input type="radio" name="esa-mfound-check-4" value="c" data-why="The size of a slope depends on the units, so it does not measure strength."> <span>Only the unit of the predictor.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/modeling/foundations/parameters/" data-title="Parameters">
+      <legend>5. Which of these is a parameter?</legend>
+      <label><input type="radio" name="esa-mfound-check-5" value="a" data-why="This is a statistic: it is known once the sample is measured."> <span>The mean height of 200 adults who were measured</span></label>
+      <label><input type="radio" name="esa-mfound-check-5" value="b" data-why="It describes the population. It is fixed, and usually unknown."> <span>The mean height of all adults in the country</span></label>
+      <label><input type="radio" name="esa-mfound-check-5" value="c" data-why="This too is calculated from the sample."> <span>The tallest height in the sample</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/modeling/foundations/prediction-vs-explanation/" data-title="Prediction vs Explanation">
+      <legend>6. A real but weak predictor is left out of a model. The sample is small. What can happen?</legend>
+      <label><input type="radio" name="esa-mfound-check-6" value="a" data-why="Estimating one more coefficient adds sampling error. The bias of the other slope remains even with more data."> <span>The smaller model predicts better, but its other slopes can be biased.</span></label>
+      <label><input type="radio" name="esa-mfound-check-6" value="b" data-why="In the lesson’s example with 20 cases the wrong model predicts slightly better."> <span>The smaller model must predict worse, because it is wrong.</span></label>
+      <label><input type="radio" name="esa-mfound-check-6" value="c" data-why="Good prediction does not guarantee correct slopes."> <span>The other slopes stay unbiased if the model predicts well.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: second option; 2: third option; 3: first option; 4: third option; 5: second option; 6: first option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- NAVIGATION -->
 
 <section class="section section-slim">

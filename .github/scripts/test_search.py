@@ -519,8 +519,8 @@ class SearchTests(unittest.TestCase):
         self.assertIsNotNone(runtime["tex"],
                              f"Missing MathJax configuration: {runtime['keys']}")
         tex = runtime["tex"]
-        self.assertEqual(tex["inlineMath"][0], ["$", "$"])
-        self.assertEqual(tex["inlineMath"][1], [r"\(", r"\)"])
+        # A single $ is a currency sign since batch #151, never a delimiter.
+        self.assertEqual(tex["inlineMath"], [[r"\(", r"\)"]])
         self.assertEqual(tex["displayMath"][0], ["$$", "$$"])
         self.assertEqual(tex["displayMath"][1], [r"\[", r"\]"])
         # These tests validate loader selection and configuration; the browser
@@ -2889,14 +2889,13 @@ class SearchTests(unittest.TestCase):
             ("The prices are $5 and $10 for two items.", False),
             ("Amounts are $5, $10, and $20.", False),
             (r"A literal escaped dollar sign \$25 is not TeX.", False),
-            (r"The formula is $x^2+y^2$.", True),
-            (r"The formula is $2+2$.", True),
-            (r"Mathematics can also contain $2$.", True),
-            (r"A spaced expression $ x $ works.", True),
+            ("Median $52,000 (IQR $27,000; quartiles $44,000 and $71,000).", False),
+            ("Payout = $0 or $100.", False),
+            (r"Two signs $x^2+y^2$ are plain text since batch #151.", False),
             (r"MathJax inline \(\alpha+\beta\) appears.", True),
             (r"MathJax display \[\alpha+\beta\] appears.", True),
             (r"An environment \begin{aligned}x&=1\end{aligned} appears.", True),
-            ("Display math $x^2+y^2$ appears.", True),
+            ("Display math $$x^2+y^2$$ appears.", True),
         )
         for content, expect_math in samples:
             with self.subTest(sample=content):

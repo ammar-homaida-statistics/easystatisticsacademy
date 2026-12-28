@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Intermediate — Code Lab"
-description: "Intermediate R and Python exercises for statistics: random seeds, coverage by simulation, Monte Carlo error, and three ways to test a function."
+description: "Intermediate R and Python exercises for statistics: random seeds, coverage by simulation, Monte Carlo error, three ways to test a function, and linear algebra for regression."
 permalink: /code-lab/intermediate/
 sidebar: false
 paths_styles: true
@@ -55,9 +55,21 @@ paths_styles: true
       <a class="card-foot" href="/code-lab/intermediate/testing/known-answers/">Start the group →</a>
     </div>
 
+    <div class="card">
+      <h3>9. Linear algebra for regression</h3>
+      <p>Why the textbook formula can lose every digit, what happens with one column too many, and how centring and scaling help.</p>
+      <ul class="bullets">
+        <li><a href="/code-lab/intermediate/linear-algebra/normal-equations-or-qr/">9.1 Normal equations or QR</a></li>
+        <li><a href="/code-lab/intermediate/linear-algebra/redundant-columns/">9.2 Redundant columns</a></li>
+        <li><a href="/code-lab/intermediate/linear-algebra/centring-and-scaling/">9.3 Centring and scaling</a></li>
+      </ul>
+      <p class="muted-mini">Status: Available · 3 exercises</p>
+      <a class="card-foot" href="/code-lab/intermediate/linear-algebra/normal-equations-or-qr/">Start the group →</a>
+    </div>
+
     <div class="card card-muted">
       <h3>Next groups</h3>
-      <p>Numerical linear algebra for regression, and debugging code you did not write.</p>
+      <p>Debugging code you did not write.</p>
       <p class="muted-mini">Status: Planned</p>
     </div>
 

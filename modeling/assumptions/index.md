@@ -542,6 +542,59 @@ translation_pair: assumptions-hub
 
 </section>
 
+<section class="section" id="self-check" aria-labelledby="esa-assump-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-assump-check" data-self-check>
+    <h2 id="esa-assump-check-heading">Check Your Understanding: Model Assumptions</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="b" data-lesson="/modeling/assumptions/independence/" data-title="Independence">
+      <legend>1. Sales rise steadily for 50 months, so neighboring months have similar values. The model contains the time trend. Is the independence assumption violated?</legend>
+      <label><input type="radio" name="esa-assump-check-1" value="a" data-why="The assumption concerns the errors, not the outcome. The trend is already in the model."> <span>Yes, because the sales are autocorrelated.</span></label>
+      <label><input type="radio" name="esa-assump-check-1" value="b" data-why="Check the residuals in time order, for example with the Durbin–Watson statistic."> <span>Not necessarily: what matters is whether the errors around the trend are related.</span></label>
+      <label><input type="radio" name="esa-assump-check-1" value="c" data-why="The errors around the trend can still be autocorrelated."> <span>No, because time series are always independent once a trend is included.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/modeling/assumptions/linearity/" data-title="Linearity">
+      <legend>2. Which model can ordinary least squares fit directly?</legend>
+      <label><input type="radio" name="esa-assump-check-2" value="a" data-why="It is linear in the coefficients, although it is a curve in X."> <span>Mean of Y = β₀ + β₁ ln(X)</span></label>
+      <label><input type="radio" name="esa-assump-check-2" value="b" data-why="β₁ stands inside the exponential, so the model is not linear in the coefficients."> <span>Mean of Y = β₀ exp(β₁X)</span></label>
+      <label><input type="radio" name="esa-assump-check-2" value="c" data-why="“Linear” refers to the coefficients, not to the shape in X."> <span>Neither, because both are curves in X</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/modeling/assumptions/homoscedasticity/" data-title="Homoscedasticity">
+      <legend>3. The error variance grows with income. What does this mainly affect?</legend>
+      <label><input type="radio" name="esa-assump-check-3" value="a" data-why="Unequal variances alone do not bias the least-squares slope."> <span>The slope estimate, which becomes biased</span></label>
+      <label><input type="radio" name="esa-assump-check-3" value="b" data-why="The ordinary standard errors can stay wrong in large samples too."> <span>Nothing, if the sample is large</span></label>
+      <label><input type="radio" name="esa-assump-check-3" value="c" data-why="Robust standard errors are a common remedy. They leave the coefficients unchanged."> <span>The ordinary standard errors, intervals and p-values</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/modeling/assumptions/normality/" data-title="Normality">
+      <legend>4. The errors are clearly skewed, and n = 5,000. Which result needs the most care?</legend>
+      <label><input type="radio" name="esa-assump-check-4" value="a" data-why="In a sample this large the Central Limit Theorem usually protects it."> <span>The confidence interval for the slope</span></label>
+      <label><input type="radio" name="esa-assump-check-4" value="b" data-why="It depends on the shape of the errors at every sample size."> <span>The prediction interval for one new case</span></label>
+      <label><input type="radio" name="esa-assump-check-4" value="c" data-why="Least squares does not need normal errors to estimate the slope."> <span>The slope estimate itself</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/modeling/assumptions/outliers/" data-title="Outliers">
+      <legend>5. One outcome is 30 points too high because of a typing error. Where does it change the slope most?</legend>
+      <label><input type="radio" name="esa-assump-check-5" value="a" data-why="Points far from the mean of x have high leverage."> <span>At the edge of the x-range</span></label>
+      <label><input type="radio" name="esa-assump-check-5" value="b" data-why="There it moves the whole line up but leaves the slope almost unchanged."> <span>In the middle of the x-range</span></label>
+      <label><input type="radio" name="esa-assump-check-5" value="c" data-why="The same error changes the slope from 4 to 5.36 at the edge of the lesson’s example, and not at all in the middle."> <span>The position does not matter, because the error is the same</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/modeling/assumptions/robustness/" data-title="Robustness">
+      <legend>6. Which problem does a larger sample repair by itself?</legend>
+      <label><input type="radio" name="esa-assump-check-6" value="a" data-why="The estimate settles on the best straight line, not on the curve."> <span>A straight line fitted to a curve</span></label>
+      <label><input type="radio" name="esa-assump-check-6" value="b" data-why="The interval gets narrower but remains too narrow for the information in the data."> <span>Usual standard errors with positively dependent observations</span></label>
+      <label><input type="radio" name="esa-assump-check-6" value="c" data-why="The Central Limit Theorem makes the estimates approximately normal."> <span>Moderately non-normal errors, for tests of the coefficients</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: second option; 2: first option; 3: third option; 4: second option; 5: first option; 6: third option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- NAVIGATION -->
 
 <section class="section section-slim">

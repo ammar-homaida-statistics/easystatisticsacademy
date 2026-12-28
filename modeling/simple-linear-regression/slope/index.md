@@ -239,7 +239,7 @@ localStorage.setItem(KEY, JSON.stringify({
     </div>
 
     <p>
-      In this situation, changing the predictor does not change the expected outcome.
+      If the straight-line model is correct, the expected outcome is then the same at every value of the predictor. If the true relationship is curved, it need not be: for y = x² with x spread evenly from −1 to 1 the best line has slope 0, although x determines y completely.
     </p>
 
     <p>
@@ -492,7 +492,7 @@ localStorage.setItem(KEY, JSON.stringify({
 
         <li>Negative slopes indicate decreasing relationships</li>
 
-        <li>A zero slope indicates no linear relationship</li>
+        <li>A zero slope indicates no linear relationship, but a curved one is still possible, but a curved one is still possible</li>
 
         <li>The slope determines the steepness of the regression line</li>
 

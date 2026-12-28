@@ -1,0 +1,235 @@
+---
+layout: default
+title: "Centring and Scaling: The Same Model in Better Numbers — Code Lab, Exercise 9.3"
+description: "Intermediate R and Python exercise: measure years from 2000 in decades, watch the condition number fall from 1.28e11 to 3.3, and convert the coefficients back."
+permalink: /code-lab/intermediate/linear-algebra/centring-and-scaling/
+sidebar: false
+learning_resource: true
+---
+{% include code-lab-styles.html %}
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Code Lab</span>
+      <span class="badge">Intermediate</span>
+      <span class="badge">Group 9 · Linear algebra for regression</span>
+      <span class="badge">Exercise 9.3</span>
+    </div>
+    <h1>Exercise 9.3 — Centring and Scaling: The Same Model in Better Numbers</h1>
+    <p class="lead">Measure time in decades since 2000 instead of years since year 0. The fitted curve does not change, and the numerical problem of Exercise 9.1 disappears.</p>
+    <p class="muted-mini">Difficulty: <span class="clab-stars" aria-label="2 of 3">★★☆</span> · Time: 30 min · Prerequisites: Exercises 9.1 and 9.2</p>
+    <ul class="clab-chips" aria-label="Languages and skills">
+      <li class="clab-chip-r">R</li>
+      <li class="clab-chip-py">Python · NumPy</li>
+      <li>centring</li>
+      <li>scaling</li>
+      <li>polynomials</li>
+    </ul>
+    <noscript><p class="muted-mini">Without JavaScript the R and Python versions appear one below the other.</p></noscript>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/code-lab/intermediate/">Intermediate exercises</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol>
+  <li><a href="#goal">Goal</a></li>
+  <li><a href="#predict">Predict first</a></li>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#task">Your task</a></li>
+  <li><a href="#hints">Hints</a></li>
+  <li><a href="#solution">Solution</a></li>
+  <li><a href="#check">Check yourself</a></li>
+  <li><a href="#why">Why it matters</a></li>
+  <li><a href="#further">Going further</a></li>
+  <li><a href="#references">References</a></li>
+</ol></details></nav>
+
+<section>
+<div class="content-narrow clab">
+{% raw %}
+
+<h2 id="goal">1 Goal</h2>
+<p>By the end of this exercise you will be able to:</p>
+<ol>
+  <li>reduce the condition number of a polynomial regression by centring and scaling;</li>
+  <li>convert the coefficients back to the original units;</li>
+  <li>say what centring changes and what it does not.</li>
+</ol>
+
+<h2 id="predict">2 Predict first</h2>
+<div class="clab-box clab-box--predict">
+  <p class="clab-box-title">How strongly are the year and its square correlated, before and after subtracting 2000?</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>x &lt;- 1980:2020
+round(cor(x, x^2), 6)
+round(cor(x - 2000, (x - 2000)^2), 6)</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+x = np.arange(1980.0, 2021.0)
+print(round(np.corrcoef(x, x**2)[0, 1], 6))
+print(round(abs(np.corrcoef(x - 2000, (x - 2000)**2)[0, 1]), 6))</code></pre>
+    </div>
+  </div>
+  <details class="clab-answer">
+    <summary>Show the answer</summary>
+    <p>Before centring the correlation is almost 1. After centring it is 0:</p>
+<pre class="clab-output"><code>[1] 0.999997
+[1] 0</code></pre>
+    <p>It is exactly 0 here because the years are symmetric around 2000. Otherwise it would usually be much smaller than before, but not zero. (Python prints <code>0.999997</code> and <code>0.0</code>.)</p>
+  </details>
+</div>
+
+<h2 id="idea">3 The idea</h2>
+<p>A quadratic in the year and a quadratic in z = (year − 2000) / 10 describe the same set of curves. Only the names of the points on the axis change. So the best curve, its fitted values and its residuals are the same.</p>
+<p>The numbers behave very differently. Between 1980 and 2020, year and year² both look like straight lines, and least squares has to find the small difference between them. After <strong>centring</strong>, the square is a real curve. <strong>Scaling</strong> then brings the columns to a similar size: z runs from −2 to 2 and z² from 0 to 4.</p>
+<p>To convert back, write g₀ + g₁z + g₂z² with z = (x − m) / 10 and collect the powers of x:</p>
+<ul>
+  <li>b₂ = g₂ / 100</li>
+  <li>b₁ = g₁ / 10 − 2 m b₂</li>
+  <li>b₀ = g₀ − m g₁ / 10 + m² b₂</li>
+</ul>
+
+<h2 id="task">4 Your task</h2>
+<div class="clab-box clab-box--task">
+  <p class="clab-box-title">Rescue the normal equations</p>
+  <p>Compare three condition numbers: raw years, centred years, and decades since 2000. Then fit the model in decades with the normal equations, the method that failed in Exercise 9.1, and convert the coefficients back. They should be 1, 1 and 1.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R — starter code</p>
+<pre class="r"><code>x &lt;- 1980:2020
+y &lt;- 1 + x + x^2
+m &lt;- 2000
+z &lt;- (x - m) / 10                          # decades since 2000
+
+# Your code: three condition numbers, the fit in z, then b2, b1 and b0</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python — starter code</p>
+<pre class="python"><code>import numpy as np
+x = np.arange(1980.0, 2021.0)
+y = 1 + x + x**2
+m = 2000
+z = (x - m) / 10                           # decades since 2000
+
+# Your code: three condition numbers, the fit in z, then b2, b1 and b0</code></pre>
+    </div>
+  </div>
+</div>
+
+<h2 id="hints">5 Hints</h2>
+<details class="clab-hint">
+  <summary>Hint 1</summary>
+  <p>Build one matrix with <code>cbind(1, z, z^2)</code> in R or <code>np.column_stack()</code> in Python for each version, and use the condition number function of Exercise 9.1.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 2</summary>
+  <p>Convert b₂ first. The other two formulas need it.</p>
+</details>
+
+<h2 id="solution">6 Solution</h2>
+<details class="clab-solution">
+  <summary>Show the solution</summary>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>x &lt;- 1980:2020
+y &lt;- 1 + x + x^2
+m &lt;- 2000
+z &lt;- (x - m) / 10                          # decades since 2000
+
+Z &lt;- cbind(1, z, z^2)
+signif(kappa(cbind(1, x, x^2), exact = TRUE), 3)
+signif(kappa(cbind(1, x - m, (x - m)^2), exact = TRUE), 3)
+signif(kappa(Z, exact = TRUE), 3)
+
+g &lt;- drop(solve(t(Z) %*% Z, t(Z) %*% y))   # normal equations, now safe
+round(unname(g), 6)
+
+b2 &lt;- g[[3]] / 100                         # back to years
+b1 &lt;- g[[2]] / 10 - 2 * m * b2
+b0 &lt;- g[[1]] - m * g[[2]] / 10 + m^2 * b2
+round(c(b0, b1, b2), 3)</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[1] 1.28e+11
+[1] 282
+[1] 3.32
+[1] 4002001   40010     100
+[1] 1 1 1</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+x = np.arange(1980.0, 2021.0)
+y = 1 + x + x**2
+m = 2000
+z = (x - m) / 10                           # decades since 2000
+
+one = np.ones(41)
+Z = np.column_stack([one, z, z**2])
+for M in ([one, x, x**2], [one, x - m, (x - m)**2], [one, z, z**2]):
+    print(f"{np.linalg.cond(np.column_stack(M)):.3g}")
+
+g = np.linalg.solve(Z.T @ Z, Z.T @ y)      # normal equations, now safe
+print(g.round(6).tolist())
+
+b2 = g[2] / 100                            # back to years
+b1 = g[1] / 10 - 2 * m * b2
+b0 = g[0] - m * g[1] / 10 + m**2 * b2
+print([round(float(v), 3) for v in (b0, b1, b2)])</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>1.28e+11
+282
+3.32
+[4002001.0, 40010.0, 100.0]
+[1.0, 1.0, 1.0]</code></pre>
+    </div>
+  </div>
+  <p>The condition number falls from 1.28 × 10<sup>11</sup> to 282 by centring, and to 3.32 by scaling as well. Its square is now about 11, so the normal equations now lose about one digit.</p>
+</details>
+
+<h2 id="check">7 Check yourself</h2>
+<div class="clab-box clab-box--check">
+  <p class="clab-box-title">Your answer is correct if</p>
+<ul>
+  <li>the condition numbers are about 1.28 × 10<sup>11</sup>, 282 and 3.32;</li>
+  <li>the coefficients in decades are 4002001, 40010 and 100;</li>
+  <li>converted back to years they are 1, 1 and 1.</li>
+</ul>
+</div>
+
+<h2 id="why">8 Why it matters</h2>
+<div class="clab-box clab-box--ai">
+  <p class="clab-box-title">What centring repairs, and what it does not</p>
+  <p>Centring makes the lower coefficients easier to read. In years, the intercept is the value in year 0, two thousand years before the data. After centring it is the value in 2000, and the linear coefficient is the slope in 2000.</p>
+  <p>It adds no information. The estimate of the curvature, its standard error and its p-value are the same as before, up to the change of units, and so are the predictions. If two <em>different</em> predictors are strongly correlated, centring does not solve the problem, because it leaves their correlation unchanged.</p>
+</div>
+
+<h2 id="further">9 Going further</h2>
+<ul>
+  <li><strong>Both:</strong> centre at 1990 instead of 2000. Which coefficients change, and which one stays the same?</li>
+  <li><strong>R:</strong> compare <code>lm(y ~ poly(x, 2))</code> with your fit. The columns of <code>poly()</code> are orthogonal. What is their condition number?</li>
+  <li><strong>Both:</strong> add random errors to y and compare the standard error of the quadratic term before and after centring.</li>
+</ul>
+
+<h2 id="references">10 References</h2>
+<ul>
+  <li>Higham, N. J. (2002). <em>Accuracy and Stability of Numerical Algorithms</em> (2nd ed.), Chapter 20. SIAM.</li>
+  <li>R documentation: <code>?poly</code> and <code>?kappa</code>.</li>
+  <li>NumPy documentation. <em>numpy.linalg.cond</em>. https://numpy.org/doc/stable/reference/generated/numpy.linalg.cond.html</li>
+</ul>
+
+{% endraw %}
+  <div class="lesson-nav">
+    <a class="btn btn-outline" href="/code-lab/intermediate/linear-algebra/redundant-columns/">← Exercise 9.2: Redundant columns</a>
+    <a class="btn" href="/code-lab/intermediate/">Intermediate exercises →</a>
+  </div>
+</div>
+</section>
+
+<script src="/js/code-lab.js" defer></script>

@@ -51,7 +51,7 @@
 
         <a href="/courses/"{% if page.url == '/courses/' %} class="is-active" aria-current="page"{% endif %}{% if esa_ar %} hreflang="en">الدورات{% else %}>Courses{% endif %}</a>
 
-        <a href="/code-lab/"{% if page.url == '/code-lab/' %} class="is-active" aria-current="page"{% endif %}{% if esa_ar %} hreflang="en">مختبر البرمجة{% else %}>Code Lab{% endif %}</a>
+        <a href="{% if esa_ar %}/ar{% endif %}/code-lab/"{% if page.url == '/code-lab/' or page.url == '/ar/code-lab/' %} class="is-active" aria-current="page"{% endif %}{% if esa_ar %}>مختبر البرمجة{% else %}>Code Lab{% endif %}</a>
 
         <a href="/about/"{% if page.url == '/about/' %} class="is-active" aria-current="page"{% endif %}{% if esa_ar %} hreflang="en">عن الأكاديمية{% else %}>About{% endif %}</a>
 

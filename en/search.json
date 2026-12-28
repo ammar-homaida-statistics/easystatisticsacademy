@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /en/search.json
+---
+{% assign index_lang = "en" %}{% include search-index.json %}

@@ -88,8 +88,10 @@ class Browser138(unittest.TestCase):
                 calls=[];self.page.route("**/search.json",lambda r:calls.append(r));self.visit(route);self.page.wait_for_timeout(300);self.assertEqual(calls,[])
                 box=self.page.locator("#site-search");status=self.page.locator("#search-status");links=self.page.locator("#search-results a")
                 box.focus();self.page.wait_for_timeout(200);self.assertEqual(len(calls),1);expect(self.page.locator("#search-results")).to_be_hidden()
-                box.fill(word);expect(status).to_have_text(loading);calls[0].fulfill(status=200,content_type="application/json",body=INDEX);expect(links).to_have_count(1)
-                self.page.locator("main h1").click();box.focus();expect(links).to_have_count(1);self.assertEqual(len(calls),1);self.page.unroute("**/search.json")
+                box.fill(word);expect(status).to_have_text(loading);n=2 if route=="/ar/" else 1;self.assertEqual(len(calls),n)   # one index per language (batch #151): Latin letters on an Arabic page need both
+                for r in calls:r.fulfill(status=200,content_type="application/json",body=INDEX if r.request.url.endswith("/en/search.json") else "[]")
+                expect(links).to_have_count(1)
+                self.page.locator("main h1").click();box.focus();expect(links).to_have_count(1);self.assertEqual(len(calls),n);self.page.unroute("**/search.json")
     def test_search_can_retry_after_an_error(self):
         state={"ok":False};self.page.route("**/search.json",lambda r:r.fulfill(status=200 if state["ok"] else 503,content_type="application/json",body=INDEX));self.visit("/")
         box=self.page.locator("#site-search");box.fill("variance");expect(self.page.locator("#search-status")).to_contain_text("temporarily unavailable")
