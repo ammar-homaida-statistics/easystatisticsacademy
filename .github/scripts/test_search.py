@@ -505,7 +505,7 @@ class SearchTests(unittest.TestCase):
         scripts = self.page.locator('script[src*="tex-mml-chtml.js"]')
         expect(scripts).to_have_count(1)
         expect(scripts).to_have_attribute(
-            "src", "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"
+            "src", "/js/vendor/mathjax-3.2.2/es5/tex-mml-chtml.js"
         )
         self.assertTrue(scripts.evaluate("(node) => node.async"),
                         "Dynamically loaded MathJax script should be async")
@@ -523,8 +523,8 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(tex["inlineMath"][1], [r"\(", r"\)"])
         self.assertEqual(tex["displayMath"][0], ["$$", "$$"])
         self.assertEqual(tex["displayMath"][1], [r"\[", r"\]"])
-        # The CDN is stubbed by this test suite, so these tests validate
-        # loader selection and configuration, not live MathJax typesetting.
+        # These tests validate loader selection and configuration; the browser
+        # checks of batch 148 cover the typesetting.
 
     def test_search_arrow_navigation_between_results(self):
         """Arrow keys traverse every result, including keyboard focus recovery."""

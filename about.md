@@ -57,7 +57,7 @@ editorial_styles: true
     <div class="esa-about-grid esa-about-grid--three">
       <div class="esa-about-card"><h3>Structured learning</h3><p>Learning paths connect topics so you always know what to study next.</p></div>
       <div class="esa-about-card"><h3>Concept-first approach</h3><p>Understanding comes before formulas, supporting deeper and lasting knowledge.</p></div>
-      <div class="esa-about-card"><h3>Theory + practice</h3><p>Concepts connect to analysis using SPSS, R, Python, and Excel.</p></div>
+      <div class="esa-about-card"><h3>Theory + practice</h3><p>Concepts connect to analysis in R and Python.</p></div>
     </div>
   </section>
 

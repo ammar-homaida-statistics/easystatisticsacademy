@@ -102,10 +102,9 @@ class Browser140(unittest.TestCase):
         self.visit("/ar"+UNIT[4]);s=self.page.locator("#esa-shrink-status");expect(s).to_contain_text("التقليص أفضل هنا");expect(s).to_contain_text("0.296");expect(self.page.locator("#esa-shrink-weight")).to_have_text("0.80")
         self.change("#esa-shrink-theta","3");expect(s).to_contain_text("التقليص أسوأ هنا");expect(s).to_contain_text("0.616");self.change("#esa-shrink-n","0");expect(s).to_contain_text("أدخل متوسطًا وهدفًا");self.page.locator("#esa-shrink-reset").click();expect(s).to_contain_text("0.296")
     def test_formulas_come_from_the_pinned_copy(self):
-        if not os.environ.get("ESA_MATHJAX_DIR"):self.skipTest("only where the workflow provides the pinned copy")
-        seen=[];self.page.on("response",lambda r:seen.append((r.url,r.headers.get("x-esa-pinned"),r.status)));self.visit(UNIT[1]);self.rendered()
+        seen=[];self.page.on("response",lambda r:seen.append((r.url,r.status)));self.visit(UNIT[1]);self.rendered()
         self.assertEqual(self.page.evaluate("()=>window.MathJax.version"),"3.2.2");self.assertGreater(self.page.locator("main mjx-container").count(),3)
-        far=[x for x in seen if not x[0].startswith(self.origin) and not x[0].startswith("data:")];self.assertTrue(any("mathjax@3" in x[0] for x in far));self.assertEqual([x for x in far if "mathjax" in x[0] and x[1:]!=("1",200)],[])
+        got=[x for x in seen if "mathjax" in x[0]];self.assertTrue(got);self.assertEqual([x for x in got if not x[0].startswith(self.origin+"/js/vendor/mathjax-3.2.2/") or x[1]!=200],[])  # served from the site since batch 148
 
 if __name__=="__main__":
     import sys

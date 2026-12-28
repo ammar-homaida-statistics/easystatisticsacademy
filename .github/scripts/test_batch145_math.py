@@ -111,7 +111,7 @@ class EvaluationMetrics(unittest.TestCase):
             for bad in ("localStorage","[[","{{","عبارة عن"):self.assertNotIn(bad,raw,u)
             self.assertFalse(re.findall(r'aria-label="[^"\u0600-\u06ff]*"',raw),u);ids=lambda t:re.findall(r'\bid="([^"]+)"',t);self.assertEqual(ids(en),ids(ar),u);self.assertEqual(len(ids(en)),len(set(ids(en))))
     def test_overview_links_the_block(self):
-        self.assertEqual(page("/machine-learning/").count('href="%s"'%ML),1)
+        self.assertEqual(page("/machine-learning/").count('href="%s"'%ML),2)
         for p in ("","/ar"):self.assertIn('href="%s%s"'%(p,ML),page(p+"/machine-learning/split-and-leakage/preprocessing-inside-the-split/"))
 
 class Bilingual(unittest.TestCase):

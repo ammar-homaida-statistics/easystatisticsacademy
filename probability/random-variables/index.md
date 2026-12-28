@@ -510,6 +510,59 @@ translation_pair: random-variables-hub
 
 </section>
 
+<section class="section" id="self-check" aria-labelledby="esa-rv-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-rv-check" data-self-check>
+    <h2 id="esa-rv-check-heading">Check Your Understanding: Random Variables</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="b" data-lesson="/probability/random-variables/what-is-a-random-variable/" data-title="What Is a Random Variable?">
+      <legend>1. You toss a coin three times, and X is the number of heads. What is X?</legend>
+      <label><input type="radio" name="esa-rv-check-1" value="a" data-why="HHT is an outcome. X gives it the value 2."> <span>One of the results, such as HHT.</span></label>
+      <label><input type="radio" name="esa-rv-check-1" value="b" data-why="For example, X gives HHT the number 2 and TTT the number 0."> <span>A function that gives every result a number.</span></label>
+      <label><input type="radio" name="esa-rv-check-1" value="c" data-why="A probability is a fixed number. X changes with the result of the experiment."> <span>The probability of heads.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/probability/random-variables/discrete-random-variables/" data-title="Discrete Random Variables">
+      <legend>2. X takes only the values 0, 1 and 2, with p(0) = 0.2 and p(1) = 0.5. What is p(2)?</legend>
+      <label><input type="radio" name="esa-rv-check-2" value="a" data-why="The probabilities of all values add up to 1, so p(2) = 1 − 0.7."> <span>0.3</span></label>
+      <label><input type="radio" name="esa-rv-check-2" value="b" data-why="This is p(0) + p(1), the probability of a value below 2."> <span>0.7</span></label>
+      <label><input type="radio" name="esa-rv-check-2" value="c" data-why="This is p(0) × p(1). The missing probability comes from a sum, not from a product."> <span>0.1</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/probability/random-variables/continuous-random-variables/" data-title="Continuous Random Variables">
+      <legend>3. X is uniform on the interval from 0 to 0.5, so its density there is 2. Which statement is correct?</legend>
+      <label><input type="radio" name="esa-rv-check-3" value="a" data-why="This limit holds for probabilities. A density can be larger than 1 on a short interval."> <span>The density is wrong, because it cannot exceed 1.</span></label>
+      <label><input type="radio" name="esa-rv-check-3" value="b" data-why="A density is not a probability. For a continuous variable, each single value has probability 0."> <span>P(X = 0.25) = 2</span></label>
+      <label><input type="radio" name="esa-rv-check-3" value="c" data-why="Probabilities are areas under the density, and the total area is 1."> <span>The area under the density is 0.5 × 2 = 1, as it must be.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/probability/random-variables/cumulative-distribution-function/" data-title="Cumulative Distribution Function (CDF)">
+      <legend>4. The CDF of X has F(2) = 0.6 and F(5) = 0.9. What is P(2 &lt; X ≤ 5)?</legend>
+      <label><input type="radio" name="esa-rv-check-4" value="a" data-why="This is P(X ≤ 5) and includes the values up to 2."> <span>0.9</span></label>
+      <label><input type="radio" name="esa-rv-check-4" value="b" data-why="P(X ≤ 5) − P(X ≤ 2) = 0.9 − 0.6 = 0.3."> <span>0.3</span></label>
+      <label><input type="radio" name="esa-rv-check-4" value="c" data-why="This is P(X &gt; 5) = 1 − 0.9."> <span>0.1</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/probability/random-variables/expectation/" data-title="Expectation">
+      <legend>5. A ticket pays 10 dollars with probability 0.1 and nothing otherwise. What is the expected payout?</legend>
+      <label><input type="radio" name="esa-rv-check-5" value="a" data-why="10 × 0.1 + 0 × 0.9 = 1. This is the average per ticket over many tickets, although no ticket pays 1 dollar."> <span>1 dollar</span></label>
+      <label><input type="radio" name="esa-rv-check-5" value="b" data-why="This is the most likely payout, not the expected one."> <span>Nothing</span></label>
+      <label><input type="radio" name="esa-rv-check-5" value="c" data-why="This would be correct if both payouts had the same probability."> <span>5 dollars</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/probability/random-variables/variance-and-standard-deviation/" data-title="Variance and Standard Deviation">
+      <legend>6. X is 0 or 10, each with probability 0.5. What is its standard deviation?</legend>
+      <label><input type="radio" name="esa-rv-check-6" value="a" data-why="This is the variance. The standard deviation is its square root."> <span>25</span></label>
+      <label><input type="radio" name="esa-rv-check-6" value="b" data-why="This is the distance between the two values, not the spread around the mean."> <span>10</span></label>
+      <label><input type="radio" name="esa-rv-check-6" value="c" data-why="The mean is 5, both values are 5 away from it, and √25 = 5."> <span>5</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: second option; 2: first option; 3: third option; 4: second option; 5: first option; 6: third option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- NAVIGATION -->
 
 <section class="section section-slim">

@@ -145,7 +145,7 @@
   <script src="/js/lesson-toc.js" defer></script>
   <script src="/js/table-scroll.js" defer></script>
 
-  <!-- Inspect lesson text, excluding code and scripts, before loading MathJax. -->
+  <!-- Inspect lesson text, excluding code and scripts, before loading MathJax (an unchanged copy of release 3.2.2, see js/vendor). -->
   <script>
     (function () {
       const main = document.getElementById("main-content");
@@ -185,7 +185,7 @@
       }
       if (needsMathJax) {
         const script = document.createElement("script");
-        script.src = "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js";
+        script.src = "/js/vendor/mathjax-3.2.2/es5/tex-mml-chtml.js";
         script.async = true;
         document.body.appendChild(script);
       }

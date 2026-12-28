@@ -4,6 +4,8 @@ title: Mathematical Statistics
 description: "The theory of estimation: statistical models, likelihood, estimator properties, Fisher information, and asymptotic results."
 permalink: /mathematical-statistics/
 sidebar: false
+learning_resource: true
+translation_pair: mathematical-statistics-section
 ---
 
 <!-- HERO -->
@@ -20,6 +22,7 @@ sidebar: false
       </div>
 
       <h1>Mathematical Statistics</h1>
+      <p><a href="/ar/mathematical-statistics/" lang="ar" dir="rtl">اقرأ هذا القسم بالعربية</a></p>
 
       <p class="lead">
         Develop the formal theory behind statistical estimation.

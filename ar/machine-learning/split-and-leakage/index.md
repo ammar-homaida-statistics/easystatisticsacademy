@@ -21,7 +21,7 @@ translation_pair: split-and-leakage-hub
       <p class="lead">لا يستحق النموذج من الثقة أكثر مما يستحقه تقييمه. وتبيّن هذه الوحدة كيف نُبقي بيانات الاختبار مستقلة عن النموذج.</p>
       <div class="hero-actions">
         <a class="btn" href="/ar/machine-learning/split-and-leakage/how-to-split-data/">ابدأ بالدرس 1</a>
-        <a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a>
+        <a class="btn btn-outline" href="/ar/machine-learning/">قسم تعلم الآلة</a>
       </div>
       <p class="muted-mini">قبل أن تبدأ: <a href="/ar/modeling/model-fit-comparison/train-vs-test/">أداء التدريب مقابل أداء الاختبار</a>.</p>
     </div>

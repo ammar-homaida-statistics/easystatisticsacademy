@@ -129,12 +129,12 @@ permalink: /learning-paths/intermediate/
       <p>Apply full workflows using real tools.</p>
 
       <ul class="bullets">
-        <li>SPSS / R / Python</li>
+        <li>R / Python</li>
         <li>Reproducibility</li>
         <li>End-to-end analysis</li>
       </ul>
 
-      <p class="muted-mini">The software guides cover <a href="/software/import-to-description/">import and description</a>, <a href="/software/compare-two-groups/">comparing two groups</a> and <a href="/software/two-categorical-variables/">two categorical variables</a> in R and Python; more tutorials are planned. Also use the <a href="/applied-statistics/practice/">Applied Statistics practice overview</a> to connect the concepts.</p>
+      <p class="muted-mini">The software guides cover <a href="/software/import-to-description/">import and description</a>, <a href="/software/compare-two-groups/">comparing two groups</a>, <a href="/software/two-categorical-variables/">two categorical variables</a> and <a href="/software/simple-linear-regression/">simple linear regression</a> in R and Python; more tutorials are planned. Also use the <a href="/applied-statistics/practice/">Applied Statistics practice overview</a> to connect the concepts.</p>
       <a class="card-foot" href="/software/">View Software Curriculum →</a>
     </div>
 

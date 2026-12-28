@@ -23,7 +23,7 @@ translation_pair: software-compare-two-groups
     <p class="muted-mini">البيانات هي الملف المنظَّف من الدليل 1، وهي مبتكرة: 20 طالبًا، مع نمط الدراسة ودرجة الامتحان.</p>
     <noscript><p class="muted-mini">من دون JavaScript تظهر نسختا R وPython إحداهما تحت الأخرى.</p></noscript>
     <div class="hero-actions">
-      <a class="btn btn-outline" href="/software/" hreflang="en" lang="en" dir="ltr">Software overview (English)</a>
+      <a class="btn btn-outline" href="/ar/software/">نظرة عامة على البرمجيات</a>
       <a class="btn btn-outline" href="/ar/software/import-to-description/">الدليل 1: الاستيراد والوصف</a>
     </div>
   </div>

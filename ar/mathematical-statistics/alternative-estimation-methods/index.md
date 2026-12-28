@@ -25,7 +25,7 @@ translation_pair: alternative-estimation-methods-hub
       </p>
 
       <div class="hero-actions">
-        <a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a>
+        <a class="btn btn-outline" href="/ar/mathematical-statistics/">قسم الإحصاء الرياضي</a>
         <a class="btn" href="/ar/inference/">التالي: الاستدلال الإحصائي ←</a>
       </div>
 

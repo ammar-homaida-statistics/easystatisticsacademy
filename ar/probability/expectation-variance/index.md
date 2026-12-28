@@ -93,4 +93,57 @@ translation_pair: expectation-variance-hub
 </div>
 </div></section>
 
+<section class="section" id="self-check" aria-labelledby="esa-ev-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-ev-check" data-self-check>
+    <h2 id="esa-ev-check-heading">اختبر فهمك: التوقع والتباين</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح، وعلى رابط الدرس لمراجعته. لا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="b" data-lesson="/ar/probability/expectation-variance/linearity-of-expectation/" data-title="خطية التوقع">
+      <legend>1. لدينا ⁦E(X) = 3⁩ و⁦E(Y) = 5⁩، والمتغيران X وY غير مستقلين. ما قيمة ⁦E(2X + Y)⁩؟</legend>
+      <label><input type="radio" name="esa-ev-check-1" value="a" data-why="لا تتطلب خطية التوقع الاستقلال."> <span>لا يمكن إيجادها من دون معرفة العلاقة بينهما.</span></label>
+      <label><input type="radio" name="esa-ev-check-1" value="b" data-why="⁦2 × 3 + 5 = 11⁩، سواء كان X وY مستقلين أم لا."> <span>11</span></label>
+      <label><input type="radio" name="esa-ev-check-1" value="c" data-why="هذا هو ⁦E(X + Y)⁩. ينقصه العامل 2."> <span>8</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/probability/expectation-variance/variance-rules-and-sums/" data-title="قواعد التباين ومجموع المتغيرات">
+      <legend>2. المتغيران X وY مستقلان وتبايناهما 4 و9. ما قيمة ⁦Var(X − Y)⁩؟</legend>
+      <label><input type="radio" name="esa-ev-check-2" value="a" data-why="لا يمكن أن يكون التباين سالبًا."> <span>⁦−5⁩</span></label>
+      <label><input type="radio" name="esa-ev-check-2" value="b" data-why="هذا هو ⁦(3 − 2)²⁩، أي النتيجة عندما يكون الارتباط 1."> <span>1</span></label>
+      <label><input type="radio" name="esa-ev-check-2" value="c" data-why="تُجمع التباينات عند الاستقلال، وفي حالة الفرق أيضًا: ⁦4 + 9 = 13⁩."> <span>13</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/probability/expectation-variance/covariance/" data-title="التغاير">
+      <legend>3. التغاير بين X وY يساوي 0. ماذا تستنتج؟</legend>
+      <label><input type="radio" name="esa-ev-check-3" value="a" data-why="فمثلًا إذا أخذ X القيم ⁦−1⁩ و0 و1 باحتمالات متساوية وكان ⁦Y = X²⁩، فالتغاير 0 مع أن X يحدد Y تمامًا."> <span>لا يوجد ارتباط خطي، لكن قد يكون X وY غير مستقلين.</span></label>
+      <label><input type="radio" name="esa-ev-check-3" value="b" data-why="العكس هو الصحيح: الاستقلال يعطي تغايرًا يساوي 0 إذا وُجد المتوسطان."> <span>المتغيران X وY مستقلان.</span></label>
+      <label><input type="radio" name="esa-ev-check-3" value="c" data-why="لا يقارن التغاير بين المتوسطين."> <span>للمتغيرين X وY المتوسط نفسه.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/probability/expectation-variance/correlation/" data-title="الارتباط بين متغيرين عشوائيين">
+      <legend>4. الارتباط بين الطول بالسنتيمتر والوزن 0.6. ثم سُجل الطول بالمتر. ما الارتباط الآن؟</legend>
+      <label><input type="radio" name="esa-ev-check-4" value="a" data-why="يُقسم التغاير على 100، ويُقسم الانحراف المعياري للطول على 100 أيضًا."> <span>0.006</span></label>
+      <label><input type="radio" name="esa-ev-check-4" value="b" data-why="يقع الارتباط دائمًا بين ⁦−1⁩ و1."> <span>60</span></label>
+      <label><input type="radio" name="esa-ev-check-4" value="c" data-why="ليس للارتباط وحدة قياس، ولذلك لا يؤثر فيه تغيير الوحدة."> <span>0.6</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/probability/expectation-variance/indicator-random-variables/" data-title="المتغيرات العشوائية المؤشرة">
+      <legend>5. يفوز كل شخص من 10 أشخاص بجائزة باحتمال 0.2، والنتائج غير مستقلة. ما العدد المتوقع للفائزين؟</legend>
+      <label><input type="radio" name="esa-ev-check-5" value="a" data-why="عدد الفائزين مجموع 10 متغيرات مؤشرة، وتوقع كل منها 0.2. وتُجمع التوقعات من دون الحاجة إلى الاستقلال."> <span>2</span></label>
+      <label><input type="radio" name="esa-ev-check-5" value="b" data-why="يغيّر عدم الاستقلال تباين العدد لا توقعه."> <span>غير معروف بسبب عدم الاستقلال.</span></label>
+      <label><input type="radio" name="esa-ev-check-5" value="c" data-why="هذا توقع المتغير المؤشر لشخص واحد."> <span>0.2</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/probability/expectation-variance/applications-mini-cases/" data-title="تطبيقات وحالات قصيرة">
+      <legend>6. لاستثمارين الانحراف المعياري نفسه 10، والارتباط بينهما 0. وضعت نصف المال في كل منهما. ما الانحراف المعياري للنتيجة؟</legend>
+      <label><input type="radio" name="esa-ev-check-6" value="a" data-why="هذه هي النتيجة عندما يكون الارتباط 1، فلا يقلل تقسيم المال المخاطرة."> <span>10</span></label>
+      <label><input type="radio" name="esa-ev-check-6" value="b" data-why="التباين ⁦0.25 × 100 + 0.25 × 100 = 50⁩، و⁦√50 ≈ 7.1⁩."> <span>نحو 7.1</span></label>
+      <label><input type="radio" name="esa-ev-check-6" value="c" data-why="هذا يخفض المخاطرة إلى النصف. ويتطلب ذلك لاستثمارين متساويي المخاطرة ارتباطًا يساوي ⁦−0.5⁩."> <span>5</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">ابدأ من جديد</button>
+    <noscript><p class="esa-noscript" role="note">يحتاج التصحيح إلى JavaScript. الإجابات الصحيحة: 1: الخيار الثاني؛ 2: الخيار الثالث؛ 3: الخيار الأول؛ 4: الخيار الثالث؛ 5: الخيار الأول؛ 6: الخيار الثاني.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <section class="section section-slim"><div class="lesson-nav"><a class="btn btn-outline" href="/ar/probability/random-variables/variance-and-standard-deviation/">→ السابق: التباين والانحراف المعياري</a><a class="btn" href="/ar/probability/expectation-variance/linearity-of-expectation/">ابدأ بالدرس الأول ←</a></div></section>

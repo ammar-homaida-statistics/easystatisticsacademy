@@ -98,7 +98,7 @@ class Browser146(unittest.TestCase):
     def test_scripts_and_figure(self):
         for f in ("courses/regression/code/lesson-4-1.py","courses/regression/code/lesson-4-1.R","images/courses/regression/lesson-4-1-fig1.png"):self.assertEqual(self.ctx.request.get(self.origin+"/"+f).status,200)
     def test_mathjax_request_is_pinned(self):
-        seen=[];self.page.on("request",lambda r:seen.append(r.url));self.visit(L41);far=[u for u in seen if "mathjax" in u];self.assertTrue(far);self.assertTrue(all("mathjax@3.2.2/" in u for u in far),far)
+        seen=[];self.page.on("request",lambda r:seen.append(r.url));self.visit(L41);far=[u for u in seen if "mathjax" in u];self.assertTrue(far);self.assertTrue(all("/js/vendor/mathjax-3.2.2/" in u for u in far),far)
     def test_print_button_needs_javascript(self):
         for p in ("","/ar"):
             self.visit(p+CI);expect(self.page.locator("#esa-print-summary")).to_be_visible()
