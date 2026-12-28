@@ -21,7 +21,7 @@ translation_pair: evaluation-metrics-hub
       <p class="lead">المقياس هو الذي يحدد أي نموذج يفوز. وتبيّن هذه الوحدة ما يقيسه كل مقياس وما يخفيه.</p>
       <div class="hero-actions">
         <a class="btn" href="/ar/machine-learning/evaluation-metrics/confusion-matrix/">ابدأ بالدرس 1</a>
-        <a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a>
+        <a class="btn btn-outline" href="/ar/machine-learning/">قسم تعلم الآلة</a>
       </div>
       <p class="muted-mini">قبل أن تبدأ: <a href="/ar/machine-learning/split-and-leakage/">تقسيم البيانات والتسرب</a>.</p>
     </div>

@@ -267,7 +267,7 @@ Fisher p = 0.02613</code></pre>
 
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/software/compare-two-groups/">← Guide 2: comparing two groups</a>
-    <a class="btn" href="/applied-statistics/effect-sizes/">Next: effect sizes and interpretation →</a>
+    <a class="btn" href="/software/simple-linear-regression/">Next: Guide 4, simple linear regression →</a>
   </div>
 </div>
 </section>

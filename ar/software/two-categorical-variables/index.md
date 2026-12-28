@@ -23,7 +23,7 @@ translation_pair: software-two-categorical-variables
     <p class="muted-mini">البيانات مبتكرة: 124 طالبًا، مع البرنامج (mentoring: مع إرشاد، أو regular: البرنامج العادي)، وهل نجح الطالب في المقرر.</p>
     <noscript><p class="muted-mini">من دون JavaScript تظهر نسختا R وPython إحداهما تحت الأخرى.</p></noscript>
     <div class="hero-actions">
-      <a class="btn btn-outline" href="/software/" hreflang="en" lang="en" dir="ltr">Software overview (English)</a>
+      <a class="btn btn-outline" href="/ar/software/">نظرة عامة على البرمجيات</a>
       <a class="btn btn-outline" href="/ar/software/compare-two-groups/">الدليل 2: مقارنة مجموعتين</a>
     </div>
   </div>
@@ -268,7 +268,7 @@ Fisher p = 0.02613</code></pre>
 
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/ar/software/compare-two-groups/">→ الدليل 2: مقارنة مجموعتين</a>
-    <a class="btn" href="/ar/applied-statistics/effect-sizes/">التالي: أحجام الأثر والتفسير ←</a>
+    <a class="btn" href="/ar/software/simple-linear-regression/">التالي: الدليل 4، الانحدار الخطي البسيط ←</a>
   </div>
 </div>
 </section>

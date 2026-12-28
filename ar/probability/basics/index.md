@@ -104,4 +104,57 @@ translation_pair: basics-hub
 </div>
 </div></section>
 
+<section class="section" id="self-check" aria-labelledby="esa-basics-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-basics-check" data-self-check>
+    <h2 id="esa-basics-check-heading">اختبر فهمك: أساسيات الاحتمالات</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح، وعلى رابط الدرس لمراجعته. لا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="c" data-lesson="/ar/probability/basics/outcomes-sample-spaces-events/" data-title="النتائج وفضاء العيّنة والأحداث">
+      <legend>1. ترمي قطعة نقد مرتين وتسجل النتيجتين بالترتيب. كم نتيجة تنتمي إلى الحدث «ظهور صورة واحدة على الأقل»؟</legend>
+      <label><input type="radio" name="esa-basics-check-1" value="a" data-why="ظهور صورتين نتيجة واحدة فقط من نتائج هذا الحدث."> <span>1</span></label>
+      <label><input type="radio" name="esa-basics-check-1" value="b" data-why="يحسب هذا النتائج التي تظهر فيها صورة واحدة بالضبط فقط."> <span>2</span></label>
+      <label><input type="radio" name="esa-basics-check-1" value="c" data-why="النتائج المرتبة أربع هي ⁦HH, HT, TH, TT⁩، حيث H تعني صورة وT تعني كتابة، ولا تخلو من الصورة إلا ⁦TT⁩."> <span>3</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/probability/basics/probability-axioms-and-basic-rules/" data-title="مسلّمات الاحتمال والقواعد الأساسية">
+      <legend>2. لدينا ⁦P(A) = 0.5⁩ و⁦P(B) = 0.4⁩ و⁦P(A ∩ B) = 0.2⁩. ما قيمة ⁦P(A ∪ B)⁩؟</legend>
+      <label><input type="radio" name="esa-basics-check-2" value="a" data-why="⁦0.5 + 0.4 − 0.2 = 0.7⁩. يُطرح التقاطع لأن المجموع يحسبه مرتين."> <span>0.7</span></label>
+      <label><input type="radio" name="esa-basics-check-2" value="b" data-why="يحسب هذا المجموع النتائج المشتركة بين الحدثين مرتين."> <span>0.9</span></label>
+      <label><input type="radio" name="esa-basics-check-2" value="c" data-why="هذا احتمال ألا يقع أي من الحدثين، ⁦1 − 0.7⁩."> <span>0.3</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/probability/basics/union-intersection-and-venn-thinking/" data-title="الاتحاد والتقاطع ومخططات فن">
+      <legend>3. ترمي حجر نرد. الحدث A هو «العدد زوجي» والحدث B هو «العدد أكبر من 3». أي مجموعة هي ⁦A ∩ B⁩؟</legend>
+      <label><input type="radio" name="esa-basics-check-3" value="a" data-why="هذه هي ⁦A ∪ B⁩: الأعداد الموجودة في إحدى المجموعتين على الأقل."> <span>⁦{2, 4, 5, 6}⁩</span></label>
+      <label><input type="radio" name="esa-basics-check-3" value="b" data-why="العددان 4 و6 هما الوحيدان الزوجيان والأكبر من 3 معًا."> <span>⁦{4, 6}⁩</span></label>
+      <label><input type="radio" name="esa-basics-check-3" value="c" data-why="العدد 5 أكبر من 3 لكنه ليس زوجيًا."> <span>⁦{5}⁩</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/probability/basics/equally-likely-and-counting-intuition/" data-title="النتائج المتساوية الاحتمال وفكرة العدّ">
+      <legend>4. ترمي حجري نرد متوازنين. ما احتمال أن يكون المجموع 7؟</legend>
+      <label><input type="radio" name="esa-basics-check-4" value="a" data-why="عدد المجاميع الممكنة 11، لكنها ليست متساوية الاحتمال."> <span>1/11</span></label>
+      <label><input type="radio" name="esa-basics-check-4" value="b" data-why="ستة من الأزواج المرتبة المتساوية الاحتمال، وعددها 36، مجموعها 7."> <span>1/6</span></label>
+      <label><input type="radio" name="esa-basics-check-4" value="c" data-why="يحسب هذا ثلاثة أزواج فقط، كأن الزوج 1 ثم 6 هو نفسه الزوج 6 ثم 1."> <span>1/12</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/probability/basics/independence-vs-disjointness/" data-title="الاستقلال والتنافي">
+      <legend>5. الحدثان A وB متنافيان، واحتمال كل منهما 0.3. هل هما مستقلان؟</legend>
+      <label><input type="radio" name="esa-basics-check-5" value="a" data-why="غياب النتائج المشتركة يعني التنافي. إذا وقع A فلا يمكن أن يقع B، أي إن A يغيّر احتمال B."> <span>نعم، لأنه لا توجد بينهما نتيجة مشتركة.</span></label>
+      <label><input type="radio" name="esa-basics-check-5" value="b" data-why="المعلومات كافية: ⁦P(A ∩ B)⁩ يساوي 0، والاستقلال يتطلب ⁦0.3 × 0.3⁩."> <span>لا يمكن تحديد ذلك من المعلومات المعطاة.</span></label>
+      <label><input type="radio" name="esa-basics-check-5" value="c" data-why="الاستقلال يعني ⁦P(A ∩ B) = P(A) × P(B)⁩، أي 0.09 هنا."> <span>لا، لأن ⁦P(A ∩ B)⁩ يساوي 0 وليس 0.09.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/probability/basics/conditional-language-traps/" data-title="فخاخ اللغة الشرطية">
+      <legend>6. «إذا هطل المطر أُلغيت المباراة». وقد أُلغيت المباراة. ماذا ينتج عن ذلك؟</legend>
+      <label><input type="radio" name="esa-basics-check-6" value="a" data-why="تقول الجملة ما يحدث عند هطول المطر، ولا تقول إن المطر هو السبب الوحيد."> <span>لا شيء مؤكد عن المطر، فقد تُلغى المباراة لأسباب أخرى.</span></label>
+      <label><input type="radio" name="esa-basics-check-6" value="b" data-why="يحتاج هذا إلى عبارة «فقط إذا هطل المطر»."> <span>هطل المطر.</span></label>
+      <label><input type="radio" name="esa-basics-check-6" value="c" data-why="يبقى المطر أحد الأسباب الممكنة للإلغاء."> <span>لم يهطل المطر.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">ابدأ من جديد</button>
+    <noscript><p class="esa-noscript" role="note">يحتاج التصحيح إلى JavaScript. الإجابات الصحيحة: 1: الخيار الثالث؛ 2: الخيار الأول؛ 3: الخيار الثاني؛ 4: الخيار الثاني؛ 5: الخيار الثالث؛ 6: الخيار الأول.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <section class="section section-slim"><div class="lesson-nav"><a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a><a class="btn" href="/ar/probability/basics/what-is-probability/">ابدأ بالدرس الأول ←</a></div></section>

@@ -4,6 +4,8 @@ title: Machine Learning
 description: Core ML ideas with correct evaluation—training, testing, bias/variance, and model validation.
 permalink: /machine-learning/
 sidebar: false
+learning_resource: true
+translation_pair: machine-learning-section
 ---
 
 <!-- HERO -->
@@ -20,6 +22,7 @@ sidebar: false
       </div>
 
       <h1>Machine Learning</h1>
+      <p><a href="/ar/machine-learning/" lang="ar" dir="rtl">اقرأ هذا القسم بالعربية</a></p>
 
       <p class="lead">
         Learn machine learning with strong statistical thinking —
@@ -27,7 +30,7 @@ sidebar: false
       </p>
 
       <p class="muted-mini">
-        6 structured blocks • Evaluation-first • Built on modeling
+        2 of 6 blocks available • Evaluation-first • Built on modeling
       </p>
 
       <div class="hero-actions">
@@ -50,7 +53,7 @@ sidebar: false
         <ol class="quickstart">
           <li>ML vs statistics</li>
           <li><a href="/machine-learning/split-and-leakage/">Train/test split</a></li>
-          <li>Evaluation metrics</li>
+          <li><a href="/machine-learning/evaluation-metrics/">Evaluation metrics</a></li>
           <li>Bias–variance</li>
           <li>Cross-validation</li>
           <li>Model comparison</li>

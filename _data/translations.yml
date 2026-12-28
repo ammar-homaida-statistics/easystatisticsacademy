@@ -1268,3 +1268,15 @@
 - id: mae-and-rmse
   en: /machine-learning/evaluation-metrics/mae-and-rmse/
   ar: /ar/machine-learning/evaluation-metrics/mae-and-rmse/
+- id: software-section
+  en: /software/
+  ar: /ar/software/
+- id: machine-learning-section
+  en: /machine-learning/
+  ar: /ar/machine-learning/
+- id: mathematical-statistics-section
+  en: /mathematical-statistics/
+  ar: /ar/mathematical-statistics/
+- id: software-simple-linear-regression
+  en: /software/simple-linear-regression/
+  ar: /ar/software/simple-linear-regression/

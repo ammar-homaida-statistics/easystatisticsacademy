@@ -25,7 +25,7 @@ translation_pair: statistical-models-hub
       </p>
 
       <div class="hero-actions">
-        <a class="btn btn-outline" href="/ar/">فهرس الدروس العربية</a>
+        <a class="btn btn-outline" href="/ar/mathematical-statistics/">قسم الإحصاء الرياضي</a>
         <a class="btn" href="/ar/mathematical-statistics/likelihood-and-log-likelihood/">الوحدة التالية: الإمكان</a>
       </div>
 

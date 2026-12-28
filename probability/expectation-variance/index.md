@@ -510,6 +510,59 @@ translation_pair: expectation-variance-hub
 
 </section>
 
+<section class="section" id="self-check" aria-labelledby="esa-ev-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-ev-check" data-self-check>
+    <h2 id="esa-ev-check-heading">Check Your Understanding: Expectation &amp; Variability</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="b" data-lesson="/probability/expectation-variance/linearity-of-expectation/" data-title="Linearity of Expectation">
+      <legend>1. E(X) = 3 and E(Y) = 5, and X and Y are dependent. What is E(2X + Y)?</legend>
+      <label><input type="radio" name="esa-ev-check-1" value="a" data-why="Linearity of expectation does not need independence."> <span>It cannot be found without knowing the dependence.</span></label>
+      <label><input type="radio" name="esa-ev-check-1" value="b" data-why="2 × 3 + 5 = 11, whether or not X and Y are independent."> <span>11</span></label>
+      <label><input type="radio" name="esa-ev-check-1" value="c" data-why="This is E(X + Y). The factor 2 is missing."> <span>8</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/probability/expectation-variance/variance-rules-and-sums/" data-title="Variance Rules and Sums">
+      <legend>2. X and Y are independent with variances 4 and 9. What is Var(X − Y)?</legend>
+      <label><input type="radio" name="esa-ev-check-2" value="a" data-why="A variance cannot be negative."> <span>−5</span></label>
+      <label><input type="radio" name="esa-ev-check-2" value="b" data-why="This is (3 − 2)², the result for a correlation of 1."> <span>1</span></label>
+      <label><input type="radio" name="esa-ev-check-2" value="c" data-why="For independent variables the variances add up, also for a difference: 4 + 9 = 13."> <span>13</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/probability/expectation-variance/covariance/" data-title="Covariance">
+      <legend>3. The covariance of X and Y is 0. What can you conclude?</legend>
+      <label><input type="radio" name="esa-ev-check-3" value="a" data-why="For example, if X is −1, 0 or 1 with equal probability and Y = X², the covariance is 0 although X determines Y."> <span>There is no linear association, but X and Y may be dependent.</span></label>
+      <label><input type="radio" name="esa-ev-check-3" value="b" data-why="The reverse is true: independence gives covariance 0 when the means exist."> <span>X and Y are independent.</span></label>
+      <label><input type="radio" name="esa-ev-check-3" value="c" data-why="The covariance does not compare the means."> <span>X and Y have the same mean.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/probability/expectation-variance/correlation/" data-title="Correlation">
+      <legend>4. The correlation of height in centimetres and weight is 0.6. Height is now recorded in metres. What is the correlation?</legend>
+      <label><input type="radio" name="esa-ev-check-4" value="a" data-why="The covariance is divided by 100, and so is the standard deviation of height."> <span>0.006</span></label>
+      <label><input type="radio" name="esa-ev-check-4" value="b" data-why="A correlation always lies between −1 and 1."> <span>60</span></label>
+      <label><input type="radio" name="esa-ev-check-4" value="c" data-why="The correlation has no unit, so a change of unit does not affect it."> <span>0.6</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/probability/expectation-variance/indicator-random-variables/" data-title="Indicator Random Variables">
+      <legend>5. Each of 10 people wins a prize with probability 0.2. The results are not independent. What is the expected number of winners?</legend>
+      <label><input type="radio" name="esa-ev-check-5" value="a" data-why="The number of winners is a sum of 10 indicators with expectation 0.2 each. Expectations add without independence."> <span>2</span></label>
+      <label><input type="radio" name="esa-ev-check-5" value="b" data-why="The dependence changes the variance of the number, not its expectation."> <span>It is unknown because of the dependence.</span></label>
+      <label><input type="radio" name="esa-ev-check-5" value="c" data-why="This is the expectation of the indicator for one person."> <span>0.2</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/probability/expectation-variance/applications-mini-cases/" data-title="Applications and Mini Cases">
+      <legend>6. Two investments each have standard deviation 10, and their correlation is 0. You put half of the money into each. What is the standard deviation of the result?</legend>
+      <label><input type="radio" name="esa-ev-check-6" value="a" data-why="This would be the result for a correlation of 1, where dividing the money does not reduce the risk."> <span>10</span></label>
+      <label><input type="radio" name="esa-ev-check-6" value="b" data-why="The variance is 0.25 × 100 + 0.25 × 100 = 50, and √50 ≈ 7.1."> <span>About 7.1</span></label>
+      <label><input type="radio" name="esa-ev-check-6" value="c" data-why="This halves the risk. For two investments of equal risk it would need a correlation of −0.5."> <span>5</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: second option; 2: third option; 3: first option; 4: third option; 5: first option; 6: second option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- NAVIGATION -->
 
 <section class="section section-slim">

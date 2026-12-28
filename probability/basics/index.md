@@ -494,6 +494,59 @@ translation_pair: basics-hub
 
 </section>
 
+<section class="section" id="self-check" aria-labelledby="esa-basics-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-basics-check" data-self-check>
+    <h2 id="esa-basics-check-heading">Check Your Understanding: Probability Basics</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="c" data-lesson="/probability/basics/outcomes-sample-spaces-events/" data-title="Outcomes, Sample Spaces, and Events">
+      <legend>1. You toss a coin twice and record both results in order. How many outcomes belong to the event “at least one head”?</legend>
+      <label><input type="radio" name="esa-basics-check-1" value="a" data-why="Two heads is only one of the outcomes in this event."> <span>1</span></label>
+      <label><input type="radio" name="esa-basics-check-1" value="b" data-why="This counts only the outcomes with exactly one head."> <span>2</span></label>
+      <label><input type="radio" name="esa-basics-check-1" value="c" data-why="Of the four ordered outcomes HH, HT, TH and TT, only TT has no head."> <span>3</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/probability/basics/probability-axioms-and-basic-rules/" data-title="Probability Axioms and Basic Rules">
+      <legend>2. P(A) = 0.5, P(B) = 0.4 and P(A and B) = 0.2. What is P(A or B)?</legend>
+      <label><input type="radio" name="esa-basics-check-2" value="a" data-why="0.5 + 0.4 − 0.2 = 0.7. The overlap is subtracted because the sum counts it twice."> <span>0.7</span></label>
+      <label><input type="radio" name="esa-basics-check-2" value="b" data-why="This sum counts the outcomes in both events twice."> <span>0.9</span></label>
+      <label><input type="radio" name="esa-basics-check-2" value="c" data-why="This is the probability that neither event occurs, 1 − 0.7."> <span>0.3</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/probability/basics/union-intersection-and-venn-thinking/" data-title="Union, Intersection, and Venn Thinking">
+      <legend>3. You roll a die. A is “the number is even” and B is “the number is greater than 3”. Which set is “A and B”?</legend>
+      <label><input type="radio" name="esa-basics-check-3" value="a" data-why="This is “A or B”: the numbers in at least one of the two sets."> <span>{2, 4, 5, 6}</span></label>
+      <label><input type="radio" name="esa-basics-check-3" value="b" data-why="4 and 6 are the only numbers that are both even and greater than 3."> <span>{4, 6}</span></label>
+      <label><input type="radio" name="esa-basics-check-3" value="c" data-why="5 is greater than 3 but not even."> <span>{5}</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/probability/basics/equally-likely-and-counting-intuition/" data-title="Equally Likely and Counting Intuition">
+      <legend>4. You roll two fair dice. What is the probability that the sum is 7?</legend>
+      <label><input type="radio" name="esa-basics-check-4" value="a" data-why="There are 11 possible sums, but they are not equally likely."> <span>1/11</span></label>
+      <label><input type="radio" name="esa-basics-check-4" value="b" data-why="Six of the 36 equally likely ordered pairs have the sum 7."> <span>1/6</span></label>
+      <label><input type="radio" name="esa-basics-check-4" value="c" data-why="This counts only three pairs, as if 1 and 6 were the same pair as 6 and 1."> <span>1/12</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/probability/basics/independence-vs-disjointness/" data-title="Independence vs Disjointness">
+      <legend>5. A and B are disjoint, and each has probability 0.3. Are they independent?</legend>
+      <label><input type="radio" name="esa-basics-check-5" value="a" data-why="No common outcome means disjoint. If A occurs, B cannot occur, so A changes the probability of B."> <span>Yes, because they have no outcome in common.</span></label>
+      <label><input type="radio" name="esa-basics-check-5" value="b" data-why="The information is enough: P(A and B) is 0, and independence would need 0.3 × 0.3."> <span>This cannot be decided from the given information.</span></label>
+      <label><input type="radio" name="esa-basics-check-5" value="c" data-why="Independence means P(A and B) = P(A) × P(B), here 0.09."> <span>No, because P(A and B) is 0 and not 0.09.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/probability/basics/conditional-language-traps/" data-title="Conditional Language Traps">
+      <legend>6. “If it rains, the match is cancelled.” The match was cancelled. What follows?</legend>
+      <label><input type="radio" name="esa-basics-check-6" value="a" data-why="The sentence says what happens when it rains. It does not say that rain is the only reason."> <span>Nothing certain about rain, because the match can be cancelled for other reasons.</span></label>
+      <label><input type="radio" name="esa-basics-check-6" value="b" data-why="This would need “only if it rains”."> <span>It rained.</span></label>
+      <label><input type="radio" name="esa-basics-check-6" value="c" data-why="Rain remains one possible reason for the cancellation."> <span>It did not rain.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: third option; 2: first option; 3: second option; 4: second option; 5: third option; 6: first option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- NAVIGATION -->
 <section class="section section-slim">
 

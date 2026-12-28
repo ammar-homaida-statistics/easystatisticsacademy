@@ -103,6 +103,59 @@ translation_pair: random-variables-hub
 <div class="mini"><div class="mini-title">الانتقال الكبير</div><div class="mini-body">هنا تصبح الاحتمالات نمذجة إحصائية.</div></div>
 </div></div></section>
 
+<section class="section" id="self-check" aria-labelledby="esa-rv-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-rv-check" data-self-check>
+    <h2 id="esa-rv-check-heading">اختبر فهمك: المتغيرات العشوائية</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح، وعلى رابط الدرس لمراجعته. لا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="b" data-lesson="/ar/probability/random-variables/what-is-a-random-variable/" data-title="ما المتغير العشوائي؟">
+      <legend>1. ترمي قطعة نقد ثلاث مرات، وX هو عدد الصور. ما X؟</legend>
+      <label><input type="radio" name="esa-rv-check-1" value="a" data-why="⁦HHT⁩ نتيجة، ويعطيها X القيمة 2."> <span>إحدى النتائج، مثل ⁦HHT⁩.</span></label>
+      <label><input type="radio" name="esa-rv-check-1" value="b" data-why="فمثلًا يعطي X النتيجةَ ⁦HHT⁩ العدد 2 والنتيجةَ ⁦TTT⁩ العدد 0."> <span>دالة تعطي كل نتيجة عددًا.</span></label>
+      <label><input type="radio" name="esa-rv-check-1" value="c" data-why="الاحتمال عدد ثابت، أما X فتتغير قيمته بتغير نتيجة التجربة."> <span>احتمال ظهور الصورة.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/probability/random-variables/discrete-random-variables/" data-title="المتغيرات العشوائية المنفصلة ودالة الكتلة الاحتمالية">
+      <legend>2. يأخذ X القيم 0 و1 و2 فقط، حيث ⁦p(0) = 0.2⁩ و⁦p(1) = 0.5⁩. ما قيمة ⁦p(2)⁩؟</legend>
+      <label><input type="radio" name="esa-rv-check-2" value="a" data-why="مجموع احتمالات القيم كلها 1، ولذلك ⁦p(2) = 1 − 0.7⁩."> <span>0.3</span></label>
+      <label><input type="radio" name="esa-rv-check-2" value="b" data-why="هذا هو ⁦p(0) + p(1)⁩، أي احتمال قيمة أصغر من 2."> <span>0.7</span></label>
+      <label><input type="radio" name="esa-rv-check-2" value="c" data-why="هذا هو ⁦p(0) × p(1)⁩. يأتي الاحتمال الناقص من مجموع لا من حاصل ضرب."> <span>0.1</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/probability/random-variables/continuous-random-variables/" data-title="المتغيرات العشوائية المتصلة ودالة الكثافة الاحتمالية">
+      <legend>3. يتبع X التوزيع المنتظم على الفترة من 0 إلى 0.5، فكثافته فيها تساوي 2. أي عبارة صحيحة؟</legend>
+      <label><input type="radio" name="esa-rv-check-3" value="a" data-why="هذا الحد يخص الاحتمالات. أما الكثافة فقد تتجاوز 1 على فترة قصيرة."> <span>الكثافة خاطئة، لأنها لا يمكن أن تتجاوز 1.</span></label>
+      <label><input type="radio" name="esa-rv-check-3" value="b" data-why="الكثافة ليست احتمالًا. واحتمال كل قيمة مفردة لمتغير متصل يساوي 0."> <span>⁦P(X = 0.25) = 2⁩</span></label>
+      <label><input type="radio" name="esa-rv-check-3" value="c" data-why="الاحتمالات مساحات تحت منحنى الكثافة، والمساحة الكلية 1."> <span>المساحة تحت منحنى الكثافة ⁦0.5 × 2 = 1⁩ كما يجب.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/probability/random-variables/cumulative-distribution-function/" data-title="دالة التوزيع التراكمي للمتغيرات العشوائية (CDF)">
+      <legend>4. دالة التوزيع التراكمي للمتغير X تحقق ⁦F(2) = 0.6⁩ و⁦F(5) = 0.9⁩. ما قيمة ⁦P(2 &lt; X ≤ 5)⁩؟</legend>
+      <label><input type="radio" name="esa-rv-check-4" value="a" data-why="هذا هو ⁦P(X ≤ 5)⁩، وهو يشمل القيم حتى 2 أيضًا."> <span>0.9</span></label>
+      <label><input type="radio" name="esa-rv-check-4" value="b" data-why="⁦P(X ≤ 5) − P(X ≤ 2) = 0.9 − 0.6 = 0.3⁩."> <span>0.3</span></label>
+      <label><input type="radio" name="esa-rv-check-4" value="c" data-why="هذا هو ⁦P(X &gt; 5) = 1 − 0.9⁩."> <span>0.1</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/probability/random-variables/expectation/" data-title="القيمة المتوقعة والمتوسط للمتغير العشوائي">
+      <legend>5. تدفع بطاقة 10 دولارات باحتمال 0.1 ولا تدفع شيئًا في غير ذلك. ما القيمة المتوقعة للمبلغ؟</legend>
+      <label><input type="radio" name="esa-rv-check-5" value="a" data-why="⁦10 × 0.1 + 0 × 0.9 = 1⁩. هذا متوسط ما تدفعه البطاقة على مدى عدد كبير من البطاقات، مع أن أي بطاقة لا تدفع دولارًا واحدًا."> <span>دولار واحد</span></label>
+      <label><input type="radio" name="esa-rv-check-5" value="b" data-why="هذا هو المبلغ الأكثر احتمالًا، لا القيمة المتوقعة."> <span>لا شيء</span></label>
+      <label><input type="radio" name="esa-rv-check-5" value="c" data-why="يصح هذا لو تساوى احتمالا المبلغين."> <span>5 دولارات</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/probability/random-variables/variance-and-standard-deviation/" data-title="التباين والانحراف المعياري للمتغير العشوائي">
+      <legend>6. يأخذ X القيمة 0 أو 10، باحتمال 0.5 لكل منهما. ما انحرافه المعياري؟</legend>
+      <label><input type="radio" name="esa-rv-check-6" value="a" data-why="هذا هو التباين. والانحراف المعياري هو جذره التربيعي."> <span>25</span></label>
+      <label><input type="radio" name="esa-rv-check-6" value="b" data-why="هذه المسافة بين القيمتين، لا التشتت حول المتوسط."> <span>10</span></label>
+      <label><input type="radio" name="esa-rv-check-6" value="c" data-why="المتوسط 5، وتبعد عنه كل من القيمتين بمقدار 5، و⁦√25 = 5⁩."> <span>5</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">ابدأ من جديد</button>
+    <noscript><p class="esa-noscript" role="note">يحتاج التصحيح إلى JavaScript. الإجابات الصحيحة: 1: الخيار الثاني؛ 2: الخيار الأول؛ 3: الخيار الثالث؛ 4: الخيار الثاني؛ 5: الخيار الأول؛ 6: الخيار الثالث.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <section class="section section-slim"><div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/probability/conditional/">→ الوحدة السابقة: الاحتمال الشرطي ونظرية بايز</a>
 <a class="btn" href="/ar/probability/expectation-variance/">الوحدة التالية: التوقع والتباين ←</a>

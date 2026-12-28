@@ -192,6 +192,8 @@ jobs:
         run: python -m unittest discover -s .github/scripts -p 'test_batch146_math.py' -v
       - name: Verify Batch 147 corrections, power summary, testing exercises, E-value and Arabic Practice unit
         run: python -m unittest discover -s .github/scripts -p 'test_batch147_math.py' -v
+      - name: Verify Batch 148 corrections, regression guide, Arabic section pages, Probability self-checks and the MathJax copy
+        run: python -m unittest discover -s .github/scripts -p 'test_batch148_math.py' -v
       - name: Verify homepage Courses and Code Lab showcase links, counts and markup
         run: python -m unittest discover -s .github/scripts -p 'test_home_showcase.py' -v
       - name: Inventory mathematical placeholders and reject new damage
@@ -454,6 +456,8 @@ jobs:
         run: python .github/scripts/test_batch146_browser.py --site _site
       - name: Check Batch 147 pages, bilingual decision lab, testing exercises, power summary and widths
         run: python .github/scripts/test_batch147_browser.py --site _site
+      - name: Check Batch 148 pages, self-checks, guide tabs, formulas without another server and widths
+        run: python .github/scripts/test_batch148_browser.py --site _site
       - name: Check homepage Courses and Code Lab tabs, keyboard, no-JS fallback and widths
         run: python .github/scripts/test_home_showcase_browser.py --site _site
 

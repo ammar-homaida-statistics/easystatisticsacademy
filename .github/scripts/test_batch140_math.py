@@ -122,7 +122,8 @@ class PinnedMathJax(unittest.TestCase):
     def test_workflow(self):
         w=(ROOT/".github/workflows/jekyll-check.yml").read_text(encoding="utf-8");self.assertEqual(w.count("ESA_MATHJAX_DIR: ${{ github.workspace }}/pinned-mathjax"),4);self.assertEqual(w.count("PYTHONPATH: ${{ github.workspace }}/.github/scripts/ci"),4)
         self.assertIn("npm pack --silent mathjax@3.2.2",w);self.assertRegex(w,r'echo "[0-9a-f]{128}  mathjax-3\.2\.2\.tgz" \| sha512sum --check --strict');self.assertIn("tar -czf site.tar.gz _site pinned-mathjax",w)
-    def test_pages_still_use_the_same_address(self):
-        s=(ROOT/".github/scripts/ci/sitecustomize.py").read_text(encoding="utf-8");src=re.search(r'script\.src = "([^"]+)"',(ROOT/"_layouts/default.html").read_text(encoding="utf-8"))[1];self.assertTrue(re.match(re.search(r'URL = re\.compile\(r"(.*?)"\)',s)[1],src))
+    def test_pages_load_the_copy_on_the_site(self):
+        """Since batch 148 the formula library is served from the site (checksum in test_batch148_math)."""
+        src=re.search(r'script\.src = "([^"]+)"',(ROOT/"_layouts/default.html").read_text(encoding="utf-8"))[1];self.assertTrue(src.startswith("/js/vendor/mathjax-3.2.2/"));self.assertTrue((ROOT/src.strip("/")).is_file())
 
 if __name__=="__main__":unittest.main()
