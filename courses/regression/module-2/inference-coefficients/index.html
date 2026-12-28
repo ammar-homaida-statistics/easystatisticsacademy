@@ -503,14 +503,14 @@ Output
 <ol type="1">
 <li><strong>“<span class="math inline">\(p = 0.60\)</span> for horsepower shows it does not affect fuel economy.”</strong> — It shows that, given weight and model year, the data cannot distinguish its slope from zero; the interval <span class="math inline">\((-2.4, 1.4)\)</span> also contains sizeable effects.</li>
 <li><strong>“If each of two values lies in its 95% interval, the pair is plausible.”</strong> — Not when the estimates are correlated: point A is ruled out jointly (Section 5.3).</li>
-<li><strong>“A 95% prediction interval contains 95% of future observations at every <span class="math inline">\(\mathbf{x}_0\)</span>.”</strong> — Only under the model, including constant variance and normal errors; for Auto MPG, Lesson 1.8 found coverage that varies with weight.</li>
+<li><strong>“A 95% prediction interval contains 95% of future observations at every <span class="math inline">\(\mathbf{x}_0\)</span>.”</strong> — The 95% is an average over repeated samples, and it needs the model, including constant variance and normal errors. One computed interval can contain more or less. With 20 cases, one predictor and <span class="math inline">\(\mathbf{x}_0\)</span> at its mean, the share of future observations inside lies between 87% and 99% in nine samples out of ten; with 392 cases, between 94% and 96%. For Auto MPG, Lesson 1.8 found coverage that varies with weight.</li>
 <li><strong>“Ten 95% intervals are jointly 95%.”</strong> — Their joint coverage can be as low as 50%; use Bonferroni or Scheffé when joint statements are made.</li>
 <li><strong>“A narrow confidence interval for the mean means accurate predictions.”</strong> — The mean can be known precisely while individual cars still vary by <span class="math inline">\(\pm2\sigma\)</span>.</li>
 </ol>
 </div>
 <h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> Key takeaways</h2>
 <ul>
-<li><span class="esa-long-math"><span class="math inline">\(\mathbf{a}^\top\hat{\boldsymbol\beta} \pm t_{m;\,1-\alpha/2}\hat\sigma\sqrt{\mathbf{a}^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{a}}\)</span></span> covers any single linear combination, including a coefficient ($ = $ unit vector) and a mean response (<span class="math inline">\(\mathbf{a} = \mathbf{x}_0\)</span>).</li>
+<li><span class="esa-long-math"><span class="math inline">\(\mathbf{a}^\top\hat{\boldsymbol\beta} \pm t_{m;\,1-\alpha/2}\hat\sigma\sqrt{\mathbf{a}^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{a}}\)</span></span> covers any single linear combination, including a coefficient (<span class="math inline">\(\mathbf{a}\)</span> a unit vector) and a mean response (<span class="math inline">\(\mathbf{a} = \mathbf{x}_0\)</span>).</li>
 <li>Prediction intervals add <span class="math inline">\(1\)</span> under the square root: <span class="math inline">\(\hat\sigma\sqrt{1 + h_{00}}\)</span>.</li>
 <li>A test of <span class="math inline">\(\beta_j = 0\)</span> asks whether <span class="math inline">\(x_j\)</span> adds to the other predictors, not whether it matters on its own.</li>
 <li>Joint statements about <span class="math inline">\(q\)</span> combinations use the <span class="math inline">\(F_{q,m}\)</span> ellipsoid; separate intervals have lower joint coverage, and their rectangle misdescribes correlated estimates.</li>

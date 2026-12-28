@@ -5,6 +5,7 @@ description: "What an analysis can and cannot establish: sampling, measurement, 
 permalink: /applied-statistics/practice/understanding-limitations/
 sidebar: false
 learning_resource: true
+translation_pair: understanding-limitations
 ---
 
 <!-- SAVE LESSON PROGRESS -->
@@ -35,6 +36,7 @@ learning_resource: true
     </div>
 
     <h1>Understanding Limitations</h1>
+    <p><a href="/ar/applied-statistics/practice/understanding-limitations/" lang="ar" dir="rtl">اقرأ بالعربية: فهم القيود</a></p>
 
     <p class="lead">Every analysis has limits. A useful limitation says what could be wrong, in which direction, and by how much.</p>
     <p class="lead">A list of standard phrases at the end of a report does not do this.</p>

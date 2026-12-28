@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Intermediate — Code Lab"
-description: "Intermediate R and Python exercises for statistics: random seeds, coverage of a confidence interval by simulation, and Monte Carlo error."
+description: "Intermediate R and Python exercises for statistics: random seeds, coverage by simulation, Monte Carlo error, and three ways to test a function."
 permalink: /code-lab/intermediate/
 sidebar: false
 paths_styles: true
@@ -43,9 +43,21 @@ paths_styles: true
       <a class="card-foot" href="/code-lab/intermediate/simulation/random-seeds/">Start the group →</a>
     </div>
 
+    <div class="card">
+      <h3>8. Testing functions</h3>
+      <p>Known answers, edge cases and comparison with a trusted function: how to find errors before your readers do.</p>
+      <ul class="bullets">
+        <li><a href="/code-lab/intermediate/testing/known-answers/">8.1 Known answers</a></li>
+        <li><a href="/code-lab/intermediate/testing/edge-cases/">8.2 Edge cases</a></li>
+        <li><a href="/code-lab/intermediate/testing/reference-check/">8.3 Check against a reference</a></li>
+      </ul>
+      <p class="muted-mini">Status: Available · 3 exercises</p>
+      <a class="card-foot" href="/code-lab/intermediate/testing/known-answers/">Start the group →</a>
+    </div>
+
     <div class="card card-muted">
       <h3>Next groups</h3>
-      <p>Testing functions, numerical linear algebra for regression, and debugging code you did not write.</p>
+      <p>Numerical linear algebra for regression, and debugging code you did not write.</p>
       <p class="muted-mini">Status: Planned</p>
     </div>
 

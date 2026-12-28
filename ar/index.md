@@ -14,7 +14,7 @@ lang: ar
 <p><a href="/ar/probability/"><strong>قسم الاحتمالات — صفحة القسم بسبع وحدات</strong></a></p>
 <p><a href="/ar/inference/"><strong>قسم الاستدلال الإحصائي — صفحة القسم بسبع وحدات</strong></a></p>
 <p><a href="/ar/modeling/"><strong>قسم النمذجة الإحصائية — صفحة القسم بسبع وحدات</strong></a></p>
-<p><a href="/ar/glossary/"><strong>مسرد المصطلحات الإحصائية — 102 مصطلح بالعربية والإنجليزية مع بحث</strong></a></p>
+<p><a href="/ar/glossary/"><strong>مسرد المصطلحات الإحصائية — 103 مصطلحات بالعربية والإنجليزية مع بحث</strong></a></p>
 <p><a href="/ar/software/import-to-description/"><strong>البرمجيات، الدليل 1 — من ملف CSV إلى الوصف في R وPython</strong></a></p>
 <p><a href="/ar/software/compare-two-groups/"><strong>البرمجيات، الدليل 2 — مقارنة مجموعتين في R وPython</strong></a></p>
 <p><a href="/ar/software/two-categorical-variables/"><strong>البرمجيات، الدليل 3 — متغيران فئويان في R وPython</strong></a></p>
@@ -67,6 +67,7 @@ lang: ar
 <p><a href="/ar/inference/power-sample-size/precision-vs-detectability/">الدقة مقابل قابلية الكشف — درس عربي</a></p>
 <p><a href="/ar/inference/power-sample-size/underpowered-studies/">الدراسات منخفضة القوة — درس عربي ومستكشف خطأَي الإشارة والمقدار</a></p>
 <p><a href="/ar/inference/power-sample-size/software-and-power-analysis/">البرمجيات وتحليل القوة — درس عربي</a></p>
+<p><a href="/ar/inference/power-sample-size/summary/">القوة وحجم العيّنة — ملخص قصير للطباعة</a></p>
 <p><a href="/ar/inference/assumptions-robustness/sensitivity-analysis-and-specification/">تحليل الحساسية والتوصيف — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/interpretation-reporting/">وحدة التفسير وإعداد التقارير — صفحة الوحدة بثمانية دروس</a></p>
 <p><a href="/ar/inference/interpretation-reporting/p-values-what-they-mean/">القيم الاحتمالية وما تعنيه — درس عربي</a></p>
@@ -326,6 +327,12 @@ lang: ar
 <p><a href="/ar/applied-statistics/reporting/presenting-results-in-figures/">عرض النتائج في الأشكال — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/">عرض أحجام الأثر وفترات الثقة — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/reporting/transparency-and-reproducibility/">الشفافية وقابلية إعادة الإنتاج — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/practice/">من التحليل إلى الممارسة — صفحة الوحدة، خمسة دروس عربية</a></p>
+<p><a href="/ar/applied-statistics/practice/from-results-to-decisions/">من النتائج إلى القرارات — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/practice/practical-vs-statistical-significance/">الأهمية العملية والدلالة الإحصائية في القرارات — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/practice/decisions-under-uncertainty/">القرارات في ظل عدم اليقين — درس عربي ومختبر تفاعلي</a></p>
+<p><a href="/ar/applied-statistics/practice/understanding-limitations/">فهم القيود — درس عربي</a></p>
+<p><a href="/ar/applied-statistics/practice/context-and-domain-knowledge/">السياق والمعرفة بالمجال — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/case-study/">دراسة حالة: من السؤال إلى التقرير — الإحصاء التطبيقي ببيانات حقيقية وبلغتي R وPython</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>

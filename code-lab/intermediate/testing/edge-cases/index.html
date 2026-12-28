@@ -1,0 +1,239 @@
+---
+layout: default
+title: "0 of 20, 25 of 20: Edge Cases — Code Lab, Exercise 8.2"
+description: "Intermediate R and Python exercise: test an interval for a proportion at x = 0, at x = n and with impossible input, and make a function refuse what it cannot answer."
+permalink: /code-lab/intermediate/testing/edge-cases/
+sidebar: false
+learning_resource: true
+---
+{% include code-lab-styles.html %}
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Code Lab</span>
+      <span class="badge">Intermediate</span>
+      <span class="badge">Group 8 · Testing functions</span>
+      <span class="badge">Exercise 8.2</span>
+    </div>
+    <h1>Exercise 8.2 — 0 of 20, 25 of 20: Edge Cases</h1>
+    <p class="lead">Most functions work for ordinary data. Errors hide at the edges: no successes, an empty group, a count that cannot be right.</p>
+    <p class="muted-mini">Difficulty: <span class="clab-stars" aria-label="2 of 3">★★☆</span> · Time: 30 min · Prerequisites: Exercises 6.1, 6.2 and 8.1</p>
+    <ul class="clab-chips" aria-label="Languages and skills">
+      <li class="clab-chip-r">R</li>
+      <li class="clab-chip-py">Python · math</li>
+      <li>testing</li>
+      <li>edge cases</li>
+      <li>input checks</li>
+    </ul>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/code-lab/intermediate/">Intermediate exercises</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol>
+  <li><a href="#goal">Goal</a></li>
+  <li><a href="#predict">Predict first</a></li>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#task">Your task</a></li>
+  <li><a href="#hints">Hints</a></li>
+  <li><a href="#solution">Solution</a></li>
+  <li><a href="#check">Check yourself</a></li>
+  <li><a href="#why">Why it matters</a></li>
+  <li><a href="#further">Going further</a></li>
+  <li><a href="#references">References</a></li>
+</ol></details></nav>
+
+<section>
+<div class="content-narrow clab">
+{% raw %}
+
+<h2 id="goal">1 Goal</h2>
+<p>By the end of this exercise you will be able to:</p>
+<ol>
+  <li>list the edge cases of a statistical function;</li>
+  <li>use a symmetry of the problem as a test;</li>
+  <li>stop with a clear message when the input is impossible.</li>
+</ol>
+
+<h2 id="predict">2 Predict first</h2>
+<div class="clab-box clab-box--predict">
+  <p class="clab-box-title">A 95% interval for a proportion from the simplest formula, p ± 1.96 × SE. What does it give for 0 successes in 20 trials? In R, also for 0 of 0 and for 25 of 20?</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>wald &lt;- function(x, n) {
+  p &lt;- x / n
+  p + c(-1, 1) * 1.96 * sqrt(p * (1 - p) / n)
+}
+
+wald(0, 20)
+wald(0, 0)
+wald(25, 20)</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import math
+
+def wald(x, n):
+    p = x / n
+    half = 1.96 * math.sqrt(p * (1 - p) / n)
+    return (p - half, p + half)
+
+print(wald(0, 20))</code></pre>
+    </div>
+  </div>
+  <details class="clab-answer">
+    <summary>Show the answer</summary>
+    <p>For 0 of 20 the standard error is 0, and the interval has no width: it claims that the true proportion is exactly 0. For 0 of 0 and 25 of 20, R returns NaN, the second time with a warning. Python stops in both cases, but with a message about the arithmetic and not about your data.</p>
+    <p><strong>R:</strong></p>
+<pre class="clab-output"><code>[1] 0 0
+[1] NaN NaN
+[1] NaN NaN</code></pre>
+    <p><strong>Python:</strong></p>
+<pre class="clab-output"><code>(0.0, 0.0)</code></pre>
+  </details>
+</div>
+
+<h2 id="idea">3 The idea</h2>
+<p>An <strong>edge case</strong> is an input at the border of what the function should accept. For a count x out of n these are x = 0, x = n and n = 1. Just outside lie n = 0, x &gt; n, a count such as 2.5, and a missing value.</p>
+<p>Two questions help. Is the answer at the border sensible? And does the function refuse input that has no answer? A clear error is better than a number that looks fine.</p>
+<p>Tests need not use known numbers. <strong>Symmetry</strong> is enough: if 3 of 20 succeeded, then 17 of 20 failed. The interval for the failures must be 1 minus the interval for the successes, with the two ends exchanged.</p>
+
+<h2 id="task">4 Your task</h2>
+<div class="clab-box clab-box--task">
+  <p class="clab-box-title">A Wilson interval with checks</p>
+  <p>Write <code>wilson(x, n)</code> with the critical value 1.96. The interval has the center (p + z²/(2n)) / (1 + z²/n) and the half-width z√(p(1 − p)/n + z²/(4n²)) / (1 + z²/n). Refuse impossible input. Then test 0 of 20, 20 of 20, the symmetry between 3 and 17 of 20, and four inputs that must fail: 0 of 0, 25 of 20, 2.5 of 20 and a missing count.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R — starter code</p>
+<pre class="r"><code># Your code: wilson &lt;- function(x, n, z = 1.96) { ... }</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python — starter code</p>
+<pre class="python"><code>import math
+
+# Your code: def wilson(x, n, z=1.96): ...</code></pre>
+    </div>
+  </div>
+</div>
+
+<h2 id="hints">5 Hints</h2>
+<details class="clab-hint">
+  <summary>Hint 1</summary>
+  <p>Check the input first. Test for missing values before you compare: in R, <code>if (NA &gt; 0)</code> is itself an error with an unhelpful message.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 2</summary>
+  <p>To test that a call fails, use <code>try(..., silent = TRUE)</code> in R and <code>try</code> with <code>except ValueError</code> in Python.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 3</summary>
+  <p>In R, <code>rev()</code> exchanges the two ends of the interval.</p>
+</details>
+
+<h2 id="solution">6 Solution</h2>
+<details class="clab-solution">
+  <summary>Show the solution</summary>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>wilson &lt;- function(x, n, z = 1.96) {
+  if (length(x) != 1 || length(n) != 1) stop("give one x and one n")
+  if (is.na(x) || is.na(n)) stop("x and n must not be missing")
+  if (n &lt; 1 || x &lt; 0 || x &gt; n) stop("need n &gt;= 1 and 0 &lt;= x &lt;= n")
+  if (x != round(x) || n != round(n)) stop("x and n must be whole numbers")
+  p &lt;- x / n
+  mid &lt;- (p + z^2 / (2 * n)) / (1 + z^2 / n)
+  half &lt;- z * sqrt(p * (1 - p) / n + z^2 / (4 * n^2)) / (1 + z^2 / n)
+  c(mid - half, mid + half)
+}
+fails &lt;- function(expr) inherits(try(expr, silent = TRUE), "try-error")
+
+round(wilson(0, 20), 4)
+round(wilson(20, 20), 4)
+all.equal(wilson(3, 20), 1 - rev(wilson(17, 20)))
+c(fails(wilson(0, 0)), fails(wilson(25, 20)), fails(wilson(2.5, 20)), fails(wilson(NA, 20)))</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[1] 0.0000 0.1611
+[1] 0.8389 1.0000
+[1] TRUE
+[1] TRUE TRUE TRUE TRUE</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import math
+
+def wilson(x, n, z=1.96):
+    if not (math.isfinite(x) and math.isfinite(n)):
+        raise ValueError("x and n must not be missing")
+    if n &lt; 1 or x &lt; 0 or x &gt; n:
+        raise ValueError("need n &gt;= 1 and 0 &lt;= x &lt;= n")
+    if x != round(x) or n != round(n):
+        raise ValueError("x and n must be whole numbers")
+    p = x / n
+    mid = (p + z**2 / (2 * n)) / (1 + z**2 / n)
+    half = z * math.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / (1 + z**2 / n)
+    return (mid - half, mid + half)
+
+def fails(x, n):
+    try:
+        wilson(x, n)
+    except ValueError:
+        return True
+    return False
+
+print([round(abs(v), 4) for v in wilson(0, 20)])
+print([round(v, 4) for v in wilson(20, 20)])
+a, b = wilson(3, 20), wilson(17, 20)
+print(math.isclose(a[0], 1 - b[1]) and math.isclose(a[1], 1 - b[0]))
+print([fails(0, 0), fails(25, 20), fails(2.5, 20), fails(math.nan, 20)])</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[0.0, 0.1611]
+[0.8389, 1.0]
+True
+[True, True, True, True]</code></pre>
+    </div>
+  </div>
+  <p>For 0 of 20 the Wilson interval goes from 0 to 0.1611. The upper limit has a closed form, z²/(n + z²), which is another known answer. In Python, <code>abs()</code> only removes the sign of a possible −0.0.</p>
+</details>
+
+<h2 id="check">7 Check yourself</h2>
+<div class="clab-box clab-box--check">
+  <p class="clab-box-title">Your answer is correct if</p>
+  <ul>
+  <li>0 of 20 gives 0 to 0.1611, and 20 of 20 gives 0.8389 to 1;</li>
+  <li>the interval for 17 of 20 mirrors the interval for 3 of 20;</li>
+  <li>all four impossible inputs stop with an error.</li>
+  </ul>
+</div>
+
+<h2 id="why">8 Why it matters</h2>
+<div class="clab-box clab-box--ai">
+  <p class="clab-box-title">The empty group in the report</p>
+  <p>A table by region has one region with no cases, and a formula that worked for all others prints “0% (0% to 0%)”. The reader sees certainty where there is almost no information. A test with x = 0 finds this before the report does.</p>
+</div>
+
+<h2 id="further">9 Going further</h2>
+<ul>
+  <li><strong>Both:</strong> add n = 1. Is the interval still useful?</li>
+  <li><strong>Both:</strong> compare your results with <code>prop.test(3, 20, correct = FALSE)</code> in R or <code>stats.binomtest(3, 20).proportion_ci(method="wilson")</code> in SciPy. They use the exact normal quantile and not 1.96. How large is the difference?</li>
+  <li><strong>Both:</strong> the lesson <a href="/inference/confidence-intervals/ci-for-proportion/">Confidence Interval for a Proportion</a> explains why the simple interval performs badly.</li>
+</ul>
+
+<h2 id="references">10 References</h2>
+<ul>
+  <li>R documentation: <code>?try</code> and <code>?stop</code>.</li>
+  <li>Wilson EB (1927). Probable inference, the law of succession, and statistical inference. <em>Journal of the American Statistical Association</em> 22(158), 209–212.</li>
+</ul>
+
+{% endraw %}
+  <div class="lesson-nav">
+    <a class="btn btn-outline" href="/code-lab/intermediate/testing/known-answers/">← Exercise 8.1: Known answers</a>
+    <a class="btn" href="/code-lab/intermediate/testing/reference-check/">Exercise 8.3: Check against a reference →</a>
+  </div>
+</div>
+</section>
+
+<script src="/js/code-lab.js" defer></script>

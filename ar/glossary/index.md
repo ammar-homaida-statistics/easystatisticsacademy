@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "مسرد المصطلحات الإحصائية: عربي–إنجليزي"
-description: "مسرد قابل للبحث يضم 102 مصطلح إحصائي بالعربية والإنجليزية، مع تعريف قصير لكل مصطلح ورابط إلى الدرس الكامل."
+description: "مسرد قابل للبحث يضم 103 مصطلحات إحصائية بالعربية والإنجليزية، مع تعريف قصير لكل مصطلح ورابط إلى الدرس الكامل."
 permalink: /ar/glossary/
 lang: ar
 sidebar: false
@@ -27,10 +27,10 @@ translation_pair: glossary
 <section class="hero hero-section">
   <div class="hero-card">
     <div class="hero-copy">
-      <div class="badge-row"><span class="badge">مسرد</span><span class="badge">عربي وإنجليزي</span><span class="badge">102 مصطلح</span></div>
+      <div class="badge-row"><span class="badge">مسرد</span><span class="badge">عربي وإنجليزي</span><span class="badge">103 مصطلحات</span></div>
       <h1>مسرد المصطلحات الإحصائية</h1>
       <p><a href="/glossary/" lang="en" dir="ltr">English version</a></p>
-      <p class="lead">تعريفات قصيرة لـ 102 مصطلح إحصائي، مع الاسم الإنجليزي لكل مصطلح ورابط إلى الدرس الذي يشرحه.</p>
+      <p class="lead">تعريفات قصيرة لـ 103 مصطلحات إحصائية، مع الاسم الإنجليزي لكل مصطلح ورابط إلى الدرس الذي يشرحه.</p>
       <p class="muted-mini">التعريفات مختصرة عمدًا. ويعطي الدرس الشروط والصيغ والأمثلة.</p>
       <noscript><p class="muted-mini">يحتاج البحث إلى JavaScript. ومن دونه تُعرض القائمة كاملة.</p></noscript>
     </div>
@@ -44,7 +44,7 @@ translation_pair: glossary
     <div><label for="esa-gloss-topic">الموضوع</label><select id="esa-gloss-topic"><option value="">كل الموضوعات</option><option value="foundations">البيانات وتصميم الدراسات</option><option value="descriptive">وصف البيانات</option><option value="probability">الاحتمالات</option><option value="inference">الاستدلال الإحصائي</option><option value="modeling">الانحدار والنماذج</option><option value="theory">نظرية التقدير</option></select></div>
     <div><button class="btn btn-outline" type="button" id="esa-gloss-reset">اعرض كل المصطلحات</button></div>
   </div>
-  <p id="esa-gloss-status" role="status" aria-live="polite">عدد المصطلحات المعروضة: 102</p>
+  <p id="esa-gloss-status" role="status" aria-live="polite">عدد المصطلحات المعروضة: 103</p>
 </section>
 
 
@@ -132,6 +132,7 @@ translation_pair: glossary
     <div id="bootstrap"><dt>بوتستراب — <span lang="en" dir="ltr">Bootstrap</span></dt><dd>تقدير عدم اليقين بإعادة المعاينة من البيانات المشاهدة مع الإرجاع. <a href="/ar/inference/assumptions-robustness/bootstrap-as-robust-tool/" aria-label="الدرس: بوتستراب">الدرس</a></dd></div>
     <div id="robustness"><dt>الحصانة — <span lang="en" dir="ltr">Robustness</span></dt><dd>ضآلة تغيّر نتائج الطريقة عند الإخلال المعتدل بافتراضاتها. <a href="/ar/inference/assumptions-robustness/assumptions-vs-robustness-mindset/" aria-label="الدرس: الحصانة">الدرس</a></dd></div>
     <div id="risk-ratio"><dt>نسبة الخطر — <span lang="en" dir="ltr">Risk ratio</span></dt><dd>احتمال النتيجة في مجموعة مقسومًا على احتمالها في مجموعة أخرى. <a href="/ar/applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/" aria-label="الدرس: نسبة الخطر">الدرس</a></dd></div>
+    <div id="e-value"><dt>القيمة E — <span lang="en" dir="ltr">E-value</span></dt><dd>أصغر نسبة خطر يحتاج إليها سبب مشترك غير مقيس، مع التعرض ومع النتيجة، ليفسر الارتباط المشاهد كله. <a href="/ar/applied-statistics/practice/understanding-limitations/" aria-label="الدرس: القيمة E">الدرس</a></dd></div>
     <div id="reproducibility"><dt>قابلية إعادة الإنتاج — <span lang="en" dir="ltr">Reproducibility</span></dt><dd>تعطي البيانات نفسها والشيفرة نفسها الأعداد نفسها. ولا يعني ذلك أن التحليل صحيح. <a href="/ar/applied-statistics/reporting/transparency-and-reproducibility/" aria-label="الدرس: قابلية إعادة الإنتاج">الدرس</a></dd></div>
   </dl>
 </section>

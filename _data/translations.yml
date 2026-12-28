@@ -1175,6 +1175,9 @@
 - id: checking-assumptions
   en: /applied-statistics/assumptions/checking/
   ar: /ar/applied-statistics/assumptions/checking/
+- id: power-summary
+  en: /inference/power-sample-size/summary/
+  ar: /ar/inference/power-sample-size/summary/
 - id: hypothesis-testing-summary
   en: /inference/hypothesis-testing/summary/
   ar: /ar/inference/hypothesis-testing/summary/
@@ -1235,6 +1238,24 @@
 - id: transparency-and-reproducibility
   en: /applied-statistics/reporting/transparency-and-reproducibility/
   ar: /ar/applied-statistics/reporting/transparency-and-reproducibility/
+- id: practice-hub
+  en: /applied-statistics/practice/
+  ar: /ar/applied-statistics/practice/
+- id: from-results-to-decisions
+  en: /applied-statistics/practice/from-results-to-decisions/
+  ar: /ar/applied-statistics/practice/from-results-to-decisions/
+- id: practice-practical-significance
+  en: /applied-statistics/practice/practical-vs-statistical-significance/
+  ar: /ar/applied-statistics/practice/practical-vs-statistical-significance/
+- id: decisions-under-uncertainty
+  en: /applied-statistics/practice/decisions-under-uncertainty/
+  ar: /ar/applied-statistics/practice/decisions-under-uncertainty/
+- id: understanding-limitations
+  en: /applied-statistics/practice/understanding-limitations/
+  ar: /ar/applied-statistics/practice/understanding-limitations/
+- id: context-and-domain-knowledge
+  en: /applied-statistics/practice/context-and-domain-knowledge/
+  ar: /ar/applied-statistics/practice/context-and-domain-knowledge/
 - id: evaluation-metrics-hub
   en: /machine-learning/evaluation-metrics/
   ar: /ar/machine-learning/evaluation-metrics/

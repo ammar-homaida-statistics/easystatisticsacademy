@@ -1,0 +1,227 @@
+---
+layout: default
+title: "Can Your Test Fail? Known Answers — Code Lab, Exercise 8.1"
+description: "Intermediate R and Python exercise: test a variance function against answers you can work out by hand, and see why a test that cannot fail proves nothing."
+permalink: /code-lab/intermediate/testing/known-answers/
+sidebar: false
+learning_resource: true
+---
+{% include code-lab-styles.html %}
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Code Lab</span>
+      <span class="badge">Intermediate</span>
+      <span class="badge">Group 8 · Testing functions</span>
+      <span class="badge">Exercise 8.1</span>
+    </div>
+    <h1>Exercise 8.1 — Can Your Test Fail? Known Answers</h1>
+    <p class="lead">A test compares a function with an answer you already know. It is useful only if a wrong function would fail it.</p>
+    <p class="muted-mini">Difficulty: <span class="clab-stars" aria-label="2 of 3">★★☆</span> · Time: 30 min · Prerequisites: Exercises 1.3, 4.1 and 6.1</p>
+    <ul class="clab-chips" aria-label="Languages and skills">
+      <li class="clab-chip-r">R</li>
+      <li class="clab-chip-py">Python · NumPy</li>
+      <li>testing</li>
+      <li>known answers</li>
+      <li>sample variance</li>
+    </ul>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/code-lab/intermediate/">Intermediate exercises</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol>
+  <li><a href="#goal">Goal</a></li>
+  <li><a href="#predict">Predict first</a></li>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#task">Your task</a></li>
+  <li><a href="#hints">Hints</a></li>
+  <li><a href="#solution">Solution</a></li>
+  <li><a href="#check">Check yourself</a></li>
+  <li><a href="#why">Why it matters</a></li>
+  <li><a href="#further">Going further</a></li>
+  <li><a href="#references">References</a></li>
+</ol></details></nav>
+
+<section>
+<div class="content-narrow clab">
+{% raw %}
+
+<h2 id="goal">1 Goal</h2>
+<p>By the end of this exercise you will be able to:</p>
+<ol>
+  <li>choose test cases whose answers you can work out by hand;</li>
+  <li>compare decimal results with a tolerance;</li>
+  <li>check that a test really rejects a wrong function.</li>
+</ol>
+
+<h2 id="predict">2 Predict first</h2>
+<div class="clab-box clab-box--predict">
+  <p class="clab-box-title">This function should return the sample variance, with divisor n − 1. It is tested on three equal values. Does the test pass? Is the function right?</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>my_var &lt;- function(x) mean((x - mean(x))^2)
+
+my_var(c(5, 5, 5)) == 0</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+
+def my_var(x):
+    x = np.asarray(x, dtype=float)
+    return float(np.mean((x - x.mean())**2))
+
+print(my_var([5, 5, 5]) == 0)</code></pre>
+    </div>
+  </div>
+  <details class="clab-answer">
+    <summary>Show the answer</summary>
+    <p>The test passes, and the function is wrong: it divides by n. For equal values the sum of squares is 0, and 0 divided by any number is 0. This test cannot tell the two divisors apart.</p>
+    <p><strong>R:</strong></p>
+<pre class="clab-output"><code>[1] TRUE</code></pre>
+    <p><strong>Python:</strong></p>
+<pre class="clab-output"><code>True</code></pre>
+  </details>
+</div>
+
+<h2 id="idea">3 The idea</h2>
+<p>A <strong>known answer</strong> is a result you can get without the function: by hand, from a textbook, or from theory. Choose small data. For 1 and 3 the mean is 2, the squared deviations are 1 and 1, and the sample variance is 2/1 = 2.</p>
+<p>One case is rarely enough. Think of the mistakes that are likely, and add a case that each of them would fail. Then try the tests on a function that you know is wrong. If they all pass, the tests are too weak.</p>
+<p>Compare decimals with a tolerance, not with <code>==</code> (<a href="/code-lab/beginner/vectors-and-arrays/comparing-decimals/">Exercise 1.3</a>). In R use <code>isTRUE(all.equal(a, b))</code>, in Python <code>math.isclose(a, b)</code>. For an expected value of 0, <code>math.isclose()</code> also needs <code>abs_tol</code>.</p>
+
+<h2 id="task">4 Your task</h2>
+<div class="clab-box clab-box--task">
+  <p class="clab-box-title">Four tests, two functions</p>
+  <p>Write <code>check_var(f)</code>, which applies four tests to a variance function <code>f</code> and returns one <code>TRUE</code> or <code>FALSE</code> per test: three equal values (0), the values 1 and 3 (2), the values 2, 4, 4, 4, 5, 5, 7, 9 (32/7), and the values 1001 and 1003 (2). Apply it to a function that divides by n and to one that divides by n − 1.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R — starter code</p>
+<pre class="r"><code>wrong &lt;- function(x) mean((x - mean(x))^2)
+right &lt;- function(x) sum((x - mean(x))^2) / (length(x) - 1)
+
+# Your code: check_var &lt;- function(f) { ... }</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python — starter code</p>
+<pre class="python"><code>import math
+import numpy as np
+
+# Your code: def check_var(f): ...</code></pre>
+    </div>
+  </div>
+</div>
+
+<h2 id="hints">5 Hints</h2>
+<details class="clab-hint">
+  <summary>Hint 1</summary>
+  <p>In both languages a function can be passed as an argument: inside <code>check_var</code> you simply write <code>f(...)</code>.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 2</summary>
+  <p>Give the results names: <code>c(constant = ..., two = ...)</code> in R, a dictionary in Python. Then you see which test failed.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 3</summary>
+  <p><code>stopifnot()</code> in R and <code>assert</code> in Python do nothing when all is well and stop the program otherwise.</p>
+</details>
+
+<h2 id="solution">6 Solution</h2>
+<details class="clab-solution">
+  <summary>Show the solution</summary>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>check_var &lt;- function(f) {
+  close &lt;- function(a, b) isTRUE(all.equal(a, b))
+  c(constant = close(f(c(5, 5, 5)), 0),
+    two      = close(f(c(1, 3)), 2),
+    eight    = close(f(c(2, 4, 4, 4, 5, 5, 7, 9)), 32 / 7),
+    shifted  = close(f(c(1001, 1003)), 2))
+}
+
+wrong &lt;- function(x) mean((x - mean(x))^2)
+right &lt;- function(x) sum((x - mean(x))^2) / (length(x) - 1)
+
+check_var(wrong)
+check_var(right)
+stopifnot(all(check_var(right)))   # silent when every test passes</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>constant      two    eight  shifted
+    TRUE    FALSE    FALSE    FALSE
+constant      two    eight  shifted
+    TRUE     TRUE     TRUE     TRUE</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import math
+import numpy as np
+
+def check_var(f):
+    close = lambda a, b: math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-12)
+    return {"constant": close(f([5, 5, 5]), 0),
+            "two": close(f([1, 3]), 2),
+            "eight": close(f([2, 4, 4, 4, 5, 5, 7, 9]), 32 / 7),
+            "shifted": close(f([1001, 1003]), 2)}
+
+def wrong(x):
+    x = np.asarray(x, dtype=float)
+    return float(np.mean((x - x.mean())**2))
+
+def right(x):
+    x = np.asarray(x, dtype=float)
+    return float(np.sum((x - x.mean())**2) / (len(x) - 1))
+
+print(check_var(wrong))
+print(check_var(right))
+assert all(check_var(right).values())   # silent when every test passes</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>{'constant': True, 'two': False, 'eight': False, 'shifted': False}
+{'constant': True, 'two': True, 'eight': True, 'shifted': True}</code></pre>
+    </div>
+  </div>
+  <p>Three of the four tests find the wrong divisor. The last case adds 1000 to the values 1 and 3. A variance does not change when every value moves by the same amount, so the answer is still 2.</p>
+  <p>Python ignores <code>assert</code> when it is started with the option <code>-O</code>. Use it for tests, not to check the input of users.</p>
+</details>
+
+<h2 id="check">7 Check yourself</h2>
+<div class="clab-box clab-box--check">
+  <p class="clab-box-title">Your answer is correct if</p>
+  <ul>
+  <li>the function with divisor n passes only the test with equal values;</li>
+  <li>the function with divisor n − 1 passes all four;</li>
+  <li>your comparisons use a tolerance.</li>
+  </ul>
+</div>
+
+<h2 id="why">8 Why it matters</h2>
+<div class="clab-box clab-box--ai">
+  <p class="clab-box-title">Passing tests are not proof</p>
+  <p>Code from a colleague or an AI tool often comes with tests that pass. Ask what each test would catch. Change one line of the function on purpose, for example the divisor, and run the tests again. If nothing fails, the tests do not protect you.</p>
+</div>
+
+<h2 id="further">9 Going further</h2>
+<ul>
+  <li><strong>Both:</strong> what should a sample variance return for a single value? Add this case, and decide between a missing value and an error.</li>
+  <li><strong>R:</strong> the package testthat organizes tests in files. <strong>Python:</strong> pytest does the same.</li>
+  <li><strong>Both:</strong> write three known-answer tests for the median. Which mistake would data with an odd number of values never find?</li>
+</ul>
+
+<h2 id="references">10 References</h2>
+<ul>
+  <li>R documentation: <code>?all.equal</code> and <code>?stopifnot</code>.</li>
+  <li>Python documentation. <em>math.isclose</em>. https://docs.python.org/3/library/math.html#math.isclose</li>
+</ul>
+
+{% endraw %}
+  <div class="lesson-nav">
+    <a class="btn btn-outline" href="/code-lab/intermediate/simulation/monte-carlo-error/">← Exercise 7.3: Monte Carlo error</a>
+    <a class="btn" href="/code-lab/intermediate/testing/edge-cases/">Exercise 8.2: Edge cases →</a>
+  </div>
+</div>
+</section>
+
+<script src="/js/code-lab.js" defer></script>

@@ -388,7 +388,7 @@ horsepower VIF = 4.386  se formula = 0.9439  se = 0.9439</code></pre>
 </tr>
 </tbody>
 </table></div>
-<p>The full model is unbiased; the short model’s estimates are centred where Theorem 2.5.2(b) predicts. The short model is slightly less variable, as part (c) guarantees, but here its bias dominates and its mean squared error is much larger. Omitting a variable reduces variance only enough to matter when the omitted coefficient or the correlation is small.</p>
+<p>The full model is unbiased; the short model’s estimates are centred where Theorem 2.5.2(b) predicts. The short model is slightly less variable, as part (c) guarantees, but here its bias dominates and its mean squared error is much larger. In theory, leaving out one predictor <span class="math inline">\(x_k\)</span> lowers the mean squared error of the other slopes only if <span class="math inline">\(|\beta_k|\)</span> is smaller than the standard deviation of <span class="math inline">\(\hat\beta_k\)</span> in the full model (<a href="/courses/regression/module-3/multicollinearity/">Lesson 3.6</a>). A small correlation is not enough: then neither the bias nor the gain in variance is large. Here the coefficient of model year is 0.749 and its standard deviation is about 0.052, so omitting it cannot pay.</p>
 <div class="esa-code-tabs">
 <details class="esa-code">
 <summary>

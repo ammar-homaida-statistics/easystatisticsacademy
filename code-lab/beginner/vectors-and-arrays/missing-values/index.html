@@ -182,7 +182,7 @@ nan</code></pre>
 <h2 id="why">8 Why it matters</h2>
 <div class="clab-box clab-box--ai">
   <p class="clab-box-title">The n you report must be the n you used</p>
-  <p>A summary computed with missing values removed is a <em>complete-case</em> result: it describes only the observed values, and it can be biased if values are not missing at random. R forces you to notice the problem; pandas does not. Code translated from R to pandas (by a person or by an AI tool) can therefore change silently from "stop and think" to "drop and continue". Always report how many values each statistic is based on.</p>
+  <p>A summary computed with missing values removed is a <em>complete-case</em> result: it describes only the observed values, and it can be biased unless the values are missing completely at random (MCAR). Even when missingness depends only on other observed variables (MAR), the mean of the observed values can be wrong. R forces you to notice the problem; pandas does not. Code translated from R to pandas (by a person or by an AI tool) can therefore change silently from "stop and think" to "drop and continue". Always report how many values each statistic is based on.</p>
 </div>
 
 <h2 id="further">9 Going further</h2>

@@ -71,6 +71,10 @@ translation_pair: power-sample-size-hub
           Open Lessons
         </a>
 
+        <a class="btn btn-outline" href="/inference/power-sample-size/summary/">
+          Printable Summary
+        </a>
+
         <a class="btn btn-outline" href="/inference/">
           Back to Statistical Inference
         </a>

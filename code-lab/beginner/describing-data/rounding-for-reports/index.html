@@ -17,7 +17,7 @@ learning_resource: true
       <span class="badge">Exercise 4.3</span>
     </div>
     <h1>Exercise 4.3 — Rounding Numbers for Reports</h1>
-    <p class="lead">Rounding looks like the simplest step of a report. Yet R and Python round 2.5 down to 2, Excel rounds it up to 3, and 2.675 rounds to 2.67 everywhere a computer stores it in binary.</p>
+    <p class="lead">Rounding looks like the simplest step of a report. Yet R and Python round 2.5 down to 2, Excel rounds it up to 3, and 2.675 can become 2.67 or 2.68, depending on how the program calculates.</p>
     <p class="muted-mini">Difficulty: <span class="clab-stars" aria-label="1 of 3">★☆☆</span> · Time: 20 min · Prerequisites: Exercise 1.3</p>
     <ul class="clab-chips" aria-label="Languages and skills">
       <li class="clab-chip-r">R</li>
@@ -85,12 +85,13 @@ print(round(2.675, 2))</code></pre>
 
 <h2 id="idea">3 The idea</h2>
 <p><strong>Round half to even</strong> ("banker's rounding", the IEEE 754 default) rounds an exact tie to the even neighbour. Over many values, half the ties go up and half go down, so sums and means are not pushed upwards. Excel, SPSS's <code>RND</code> and most school textbooks instead round <strong>half away from zero</strong> (2.5 → 3).</p>
-<p>A second effect has nothing to do with the rule: 2.675 cannot be stored exactly in binary (Exercise 1.3). The stored value is 2.67499999999999982…, which is <em>below</em> the tie, so every method rounds it to 2.67. Only decimal arithmetic on the text "2.675" gives 2.68.</p>
+<p>A second effect has nothing to do with the rule: 2.675 cannot be stored exactly in binary (Exercise 1.3). The stored value is 2.67499999999999982…, which is <em>below</em> the tie, so a method that uses the stored value exactly gives 2.67.</p>
+<p>Many programs calculate in another way: they multiply by 100, round, and divide by 100. The product 2.675 × 100 is itself rounded to the nearest number the computer can store, which is exactly 267.5. The small error has disappeared, and the result is 2.68. This happens in <code>np.round(2.675, 2)</code>, although <code>round(2.675, 2)</code> in plain Python gives 2.67.</p>
 
 <h2 id="task">4 Your task</h2>
 <div class="clab-box clab-box--task">
   <p class="clab-box-title">Round half away from zero</p>
-  <p>Write a rounding function that rounds halves away from zero, so that 0.5, 1.5, 2.5, 3.5 become 1, 2, 3, 4. Then apply it to 2.675 with 2 decimals and explain the result.</p>
+  <p>Write a rounding function that rounds halves away from zero, so that 0.5, 1.5, 2.5, 3.5 become 1, 2, 3, 4. Then apply it to 2.675 and 1.005 with 2 decimals and explain the results.</p>
   <div class="clab-tabs" data-label="Language">
     <div class="clab-panel" data-lang="r" data-title="R">
       <p class="clab-panel-label">R — starter code</p>
@@ -124,10 +125,12 @@ print(round(2.675, 2))</code></pre>
   sign(x) * floor(abs(x) * m + 0.5) / m
 }
 round_half_up(c(0.5, 1.5, 2.5, 3.5))
-round_half_up(2.675, 2)              # still 2.67: stored as 2.67499...</code></pre>
+round_half_up(2.675, 2)              # 2.675 * 100 is exactly 267.5
+round_half_up(1.005, 2)              # 1.005 * 100 is 100.49999...</code></pre>
 <p class="clab-output-label">Output</p>
 <pre class="clab-output"><code>[1] 1 2 3 4
-[1] 2.67</code></pre>
+[1] 2.68
+[1] 1</code></pre>
     </div>
     <div class="clab-panel" data-lang="py" data-title="Python">
       <p class="clab-panel-label">Python</p>
@@ -139,14 +142,16 @@ def round_half_up(x, digits=0):
 
 print([round_half_up(v) for v in [0.5, 1.5, 2.5, 3.5]])
 print(Decimal(2.675))                         # what is really stored
-print(round_half_up(2.675, 2))                # decimal text "2.675"</code></pre>
+print(round_half_up(2.675, 2))                # decimal text "2.675"
+print(round_half_up(1.005, 2))                # decimal text "1.005"</code></pre>
 <p class="clab-output-label">Output</p>
 <pre class="clab-output"><code>[1.0, 2.0, 3.0, 4.0]
 2.67499999999999982236431605997495353221893310546875
-2.68</code></pre>
+2.68
+1.01</code></pre>
     </div>
   </div>
-  <p>The R function works on the stored binary value, so 2.675 still gives 2.67. The Python version converts the number to its shortest decimal text first (<code>str(2.675)</code> is <code>"2.675"</code>), so it gives 2.68. Neither is wrong; they round different numbers.</p>
+  <p>The R function multiplies first. For 2.675 the product happens to be exactly 267.5, and the result is 2.68. For 1.005 the product stays just below 100.5, and the result is 1 instead of 1.01. The Python version converts the number to its shortest decimal text first (<code>str(1.005)</code> is <code>"1.005"</code>), so it rounds the number that you see. Use this way when ties must follow the printed decimals.</p>
 </details>
 
 <h2 id="check">7 Check yourself</h2>
@@ -154,7 +159,8 @@ print(round_half_up(2.675, 2))                # decimal text "2.675"</code></pre
   <p class="clab-box-title">Your answer is correct if</p>
   <ul>
     <li>0.5, 1.5, 2.5, 3.5 become 1, 2, 3, 4 with your function;</li>
-    <li>you can explain why 2.675 gives 2.67 with binary values and 2.68 with decimal text.</li>
+    <li>you can explain why <code>round(2.675, 2)</code> gives 2.67, while multiplying by 100 first gives 2.68;</li>
+    <li>your result for 1.005 is 1.01 with decimal text and 1 with the binary method.</li>
   </ul>
 </div>
 

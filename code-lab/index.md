@@ -46,7 +46,7 @@ paths_styles: true
       <span class="clab-level-badge">Level 2</span>
       <h3>Intermediate</h3>
       <p>Writing and testing functions, simulation and Monte Carlo, numerical linear algebra for regression, debugging code you did not write.</p>
-      <p class="muted-mini">Status: Available · 3 exercises</p>
+      <p class="muted-mini">Status: Available · 6 exercises</p>
       <a class="card-foot" href="/code-lab/intermediate/">Open Intermediate →</a>
     </div>
 
