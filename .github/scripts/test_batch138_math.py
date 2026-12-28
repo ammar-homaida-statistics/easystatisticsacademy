@@ -93,7 +93,7 @@ class CodeLab(unittest.TestCase):
 
 class Search(unittest.TestCase):
     def test_source(self):
-        js=(ROOT/"js/search.js").read_text(encoding="utf-8");self.assertEqual(js.count("fetch("),1);self.assertNotIn("no-store",js);self.assertLess(js.index("async function load()"),js.index("fetch("))
+        js=(ROOT/"js/search.js").read_text(encoding="utf-8");self.assertEqual(js.count("fetch("),1);self.assertNotIn("no-store",js);self.assertLess(js.index("async function load(target)"),js.index("fetch("))
 
 class Arabic(unittest.TestCase):
     def main(self,t):

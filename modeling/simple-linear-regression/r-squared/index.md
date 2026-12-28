@@ -293,14 +293,14 @@ localStorage.setItem(KEY, JSON.stringify({
 
       <li>Residuals are zero</li>
 
-      <li>Predictions are perfect</li>
+      <li>The fitted values equal the observed values</li>
 
-      <li>All variation is explained</li>
+      <li>All variation in these data is explained</li>
 
     </ul>
 
     <p>
-      Perfect fits are rare in real-world data.
+      This says nothing certain about new cases. Any two points with different x and y values give R² = 1, because a line always passes through both. If x and y are unrelated and normally distributed, R² is still 1/(n − 1) on average: 0.50 with 3 points, 0.25 with 5 and 0.11 with 10.
     </p>
 
     <h2>No Explanatory Power</h2>
@@ -620,7 +620,7 @@ localStorage.setItem(KEY, JSON.stringify({
 
         <li>R² = 0 means no explained variation</li>
 
-        <li>R² = 1 means perfect explanation of variation</li>
+        <li>R² = 1 means that the line passes through every point of these data, not that new cases will be predicted perfectly</li>
 
         <li>R-squared measures explained variation, not perfect prediction</li>
 

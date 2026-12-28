@@ -351,6 +351,12 @@ lang: ar
 <p><a href="/ar/code-lab/beginner/vectors-and-arrays/recycling-and-broadcasting/">التمرين 1.1: إعادة التدوير والبث</a></p>
 <p><a href="/ar/code-lab/beginner/vectors-and-arrays/missing-values/">التمرين 1.2: القيم المفقودة</a></p>
 <p><a href="/ar/code-lab/beginner/vectors-and-arrays/comparing-decimals/">التمرين 1.3: مقارنة الأعداد العشرية</a></p>
+<p><a href="/ar/code-lab/beginner/data-types/factors-and-categories/">التمرين 2.1: العوامل والفئات</a></p>
+<p><a href="/ar/code-lab/beginner/data-types/text-to-numbers/">التمرين 2.2: نص كان ينبغي أن يكون أعدادًا</a></p>
+<p><a href="/ar/code-lab/beginner/data-types/logical-values/">التمرين 2.3: القيم المنطقية</a></p>
+<p><a href="/ar/code-lab/beginner/data-frames/filtering-rows-with-missing-values/">التمرين 3.1: ترشيح الصفوف مع قيم مفقودة</a></p>
+<p><a href="/ar/code-lab/beginner/data-frames/grouped-summaries/">التمرين 3.2: الملخصات حسب المجموعات</a></p>
+<p><a href="/ar/code-lab/beginner/data-frames/joining-tables/">التمرين 3.3: دمج الجداول</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-independence-test/">اختبار كاي تربيع للاستقلال — درس عربي ومختبر تفاعلي لجدول 2 × 2</a></p>

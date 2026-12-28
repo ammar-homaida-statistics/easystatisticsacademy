@@ -1,0 +1,28 @@
+{% comment %}
+  Search index. Used by /search.json (every page), /en/search.json and /ar/search.json.
+  index_lang is "en", "ar" or empty; a page belongs to "ar" when its address starts with /ar/.
+{% endcomment %}
+[
+{% assign first = true %}
+{% for page in site.pages %}
+  {% assign page_start = page.url | slice: 0, 4 %}
+  {% assign page_lang = 'en' %}{% if page_start == '/ar/' %}{% assign page_lang = 'ar' %}{% endif %}
+  {% unless index_lang %}{% assign page_lang = index_lang %}{% endunless %}
+  {% if page.title and page.url and page.url != '/404.html' and page_lang == index_lang %}
+  {% assign search_text = page.content %}
+  {% if search_text contains '<!-- LESSON -->' %}
+    {% assign search_text = search_text | split: '<!-- LESSON -->' | last %}
+  {% elsif search_text contains '<!-- HERO -->' %}
+    {% assign search_text = search_text | split: '<!-- HERO -->' | last %}
+  {% endif %}
+  {% assign search_text = search_text | split: '<!-- NAVIGATION -->' | first | split: '<!-- CONTINUE READING SCRIPT -->' | first %}
+  {% unless first %},{% endunless %}
+  {
+    "title": {{ page.title | jsonify }},
+    "url": {{ page.url | jsonify }},
+    "content": {{ search_text | strip_html | normalize_whitespace | jsonify }}
+  }
+  {% assign first = false %}
+  {% endif %}
+{% endfor %}
+]

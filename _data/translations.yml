@@ -1319,3 +1319,21 @@
 - id: codelab-comparing-decimals
   en: /code-lab/beginner/vectors-and-arrays/comparing-decimals/
   ar: /ar/code-lab/beginner/vectors-and-arrays/comparing-decimals/
+- id: codelab-factors-and-categories
+  en: /code-lab/beginner/data-types/factors-and-categories/
+  ar: /ar/code-lab/beginner/data-types/factors-and-categories/
+- id: codelab-text-to-numbers
+  en: /code-lab/beginner/data-types/text-to-numbers/
+  ar: /ar/code-lab/beginner/data-types/text-to-numbers/
+- id: codelab-logical-values
+  en: /code-lab/beginner/data-types/logical-values/
+  ar: /ar/code-lab/beginner/data-types/logical-values/
+- id: codelab-filtering-rows-with-missing-values
+  en: /code-lab/beginner/data-frames/filtering-rows-with-missing-values/
+  ar: /ar/code-lab/beginner/data-frames/filtering-rows-with-missing-values/
+- id: codelab-grouped-summaries
+  en: /code-lab/beginner/data-frames/grouped-summaries/
+  ar: /ar/code-lab/beginner/data-frames/grouped-summaries/
+- id: codelab-joining-tables
+  en: /code-lab/beginner/data-frames/joining-tables/
+  ar: /ar/code-lab/beginner/data-frames/joining-tables/

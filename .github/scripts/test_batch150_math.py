@@ -142,6 +142,6 @@ class Shared(unittest.TestCase):
         for en,ar in (("Educational content","محتوى تعليمي"),("Social media","وسائل التواصل"),("YouTube (opens","يوتيوب"),("LinkedIn (opens","لينكدإن"),("Facebook (opens","فيسبوك")):self.assertRegex(f,r'\{%% if page\.lang == "ar" %%\}%s[^{]*\{%% else %%\}%s'%(ar,re.escape(en)))
         self.assertIn('{% if page.lang == "ar" %}العودة إلى أعلى الصفحة{% else %}Back to top{% endif %}',l)
         for s in ("","beginner/","intermediate/","advanced/"):self.assertEqual(h.count('href="{%% if esa_ar %%}/ar{%% endif %%}/learning-paths/%s"'%s),1);self.assertIn("page.url == '/ar/learning-paths/%s'"%s,h)
-        self.assertEqual(h.count('hreflang="en">'),3+h.count('hreflang="en">English'))  # Courses, Code Lab and About
+        self.assertEqual(h.count('hreflang="en">'),2+h.count('hreflang="en">English'))  # Courses and About; Code Lab has an Arabic page (batch #151)
 
 if __name__=="__main__":unittest.main()

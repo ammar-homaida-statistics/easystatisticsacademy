@@ -1,0 +1,212 @@
+---
+layout: default
+title: "The Right Formula with the Wrong Digits: Normal Equations or QR — Code Lab, Exercise 9.1"
+description: "Intermediate R and Python exercise: the textbook formula for least squares gives a wrong intercept on a quadratic trend in years. Fit the same model safely with QR."
+permalink: /code-lab/intermediate/linear-algebra/normal-equations-or-qr/
+sidebar: false
+learning_resource: true
+---
+{% include code-lab-styles.html %}
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Code Lab</span>
+      <span class="badge">Intermediate</span>
+      <span class="badge">Group 9 · Linear algebra for regression</span>
+      <span class="badge">Exercise 9.1</span>
+    </div>
+    <h1>Exercise 9.1 — The Right Formula with the Wrong Digits: Normal Equations or QR</h1>
+    <p class="lead">The formula (X′X)<sup>−1</sup>X′y is correct algebra. Typed into a computer, it can return an intercept of 1.6 where the truth is 1, and Python does not say so.</p>
+    <p class="muted-mini">Difficulty: <span class="clab-stars" aria-label="2 of 3">★★☆</span> · Time: 30 min · Prerequisites: Exercises 1.3 and 8.1</p>
+    <ul class="clab-chips" aria-label="Languages and skills">
+      <li class="clab-chip-r">R</li>
+      <li class="clab-chip-py">Python · NumPy</li>
+      <li>least squares</li>
+      <li>QR</li>
+      <li>condition number</li>
+    </ul>
+    <noscript><p class="muted-mini">Without JavaScript the R and Python versions appear one below the other.</p></noscript>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/code-lab/intermediate/">Intermediate exercises</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol>
+  <li><a href="#goal">Goal</a></li>
+  <li><a href="#predict">Predict first</a></li>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#task">Your task</a></li>
+  <li><a href="#hints">Hints</a></li>
+  <li><a href="#solution">Solution</a></li>
+  <li><a href="#check">Check yourself</a></li>
+  <li><a href="#why">Why it matters</a></li>
+  <li><a href="#further">Going further</a></li>
+  <li><a href="#references">References</a></li>
+</ol></details></nav>
+
+<section>
+<div class="content-narrow clab">
+{% raw %}
+
+<h2 id="goal">1 Goal</h2>
+<p>By the end of this exercise you will be able to:</p>
+<ol>
+  <li>explain why forming X′X can destroy the accuracy of a regression;</li>
+  <li>read a condition number as a loss of digits;</li>
+  <li>compute least-squares coefficients through a QR decomposition.</li>
+</ol>
+
+<h2 id="predict">2 Predict first</h2>
+<div class="clab-box clab-box--predict">
+  <p class="clab-box-title">A quadratic trend in calendar years, 1980 to 2020. The outcome is computed without any error, so the true coefficients are 1, 1 and 1. What does the textbook formula return?</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>x &lt;- 1980:2020
+X &lt;- cbind(1, x, x^2)
+y &lt;- 1 + x + x^2                 # the true coefficients are 1, 1, 1
+solve(t(X) %*% X, t(X) %*% y)</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+x = np.arange(1980.0, 2021.0)
+X = np.column_stack([np.ones(41), x, x**2])
+y = 1 + x + x**2                 # the true coefficients are 1, 1, 1
+print(np.linalg.solve(X.T @ X, X.T @ y))</code></pre>
+    </div>
+  </div>
+  <details class="clab-answer">
+    <summary>Show the answer</summary>
+    <p><strong>R</strong> refuses to answer:</p>
+<pre class="clab-output"><code>Error in solve.default(t(X) %*% X, t(X) %*% y) : 
+  system is computationally singular: reciprocal condition number = 6.10388e-23</code></pre>
+    <p><strong>NumPy</strong> answers without any message, and the intercept is wrong:</p>
+<pre class="clab-output"><code>[1.59962152 0.99940037 1.00000015]</code></pre>
+    <p>The wrong digits depend on the computer and on the version of the linear algebra library. Yours will probably differ from these, which is itself a sign that they mean nothing.</p>
+  </details>
+</div>
+
+<h2 id="idea">3 The idea</h2>
+<p>Computers store about 16 significant digits. The <strong>condition number</strong> κ of a matrix says how many of them a calculation can lose: roughly log<sub>10</sub> κ digits. Here κ(X) is about 1.3 × 10<sup>11</sup>, because year and year² are almost the same column on this range. That costs about 11 digits and leaves about 5.</p>
+<p>The normal equations use X′X instead of X, and κ(X′X) = κ(X)². The square is about 10<sup>22</sup>. More digits can be lost than the computer has, so no digit of the result is guaranteed. R compares the condition number with a limit and stops. NumPy stops only if the matrix is exactly singular in its arithmetic.</p>
+<p>A <strong>QR decomposition</strong> writes X = QR, where the columns of Q are orthonormal and R is upper triangular. The least-squares coefficients solve R b = Q′y. X′X is never formed, so the condition number is not squared. This is what <code>lm()</code> does in R. <code>np.linalg.lstsq()</code> uses a singular value decomposition, which avoids X′X as well.</p>
+
+<h2 id="task">4 Your task</h2>
+<div class="clab-box clab-box--task">
+  <p class="clab-box-title">Fit the same model without forming X′X</p>
+  <p>Compute the condition number of X. Then compute the coefficients through QR, and test them against the known answer: every coefficient should be 1 to within 0.001.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R — starter code</p>
+<pre class="r"><code>x &lt;- 1980:2020
+X &lt;- cbind(1, x, x^2)
+y &lt;- 1 + x + x^2                 # the true coefficients are 1, 1, 1
+
+# Your code: condition number, then the coefficients through qr()</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python — starter code</p>
+<pre class="python"><code>import numpy as np
+x = np.arange(1980.0, 2021.0)
+X = np.column_stack([np.ones(41), x, x**2])
+y = 1 + x + x**2                 # the true coefficients are 1, 1, 1
+
+# Your code: condition number, then the coefficients through np.linalg.qr()</code></pre>
+    </div>
+  </div>
+</div>
+
+<h2 id="hints">5 Hints</h2>
+<details class="clab-hint">
+  <summary>Hint 1</summary>
+  <p>Condition number: <code>kappa(X, exact = TRUE)</code> in R, <code>np.linalg.cond(X)</code> in Python.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 2</summary>
+  <p>R: <code>qr.coef(qr(X), y)</code> does everything after the decomposition. Python: <code>np.linalg.qr(X)</code> returns Q and R; then solve the system R b = Q′y.</p>
+</details>
+
+<h2 id="solution">6 Solution</h2>
+<details class="clab-solution">
+  <summary>Show the solution</summary>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>x &lt;- 1980:2020
+X &lt;- cbind(1, x, x^2)
+y &lt;- 1 + x + x^2
+
+signif(kappa(X, exact = TRUE), 3)          # condition number of X
+q &lt;- qr(X)
+b &lt;- qr.coef(q, y)                         # least squares through QR
+signif(max(abs(b - 1)), 1) &lt; 1e-3          # known answer: all 1
+round(unname(b), 3)</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[1] 1.28e+11
+[1] TRUE
+[1] 1 1 1</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+x = np.arange(1980.0, 2021.0)
+X = np.column_stack([np.ones(41), x, x**2])
+y = 1 + x + x**2
+
+print(f"{np.linalg.cond(X):.3g}")          # condition number of X
+Q, R = np.linalg.qr(X)
+b = np.linalg.solve(R, Q.T @ y)            # least squares through QR
+print(np.max(np.abs(b - 1)) &lt; 1e-3)        # known answer: all 1
+print(np.round(b, 3))</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>1.28e+11
+True
+[1. 1. 1.]</code></pre>
+    </div>
+  </div>
+  <p>The coefficients are not exactly 1. On the computer used here the intercept is wrong by about 0.00001 to 0.00002. That agrees with the rule above: 16 digits minus 11 leaves about 5.</p>
+</details>
+
+<h2 id="check">7 Check yourself</h2>
+<div class="clab-box clab-box--check">
+  <p class="clab-box-title">Your answer is correct if</p>
+<ul>
+  <li>the condition number is about 1.28 × 10<sup>11</sup>;</li>
+  <li>all three coefficients differ from 1 by less than 0.001;</li>
+  <li>your code contains neither <code>t(X) %*% X</code> nor <code>X.T @ X</code>.</li>
+</ul>
+</div>
+
+<h2 id="why">8 Why it matters</h2>
+<div class="clab-box clab-box--ai">
+  <p class="clab-box-title">A formula in a book is not an algorithm</p>
+  <p>Books write (X′X)<sup>−1</sup>X′y because it is short and good for proofs. Code copied from the formula, by people or by AI tools, works on small tidy examples and fails on years, on high-degree polynomials and on predictors that nearly repeat each other. Longley found the same in 1967 when he ran regression programs on a real economic data set.</p>
+  <p>Use <code>lm()</code> or a least-squares function in your analyses. If you must write your own, test it on a problem with a known answer that is as badly conditioned as your data.</p>
+</div>
+
+<h2 id="further">9 Going further</h2>
+<ul>
+  <li><strong>Both:</strong> replace the years by 1 to 41 and run the textbook formula again. How large is the condition number now, and how large is the error?</li>
+  <li><strong>R:</strong> look up the argument <code>tol</code> of <code>solve()</code>. Set it to 0. What does R return now, and is that an improvement?</li>
+  <li><strong>Python:</strong> compare <code>np.linalg.solve(R, Q.T @ y)</code> with <code>np.linalg.lstsq(X, y, rcond=None)[0]</code>.</li>
+</ul>
+
+<h2 id="references">10 References</h2>
+<ul>
+  <li>Higham, N. J. (2002). <em>Accuracy and Stability of Numerical Algorithms</em> (2nd ed.), Chapter 20. SIAM.</li>
+  <li>Longley, J. W. (1967). An appraisal of least squares programs for the electronic computer from the point of view of the user. <em>Journal of the American Statistical Association</em>, 62(319), 819–841.</li>
+  <li>R documentation: <code>?qr</code>, <code>?kappa</code> and <code>?solve</code>.</li>
+</ul>
+
+{% endraw %}
+  <div class="lesson-nav">
+    <a class="btn btn-outline" href="/code-lab/intermediate/testing/reference-check/">← Exercise 8.3: Check against a reference</a>
+    <a class="btn" href="/code-lab/intermediate/linear-algebra/redundant-columns/">Exercise 9.2: Redundant columns →</a>
+  </div>
+</div>
+</section>
+
+<script src="/js/code-lab.js" defer></script>

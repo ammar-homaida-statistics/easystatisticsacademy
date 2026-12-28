@@ -138,11 +138,11 @@ translation_pair: assumption-outliers
     </p>
 
     <p>
-      That single point may substantially change the estimated regression line.
+      How much this point changes the line depends on where it lies on the x-axis. Take x = 1 to 11 with all points on the line 50 + 4x, and raise one point by 30.
     </p>
 
     <p>
-      The effect can be surprisingly large.
+      If it is the point in the middle (x = 6), the slope stays exactly 4 and the whole line moves up by 2.73. If it is the last point (x = 11), the slope rises from 4 to 5.36. The error is the same, and only the position differs.
     </p>
 
     <h2>Outliers in the Outcome Variable</h2>
@@ -371,7 +371,7 @@ translation_pair: assumption-outliers
     </p>
 
     <p>
-      Extremely large absolute values warrant investigation.
+      Large absolute values warrant investigation, but fixed limits such as 3 need care in small samples. A residual divided by its own standard error, computed from the same fit, can never exceed √(n − p), where p is the number of coefficients. For a straight line fitted to n = 10 points the maximum is √8 = 2.83, so no outlier, however extreme, can reach 3. Studentized residuals that leave the point out of the error estimate have no such limit.
     </p>
 
     <h2>Cook's Distance</h2>
@@ -510,7 +510,7 @@ translation_pair: assumption-outliers
 
         <li>Outliers are not necessarily errors</li>
 
-        <li>Some outliers can strongly influence regression results</li>
+        <li>An outlier at the edge of the x-range can change the slope strongly; the same outlier in the middle moves only the level</li>
 
         <li>Leverage refers to unusual predictor values</li>
 

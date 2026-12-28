@@ -438,11 +438,11 @@ translation_pair: assumption-homoscedasticity
     <h2>Homoscedasticity vs Independence</h2>
 
     <p>
-      Independence concerns relationships among observations.
+      Independence concerns relationships among the errors of different observations.
     </p>
 
     <p>
-      Homoscedasticity concerns the spread of residuals.
+      Homoscedasticity concerns the spread of the errors.
     </p>
 
     <p>

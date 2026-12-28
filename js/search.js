@@ -5,8 +5,10 @@
   if (!input || !box || !status) return;
   const AR = document.documentElement.lang === "ar";
 
-  let pages = [];
-  let state = "idle"; // idle, loading, ready or error
+  // One index per language. State: idle, loading, ready or error.
+  const english = { url: "/en/search.json", state: "idle", pages: [] };
+  const arabic = { url: "/ar/search.json", state: "idle", pages: [] };
+  const own = AR ? arabic : english;
   let dismissed = false;
   const normalize = (text) => text.normalize("NFKC")
     .replace(/[‘’]/g, "'").replace(/\s+/g, " ").trim().toLowerCase();
@@ -71,16 +73,20 @@
     const q = normalize(query);
     if (!q) return close();
     dismissed = false;
-    load(); // starts the download once; no effect afterwards
-    if (state === "loading") return message(AR ? "جارٍ تحميل البحث…" : "Loading search…");
-    if (state === "error") return message(AR ? "البحث غير متاح مؤقتًا. يُرجى المحاولة مرة أخرى." : "Search is temporarily unavailable. Please try again.");
+    // Arabic letters: the Arabic index. Latin letters: the English index, and on an
+    // Arabic page both, because Arabic lessons contain names such as SciPy.
+    const wanted = /[\u0600-\u06ff]/.test(q) ? [arabic] : AR ? [arabic, english] : [english];
+    const loading = () => message(AR ? "جارٍ تحميل البحث…" : "Loading search…");
+    wanted.forEach(load); // starts each download once; no effect afterwards
+    if (wanted.some((index) => index.state === "loading")) return loading();
+    if (wanted.every((index) => index.state === "error")) return message(AR ? "البحث غير متاح مؤقتًا. يُرجى المحاولة مرة أخرى." : "Search is temporarily unavailable. Please try again.");
 
     // Favor exact and contiguous matches. Only if a phrase is absent, match
     // every unique query word across title/content, irrespective of word order.
     // Index normalization remains a one-time operation after fetch.
     // Within the same rank, pages in the language of the current page come first.
     const terms = [...new Set(q.split(" ").filter(Boolean))];
-    const matches = pages.map((page) => {
+    const find = (indexes) => indexes.flatMap((index) => index.pages).map((page) => {
       const title = page.normalizedTitle;
       const content = page.normalizedContent;
       const rank = title === q ? 0 :
@@ -92,6 +98,14 @@
       return { page, rank, foreign: page.url.startsWith("/ar/") === AR ? 0 : 1 };
     }).filter((match) => match.rank < 6)
       .sort((a, b) => a.rank - b.rank || a.foreign - b.foreign).slice(0, 8);
+
+    let matches = find(wanted);
+    if (!matches.length && wanted.length === 1) { // nothing found: try the other language
+      const other = wanted[0] === arabic ? english : arabic;
+      load(other);
+      if (other.state === "loading") return loading();
+      matches = find([other]);
+    }
 
     if (!matches.length) return message(AR ? "لم يُعثر على نتائج." : "No results found.");
     box.replaceChildren();
@@ -119,8 +133,8 @@
   const visibleLinks = () => box.hidden ? [] : Array.from(box.querySelectorAll("a.search-item"));
   input.addEventListener("input", () => search(input.value));
   input.addEventListener("focus", () => {
-    if (state === "error") state = "idle"; // a new visit to the field may try again
-    load();
+    for (const index of [english, arabic]) if (index.state === "error") index.state = "idle"; // a new visit may try again
+    load(own);
     search(input.value);
   });
   input.addEventListener("keydown", (event) => {
@@ -161,14 +175,14 @@
     if (!box.contains(event.target) && event.target !== input) close();
   });
 
-  // The index holds the text of every page. It is fetched when a visitor first
+  // An index holds the text of every page in one language. It is fetched when a visitor first
   // uses the search field, not on every page view; "no-cache" lets the browser
   // reuse its copy after the server confirms that it is still current.
-  async function load() {
-    if (state !== "idle") return;
-    state = "loading";
+  async function load(target) {
+    if (target.state !== "idle") return;
+    target.state = "loading";
     try {
-      const response = await fetch("/search.json", { cache: "no-cache" });
+      const response = await fetch(target.url, { cache: "no-cache" });
       if (!response.ok) throw new Error("Search index request failed");
       const index = await response.json();
       if (!Array.isArray(index) || !index.every((page) =>
@@ -177,7 +191,7 @@
         !page.url.startsWith("//") && new URL(page.url, location.origin).origin === location.origin)) {
         throw new Error("Invalid search index");
       }
-      pages = index.map((page) => {
+      target.pages = index.map((page) => {
         const title = decodeEntities(page.title);
         const content = decodeEntities(page.content);
         return {
@@ -186,9 +200,9 @@
           normalizedContent: normalize(content)
         };
       });
-      state = "ready";
+      target.state = "ready";
     } catch (error) {
-      state = "error";
+      target.state = "error";
     }
     // Re-run the current query, including one entered before the index arrived.
     if (!dismissed) search(input.value);
@@ -196,7 +210,7 @@
 
   // Text typed before this script ran, or restored by the browser.
   if (document.activeElement === input || input.value.trim()) {
-    load();
+    load(own);
     search(input.value);
   }
 })();

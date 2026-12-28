@@ -5,8 +5,8 @@ require "json"
 
 Liquid::Template.register_filter(Jekyll::Filters)
 # __dir__ is .github/scripts; the repository root is two directories above it.
-source = File.read(File.expand_path("../../search.json", __dir__))
-source = source.sub(/\A---\r?\n.*?\r?\n---\r?\n/m, "")
+# The template is shared by /search.json, /en/search.json and /ar/search.json since batch #151.
+source = File.read(File.expand_path("../../_includes/search-index.json", __dir__))
 lesson = { "title" => "Bayes' theorem: \"β\" & probability", "url" => "/probability/conditional/bayes-theorem/",
            "content" => "<p>Probability\n and statistics.</p><script>not_searchable()</script>" }
 untitled = { "url" => "/untitled.html" }
@@ -24,6 +24,12 @@ untitled = { "url" => "/untitled.html" }
     raise "Whitespace joined words" unless page["content"].include?("Probability and statistics.")
   end
 end
+# The two language indexes split the full index without loss or overlap.
+mixed = [lesson, lesson.merge("url" => "/ar/one/"), untitled, lesson.merge("url" => "/art/"), lesson.merge("url" => "/ar/")]
+urls = ->(lang) { JSON.parse(Liquid::Template.parse(source).render!("site" => { "pages" => mixed }, "index_lang" => lang)).map { |page| page["url"] } }
+raise "Wrong English index" unless urls.call("en") == ["/probability/conditional/bayes-theorem/", "/art/"]
+raise "Wrong Arabic index" unless urls.call("ar") == ["/ar/one/", "/ar/"]
+raise "Wrong full index" unless urls.call(nil).length == 4
 puts "PASS: six Liquid/JSON cases, including trailing untitled pages, escaping, and script filtering."
 
 

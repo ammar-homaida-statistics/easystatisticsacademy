@@ -119,7 +119,7 @@ class CodeLab(unittest.TestCase):
         x=[2,4,4,4,5,5,7,9];self.assertEqual(sum((Fraction(v)-5)**2 for v in x)/7,Fraction(32,7))
         for n in (3,10):self.assertAlmostEqual((2/n)**2/(2*(1/n)**2/(n-1)),2*n-2)         # equal sizes and variances: Welch df = n1 + n2 - 2
     def test_navigation(self):
-        chain=["/code-lab/intermediate/simulation/monte-carlo-error/"]+[TS+s+"/" for s in EXS]+["/code-lab/intermediate/"]
+        chain=["/code-lab/intermediate/simulation/monte-carlo-error/"]+[TS+s+"/" for s in EXS]+["/code-lab/intermediate/linear-algebra/normal-equations-or-qr/"]
         for a,b in zip(chain,chain[1:]):self.assertIn('<a class="btn" href="%s">'%b,raw(a.strip("/")+"/index.html"))
         for a,b in zip(chain,chain[1:-1]):self.assertIn('<a class="btn btn-outline" href="%s">'%a,raw(b.strip("/")+"/index.html"))
         for s in EXS:

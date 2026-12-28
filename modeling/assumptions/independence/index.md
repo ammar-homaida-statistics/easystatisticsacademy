@@ -81,15 +81,15 @@ translation_pair: assumption-independence
     <h2>What Is Independence?</h2>
 
     <p>
-      The independence assumption states that observations are not systematically related to one another.
+      The independence assumption concerns the errors of the model: given the predictors, the error of one observation carries no information about the error of another.
     </p>
 
     <p>
-      Each observation should contribute unique information to the analysis.
+      The outcomes themselves may look related. Two people with the same study hours have similar expected scores, and the model already accounts for that.
     </p>
 
     <p>
-      Knowing one observation should not automatically reveal information about another observation.
+      The question is whether something is still shared after the predictors have been taken into account.
     </p>
 
     <div class="concept-box">
@@ -97,7 +97,7 @@ translation_pair: assumption-independence
       <strong>Main idea:</strong>
 
       <p>
-        Independence means that observations do not exhibit systematic dependence that would distort estimation, uncertainty calculations, or statistical inference.
+        Independence means that the errors of different observations are unrelated, given the predictors. We cannot see the errors, so we judge this from the study design and the residuals.
       </p>
 
     </div>
@@ -227,11 +227,11 @@ translation_pair: assumption-independence
     </p>
 
     <p>
-      Autocorrelation occurs when residuals or observations are correlated with their past values.
+      A series is autocorrelated when its values are correlated with earlier values of the same series.
     </p>
 
     <p>
-      This violates the independence assumption.
+      Autocorrelated errors violate the independence assumption. An autocorrelated outcome alone does not. Take a steady trend plus independent errors over 50 time points, with a slope of 0.1 error SDs per step. In 100,000 simulated samples, neighboring outcomes had an average correlation of 0.63, yet the usual 95% interval for the slope covered the truth 95.0% of the time. The trend is in the model, so nothing dependent is left in the errors.
     </p>
 
     <h2>Clustered Data</h2>
@@ -477,7 +477,7 @@ d=\frac{\sum_{t=2}^{n}(e_t-e_{t-1})^2}{\sum_{t=1}^{n}e_t^2}
     <h2>The Bigger Picture</h2>
 
     <p>
-      Regression assumes that observations provide independent information.
+      Regression assumes that the errors of different observations are independent, given the predictors.
     </p>
 
     <p>
@@ -493,7 +493,7 @@ d=\frac{\sum_{t=2}^{n}(e_t-e_{t-1})^2}{\sum_{t=1}^{n}e_t^2}
       <strong>Core message:</strong>
 
       <p>
-        The independence assumption requires observations to contribute separate information. Violations distort standard errors, confidence intervals, and hypothesis tests. Positive dependence, the most common kind, often makes uncertainty appear smaller than it truly is.
+        The independence assumption concerns the errors: given the predictors, one error says nothing about another. Violations distort standard errors, confidence intervals, and hypothesis tests. Positive dependence, the most common kind, often makes uncertainty appear smaller than it truly is.
       </p>
 
     </div>
@@ -501,11 +501,11 @@ d=\frac{\sum_{t=2}^{n}(e_t-e_{t-1})^2}{\sum_{t=1}^{n}e_t^2}
     <h2>Looking Ahead</h2>
 
     <p>
-      Another important regression assumption concerns the variability of residuals.
+      Another important regression assumption concerns the variability of the errors.
     </p>
 
     <p>
-      Regression assumes that residuals have roughly constant variance across different predictor values.
+      Regression assumes that the errors have the same variance at every value of the predictors.
     </p>
 
     <p>
@@ -520,13 +520,13 @@ d=\frac{\sum_{t=2}^{n}(e_t-e_{t-1})^2}{\sum_{t=1}^{n}e_t^2}
 
       <ul class="bullets">
 
-        <li>Independence means observations do not provide redundant information</li>
+        <li>Independence concerns the errors, given the predictors, not the outcomes themselves</li>
 
         <li>Positive dependence usually reduces the effective amount of information in a dataset</li>
 
         <li>Common sources include repeated measures, clusters, and time-series data</li>
 
-        <li>Autocorrelation is a common form of dependence in time-series data</li>
+        <li>Autocorrelated errors are a common form of dependence in time-series data; a trend that the model contains is not</li>
 
         <li>Violations often affect standard errors and hypothesis tests more than coefficient estimates</li>
 

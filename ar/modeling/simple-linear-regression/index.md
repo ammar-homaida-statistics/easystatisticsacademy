@@ -114,6 +114,59 @@ translation_pair: simple-linear-regression-hub
 </div>
 </div></section>
 
+<section class="section" id="self-check" aria-labelledby="esa-slr-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-slr-check" data-self-check>
+    <h2 id="esa-slr-check-heading">اختبر فهمك: الانحدار الخطي البسيط</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح، وعلى رابط الدرس لمراجعته. لا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="c" data-lesson="/ar/modeling/simple-linear-regression/slope/" data-title="الميل">
+      <legend>1. ميل خط المربعات الصغرى يساوي 0. ماذا تستنتج؟</legend>
+      <label><input type="radio" name="esa-slr-check-1" value="a" data-why="للعلاقة ⁦y = x²⁩ مع قيم x موزعة بانتظام من ⁦−1⁩ إلى 1 يكون الميل 0، مع أن x يحدد y."> <span>لا تعتمد النتيجة على المتنبئ بأي شكل.</span></label>
+      <label><input type="radio" name="esa-slr-check-1" value="b" data-why="إذا تغيّر كلا المتغيرين فالارتباط معرّف، وهو يساوي 0 أيضًا."> <span>معامل الارتباط غير معرّف.</span></label>
+      <label><input type="radio" name="esa-slr-check-1" value="c" data-why="يصف الميل الجزء المستقيم وحده من العلاقة. انظر إلى الرسم."> <span>لا يوجد اتجاه خطي في هذه البيانات، لكن قد يوجد اتجاه منحنٍ.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/modeling/simple-linear-regression/intercept/" data-title="الحد الثابت">
+      <legend>2. تتراوح مساحات المنازل في البيانات بين 80 و400 متر مربع. والحد الثابت في نموذج السعر ⁦−20,000⁩. ما معناه؟</legend>
+      <label><input type="radio" name="esa-slr-check-2" value="a" data-why="لا يوجد منزل مساحته 0، والقيمة 0 بعيدة عن مدى البيانات."> <span>يحدد موضع الخط، لكنه ليس سعر منزل حقيقي.</span></label>
+      <label><input type="radio" name="esa-slr-check-2" value="b" data-why="غياب معنى واقعي للحد الثابت لا يجعل النموذج خاطئًا داخل مدى البيانات."> <span>النموذج خاطئ لأن الأسعار لا تكون سالبة.</span></label>
+      <label><input type="radio" name="esa-slr-check-2" value="c" data-why="مساحة أصغر منزل 80 مترًا مربعًا لا 0، ويشمل سعره المتنبأ به أيضًا الميل مضروبًا في 80."> <span>سعر أصغر منزل هو ⁦−20,000⁩.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/modeling/simple-linear-regression/residuals/" data-title="البواقي">
+      <legend>3. لا تُظهر البواقي أي نمط. ماذا يخبرك ذلك؟</legend>
+      <label><input type="radio" name="esa-slr-check-3" value="a" data-why="قد يكون متنبئ مهم غائبًا. وإذا لم يرتبط بالمتنبئات الموجودة بقيت البواقي عشوائية المظهر."> <span>يفسّر النموذج معظم التغير.</span></label>
+      <label><input type="radio" name="esa-slr-check-3" value="b" data-why="يتعلق غياب النمط بشكل النموذج، لا بمقدار التغير المفسَّر."> <span>لا توجد علامة على شكل خاطئ للمتنبئات الموجودة في النموذج.</span></label>
+      <label><input type="radio" name="esa-slr-check-3" value="c" data-why="قد تكون الأخطاء كبيرة ومن دون أي نمط."> <span>سيتنبأ النموذج بالحالات الجديدة بدقة.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/modeling/simple-linear-regression/r-squared/" data-title="معامل التحديد">
+      <legend>4. لاءمت خطًا على نقطتين تختلفان في x وفي y. ما قيمة R²؟</legend>
+      <label><input type="radio" name="esa-slr-check-4" value="a" data-why="يمر خط بأي نقطتين كهاتين. ولا يقول ذلك شيئًا عن حالة ثالثة."> <span>1 دائمًا</span></label>
+      <label><input type="radio" name="esa-slr-check-4" value="b" data-why="مع نقطتين يكون R² مساويًا 1 مهما كان المجتمع."> <span>مربع الارتباط في المجتمع</span></label>
+      <label><input type="radio" name="esa-slr-check-4" value="c" data-why="مع نقطتين فقط لا يمكن أن تظهر قوة العلاقة."> <span>تتوقف على قوة العلاقة</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/modeling/simple-linear-regression/correlation-vs-regression/" data-title="الارتباط مقابل الانحدار">
+      <legend>5. ميل انحدار y على x يساوي 0.6 ومعامل الارتباط 0.775. ما ميل انحدار x على y؟</legend>
+      <label><input type="radio" name="esa-slr-check-5" value="a" data-why="خط الانحدار الثاني ليس الخط الأول مقلوبًا، إلا إذا كان الارتباط 1 أو ⁦−1⁩."> <span>⁦1 / 0.6 = 1.667⁩</span></label>
+      <label><input type="radio" name="esa-slr-check-5" value="b" data-why="لا يتساوى الميلان إلا إذا تساوى الانحرافان المعياريان للمتغيرين."> <span>0.6</span></label>
+      <label><input type="radio" name="esa-slr-check-5" value="c" data-why="حاصل ضرب الميلين هو ⁦r² = 0.6⁩، فالميل الآخر ⁦0.6 / 0.6 = 1.0⁩."> <span>نحو 1.0</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/modeling/simple-linear-regression/prediction/" data-title="التنبؤ">
+      <legend>6. زادت العيّنة من 50 إلى 5,000 طالب. ماذا يحدث لفترة التنبؤ 95% لطالب جديد واحد؟</legend>
+      <label><input type="radio" name="esa-slr-check-6" value="a" data-why="هذا صحيح لفترة الثقة للمتوسط، لا لفترة حالة جديدة واحدة."> <span>يتقلص عرضها نحو 0.</span></label>
+      <label><input type="radio" name="esa-slr-check-6" value="b" data-why="تباين خطأ الطالب الجديد نفسه لا يعتمد على حجم العيّنة."> <span>تضيق قليلًا فقط.</span></label>
+      <label><input type="radio" name="esa-slr-check-6" value="c" data-why="ينطبق المعامل ⁦√100 = 10⁩ على فترة المتوسط."> <span>تصبح أضيق عشر مرات.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">ابدأ من جديد</button>
+    <noscript><p class="esa-noscript" role="note">يحتاج التصحيح إلى JavaScript. الإجابات الصحيحة: 1: الخيار الثالث؛ 2: الخيار الأول؛ 3: الخيار الثاني؛ 4: الخيار الأول؛ 5: الخيار الثالث؛ 6: الخيار الثاني.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <section class="section section-slim"><div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/modeling/foundations/">→ الوحدة السابقة: أسس النمذجة</a>
 <a class="btn" href="/ar/modeling/multiple-regression/">الوحدة التالية: الانحدار المتعدد ←</a>

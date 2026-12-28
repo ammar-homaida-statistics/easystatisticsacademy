@@ -90,6 +90,59 @@ translation_pair: modeling-foundations-hub
 </div>
 </div></section>
 
+<section class="section" id="self-check" aria-labelledby="esa-mfound-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-mfound-check" data-self-check>
+    <h2 id="esa-mfound-check-heading">اختبر فهمك: أسس النمذجة</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح، وعلى رابط الدرس لمراجعته. لا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="b" data-lesson="/ar/modeling/foundations/what-is-a-model/" data-title="ما النموذج؟">
+      <legend>1. نموذج لأسعار المنازل يستعمل مساحة المنزل فقط ويهمل الحي. ماذا ينتج عن ذلك؟</legend>
+      <label><input type="radio" name="esa-mfound-check-1" value="a" data-why="لا يشمل أي نموذج كل شيء. ويُحكم على النموذج بمدى إجابته عن سؤاله إجابة كافية."> <span>النموذج عديم الفائدة حتى تُدرج كل المؤثرات.</span></label>
+      <label><input type="radio" name="esa-mfound-check-1" value="b" data-why="يجمع حد الخطأ ε كل ما لا تفسّره مساحة المنزل."> <span>قد يبقى مفيدًا، ويكون أثر الحي جزءًا من حد الخطأ.</span></label>
+      <label><input type="radio" name="esa-mfound-check-1" value="c" data-why="إهمال متغير لا يقول شيئًا عن أثره."> <span>ليس للحي أثر في الأسعار.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/modeling/foundations/variables/" data-title="المتغيرات">
+      <legend>2. تُخزَّن الرموز البريدية أعدادًا مثل 6010 و34000. ما نوع هذا المتغير؟</legend>
+      <label><input type="radio" name="esa-mfound-check-2" value="a" data-why="الأرقام وحدها لا تجعل المتغير كميًا. فمتوسط رمزين بريديين لا معنى له."> <span>كمي متصل</span></label>
+      <label><input type="radio" name="esa-mfound-check-2" value="b" data-why="الرمز الأكبر لا يعني مقدارًا أكبر من أي شيء، فلا يوجد ترتيب طبيعي."> <span>فئوي رتبي</span></label>
+      <label><input type="radio" name="esa-mfound-check-2" value="c" data-why="الأرقام تسميات لأماكن بلا ترتيب طبيعي."> <span>فئوي اسمي</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/modeling/foundations/signal-noise/" data-title="الإشارة والضجيج">
+      <legend>3. الانحراف المعياري لدرجات الامتحان 10. وتتنبأ بدرجة طالب جديد بمتوسط 400 طالب. ما الحجم المعتاد لخطأ هذا التنبؤ؟</legend>
+      <label><input type="radio" name="esa-mfound-check-3" value="a" data-why="يساوي ⁦10 √(1 + 1/400) = 10.01⁩. تجعل البيانات الأكثر المتوسط دقيقًا، لكن الدرجة الواحدة تبقى تتغير بمقدار 10 نقاط."> <span>نحو 10 نقاط</span></label>
+      <label><input type="radio" name="esa-mfound-check-3" value="b" data-why="المقدار ⁦10 / √400 = 0.5⁩ هو خطأ المتوسط، لا خطأ درجة جديدة واحدة."> <span>نحو 0.5 نقطة</span></label>
+      <label><input type="radio" name="esa-mfound-check-3" value="c" data-why="العيّنة الأكبر لا تجعل الدرجات الفردية أقل ضجيجًا."> <span>صفر تقريبًا، لأن 400 عيّنة كبيرة</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/modeling/foundations/parameters/" data-title="المعلمات">
+      <legend>4. في دراسة يبلغ الميل 6 نقاط لكل ساعة. ثم كُتب الخط نفسه لكل دقيقة فصار ميله 0.1. ما الذي تغيّر؟</legend>
+      <label><input type="radio" name="esa-mfound-check-4" value="a" data-why="تتعلق القوة بمدى قرب النقاط من الخط، والخط لم يتغير."> <span>أصبحت العلاقة أضعف.</span></label>
+      <label><input type="radio" name="esa-mfound-check-4" value="b" data-why="60 دقيقة في 0.1 تعطي 6 نقاط، مثل ساعة واحدة في 6."> <span>تغيّرت التنبؤات.</span></label>
+      <label><input type="radio" name="esa-mfound-check-4" value="c" data-why="يعتمد حجم الميل على الوحدات، فهو لا يقيس القوة."> <span>وحدة المتنبئ فقط.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/modeling/foundations/parameters/" data-title="المعلمات">
+      <legend>5. أي مما يأتي معلمة؟</legend>
+      <label><input type="radio" name="esa-mfound-check-5" value="a" data-why="هذه إحصاءة: تُعرف حالما تُقاس العيّنة."> <span>متوسط طول 200 بالغ قيست أطوالهم</span></label>
+      <label><input type="radio" name="esa-mfound-check-5" value="b" data-why="يصف المجتمع. وهو ثابت ومجهول عادةً."> <span>متوسط طول كل البالغين في البلد</span></label>
+      <label><input type="radio" name="esa-mfound-check-5" value="c" data-why="هذا أيضًا يُحسب من العيّنة."> <span>أكبر طول في العيّنة</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/modeling/foundations/prediction-vs-explanation/" data-title="التنبؤ مقابل التفسير">
+      <legend>6. استُبعد من النموذج متنبئ حقيقي لكنه ضعيف، والعيّنة صغيرة. ما الذي قد يحدث؟</legend>
+      <label><input type="radio" name="esa-mfound-check-6" value="a" data-why="تقدير معامل إضافي يزيد خطأ المعاينة. ويبقى تحيز الميل الآخر حتى مع بيانات أكثر."> <span>يتنبأ النموذج الأصغر تنبؤًا أفضل، لكن ميوله الأخرى قد تكون متحيزة.</span></label>
+      <label><input type="radio" name="esa-mfound-check-6" value="b" data-why="في مثال الدرس مع 20 حالة يتنبأ النموذج الخاطئ تنبؤًا أفضل قليلًا."> <span>لا بد أن يكون تنبؤ النموذج الأصغر أسوأ لأنه خاطئ.</span></label>
+      <label><input type="radio" name="esa-mfound-check-6" value="c" data-why="لا يضمن التنبؤ الجيد صحة الميول."> <span>تبقى الميول الأخرى غير متحيزة إذا كان التنبؤ جيدًا.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">ابدأ من جديد</button>
+    <noscript><p class="esa-noscript" role="note">يحتاج التصحيح إلى JavaScript. الإجابات الصحيحة: 1: الخيار الثاني؛ 2: الخيار الثالث؛ 3: الخيار الأول؛ 4: الخيار الثالث؛ 5: الخيار الثاني؛ 6: الخيار الأول.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <section class="section section-slim"><div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/">→ فهرس الدروس العربية</a>
 <a class="btn" href="/ar/modeling/simple-linear-regression/">الوحدة التالية: الانحدار الخطي البسيط ←</a>

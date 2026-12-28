@@ -527,7 +527,7 @@ localStorage.setItem(KEY, JSON.stringify({
     </p>
 
     <p>
-      If residuals appear random, the model may already be capturing most of the available signal.
+      If residuals appear random, the plots show no sign of a wrong form for the predictors in the model. That does not mean most of the signal has been captured. Suppose y = x + 3z + error, with x, z and the error independent and of variance 1. A model with x alone has R² of only 1/11 = 9%, and its residuals still look random, because z is unrelated to x. With z in the model, R² is 10/11 = 91%.
     </p>
 
     <h2>The Bigger Picture</h2>

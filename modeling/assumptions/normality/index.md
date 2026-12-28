@@ -433,7 +433,7 @@ translation_pair: assumption-normality
     <h2>Normality and Prediction</h2>
 
     <p>
-      Prediction is often less sensitive to normality violations than inference.
+      It depends on what is predicted. The predicted value itself does not need normal errors.
     </p>
 
     <p>
@@ -441,7 +441,7 @@ translation_pair: assumption-normality
     </p>
 
     <p>
-      Nevertheless, prediction intervals can be affected by severe departures from normality.
+      A prediction interval for one new case is different. It relies on the shape of the errors at every sample size, because the Central Limit Theorem helps averages, not single cases. Here normality matters more than it does for the coefficients.
     </p>
 
     <h2>Possible Solutions</h2>
@@ -538,7 +538,7 @@ translation_pair: assumption-normality
 
         <li>Formal normality tests should be interpreted cautiously</li>
 
-        <li>Prediction is often less sensitive to normality violations than inference</li>
+        <li>Predicted values do not need normal errors, but prediction intervals for single cases do, at every sample size</li>
 
         <li>Judge a Q-Q plot by its overall shape, not by one or two points</li>
 
