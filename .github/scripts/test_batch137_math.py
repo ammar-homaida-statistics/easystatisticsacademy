@@ -137,7 +137,7 @@ class Quizzes(unittest.TestCase):
         for f in ("self-check.js","table-scroll.js"):
             src=(ROOT/"js"/f).read_text(encoding="utf-8")
             for bad in ("innerHTML","fetch(","eval(","localStorage"):self.assertNotIn(bad,src)
-        self.assertEqual(layout_text(ROOT).count('<script src="/js/table-scroll.js" defer></script>'),1)
+        self.assertEqual(len(re.findall(r'<script src="/js/table-scroll\.js\?v=[0-9a-f]{8}" defer></script>',layout_text(ROOT))),1)  # versioned since #152
 
 class Arabic(unittest.TestCase):
     def main(self,t):

@@ -2,7 +2,7 @@
 layout: default
 title: مختبر البرمجة
 seo_title: "مختبر البرمجة: تمارين الإحصاء في R وPython"
-description: "تمارين عملية في R وPython للإحصاء: توقّع المخرجات، واكتب الشيفرة، واستعن بالتلميحات، ثم تحقق من إجابتك. تسعة تمارين متاحة بالعربية."
+description: "تمارين عملية في R وPython للإحصاء: توقّع المخرجات، واكتب الشيفرة، واستعن بالتلميحات، ثم تحقق من إجابتك. تمارين المستوى المبتدئ كلها بالعربية."
 permalink: /ar/code-lab/
 lang: ar
 sidebar: false
@@ -34,7 +34,7 @@ translation_pair: code-lab-section
 <section class="section" id="exercises">
   <div class="section-head">
     <h2>التمارين المتاحة بالعربية</h2>
-    <p>المجموعات 1 و2 و3 من المستوى المبتدئ: المتجهات والمصفوفات، وأنواع البيانات، وإطارات البيانات. وبقية التمارين متاحة بالإنجليزية، وتُترجم تدريجيًا.</p>
+    <p>المستوى المبتدئ كاملًا: 18 تمرينًا في ست مجموعات. وتمارين المستوى المتوسط متاحة بالإنجليزية.</p>
   </div>
 
   <div class="grid grid-3">
@@ -83,6 +83,51 @@ translation_pair: code-lab-section
       <p>صفوف تختفي وصفوف تتكرر عند الدمج، وفحصان يكشفان ذلك.</p>
       <a class="card-foot" href="/ar/code-lab/beginner/data-frames/joining-tables/">افتح التمرين 3.3 ←</a>
     </div>
+    <div class="card">
+      <h3>4.1 الانحراف المعياري</h3>
+      <p>لماذا تعطي R وNumPy قيمتين مختلفتين للأعداد نفسها، وكيف توحّدهما.</p>
+      <a class="card-foot" href="/ar/code-lab/beginner/describing-data/standard-deviation-divisor/">افتح التمرين 4.1 ←</a>
+    </div>
+    <div class="card">
+      <h3>4.2 المئينات والربيعات</h3>
+      <p>تسعة تعريفات لمئين العيّنة، وكيف تعيد إنتاج ربيعات كل برنامج.</p>
+      <a class="card-foot" href="/ar/code-lab/beginner/describing-data/quantiles-and-quartiles/">افتح التمرين 4.2 ←</a>
+    </div>
+    <div class="card">
+      <h3>4.3 تقريب الأعداد في التقارير</h3>
+      <p>التقريب إلى الزوجي، وأثر التخزين الثنائي، ومتى تقرّب.</p>
+      <a class="card-foot" href="/ar/code-lab/beginner/describing-data/rounding-for-reports/">افتح التمرين 4.3 ←</a>
+    </div>
+    <div class="card">
+      <h3>5.1 فترات المدرّج التكراري</h3>
+      <p>عدد الفترات وحدودها وقاعدة الحد، وكيف تحصل على المدرّج نفسه في اللغتين.</p>
+      <a class="card-foot" href="/ar/code-lab/beginner/first-plots/histogram-bins/">افتح التمرين 5.1 ←</a>
+    </div>
+    <div class="card">
+      <h3>5.2 القيم الشاذة في المخطط الصندوقي</h3>
+      <p>لماذا تكون النقطة نفسها شاذة في برنامج وعادية في آخر.</p>
+      <a class="card-foot" href="/ar/code-lab/beginner/first-plots/boxplot-outliers/">افتح التمرين 5.2 ←</a>
+    </div>
+    <div class="card">
+      <h3>5.3 ترتيب مخطط الأعمدة</h3>
+      <p>الترتيب الأبجدي والترتيب بحسب التكرار والترتيب ذو المعنى.</p>
+      <a class="card-foot" href="/ar/code-lab/beginner/first-plots/bar-chart-order/">افتح التمرين 5.3 ←</a>
+    </div>
+    <div class="card">
+      <h3>6.1 دالتك الأولى</h3>
+      <p>القيمة المُعادة، وفحص المدخلات، والخطأ المعياري مع قيم مفقودة.</p>
+      <a class="card-foot" href="/ar/code-lab/beginner/functions-and-loops/first-function/">افتح التمرين 6.1 ←</a>
+    </div>
+    <div class="card">
+      <h3>6.2 الحلقات والمدخلات الفارغة</h3>
+      <p>لماذا يفشل <code dir="ltr">1:length(x)</code> مع متجه فارغ، وما البديل.</p>
+      <a class="card-foot" href="/ar/code-lab/beginner/functions-and-loops/loops-and-empty-input/">افتح التمرين 6.2 ←</a>
+    </div>
+    <div class="card">
+      <h3>6.3 حلقة أم شيفرة متجهية</h3>
+      <p>لماذا تحتاج <code dir="ltr">if</code> إلى قيمة واحدة، وكيف تختبر نسخة بأخرى.</p>
+      <a class="card-foot" href="/ar/code-lab/beginner/functions-and-loops/loop-or-vectorised/">افتح التمرين 6.3 ←</a>
+    </div>
   </div>
 </section>
 
@@ -99,8 +144,8 @@ translation_pair: code-lab-section
       <span class="clab-level-badge">المستوى 1</span>
       <h3>المبتدئ</h3>
       <p>المتجهات والمصفوفات، وأنواع البيانات، وإطارات البيانات، والملخصات والرسوم. أكثر سلوكيات R وPython مفاجأةً للمستخدمين الجدد.</p>
-      <p class="muted-mini">الحالة: متاح · 18 تمرينًا (9 منها بالعربية)</p>
-      <a class="card-foot" href="/code-lab/beginner/" hreflang="en" lang="en" dir="ltr">Open Beginner (English) →</a>
+      <p class="muted-mini">الحالة: متاح · 18 تمرينًا (كلها بالعربية)</p>
+      <a class="card-foot" href="/ar/code-lab/beginner/">افتح المستوى المبتدئ ←</a>
     </div>
 
     <div class="card">
@@ -161,7 +206,7 @@ translation_pair: code-lab-section
     </div>
     <div class="card card-muted">
       <h3>هل تريد دليلًا خطوة بخطوة؟</h3>
-      <p>يُبنى قسم البرمجيات خطوة بعد خطوة. وتنتقل أدلته الأربعة من ملف CSV إلى خط انحدار في R وPython. أما مختبر البرمجة فهو غرفة التدريب: تمارين قصيرة تحلها بنفسك.</p>
+      <p>يُبنى قسم البرمجيات خطوة بعد خطوة. وتنتقل أدلته الخمسة من ملف CSV إلى مقارنة المجموعات وخط انحدار في R وPython. أما مختبر البرمجة فهو غرفة التدريب: تمارين قصيرة تحلها بنفسك.</p>
       <a class="card-foot" href="/ar/software/">إلى قسم البرمجيات ←</a>
     </div>
     <div class="card card-muted">

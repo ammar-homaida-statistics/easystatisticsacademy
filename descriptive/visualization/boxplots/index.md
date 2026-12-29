@@ -377,7 +377,7 @@ translation_pair: vis-boxplots
     </p>
 
     <p>
-      This line divides the data into two equal halves.
+      About half of the observations lie on each side of this line.
     </p>
 
     <p>
@@ -455,6 +455,12 @@ translation_pair: vis-boxplots
 
     <p>
       Such observations are often displayed as individual points.
+    </p>
+
+    <p>
+      A flagged point is often nothing unusual. With the quartiles of this lesson, in simulated samples from a normal distribution,
+      at least one point was flagged in about 37% of the samples with n = 50 and 52% of those with n = 100.
+      For a strongly right-skewed (exponential) distribution and n = 50 it was about 90%.
     </p>
 
     <h2>What Boxplots Reveal</h2>

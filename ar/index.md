@@ -20,12 +20,13 @@ lang: ar
 <p><a href="/ar/learning-paths/beginner/">مسار التعلّم للمبتدئين</a></p>
 <p><a href="/ar/learning-paths/intermediate/">مسار التعلّم المتوسط</a></p>
 <p><a href="/ar/learning-paths/advanced/">مسار التعلّم المتقدم</a></p>
-<p><a href="/ar/software/"><strong>قسم البرمجيات الإحصائية — صفحة القسم بأربعة أدلة</strong></a></p>
+<p><a href="/ar/software/"><strong>قسم البرمجيات الإحصائية — صفحة القسم بخمسة أدلة</strong></a></p>
 <p><a href="/ar/glossary/"><strong>مسرد المصطلحات الإحصائية — 115 مصطلحًا بالعربية والإنجليزية مع بحث</strong></a></p>
 <p><a href="/ar/software/import-to-description/"><strong>البرمجيات، الدليل 1 — من ملف CSV إلى الوصف في R وPython</strong></a></p>
 <p><a href="/ar/software/compare-two-groups/"><strong>البرمجيات، الدليل 2 — مقارنة مجموعتين في R وPython</strong></a></p>
 <p><a href="/ar/software/two-categorical-variables/"><strong>البرمجيات، الدليل 3 — متغيران فئويان في R وPython</strong></a></p>
 <p><a href="/ar/software/simple-linear-regression/"><strong>البرمجيات، الدليل 4 — الانحدار الخطي البسيط في R وPython</strong></a></p>
+<p><a href="/ar/software/compare-several-groups/"><strong>البرمجيات، الدليل 5 — مقارنة عدة مجموعات في R وPython</strong></a></p>
 <p><a href="/ar/inference/classical-tests/"><strong>قسم الاختبارات الإحصائية الكلاسيكية — جميع الدروس وأداة اختيار الاختبار</strong></a></p>
 <p><a href="/ar/inference/classical-tests/post-hoc-tests-and-multiple-comparisons-preview/">الاختبارات اللاحقة والمقارنات المتعددة — توكي–كريمر وبونفيروني وهولم مع مختبرين تفاعليين</a></p>
 <p><a href="/ar/inference/classical-tests/one-way-anova-f-test/">تحليل التباين الأحادي واختبار F — مع تحليل ويلش ومختبر تفاعلي</a></p>
@@ -150,6 +151,7 @@ lang: ar
 <p><a href="/ar/modeling/extensions/glm/">النماذج الخطية المعمَّمة (GLMs) — درس عربي ومستكشف تفاعلي لفرط التشتت في انحدار بواسون</a></p>
 <p><a href="/ar/modeling/extensions/link-functions/">دوال الربط — درس عربي في الفرق بين تحويل المتوسط وتحويل البيانات</a></p>
 <p><a href="/ar/modeling/extensions/comparing-linear-and-logistic/">مقارنة الانحدار الخطي بالانحدار اللوجستي — درس عربي مع مثال يلائم النموذجين على البيانات نفسها</a></p>
+<p><a href="/ar/modeling/summary/">الانحدار — ملخص قصير للطباعة</a></p>
 <p><a href="/ar/modeling/case-study/">دراسة حالة — التنبؤ بجنس البطاريق بالانحدار اللوجستي في R وPython</a></p>
 <p><a href="/ar/modeling/extensions/bridge-to-machine-learning/">جسر إلى تعلم الآلة — درس عربي ختامي لوحدة التوسيعات</a></p>
 <p><a href="/ar/machine-learning/split-and-leakage/">تعلم الآلة، الوحدة 2 — تقسيم البيانات والتسرب — صفحة الوحدة بثلاثة دروس</a></p>
@@ -348,6 +350,7 @@ lang: ar
 <p><a href="/ar/applied-statistics/practice/context-and-domain-knowledge/">السياق والمعرفة بالمجال — درس عربي</a></p>
 <p><a href="/ar/applied-statistics/case-study/">دراسة حالة: من السؤال إلى التقرير — الإحصاء التطبيقي ببيانات حقيقية وبلغتي R وPython</a></p>
 <p><a href="/ar/code-lab/"><strong>مختبر البرمجة — تمارين في R وPython</strong></a></p>
+<p><a href="/ar/code-lab/beginner/"><strong>مختبر البرمجة: المستوى المبتدئ — 18 تمرينًا</strong></a></p>
 <p><a href="/ar/code-lab/beginner/vectors-and-arrays/recycling-and-broadcasting/">التمرين 1.1: إعادة التدوير والبث</a></p>
 <p><a href="/ar/code-lab/beginner/vectors-and-arrays/missing-values/">التمرين 1.2: القيم المفقودة</a></p>
 <p><a href="/ar/code-lab/beginner/vectors-and-arrays/comparing-decimals/">التمرين 1.3: مقارنة الأعداد العشرية</a></p>
@@ -357,6 +360,15 @@ lang: ar
 <p><a href="/ar/code-lab/beginner/data-frames/filtering-rows-with-missing-values/">التمرين 3.1: ترشيح الصفوف مع قيم مفقودة</a></p>
 <p><a href="/ar/code-lab/beginner/data-frames/grouped-summaries/">التمرين 3.2: الملخصات حسب المجموعات</a></p>
 <p><a href="/ar/code-lab/beginner/data-frames/joining-tables/">التمرين 3.3: دمج الجداول</a></p>
+<p><a href="/ar/code-lab/beginner/describing-data/standard-deviation-divisor/">التمرين 4.1: الانحراف المعياري</a></p>
+<p><a href="/ar/code-lab/beginner/describing-data/quantiles-and-quartiles/">التمرين 4.2: المئينات والربيعات</a></p>
+<p><a href="/ar/code-lab/beginner/describing-data/rounding-for-reports/">التمرين 4.3: تقريب الأعداد في التقارير</a></p>
+<p><a href="/ar/code-lab/beginner/first-plots/histogram-bins/">التمرين 5.1: فترات المدرّج التكراري</a></p>
+<p><a href="/ar/code-lab/beginner/first-plots/boxplot-outliers/">التمرين 5.2: القيم الشاذة في المخطط الصندوقي</a></p>
+<p><a href="/ar/code-lab/beginner/first-plots/bar-chart-order/">التمرين 5.3: ترتيب مخطط الأعمدة</a></p>
+<p><a href="/ar/code-lab/beginner/functions-and-loops/first-function/">التمرين 6.1: دالتك الأولى</a></p>
+<p><a href="/ar/code-lab/beginner/functions-and-loops/loops-and-empty-input/">التمرين 6.2: الحلقات والمدخلات الفارغة</a></p>
+<p><a href="/ar/code-lab/beginner/functions-and-loops/loop-or-vectorised/">التمرين 6.3: حلقة أم شيفرة متجهية</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-independence-test/">اختبار كاي تربيع للاستقلال — درس عربي ومختبر تفاعلي لجدول 2 × 2</a></p>

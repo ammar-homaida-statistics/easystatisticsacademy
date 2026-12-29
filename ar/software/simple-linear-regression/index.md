@@ -285,7 +285,8 @@ sprintf("slope %.2f min per km, 95%% CI %.2f to %.2f, n = %d, R-squared = %.2f",
 
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/ar/software/two-categorical-variables/">→ الدليل 3: متغيران فئويان</a>
-    <a class="btn" href="/ar/modeling/simple-linear-regression/">التالي: دروس الانحدار الخطي البسيط ←</a>
+    <a class="btn btn-outline" href="/ar/modeling/simple-linear-regression/">دروس الانحدار الخطي البسيط</a>
+    <a class="btn" href="/ar/software/compare-several-groups/">الدليل 5: مقارنة عدة مجموعات ←</a>
   </div>
 </div>
 </section>

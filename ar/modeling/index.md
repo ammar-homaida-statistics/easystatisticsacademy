@@ -322,6 +322,7 @@ translation_pair: modeling-section
       <p>اتبع تحليلًا واحدًا من السؤال إلى التقرير: التنبؤ بجنس البطاريق بالانحدار اللوجستي، مع اختبار النموذج على أعشاش لم يرها، بلغتي R وPython.</p>
 
       <a class="btn" href="/ar/modeling/case-study/">افتح دراسة الحالة</a>
+      <a class="btn btn-outline" href="/ar/modeling/summary/">ملخص الانحدار للطباعة</a>
 
     </div>
 

@@ -111,6 +111,7 @@
 /* Code is left-to-right on Arabic pages too, so the copy button stays on the right, clear of the first letters. */
 html[dir="rtl"] .clab-box { border-left: 1px solid var(--clab-border); border-right: 5px solid var(--clab-teal); }
 html[dir="rtl"] .clab pre, html[dir="rtl"] .clab code { direction: ltr; text-align: left; }
+.clab p code { overflow-wrap: anywhere; }
 
 @media (prefers-reduced-motion: reduce) { .clab * { transition: none !important; } }
 </style>

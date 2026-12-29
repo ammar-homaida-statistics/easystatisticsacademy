@@ -307,7 +307,7 @@ online     10  68.2  9.02    68.0</code></pre>
 
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/ar/software/">→ نظرة عامة على البرمجيات</a>
-    <a class="btn btn-outline" href="/code-lab/beginner/" hreflang="en" lang="en" dir="ltr">Practice: Code Lab, Beginner (English)</a>
+    <a class="btn btn-outline" href="/ar/code-lab/beginner/">للتدريب: مختبر البرمجة، المستوى المبتدئ</a>
     <a class="btn" href="/ar/software/compare-two-groups/">التالي: الدليل 2، مقارنة مجموعتين ←</a>
   </div>
 </div>

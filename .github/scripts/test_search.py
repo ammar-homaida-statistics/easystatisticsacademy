@@ -11,6 +11,7 @@ from functools import partial
 from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+import re
 from pathlib import Path
 import threading
 import unittest
@@ -104,7 +105,7 @@ class SearchTests(unittest.TestCase):
                     self.assertTrue((SITE / urlsplit(url).path.lstrip("/")).is_file(), (path, url))
                     styles.add(urlsplit(url).path)
             if 'id="site-search"' in source:
-                self.assertEqual(source.count('src="/js/search.js"'), 1)
+                self.assertEqual(len(re.findall(r'src="/js/search\.js(?:\?v=[0-9a-f]{8})?"', source)), 1)
                 self.assertNotIn("SimpleJekyllSearch(", source)
         # The refreshed homepage alone also loads a page-scoped stylesheet.
         self.assertEqual(styles, {"/css/style.css", "/css/home.css", "/css/paths.css", "/css/editorial.css"})

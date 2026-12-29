@@ -1175,6 +1175,12 @@
 - id: checking-assumptions
   en: /applied-statistics/assumptions/checking/
   ar: /ar/applied-statistics/assumptions/checking/
+- id: software-compare-several-groups
+  en: /software/compare-several-groups/
+  ar: /ar/software/compare-several-groups/
+- id: regression-summary
+  en: /modeling/summary/
+  ar: /ar/modeling/summary/
 - id: power-summary
   en: /inference/power-sample-size/summary/
   ar: /ar/inference/power-sample-size/summary/
@@ -1337,3 +1343,33 @@
 - id: codelab-joining-tables
   en: /code-lab/beginner/data-frames/joining-tables/
   ar: /ar/code-lab/beginner/data-frames/joining-tables/
+- id: codelab-standard-deviation-divisor
+  en: /code-lab/beginner/describing-data/standard-deviation-divisor/
+  ar: /ar/code-lab/beginner/describing-data/standard-deviation-divisor/
+- id: codelab-quantiles-and-quartiles
+  en: /code-lab/beginner/describing-data/quantiles-and-quartiles/
+  ar: /ar/code-lab/beginner/describing-data/quantiles-and-quartiles/
+- id: codelab-rounding-for-reports
+  en: /code-lab/beginner/describing-data/rounding-for-reports/
+  ar: /ar/code-lab/beginner/describing-data/rounding-for-reports/
+- id: codelab-histogram-bins
+  en: /code-lab/beginner/first-plots/histogram-bins/
+  ar: /ar/code-lab/beginner/first-plots/histogram-bins/
+- id: codelab-boxplot-outliers
+  en: /code-lab/beginner/first-plots/boxplot-outliers/
+  ar: /ar/code-lab/beginner/first-plots/boxplot-outliers/
+- id: codelab-bar-chart-order
+  en: /code-lab/beginner/first-plots/bar-chart-order/
+  ar: /ar/code-lab/beginner/first-plots/bar-chart-order/
+- id: codelab-first-function
+  en: /code-lab/beginner/functions-and-loops/first-function/
+  ar: /ar/code-lab/beginner/functions-and-loops/first-function/
+- id: codelab-loops-and-empty-input
+  en: /code-lab/beginner/functions-and-loops/loops-and-empty-input/
+  ar: /ar/code-lab/beginner/functions-and-loops/loops-and-empty-input/
+- id: codelab-loop-or-vectorised
+  en: /code-lab/beginner/functions-and-loops/loop-or-vectorised/
+  ar: /ar/code-lab/beginner/functions-and-loops/loop-or-vectorised/
+- id: code-lab-beginner-section
+  en: /code-lab/beginner/
+  ar: /ar/code-lab/beginner/

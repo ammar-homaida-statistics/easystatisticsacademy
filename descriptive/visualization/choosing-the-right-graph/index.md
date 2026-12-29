@@ -367,6 +367,29 @@ translation_pair: vis-choosing-the-right-graph
 
       <div class="card">
 
+        <h3>One Numerical Variable in Several Groups</h3>
+
+        <ul class="bullets">
+          <li>Side-by-side boxplots</li>
+          <li>Histograms on the same axis</li>
+          <li>Dot plot, if the groups are small</li>
+        </ul>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Two Categorical Variables</h3>
+
+        <ul class="bullets">
+          <li>Grouped bar chart</li>
+          <li>Stacked bars that each add up to 100%</li>
+        </ul>
+
+      </div>
+
+      <div class="card">
+
         <h3>Two Numerical Variables</h3>
 
         <ul class="bullets">

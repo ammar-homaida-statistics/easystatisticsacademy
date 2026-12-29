@@ -118,7 +118,7 @@ class CodeLab(unittest.TestCase):
         e,a=page("/code-lab/"),page("/ar/code-lab/");balanced(self,a,"home");cut=lambda t:re.sub(r'<!-- ARABIC EXERCISES -->.*?(?=<!-- LEVELS -->)',"",t,flags=re.S)
         for tag in ("h1","h2","h3","section","p"):self.assertEqual(len(re.findall("<%s[ >]"%tag,main(e))),len(re.findall("<%s[ >]"%tag,main(cut(a)))),tag)
         for s in EXS:self.assertIn('href="/ar%s%s/"'%(CL,s),a)
-        n=len(list((ROOT/"code-lab/beginner").glob("*/*/index.html")));m=len(list((ROOT/"ar/code-lab/beginner").glob("*/*/index.md")));self.assertIn("متاح · %d تمرينًا (%d منها بالعربية)"%(n,m),a)
+        n=len(list((ROOT/"code-lab/beginner").glob("*/*/index.html")));m=len(list((ROOT/"ar/code-lab/beginner").glob("*/*/index.md")));self.assertEqual(n,m);self.assertIn("متاح · %d تمرينًا (كلها بالعربية)"%n,a)  # complete since #152
     def test_no_english_sentences_remain(self):
         for u in ["/ar/code-lab/"]+["/ar"+CL+s+"/" for s in EXS]:
             t=re.sub(r'<a [^>]*lang="en".*?</a>|<(\w+)[^>]* dir="ltr"[^>]*>.*?</\1>|<pre.*?</pre>',"",page(u),flags=re.S);t=re.sub(r'\b[a-z-]+="[^"\u0600-\u06ff]*"',"",re.sub(r"^---.*?^---|\{%.*?%\}|<script.*?</script>|<!--.*?-->","",t,flags=re.S|re.M))

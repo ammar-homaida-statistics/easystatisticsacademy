@@ -17,7 +17,7 @@ translation_pair: software-section
       <div class="badge-row">
         <span class="badge">R</span>
         <span class="badge">Python</span>
-        <span class="badge">4 guides</span>
+        <span class="badge">5 guides</span>
       </div>
 
       <h1>Statistical Software</h1>
@@ -76,7 +76,8 @@ translation_pair: software-section
       <p><a class="btn btn-outline" href="/software/compare-two-groups/">Guide 2: comparing two groups</a></p>
       <p><a class="btn btn-outline" href="/software/two-categorical-variables/">Guide 3: two categorical variables</a></p>
       <p><a class="btn btn-outline" href="/software/simple-linear-regression/">Guide 4: simple linear regression</a></p>
-      <span class="pill">4 guides available · more planned</span>
+      <p><a class="btn btn-outline" href="/software/compare-several-groups/">Guide 5: comparing several groups</a></p>
+      <span class="pill">5 guides available · more planned</span>
     </div>
 
     <div class="card lesson-card">
@@ -92,7 +93,8 @@ translation_pair: software-section
       <p><a class="btn btn-outline" href="/software/compare-two-groups/">Guide 2: comparing two groups</a></p>
       <p><a class="btn btn-outline" href="/software/two-categorical-variables/">Guide 3: two categorical variables</a></p>
       <p><a class="btn btn-outline" href="/software/simple-linear-regression/">Guide 4: simple linear regression</a></p>
-      <span class="pill">4 guides available · more planned</span>
+      <p><a class="btn btn-outline" href="/software/compare-several-groups/">Guide 5: comparing several groups</a></p>
+      <span class="pill">5 guides available · more planned</span>
     </div>
 
     <div class="card lesson-card">

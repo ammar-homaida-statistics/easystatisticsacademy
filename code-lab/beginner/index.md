@@ -5,6 +5,8 @@ description: "Beginner R and Python exercises for statistics: vectors and arrays
 permalink: /code-lab/beginner/
 sidebar: false
 paths_styles: true
+learning_resource: true
+translation_pair: code-lab-beginner-section
 ---
 {% include code-lab-styles.html %}
 
@@ -17,6 +19,7 @@ paths_styles: true
     The building blocks of statistical programming in R and Python, and the behaviours that
     surprise new users most often. Each group takes about one hour.
   </p>
+  <p><a style="color:#fff;text-decoration:underline" href="/ar/code-lab/beginner/" lang="ar" dir="rtl">اقرأ هذه الصفحة بالعربية</a></p>
   <div class="esa-paths-actions">
     <a class="esa-paths-button esa-paths-button--primary" href="/code-lab/beginner/vectors-and-arrays/recycling-and-broadcasting/">Start with Exercise 1.1 →</a>
     <a class="esa-paths-button esa-paths-button--secondary" href="/code-lab/">Code Lab overview</a>
