@@ -244,8 +244,14 @@ into compact interval summaries.
     </ul>
 
     <p>
-      For whole-number data, the class boundaries lie halfway between adjacent classes.
+      For values that were counted or rounded to whole numbers, the class boundaries lie halfway between adjacent classes.
       Subtracting the stated limits (79 − 70 = 9) would understate the width by one unit.
+    </p>
+
+    <p>
+      Age in completed years is an exception, because it is rounded down. A person stays 79 until the 80th birthday, so the
+      class 70–79 runs from 70 up to 80. The boundaries are 70 and 80. The width is again 10, but the middle of the class is
+      75 and not 74.5.
     </p>
 
     <p>

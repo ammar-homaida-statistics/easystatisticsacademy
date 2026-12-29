@@ -123,6 +123,59 @@ translation_pair: diagnostics-hub
 </div>
 </div></section>
 
+<section class="section" id="self-check" aria-labelledby="esa-diag-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-diag-check" data-self-check>
+    <h2 id="esa-diag-check-heading">اختبر فهمك: تشخيص النماذج</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح، وعلى رابط الدرس لمراجعته. لا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="b" data-lesson="/ar/modeling/diagnostics/residuals/" data-title="البواقي">
+      <legend>1. بواقي نموذج كبيرة، و⁦R² = 10%⁩. هل يدل ذلك على أن النموذج خاطئ؟</legend>
+      <label><input type="radio" name="esa-diag-check-1" value="a" data-why="يعتمد حجم البواقي على الضجيج في النتيجة."> <span>نعم، فبواقي النموذج الجيد صغيرة.</span></label>
+      <label><input type="radio" name="esa-diag-check-1" value="b" data-why="ابحث عن أنماط في البواقي، لا عن حجمها فقط."> <span>لا، فقد يترك النموذج الصحيح تباينًا كبيرًا غير مفسَّر.</span></label>
+      <label><input type="radio" name="esa-diag-check-1" value="c" data-why="لا يوجد حد أدنى عام لقيمة R²."> <span>نعم، يجب ألا تقل R² عن ⁦50%⁩.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/modeling/diagnostics/nonlinearity/" data-title="تشخيص اللاخطية">
+      <legend>2. تتخذ البواقي مقابل القيم الملائَمة شكل حرف U. ما أول ما يُشتبه فيه؟</legend>
+      <label><input type="radio" name="esa-diag-check-2" value="a" data-why="يستحق حد منحنٍ أو تحويل أن يُجرَّب."> <span>شكل المتوسط خاطئ، كأن يكون حد منحنٍ غائبًا.</span></label>
+      <label><input type="radio" name="esa-diag-check-2" value="b" data-why="مخطط ⁦Q–Q⁩ هو أداة هذا السؤال."> <span>الأخطاء ليست طبيعية.</span></label>
+      <label><input type="radio" name="esa-diag-check-2" value="c" data-why="لا تُنتج التعددية الخطية نمطًا في هذا المخطط."> <span>المتنبئات مرتبطة خطيًا.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/modeling/diagnostics/heteroscedasticity/" data-title="تشخيص عدم تجانس التباين">
+      <legend>3. تتخذ البواقي شكل القمع، لكن المتوسط موصوف وصفًا صحيحًا. ماذا تغيّر الأخطاء المعيارية الحصينة؟</legend>
+      <label><input type="radio" name="esa-diag-check-3" value="a" data-why="لا تتغير إلا الأخطاء المعيارية. أما المربعات الصغرى الموزونة فتغيّر المعاملات."> <span>المعاملات</span></label>
+      <label><input type="radio" name="esa-diag-check-3" value="b" data-why="يبقى النموذج الملائَم وبواقيه كما هي."> <span>البواقي، إذ تصبح متساوية الانتشار</span></label>
+      <label><input type="radio" name="esa-diag-check-3" value="c" data-why="تبقى المعاملات كما هي."> <span>الأخطاء المعيارية والفترات والقيم الاحتمالية</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/modeling/diagnostics/leverage/" data-title="الرفع">
+      <legend>4. لحالة واحدة قيمة متطرفة للمتغير x، ونتيجتها تقع تمامًا على خط الحالات الأخرى. ما الصحيح؟</legend>
+      <label><input type="radio" name="esa-diag-check-4" value="a" data-why="يعتمد الرفع على x فقط، وقيمة x هنا متطرفة."> <span>رفع منخفض وتأثير عالٍ</span></label>
+      <label><input type="radio" name="esa-diag-check-4" value="b" data-why="الرفع قدرة على تغيير الخط، وهذه الحالة لا تستعملها."> <span>رفع عالٍ ولا تأثير في المعاملات</span></label>
+      <label><input type="radio" name="esa-diag-check-4" value="c" data-why="تتفق مع بقية الحالات وتزيد دقة الميل."> <span>ينبغي حذفها لأنها متطرفة.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/modeling/diagnostics/cooks-distance/" data-title="مسافة كوك">
+      <legend>5. تقع قيمتان شاذتان متشابهتان متقاربتين. لماذا قد تكون مسافة كوك صغيرة لكلتيهما؟</legend>
+      <label><input type="radio" name="esa-diag-check-5" value="a" data-why="يسمى ذلك الحجب. احذف مثل هذه الحالات معًا للتحقق."> <span>لأنها تحذف حالة واحدة في كل مرة، فتبقى الأخرى مثبّتة للخط.</span></label>
+      <label><input type="radio" name="esa-diag-check-5" value="b" data-why="هما تسحبان الخط في الاتجاه نفسه."> <span>لأن القيمتين الشاذتين تلغي إحداهما الأخرى.</span></label>
+      <label><input type="radio" name="esa-diag-check-5" value="c" data-why="تجمع مسافة كوك بين الرفع والبقية."> <span>لأنها لا تنظر إلا إلى x.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/modeling/diagnostics/diagnostic-workflow/" data-title="سير العمل التشخيصي">
+      <legend>6. حُذفت كل الحالات التي فيها ⁦|t| &gt; 2⁩ ثم لوئم النموذج من جديد. ماذا يحدث للقيم الاحتمالية؟</legend>
+      <label><input type="radio" name="esa-diag-check-6" value="a" data-why="تتجاوز نحو ⁦5%⁩ من الحالات السليمة تمامًا القيمة 2."> <span>تصبح أدق، لأن البيانات نظيفة.</span></label>
+      <label><input type="radio" name="esa-diag-check-6" value="b" data-why="حذف أكبر البواقي يجعل تباين الخطأ يبدو أصغر."> <span>لا تتغير.</span></label>
+      <label><input type="radio" name="esa-diag-check-6" value="c" data-why="هي تتجاهل الحذف. وفي محاكاة الدرس كانت ⁦11.4%⁩ دالة بدلًا من ⁦5%⁩."> <span>تكون أصغر من اللازم في المتوسط.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">ابدأ من جديد</button>
+    <noscript><p class="esa-noscript" role="note">يحتاج التصحيح إلى JavaScript. الإجابات الصحيحة: 1: الخيار الثاني؛ 2: الخيار الأول؛ 3: الخيار الثالث؛ 4: الخيار الثاني؛ 5: الخيار الأول؛ 6: الخيار الثالث.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <section class="section section-slim"><div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/modeling/assumptions/">→ الوحدة السابقة: افتراضات النموذج</a>
 <a class="btn" href="/ar/modeling/model-fit-comparison/">الوحدة التالية: ملاءمة النماذج ومقارنتها ←</a>

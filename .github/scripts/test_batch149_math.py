@@ -172,8 +172,8 @@ class LearningPaths(unittest.TestCase):
             for tag in ("h1","h2","h3","p","li","ul","section","div","a","strong"):self.assertEqual(len(re.findall("<%s[ >]"%tag,en)),len(re.findall("<%s[ >]"%tag,ar)),(u,tag))
             self.assertEqual([h.replace("/ar/","/",1) for h in re.findall(r'href="([^"]+)"',ar)],re.findall(r'href="([^"]+)"',en),u);self.assertEqual(nums(en),nums(ar),u)
     def test_lesson_counts(self):
-        """The three published Machine Learning blocks have three lessons each."""
-        ds=[d for d in (ROOT/"machine-learning").iterdir() if d.is_dir()];self.assertEqual(sorted(len([x for x in d.iterdir() if x.is_dir()]) for d in ds),[3,3,3])
-        self.assertIn("Curriculum overview: three blocks are published, with 3 lessons each",raw("learning-paths/index.md"));self.assertIn("three blocks with 3 lessons each",raw("learning-paths/advanced.md"));self.assertIn("3 of 6 blocks available",page("/machine-learning/"));self.assertEqual(page("/machine-learning/").count("Coming soon"),3)
+        """The four published Machine Learning blocks have three lessons each."""
+        ds=[d for d in (ROOT/"machine-learning").iterdir() if d.is_dir()];self.assertEqual(sorted(len([x for x in d.iterdir() if x.is_dir()]) for d in ds),[3,3,3,3])
+        self.assertIn("Curriculum overview: four blocks are published, with 3 lessons each",raw("learning-paths/index.md"));self.assertIn("four blocks with 3 lessons each",raw("learning-paths/advanced.md"));self.assertIn("4 of 6 blocks available",page("/machine-learning/"));self.assertEqual(page("/machine-learning/").count("Coming soon"),2)
 
 if __name__=="__main__":unittest.main()

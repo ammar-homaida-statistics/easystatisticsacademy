@@ -571,6 +571,59 @@ translation_pair: diagnostics-hub
 
 </section>
 
+<section class="section" id="self-check" aria-labelledby="esa-diag-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-diag-check" data-self-check>
+    <h2 id="esa-diag-check-heading">Check Your Understanding: Diagnostics</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="b" data-lesson="/modeling/diagnostics/residuals/" data-title="Residuals">
+      <legend>1. The residuals of a model are large, and R² is 10%. Does this show that the model is wrong?</legend>
+      <label><input type="radio" name="esa-diag-check-1" value="a" data-why="The size of the residuals depends on the noise in the outcome."> <span>Yes, a good model has small residuals.</span></label>
+      <label><input type="radio" name="esa-diag-check-1" value="b" data-why="Look for patterns in the residuals, not only at their size."> <span>No, a correct model can leave much unexplained variation.</span></label>
+      <label><input type="radio" name="esa-diag-check-1" value="c" data-why="There is no general minimum for R²."> <span>Yes, R² must be at least 50%.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/modeling/diagnostics/nonlinearity/" data-title="Diagnosing Nonlinearity">
+      <legend>2. The residuals against the fitted values follow a U-shape. What is the first suspicion?</legend>
+      <label><input type="radio" name="esa-diag-check-2" value="a" data-why="A curved term or a transformation is worth trying."> <span>The form of the mean is wrong, for example a missing curve.</span></label>
+      <label><input type="radio" name="esa-diag-check-2" value="b" data-why="A Q–Q plot is the tool for this question."> <span>The errors are not normal.</span></label>
+      <label><input type="radio" name="esa-diag-check-2" value="c" data-why="Collinearity does not produce a pattern in this plot."> <span>The predictors are collinear.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/modeling/diagnostics/heteroscedasticity/" data-title="Diagnosing Heteroscedasticity">
+      <legend>3. The residuals form a funnel, but the mean is described correctly. What do robust standard errors change?</legend>
+      <label><input type="radio" name="esa-diag-check-3" value="a" data-why="Only the standard errors change. Weighted least squares would change the coefficients."> <span>The coefficients</span></label>
+      <label><input type="radio" name="esa-diag-check-3" value="b" data-why="The fitted model and its residuals stay the same."> <span>The residuals, which become even</span></label>
+      <label><input type="radio" name="esa-diag-check-3" value="c" data-why="The coefficients stay the same."> <span>The standard errors, intervals and p-values</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/modeling/diagnostics/leverage/" data-title="Leverage">
+      <legend>4. One case has an extreme value of x, and its outcome lies exactly on the line of the other cases. What is true?</legend>
+      <label><input type="radio" name="esa-diag-check-4" value="a" data-why="Leverage depends only on x, and here x is extreme."> <span>Low leverage, high influence</span></label>
+      <label><input type="radio" name="esa-diag-check-4" value="b" data-why="Leverage is the potential to change the line. This case does not use it."> <span>High leverage, no influence on the coefficients</span></label>
+      <label><input type="radio" name="esa-diag-check-4" value="c" data-why="It agrees with the others and makes the slope more precise."> <span>It should be removed, because it is extreme.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/modeling/diagnostics/cooks-distance/" data-title="Cook's Distance">
+      <legend>5. Two similar outliers lie close together. Why can Cook’s distance be small for both?</legend>
+      <label><input type="radio" name="esa-diag-check-5" value="a" data-why="This is called masking. Delete such cases together as a check."> <span>It deletes one case at a time, and the other one still holds the line.</span></label>
+      <label><input type="radio" name="esa-diag-check-5" value="b" data-why="They pull in the same direction."> <span>Because two outliers cancel each other.</span></label>
+      <label><input type="radio" name="esa-diag-check-5" value="c" data-why="Cook’s distance combines the leverage and the residual."> <span>Because it looks only at x.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/modeling/diagnostics/diagnostic-workflow/" data-title="Diagnostic Workflow">
+      <legend>6. All cases with |t| &gt; 2 are deleted and the model is fitted again. What happens to its p-values?</legend>
+      <label><input type="radio" name="esa-diag-check-6" value="a" data-why="About 5% of perfectly good cases exceed 2."> <span>They become more accurate, because the data are clean.</span></label>
+      <label><input type="radio" name="esa-diag-check-6" value="b" data-why="Deleting the largest residuals makes the error variance look smaller."> <span>They do not change.</span></label>
+      <label><input type="radio" name="esa-diag-check-6" value="c" data-why="They ignore the deletion. In the lesson’s simulation 11.4% instead of 5% are significant."> <span>They are too small on average.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: second option; 2: first option; 3: third option; 4: second option; 5: first option; 6: third option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- NAVIGATION -->
 
 <section class="section section-slim">

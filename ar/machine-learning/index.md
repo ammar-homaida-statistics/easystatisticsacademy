@@ -30,7 +30,7 @@ translation_pair: machine-learning-section
       </p>
 
       <p class="muted-mini">
-        ثلاث وحدات متاحة من 6 • التقييم أولًا • مبني على النمذجة
+        أربع وحدات متاحة من 6 • التقييم أولًا • مبني على النمذجة
       </p>
 
       <div class="hero-actions">
@@ -127,7 +127,7 @@ translation_pair: machine-learning-section
       <p>
         قارن النماذج مقارنة صحيحة، واستخدم خطوط الأساس، وتجنب التحسينات الوهمية للنماذج المعقدة.
       </p>
-      <span class="pill">قريبًا</span>
+      <a class="btn btn-outline" href="/ar/machine-learning/model-comparison/">افتح الوحدة: 3 دروس</a>
     </div>
 
   </div>

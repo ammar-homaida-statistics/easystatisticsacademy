@@ -257,8 +257,7 @@ Small design choices can dramatically affect how easily readers understand a tab
   <strong>Important insight:</strong>
 
   <p>
-    Most table interpretation errors occur because context is missing,
-    not because calculations are wrong.
+    Readers can misread a table whose calculations are all correct, simply because context is missing.
   </p>
 
 </div>

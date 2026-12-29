@@ -114,6 +114,59 @@ translation_pair: extensions-hub
 </div>
 </div></section>
 
+<section class="section" id="self-check" aria-labelledby="esa-ext-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-ext-check" data-self-check>
+    <h2 id="esa-ext-check-heading">اختبر فهمك: التوسيعات</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح، وعلى رابط الدرس لمراجعته. لا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="c" data-lesson="/ar/modeling/extensions/odds/" data-title="الأرجحية">
+      <legend>1. احتمال حدث يساوي 0.8. ما أرجحيته؟</legend>
+      <label><input type="radio" name="esa-ext-check-1" value="a" data-why="هذا هو الاحتمال."> <span>0.8</span></label>
+      <label><input type="radio" name="esa-ext-check-1" value="b" data-why="هذه ⁦1/0.8⁩ لا ⁦0.8/0.2⁩."> <span>1.25</span></label>
+      <label><input type="radio" name="esa-ext-check-1" value="c" data-why="⁦0.8 / 0.2 = 4⁩: احتمال وقوعه يعادل أربعة أمثال احتمال عدم وقوعه."> <span>4</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/modeling/extensions/interpreting-logistic-coefficients/" data-title="تفسير المعاملات اللوجستية">
+      <legend>2. نسبة الأرجحية 2، والاحتمال قبل التغير 0.50. كم يصبح بعده؟</legend>
+      <label><input type="radio" name="esa-ext-check-2" value="a" data-why="الأرجحية هي التي تتضاعف، لا الاحتمال."> <span>1.00</span></label>
+      <label><input type="radio" name="esa-ext-check-2" value="b" data-why="تنتقل الأرجحية من 1 إلى 2، و⁦2/(1 + 2) = 0.67⁩."> <span>نحو 0.67</span></label>
+      <label><input type="radio" name="esa-ext-check-2" value="c" data-why="نسبة الأرجحية 2 ليست تغيرًا بنقطتين مئويتين."> <span>0.52</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/modeling/extensions/probability-vs-logit/" data-title="الاحتمال مقابل اللوجيت">
+      <legend>3. المتنبئ الخطي في نموذج لوجستي يساوي 0. ما الاحتمال المتوقع؟</legend>
+      <label><input type="radio" name="esa-ext-check-3" value="a" data-why="اللوجيت 0 يعني أرجحية تساوي 1."> <span>0.5</span></label>
+      <label><input type="radio" name="esa-ext-check-3" value="b" data-why="يحتاج الاحتمال 0 إلى لوجيت يساوي سالب ما لا نهاية."> <span>0</span></label>
+      <label><input type="radio" name="esa-ext-check-3" value="c" data-why="يحتاج الاحتمال 1 إلى لوجيت يساوي موجب ما لا نهاية."> <span>1</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/modeling/extensions/link-functions/" data-title="دوال الربط">
+      <legend>4. نتيجتا مجموعة هما 2 و8. لوئم نموذج بربط لوغاريتمي ومعلمة واحدة للمجموعة بالإمكان الأعظم لبواسون. ما المتوسط الذي يعطيه؟</legend>
+      <label><input type="radio" name="esa-ext-check-4" value="a" data-why="هذه نتيجة حساب متوسط لوغاريتمات البيانات ثم التحويل العكسي."> <span>4</span></label>
+      <label><input type="radio" name="esa-ext-check-4" value="b" data-why="تحوّل دالة الربط المتوسط، لا البيانات."> <span>5</span></label>
+      <label><input type="radio" name="esa-ext-check-4" value="c" data-why="هذا هو المتنبئ الخطي، والمتوسط هو قيمته الأسية."> <span>⁦log(5)⁩</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/modeling/extensions/glm/" data-title="النماذج الخطية المعمَّمة (GLMs)">
+      <legend>5. تباين بيانات عدّ يعادل ثلاثة أمثال متوسطها، لكن النموذج نموذج بواسون. ماذا يحدث لأخطائه المعيارية المعتادة؟</legend>
+      <label><input type="radio" name="esa-ext-check-5" value="a" data-why="يفترض النموذج تباينًا أقل من الموجود."> <span>تكون أكبر من اللازم.</span></label>
+      <label><input type="radio" name="esa-ext-check-5" value="b" data-why="لا تُصلح العيّنة الأكبر تباينًا خاطئًا."> <span>تكون صحيحة إذا كانت العيّنة كبيرة.</span></label>
+      <label><input type="radio" name="esa-ext-check-5" value="c" data-why="العامل هو ⁦√3⁩، ويسمى ذلك فرط التشتت."> <span>تكون أصغر من اللازم بعامل يبلغ نحو 1.7.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/modeling/extensions/logistic-regression/" data-title="الانحدار اللوجستي">
+      <legend>6. في مجموعة بيانات صغيرة وقع الحدث لكل حالة فيها ⁦x &gt; 5⁩ ولم يقع لغيرها. ماذا يحدث لميل الإمكان الأعظم؟</legend>
+      <label><input type="radio" name="esa-ext-check-6" value="a" data-why="هذا هو الانفصال التام. وقد يطبع البرنامج ميلًا كبيرًا جدًا بخطأ معياري ضخم."> <span>ليست له قيمة محدودة.</span></label>
+      <label><input type="radio" name="esa-ext-check-6" value="b" data-why="القيمة 5 هي موضع الفصل، لا الميل."> <span>يساوي 5.</span></label>
+      <label><input type="radio" name="esa-ext-check-6" value="c" data-why="للتقدير الكبير جدًا هنا خطأ معياري ضخم."> <span>يكون دقيقًا جدًا، لأن الفصل كامل.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">ابدأ من جديد</button>
+    <noscript><p class="esa-noscript" role="note">يحتاج التصحيح إلى JavaScript. الإجابات الصحيحة: 1: الخيار الثالث؛ 2: الخيار الثاني؛ 3: الخيار الأول؛ 4: الخيار الثاني؛ 5: الخيار الثالث؛ 6: الخيار الأول.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <section class="section section-slim"><div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/modeling/model-fit-comparison/">→ الوحدة السابقة: ملاءمة النماذج ومقارنتها</a>
 <a class="btn" href="/ar/">فهرس الدروس العربية ←</a>

@@ -163,7 +163,8 @@ math: true
     <div class="callout-copy">
       <h2>التالي</h2>
       <div class="pill-row" style="margin-top:1rem;">
-        <a class="btn" href="/ar/modeling/case-study/">دراسة حالة: نموذج يُختبر على أعشاش جديدة</a>
+        <a class="btn" href="/ar/machine-learning/model-comparison/">الوحدة 6: مقارنة النماذج وخطوط الأساس</a>
+        <a class="btn btn-outline" href="/ar/modeling/case-study/">دراسة حالة: نموذج يُختبر على أعشاش جديدة</a>
       </div>
     </div>
     <div class="callout-side">

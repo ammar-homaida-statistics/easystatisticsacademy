@@ -613,7 +613,8 @@ sidebar: false
     <h2>Measuring Association Strength</h2>
 
     <p>
-      A significant chi-square result indicates that an association exists.
+      A significant chi-square result is evidence of an association, not proof. When the variables are independent,
+      about 5% of tests at α = 0.05 are still significant.
     </p>
 
     <p>

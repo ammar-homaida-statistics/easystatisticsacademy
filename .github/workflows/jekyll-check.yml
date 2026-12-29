@@ -202,6 +202,8 @@ jobs:
         run: python -m unittest discover -s .github/scripts -p 'test_batch151_math.py' -v
       - name: Verify Batch 152 corrections, Arabic Code Lab groups 4 to 6, guide 5, regression summary and script versions
         run: python -m unittest discover -s .github/scripts -p 'test_batch152_math.py' -v
+      - name: Verify Batch 153 corrections, Arabic Code Lab Intermediate, model comparison block, self-checks and hidden MathML
+        run: python -m unittest discover -s .github/scripts -p 'test_batch153_math.py' -v
       - name: Verify homepage Courses and Code Lab showcase links, counts and markup
         run: python -m unittest discover -s .github/scripts -p 'test_home_showcase.py' -v
       - name: Inventory mathematical placeholders and reject new damage
@@ -480,6 +482,8 @@ jobs:
         run: python .github/scripts/test_batch151_browser.py --site _site
       - name: Check Batch 152 pages, Code Lab tabs, guide 5, summary, script versions and widths
         run: python .github/scripts/test_batch152_browser.py --site _site
+      - name: Check Batch 153 pages, model difference lab, self-checks, Code Lab tabs and widths
+        run: python .github/scripts/test_batch153_browser.py --site _site
       - name: Check homepage Courses and Code Lab tabs, keyboard, no-JS fallback and widths
         run: python .github/scripts/test_home_showcase_browser.py --site _site
 

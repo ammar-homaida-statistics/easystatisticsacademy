@@ -570,6 +570,59 @@ translation_pair: model-fit-comparison-hub
 
 </section>
 
+<section class="section" id="self-check" aria-labelledby="esa-mfit-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-mfit-check" data-self-check>
+    <h2 id="esa-mfit-check-heading">Check Your Understanding: Model Fit &amp; Comparison</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="c" data-lesson="/modeling/model-fit-comparison/r-squared/" data-title="R-Squared">
+      <legend>1. A column of random numbers is added to a regression with an intercept. What happens to R² on the same data?</legend>
+      <label><input type="radio" name="esa-mfit-check-1" value="a" data-why="Least squares can always ignore a column, so the fit never gets worse."> <span>It falls, because the column is useless.</span></label>
+      <label><input type="radio" name="esa-mfit-check-1" value="b" data-why="By chance the column is almost always a little correlated with the outcome."> <span>It stays exactly the same.</span></label>
+      <label><input type="radio" name="esa-mfit-check-1" value="c" data-why="So a higher R² alone is no reason to keep a predictor."> <span>It does not fall, and usually rises a little.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/modeling/model-fit-comparison/adjusted-r-squared/" data-title="Adjusted R-Squared">
+      <legend>2. One predictor is added. When does adjusted R² rise?</legend>
+      <label><input type="radio" name="esa-mfit-check-2" value="a" data-why="That is far weaker than significance at the 5% level."> <span>When its t statistic is above 1 or below −1</span></label>
+      <label><input type="radio" name="esa-mfit-check-2" value="b" data-why="The limit is 1, not about 2."> <span>Only when it is significant at the 5% level</span></label>
+      <label><input type="radio" name="esa-mfit-check-2" value="c" data-why="Adjusted R² charges for every parameter and can fall."> <span>Always, like R²</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/modeling/model-fit-comparison/overfitting/" data-title="Overfitting">
+      <legend>3. A polynomial of degree 9 is fitted to ten cases with different x-values, and R² = 1. What does this show?</legend>
+      <label><input type="radio" name="esa-mfit-check-3" value="a" data-why="It has reproduced the noise of these ten cases as well."> <span>The model predicts new cases perfectly.</span></label>
+      <label><input type="radio" name="esa-mfit-check-3" value="b" data-why="The fit would be perfect for any outcome."> <span>Only that ten coefficients can pass through ten points.</span></label>
+      <label><input type="radio" name="esa-mfit-check-3" value="c" data-why="Any ten values of y would give the same R²."> <span>The relationship is a polynomial of degree 9.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/modeling/model-fit-comparison/train-vs-test/" data-title="Train vs Test Performance">
+      <legend>4. Twenty models are compared on the test set, and the best has an accuracy of 87%. What is the problem with reporting 87%?</legend>
+      <label><input type="radio" name="esa-mfit-check-4" value="a" data-why="They were used for choosing, and this also uses them up."> <span>None, because the test data were not used for fitting.</span></label>
+      <label><input type="radio" name="esa-mfit-check-4" value="b" data-why="The best of many results is usually too high, not too low."> <span>The accuracy is too low.</span></label>
+      <label><input type="radio" name="esa-mfit-check-4" value="c" data-why="Report the result on data that played no part in the choice."> <span>The winner was probably lucky as well, so the value is too good on average.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/modeling/model-fit-comparison/aic-bic/" data-title="AIC and BIC">
+      <legend>5. With n = 1,000, AIC and BIC disagree about the size of the model. Which one chooses the smaller model?</legend>
+      <label><input type="radio" name="esa-mfit-check-5" value="a" data-why="AIC charges 2 per parameter, less than BIC does here."> <span>AIC</span></label>
+      <label><input type="radio" name="esa-mfit-check-5" value="b" data-why="It charges ln(1000) = 6.9 per parameter, AIC only 2."> <span>BIC</span></label>
+      <label><input type="radio" name="esa-mfit-check-5" value="c" data-why="For the same data only the two penalties differ."> <span>It depends on R².</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/modeling/model-fit-comparison/underfitting/" data-title="Underfitting">
+      <legend>6. A model performs weakly on the training data and equally weakly on the test data. What follows?</legend>
+      <label><input type="radio" name="esa-mfit-check-6" value="a" data-why="Try a more flexible model. If it does not help, noise is the likely reason."> <span>It may be too simple, or the outcome may be very noisy.</span></label>
+      <label><input type="radio" name="esa-mfit-check-6" value="b" data-why="A correct model of a noisy outcome looks the same."> <span>It is certainly too simple.</span></label>
+      <label><input type="radio" name="esa-mfit-check-6" value="c" data-why="Overfitting shows as a good training result and a clearly worse test result."> <span>It is overfitted.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: third option; 2: first option; 3: second option; 4: third option; 5: second option; 6: first option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- NAVIGATION -->
 
 <section class="section section-slim">
