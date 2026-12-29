@@ -569,6 +569,59 @@ translation_pair: multiple-regression-hub
 
 </section>
 
+<section class="section" id="self-check" aria-labelledby="esa-mr-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-mr-check" data-self-check>
+    <h2 id="esa-mr-check-heading">Check Your Understanding: Multiple Regression</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="a" data-lesson="/modeling/multiple-regression/why-multiple/" data-title="Why Multiple Regression?">
+      <legend>1. The outcome depends on x and on z. The two predictors are independent, and z is left out of the model. What happens to the slope of x?</legend>
+      <label><input type="radio" name="esa-mr-check-1" value="a" data-why="The effect of z becomes part of the error. A correlation between x and z would also bias the slope."> <span>It is still correct on average, but usually less precise.</span></label>
+      <label><input type="radio" name="esa-mr-check-1" value="b" data-why="A missing predictor biases the slope only if it is also correlated with x."> <span>It is biased, because a predictor is missing.</span></label>
+      <label><input type="radio" name="esa-mr-check-1" value="c" data-why="The residual variance grows, and the standard error of the slope with it."> <span>Nothing changes at all.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/modeling/multiple-regression/confounding/" data-title="Confounding">
+      <legend>2. x and y both influence a third variable c. What does adjusting for c do to the effect of x on y?</legend>
+      <label><input type="radio" name="esa-mr-check-2" value="a" data-why="A confounder is a common cause of x and y. Here c is a common effect."> <span>It removes confounding.</span></label>
+      <label><input type="radio" name="esa-mr-check-2" value="b" data-why="Some adjustments create bias. The causal roles of the variables decide."> <span>It does no harm, because more adjustment is safer.</span></label>
+      <label><input type="radio" name="esa-mr-check-2" value="c" data-why="A common effect is called a collider. Do not adjust for it."> <span>It can create a bias that was not there before.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/modeling/multiple-regression/multicollinearity/" data-title="Multicollinearity">
+      <legend>3. A predictor has a variance inflation factor of 4. How does its standard error compare with uncorrelated predictors, all else equal?</legend>
+      <label><input type="radio" name="esa-mr-check-3" value="a" data-why="The variance is four times as large, not the standard error."> <span>It is four times as large.</span></label>
+      <label><input type="radio" name="esa-mr-check-3" value="b" data-why="The standard error grows by the square root of the factor: √4 = 2."> <span>It is twice as large.</span></label>
+      <label><input type="radio" name="esa-mr-check-3" value="c" data-why="Correlated predictors do not bias the coefficients of a correct model."> <span>It is the same, but the coefficient is biased.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/modeling/multiple-regression/dummy-variables/" data-title="Dummy Variables">
+      <legend>4. A factor has four categories, and the model has an intercept. How many dummy variables are needed?</legend>
+      <label><input type="radio" name="esa-mr-check-4" value="a" data-why="Four dummy variables add up to the column of ones, so the coefficients are not unique."> <span>Four</span></label>
+      <label><input type="radio" name="esa-mr-check-4" value="b" data-why="The fourth category is the reference. Each coefficient is a difference from it."> <span>Three</span></label>
+      <label><input type="radio" name="esa-mr-check-4" value="c" data-why="One code forces equal steps between the categories."> <span>One, with the codes 1 to 4</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/modeling/multiple-regression/interactions/" data-title="Interactions">
+      <legend>5. A model contains x₁, x₂ and their product. What does the coefficient of x₁ alone describe?</legend>
+      <label><input type="radio" name="esa-mr-check-5" value="a" data-why="If 0 is not a meaningful value of x₂, center x₂ first."> <span>The slope of x₁ where x₂ = 0</span></label>
+      <label><input type="radio" name="esa-mr-check-5" value="b" data-why="That would hold only if x₂ were centered at its mean."> <span>The average slope of x₁ over all cases</span></label>
+      <label><input type="radio" name="esa-mr-check-5" value="c" data-why="With a product term the slope changes with x₂."> <span>The slope of x₁ for every value of x₂</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/modeling/multiple-regression/model-building/" data-title="Model Building">
+      <legend>6. Ten useless, independent predictors are each tested at the 5% level. How likely is at least one significant result?</legend>
+      <label><input type="radio" name="esa-mr-check-6" value="a" data-why="That is the probability for one test chosen in advance."> <span>5%</span></label>
+      <label><input type="radio" name="esa-mr-check-6" value="b" data-why="The probabilities cannot simply be added, because the events overlap."> <span>50%</span></label>
+      <label><input type="radio" name="esa-mr-check-6" value="c" data-why="1 − 0.95¹⁰ = 0.40. Reporting only the winner hides this."> <span>About 40%</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: first option; 2: third option; 3: second option; 4: second option; 5: first option; 6: third option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- NAVIGATION -->
 
 <section class="section section-slim">

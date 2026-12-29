@@ -57,6 +57,8 @@ translation_pair: fisher-exact
 <p>Zero observed cells are allowed when all margins remain positive. A row or column with total zero makes the usual 2×2 association calculation undefined. Neither method proves causality, and the underlying independence/sampling assumptions remain critical.</p>
 <h2>Yates' continuity correction</h2>
 <p>Yates' correction reduces each \(|O_{ij}-E_{ij}|\) by \(\min(0.5,\,|O_{ij}-E_{ij}|)\) before squaring, which moves Pearson's p-value towards Fisher's. It is often conservative: for the example table, the corrected p-value (0.00375) is larger than Fisher's two-sided exact p-value (0.00276). Many statisticians now prefer the exact test, or the uncorrected χ² when expected counts are adequate, to the corrected one; whichever is used should be stated.</p>
+<h2>Exact does not mean 5%</h2>
+<p>Fisher's test is conservative too. It guarantees that a true null hypothesis is rejected in <em>at most</em> 5% of samples at α = 0.05, but only a few tables are possible with fixed totals, so the actual rate is often far lower. For two independent groups of 20 with the same true proportion 0.5, Fisher's test rejects in 2.0% of samples and the uncorrected Pearson test in 4.3%. With 50 per group and a true proportion of 0.3, the rates are 3.1% and 5.0%. The price of the guarantee is lower power. The uncorrected test has no such guarantee: with 20 per group and a true proportion of 0.3 it rejects in 5.3%.</p>
 </div></section>
 <style>
 #esa-fisher-chi-lab{box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere}

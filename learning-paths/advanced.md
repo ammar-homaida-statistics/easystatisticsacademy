@@ -81,7 +81,7 @@ translation_pair: advanced-path-hub
     <div class="card">
       <div class="pill">Step 3</div>
       <h3>Machine Learning</h3>
-      <p class="muted-mini">Curriculum overview: three blocks with 3 lessons each are published; more are planned.</p>
+      <p class="muted-mini">Curriculum overview: four blocks with 3 lessons each are published; more are planned.</p>
       <p>Learn statistical foundations of ML methods.</p>
 
       <ul class="bullets">
@@ -90,7 +90,7 @@ translation_pair: advanced-path-hub
         <li>Model evaluation</li>
       </ul>
 
-      <p class="esa-advanced-study"><strong>Study now:</strong> <a href="/modeling/model-fit-comparison/train-vs-test/">training versus test evaluation</a> and <a href="/modeling/model-fit-comparison/overfitting/">overfitting</a> (published). Then study <a href="/machine-learning/split-and-leakage/">data splitting and leakage</a> (3 lessons), <a href="/machine-learning/evaluation-metrics/">evaluation metrics</a> (3 lessons) and <a href="/machine-learning/cross-validation/">cross-validation</a> (3 lessons). Lessons on supervised and unsupervised methods remain planned.</p>
+      <p class="esa-advanced-study"><strong>Study now:</strong> <a href="/modeling/model-fit-comparison/train-vs-test/">training versus test evaluation</a> and <a href="/modeling/model-fit-comparison/overfitting/">overfitting</a> (published). Then study <a href="/machine-learning/split-and-leakage/">data splitting and leakage</a> (3 lessons), <a href="/machine-learning/evaluation-metrics/">evaluation metrics</a> (3 lessons), <a href="/machine-learning/cross-validation/">cross-validation</a> (3 lessons) and <a href="/machine-learning/model-comparison/">model comparison</a> (3 lessons). Lessons on supervised and unsupervised methods remain planned.</p>
       <p><strong>Checkpoint:</strong> Identify why tuning and evaluating on the same test data can lead to optimistic performance estimates.</p>
 
       <a class="card-foot" href="/machine-learning/">View curriculum overview →</a>

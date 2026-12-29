@@ -79,7 +79,7 @@ translation_pair: advanced-path-hub
         <div class="card">
       <div class="pill">الخطوة 3</div>
       <h3>تعلم الآلة</h3>
-      <p class="muted-mini">نظرة عامة على المنهج: نُشرت ثلاث وحدات في كل منها 3 دروس؛ والمزيد مخطط له.</p>
+      <p class="muted-mini">نظرة عامة على المنهج: نُشرت أربع وحدات في كل منها 3 دروس؛ والمزيد مخطط له.</p>
       <p>تعلّم الأسس الإحصائية لطرق تعلم الآلة.</p>
 
       <ul class="bullets">
@@ -88,7 +88,7 @@ translation_pair: advanced-path-hub
         <li>تقييم النماذج</li>
       </ul>
 
-      <p class="esa-advanced-study"><strong>للدراسة الآن:</strong> <a href="/ar/modeling/model-fit-comparison/train-vs-test/">التقييم على بيانات التدريب مقابل بيانات الاختبار</a> و<a href="/ar/modeling/model-fit-comparison/overfitting/">فرط الملاءمة</a> (منشوران). ثم ادرس <a href="/ar/machine-learning/split-and-leakage/">تقسيم البيانات والتسرب</a> (3 دروس)، و<a href="/ar/machine-learning/evaluation-metrics/">مقاييس التقييم</a> (3 دروس)، و<a href="/ar/machine-learning/cross-validation/">التحقق المتقاطع</a> (3 دروس). أما دروس الطرق الموجَّهة وغير الموجَّهة فما زالت مخططًا لها.</p>
+      <p class="esa-advanced-study"><strong>للدراسة الآن:</strong> <a href="/ar/modeling/model-fit-comparison/train-vs-test/">التقييم على بيانات التدريب مقابل بيانات الاختبار</a> و<a href="/ar/modeling/model-fit-comparison/overfitting/">فرط الملاءمة</a> (منشوران). ثم ادرس <a href="/ar/machine-learning/split-and-leakage/">تقسيم البيانات والتسرب</a> (3 دروس)، و<a href="/ar/machine-learning/evaluation-metrics/">مقاييس التقييم</a> (3 دروس)، و<a href="/ar/machine-learning/cross-validation/">التحقق المتقاطع</a> (3 دروس)، و<a href="/ar/machine-learning/model-comparison/">مقارنة النماذج</a> (3 دروس). أما دروس الطرق الموجَّهة وغير الموجَّهة فما زالت مخططًا لها.</p>
       <p><strong>نقطة تحقق:</strong> حدّد لماذا قد يؤدي الضبط والتقييم على بيانات الاختبار نفسها إلى تقديرات متفائلة للأداء.</p>
 
       <a class="card-foot" href="/ar/machine-learning/">اعرض نظرة عامة على المنهج ←</a>

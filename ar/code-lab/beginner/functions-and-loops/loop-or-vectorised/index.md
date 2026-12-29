@@ -223,7 +223,7 @@ True</code></pre>
 {% endraw %}
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/ar/code-lab/beginner/functions-and-loops/loops-and-empty-input/">→ السابق: التمرين 6.2، الحلقات والمدخلات الفارغة</a>
-    <a class="btn" href="/code-lab/intermediate/simulation/random-seeds/" hreflang="en" lang="en" dir="ltr">Exercise 7.1: Random seeds (English) →</a>
+    <a class="btn" href="/ar/code-lab/intermediate/simulation/random-seeds/">التالي: التمرين 7.1، البذور العشوائية ←</a>
   </div>
 </div>
 </section>

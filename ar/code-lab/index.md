@@ -34,7 +34,7 @@ translation_pair: code-lab-section
 <section class="section" id="exercises">
   <div class="section-head">
     <h2>التمارين المتاحة بالعربية</h2>
-    <p>المستوى المبتدئ كاملًا: 18 تمرينًا في ست مجموعات. وتمارين المستوى المتوسط متاحة بالإنجليزية.</p>
+    <p>المستوى المبتدئ كاملًا: 18 تمرينًا في ست مجموعات. والمستوى المتوسط: 9 تمارين في ثلاث مجموعات.</p>
   </div>
 
   <div class="grid grid-3">
@@ -128,6 +128,51 @@ translation_pair: code-lab-section
       <p>لماذا تحتاج <code dir="ltr">if</code> إلى قيمة واحدة، وكيف تختبر نسخة بأخرى.</p>
       <a class="card-foot" href="/ar/code-lab/beginner/functions-and-loops/loop-or-vectorised/">افتح التمرين 6.3 ←</a>
     </div>
+    <div class="card">
+      <h3>7.1 البذور العشوائية</h3>
+      <p>لماذا توضع البذرة خارج الحلقة، وكيف يعيد غيرك إنتاج محاكاتك.</p>
+      <a class="card-foot" href="/ar/code-lab/intermediate/simulation/random-seeds/">افتح التمرين 7.1 ←</a>
+    </div>
+    <div class="card">
+      <h3>7.2 تغطية الفترة</h3>
+      <p>كم مرة تحتوي فترة الثقة على القيمة الحقيقية، وما يكلفه استعمال 1.96.</p>
+      <a class="card-foot" href="/ar/code-lab/intermediate/simulation/interval-coverage/">افتح التمرين 7.2 ←</a>
+    </div>
+    <div class="card">
+      <h3>7.3 خطأ مونت كارلو</h3>
+      <p>كم تكرارًا تحتاج المحاكاة، وأي أرقام النتيجة ليست إلا ضجيجًا.</p>
+      <a class="card-foot" href="/ar/code-lab/intermediate/simulation/monte-carlo-error/">افتح التمرين 7.3 ←</a>
+    </div>
+    <div class="card">
+      <h3>8.1 الإجابات المعروفة</h3>
+      <p>لماذا لا يثبت الاختبار الذي لا يمكن أن يفشل شيئًا.</p>
+      <a class="card-foot" href="/ar/code-lab/intermediate/testing/known-answers/">افتح التمرين 8.1 ←</a>
+    </div>
+    <div class="card">
+      <h3>8.2 الحالات الحدّية</h3>
+      <p>صفر نجاحات ومجموعة فارغة وعدد مستحيل: أين تختبئ الأخطاء.</p>
+      <a class="card-foot" href="/ar/code-lab/intermediate/testing/edge-cases/">افتح التمرين 8.2 ←</a>
+    </div>
+    <div class="card">
+      <h3>8.3 المقارنة بمرجع</h3>
+      <p>مئات المقارنات العشوائية تكشف خطأ يخفيه مثال واحد.</p>
+      <a class="card-foot" href="/ar/code-lab/intermediate/testing/reference-check/">افتح التمرين 8.3 ←</a>
+    </div>
+    <div class="card">
+      <h3>9.1 المعادلات الطبيعية أم QR</h3>
+      <p>الصيغة الصحيحة التي تعطي حدًّا ثابتًا خاطئًا، والبديل الآمن.</p>
+      <a class="card-foot" href="/ar/code-lab/intermediate/linear-algebra/normal-equations-or-qr/">افتح التمرين 9.1 ←</a>
+    </div>
+    <div class="card">
+      <h3>9.2 الأعمدة الزائدة</h3>
+      <p>ماذا تفعل R وNumPy حين يكرر عمود ما في الأعمدة الأخرى.</p>
+      <a class="card-foot" href="/ar/code-lab/intermediate/linear-algebra/redundant-columns/">افتح التمرين 9.2 ←</a>
+    </div>
+    <div class="card">
+      <h3>9.3 التمركز وتغيير المقياس</h3>
+      <p>النموذج نفسه بأعداد لا يفقد فيها الحاسوب أرقامه.</p>
+      <a class="card-foot" href="/ar/code-lab/intermediate/linear-algebra/centring-and-scaling/">افتح التمرين 9.3 ←</a>
+    </div>
   </div>
 </section>
 
@@ -152,8 +197,8 @@ translation_pair: code-lab-section
       <span class="clab-level-badge">المستوى 2</span>
       <h3>المتوسط</h3>
       <p>كتابة الدوال واختبارها، والمحاكاة ومونت كارلو، والجبر الخطي العددي للانحدار، وتصحيح شيفرة لم تكتبها أنت.</p>
-      <p class="muted-mini">الحالة: متاح · 9 تمارين</p>
-      <a class="card-foot" href="/code-lab/intermediate/" hreflang="en" lang="en" dir="ltr">Open Intermediate (English) →</a>
+      <p class="muted-mini">الحالة: متاح · 9 تمارين (كلها بالعربية)</p>
+      <a class="card-foot" href="/ar/code-lab/intermediate/">افتح المستوى المتوسط ←</a>
     </div>
 
     <div class="card card-muted">

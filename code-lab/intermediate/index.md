@@ -5,6 +5,8 @@ description: "Intermediate R and Python exercises for statistics: random seeds, 
 permalink: /code-lab/intermediate/
 sidebar: false
 paths_styles: true
+learning_resource: true
+translation_pair: code-lab-intermediate-section
 ---
 {% include code-lab-styles.html %}
 
@@ -17,6 +19,7 @@ paths_styles: true
     Programs that answer statistical questions. You should be able to write a short function
     and a loop in R or Python, as in the Beginner level.
   </p>
+  <p><a style="color:#fff;text-decoration:underline" href="/ar/code-lab/intermediate/" lang="ar" dir="rtl">اقرأ هذه الصفحة بالعربية</a></p>
   <div class="esa-paths-actions">
     <a class="esa-paths-button esa-paths-button--primary" href="/code-lab/intermediate/simulation/random-seeds/">Start with Exercise 7.1 →</a>
     <a class="esa-paths-button esa-paths-button--secondary" href="/code-lab/">Code Lab overview</a>

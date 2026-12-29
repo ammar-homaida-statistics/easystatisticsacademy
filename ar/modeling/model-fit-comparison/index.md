@@ -122,6 +122,59 @@ translation_pair: model-fit-comparison-hub
 <div class="mini"><div class="mini-title">الانتقال الكبير</div><div class="mini-body">توسّع الوحدة التالية النمذجة إلى ما بعد الانحدار الخطي المعتاد.</div></div>
 </div></div></section>
 
+<section class="section" id="self-check" aria-labelledby="esa-mfit-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-mfit-check" data-self-check>
+    <h2 id="esa-mfit-check-heading">اختبر فهمك: ملاءمة النماذج ومقارنتها</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح، وعلى رابط الدرس لمراجعته. لا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="c" data-lesson="/ar/modeling/model-fit-comparison/r-squared/" data-title="معامل التحديد R²">
+      <legend>1. أُضيف عمود من الأعداد العشوائية إلى انحدار ذي حد ثابت. ماذا يحدث لقيمة R² على البيانات نفسها؟</legend>
+      <label><input type="radio" name="esa-mfit-check-1" value="a" data-why="تستطيع المربعات الصغرى دائمًا أن تتجاهل عمودًا، فلا تسوء الملاءمة أبدًا."> <span>تنخفض، لأن العمود عديم الفائدة.</span></label>
+      <label><input type="radio" name="esa-mfit-check-1" value="b" data-why="يرتبط العمود بالنتيجة قليلًا في كل الحالات تقريبًا بمحض المصادفة."> <span>تبقى كما هي تمامًا.</span></label>
+      <label><input type="radio" name="esa-mfit-check-1" value="c" data-why="ولذلك لا يكفي ارتفاع R² وحده سببًا لإبقاء متنبئ."> <span>لا تنخفض، وترتفع قليلًا عادةً.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/modeling/model-fit-comparison/adjusted-r-squared/" data-title="معامل التحديد المعدَّل">
+      <legend>2. أُضيف متنبئ واحد. متى يرتفع معامل التحديد المعدَّل؟</legend>
+      <label><input type="radio" name="esa-mfit-check-2" value="a" data-why="هذا أضعف بكثير من الدلالة عند مستوى ⁦5%⁩."> <span>حين تكون إحصاءة t له أكبر من 1 أو أصغر من ⁦−1⁩</span></label>
+      <label><input type="radio" name="esa-mfit-check-2" value="b" data-why="الحد هو 1، لا نحو 2."> <span>فقط حين يكون دالًا عند مستوى ⁦5%⁩</span></label>
+      <label><input type="radio" name="esa-mfit-check-2" value="c" data-why="يحسب المعامل المعدَّل ثمنًا لكل معلمة، وقد ينخفض."> <span>دائمًا، مثل R²</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/modeling/model-fit-comparison/overfitting/" data-title="فرط الملاءمة">
+      <legend>3. لوئم كثير حدود من الدرجة 9 على عشر حالات قيم x فيها مختلفة، و⁦R² = 1⁩. ماذا يبيّن ذلك؟</legend>
+      <label><input type="radio" name="esa-mfit-check-3" value="a" data-why="لقد أعاد إنتاج ضجيج هذه الحالات العشر أيضًا."> <span>يتنبأ النموذج بالحالات الجديدة تنبؤًا كاملًا.</span></label>
+      <label><input type="radio" name="esa-mfit-check-3" value="b" data-why="ستكون الملاءمة كاملة لأي نتيجة."> <span>فقط أن عشرة معاملات تستطيع المرور بعشر نقاط.</span></label>
+      <label><input type="radio" name="esa-mfit-check-3" value="c" data-why="أي عشر قيم للمتغير y ستعطي R² نفسها."> <span>العلاقة كثير حدود من الدرجة 9.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/modeling/model-fit-comparison/train-vs-test/" data-title="أداء التدريب مقابل أداء الاختبار">
+      <legend>4. قورن عشرون نموذجًا على مجموعة الاختبار، وبلغت دقة أفضلها ⁦87%⁩. ما المشكلة في عرض ⁦87%⁩؟</legend>
+      <label><input type="radio" name="esa-mfit-check-4" value="a" data-why="لكنها استُعملت في الاختيار، وهذا يستهلكها أيضًا."> <span>لا مشكلة، لأن بيانات الاختبار لم تُستعمل في الملاءمة.</span></label>
+      <label><input type="radio" name="esa-mfit-check-4" value="b" data-why="أفضل نتيجة بين نتائج كثيرة تكون عادةً أعلى من اللازم، لا أقل."> <span>الدقة أقل من اللازم.</span></label>
+      <label><input type="radio" name="esa-mfit-check-4" value="c" data-why="اعرض النتيجة على بيانات لم تشارك في الاختيار."> <span>الفائز محظوظ على الأرجح أيضًا، فالقيمة أفضل من الحقيقة في المتوسط.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/modeling/model-fit-comparison/aic-bic/" data-title="معيارا AIC وBIC">
+      <legend>5. عند ⁦n = 1,000⁩ يختلف AIC وBIC في حجم النموذج. أيهما يختار النموذج الأصغر؟</legend>
+      <label><input type="radio" name="esa-mfit-check-5" value="a" data-why="يحسب AIC ثمنًا قدره 2 لكل معلمة، وهو أقل مما يحسبه BIC هنا."> <span>AIC</span></label>
+      <label><input type="radio" name="esa-mfit-check-5" value="b" data-why="يحسب ⁦ln(1000) = 6.9⁩ لكل معلمة، أما AIC فيحسب 2 فقط."> <span>BIC</span></label>
+      <label><input type="radio" name="esa-mfit-check-5" value="c" data-why="على البيانات نفسها لا يختلف إلا الثمنان."> <span>يعتمد ذلك على R².</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/modeling/model-fit-comparison/underfitting/" data-title="نقص الملاءمة">
+      <legend>6. أداء نموذج ضعيف على بيانات التدريب وضعيف بالقدر نفسه على بيانات الاختبار. ماذا ينتج عن ذلك؟</legend>
+      <label><input type="radio" name="esa-mfit-check-6" value="a" data-why="جرّب نموذجًا أكثر مرونة. فإن لم يساعد فالضجيج هو السبب الأرجح."> <span>قد يكون أبسط من اللازم، أو قد تكون النتيجة كثيرة الضجيج.</span></label>
+      <label><input type="radio" name="esa-mfit-check-6" value="b" data-why="يبدو النموذج الصحيح لنتيجة كثيرة الضجيج بالصورة نفسها."> <span>هو بالتأكيد أبسط من اللازم.</span></label>
+      <label><input type="radio" name="esa-mfit-check-6" value="c" data-why="يظهر فرط الملاءمة بنتيجة جيدة في التدريب وأسوأ بوضوح في الاختبار."> <span>هو مفرط الملاءمة.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">ابدأ من جديد</button>
+    <noscript><p class="esa-noscript" role="note">يحتاج التصحيح إلى JavaScript. الإجابات الصحيحة: 1: الخيار الثالث؛ 2: الخيار الأول؛ 3: الخيار الثاني؛ 4: الخيار الثالث؛ 5: الخيار الثاني؛ 6: الخيار الأول.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <section class="section section-slim"><div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/modeling/diagnostics/">→ الوحدة السابقة: التشخيص</a>
 <a class="btn" href="/ar/modeling/extensions/">الوحدة التالية: التوسيعات ←</a>

@@ -1453,3 +1453,7 @@ main .esa-lesson-anchor{scroll-margin-top: 120px}
 
 /* Batch #101: safety net so a long heading word can never widen a phone screen. */
 h1,h2,h3{overflow-wrap:break-word}
+
+/* Batch #153: MathJax hides a copy of every formula for screen readers. The copy can be wider than the formula and push the page sideways
+   on phones. One pixel is enough for assistive technology: the text stays in the accessibility tree. The selector must beat MathJax's own rule. */
+main mjx-assistive-mml,main mjx-assistive-mml[display="block"]{width:1px!important;height:1px!important;overflow:hidden!important}

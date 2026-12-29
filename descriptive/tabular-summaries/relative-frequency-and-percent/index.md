@@ -400,10 +400,10 @@ Relative frequency converts raw counts into proportions of the total sample.
       than raw frequencies alone.
     </p>
 
-    <h2>Relative Frequencies Always Sum to 1</h2>
+    <h2>When Relative Frequencies Sum to 1</h2>
 
     <p>
-      If all categories are included,
+      If every observation belongs to exactly one category and all categories are included,
       relative frequencies sum to:
     </p>
 
@@ -428,6 +428,11 @@ Relative frequency converts raw counts into proportions of the total sample.
   Slight deviations from exactly 1 or 100%
   are common in practical reporting.
 </p>
+
+    <p>
+      Questions such as “select all that apply” are different. One person can choose several answers, so the percentages of
+      people may add up to more than 100%. This is not an error, but the table should say so.
+    </p>
 
     <div class="concept-box">
 
@@ -454,7 +459,9 @@ Relative frequency converts raw counts into proportions of the total sample.
     </ul>
 
     <p>
-      Standardization allows fair comparison.
+      Standardization removes the effect of group size on the count, but not the effect of chance. Percentages from small
+      groups vary much more. If the true rate is 40%, a random sample of 10 people misses it by 10 percentage points or more
+      in 75% of cases, a sample of 100 people in only 5%. Always report the group sizes next to the percentages.
     </p>
 
     <h2>Percent and Percentage Points</h2>
@@ -614,9 +621,9 @@ counts / sum(counts)
 
         <li>Relative frequencies standardize comparisons across sample sizes</li>
 
-        <li>Relative frequencies sum to 1</li>
+        <li>Relative frequencies sum to 1 when each observation is in exactly one category</li>
 
-        <li>Percentages sum to 100%</li>
+        <li>Percentages then sum to 100%</li>
 
         <li>Relative frequency is closely connected to probability concepts</li>
 

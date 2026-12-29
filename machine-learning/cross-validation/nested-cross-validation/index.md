@@ -162,7 +162,8 @@ math: true
     <div class="callout-copy">
       <h2>Next</h2>
       <div class="pill-row" style="margin-top:1rem;">
-        <a class="btn" href="/modeling/case-study/">Case study: a model tested on new nests</a>
+        <a class="btn" href="/machine-learning/model-comparison/">Block 6: Model Comparison &amp; Baselines</a>
+        <a class="btn btn-outline" href="/modeling/case-study/">Case study: a model tested on new nests</a>
       </div>
     </div>
     <div class="callout-side">

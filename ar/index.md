@@ -15,7 +15,7 @@ lang: ar
 <p><a href="/ar/inference/"><strong>قسم الاستدلال الإحصائي — صفحة القسم بسبع وحدات</strong></a></p>
 <p><a href="/ar/modeling/"><strong>قسم النمذجة الإحصائية — صفحة القسم بسبع وحدات</strong></a></p>
 <p><a href="/ar/mathematical-statistics/"><strong>قسم الإحصاء الرياضي — صفحة القسم بسبع وحدات</strong></a></p>
-<p><a href="/ar/machine-learning/"><strong>قسم تعلم الآلة — صفحة القسم بثلاث وحدات متاحة</strong></a></p>
+<p><a href="/ar/machine-learning/"><strong>قسم تعلم الآلة — صفحة القسم بأربع وحدات متاحة</strong></a></p>
 <p><a href="/ar/learning-paths/"><strong>مسارات التعلّم — ثلاثة مسارات من المبتدئ إلى المتقدم</strong></a></p>
 <p><a href="/ar/learning-paths/beginner/">مسار التعلّم للمبتدئين</a></p>
 <p><a href="/ar/learning-paths/intermediate/">مسار التعلّم المتوسط</a></p>
@@ -166,6 +166,10 @@ lang: ar
 <p><a href="/ar/machine-learning/cross-validation/k-fold-cross-validation/">التحقق المتقاطع بعدد k من الطيات — درس عربي مع شيفرة</a></p>
 <p><a href="/ar/machine-learning/cross-validation/repeated-and-grouped-cross-validation/">التحقق المتقاطع المتكرر والطبقي وحسب المجموعات — درس عربي</a></p>
 <p><a href="/ar/machine-learning/cross-validation/nested-cross-validation/">التحقق المتقاطع المتداخل — درس عربي مع مختبر تفاعلي</a></p>
+<p><a href="/ar/machine-learning/model-comparison/">تعلم الآلة، الوحدة 6 — مقارنة النماذج وخطوط الأساس — صفحة الوحدة بثلاثة دروس</a></p>
+<p><a href="/ar/machine-learning/model-comparison/baselines/">خطوط الأساس: أفضل من ماذا؟ — درس عربي مع شيفرة</a></p>
+<p><a href="/ar/machine-learning/model-comparison/paired-comparison/">مقارنة نموذجين على الحالات نفسها — درس عربي مع مختبر تفاعلي</a></p>
+<p><a href="/ar/machine-learning/model-comparison/fair-comparison/">المقارنة المنصفة وقاعدة الخطأ المعياري الواحد — درس عربي مع شيفرة</a></p>
 <p><a href="/ar/descriptive/data-variables/">الوحدة 1 — البيانات والمتغيرات: صفحة الوحدة بثمانية دروس عربية</a></p>
 <p><a href="/ar/descriptive/data-variables/what-does-it-mean-to-describe-data/">ماذا يعني وصف البيانات؟ — درس عربي يفتتح الإحصاء الوصفي</a></p>
 <p><a href="/ar/descriptive/data-variables/units-observations-and-variables/">الوحدات والمشاهدات والمتغيرات — درس عربي في بنية مجموعة البيانات</a></p>
@@ -369,6 +373,16 @@ lang: ar
 <p><a href="/ar/code-lab/beginner/functions-and-loops/first-function/">التمرين 6.1: دالتك الأولى</a></p>
 <p><a href="/ar/code-lab/beginner/functions-and-loops/loops-and-empty-input/">التمرين 6.2: الحلقات والمدخلات الفارغة</a></p>
 <p><a href="/ar/code-lab/beginner/functions-and-loops/loop-or-vectorised/">التمرين 6.3: حلقة أم شيفرة متجهية</a></p>
+<p><a href="/ar/code-lab/intermediate/">مختبر البرمجة: المستوى المتوسط</a></p>
+<p><a href="/ar/code-lab/intermediate/simulation/random-seeds/">التمرين 7.1: البذور العشوائية</a></p>
+<p><a href="/ar/code-lab/intermediate/simulation/interval-coverage/">التمرين 7.2: تغطية الفترة</a></p>
+<p><a href="/ar/code-lab/intermediate/simulation/monte-carlo-error/">التمرين 7.3: خطأ مونت كارلو</a></p>
+<p><a href="/ar/code-lab/intermediate/testing/known-answers/">التمرين 8.1: الإجابات المعروفة</a></p>
+<p><a href="/ar/code-lab/intermediate/testing/edge-cases/">التمرين 8.2: الحالات الحدّية</a></p>
+<p><a href="/ar/code-lab/intermediate/testing/reference-check/">التمرين 8.3: المقارنة بمرجع</a></p>
+<p><a href="/ar/code-lab/intermediate/linear-algebra/normal-equations-or-qr/">التمرين 9.1: المعادلات الطبيعية أم QR</a></p>
+<p><a href="/ar/code-lab/intermediate/linear-algebra/redundant-columns/">التمرين 9.2: الأعمدة الزائدة</a></p>
+<p><a href="/ar/code-lab/intermediate/linear-algebra/centring-and-scaling/">التمرين 9.3: التمركز وتغيير المقياس</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-independence-test/">اختبار كاي تربيع للاستقلال — درس عربي ومختبر تفاعلي لجدول 2 × 2</a></p>

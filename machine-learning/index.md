@@ -30,7 +30,7 @@ translation_pair: machine-learning-section
       </p>
 
       <p class="muted-mini">
-        3 of 6 blocks available • Evaluation-first • Built on modeling
+        4 of 6 blocks available • Evaluation-first • Built on modeling
       </p>
 
       <div class="hero-actions">
@@ -135,7 +135,7 @@ translation_pair: machine-learning-section
         Compare models correctly, use baselines, and avoid
         false improvements from complex models.
       </p>
-      <span class="pill">Coming soon</span>
+      <a class="btn btn-outline" href="/machine-learning/model-comparison/">Open the block: 3 lessons</a>
     </div>
 
   </div>

@@ -79,7 +79,7 @@ translation_pair: ts-common-table-mistakes
 <div class="example-box"><p><span dir="ltr">42.9%</span></p>
 </div>
 <p>اعرض دقة كافية لتكون مفيدة، لكن من دون أن تصعب القراءة.</p>
-<div class="concept-box"><strong>فكرة مهمة:</strong><p>تحدث معظم أخطاء تفسير الجداول بسبب غياب السياق، لا بسبب أخطاء الحساب.</p>
+<div class="concept-box"><strong>فكرة مهمة:</strong><p>قد يسيء القارئ فهم جدول حساباته كلها صحيحة، لمجرد غياب السياق.</p>
 </div>
 <h2>الخطأ 5: عرض النسب المئوية من دون التكرارات</h2>
 <p>قد تكون النسب المئوية وحدها مضللة.</p>

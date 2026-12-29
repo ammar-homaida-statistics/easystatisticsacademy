@@ -321,8 +321,14 @@ Percentages often reveal group differences more clearly than raw counts.
 </p>
 
     <p>
-      Later statistical methods will help determine
-      whether such differences are meaningful.
+      A difference in a sample can also arise by chance. Later statistical methods, such as the chi-square test, measure how
+      compatible it is with chance alone. In this table the test gives p = 0.10. With 1000 people in each group and the same
+      percentages, p would be far below 0.001.
+    </p>
+
+    <p>
+      The difference of 10 percentage points is the same in both cases. Whether it is large enough to matter is a question
+      about the subject, and no test answers it.
     </p>
 
     <h2>Contingency Tables Do Not Prove Causation</h2>
