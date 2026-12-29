@@ -132,7 +132,7 @@ translation_pair: intermediate-path-hub
         <li>التحليل من البداية إلى النهاية</li>
       </ul>
 
-      <p class="muted-mini">تغطي أدلة البرمجيات <a href="/ar/software/import-to-description/">الاستيراد والوصف</a>، <a href="/ar/software/compare-two-groups/">ومقارنة مجموعتين</a>، <a href="/ar/software/two-categorical-variables/">ومتغيرين فئويين</a> و<a href="/ar/software/simple-linear-regression/">الانحدار الخطي البسيط</a> بلغتي R وPython؛ والمزيد من الأدلة مخطط له. واستخدم أيضًا <a href="/ar/applied-statistics/practice/">وحدة التطبيق في الإحصاء التطبيقي</a> للربط بين المفاهيم.</p>
+      <p class="muted-mini">تغطي أدلة البرمجيات <a href="/ar/software/import-to-description/">الاستيراد والوصف</a>، <a href="/ar/software/compare-two-groups/">ومقارنة مجموعتين</a>، <a href="/ar/software/compare-several-groups/">ومقارنة عدة مجموعات</a>، <a href="/ar/software/two-categorical-variables/">ومتغيرين فئويين</a> و<a href="/ar/software/simple-linear-regression/">الانحدار الخطي البسيط</a> بلغتي R وPython؛ والمزيد من الأدلة مخطط له. واستخدم أيضًا <a href="/ar/applied-statistics/practice/">وحدة التطبيق في الإحصاء التطبيقي</a> للربط بين المفاهيم.</p>
       <a class="card-foot" href="/ar/software/">اعرض منهج البرمجيات ←</a>
     </div>
 

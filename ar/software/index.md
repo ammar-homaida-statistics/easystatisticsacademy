@@ -18,7 +18,7 @@ translation_pair: software-section
       <div class="badge-row">
         <span class="badge">R</span>
         <span class="badge">Python</span>
-        <span class="badge">4 أدلة</span>
+        <span class="badge">5 أدلة</span>
       </div>
 
       <h1>البرمجيات الإحصائية</h1>
@@ -77,7 +77,8 @@ translation_pair: software-section
       <p><a class="btn btn-outline" href="/ar/software/compare-two-groups/">الدليل 2: مقارنة مجموعتين</a></p>
       <p><a class="btn btn-outline" href="/ar/software/two-categorical-variables/">الدليل 3: متغيران فئويان</a></p>
       <p><a class="btn btn-outline" href="/ar/software/simple-linear-regression/">الدليل 4: الانحدار الخطي البسيط</a></p>
-      <span class="pill">4 أدلة متاحة · والمزيد مخطط له</span>
+      <p><a class="btn btn-outline" href="/ar/software/compare-several-groups/">الدليل 5: مقارنة عدة مجموعات</a></p>
+      <span class="pill">5 أدلة متاحة · والمزيد مخطط له</span>
     </div>
 
     <div class="card lesson-card">
@@ -93,7 +94,8 @@ translation_pair: software-section
       <p><a class="btn btn-outline" href="/ar/software/compare-two-groups/">الدليل 2: مقارنة مجموعتين</a></p>
       <p><a class="btn btn-outline" href="/ar/software/two-categorical-variables/">الدليل 3: متغيران فئويان</a></p>
       <p><a class="btn btn-outline" href="/ar/software/simple-linear-regression/">الدليل 4: الانحدار الخطي البسيط</a></p>
-      <span class="pill">4 أدلة متاحة · والمزيد مخطط له</span>
+      <p><a class="btn btn-outline" href="/ar/software/compare-several-groups/">الدليل 5: مقارنة عدة مجموعات</a></p>
+      <span class="pill">5 أدلة متاحة · والمزيد مخطط له</span>
     </div>
 
     <div class="card lesson-card">

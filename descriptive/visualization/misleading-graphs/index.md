@@ -134,7 +134,7 @@ translation_pair: vis-misleading-graphs
     <h2>Misleading Technique #1: Truncated Axes</h2>
 
     <p>
-      One of the most common problems occurs when a graph axis does not begin at zero.
+      One of the most common problems occurs when the axis of a bar chart does not begin at zero.
     </p>
 
     <p>
@@ -218,6 +218,12 @@ The same data can appear dramatically different depending on where the axis begi
 
     </div>
 
+    <p>
+      The rule concerns bars, because readers compare their lengths.
+      Line charts and scatterplots show positions and slopes, so their axis may begin at another value,
+      as long as the axis is clearly labelled.
+    </p>
+
     <h2>Misleading Technique #2: Unequal Scales</h2>
 
     <img src="{{ 'descriptive/images/unequal-scale-example.png' | relative_url }}" width="1000" height="500"
@@ -225,7 +231,7 @@ The same data can appear dramatically different depending on where the axis begi
      style="margin-top:15px; max-width:100%; height:auto;">
 
     <p>
-      Graph axes should use consistent intervals.
+      Equal distances on an axis should have the same meaning along the whole axis.
     </p>
 
     <p>
@@ -238,9 +244,14 @@ The same data can appear dramatically different depending on where the axis begi
 
       <li>Spacing is inconsistent</li>
 
-      <li>Values are compressed or stretched</li>
+      <li>Values are compressed or stretched without any notice</li>
 
     </ul>
+
+    <p>
+      A logarithmic axis is not such a mistake. On it, equal distances show equal ratios, as in 1, 10, 100.
+      It suits growth rates and data that span several orders of magnitude, if the axis is clearly labelled as logarithmic.
+    </p>
 
     <p>
       Unequal scales can distort perceived trends.
@@ -515,7 +526,7 @@ The same data can appear dramatically different depending on where the axis begi
 
   <ul class="bullets">
     <li>Does the axis begin at an appropriate value?</li>
-    <li>Are scales equally spaced?</li>
+    <li>Is the spacing of the scales consistent, and is a logarithmic axis labelled?</li>
     <li>Are labels and units present?</li>
     <li>Is the graph type appropriate?</li>
     <li>Is important information omitted?</li>
@@ -641,9 +652,9 @@ The same data can appear dramatically different depending on where the axis begi
 
         <li>Misleading graphs may result from poor design or intentional manipulation</li>
 
-        <li>Truncated axes are a common source of distortion</li>
+        <li>Truncated axes are a common source of distortion in bar charts</li>
 
-        <li>Unequal scales and distorted time axes can create false impressions</li>
+        <li>Inconsistent scales and distorted time axes can create false impressions</li>
 
         <li>3D effects and decorative graphics often reduce accuracy</li>
 

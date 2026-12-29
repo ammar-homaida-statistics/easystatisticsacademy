@@ -396,6 +396,7 @@ translation_pair: modeling-section
       <p>Follow one analysis from the question to the report: predicting the sex of penguins with logistic regression, tested on nests the model has not seen, in R and Python.</p>
 
       <a class="btn" href="/modeling/case-study/">Open the case study</a>
+      <a class="btn btn-outline" href="/modeling/summary/">Printable regression summary</a>
 
     </div>
 

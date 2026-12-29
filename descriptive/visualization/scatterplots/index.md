@@ -261,10 +261,15 @@ translation_pair: vis-scatterplots
   <ul class="bullets">
     <li>Upward trend → positive association</li>
     <li>Downward trend → negative association</li>
-    <li>No visible trend → little or no association</li>
+    <li>No upward or downward trend → no linear association, but look for a curved pattern</li>
   </ul>
 
 </div>
+
+    <p>
+      A curved pattern can have no overall direction and still be a strong relationship.
+      For y = x² at x = −5, −4, …, 5, Pearson's r is 0, although x determines y completely.
+    </p>
 
     <p>
       Scatterplots help answer:

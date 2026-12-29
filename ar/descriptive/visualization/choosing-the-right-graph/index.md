@@ -167,6 +167,21 @@ style="margin-top:15px; max-width:100%; height:auto;">
 </ul>
 </div>
 <div class="card">
+<h3>متغير عددي في عدة مجموعات</h3>
+<ul class="bullets">
+<li>مخططات صندوقية متجاورة</li>
+<li>مدرّجات تكرارية على المحور نفسه</li>
+<li>مخطط النقاط إذا كانت المجموعات صغيرة</li>
+</ul>
+</div>
+<div class="card">
+<h3>متغيران فئويان</h3>
+<ul class="bullets">
+<li>مخطط أعمدة مجمّعة</li>
+<li>أعمدة مكدّسة مجموع كل منها 100%</li>
+</ul>
+</div>
+<div class="card">
 <h3>متغيران عدديان</h3>
 <ul class="bullets">
 <li>مخطط الانتشار</li>

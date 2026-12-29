@@ -209,7 +209,7 @@ print(sorted(set(visits["id"]) - set(patients["id"])))</code></pre>
 {% endraw %}
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/ar/code-lab/beginner/data-frames/grouped-summaries/">→ السابق: التمرين 3.2، الملخصات حسب المجموعات</a>
-    <a class="btn" href="/code-lab/beginner/describing-data/standard-deviation-divisor/" hreflang="en" lang="en" dir="ltr">Exercise 4.1: Standard deviation (English) →</a>
+    <a class="btn" href="/ar/code-lab/beginner/describing-data/standard-deviation-divisor/">التالي: التمرين 4.1، الانحراف المعياري ←</a>
   </div>
 </div>
 </section>

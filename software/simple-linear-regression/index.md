@@ -284,7 +284,8 @@ sprintf("slope %.2f min per km, 95%% CI %.2f to %.2f, n = %d, R-squared = %.2f",
 
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/software/two-categorical-variables/">← Guide 3: two categorical variables</a>
-    <a class="btn" href="/modeling/simple-linear-regression/">Next: lessons on simple linear regression →</a>
+    <a class="btn btn-outline" href="/modeling/simple-linear-regression/">Lessons on simple linear regression</a>
+    <a class="btn" href="/software/compare-several-groups/">Guide 5: comparing several groups →</a>
   </div>
 </div>
 </section>

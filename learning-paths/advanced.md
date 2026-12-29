@@ -137,7 +137,7 @@ translation_pair: advanced-path-hub
     <div class="card card-highlight">
       <div class="pill">Practice</div>
       <h3>Advanced Workflows</h3>
-      <p class="muted-mini">Software curriculum overview; four introductory guides exist, advanced tutorials are planned.</p>
+      <p class="muted-mini">Software curriculum overview; five introductory guides exist, advanced tutorials are planned.</p>
       <p>Combine theory and implementation.</p>
 
       <ul class="bullets">
