@@ -1,0 +1,531 @@
+---
+layout: default
+title: "التقدير بالمربعات الصغرى العادية — مقرر الانحدار، الدرس 1.3"
+description: "درس بمستوى جامعي: اشتقاق مقدِّرات المربعات الصغرى العادية، وبرهان وحدانية القيمة الصغرى، والخصائص الجبرية والهندسية للخط الملائَم، مع مثال في R وPython."
+permalink: /ar/courses/regression/module-1/ordinary-least-squares/
+lang: ar
+sidebar: false
+learning_resource: true
+translation_pair: course-ordinary-least-squares
+math: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span>
+      <span class="badge">تحليل الانحدار</span>
+      <span class="badge">الوحدة 1 · الأسس</span>
+      <span class="badge">الدرس 1.3</span>
+    </div>
+    <h1>الدرس 1.3 — التقدير بالمربعات الصغرى العادية</h1>
+    <p><a href="/courses/regression/module-1/ordinary-least-squares/" lang="en" dir="ltr">English version</a></p>
+    <p class="lead">أي خط ينبغي أن نرسمه عبر سحابة من النقاط، ولماذا؟ تعطي المربعات الصغرى إجابة دقيقة، ويبرهن هذا الدرس ما تضمنه هذه الإجابة بالضبط.</p>
+    <p class="muted-mini">المستوى: من تمهيدي إلى متوسط · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: الدرس 1.1؛ المشتقات الجزئية · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-1/">دروس الوحدة 1</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-1-3.py">نص Python البرمجي</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-1-3.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example-fuel-economy-and-weight">مثال محلول: اقتصاد الوقود والوزن</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تذكر معيار المربعات الصغرى، وتشرح لماذا هو <em>اختيار</em> لدالة خسارة لا نتيجة للنموذج؛</li>
+<li>تشتق مقدِّري المربعات الصغرى العادية <span class="math inline">\(\hat\beta_0\)</span> و<span class="math inline">\(\hat\beta_1\)</span> من المعادلات الطبيعية، وتبرهن أنهما يعطيان <strong>القيمة الصغرى الشاملة الوحيدة</strong> كلما كان <span class="math inline">\(S_{xx} &gt; 0\)</span>؛</li>
+<li>تبرهن الخصائص الجبرية للخط الملائَم وتفسّرها؛</li>
+<li>تفسّر المربعات الصغرى هندسيًا على أنها إسقاط متعامد؛</li>
+<li>تحسب التقديرات يدويًا من الإحصاءات الملخِّصة، وتعيد إنتاجها في R وPython.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>تستهلك السيارات الأثقل وقودًا أكثر. وفي بيانات Auto MPG، وعددها 398 سيارة، يُظهر مخطط انتشار اقتصاد الوقود (mpg) مقابل الوزن اتجاهًا هابطًا واضحًا. وقد وصف الدرس 1.1 ذلك بالنموذج <span class="math display">\[
+y_i = \beta_0 + \beta_1 x_i + \varepsilon_i, \qquad i = 1,\dots,n,
+\]</span> لكن <span class="math inline">\(\beta_0\)</span> و<span class="math inline">\(\beta_1\)</span> مجهولان. ويمكن رسم عدد لا نهائي من الخطوط عبر سحابة النقاط. <strong>فأي خط نختار، ولماذا؟</strong> يجيب هذا الدرس عن السؤال بطريقة المربعات الصغرى، ويحدد بالضبط ما يضمنه الخط الناتج وما لا يضمنه.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(x_i, y_i\)</span></td>
+<td>المتنبئ والاستجابة للمشاهدة <span class="math inline">\(i\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\bar x, \bar y\)</span></td>
+<td>متوسطا العيّنة</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(S_{xx} = \sum (x_i-\bar x)^2\)</span></td>
+<td>مجموع المربعات المصحَّح لـ <span class="math inline">\(x\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(S_{xy} = \sum (x_i-\bar x)(y_i-\bar y)\)</span></td>
+<td>مجموع حواصل الضرب المصحَّح</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(b_0, b_1\)</span></td>
+<td>حد ثابت وميل <em>مرشحان</em> (أي خط)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\hat\beta_0, \hat\beta_1\)</span></td>
+<td>تقديرا المربعات الصغرى</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\hat y_i = \hat\beta_0 + \hat\beta_1 x_i\)</span></td>
+<td>القيمة الملائَمة</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(e_i = y_i - \hat y_i\)</span></td>
+<td>البقية (يمكن مشاهدتها)، وليست الخطأ <span class="math inline">\(\varepsilon_i\)</span> (الذي لا يمكن مشاهدته)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathrm{SSE} = \sum e_i^2\)</span></td>
+<td>مجموع مربعات الأخطاء (البواقي)</td>
+</tr>
+</tbody>
+</table></div>
+<p>تتبع جميع الرموز معيار الترميز الموحد للمقرر.</p>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>الافتراضات المستخدمة في هذا الدرس</strong>
+</p>
+<p>نموذج الانحدار الخطي البسيط هو <span class="math inline">\(y_i = \beta_0 + \beta_1 x_i + \varepsilon_i\)</span> حيث <span class="math inline">\(i = 1, \dots, n\)</span>، مع معاملة قيم <span class="math inline">\(x_i\)</span> على أنها ثابتة، ومع الافتراضات الآتية:</p>
+<ul>
+<li><strong>A1 (دالة متوسط صحيحة).</strong> <span class="math inline">\(E(\varepsilon_i) = 0\)</span> لكل <span class="math inline">\(i\)</span>، أي <span class="math inline">\(E(y_i) = \beta_0 + \beta_1 x_i\)</span>.</li>
+<li><strong>A2 (تباين ثابت).</strong> <span class="math inline">\(\operatorname{Var}(\varepsilon_i) = \sigma^2\)</span> لكل <span class="math inline">\(i\)</span>.</li>
+<li><strong>A3 (أخطاء غير مترابطة).</strong> <span class="math inline">\(\operatorname{Cov}(\varepsilon_i, \varepsilon_j) = 0\)</span> عندما <span class="math inline">\(i \ne j\)</span>.</li>
+<li><strong>A4 (الطبيعية).</strong> الأخطاء طبيعية <em>معًا</em> (توزيعها المشترك طبيعي). ومع <span dir="ltr" style="white-space:nowrap">A1–A3</span> يجعلها هذا مستقلة، وكل منها <span class="math inline">\(\varepsilon_i \sim N(0, \sigma^2)\)</span>.</li>
+</ul>
+<p>تذكر كل نتيجة أدناه أي الافتراضات من A1 إلى A4 تستخدم. ولمعرفة سبب هذه الافتراضات وفيمَ يلزم كل منها: <a href="/ar/courses/regression/module-1/what-is-regression/#assumptions-and-what-they-are-used-for">الدرس 1.1، الافتراضات</a>.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<h3 data-number="4.1" id="the-least-squares-criterion"><span class="header-section-number">4.1</span> معيار المربعات الصغرى</h3>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>التعريف 1.3.1 (معيار المربعات الصغرى)</strong>
+</p>
+<p>لأي خط مرشح <span class="math inline">\(b_0 + b_1 x\)</span> نعرّف <span class="math display">\[
+S(b_0, b_1) = \sum_{i=1}^{n} \bigl(y_i - b_0 - b_1 x_i\bigr)^2 .
+\]</span> و<strong>تقديرات المربعات الصغرى العادية (OLS)</strong> <span class="math inline">\((\hat\beta_0, \hat\beta_1)\)</span> هي قيم <span class="math inline">\((b_0, b_1)\)</span> التي تصغّر <span class="math inline">\(S\)</span>.</p>
+</div>
+<p>ثلاث ملاحظات تحدد نطاق هذا التعريف.</p>
+<ul>
+<li><strong>المسافات الرأسية.</strong> يقيس <span class="math inline">\(S\)</span> الفروق في اتجاه <span class="math inline">\(y\)</span> فقط، لأن الغرض هو التنبؤ بـ <span class="math inline">\(y\)</span> من <span class="math inline">\(x\)</span>. وتصغير المسافات العمودية على الخط يعطي خطًا مختلفًا (الانحدار المتعامد)، وانحدار <span class="math inline">\(x\)</span> على <span class="math inline">\(y\)</span> يعطي خطًا آخر أيضًا.</li>
+<li><strong>المربعات اختيار.</strong> الانحرافات المطلقة (أقل الانحرافات المطلقة) أو دوال خسارة أخرى مشروعة أيضًا. وتُختار خسارة المربع لأنها قابلة للاشتقاق، وتعطي مقدِّرات بصيغة مغلقة، ولها تفسير هندسي واضح (القسم 4.6)، ولأنها تعطي، تحت افتراضات الدرس 1.4، مقدِّرات ذات خصائص مثلى.</li>
+<li><strong>لا حاجة إلى افتراض على التوزيع.</strong> تقديرات المربعات الصغرى العادية معرَّفة <em>لأي</em> مجموعة بيانات فيها قيمتان مختلفتان على الأقل لـ <span class="math inline">\(x\)</span>. ولا تهم الافتراضات على <span class="math inline">\(\varepsilon_i\)</span> إلا عندما نسأل عن الخصائص <em>الإحصائية</em> للتقديرات (الدرسان 1.4 و1.7).</li>
+</ul>
+<h3 data-number="4.2" id="the-normal-equations"><span class="header-section-number">4.2</span> المعادلات الطبيعية</h3>
+<p>بمساواة المشتقتين الجزئيتين لـ <span class="math inline">\(S\)</span> بالصفر: <span class="math display">\[
+\frac{\partial S}{\partial b_0} = -2\sum_{i=1}^n (y_i - b_0 - b_1 x_i) = 0, \qquad
+\frac{\partial S}{\partial b_1} = -2\sum_{i=1}^n x_i\,(y_i - b_0 - b_1 x_i) = 0 .
+\]</span> وبإعادة الترتيب نحصل على <strong>المعادلات الطبيعية</strong> <span class="math display">\[
+n\,b_0 + b_1 \sum x_i = \sum y_i, \qquad
+b_0 \sum x_i + b_1 \sum x_i^2 = \sum x_i y_i .
+\tag{1.3.1}
+\]</span></p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 1.3.1 (مقدِّرات المربعات الصغرى العادية)</strong>
+</p>
+<p>إذا كان <span class="math inline">\(S_{xx} &gt; 0\)</span> (أي إذا لم تكن قيم <span class="math inline">\(x_i\)</span> كلها متساوية)، فإن للمعادلات الطبيعية حلًا وحيدًا <span class="math display">\[
+\hat\beta_1 = \frac{S_{xy}}{S_{xx}}, \qquad \hat\beta_0 = \bar y - \hat\beta_1 \bar x ,
+\]</span> و<span class="math inline">\((\hat\beta_0, \hat\beta_1)\)</span> هو <strong>نقطة القيمة الصغرى الشاملة الوحيدة</strong> لـ <span class="math inline">\(S(b_0, b_1)\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق — حل المعادلات الطبيعية
+</summary>
+<p>نقسم المعادلة الأولى في <span dir="ltr" style="white-space:nowrap">(1.3.1)</span> على <span class="math inline">\(n\)</span>: <span class="math inline">\(b_0 = \bar y - b_1 \bar x\)</span>. ونعوّض في الثانية: <span class="math display">\[
+(\bar y - b_1 \bar x)\, n\bar x + b_1 \sum x_i^2 = \sum x_i y_i
+\;\Longrightarrow\;
+b_1\Bigl(\sum x_i^2 - n\bar x^2\Bigr) = \sum x_i y_i - n\bar x\bar y .
+\]</span> وبما أن <span class="math inline">\(\sum x_i^2 - n\bar x^2 = S_{xx}\)</span> و<span class="math inline">\(\sum x_i y_i - n \bar x \bar y = S_{xy}\)</span>، نحصل على <span class="math inline">\(b_1 = S_{xy}/S_{xx}\)</span>، وهو معرَّف جيدًا تمامًا عندما <span class="math inline">\(S_{xx} &gt; 0\)</span>. ثم <span class="math inline">\(b_0 = \bar y - b_1\bar x\)</span>.</p>
+</details>
+<details class="esa-derivation">
+<summary>
+الاشتقاق — لماذا هذه هي القيمة الصغرى الشاملة الوحيدة
+</summary>
+<p>لا يلزم أن تكون النقطة الحرجة قيمة صغرى، لذلك نبرهن ذلك مباشرة. لأي <span class="math inline">\((b_0, b_1)\)</span> نكتب <span class="math inline">\(y_i - b_0 - b_1x_i = e_i + d_i\)</span> حيث <span class="esa-long-math"><span class="math inline">\(d_i = (\hat\beta_0 - b_0) + (\hat\beta_1 - b_1)x_i\)</span>.</span> إذن <span class="math display">\[
+S(b_0,b_1) = \sum e_i^2 + 2\sum e_i d_i + \sum d_i^2 .
+\]</span> ويساوي الحد المتقاطع صفرًا لأن <span class="math inline">\(\sum e_i = 0\)</span> و<span class="math inline">\(\sum x_i e_i = 0\)</span> (وهما المعادلتان الطبيعيتان محسوبتين عند <span class="math inline">\(\hat\beta\)</span>؛ انظر النظرية 1.3.2). إذن <span class="math display">\[
+S(b_0,b_1) = \mathrm{SSE} + \sum_{i=1}^n \bigl[(\hat\beta_0 - b_0) + (\hat\beta_1 - b_1)x_i\bigr]^2 \;\ge\; \mathrm{SSE}.
+\]</span> وبنشر الحد الثاني حول <span class="math inline">\(\bar x\)</span>، <span class="math display">\[
+\sum d_i^2 = n\bigl[(\hat\beta_0 - b_0) + (\hat\beta_1 - b_1)\bar x\bigr]^2 + (\hat\beta_1 - b_1)^2 S_{xx},
+\]</span> وهو يساوي صفرًا فقط إذا كان <span class="math inline">\(b_1 = \hat\beta_1\)</span> (لأن <span class="math inline">\(S_{xx} &gt; 0\)</span>) ومن ثم <span class="math inline">\(b_0 = \hat\beta_0\)</span>. فالقيمة الصغرى تتحقق عند <span class="math inline">\((\hat\beta_0,\hat\beta_1)\)</span> ولا تتحقق في أي مكان آخر.</p>
+<p><em>حجة بديلة.</em> المصفوفة الهيسية لـ <span class="math inline">\(S\)</span> هي <span class="math inline">\(2\begin{pmatrix} n &amp; \sum x_i \\ \sum x_i &amp; \sum x_i^2\end{pmatrix}\)</span>، ومحددها <span class="math inline">\(4nS_{xx}\)</span>. وهي موجبة التعريف عندما <span class="math inline">\(S_{xx} &gt; 0\)</span>، لذلك فإن <span class="math inline">\(S\)</span> محدبة تمامًا ونقطتها الحرجة هي القيمة الصغرى الشاملة الوحيدة.</p>
+</details>
+<p>ثمة صيغتان مكافئتان للميل تفيدان لاحقًا: <span class="math display">\[
+\hat\beta_1 = \frac{\sum (x_i - \bar x)\,y_i}{S_{xx}} = \sum_{i=1}^n k_i\,y_i, \qquad k_i = \frac{x_i - \bar x}{S_{xx}} .
+\]</span> فالميل إذن <strong>دالة خطية في الاستجابات</strong> بأوزان ثابتة <span class="math inline">\(k_i\)</span> تحقق <span class="math inline">\(\sum k_i = 0\)</span> و<span class="math inline">\(\sum k_i x_i = 1\)</span>. ويستخدم الدرس 1.4 هذا التمثيل لاشتقاق متوسط <span class="math inline">\(\hat\beta_1\)</span> وتباينه.</p>
+<h3 data-number="4.3" id="assumptions-used-so-far"><span class="header-section-number">4.3</span> الافتراضات المستخدمة حتى الآن</h3>
+<div class="example-box esa-callout-warning">
+<p class="esa-box-title">
+<strong>فحص الافتراضات</strong>
+</p>
+<p>لا تتطلب النظرية 1.3.1 <strong>إلا</strong> <span class="math inline">\(S_{xx} &gt; 0\)</span>. أما الخطية وثبات التباين والاستقلال وطبيعية الأخطاء <strong>فلم</strong> تُستخدم. وتصبح لازمة في الدرس 1.4 (عدم التحيز والتباين وغاوس–ماركوف) والدرس 1.7 (الاستدلال التام بـ <span class="math inline">\(t\)</span> و<span class="math inline">\(F\)</span>).</p>
+</div>
+<h3 data-number="4.4" id="algebraic-properties-of-the-fitted-line"><span class="header-section-number">4.4</span> الخصائص الجبرية للخط الملائَم</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 1.3.2 (خصائص ملاءمة المربعات الصغرى العادية)</strong>
+</p>
+<p>لنموذج فيه حد ثابت مع <span class="math inline">\(S_{xx} &gt; 0\)</span>:</p>
+<ol type="a">
+<li><span class="math inline">\(\sum_{i=1}^n e_i = 0\)</span>;</li>
+<li><span class="math inline">\(\sum_{i=1}^n x_i e_i = 0\)</span>;</li>
+<li><span class="math inline">\(\sum_{i=1}^n \hat y_i e_i = 0\)</span>;</li>
+<li><span class="math inline">\(\sum_{i=1}^n \hat y_i = \sum_{i=1}^n y_i\)</span>، فمتوسط القيم الملائَمة هو <span class="math inline">\(\bar y\)</span>؛</li>
+<li>يمر الخط الملائَم بالنقطة <span class="math inline">\((\bar x, \bar y)\)</span>.</li>
+</ol>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<ol type="a">
+<li>هذه الفقرة والفقرة <span dir="ltr" style="white-space:nowrap">(b)</span> هما المعادلتان الطبيعيتان محسوبتين عند <span class="math inline">\((\hat\beta_0, \hat\beta_1)\)</span>.</li>
+<li><span class="esa-long-math"><span class="math inline">\(\sum \hat y_i e_i = \hat\beta_0 \sum e_i + \hat\beta_1 \sum x_i e_i = 0\)</span></span> وفق <span dir="ltr" style="white-space:nowrap">(a)</span> و<span dir="ltr" style="white-space:nowrap">(b)</span>.</li>
+<li>تنتج من <span dir="ltr" style="white-space:nowrap">(a)</span>: <span class="math inline">\(\sum y_i - \sum \hat y_i = \sum e_i = 0\)</span>.</li>
+<li><span class="esa-long-math"><span class="math inline">\(\hat\beta_0 + \hat\beta_1 \bar x = (\bar y - \hat\beta_1 \bar x) + \hat\beta_1 \bar x = \bar y\)</span>.</span></li>
+</ol>
+</details>
+<div class="example-box esa-callout-warning">
+<p class="esa-box-title">
+<strong>هذه متطابقات، وليست دليلًا على ملاءمة جيدة</strong>
+</p>
+<p>تتحقق الخصائص من <span dir="ltr" style="white-space:nowrap">(a)</span> إلى <span dir="ltr" style="white-space:nowrap">(e)</span> في <strong>كل</strong> مجموعة بيانات مهما كان شكلها، بما في ذلك البيانات التي يكون الخط المستقيم وصفًا رديئًا لها. وبخاصة، لا يقول <span class="math inline">\(\sum e_i = 0\)</span> شيئًا عن جودة ملاءمة الخط. كما تعتمد الخاصية <span dir="ltr" style="white-space:nowrap">(a)</span> على وجود الحد الثابت: ففي الانحدار المار بنقطة الأصل لا تتحقق عمومًا (التمرين ب.2).</p>
+</div>
+<h3 data-number="4.5" id="interpretation"><span class="header-section-number">4.5</span> التفسير</h3>
+<ul>
+<li><span class="math inline">\(\hat\beta_1\)</span> هو ميل الخط الأفضل ملاءمة للبيانات بمعنى مربعات المسافات الرأسية. وهو يلخص <strong>متوسط</strong> التغير في <span class="math inline">\(y\)</span> المرتبط بزيادة <span class="math inline">\(x\)</span> بمقدار وحدة واحدة <em>في هذه البيانات</em>؛ أما كونه يقدّر أثرًا سببيًا فمسألة تصميم الدراسة، لا مسألة المربعات الصغرى.</li>
+<li><span class="math inline">\(\hat\beta_0\)</span> هو القيمة الملائَمة عند <span class="math inline">\(x = 0\)</span>. وهو لازم لتحديد موضع الخط، لكنه لا يُفسَّر إلا إذا كان <span class="math inline">\(x = 0\)</span> ذا معنى ويقع داخل المدى المشاهد لـ <span class="math inline">\(x\)</span> أو قريبًا منه (الدرس 1.5).</li>
+<li>تبيّن الخاصية <span dir="ltr" style="white-space:nowrap">(e)</span> أن الخط «مثبَّت» عند مركز البيانات؛ ولا يحدد التغير المشترك بين <span class="math inline">\(x\)</span> و<span class="math inline">\(y\)</span> إلا ميله.</li>
+</ul>
+<h3 data-number="4.6" id="geometric-view"><span class="header-section-number">4.6</span> النظرة الهندسية</h3>
+<p>نجمع البيانات في المتجهات <span class="math inline">\(\mathbf y = (y_1,\dots,y_n)^\top\)</span> و<span class="math inline">\(\mathbf 1 = (1,\dots,1)^\top\)</span> و<span class="math inline">\(\mathbf x = (x_1,\dots,x_n)^\top\)</span>. وينتج كل خط مرشح متجهًا <span class="math inline">\(b_0\mathbf 1 + b_1\mathbf x\)</span> في الفضاء الجزئي ثنائي البعد المولَّد بـ <span class="math inline">\(\mathbf 1\)</span> و<span class="math inline">\(\mathbf x\)</span>، و<span class="math inline">\(S(b_0,b_1) = \lVert \mathbf y - b_0\mathbf 1 - b_1\mathbf x \rVert^2\)</span> هو مربع المسافة الإقليدية من <span class="math inline">\(\mathbf y\)</span> إلى ذلك المتجه.</p>
+<p>لذلك تختار المربعات الصغرى النقطة <span class="math inline">\(\hat{\mathbf y}\)</span> في الفضاء الجزئي <strong>الأقرب</strong> إلى <span class="math inline">\(\mathbf y\)</span>. وأقرب نقطة هي <strong>الإسقاط المتعامد</strong> لـ <span class="math inline">\(\mathbf y\)</span> على الفضاء الجزئي، أي إن متجه البواقي <span class="math inline">\(\mathbf e = \mathbf y - \hat{\mathbf y}\)</span> متعامد مع المتجهين المولِّدين: <span class="math display">\[
+\mathbf 1^\top \mathbf e = 0, \qquad \mathbf x^\top \mathbf e = 0 .
+\]</span> وشرطا التعامد هذان <strong>هما</strong> المعادلتان الطبيعيتان (النظرية 1.3.2، الفقرتان <span dir="ltr" style="white-space:nowrap">(a)–(b)</span>)، وتقول الخاصية <span dir="ltr" style="white-space:nowrap">(c)</span> إن <span class="math inline">\(\mathbf e \perp \hat{\mathbf y}\)</span>. وتطوّر الوحدة 2 هذه النظرة بصيغة المصفوفات، حيث تقود إلى مصفوفة القبعة <span class="math inline">\(\mathbf H\)</span>.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example-fuel-economy-and-weight"><span class="header-section-number">5</span> مثال محلول: اقتصاد الوقود والوزن</h2>
+<h3 data-number="5.1" id="data"><span class="header-section-number">5.1</span> البيانات</h3>
+<p>نستخدم بيانات Auto MPG <span dir="ltr">(Quinlan, 1993; UCI Machine Learning Repository; CC BY 4.0)</span>: <span class="math inline">\(n = 398\)</span> سيارة من طرازات الأعوام 1970 إلى 1982. الاستجابة هي اقتصاد الوقود <span class="math inline">\(y\)</span> (ميل لكل غالون)، والمتنبئ هو الوزن <span class="math inline">\(x\)</span> مقيسًا <strong>بآلاف الأرطال</strong> ليكون الميل على مقياس سهل القراءة. ولا توجد قيم مفقودة في الوزن وmpg (للقدرة بالحصان ست قيم مفقودة، لكنها غير مستخدمة هنا).</p>
+<h3 data-number="5.2" id="by-hand-from-summary-statistics"><span class="header-section-number">5.2</span> يدويًا من الإحصاءات الملخِّصة</h3>
+<p>تعطي البيانات</p>
+<p><span class="math display">\[
+\bar x = 2.970425, \quad \bar y = 23.514573, \quad S_{xx} = 284.704973, \quad S_{xy} = -2185.569063 .
+\]</span></p>
+<p>إذن <span class="math display">\[
+\hat\beta_1 = \frac{S_{xy}}{S_{xx}} = \frac{-2185.569063}{284.704973} = -7.676610, \qquad
+\hat\beta_0 = \bar y - \hat\beta_1 \bar x = 23.514573 + 7.676610 \times 2.970425 = 46.317364 .
+\]</span></p>
+<p>الخط الملائَم هو <span class="math display">\[
+\widehat{\text{mpg}} = 46.317 - 7.677 \times \text{weight (1000 lb)} .
+\]</span></p>
+<div class="example-box esa-callout-warning">
+<p class="esa-box-title">
+<strong>التقريب</strong>
+</p>
+<p>قرّب الإجابة النهائية فقط. فتقريب الإحصاءات الملخِّصة أولًا إلى أربعة أرقام معنوية (<span class="math inline">\(\bar x = 2.970\)</span> و<span class="math inline">\(\bar y = 23.51\)</span> و<span class="math inline">\(S_{xx} = 284.7\)</span> و<span class="math inline">\(S_{xy} = -2186\)</span>) يعطي <span class="math inline">\(\hat\beta_1 = -7.678\)</span> و<span class="math inline">\(\hat\beta_0 = 46.314\)</span> بدلًا من <span class="math inline">\(-7.677\)</span> و<span class="math inline">\(46.317\)</span>: إذ تنتقل أخطاء التقريب في <span class="math inline">\(\hat\beta_1\)</span> و<span class="math inline">\(\bar y\)</span> إلى <span class="math inline">\(\hat\beta_0\)</span>.</p>
+</div>
+<h3 data-number="5.3" id="in-r-and-python"><span class="header-section-number">5.3</span> في R وPython</h3>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;)
+auto$weight_k &lt;- auto$weight / 1000            # weight in 1000 lb
+
+# From the formulas
+x &lt;- auto$weight_k; y &lt;- auto$mpg
+Sxx &lt;- sum((x - mean(x))^2)
+Sxy &lt;- sum((x - mean(x)) * (y - mean(y)))
+b1  &lt;- Sxy / Sxx
+b0  &lt;- mean(y) - b1 * mean(x)
+c(n = length(y), b0 = b0, b1 = b1)
+
+# The same fit with lm()
+fit &lt;- lm(mpg ~ weight_k, data = auto)
+coef(fit)
+
+# Theorem 1.3.2: the identities hold up to floating-point error
+e &lt;- resid(fit)
+c(sum_e = sum(e), sum_xe = sum(x * e), sum_yhat_e = sum(fitted(fit) * e))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;)
+x = auto[&quot;weight&quot;].to_numpy() / 1000          # weight in 1000 lb
+y = auto[&quot;mpg&quot;].to_numpy()
+
+# From the formulas
+Sxx = np.sum((x - x.mean())**2)
+Sxy = np.sum((x - x.mean()) * (y - y.mean()))
+b1 = Sxy / Sxx
+b0 = y.mean() - b1 * x.mean()
+print(f&quot;n = {len(y)}, b0 = {b0:.6f}, b1 = {b1:.6f}&quot;)
+
+# The same fit by solving the least-squares problem directly
+X = np.column_stack([np.ones_like(x), x])
+coef, *_ = np.linalg.lstsq(X, y, rcond=None)
+print(&quot;lstsq:&quot;, coef)
+
+# Theorem 1.3.2: the identities hold up to floating-point error
+yhat = X @ coef
+e = y - yhat
+print(f&quot;sum e = {e.sum():.2e}, sum x*e = {(x*e).sum():.2e}, sum yhat*e = {(yhat*e).sum():.2e}&quot;)</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>n = 398, b0 = 46.317364, b1 = -7.676610
+lstsq: [46.31736442 -7.67661006]
+sum e = 1.27e-11, sum x*e = 3.74e-11, sum yhat*e = 2.93e-10</code></pre>
+</details>
+</div>
+<p>يعطي البرنامجان <span class="math inline">\(n = 398\)</span> و<span class="math inline">\(\hat\beta_0 = 46.317364\)</span> و<span class="math inline">\(\hat\beta_1 = -7.676610\)</span>، وهي تطابق الحساب اليدوي. والمجاميع في النظرية 1.3.2 من رتبة <span class="math inline">\(10^{-10}\)</span> أو أصغر (تعتمد القيم الدقيقة على البرنامج): أي صفر في حدود خطأ الفاصلة العائمة.</p>
+<h3 data-number="5.4" id="figure"><span class="header-section-number">5.4</span> الشكل</h3>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto and fit from Section 5.3 (run that code first).
+plot(auto$weight_k, auto$mpg, pch = 16, col = rgb(0, 0, 0, 0.35),
+     xlab = &quot;Weight (1000 lb)&quot;, ylab = &quot;Fuel economy (mpg)&quot;)
+abline(fit, lwd = 2)
+points(mean(auto$weight_k), mean(auto$mpg), pch = 4, cex = 2, lwd = 2)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses np, x, y, b0 and b1 from Section 5.3 (run that code first).
+import matplotlib.pyplot as plt
+grid = np.linspace(x.min(), x.max(), 100)
+fig, ax = plt.subplots(figsize=(6, 4))
+ax.scatter(x, y, s=12, alpha=0.35, color=&quot;black&quot;)
+ax.plot(grid, b0 + b1 * grid, linewidth=2)
+ax.plot(x.mean(), y.mean(), marker=&quot;x&quot;, markersize=12, markeredgewidth=2)
+ax.set_xlabel(&quot;Weight (1000 lb)&quot;)
+ax.set_ylabel(&quot;Fuel economy (mpg)&quot;)
+plt.show()</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-1-3-fig1.png" alt="اقتصاد الوقود مقابل الوزن مع خط المربعات الصغرى (Auto MPG، 398 سيارة). وتحدد علامة الصليب نقطة المتوسطين." loading="lazy" width="900" height="634">
+<figcaption>
+اقتصاد الوقود مقابل الوزن مع خط المربعات الصغرى (Auto MPG، 398 سيارة). وتحدد علامة الصليب نقطة المتوسطين.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.5" id="interpretation-in-context"><span class="header-section-number">5.5</span> التفسير في السياق</h3>
+<ul>
+<li><strong>الميل.</strong> بين هذه السيارات ترتبط كل زيادة قدرها 1000 رطل في الوزن باقتصاد وقود <strong>أقل بنحو 7.7 أميال لكل غالون</strong> في المتوسط.</li>
+<li><strong>الحد الثابت.</strong> <span class="math inline">\(\hat\beta_0 = 46.3\)</span> ميل لكل غالون هي القيمة الملائَمة لسيارة وزنها 0 رطل. ولا توجد سيارة كهذه، وتمتد الأوزان المشاهدة من 1.613 إلى 5.140 ألف رطل، لذلك <strong>ليس للحد الثابت تفسير عملي</strong> هنا؛ فهو يحدد موضع الخط فقط.</li>
+<li><strong>نقطة المتوسطين.</strong> يمر الخط بالنقطة <span class="math inline">\((\bar x, \bar y) = (2.970, 23.515)\)</span> كما تقتضي النظرية <span dir="ltr" style="white-space:nowrap">1.3.2(e)</span>.</li>
+</ul>
+<div class="example-box esa-callout-warning">
+<p class="esa-box-title">
+<strong>ما <em>لا</em> تقوله هذه النتيجة</strong>
+</p>
+<ul>
+<li>لا تقول إن إضافة الوزن <em>تسبب</em> انخفاض mpg: فهذه بيانات رصدية، والسيارات الأثقل تميل أيضًا إلى محركات أكبر.</li>
+<li>لا تقول إن الخط المستقيم هو الوصف الصحيح. فالشكل يوحي بانحناء وبتبعثر يتناقص مع الوزن؛ ويفحص الدرس 1.9 والوحدة 3 ذلك.</li>
+<li>لا تقول بعد شيئًا عن عدم اليقين: فالأخطاء المعيارية والفترات تتطلب الافتراضات المستخدمة في الدرسين 1.4 و1.7.</li>
+</ul>
+</div>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«تفترض المربعات الصغرى العادية أخطاء طبيعية التوزيع.»</strong> لا. التقديرات معرَّفة وتُحسب من دون أي افتراض على التوزيع. ولا تُستخدم الطبيعية إلا في الاستدلال التام للعيّنات الصغيرة (الدرس 1.7).</li>
+<li><strong>«كون مجموع البواقي صفرًا يُظهر أن الخط يلائم جيدًا.»</strong> لا. يتحقق <span class="math inline">\(\sum e_i = 0\)</span> بحكم البناء في أي نموذج فيه حد ثابت مهما كانت الملاءمة رديئة.</li>
+<li><strong>«انحدار <span class="math inline">\(x\)</span> على <span class="math inline">\(y\)</span> يعطي الخط نفسه.»</strong> لا. فهو يصغّر المسافات الأفقية ويعطي الميل <span class="math inline">\(S_{xy}/S_{yy}\)</span> على مقياس <span class="math inline">\(x\)</span> على <span class="math inline">\(y\)</span>، وهو ليس مقلوب <span class="math inline">\(\hat\beta_1\)</span> إلا إذا كان <span class="math inline">\(|r| = 1\)</span> (الدرس 1.2).</li>
+<li><strong>«البواقي هي الأخطاء.»</strong> لا. <span class="math inline">\(e_i\)</span> يمكن مشاهدتها وتعتمد على التقديرات؛ أما <span class="math inline">\(\varepsilon_i\)</span> فلا يمكن مشاهدتها. وتحقق البواقي قيدين خطيين (النظرية 1.3.2، الفقرتان <span dir="ltr" style="white-space:nowrap">(a)–(b)</span>)؛ أما الأخطاء فلا تحققهما.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li>تختار المربعات الصغرى العادية الخط الذي يصغّر مجموع مربعات الانحرافات <strong>الرأسية</strong>؛ وهذا اختيار لدالة خسارة، لا خاصية للنموذج.</li>
+<li><span class="math inline">\(\hat\beta_1 = S_{xy}/S_{xx}\)</span> و<span class="math inline">\(\hat\beta_0 = \bar y - \hat\beta_1\bar x\)</span> يعطيان القيمة الصغرى <strong>الوحيدة</strong> كلما كان <span class="math inline">\(S_{xx} &gt; 0\)</span>.</li>
+<li>يمر الخط الملائَم بالنقطة <span class="math inline">\((\bar x,\bar y)\)</span>، والبواقي متعامدة مع <span class="math inline">\(\mathbf 1\)</span> و<span class="math inline">\(\mathbf x\)</span> و<span class="math inline">\(\hat{\mathbf y}\)</span>، وذلك بحكم البناء في كل مجموعة بيانات.</li>
+<li>هندسيًا، <span class="math inline">\(\hat{\mathbf y}\)</span> هو الإسقاط المتعامد لـ <span class="math inline">\(\mathbf y\)</span> على الفضاء المولَّد بـ <span class="math inline">\(\mathbf 1\)</span> و<span class="math inline">\(\mathbf x\)</span>.</li>
+<li>لم يُستخدم أي افتراض على التوزيع؛ وسيأتي ذلك لاحقًا.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a.-conceptual"><span class="header-section-number">8.1</span> أ. تمارين مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). يقول زميل: «مجموع البواقي لدينا صفر تمامًا، فالنموذج بلا تحيز.» اشرح الخطأ في هذه العبارة.</p>
+<details class="esa-solution">
+<summary>
+تلميح
+</summary>
+<p>اسأل: هل يمكن أصلًا أن يكون المجموع غير صفري في ملاءمة بالمربعات الصغرى العادية فيها حد ثابت؟</p>
+</details>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(\sum e_i = 0\)</span> هي المعادلة الطبيعية الأولى محسوبة عند تقديرات المربعات الصغرى العادية (النظرية <span dir="ltr" style="white-space:nowrap">1.3.2(a)</span>). وهي تتحقق في كل ملاءمة فيها حد ثابت مهما كانت البيانات، فلا تحمل أي معلومات عن التحيز أو الملاءمة. فمثلًا، تعطي ملاءمة خط مستقيم لنقاط على قطع مكافئ بواقي مجموعها صفر أيضًا، مع أن البواقي موجبة بصورة منتظمة عند الطرفين وسالبة في الوسط. أما التحيز فيتعلق بـ <span class="math inline">\(E(\hat\beta)\)</span> تحت نموذج، ويُدرس في الدرس 1.4.</p>
+</details>
+<p><strong>أ.2</strong> (★). لماذا تصغّر المربعات الصغرى العادية المسافات <em>الرأسية</em> لا العمودية على الخط؟ أعطِ موقفًا يكون فيه تصغير المسافات العمودية على الخط أنسب.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>هدف الانحدار هو التنبؤ بـ <span class="math inline">\(y\)</span> أو تفسيرها بمعلومية <span class="math inline">\(x\)</span>؛ وتُعامل قيم <span class="math inline">\(x\)</span> على أنها ثابتة (أو مشروط بها) وتكون الأخطاء في <span class="math inline">\(y\)</span>. والمسافات الرأسية هي أخطاء التنبؤ بـ <span class="math inline">\(y\)</span>. أما المسافات العمودية على الخط (المتعامدة) فتعامل <span class="math inline">\(x\)</span> و<span class="math inline">\(y\)</span> بالتناظر، وهي أنسب عندما يُقاس المتغيران كلاهما بخطأ ولا يُراد التنبؤ بأحدهما من الآخر، كما في مقارنة جهازي قياس، حيث تُستخدم طرق الأخطاء في المتغيرات مثل الانحدار المتعامد (ديمينغ).</p>
+</details>
+<h3 data-number="8.2" id="b.-mathematical"><span class="header-section-number">8.2</span> ب. تمارين رياضية</h3>
+<p><strong>ب.1</strong> (★★). بيّن أنه إذا استُبدل بكل <span class="math inline">\(x_i\)</span> القيمة <span class="math inline">\(x_i^* = x_i - c\)</span> لثابت <span class="math inline">\(c\)</span>، فإن ميل المربعات الصغرى العادية لا يتغير ويصبح الحد الثابت <span class="math inline">\(\hat\beta_0^* = \hat\beta_0 + \hat\beta_1 c\)</span>. ما الحد الثابت عندما <span class="math inline">\(c = \bar x\)</span>؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(x_i^* - \bar x^* = x_i - \bar x\)</span>، إذن <span class="math inline">\(S_{x^*x^*} = S_{xx}\)</span> و<span class="math inline">\(S_{x^*y} = S_{xy}\)</span>؛ ومن ثم <span class="math inline">\(\hat\beta_1^* = \hat\beta_1\)</span>. ثم <span class="esa-long-math"><span class="math inline">\(\hat\beta_0^* = \bar y - \hat\beta_1(\bar x - c) = \hat\beta_0 + \hat\beta_1 c\)</span>.</span> ومع <span class="math inline">\(c = \bar x\)</span> يكون <span class="math inline">\(\hat\beta_0^* = \bar y\)</span>: فبعد التمركز يكون الحد الثابت هو متوسط الاستجابة. وفي ملاءمة Auto MPG يعطي تمركز الوزن حدًا ثابتًا قدره <span class="math inline">\(23.514573\)</span>.</p>
+</details>
+<p><strong>ب.2</strong> (★★). <em>الانحدار المار بنقطة الأصل.</em> للنموذج <span class="math inline">\(y_i = \beta x_i + \varepsilon_i\)</span> اشتق مقدِّر المربعات الصغرى العادية <span class="math inline">\(\hat\beta\)</span>. وبيّن أن <span class="math inline">\(\sum x_i e_i = 0\)</span> لكن <span class="math inline">\(\sum e_i\)</span> لا يلزم أن يكون صفرًا.</p>
+<details class="esa-solution">
+<summary>
+تلميح
+</summary>
+<p>لا توجد إلا معادلة طبيعية واحدة. وللمثال المضاد استخدم بيانات التمرين ج.1.</p>
+</details>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(S(b) = \sum (y_i - b x_i)^2\)</span>، والمساواة <span class="esa-long-math"><span class="math inline">\(S&#39;(b) = -2\sum x_i(y_i - b x_i) = 0\)</span></span> تعطي <span class="math inline">\(\hat\beta = \sum x_i y_i / \sum x_i^2\)</span> (بشرط ألا تكون كل القيم <span class="math inline">\(x_i = 0\)</span>)؛ و<span class="math inline">\(S&#39;&#39;(b) = 2\sum x_i^2 &gt; 0\)</span>، فهذه هي القيمة الصغرى. والمعادلة الطبيعية الوحيدة هي <span class="math inline">\(\sum x_i e_i = 0\)</span>؛ ولا توجد معادلة تفرض <span class="math inline">\(\sum e_i = 0\)</span>. وببيانات ج.1 يكون <span class="math inline">\(\sum x_i y_i = 93\)</span> و<span class="math inline">\(\sum x_i^2 = 55\)</span>، إذن <span class="math inline">\(\hat\beta = 93/55 = 1.690909\)</span> و<span class="esa-long-math"><span class="math inline">\(\sum e_i = 27 - 1.690909 \times 15 = 1.636364 \neq 0\)</span>.</span></p>
+</details>
+<p><strong>ب.3</strong> (★★★). برهن أنه لأي <span class="math inline">\((b_0, b_1)\)</span>، <span class="math display">\[
+S(b_0, b_1) = \mathrm{SSE} + n\bigl[(\hat\beta_0 - b_0) + (\hat\beta_1 - b_1)\bar x\bigr]^2 + (\hat\beta_1 - b_1)^2 S_{xx},
+\]</span> واستخدم ذلك لشرح لماذا يكون خط المربعات الصغرى العادية وحيدًا إذا وفقط إذا كان <span class="math inline">\(S_{xx} &gt; 0\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>انظر الاشتقاق بعد النظرية 1.3.1: اكتب <span class="math inline">\(y_i - b_0 - b_1 x_i = e_i + d_i\)</span> مع <span class="math inline">\(d_i = a + c\,x_i\)</span> و<span class="math inline">\(a = \hat\beta_0 - b_0\)</span> و<span class="math inline">\(c = \hat\beta_1 - b_1\)</span>. الحد المتقاطع <span class="esa-long-math"><span class="math inline">\(2\sum e_i d_i = 2a\sum e_i + 2c\sum x_i e_i = 0\)</span>.</span> وأخيرًا <span class="esa-long-math"><span class="math inline">\(\sum (a + c x_i)^2 = \sum [ (a + c\bar x) + c(x_i - \bar x)]^2 = n(a + c\bar x)^2 + c^2 S_{xx}\)</span>,</span> لأن <span class="math inline">\(\sum (x_i - \bar x) = 0\)</span>.</p>
+<p>إذا كان <span class="math inline">\(S_{xx} &gt; 0\)</span>، فلا يساوي الحدان الإضافيان صفرًا إلا عندما <span class="math inline">\(c = 0\)</span> و<span class="math inline">\(a = 0\)</span>، فنقطة القيمة الصغرى وحيدة. وإذا كان <span class="math inline">\(S_{xx} = 0\)</span> (كل قيم <span class="math inline">\(x_i\)</span> تساوي <span class="math inline">\(\bar x\)</span>)، فإن الحد الأخير صفر دائمًا، وكل <span class="math inline">\((b_0, b_1)\)</span> يحقق <span class="math inline">\(b_0 + b_1\bar x = \hat\beta_0 + \hat\beta_1\bar x = \bar y\)</span> يبلغ القيمة الصغرى: فعدد لا نهائي من الخطوط المارة بالنقطة <span class="math inline">\((\bar x, \bar y)\)</span> يلائم البيانات بالقدر نفسه، والميل غير قابل للتحديد.</p>
+</details>
+<h3 data-number="8.3" id="c.-computational"><span class="header-section-number">8.3</span> ج. تمارين حسابية</h3>
+<p><strong>ج.1</strong> (★). للبيانات التوضيحية أدناه احسب <span class="math inline">\(\hat\beta_0\)</span> و<span class="math inline">\(\hat\beta_1\)</span> يدويًا، واذكر القيم الملائَمة والبواقي، وتحقق من الفقرتين <span dir="ltr" style="white-space:nowrap">(a)</span> و<span dir="ltr" style="white-space:nowrap">(b)</span> في النظرية 1.3.2.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col"><span class="math inline">\(x\)</span></th>
+<th scope="col">1</th>
+<th scope="col">2</th>
+<th scope="col">3</th>
+<th scope="col">4</th>
+<th scope="col">5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(y\)</span></td>
+<td>3</td>
+<td>5</td>
+<td>4</td>
+<td>7</td>
+<td>8</td>
+</tr>
+</tbody>
+</table></div>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(\bar x = 3\)</span> و<span class="math inline">\(\bar y = 5.4\)</span> و<span class="math inline">\(S_{xx} = 10\)</span> و<span class="math inline">\(S_{xy} = 12\)</span>، إذن <span class="math inline">\(\hat\beta_1 = 1.2\)</span> و<span class="math inline">\(\hat\beta_0 = 5.4 - 1.2 \times 3 = 1.8\)</span>. القيم الملائَمة: <span class="math inline">\(3.0, 4.2, 5.4, 6.6, 7.8\)</span>. البواقي: <span class="math inline">\(0, 0.8, -1.4, 0.4, 0.2\)</span>. <span class="math inline">\(\sum e_i = 0\)</span> و<span class="esa-long-math"><span class="math inline">\(\sum x_i e_i = 0 + 1.6 - 4.2 + 1.6 + 1.0 = 0\)</span>.</span> <span class="math inline">\(\mathrm{SSE} = 2.8\)</span>.</p>
+</details>
+<p><strong>ج.2</strong> (★★). باستخدام بيانات Auto MPG لائم خط المربعات الصغرى العادية لـ mpg على القدرة بالحصان (استخدم السيارات الـ 392 التي سُجّلت قدرتها). اذكر <span class="math inline">\(\hat\beta_0\)</span> و<span class="math inline">\(\hat\beta_1\)</span>، وفسّر الميل، وتحقق عدديًا من النظرية 1.3.2.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>مع <span class="math inline">\(n = 392\)</span>: <span class="math inline">\(\hat\beta_0 = 39.9359\)</span> و<span class="math inline">\(\hat\beta_1 = -0.157845\)</span> ميل لكل غالون لكل حصان؛ وترتبط كل زيادة قدرها 10 أحصنة بانخفاض اقتصاد الوقود نحو 1.6 ميل لكل غالون في المتوسط. في R: <code dir="ltr">lm(mpg ~ horsepower, data = auto)</code> (تُحذف الصفوف التي تنقصها القدرة تلقائيًا). وفي Python احذف الصفوف الناقصة أولًا، مثلًا <code dir="ltr">auto.dropna(subset=["horsepower"])</code>. والمجموعان <span class="math inline">\(\sum e_i\)</span> و<span class="math inline">\(\sum x_i e_i\)</span> صفر في حدود خطأ الفاصلة العائمة. لاحظ أن العيّنة تختلف عن تحليل الوزن (<span class="math inline">\(n = 392\)</span> مقابل <span class="math inline">\(398\)</span>)؛ فاذكر ذلك عند مقارنة الملاءمتين.</p>
+</details>
+<p><strong>ج.3</strong> (★★). اكتب دالة <code dir="ltr">ols_slr(x, y)</code> في R أو Python تعيد <span class="math inline">\(\hat\beta_0\)</span> و<span class="math inline">\(\hat\beta_1\)</span> والقيم الملائَمة والبواقي، وتتوقف برسالة خطأ واضحة إذا كان <span class="math inline">\(S_{xx} = 0\)</span>. اختبرها على بيانات ج.1 وعلى متجه <span class="math inline">\(x\)</span> جميع عناصره متساوية.</p>
+<details class="esa-solution">
+<summary>
+الحل (Python)
+</summary>
+<pre class="python"><code>import numpy as np
+
+def ols_slr(x, y):
+    x = np.asarray(x, dtype=float); y = np.asarray(y, dtype=float)
+    if x.shape != y.shape or x.ndim != 1:
+        raise ValueError(&quot;x and y must be 1-D arrays of equal length&quot;)
+    sxx = np.sum((x - x.mean())**2)
+    if sxx == 0:
+        raise ValueError(&quot;S_xx = 0: all x values are equal, slope not identifiable&quot;)
+    b1 = np.sum((x - x.mean()) * (y - y.mean())) / sxx
+    b0 = y.mean() - b1 * x.mean()
+    fitted = b0 + b1 * x
+    return {&quot;b0&quot;: b0, &quot;b1&quot;: b1, &quot;fitted&quot;: fitted, &quot;resid&quot;: y - fitted}
+
+print(ols_slr([1, 2, 3, 4, 5], [3, 5, 4, 7, 8]))   # b0 = 1.8, b1 = 1.2</code></pre>
+<p>يؤدي استدعاء <code dir="ltr">ols_slr([2, 2, 2], [1, 2, 3])</code> إلى ظهور الخطأ. (في الفاصلة العائمة يُفضَّل هامش سماح مثل <code dir="ltr">sxx &lt; 1e-12 * len(x)</code> على المقارنة التامة.)</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 2, Simple Linear Regression (Section 2.2, Least-Squares Estimation of the Parameters).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 1, Linear Regression with One Predictor Variable.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Weisberg, S. (2014). <em>Applied Linear Regression</em> (4th ed.). Wiley. — Chapter 2, Simple Linear Regression.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Seber, G. A. F., &amp; Lee, A. J. (2003). <em>Linear Regression Analysis</em> (2nd ed.). Wiley. — Chapter 3, Linear Regression: Estimation and Distribution Theory (least-squares theory in matrix form).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Stigler, S. M. (1981). Gauss and the invention of least squares. <em>The Annals of Statistics</em>, 9(3), 465–474. — history.</span></li>
+<li style="overflow-wrap:anywhere"><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-1/correlation-vs-regression/">→ الدرس 1.2: الارتباط مقابل الانحدار</a>
+      <a class="btn" href="/courses/regression/module-1/ols-properties/" hreflang="en">التالي: الدرس 1.4 (بالإنجليزية) ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Formulas run from left to right in the Arabic text, also when they scroll. */
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  /* A numbered display formula is wider than a phone; its box scrolls. */
+  .esa-course-lesson .math.display{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+  /* Long formulas inside a sentence: on phones they get their own line and scroll sideways; on wide screens nothing changes. */
+  @media (max-width:760px){.esa-course-lesson .esa-long-math{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;margin:.35rem 0;padding:.1rem 0}}
+</style>

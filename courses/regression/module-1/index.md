@@ -4,6 +4,8 @@ title: "Module 1: Foundations — Regression Analysis Course"
 description: "Module 1 of the regression course: simple linear regression, least squares, properties of the estimators, goodness of fit, inference, and confidence and prediction intervals."
 permalink: /courses/regression/module-1/
 sidebar: false
+translation_pair: regression-module-1-hub
+learning_resource: true
 paths_styles: true
 ---
 
@@ -12,6 +14,7 @@ paths_styles: true
 <section class="esa-paths-hero" aria-labelledby="esa-module1-title">
   <p class="esa-paths-eyebrow">Regression Analysis: From Foundations to Mastery · Module 1</p>
   <h1 id="esa-module1-title">Module 1: Foundations</h1>
+  <p><a style="color:#fff" href="/ar/courses/regression/module-1/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية</a></p>
   <p class="esa-paths-lead">
     Simple linear regression from first principles: the regression function, least squares,
     properties of the estimators, goodness of fit, inference, and confidence and prediction intervals.

@@ -11,7 +11,7 @@ translation_pair: effect-size
 ---
 <section class="hero hero-section"><div class="hero-card">
 <h1>حجم الأثر والأهمية العملية</h1>
-<p class="lead">تخبرنا الدلالة الإحصائية ما إذا كان الأثر قابلًا للاكتشاف، لكنها لا تخبرنا ما إذا كان مهمًا.</p>
+<p class="lead">تخبرنا الدلالة الإحصائية ما إذا كانت البيانات تقدّم دليلًا على وجود أثر، لكنها لا تخبرنا ما إذا كان مهمًا.</p>
 <p class="lead">يقدّم حجم الأثر مقياسًا لمقدار الظاهرة، ويساعد في ربط النتائج الإحصائية بالأهمية في الواقع.</p>
 <p><a href="/inference/power-sample-size/effect-size-and-practical-importance/" lang="en" dir="ltr">English version</a> · <a href="/ar/inference/power-sample-size/what-is-statistical-power/">الدرس السابق: ما القوة الإحصائية؟</a></p>
 </div></section>

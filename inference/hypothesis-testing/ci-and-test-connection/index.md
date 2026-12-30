@@ -628,7 +628,7 @@ translation_pair: ci-and-test-connection
     <h2>Looking Ahead</h2>
 
     <p>
-      Statistical significance tells us whether an effect is detectable.
+      Statistical significance tells us whether the data provide evidence of an effect.
     </p>
 
     <p>

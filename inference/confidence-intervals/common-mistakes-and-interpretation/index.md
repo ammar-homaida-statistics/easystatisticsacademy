@@ -246,6 +246,10 @@ translation_pair: common-mistakes-and-interpretation
       Proper comparison requires examining the confidence interval for the difference itself or conducting an appropriate hypothesis test.
     </p>
 
+    <p>
+      Example: two independent groups each have a standard error of 1, and their means differ by 3. Each 95% interval extends 1.96 on both sides, so the two intervals overlap. The standard error of the difference is √2 ≈ 1.41, not 2, so the interval for the difference is 3 ± 2.77, or (0.23, 5.77). It excludes zero. Two such intervals that only just touch already correspond to p = 0.006.
+    </p>
+
     <h2>Common Mistake #4</h2>
 
     <div class="example-box">
@@ -393,7 +397,7 @@ translation_pair: common-mistakes-and-interpretation
 
     <p>
       However,
-      the effect size may be too small to matter in practice.
+      the effect may be too small to matter in practice. The numbers alone cannot show this: compare the interval with the smallest difference that matters in the field.
     </p>
 
     <h2>What Confidence Intervals Reveal</h2>

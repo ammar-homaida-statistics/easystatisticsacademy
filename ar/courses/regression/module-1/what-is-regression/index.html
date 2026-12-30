@@ -1,0 +1,582 @@
+---
+layout: default
+title: "ما الانحدار؟ — مقرر الانحدار، الدرس 1.1"
+description: "درس بمستوى جامعي: دالة الانحدار، ولماذا هي أفضل متنبئ، ونموذج الانحدار الخطي البسيط وافتراضاته، والانحدار مقابل السببية، مع R وPython."
+permalink: /ar/courses/regression/module-1/what-is-regression/
+lang: ar
+sidebar: false
+learning_resource: true
+translation_pair: course-what-is-regression
+math: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span>
+      <span class="badge">تحليل الانحدار</span>
+      <span class="badge">الوحدة 1 · الأسس</span>
+      <span class="badge">الدرس 1.1</span>
+    </div>
+    <h1>الدرس 1.1 — ما الانحدار؟</h1>
+    <p><a href="/courses/regression/module-1/what-is-regression/" lang="en" dir="ltr">English version</a></p>
+    <p class="lead">ينمذج الانحدار كيف يتغير متوسط الاستجابة مع المتنبئ، وكيف تتبعثر المشاهدات الفردية حول هذا المتوسط.</p>
+    <p class="muted-mini">المستوى: تمهيدي · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: التوقع والتباين والتوقع الشرطي · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-1/">دروس الوحدة 1</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-1-1.py">نص Python البرمجي</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-1-1.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example-exploring-the-auto-mpg-data">مثال محلول: استكشاف بيانات Auto MPG</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تميّز العلاقة <strong>الدالية</strong> من العلاقة <strong>الإحصائية</strong>، وتعرّف دالة الانحدار <span class="math inline">\(E(y \mid x)\)</span>؛</li>
+<li>تبرهن أن <span class="math inline">\(E(y \mid x)\)</span> هو أفضل متنبئ بـ <span class="math inline">\(y\)</span> انطلاقًا من <span class="math inline">\(x\)</span> تحت خسارة مربع الخطأ؛</li>
+<li>تكتب نموذج الانحدار الخطي البسيط، وتشرح كل مكوّن فيه، وتبيّن معنى كلمة «خطي»؛</li>
+<li>تذكر الافتراضات المعيارية على الأخطاء، وتحدد أي النتائج اللاحقة يحتاج إلى أي افتراض؛</li>
+<li>تشرح لماذا لا يُثبت الانحدار على بيانات رصدية، بمفرده، علاقة سببية.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>تسجّل بيانات Auto MPG اقتصاد الوقود والوزن وخصائص أخرى لـ 398 سيارة من طرازات الأعوام 1970 إلى 1982. قد يختلف اقتصاد الوقود كثيرًا بين سيارتين لهما الوزن <strong>نفسه</strong>، لذلك فإن mpg (عدد الأميال لكل غالون) ليس دالة في الوزن. ومع ذلك فمن الواضح أن السيارات الأثقل تميل إلى قيم mpg أقل. ويعطي تحليل الانحدار معنى دقيقًا لكلمة «تميل»: فهو ينمذج كيف يتغير <strong>متوسط</strong> الاستجابة مع المتنبئ، وكيف تتبعثر المشاهدات الفردية حول هذا المتوسط.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span></td>
+<td>المتنبئ والاستجابة</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(m(x) = E(y \mid x)\)</span></td>
+<td>دالة الانحدار (المتوسط الشرطي لـ <span class="math inline">\(y\)</span> بمعلومية <span class="math inline">\(x\)</span>)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\beta_0\)</span>, <span class="math inline">\(\beta_1\)</span></td>
+<td>معلمتا الحد الثابت والميل (ثابتان مجهولان)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\varepsilon_i\)</span></td>
+<td>الخطأ العشوائي للمشاهدة <span class="math inline">\(i\)</span> (لا يمكن مشاهدته)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\sigma^2\)</span></td>
+<td>تباين الأخطاء</td>
+</tr>
+</tbody>
+</table></div>
+<p>تتبع جميع الرموز معيار الترميز الموحد للمقرر.</p>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<h3 data-number="4.1" id="functional-and-statistical-relationships"><span class="header-section-number">4.1</span> العلاقات الدالية والإحصائية</h3>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>التعريف 1.1.1 (العلاقات الدالية والإحصائية)</strong>
+</p>
+<p>العلاقة <strong>الدالية</strong> <span class="math inline">\(y = f(x)\)</span> تحدد قيمة واحدة فقط لـ <span class="math inline">\(y\)</span> لكل قيمة لـ <span class="math inline">\(x\)</span>، وتقع كل مشاهدة على المنحنى. أما العلاقة <strong>الإحصائية</strong> فهي التي تتغير فيها <span class="math inline">\(y\)</span> عند قيمة ثابتة لـ <span class="math inline">\(x\)</span>، لكن <strong>توزيعها</strong>، وبخاصة متوسطها، يتغير مع <span class="math inline">\(x\)</span>.</p>
+</div>
+<p>أمثلة: ثمن <span class="math inline">\(x\)</span> من القطع بسعر ثابت للقطعة علاقة دالية؛ أما اقتصاد الوقود بدلالة الوزن فعلاقة إحصائية، لأن عوامل كثيرة غير الوزن (المحرك، ونسب التروس، والديناميكا الهوائية، ودورة القيادة) تؤثر في mpg.</p>
+<h3 data-number="4.2" id="the-regression-function"><span class="header-section-number">4.2</span> دالة الانحدار</h3>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>التعريف 1.1.2 (دالة الانحدار)</strong>
+</p>
+<p>للمتغيرين العشوائيين <span class="math inline">\((x, y)\)</span> مع <span class="math inline">\(E(y^2) &lt; \infty\)</span>، <strong>دالة الانحدار</strong> لـ <span class="math inline">\(y\)</span> على <span class="math inline">\(x\)</span> هي المتوسط الشرطي <span class="math display">\[
+m(x) = E(y \mid x).
+\]</span> وإذا كتبنا <span class="math inline">\(\varepsilon = y - m(x)\)</span>، فإن كل زوج من هذا النوع يحقق <span class="math display">\[
+y = m(x) + \varepsilon, \qquad E(\varepsilon \mid x) = 0 .
+\]</span></p>
+</div>
+<p>هذه التجزئة ممكنة دائمًا، وهي ليست نموذجًا بعد. فـ<strong>نموذج الانحدار</strong> يضع افتراضًا على شكل <span class="math inline">\(m(x)\)</span>، وعادةً على توزيع <span class="math inline">\(\varepsilon\)</span> أيضًا.</p>
+<p>لماذا المتوسط الشرطي؟ لأنه أفضل متنبئ ممكن تحت خسارة مربع الخطأ.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 1.1.1 (أفضل متنبئ)</strong>
+</p>
+<p>إذا كان <span class="math inline">\(E(y^2) &lt; \infty\)</span>، فلكل دالة <span class="math inline">\(g\)</span> تحقق <span class="math inline">\(E[g(x)^2] &lt; \infty\)</span> يكون <span class="math display">\[
+E\bigl[(y - g(x))^2\bigr] = E\bigl[(y - m(x))^2\bigr] + E\bigl[(m(x) - g(x))^2\bigr] \;\ge\; E\bigl[(y - m(x))^2\bigr],
+\]</span> وتتحقق المساواة إذا وفقط إذا كان <span class="math inline">\(g(x) = m(x)\)</span> باحتمال يساوي واحدًا.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>نكتب <span class="esa-long-math"><span class="math inline">\(y - g(x) = \bigl(y - m(x)\bigr) + \bigl(m(x) - g(x)\bigr)\)</span></span> ثم نفكّ المربع. الحد المتقاطع هو <span class="math display">\[
+2\,E\bigl[(y - m(x))(m(x) - g(x))\bigr] = 2\,E\Bigl[(m(x) - g(x))\,E\bigl(y - m(x) \mid x\bigr)\Bigr] = 0,
+\]</span> وذلك باستخدام خاصية التوقع المتكرر، ولأن <span class="math inline">\(m(x) - g(x)\)</span> دالة في <span class="math inline">\(x\)</span>، ومع <span class="math inline">\(E(y - m(x) \mid x) = 0\)</span>. والحد الثاني غير سالب، ويساوي صفرًا تمامًا عندما يكون <span class="math inline">\(g(x) = m(x)\)</span> بصورة شبه مؤكدة.</p>
+</details>
+<p>توضح النظرية 1.1.1 مكانة مربع الخطأ في الانحدار: فإذا قيس خطأ التنبؤ بمتوسط مربعه، كان المتوسط الشرطي هو هدف التقدير. ويطبّق الدرس 1.3 الخسارة نفسها على عيّنة.</p>
+<h3 data-number="4.3" id="the-simple-linear-regression-model"><span class="header-section-number">4.3</span> نموذج الانحدار الخطي البسيط</h3>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>التعريف 1.1.3 (نموذج الانحدار الخطي البسيط)</strong>
+</p>
+<p>للمشاهدات <span class="math inline">\((x_i, y_i)\)</span> حيث <span class="math inline">\(i = 1, \dots, n\)</span>، يكون <span class="math display">\[
+y_i = \beta_0 + \beta_1 x_i + \varepsilon_i ,
+\]</span> حيث <span class="math inline">\(\beta_0\)</span> و<span class="math inline">\(\beta_1\)</span> ثابتان مجهولان، وتُعامل قيم <span class="math inline">\(x_i\)</span> على أنها ثابتة (أو يكون التحليل مشروطًا بها)، و<span class="math inline">\(\varepsilon_i\)</span> أخطاء عشوائية تحقق <span class="math inline">\(E(\varepsilon_i) = 0\)</span>.</p>
+</div>
+<p>لكل مكوّن معنى دقيق:</p>
+<ul>
+<li><span class="math inline">\(\beta_0 + \beta_1 x\)</span> هي دالة الانحدار <strong>المفترضة</strong> <span class="math inline">\(m(x)\)</span>؛ فالنموذج يفترض أن المتوسط الشرطي خط مستقيم في <span class="math inline">\(x\)</span>.</li>
+<li><span class="math inline">\(\beta_1\)</span> هو التغير في <strong>متوسط</strong> الاستجابة عند زيادة <span class="math inline">\(x\)</span> بمقدار وحدة واحدة: <span class="math inline">\(m(x+1) - m(x) = \beta_1\)</span>.</li>
+<li><span class="math inline">\(\beta_0 = m(0)\)</span> هو متوسط الاستجابة عند <span class="math inline">\(x = 0\)</span>، ولا يكون ذا معنى إلا إذا كانت <span class="math inline">\(x = 0\)</span> قيمة معقولة (الدرس 1.5).</li>
+<li><span class="math inline">\(\varepsilon_i\)</span> يجمع كل ما يجعل <span class="math inline">\(y_i\)</span> تختلف عن متوسطها: العوامل المحذوفة، وخطأ القياس، والتغير الذاتي.</li>
+</ul>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>ملاحظة: معنى كلمة «خطي»</strong>
+</p>
+<p>تعود كلمة «خطي» إلى <strong>المعلمات</strong> لا إلى <span class="math inline">\(x\)</span>. فالنموذج <span class="math inline">\(y = \beta_0 + \beta_1 x + \beta_2 x^2 + \varepsilon\)</span> نموذج خطي، وكذلك <span class="math inline">\(y = \beta_0 + \beta_1 \log x + \varepsilon\)</span>. أما النموذج <span class="math inline">\(y = \beta_0 + e^{\beta_1 x} + \varepsilon\)</span> فليس خطيًا، لأنه غير خطي في <span class="math inline">\(\beta_1\)</span>.</p>
+</div>
+<h3 data-number="4.4" id="assumptions-and-what-they-are-used-for"><span class="header-section-number">4.4</span> الافتراضات وفيمَ تُستخدم</h3>
+<div class="example-box esa-callout-warning">
+<p class="esa-box-title">
+<strong>افتراضات نموذج الانحدار الخطي البسيط</strong>
+</p>
+<ul>
+<li><strong>A1 (دالة متوسط صحيحة).</strong> <span class="math inline">\(E(\varepsilon_i) = 0\)</span> لكل <span class="math inline">\(i\)</span>، أي <span class="math inline">\(E(y_i) = \beta_0 + \beta_1 x_i\)</span>.</li>
+<li><strong>A2 (تباين ثابت).</strong> <span class="math inline">\(\operatorname{Var}(\varepsilon_i) = \sigma^2\)</span> لكل <span class="math inline">\(i\)</span>.</li>
+<li><strong>A3 (أخطاء غير مترابطة).</strong> <span class="math inline">\(\operatorname{Cov}(\varepsilon_i, \varepsilon_j) = 0\)</span> عندما <span class="math inline">\(i \ne j\)</span>.</li>
+<li><strong>A4 (الطبيعية).</strong> الأخطاء طبيعية <em>معًا</em> (توزيعها المشترك طبيعي). ومع <span dir="ltr" style="white-space:nowrap">A1–A3</span> يجعلها هذا مستقلة، وكل منها <span class="math inline">\(\varepsilon_i \sim N(0, \sigma^2)\)</span>.</li>
+</ul>
+</div>
+<p>لا تحتاج كل نتيجة إلى كل افتراض. وهذا الجدول هو خريطة الوحدة 1:</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">النتيجة</th>
+<th scope="col">تحتاج إلى</th>
+<th scope="col">الدرس</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>حساب تقديرات المربعات الصغرى العادية ومتطابقات الخط الملائَم</td>
+<td>لا شيء (فقط <span class="math inline">\(S_{xx} &gt; 0\)</span>)</td>
+<td>1.3</td>
+</tr>
+<tr class="even">
+<td>عدم تحيز <span class="math inline">\(\hat\beta_0, \hat\beta_1\)</span></td>
+<td>A1</td>
+<td>1.4</td>
+</tr>
+<tr class="odd">
+<td>صيغ التباين؛ نظرية غاوس–ماركوف (BLUE)</td>
+<td><span dir="ltr" style="white-space:nowrap">A1–A3</span></td>
+<td>1.4</td>
+</tr>
+<tr class="even">
+<td>عدم تحيز <span class="math inline">\(\hat\sigma^2\)</span></td>
+<td><span dir="ltr" style="white-space:nowrap">A1–A3</span></td>
+<td>1.4</td>
+</tr>
+<tr class="odd">
+<td>اختبارات <span class="math inline">\(t\)</span> و<span class="math inline">\(F\)</span> التامة؛ وفترات الثقة والتنبؤ التامة</td>
+<td><span dir="ltr" style="white-space:nowrap">A1–A4</span></td>
+<td>1.7–1.8</td>
+</tr>
+</tbody>
+</table></div>
+<p>ثلاثة توضيحات تمنع أخطاء شائعة. أولًا، يتعلق A4 <strong>بالأخطاء</strong> لا بالتوزيع الهامشي لـ <span class="math inline">\(y\)</span> أو <span class="math inline">\(x\)</span>: فقيم <span class="math inline">\(y\)</span> ليست متماثلة التوزيع تحت النموذج، لأن متوسطها يعتمد على <span class="math inline">\(x_i\)</span>. ثانيًا، تتعلق الافتراضات <span dir="ltr" style="white-space:nowrap">A1–A4</span> بالعملية المولِّدة للبيانات؛ فلا يمكن «إثباتها» من البيانات، بل يمكن فقط فحص مخالفاتها الواضحة (الوحدة 3). ثالثًا، كلمة «معًا» في A4 ضرورية. خذ متغيرًا طبيعيًا معياريًا واحدًا <span class="math inline">\(z\)</span> وإشارات عشوائية مستقلة <span class="math inline">\(s_i = \pm 1\)</span>، وضع <span class="math inline">\(\varepsilon_i = \sigma s_i z\)</span>. كل خطأ يتبع <span class="math inline">\(N(0, \sigma^2)\)</span> والأخطاء غير مترابطة، لكنها ليست مستقلة: فلها جميعًا القيمة المطلقة نفسها. أما في الأخطاء الطبيعية معًا، فإن عدم الترابط يعني الاستقلال فعلًا.</p>
+<h3 data-number="4.5" id="purposes-of-regression"><span class="header-section-number">4.5</span> أغراض الانحدار</h3>
+<p>يُستخدم الانحدار لثلاثة أغراض مترابطة لكنها متمايزة:</p>
+<ul>
+<li><strong>الوصف</strong>: تلخيص كيفية تغير متوسط <span class="math inline">\(y\)</span> مع <span class="math inline">\(x\)</span> في البيانات المشاهدة.</li>
+<li><strong>التنبؤ</strong>: التنبؤ بـ <span class="math inline">\(y\)</span> لوحدات جديدة قيمة <span class="math inline">\(x\)</span> لها معلومة (الدرس 1.8).</li>
+<li><strong>تقدير الآثار</strong>: تقدير كيف ستتغير <span class="math inline">\(y\)</span> لو جرى تغيير <span class="math inline">\(x\)</span>. وهذا أصعب الأغراض، ويعتمد على طريقة جمع البيانات.</li>
+</ul>
+<h3 data-number="4.6" id="observational-versus-experimental-data"><span class="header-section-number">4.6</span> البيانات الرصدية مقابل البيانات التجريبية</h3>
+<p>في <strong>التجربة المصمَّمة</strong> يخصص الباحث قيم <span class="math inline">\(x\)</span> للوحدات، والأفضل أن يكون ذلك عشوائيًا. ويوازن التوزيع العشوائي في المتوسط بين جميع العوامل الأخرى عبر مستويات <span class="math inline">\(x\)</span>، فيمكن أن يُنسب الفرق في متوسط الاستجابة إلى <span class="math inline">\(x\)</span>.</p>
+<p>في <strong>البيانات الرصدية</strong> تُسجَّل <span class="math inline">\(x\)</span> فحسب. وقد تختلف الوحدات ذات القيم المختلفة لـ <span class="math inline">\(x\)</span> اختلافًا منهجيًا من نواحٍ أخرى (<strong>الإرباك</strong>)، لذلك يصف <span class="math inline">\(\beta_1\)</span> ارتباطًا، وليس بالضرورة أثر تغيير <span class="math inline">\(x\)</span>. وبيانات Auto MPG رصدية: فالسيارات الأثقل تميل أيضًا إلى محركات أكبر (الارتباط بين الوزن وسعة المحرك في هذه البيانات 0.933)، ولذلك تمزج العلاقة بين الوزن وmpg دور الوزن بدور حجم المحرك.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example-exploring-the-auto-mpg-data"><span class="header-section-number">5</span> مثال محلول: استكشاف بيانات Auto MPG</h2>
+<h3 data-number="5.1" id="the-data"><span class="header-section-number">5.1</span> البيانات</h3>
+<p>المصدر: <span dir="ltr">Quinlan (1993), UCI Machine Learning Repository, CC BY 4.0</span>. تضم البيانات <span class="math inline">\(n = 398\)</span> سيارة وتسعة متغيرات. وتتبع الوحدات توثيق بيانات <code dir="ltr">Auto</code> في حزمة R المسماة ISLR2.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">المتغير</th>
+<th scope="col">الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code dir="ltr">mpg</code></td>
+<td>اقتصاد الوقود، ميل لكل غالون (دورة المدينة) — <strong>الاستجابة</strong></td>
+</tr>
+<tr class="even">
+<td><code dir="ltr">cylinders</code></td>
+<td>عدد الأسطوانات (3 أو 4 أو 5 أو 6 أو 8 في هذه البيانات)</td>
+</tr>
+<tr class="odd">
+<td><code dir="ltr">displacement</code></td>
+<td>سعة المحرك (بوصة مكعبة)</td>
+</tr>
+<tr class="even">
+<td><code dir="ltr">horsepower</code></td>
+<td>قدرة المحرك بالحصان (6 قيم مفقودة)</td>
+</tr>
+<tr class="odd">
+<td><code dir="ltr">weight</code></td>
+<td>وزن السيارة (رطل) — <strong>المتنبئ في الوحدة 1</strong></td>
+</tr>
+<tr class="even">
+<td><code dir="ltr">acceleration</code></td>
+<td>زمن التسارع من 0 إلى 60 ميلًا في الساعة (ثانية)</td>
+</tr>
+<tr class="odd">
+<td><code dir="ltr">model_year</code></td>
+<td>سنة الطراز (من 70 إلى 82، أي من 1970 إلى 1982)</td>
+</tr>
+<tr class="even">
+<td><code dir="ltr">origin</code></td>
+<td>1 = أمريكية، 2 = أوروبية، 3 = يابانية</td>
+</tr>
+<tr class="odd">
+<td><code dir="ltr">car_name</code></td>
+<td>الشركة الصانعة والطراز</td>
+</tr>
+</tbody>
+</table></div>
+<h3 data-number="5.2" id="looking-at-the-conditional-mean"><span class="header-section-number">5.2</span> النظر إلى المتوسط الشرطي</h3>
+<p>دالة الانحدار <span class="math inline">\(E(\text{mpg} \mid \text{weight})\)</span> مجهولة، لكن يمكننا <strong>تقديرها من دون افتراض أي شكل</strong> بحساب متوسط mpg داخل فئات وزن ضيقة. فإذا وقعت متوسطات الفئات قرب خط مستقيم، كان النموذج الخطي (التعريف 1.1.3) وصفًا معقولًا.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;)
+
+summary(auto[, c(&quot;mpg&quot;, &quot;weight&quot;)])
+
+# Mean mpg within 500-lb weight bands (the heaviest band is 4500-5500 lb)
+breaks &lt;- c(1500, 2000, 2500, 3000, 3500, 4000, 4500, 5500)
+auto$band &lt;- cut(auto$weight, breaks = breaks, right = FALSE, dig.lab = 4)
+band_stats &lt;- aggregate(mpg ~ band, data = auto,
+                        FUN = function(v) c(n = length(v), mean = mean(v), sd = sd(v)))
+band_stats &lt;- do.call(data.frame, band_stats)
+names(band_stats) &lt;- c(&quot;band&quot;, &quot;n&quot;, &quot;mean_mpg&quot;, &quot;sd_mpg&quot;)
+print(band_stats, digits = 4)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;)
+
+print(auto[[&quot;mpg&quot;, &quot;weight&quot;]].describe().round(2))
+
+# Mean mpg within 500-lb weight bands (the heaviest band is 4500-5500 lb)
+breaks = [1500, 2000, 2500, 3000, 3500, 4000, 4500, 5500]
+auto[&quot;band&quot;] = pd.cut(auto[&quot;weight&quot;], bins=breaks, right=False)
+band_stats = (auto.groupby(&quot;band&quot;, observed=True)[&quot;mpg&quot;]
+                  .agg(n=&quot;count&quot;, mean_mpg=&quot;mean&quot;, sd_mpg=&quot;std&quot;).round(2))
+print(band_stats)</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>          mpg   weight
+count  398.00   398.00
+mean    23.51  2970.42
+std      7.82   846.84
+min      9.00  1613.00
+25%     17.50  2223.75
+50%     23.00  2803.50
+75%     29.00  3608.00
+max     46.60  5140.00
+                n  mean_mpg  sd_mpg
+band                               
+[1500, 2000)   43     33.21    4.55
+[2000, 2500)  103     29.51    6.04
+[2500, 3000)   84     24.53    4.31
+[3000, 3500)   59     19.94    4.29
+[3500, 4000)   45     17.01    3.09
+[4000, 4500)   47     14.42    1.61
+[4500, 5500)   17     12.41    1.62</code></pre>
+</details>
+</div>
+<p>متوسطات الفئات هي:</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">فئة الوزن (رطل)</th>
+<th scope="col">1500–2000</th>
+<th scope="col">2000–2500</th>
+<th scope="col">2500–3000</th>
+<th scope="col">3000–3500</th>
+<th scope="col">3500–4000</th>
+<th scope="col">4000–4500</th>
+<th scope="col">4500–5500</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>عدد السيارات</td>
+<td>43</td>
+<td>103</td>
+<td>84</td>
+<td>59</td>
+<td>45</td>
+<td>47</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>متوسط mpg</td>
+<td>33.21</td>
+<td>29.51</td>
+<td>24.53</td>
+<td>19.94</td>
+<td>17.01</td>
+<td>14.42</td>
+<td>12.41</td>
+</tr>
+<tr class="odd">
+<td>الانحراف المعياري لـ mpg</td>
+<td>4.55</td>
+<td>6.04</td>
+<td>4.31</td>
+<td>4.29</td>
+<td>3.09</td>
+<td>1.61</td>
+<td>1.62</td>
+</tr>
+</tbody>
+</table></div>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto and band_stats from the code above (run it first).
+mid &lt;- aggregate(weight ~ band, data = auto, FUN = mean)
+plot(auto$weight, auto$mpg, pch = 16, col = rgb(0, 0, 0, 0.3),
+     xlab = &quot;Weight (lb)&quot;, ylab = &quot;Fuel economy (mpg)&quot;)
+points(mid$weight, band_stats$mean_mpg, pch = 19, cex = 1.8, type = &quot;b&quot;, lwd = 2)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses auto and band_stats from the code above (run it first).
+import matplotlib.pyplot as plt
+mid = auto.groupby(&quot;band&quot;, observed=True)[&quot;weight&quot;].mean()
+fig, ax = plt.subplots(figsize=(6, 4))
+ax.scatter(auto[&quot;weight&quot;], auto[&quot;mpg&quot;], s=12, alpha=0.3, color=&quot;black&quot;)
+ax.plot(mid.to_numpy(), band_stats[&quot;mean_mpg&quot;].to_numpy(), marker=&quot;o&quot;, markersize=9, linewidth=2)
+ax.set_xlabel(&quot;Weight (lb)&quot;)
+ax.set_ylabel(&quot;Fuel economy (mpg)&quot;)
+plt.show()</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-1-1-fig1.png" alt="اقتصاد الوقود مقابل الوزن (Auto MPG، 398 سيارة). النقاط الكبيرة: متوسط mpg داخل فئات وزن طولها 500 رطل، مرسومة عند متوسط وزن الفئة، وهي تقدير للمتوسط الشرطي لـ mpg بمعلومية الوزن من دون نموذج." loading="lazy" width="900" height="634">
+<figcaption>
+اقتصاد الوقود مقابل الوزن (Auto MPG، 398 سيارة). النقاط الكبيرة: متوسط mpg داخل فئات وزن طولها 500 رطل، مرسومة عند متوسط وزن الفئة، وهي تقدير للمتوسط الشرطي لـ mpg بمعلومية الوزن من دون نموذج.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.3" id="interpretation"><span class="header-section-number">5.3</span> التفسير</h3>
+<ul>
+<li><strong>علاقة إحصائية واضحة.</strong> ينخفض متوسط mpg باطراد من 33.2 في أخف فئة إلى 12.4 في أثقل فئة، بينما تظل السيارات المتقاربة في الوزن مختلفة بعدة أميال لكل غالون.</li>
+<li><strong>قريبة من الخطية، لكن ليس تمامًا.</strong> أكبر انخفاض بين الفئات المتتالية يقع في الوسط (نحو 5 أميال لكل غالون لكل 500 رطل بين 2000 و3500 رطل)، وهو أصغر عند الطرف الثقيل (نحو 2 إلى 3 لكل 500 رطل). فالمتوسط الشرطي <strong>منحنٍ</strong> قليلًا. والخط المستقيم تقريب أول مفيد، وتستخدمه الدروس من 1.3 إلى 1.6؛ ويبيّن الدرس 2.11 كيف يُكشف الانحناء ويُنمذَج.</li>
+<li><strong>تبعثر غير ثابت.</strong> ينخفض الانحراف المعياري لـ mpg داخل الفئات من نحو 4.5 إلى 6 للسيارات الخفيفة إلى نحو 1.6 لأثقلها. لذلك فالافتراض A2 موضع شك هنا؛ ويبيّن الدرسان 1.7 و1.8 لماذا يهم ذلك في الاستدلال وفترات التنبؤ.</li>
+<li><strong>ارتباط لا سببية.</strong> هذه بيانات رصدية، والوزن مرتبط بقوة بحجم المحرك. وتصف العلاقة كيف يتغير mpg مع الوزن عبر هذه السيارات؛ ولا تقول كم سيتغير mpg لسيارة معيّنة لو أُضيف إليها وزن.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«لا يلائم الانحدار الخطي إلا الخطوط المستقيمة.»</strong> لا. كلمة «خطي» تعني خطيًا في المعلمات؛ وكثيرات الحدود والمتنبئات المحوَّلة نماذج خطية.</li>
+<li><strong>«يجب أن تتبع الاستجابة التوزيع الطبيعي.»</strong> لا. افتراض الطبيعية (A4)، عندما يلزم، يتعلق بالأخطاء. والتوزيع الهامشي لـ <span class="math inline">\(y\)</span> خليط عبر قيم <span class="math inline">\(x\)</span> ولا يلزم أن يكون طبيعيًا. وكذلك لا يلزم أن يكون المتنبئ طبيعيًا.</li>
+<li><strong>«تُظهر علاقة الانحدار القوية أن <span class="math inline">\(x\)</span> يسبب <span class="math inline">\(y\)</span>.»</strong> ليس من بيانات رصدية. فالاستنتاجات السببية تتطلب تصميمًا (توزيعًا عشوائيًا) أو افتراضات وطرقًا إضافية.</li>
+<li><strong>«الخطأ والبقية شيء واحد.»</strong> لا. يتضمن الخطأ <span class="math inline">\(\varepsilon_i = y_i - (\beta_0 + \beta_1 x_i)\)</span> المعلمات الحقيقية المجهولة؛ أما البقية <span class="math inline">\(e_i\)</span> (الدرس 1.3) فتستخدم التقديرات.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li>ينمذج الانحدار <strong>المتوسط الشرطي</strong> <span class="math inline">\(E(y \mid x)\)</span> وتبعثر <span class="math inline">\(y\)</span> حوله.</li>
+<li>المتوسط الشرطي هو أفضل متنبئ بـ <span class="math inline">\(y\)</span> تحت خسارة مربع الخطأ (النظرية 1.1.1).</li>
+<li>يفترض نموذج الانحدار الخطي البسيط أن <span class="math inline">\(E(y \mid x) = \beta_0 + \beta_1 x\)</span>؛ وكلمة «خطي» تعني خطيًا في المعلمات.</li>
+<li>تلزم الافتراضات <span dir="ltr" style="white-space:nowrap">A1–A4</span> لنتائج مختلفة؛ أما حساب خط المربعات الصغرى فلا يحتاج إلى أي منها.</li>
+<li>مع البيانات الرصدية يصف الانحدار ارتباطات؛ والتفسير السببي يحتاج إلى أكثر من ذلك.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a.-conceptual"><span class="header-section-number">8.1</span> أ. تمارين مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). أعطِ مثالًا على علاقة دالية ومثالًا على علاقة إحصائية من مجالك. وفي العلاقة الإحصائية اذكر عاملين يجعلان <span class="math inline">\(y\)</span> تتغير عند قيمة ثابتة لـ <span class="math inline">\(x\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>تختلف الإجابات. مثال: مساحة المربع بدلالة طول ضلعه علاقة دالية. أما ضغط الدم الانقباضي بدلالة العمر فعلاقة إحصائية: إذ يجعل الغذاء والأدوية والعوامل الوراثية ضغط الدم متفاوتًا بين مرضى من العمر نفسه.</p>
+</details>
+<p><strong>أ.2</strong> (★). أي مما يأتي نماذج انحدار خطي (بالمعنى المستخدم في هذا الدرس)؟ ولما ليس كذلك، بيّن هل يجعله تحويلٌ ما خطيًا.</p>
+<ol type="i">
+<li><span class="math inline">\(y = \beta_0 + \beta_1 x + \beta_2 x^2 + \varepsilon\)</span> <span dir="ltr" style="white-space:nowrap">(ii)</span> <span class="math inline">\(y = \beta_0 + \beta_1 \log x + \varepsilon\)</span> <span dir="ltr" style="white-space:nowrap">(iii)</span> <span class="math inline">\(y = \beta_0 e^{\beta_1 x}\,\delta\)</span> مع خطأ ضربي موجب <span class="math inline">\(\delta\)</span> <span dir="ltr" style="white-space:nowrap">(iv)</span> <span class="math inline">\(y = \beta_0 + e^{\beta_1 x} + \varepsilon\)</span> <span dir="ltr" style="white-space:nowrap">(v)</span> <span class="math inline">\(y = \beta_0 / (1 + \beta_1 x) + \varepsilon\)</span></li>
+</ol>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<ol type="i">
+<li>خطي (في <span class="math inline">\(\beta_0, \beta_1, \beta_2\)</span>). <span dir="ltr" style="white-space:nowrap">(ii)</span> خطي. <span dir="ltr" style="white-space:nowrap">(iii)</span> غير خطي كما هو مكتوب، لكن أخذ اللوغاريتم يعطي <span class="esa-long-math"><span class="math inline">\(\log y = \log\beta_0 + \beta_1 x + \log\delta\)</span>,</span> وهو نموذج خطي لـ <span class="math inline">\(\log y\)</span> بحد ثابت <span class="math inline">\(\log\beta_0\)</span>. <span dir="ltr" style="white-space:nowrap">(iv)</span> غير خطي في <span class="math inline">\(\beta_1\)</span>، ولا يجعله أي تحويل لـ <span class="math inline">\(y\)</span> خطيًا لأن الخطأ جمعي. <span dir="ltr" style="white-space:nowrap">(v)</span> غير خطي في <span class="math inline">\(\beta_1\)</span>؛ ومع خطأ جمعي يكون نموذج انحدار غير خطي.</li>
+</ol>
+</details>
+<p><strong>أ.3</strong> (★★). كتبت صحيفة: «يُظهر تحليل 398 سيارة أن كل 1000 رطل إضافي من الوزن يكلّف نحو 7.7 أميال لكل غالون، فيمكن للمصنّعين كسب 7.7 بإزالة 1000 رطل.» حدّد مشكلتين في هذا الاستنتاج.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<ol type="1">
+<li>البيانات رصدية: فللسيارات الأثقل أيضًا محركات أكبر (ارتباط الوزن بسعة المحرك 0.933) وأسطوانات أكثر وتصاميم مختلفة، لذلك يمزج الميل ارتباط mpg بالوزن مع ارتباطه بهذه العوامل المربِكة. وإزالة وزن من سيارة معيّنة لن تغيّر mpg بالضرورة بالمقدار نفسه. (2) العلاقة ليست خطية تمامًا (تتسطح متوسطات الفئات عند السيارات الثقيلة)، فلا يصف ميل واحد التغير في كل مكان؛ كما أن إزالة 1000 رطل من سيارة خفيفة قد تخرجها من نطاق البيانات (استقراء خارجي).</li>
+</ol>
+</details>
+<h3 data-number="8.2" id="b.-mathematical"><span class="header-section-number">8.2</span> ب. تمارين رياضية</h3>
+<p><strong>ب.1</strong> (★). تحت نموذج الانحدار الخطي البسيط مع <span dir="ltr" style="white-space:nowrap">A1–A3</span>، أوجد <span class="math inline">\(E(y_i)\)</span> و<span class="math inline">\(\operatorname{Var}(y_i)\)</span> و<span class="math inline">\(\operatorname{Cov}(y_i, y_j)\)</span> عندما <span class="math inline">\(i \ne j\)</span>. هل قيم <span class="math inline">\(y_i\)</span> متماثلة التوزيع؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>بما أن <span class="math inline">\(\beta_0 + \beta_1 x_i\)</span> ثابت، فإن <span class="math inline">\(E(y_i) = \beta_0 + \beta_1 x_i\)</span> و<span class="math inline">\(\operatorname{Var}(y_i) = \operatorname{Var}(\varepsilon_i) = \sigma^2\)</span> و<span class="esa-long-math"><span class="math inline">\(\operatorname{Cov}(y_i, y_j) = \operatorname{Cov}(\varepsilon_i, \varepsilon_j) = 0\)</span>.</span> وقيم <span class="math inline">\(y_i\)</span> ليست متماثلة التوزيع إلا إذا كان <span class="math inline">\(\beta_1 = 0\)</span> أو تساوت كل قيم <span class="math inline">\(x_i\)</span>، لأن متوسطاتها مختلفة.</p>
+</details>
+<p><strong>ب.2</strong> (★★). ليكن <span class="math inline">\(y = m(x) + \varepsilon\)</span> مع <span class="math inline">\(m(x) = E(y \mid x)\)</span> و<span class="math inline">\(E(y^2) &lt; \infty\)</span>. بيّن أن <span class="math inline">\(E(\varepsilon) = 0\)</span> وأن <span class="math inline">\(\operatorname{Cov}(\varepsilon, g(x)) = 0\)</span> لكل دالة <span class="math inline">\(g\)</span> تحقق <span class="math inline">\(E[g(x)^2] &lt; \infty\)</span>. واستنتج أن <span class="math inline">\(\varepsilon\)</span> غير مترابط مع <span class="math inline">\(x\)</span> (عندما <span class="math inline">\(E(x^2) &lt; \infty\)</span>).</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="esa-long-math"><span class="math inline">\(E(\varepsilon \mid x) = E(y \mid x) - m(x) = 0\)</span>,</span> إذن <span class="math inline">\(E(\varepsilon) = E[E(\varepsilon \mid x)] = 0\)</span>. ثم <span class="esa-long-math"><span class="math inline">\(\operatorname{Cov}(\varepsilon, g(x)) = E[\varepsilon\, g(x)] = E[g(x)\, E(\varepsilon \mid x)] = 0\)</span>.</span> وبأخذ <span class="math inline">\(g(x) = x\)</span> نحصل على <span class="math inline">\(\operatorname{Cov}(\varepsilon, x) = 0\)</span>. لاحظ أن العكس غير صحيح: فالارتباط الصفري مع <span class="math inline">\(x\)</span> لا يستلزم <span class="math inline">\(E(\varepsilon \mid x) = 0\)</span>.</p>
+</details>
+<p><strong>ب.3</strong> (★★★). برهن النظرية 1.1.1 بالتفصيل، وبيّن أين يُستخدم الشرطان <span class="math inline">\(E(y^2) &lt; \infty\)</span> و<span class="math inline">\(E[g(x)^2] &lt; \infty\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>تضمن شروط العزوم أن جميع التوقعات أدناه منتهية: <span class="esa-long-math"><span class="math inline">\(E[(y - g(x))^2] \le 2E(y^2) + 2E[g(x)^2] &lt; \infty\)</span>,</span> و<span class="math inline">\(E[m(x)^2] \le E(y^2)\)</span> بمتباينة ينسن للتوقعات الشرطية، لذلك فإن العزم الثاني لـ <span class="math inline">\(m(x) - g(x)\)</span> منتهٍ، والحد المتقاطع منتهٍ وفق متباينة كوشي–شفارتز. ثم نفكّ <span class="esa-long-math"><span class="math inline">\(E[(y - g(x))^2] = E[(y - m(x))^2] + 2E[(y - m(x))(m(x) - g(x))] + E[(m(x) - g(x))^2]\)</span>.</span> وللحد المتقاطع نشترط على <span class="math inline">\(x\)</span>: <span class="esa-long-math"><span class="math inline">\(E[(y - m(x))(m(x) - g(x)) \mid x] = (m(x) - g(x))\,E(y - m(x) \mid x) = 0\)</span>,</span> فيكون توقعه صفرًا. والحد الأخير <span class="math inline">\(\ge 0\)</span>، وتتحقق المساواة إذا وفقط إذا كان <span class="math inline">\(m(x) = g(x)\)</span> بصورة شبه مؤكدة.</p>
+</details>
+<h3 data-number="8.3" id="c.-computational"><span class="header-section-number">8.3</span> ج. تمارين حسابية</h3>
+<p><strong>ج.1</strong> (★). في بيانات Auto MPG احسب عدد السيارات ومتوسط mpg لكل عدد من الأسطوانات. وفسّر النتيجة على أنها تقدير لـ <span class="math inline">\(E(\text{mpg} \mid \text{cylinders})\)</span>. أي التقديرات غير موثوق، ولماذا؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>في R: <code dir="ltr">aggregate(mpg ~ cylinders, data = auto, FUN = function(v) c(n = length(v), mean = mean(v)))</code>. وفي Python: <code dir="ltr">auto.groupby("cylinders")["mpg"].agg(["count", "mean"])</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">عدد الأسطوانات</th>
+<th scope="col">3</th>
+<th scope="col">4</th>
+<th scope="col">5</th>
+<th scope="col">6</th>
+<th scope="col">8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>عدد السيارات</td>
+<td>4</td>
+<td>204</td>
+<td>3</td>
+<td>84</td>
+<td>103</td>
+</tr>
+<tr class="even">
+<td>متوسط mpg</td>
+<td>20.55</td>
+<td>29.29</td>
+<td>27.37</td>
+<td>19.99</td>
+<td>14.96</td>
+</tr>
+</tbody>
+</table></div>
+<p>يقدّر كل متوسط المتوسطَ الشرطي لـ mpg للسيارات التي لها هذا العدد من الأسطوانات، من دون أي افتراض على شكل العلاقة. وينخفض متوسط mpg من 4 إلى 6 إلى 8 أسطوانات. أما متوسطا 3 و5 أسطوانات فيستندان إلى 4 سيارات و3 سيارات فقط، وهما غير موثوقين؛ فلا ينبغي قراءتهما دليلًا على أن سيارات الأسطوانات الثلاث أقل اقتصادًا من سيارات الأسطوانات الأربع.</p>
+</details>
+<p><strong>ج.2</strong> (★★). حاكِ <span class="math inline">\(n = 200\)</span> مشاهدة من <span class="math inline">\(y_i = 46 - 7.7\,x_i + \varepsilon_i\)</span> مع <span class="math inline">\(x_i \sim \text{Uniform}(1.6, 5.1)\)</span> (الوزن بآلاف الأرطال) و<span class="math inline">\(\varepsilon_i \sim N(0, 4^2)\)</span>، باستخدام بذرة ثابتة. ارسم البيانات مع خط الانحدار الحقيقي، واحسب متوسطات الفئات كما في المثال المحلول. كيف تختلف متوسطات الفئات المحاكاة وتبعثرها عن البيانات الحقيقية؟</p>
+<details class="esa-solution">
+<summary>
+الحل (Python)
+</summary>
+<pre class="python"><code>import numpy as np, pandas as pd
+rng = np.random.default_rng(2026)
+n = 200
+x = rng.uniform(1.6, 5.1, n)
+y = 46 - 7.7 * x + rng.normal(0, 4, n)
+bands = pd.cut(x, bins=[1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5.5], right=False)
+print(pd.DataFrame({&quot;y&quot;: y, &quot;band&quot;: bands}).groupby(&quot;band&quot;, observed=True)[&quot;y&quot;]
+        .agg([&quot;count&quot;, &quot;mean&quot;, &quot;std&quot;]).round(2))</code></pre>
+<p>في البيانات المحاكاة تقع متوسطات الفئات قرب الخط المستقيم <span class="math inline">\(46 - 7.7x\)</span> (في حدود خطأ المعاينة)، والانحرافات المعيارية داخل الفئات كلها قريبة من 4، لأن البيانات وُلِّدت بمتوسط خطي وتباين ثابت. أما في البيانات الحقيقية فتتسطح متوسطات الفئات عند السيارات الثقيلة، ويتقلص التبعثر من نحو 6 إلى نحو 1.6 في mpg: وهذا دليل على الانحناء وعدم ثبات التباين. (تعتمد الأرقام الدقيقة للمحاكاة على مولّد الأعداد العشوائية؛ وفي R استخدم <code dir="ltr">set.seed(2026)</code> و<code dir="ltr">runif</code>/<code dir="ltr">rnorm</code>، وهي تعطي سحوبات مختلفة عن Python.)</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 1, Linear Regression with One Predictor Variable (functional vs statistical relations; the model and its uses).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 1, Introduction; Chapter 2, Simple Linear Regression.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Weisberg, S. (2014). <em>Applied Linear Regression</em> (4th ed.). Wiley. — Chapter 1, Scatterplots and Regression (mean functions and variance functions).</span></li>
+<li style="overflow-wrap:anywhere"><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Documentation of the <code dir="ltr">Auto</code> data in the R package ISLR2 (James, Witten, Hastie &amp; Tibshirani), https://search.r-project.org/CRAN/refmans/ISLR2/html/Auto.html — variable units and origin coding.</span></li>
+<li style="overflow-wrap:anywhere"><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-1/">→ دروس الوحدة 1</a>
+      <a class="btn" href="/ar/courses/regression/module-1/correlation-vs-regression/">التالي: الدرس 1.2 ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Formulas run from left to right in the Arabic text, also when they scroll. */
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  /* Long formulas inside a sentence: on phones they get their own line and scroll sideways; on wide screens nothing changes. */
+  @media (max-width:760px){.esa-course-lesson .esa-long-math{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;margin:.35rem 0;padding:.1rem 0}}
+</style>

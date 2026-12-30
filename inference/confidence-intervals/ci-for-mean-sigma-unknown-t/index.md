@@ -413,11 +413,15 @@ translation_pair: ci-for-mean-sigma-unknown-t
     <h2>Comparing z and t Intervals</h2>
 
     <p>
-      Notice that t intervals are generally wider than comparable z intervals.
+      For the same standard error, a t interval is wider than a z interval, because the t critical value is larger. In the example, z* = 1.96 would give a margin of 5.88 instead of 6.19.
     </p>
 
     <p>
       This reflects the additional uncertainty from estimating σ.
+    </p>
+
+    <p>
+      In a single sample the t interval can still be the narrower one, because s varies and may fall below σ. For normal data and n = 25, the 95% t interval is 4% wider on average than the z interval that uses the true σ, but it is narrower in 40% of samples.
     </p>
 
     <div class="table-wrap">
@@ -455,7 +459,7 @@ translation_pair: ci-for-mean-sigma-unknown-t
           </tr>
 
           <tr>
-            <td>Usually wider?</td>
+            <td>Larger critical value?</td>
             <td>No</td>
             <td>Yes</td>
           </tr>
@@ -563,7 +567,7 @@ translation_pair: ci-for-mean-sigma-unknown-t
 
         <li>Degrees of freedom equal n − 1 for one-sample mean intervals</li>
 
-        <li>t intervals are usually wider than z intervals</li>
+        <li>For the same standard error, t intervals are wider than z intervals</li>
 
         <li>As sample size increases, t approaches the normal distribution</li>
 

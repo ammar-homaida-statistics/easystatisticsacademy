@@ -80,7 +80,7 @@ class Corrections(unittest.TestCase):
         for s,w in (("one-sided-vs-two-sided","Test Design"),("test-statistic-standardization","Core Mechanics")):
             t=page(HT+s);self.assertIn('<span class="badge">%s</span>'%w,t);self.assertLess(t.index("</h1>"),t.index('href="/ar'+HT+s))
     def test_statements(self):
-        for u,bad,good in ((HT+"what-is-a-hypothesis-test","evaluates which explanation is more plausible","does not give the probability of either explanation"),(HT+"power-and-effect-size","If a real effect exists, the study will detect it","has the size assumed in the design"),
+        for u,bad,good in ((HT+"what-is-a-hypothesis-test","evaluates which explanation is more plausible","does not give the probability of any explanation"),(HT+"power-and-effect-size","If a real effect exists, the study will detect it","has the size assumed in the design"),
                            (CI+"conditions-normality-clt-independence","regardless of the population shape","with finite variance"),(FN+"what-statistics-is-not","likely given the data","the data support this")):
             t=text(page(u));self.assertNotIn(bad,t);self.assertIn(good,t)
         for p in (ROOT/"ar").rglob("index.md"):

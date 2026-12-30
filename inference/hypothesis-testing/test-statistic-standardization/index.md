@@ -159,7 +159,7 @@ translation_pair: test-statistic-standardization
     <h2>The General Formula</h2>
 
     <p>
-      Most test statistics have the form:
+      Test statistics for one parameter, such as z and t, usually have the form:
     </p>
 
     
@@ -325,17 +325,17 @@ translation_pair: test-statistic-standardization
         <tbody>
 
           <tr>
-            <td>Near 0</td>
+            <td>z or t near 0</td>
             <td>Data consistent with H₀</td>
           </tr>
 
           <tr>
-            <td>Moderate</td>
+            <td>Moderate z or t</td>
             <td>Some departure from H₀</td>
           </tr>
 
           <tr>
-            <td>Large absolute value</td>
+            <td>Large absolute value of z or t</td>
             <td>Strong departure from H₀</td>
           </tr>
 
@@ -412,7 +412,7 @@ translation_pair: test-statistic-standardization
     <h2>A Universal Idea</h2>
 
     <p>
-      Nearly every classical test statistic follows the same blueprint:
+      z and t statistics follow the same blueprint:
     </p>
 
     
@@ -422,7 +422,7 @@ translation_pair: test-statistic-standardization
 
 
     <p>
-      This pattern appears throughout statistics.
+      This pattern appears throughout statistics, but not every test statistic has this form. Chi-square and F statistics combine several squared differences, or compare two variances. They cannot be negative, and a typical value when the null hypothesis is true is not 0: it is near the degrees of freedom for chi-square, and near 1 for F.
     </p>
 
     <h2>Why Standardization Is Powerful</h2>
@@ -454,8 +454,7 @@ translation_pair: test-statistic-standardization
     <h2>The Sampling Distribution Connection</h2>
 
     <p>
-      Under the null hypothesis,
-      the test statistic has a known sampling distribution.
+      Under the null hypothesis and the assumptions of the test, the test statistic has a known sampling distribution, exactly or approximately.
     </p>
 
     <p>
@@ -493,6 +492,10 @@ translation_pair: test-statistic-standardization
       the stronger the evidence against the null.
     </p>
 
+    <p>
+      Compare sizes only within the same distribution. With 3 degrees of freedom, t = 2.5 has a two-sided p-value of 0.088, while the smaller value z = 2.2 has a p-value of 0.028.
+    </p>
+
     <h2>The Missing Piece</h2>
 
     <p>
@@ -512,7 +515,7 @@ translation_pair: test-statistic-standardization
       <strong>Core message:</strong>
 
       <p>
-        A test statistic standardizes the difference between observed data and the null hypothesis by expressing that difference in units of standard error. Larger absolute test statistics indicate stronger evidence against the null hypothesis.
+        A z or t statistic expresses the difference between the observed data and the null hypothesis in units of standard error. Within the same null distribution, a larger absolute value means stronger evidence against the null hypothesis.
       </p>
 
     </div>
@@ -544,9 +547,9 @@ translation_pair: test-statistic-standardization
 
         <li>Standardization converts differences into standard-error units</li>
 
-        <li>Most test statistics follow (Observed − Expected)/SE</li>
+        <li>z and t statistics follow (Observed − Expected)/SE; chi-square and F statistics do not</li>
 
-        <li>Large absolute statistics indicate stronger departures from H₀</li>
+        <li>Within one null distribution, larger absolute z or t values indicate stronger departures from H₀</li>
 
         <li>The sign indicates the direction of departure</li>
 

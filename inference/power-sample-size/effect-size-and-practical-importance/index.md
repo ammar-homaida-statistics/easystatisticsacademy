@@ -48,7 +48,7 @@ translation_pair: effect-size
       <p><a href="/ar/inference/power-sample-size/effect-size-and-practical-importance/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية</a></p>
 
     <p class="lead">
-      Statistical significance tells us whether an effect is detectable, but it does not tell us whether that effect matters.
+      Statistical significance tells us whether the data provide evidence of an effect, but it does not tell us whether that effect matters.
     </p>
 
     <p class="lead">

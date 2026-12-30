@@ -4261,6 +4261,8 @@ class SearchTests(unittest.TestCase):
                 if query == "measurement scales":
                     # Both Foundations and Descriptive Statistics publish
                     # a lesson with this exact title; either may rank first.
+                    # The index loads after the first input, so wait for a result.
+                    expect(self.results.locator("a.search-item").first).to_be_visible()
                     self.assertIn(expected, self.results.locator(
                         "a.search-item").evaluate_all(
                         "links => links.map(link => link.getAttribute('href'))"))
@@ -7069,7 +7071,7 @@ class SearchTests(unittest.TestCase):
                             ("mu","sigma2","theory","simulated","average","bias","preview")))
                 self.assertEqual(self.page.locator("#esa-sv-plot .esa-sv-bin").count(),16)
                 self.assertEqual(self.page.locator("#esa-sv-theory").inner_text(),"4.0825")
-                self.assertEqual(self.page.locator('script[src="/js/sampling-variability-lab.js"]').count(),1)
+                self.assertEqual(self.page.locator('script[src^="/js/sampling-variability-lab.js?v="]').count(),1)
         self.assertEqual(outputs[0],outputs[1])
         self.page.goto(self.origin + "/ar/", wait_until="networkidle")
         self.assertEqual(self.page.locator('a[href="'+arabic+'"]').count(), 1)
