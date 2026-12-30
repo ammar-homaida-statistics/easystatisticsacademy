@@ -6,6 +6,7 @@ permalink: /glossary/
 sidebar: false
 learning_resource: true
 translation_pair: glossary
+structured_data: glossary
 ---
 
 <style>

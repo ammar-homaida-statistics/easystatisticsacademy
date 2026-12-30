@@ -290,7 +290,12 @@ P(\text{at least one false positive})
 
           <tr>
             <td>Tukey HSD</td>
-            <td>All pairwise comparisons</td>
+            <td>All pairwise comparisons, equal variances</td>
+          </tr>
+
+          <tr>
+            <td>Games–Howell</td>
+            <td>All pairwise comparisons, unequal variances</td>
           </tr>
 
           <tr>
@@ -377,6 +382,39 @@ p_{ij}=P\!\left(Q_{k,\,N-k}\ge q_{ij}\right),\qquad
 #esa-tukey-lab :is(textarea,button):focus-visible,.esa-tukey-math:focus-visible{outline:2px solid #0f766e;outline-offset:3px}
 </style>
 <script defer src="/js/tukey-hsd-lab.js"></script>
+
+    <h2>When the Variances Differ: Games–Howell</h2>
+
+    <p>
+      Tukey's procedure uses one pooled variance, MS<sub>W</sub>, for every pair. If the population variances differ, this value is wrong for most pairs, and unequal group sizes make the error worse. The <a href="/inference/classical-tests/one-way-anova-f-test/">ANOVA lesson</a> recommends Welch's test in this situation. The matching procedure for pairs is Games–Howell (1976). It gives each pair its own standard error and its own Welch degrees of freedom, and it keeps the studentized range distribution:
+    </p>
+
+    <div class="esa-posthoc-math" dir="ltr" tabindex="0" role="region" aria-label="Games–Howell statistic">
+    \[
+q_{ij}=\frac{|\bar x_i-\bar x_j|}{\sqrt{\frac12\left(\frac{s_i^2}{n_i}+\frac{s_j^2}{n_j}\right)}}
+\]
+    </div>
+
+    <p>
+      The table shows how often at least one pair is declared different although all three population means are equal. The groups have 10, 20 and 40 observations from normal populations, and the target is 5% (200,000 simulated studies per row).
+    </p>
+
+    <div class="table-wrap">
+      <table style="display:table;min-width:0;white-space:normal">
+        <caption>Family-wise error rate with unequal variances</caption>
+        <thead>
+          <tr><th scope="col">Standard deviations</th><th scope="col">Tukey</th><th scope="col">Games–Howell</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">3, 2, 1 (smallest group varies most)</th><td>20.1%</td><td>4.9%</td></tr>
+          <tr><th scope="row">1, 2, 3 (largest group varies most)</th><td>1.3%</td><td>4.9%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      In the first case Tukey finds false differences four times too often. In the second it is far too cautious and loses power. Games–Howell is still an approximation: it assumes independent, roughly normal observations, and its error control is doubtful with only a few observations per group. In Python, <code>scipy.stats.tukey_hsd(..., equal_var=False)</code> computes it.
+    </p>
 
     <h2>The Bonferroni Idea</h2>
 
@@ -525,7 +563,7 @@ p_{ij}=P\!\left(Q_{k,\,N-k}\ge q_{ij}\right),\qquad
     </div>
 
     <p>
-      Post-hoc analyses typically require stronger error control because they are data-driven.
+      The difference decides which comparisons count. For planned comparisons, m is the number of comparisons fixed in advance. If you look at the means first and then test only the largest difference, m is not 1: you have implicitly compared all pairs. With four groups, use m = 6, or a procedure for all pairs such as Tukey or Games–Howell.
     </p>
 
     <h2>Effect Size Still Matters</h2>
@@ -635,6 +673,7 @@ p_{ij}=P\!\left(Q_{k,\,N-k}\ge q_{ij}\right),\qquad
     <!-- TAKEAWAYS -->
 
     <p class="muted-mini">
+      Games, P. A., &amp; Howell, J. F. (1976). Pairwise multiple comparison procedures with unequal N's and/or variances: A Monte Carlo study. Journal of Educational Statistics, 1(2), 113–125.<br />
       Hayter, A. J. (1986). The maximum familywise error rate of Fisher's least significant difference test. Journal of the American Statistical Association, 81(396), 1000–1004.
     </p>
 
@@ -652,11 +691,11 @@ p_{ij}=P\!\left(Q_{k,\,N-k}\ge q_{ij}\right),\qquad
 
         <li>Post-hoc procedures control error rates while identifying specific differences</li>
 
-        <li>Tukey, Bonferroni, Holm, and Scheffé are common approaches</li>
+        <li>Tukey, Bonferroni, Holm, and Scheffé are common approaches; Games–Howell is the choice when variances differ</li>
 
         <li>Stronger error control often reduces statistical power</li>
 
-        <li>Planned comparisons differ from post-hoc comparisons</li>
+        <li>A comparison chosen after seeing the data counts as one of all possible comparisons</li>
 
         <li>Practical interpretation should include effect sizes and confidence intervals</li>
 

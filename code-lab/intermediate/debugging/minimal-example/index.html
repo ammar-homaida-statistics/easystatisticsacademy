@@ -1,0 +1,262 @@
+---
+layout: default
+title: "From 1000 Rows to 2: A Minimal Example — Code Lab, Exercise 10.3"
+description: "Intermediate R and Python exercise: write a function that removes rows as long as an error remains, and reduce 1000 rows to the two rows that cause it."
+permalink: /code-lab/intermediate/debugging/minimal-example/
+sidebar: false
+learning_resource: true
+translation_pair: codelab-minimal-example
+---
+{% include code-lab-styles.html %}
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Code Lab</span>
+      <span class="badge">Intermediate</span>
+      <span class="badge">Group 10 · Debugging</span>
+      <span class="badge">Exercise 10.3</span>
+    </div>
+    <h1>Exercise 10.3 — From 1000 Rows to 2: A Minimal Example</h1>
+    <p><a href="/ar/code-lab/intermediate/debugging/minimal-example/" lang="ar" dir="rtl">اقرأ بالعربية: التمرين 10.3: من 1000 صف إلى صفين: المثال الأصغر</a></p>
+    <p class="lead">A function fails on 1000 rows, and no single row looks wrong. A short program can remove everything that does not matter.</p>
+    <p class="muted-mini">Difficulty: <span class="clab-stars" aria-label="3 of 3">★★★</span> · Time: 40 min · Prerequisites: Exercises 6.2, 6.3 and 10.2</p>
+    <ul class="clab-chips" aria-label="Languages and skills">
+      <li class="clab-chip-r">R</li>
+      <li class="clab-chip-py">Python · NumPy</li>
+      <li>debugging</li>
+      <li>minimal example</li>
+      <li>search</li>
+    </ul>
+    <noscript><p class="muted-mini">Without JavaScript the R and Python versions appear one below the other.</p></noscript>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/code-lab/intermediate/">Intermediate exercises</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol>
+  <li><a href="#goal">Goal</a></li>
+  <li><a href="#predict">Predict first</a></li>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#task">Your task</a></li>
+  <li><a href="#hints">Hints</a></li>
+  <li><a href="#solution">Solution</a></li>
+  <li><a href="#check">Check yourself</a></li>
+  <li><a href="#why">Why it matters</a></li>
+  <li><a href="#further">Going further</a></li>
+  <li><a href="#references">References</a></li>
+</ol></details></nav>
+
+<section>
+<div class="content-narrow clab">
+{% raw %}
+
+<h2 id="goal">1 Goal</h2>
+<p>By the end of this exercise you will be able to:</p>
+<ol>
+  <li>write a test that answers only “does it still fail?”;</li>
+  <li>reduce failing data automatically;</li>
+  <li>ask for help with an example that fits on a few lines.</li>
+</ol>
+
+<h2 id="predict">2 Predict first</h2>
+<div class="clab-box clab-box--predict">
+  <p class="clab-box-title">A counter is read at 1000 times. The function returns the largest rate, that is, the increase per second. What does the program print? And how many rows does the smallest data set with the same problem have?</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>time &lt;- 3 * (1:1000)
+time[618] &lt;- time[617]
+count &lt;- cumsum(1 + (1:1000) %% 4)
+
+max_rate &lt;- function(time, count) max(diff(count) / diff(time))
+
+max_rate(time, count)</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+
+i = np.arange(1, 1001)
+time = 3.0 * i
+time[617] = time[616]
+count = np.cumsum(1 + i % 4)
+
+def max_rate(time, count):
+    return float(np.max(np.diff(count) / np.diff(time)))
+
+print(max_rate(time, count))</code></pre>
+    </div>
+  </div>
+  <details class="clab-answer">
+    <summary>Show the answer</summary>
+    <p>The largest rate is infinite, because two readings have the same time and the difference of the times is 0. Python also prints a warning. The smallest failing example has two rows. One row alone cannot show the problem, because each of the two is a valid reading.</p>
+    <p><strong>R:</strong></p>
+<pre class="clab-output"><code>[1] Inf</code></pre>
+    <p><strong>Python:</strong></p>
+<pre class="clab-output"><code>inf</code></pre>
+  </details>
+</div>
+
+<h2 id="idea">3 The idea</h2>
+<p>Here you could look for equal times. But that needs the answer first. A <strong>minimal example</strong> needs only a test: does the function still fail with these rows?</p>
+<p>Remove half of the rows. If it still fails, they did not matter, so leave them out. If not, put them back and try the other half. Then continue with quarters, eighths and so on, down to single rows. At the end no single row can be removed without the failure disappearing.</p>
+<p>This is a simple form of <strong>delta debugging</strong> (Zeller and Hildebrandt, 2002). It works well when a failure stays while unimportant rows are removed, as here.</p>
+
+<h2 id="task">4 Your task</h2>
+<div class="clab-box clab-box--task">
+  <p class="clab-box-title">Shrink the data</p>
+  <p>Write <code>fails(rows)</code>, which is true if <code>max_rate()</code> is not finite for these rows, and <code>shrink(rows, fails)</code>, which removes blocks of rows as described. Count how often the test runs. Print the remaining rows with their time and count.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R — starter code</p>
+<pre class="r"><code># Start with the data and max_rate() above.
+# Your code: fails &lt;- function(rows) { ... }
+# Your code: shrink &lt;- function(rows, fails) { ... }</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python — starter code</p>
+<pre class="python"><code># Start with the data and max_rate() above.
+# Your code: def fails(rows): ...
+# Your code: def shrink(rows, fails): ...</code></pre>
+    </div>
+  </div>
+</div>
+
+<h2 id="hints">5 Hints</h2>
+<details class="clab-hint">
+  <summary>Hint 1</summary>
+  <p>With fewer than two rows there is no rate, so <code>fails()</code> must be false.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 2</summary>
+  <p>If a block was removed, stay at the same place: the next block has moved there. If not, go forward by one block.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 3</summary>
+  <p>In R, <code>rows[-drop]</code> leaves out the positions in <code>drop</code>. In Python, join <code>rows[:start]</code> and <code>rows[start + size:]</code>.</p>
+</details>
+
+<h2 id="solution">6 Solution</h2>
+<details class="clab-solution">
+  <summary>Show the solution</summary>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>time &lt;- 3 * (1:1000)
+time[618] &lt;- time[617]
+count &lt;- cumsum(1 + (1:1000) %% 4)
+max_rate &lt;- function(time, count) max(diff(count) / diff(time))
+
+calls &lt;- 0
+fails &lt;- function(rows) {
+  calls &lt;&lt;- calls + 1
+  length(rows) &gt;= 2 &amp;&amp; !is.finite(max_rate(time[rows], count[rows]))
+}
+shrink &lt;- function(rows, fails) {
+  size &lt;- length(rows) %/% 2
+  while (size &gt;= 1) {
+    start &lt;- 1
+    while (start &lt;= length(rows)) {
+      drop &lt;- start:min(start + size - 1, length(rows))
+      if (fails(rows[-drop])) rows &lt;- rows[-drop] else start &lt;- start + size
+    }
+    size &lt;- size %/% 2
+  }
+  rows
+}
+
+rows &lt;- shrink(1:1000, fails)
+rows
+calls
+data.frame(time = time[rows], count = count[rows])</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[1] 617 618
+[1] 23
+  time count
+1 1851  1542
+2 1851  1545</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+
+i = np.arange(1, 1001)
+time = 3.0 * i
+time[617] = time[616]
+count = np.cumsum(1 + i % 4)
+
+def max_rate(time, count):
+    with np.errstate(divide="ignore"):
+        return float(np.max(np.diff(count) / np.diff(time)))
+
+calls = 0
+def fails(rows):
+    global calls
+    calls += 1
+    return len(rows) &gt;= 2 and not np.isfinite(max_rate(time[rows], count[rows]))
+
+def shrink(rows, fails):
+    size = len(rows) // 2
+    while size &gt;= 1:
+        start = 0
+        while start &lt; len(rows):
+            rest = rows[:start] + rows[start + size:]
+            if fails(rest):
+                rows = rest
+            else:
+                start += size
+        size //= 2
+    return rows
+
+rows = shrink(list(range(1000)), fails)
+print(rows)
+print(calls)
+print(time[rows].tolist(), count[rows].tolist())</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[616, 617]
+23
+[1851.0, 1851.0] [1542, 1545]</code></pre>
+    </div>
+  </div>
+  <p>23 runs are enough for 1000 rows. The two readings have the time 1851 but the counts 1542 and 1545. R names them 617 and 618, and Python 616 and 617. Now the real question is visible: which of the two times is wrong? The program cannot answer it. But <code>max_rate()</code> should stop when the times do not increase.</p>
+</details>
+
+<h2 id="check">7 Check yourself</h2>
+<div class="clab-box clab-box--check">
+  <p class="clab-box-title">Your answer is correct if</p>
+  <ul>
+  <li>exactly two rows remain, with the time 1851 twice;</li>
+  <li>the test ran 23 times, or a similar number if you chose other blocks;</li>
+  <li>after you remove either row, <code>fails()</code> is false.</li>
+  </ul>
+</div>
+
+<h2 id="why">8 Why it matters</h2>
+<div class="clab-box clab-box--ai">
+  <p class="clab-box-title">The question that gets an answer</p>
+  <p>“My model fails with my data” cannot be answered. Two rows and one line of code can. And the data that remain are often so few that you can replace names and private values before you send them.</p>
+</div>
+
+<h2 id="further">9 Going further</h2>
+<ul>
+  <li><strong>Both:</strong> add a second pair of equal times at row 100. How many rows remain, and which pair is found?</li>
+  <li><strong>Both:</strong> add a check to <code>max_rate()</code> that names the first time that does not increase.</li>
+  <li><strong>Both:</strong> what happens to <code>shrink()</code> if the error appears only sometimes, for example with random numbers? Exercise <a href="/code-lab/intermediate/simulation/random-seeds/">7.1</a> helps.</li>
+</ul>
+
+<h2 id="references">10 References</h2>
+<ul>
+  <li>Zeller A, Hildebrandt R (2002). Simplifying and isolating failure-inducing input. <em>IEEE Transactions on Software Engineering</em> 28(2), 183–200.</li>
+</ul>
+
+{% endraw %}
+  <div class="lesson-nav">
+    <a class="btn btn-outline" href="/code-lab/intermediate/debugging/silent-errors/">← Exercise 10.2: It Runs, but Is It Right?</a>
+    <a class="btn" href="/code-lab/intermediate/">All intermediate exercises</a>
+  </div>
+</div>
+</section>
+
+<script src="/js/code-lab.js" defer></script>

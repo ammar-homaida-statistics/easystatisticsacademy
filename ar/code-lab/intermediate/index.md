@@ -2,7 +2,7 @@
 layout: default
 title: "المستوى المتوسط — مختبر البرمجة"
 seo_title: "مختبر البرمجة: تمارين المستوى المتوسط في R وPython"
-description: "تمارين متوسطة في R وPython للإحصاء: البذور العشوائية، والتغطية بالمحاكاة، وخطأ مونت كارلو، وثلاث طرق لاختبار دالة، والجبر الخطي للانحدار."
+description: "تمارين متوسطة في R وPython للإحصاء: البذور العشوائية، والتغطية بالمحاكاة، وخطأ مونت كارلو، وطرق اختبار الدوال، والجبر الخطي للانحدار، وتصحيح الأخطاء."
 permalink: /ar/code-lab/intermediate/
 lang: ar
 sidebar: false
@@ -72,10 +72,16 @@ translation_pair: code-lab-intermediate-section
       <a class="card-foot" href="/ar/code-lab/intermediate/linear-algebra/normal-equations-or-qr/">ابدأ المجموعة ←</a>
     </div>
 
-    <div class="card card-muted">
-      <h3>المجموعات التالية</h3>
-      <p>تصحيح شيفرة لم تكتبها أنت.</p>
-      <p class="muted-mini">الحالة: مخطط لها</p>
+    <div class="card">
+      <h3>10. تصحيح الأخطاء</h3>
+      <p>من رسالة الخطأ إلى سببه، والأخطاء الصامتة في شيفرة لم تكتبها أنت، واختصار بيانات تسبب الفشل إلى بضعة صفوف.</p>
+      <ul class="bullets">
+        <li><a href="/ar/code-lab/intermediate/debugging/reading-errors/">10.1 قراءة رسالة الخطأ</a></li>
+        <li><a href="/ar/code-lab/intermediate/debugging/silent-errors/">10.2 الأخطاء الصامتة</a></li>
+        <li><a href="/ar/code-lab/intermediate/debugging/minimal-example/">10.3 المثال الأصغر</a></li>
+      </ul>
+      <p class="muted-mini">الحالة: متاح · 3 تمارين</p>
+      <a class="card-foot" href="/ar/code-lab/intermediate/debugging/reading-errors/">ابدأ المجموعة ←</a>
     </div>
 
   </div>

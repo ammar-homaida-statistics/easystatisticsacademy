@@ -28,7 +28,7 @@ paths_styles: true
 <section class="section" id="module-1-lessons">
   <div class="section-head">
     <h2>الدروس</h2>
-    <p>تُنشر الدروس بعد إكمالها ومراجعتها. والمثال المستمر هو بيانات Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span>. الدروس من 1.4 إلى 1.9 متاحة حاليًا بالإنجليزية فقط.</p>
+    <p>تُنشر الدروس بعد إكمالها ومراجعتها. والمثال المستمر هو بيانات Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span>. الدروس من 1.7 إلى 1.9 متاحة حاليًا بالإنجليزية فقط.</p>
   </div>
 
   <div class="grid grid-3">
@@ -57,22 +57,22 @@ paths_styles: true
     <div class="card">
       <h3>1.4 خصائص مقدِّرات المربعات الصغرى العادية</h3>
       <p>عدم التحيز، والتباينات، ونظرية غاوس–ماركوف، وتقدير σ²، والصلة بالإمكان الأعظم.</p>
-      <p class="muted-mini">الحالة: متاح بالإنجليزية</p>
-      <a class="card-foot" href="/courses/regression/module-1/ols-properties/" hreflang="en">افتح الدرس (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: متاح</p>
+      <a class="card-foot" href="/ar/courses/regression/module-1/ols-properties/">افتح الدرس ←</a>
     </div>
 
     <div class="card">
       <h3>1.5 تفسير المعاملات</h3>
       <p>الوحدات، والتمركز، وتغيير المقياس، والتفسيرات الصحيحة والخاطئة.</p>
-      <p class="muted-mini">الحالة: متاح بالإنجليزية</p>
-      <a class="card-foot" href="/courses/regression/module-1/interpreting-coefficients/" hreflang="en">افتح الدرس (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: متاح</p>
+      <a class="card-foot" href="/ar/courses/regression/module-1/interpreting-coefficients/">افتح الدرس ←</a>
     </div>
 
     <div class="card">
       <h3>1.6 جودة الملاءمة</h3>
       <p>التجزئة <span dir="ltr" style="white-space:nowrap">SST = SSR + SSE</span>، ومعامل التحديد <span dir="ltr" style="white-space:nowrap">R²</span>، وما لا يخبرنا به.</p>
-      <p class="muted-mini">الحالة: متاح بالإنجليزية</p>
-      <a class="card-foot" href="/courses/regression/module-1/goodness-of-fit/" hreflang="en">افتح الدرس (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: متاح</p>
+      <a class="card-foot" href="/ar/courses/regression/module-1/goodness-of-fit/">افتح الدرس ←</a>
     </div>
 
     <div class="card">

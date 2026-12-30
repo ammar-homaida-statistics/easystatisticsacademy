@@ -8,6 +8,7 @@ sidebar: false
 learning_resource: true
 translation_pair: regression-course-section
 paths_styles: true
+structured_data: course
 ---
 
 <div class="esa-paths">
@@ -80,7 +81,7 @@ paths_styles: true
     <div class="card">
       <h3>الوحدة 1: الأسس</h3>
       <p>الانحدار الخطي البسيط، والمربعات الصغرى العادية، والاستدلال، وفترات الثقة والتنبؤ.</p>
-      <p class="muted-mini">الحالة: مكتملة بالإنجليزية (9 دروس) · 3 دروس بالعربية</p>
+      <p class="muted-mini">الحالة: مكتملة بالإنجليزية (9 دروس) · 6 دروس بالعربية</p>
       <a class="card-foot" href="/ar/courses/regression/module-1/">افتح الوحدة 1 ←</a>
     </div>
 

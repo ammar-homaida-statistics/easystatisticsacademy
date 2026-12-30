@@ -1,0 +1,261 @@
+---
+layout: default
+title: "Read the Error Message First — Code Lab, Exercise 10.1"
+description: "Intermediate R and Python exercise: read warnings and a traceback, tell the place where a program stops from the cause, and move the check to the input."
+permalink: /code-lab/intermediate/debugging/reading-errors/
+sidebar: false
+learning_resource: true
+translation_pair: codelab-reading-errors
+---
+{% include code-lab-styles.html %}
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Code Lab</span>
+      <span class="badge">Intermediate</span>
+      <span class="badge">Group 10 · Debugging</span>
+      <span class="badge">Exercise 10.1</span>
+    </div>
+    <h1>Exercise 10.1 — Read the Error Message First</h1>
+    <p><a href="/ar/code-lab/intermediate/debugging/reading-errors/" lang="ar" dir="rtl">اقرأ بالعربية: التمرين 10.1: اقرأ رسالة الخطأ أولًا</a></p>
+    <p class="lead">A program stops deep inside a library, on a line you never wrote. The message is still about your data. This exercise shows how to get from the message to the cause.</p>
+    <p class="muted-mini">Difficulty: <span class="clab-stars" aria-label="2 of 3">★★☆</span> · Time: 25 min · Prerequisites: Exercises 2.2 and 6.1</p>
+    <ul class="clab-chips" aria-label="Languages and skills">
+      <li class="clab-chip-r">R</li>
+      <li class="clab-chip-py">Python · statistics, SciPy</li>
+      <li>debugging</li>
+      <li>error messages</li>
+      <li>input checks</li>
+    </ul>
+    <noscript><p class="muted-mini">Without JavaScript the R and Python versions appear one below the other.</p></noscript>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/code-lab/intermediate/">Intermediate exercises</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol>
+  <li><a href="#goal">Goal</a></li>
+  <li><a href="#predict">Predict first</a></li>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#task">Your task</a></li>
+  <li><a href="#hints">Hints</a></li>
+  <li><a href="#solution">Solution</a></li>
+  <li><a href="#check">Check yourself</a></li>
+  <li><a href="#why">Why it matters</a></li>
+  <li><a href="#further">Going further</a></li>
+  <li><a href="#references">References</a></li>
+</ol></details></nav>
+
+<section>
+<div class="content-narrow clab">
+{% raw %}
+
+<h2 id="goal">1 Goal</h2>
+<p>By the end of this exercise you will be able to:</p>
+<ol>
+  <li>read a Python traceback from the bottom to the top;</li>
+  <li>treat an R warning as the first sign of an error;</li>
+  <li>stop at the input, with a message that names the value and its position.</li>
+</ol>
+
+<h2 id="predict">2 Predict first</h2>
+<div class="clab-box clab-box--predict">
+  <p class="clab-box-title">Five measurements arrive as text, and one of them is "n/a". What does each language do, and which line holds the cause?</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>raw &lt;- c("12.1", "9.8", "n/a", "11.4", "10.6")
+
+half_width &lt;- function(x) qt(0.975, length(x) - 1) * sd(x) / sqrt(length(x))
+interval &lt;- function(x) mean(x) + c(-1, 1) * half_width(x)
+
+interval(raw)</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import math
+import statistics
+
+raw = ["12.1", "9.8", "n/a", "11.4", "10.6"]
+
+def half_width(x):
+    return 2.776 * statistics.stdev(x) / math.sqrt(len(x))
+
+def interval(x):
+    h = half_width(x)
+    m = statistics.mean(x)
+    return (m - h, m + h)
+
+print(interval(raw))</code></pre>
+    </div>
+  </div>
+  <details class="clab-answer">
+    <summary>Show the answer</summary>
+    <p>R does not stop. It prints NA twice and gives two warnings. Python stops with an error. In both languages the cause is the line that defines <code>raw</code>: the values are text. No message names this line. (The Python message is shortened: the dots stand for lines inside the library.)</p>
+    <p><strong>R:</strong></p>
+<pre class="clab-output"><code>[1] NA NA
+Warning messages:
+1: In mean.default(x) : argument is not numeric or logical: returning NA
+2: In var(if (is.vector(x) || is.factor(x)) x else as.double(x), na.rm = na.rm) :
+  NAs introduced by coercion</code></pre>
+    <p><strong>Python:</strong></p>
+<pre class="clab-output"><code>Traceback (most recent call last):
+  File "report.py", line 14, in &lt;module&gt;
+    print(interval(raw))
+  File "report.py", line 10, in interval
+    h = half_width(x)
+  File "report.py", line 7, in half_width
+    return 2.776 * statistics.stdev(x) / math.sqrt(len(x))
+  ...
+TypeError: can't convert type 'str' to numerator/denominator</code></pre>
+  </details>
+</div>
+
+<h2 id="idea">3 The idea</h2>
+<p>An error has a <strong>place</strong>, where the program stops, and a <strong>cause</strong>, which is often much earlier. The message shows only the place.</p>
+<p>Read a Python traceback from the bottom. The last line says what went wrong: text cannot be used as a number. Then go up to the last line that comes from your own file, here <code>half_width</code>. Above it you see who called it and with which data. Follow the data back until they look wrong.</p>
+<p>R often continues with NA and prints a warning at the end. The first warning is the most useful one, because later ones may only follow from it. After an error, <code>traceback()</code> lists the calls in R.</p>
+
+<h2 id="task">4 Your task</h2>
+<div class="clab-box clab-box--task">
+  <p class="clab-box-title">Move the check to the input</p>
+  <p>Write <code>to_numbers(x)</code>. It drops the agreed missing code "n/a", converts the rest to numbers, and stops at the first other entry that is not a number, with its position and value in the message. Compute the 95% interval for the mean of the four known values. Then test the function with "9,8", a decimal comma.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R — starter code</p>
+<pre class="r"><code>raw &lt;- c("12.1", "9.8", "n/a", "11.4", "10.6")
+
+# Your code: to_numbers &lt;- function(x, missing = "n/a") { ... }</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python — starter code</p>
+<pre class="python"><code>raw = ["12.1", "9.8", "n/a", "11.4", "10.6"]
+
+# Your code: def to_numbers(x, missing=("n/a",)): ...</code></pre>
+    </div>
+  </div>
+</div>
+
+<h2 id="hints">5 Hints</h2>
+<details class="clab-hint">
+  <summary>Hint 1</summary>
+  <p>In R, <code>as.numeric()</code> turns text that is not a number into NA. So an NA after the conversion that was not a missing code before is an error in the data.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 2</summary>
+  <p>In Python, <code>float()</code> raises a <code>ValueError</code>. Catch it and raise a new one that also gives the position.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 3</summary>
+  <p>Do not write the number of values or the critical value into the code. After a value is dropped, both change.</p>
+</details>
+
+<h2 id="solution">6 Solution</h2>
+<details class="clab-solution">
+  <summary>Show the solution</summary>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>raw &lt;- c("12.1", "9.8", "n/a", "11.4", "10.6")
+
+to_numbers &lt;- function(x, missing = "n/a") {
+  known &lt;- !(x %in% missing)
+  value &lt;- suppressWarnings(as.numeric(x))
+  bad &lt;- which(known &amp; is.na(value))
+  if (length(bad) &gt; 0) stop("not a number at position ", bad[1], ": '", x[bad[1]], "'")
+  value[known]
+}
+half_width &lt;- function(x) qt(0.975, length(x) - 1) * sd(x) / sqrt(length(x))
+interval &lt;- function(x) mean(x) + c(-1, 1) * half_width(x)
+message_of &lt;- function(expr) tryCatch(expr, error = function(e) conditionMessage(e))
+
+x &lt;- to_numbers(raw)
+length(x)
+round(interval(x), 2)
+message_of(to_numbers(c("12.1", "9,8", "11.4")))</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[1] 4
+[1]  9.39 12.56
+[1] "not a number at position 2: '9,8'"</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import math
+import statistics
+from scipy import stats
+
+raw = ["12.1", "9.8", "n/a", "11.4", "10.6"]
+
+def to_numbers(x, missing=("n/a",)):
+    out = []
+    for i, v in enumerate(x):
+        if v in missing:
+            continue
+        try:
+            out.append(float(v))
+        except ValueError:
+            raise ValueError(f"not a number at index {i}: '{v}'") from None
+    return out
+
+def half_width(x):
+    return stats.t.ppf(0.975, len(x) - 1) * statistics.stdev(x) / math.sqrt(len(x))
+
+def interval(x):
+    return (statistics.mean(x) - half_width(x), statistics.mean(x) + half_width(x))
+
+x = to_numbers(raw)
+print(len(x))
+print([round(float(v), 2) for v in interval(x)])
+try:
+    to_numbers(["12.1", "9,8", "11.4"])
+except ValueError as error:
+    print(error)</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>4
+[9.39, 12.56]
+not a number at index 1: '9,8'</code></pre>
+    </div>
+  </div>
+  <p>The interval goes from 9.39 to 12.56. The first Python version also had a hidden second error: 2.776 is the critical value for five measurements, but only four are known, and 3.182 is needed. R counts positions from 1 and Python from 0, so the same entry is at position 2 and at index 1.</p>
+</details>
+
+<h2 id="check">7 Check yourself</h2>
+<div class="clab-box clab-box--check">
+  <p class="clab-box-title">Your answer is correct if</p>
+  <ul>
+  <li>four values remain, and the interval is 9.39 to 12.56;</li>
+  <li>"9,8" stops the program, and the message contains this value and its position;</li>
+  <li>"n/a" does not stop it.</li>
+  </ul>
+</div>
+
+<h2 id="why">8 Why it matters</h2>
+<div class="clab-box clab-box--ai">
+  <p class="clab-box-title">The quick repair</p>
+  <p>It is tempting to add <code>na.rm = TRUE</code> or to skip every value that fails. The message disappears, and so does the 9,8 that somebody measured. The estimate then uses fewer patients than the report says. Decide which codes mean “missing”, and let everything else stop the program.</p>
+</div>
+
+<h2 id="further">9 Going further</h2>
+<ul>
+  <li><strong>R:</strong> set <code>options(warn = 2)</code> and run the first program again. Every warning is now an error. Where does R stop?</li>
+  <li><strong>Python:</strong> what does <code>float("nan")</code> return? Should your function accept it?</li>
+  <li><strong>Both:</strong> Exercise <a href="/code-lab/beginner/data-types/text-to-numbers/">2.2</a> shows how numbers become text when a file is read.</li>
+</ul>
+
+<h2 id="references">10 References</h2>
+<ul>
+  <li>R documentation: <code>?traceback</code> and <code>?warning</code>.</li>
+  <li>Python documentation: <em>Errors and Exceptions</em> (tutorial) and the module <code>traceback</code>.</li>
+</ul>
+
+{% endraw %}
+  <div class="lesson-nav">
+    <a class="btn btn-outline" href="/code-lab/intermediate/linear-algebra/centring-and-scaling/">← Exercise 9.3: Centring and scaling</a>
+    <a class="btn" href="/code-lab/intermediate/debugging/silent-errors/">Exercise 10.2: It Runs, but Is It Right? →</a>
+  </div>
+</div>
+</section>
+
+<script src="/js/code-lab.js" defer></script>

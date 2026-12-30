@@ -1,0 +1,240 @@
+---
+layout: default
+title: "It Runs, but Is It Right? — Code Lab, Exercise 10.2"
+description: "Intermediate R and Python exercise: find two silent errors in a function for Cohen's d by printing one intermediate value and checking what must always be true."
+permalink: /code-lab/intermediate/debugging/silent-errors/
+sidebar: false
+learning_resource: true
+translation_pair: codelab-silent-errors
+---
+{% include code-lab-styles.html %}
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Code Lab</span>
+      <span class="badge">Intermediate</span>
+      <span class="badge">Group 10 · Debugging</span>
+      <span class="badge">Exercise 10.2</span>
+    </div>
+    <h1>Exercise 10.2 — It Runs, but Is It Right?</h1>
+    <p><a href="/ar/code-lab/intermediate/debugging/silent-errors/" lang="ar" dir="rtl">اقرأ بالعربية: التمرين 10.2: البرنامج يعمل، لكن هل هو صحيح؟</a></p>
+    <p class="lead">You inherit a function without tests. It gives a number, and the number looks reasonable. Two errors are hidden in it, and the first good test finds only one.</p>
+    <p class="muted-mini">Difficulty: <span class="clab-stars" aria-label="3 of 3">★★★</span> · Time: 35 min · Prerequisites: Exercises 1.2, 8.1 and 10.1</p>
+    <ul class="clab-chips" aria-label="Languages and skills">
+      <li class="clab-chip-r">R</li>
+      <li class="clab-chip-py">Python · NumPy</li>
+      <li>debugging</li>
+      <li>intermediate values</li>
+      <li>invariants</li>
+    </ul>
+    <noscript><p class="muted-mini">Without JavaScript the R and Python versions appear one below the other.</p></noscript>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/code-lab/intermediate/">Intermediate exercises</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol>
+  <li><a href="#goal">Goal</a></li>
+  <li><a href="#predict">Predict first</a></li>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#task">Your task</a></li>
+  <li><a href="#hints">Hints</a></li>
+  <li><a href="#solution">Solution</a></li>
+  <li><a href="#check">Check yourself</a></li>
+  <li><a href="#why">Why it matters</a></li>
+  <li><a href="#further">Going further</a></li>
+  <li><a href="#references">References</a></li>
+</ol></details></nav>
+
+<section>
+<div class="content-narrow clab">
+{% raw %}
+
+<h2 id="goal">1 Goal</h2>
+<p>By the end of this exercise you will be able to:</p>
+<ol>
+  <li>check an intermediate value against a limit that it cannot leave;</li>
+  <li>choose test data that can reveal a particular error;</li>
+  <li>use a change that must not matter as a test.</li>
+</ol>
+
+<h2 id="predict">2 Predict first</h2>
+<div class="clab-box clab-box--predict">
+  <p class="clab-box-title">Cohen's d is the difference of the means divided by the pooled standard deviation. Both groups have the variance 4, and the means are 14 and 11. What should the function return, and what does it print?</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>cohens_d &lt;- function(x, y) {
+  n1 &lt;- length(x)
+  n2 &lt;- length(y)
+  v1 &lt;- var(x, na.rm = TRUE)
+  v2 &lt;- var(y, na.rm = TRUE)
+  s2 &lt;- (n1 - 1) * v1 + (n2 - 1) * v2 / (n1 + n2 - 2)
+  (mean(x, na.rm = TRUE) - mean(y, na.rm = TRUE)) / sqrt(s2)
+}
+
+round(cohens_d(c(12, 14, 16, NA), c(9, 11, 13)), 3)</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+
+def cohens_d(x, y):
+    n1 = len(x)
+    n2 = len(y)
+    v1 = np.nanvar(x, ddof=1)
+    v2 = np.nanvar(y, ddof=1)
+    s2 = (n1 - 1) * v1 + (n2 - 1) * v2 / (n1 + n2 - 2)
+    return (np.nanmean(x) - np.nanmean(y)) / np.sqrt(s2)
+
+print(round(float(cohens_d([12, 14, 16, np.nan], [9, 11, 13])), 3))</code></pre>
+    </div>
+  </div>
+  <details class="clab-answer">
+    <summary>Show the answer</summary>
+    <p>The pooled variance of two groups that both have variance 4 is 4, so d = 3 / 2 = 1.5. The program prints 0.813. There is no error and no warning, and 0.813 is a perfectly usual effect size.</p>
+    <p><strong>R:</strong></p>
+<pre class="clab-output"><code>[1] 0.813</code></pre>
+    <p><strong>Python:</strong></p>
+<pre class="clab-output"><code>0.813</code></pre>
+  </details>
+</div>
+
+<h2 id="idea">3 The idea</h2>
+<p>Do not read the whole program and hope to see the error. <strong>Print an intermediate value</strong> that you can judge. Here it is <code>s2</code>, and its value is 13.6. A pooled variance is a weighted average of the two variances, so it can never leave the range between them. The error must be at or before this line.</p>
+<p>Then ask what each test can see. With two equal variances every correct weighting gives 4, so this test cannot find an error in the <strong>weights</strong>. A test with different variances can.</p>
+<p>The third tool is an <strong>invariant</strong>, a change that must not matter. If missing values are to be ignored, adding one more missing value must not change the result.</p>
+
+<h2 id="task">4 Your task</h2>
+<div class="clab-box clab-box--task">
+  <p class="clab-box-title">Find both errors</p>
+  <p>Correct <code>cohens_d()</code>. Add a check that stops if the pooled variance lies outside the two variances. Then write three tests with y = 9, 11, 13: x = 12, 14, 16 must give 1.5; x = 10, 14, 18 must give 3/√10; and x = 10, 14, 18 with one more missing value must give the same as without it.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R — starter code</p>
+<pre class="r"><code># Start with the function above. Print s2 first.
+# Your code: pooled &lt;- function(x, y) { ... }</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python — starter code</p>
+<pre class="python"><code># Start with the function above. Print s2 first.
+# Your code: def pooled(x, y): ...</code></pre>
+    </div>
+  </div>
+</div>
+
+<h2 id="hints">5 Hints</h2>
+<details class="clab-hint">
+  <summary>Hint 1</summary>
+  <p>Division comes before addition. Which part of the numerator is divided by n1 + n2 − 2?</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 2</summary>
+  <p>What is n1 for the group 12, 14, 16 and one missing value? What should it be?</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 3</summary>
+  <p>Correct only the parentheses and run all three tests. The first one passes. Which one fails?</p>
+</details>
+
+<h2 id="solution">6 Solution</h2>
+<details class="clab-solution">
+  <summary>Show the solution</summary>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>pooled &lt;- function(x, y) {
+  x &lt;- x[!is.na(x)]
+  y &lt;- y[!is.na(y)]
+  n1 &lt;- length(x)
+  n2 &lt;- length(y)
+  s2 &lt;- ((n1 - 1) * var(x) + (n2 - 1) * var(y)) / (n1 + n2 - 2)
+  between &lt;- s2 &gt;= min(var(x), var(y)) - 1e-12 &amp;&amp; s2 &lt;= max(var(x), var(y)) + 1e-12
+  if (!between) stop("pooled variance outside the two variances")
+  s2
+}
+cohens_d &lt;- function(x, y) (mean(x, na.rm = TRUE) - mean(y, na.rm = TRUE)) / sqrt(pooled(x, y))
+
+y &lt;- c(9, 11, 13)
+all.equal(cohens_d(c(12, 14, 16), y), 1.5)
+all.equal(cohens_d(c(10, 14, 18), y), 3 / sqrt(10))
+all.equal(cohens_d(c(10, 14, 18, NA), y), cohens_d(c(10, 14, 18), y))
+round(cohens_d(c(10, 14, 18, NA), y), 3)</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[1] TRUE
+[1] TRUE
+[1] TRUE
+[1] 0.949</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import math
+import numpy as np
+
+def pooled(x, y):
+    n1, n2 = len(x), len(y)
+    v1, v2 = np.var(x, ddof=1), np.var(y, ddof=1)
+    s2 = ((n1 - 1) * v1 + (n2 - 1) * v2) / (n1 + n2 - 2)
+    assert min(v1, v2) - 1e-12 &lt;= s2 &lt;= max(v1, v2) + 1e-12, "pooled variance outside the two variances"
+    return s2
+
+def cohens_d(x, y):
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    x, y = x[~np.isnan(x)], y[~np.isnan(y)]
+    return float((x.mean() - y.mean()) / np.sqrt(pooled(x, y)))
+
+y = [9, 11, 13]
+print(math.isclose(cohens_d([12, 14, 16], y), 1.5))
+print(math.isclose(cohens_d([10, 14, 18], y), 3 / math.sqrt(10)))
+print(math.isclose(cohens_d([10, 14, 18, np.nan], y), cohens_d([10, 14, 18], y)))
+print(round(cohens_d([10, 14, 18, np.nan], y), 3))</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>True
+True
+True
+0.949</code></pre>
+    </div>
+  </div>
+  <p>The first error is a missing pair of parentheses: only the second product was divided. The second is that the missing value was counted in n1. With the parentheses corrected and the second error still there, the first test gives 1.5 and passes, but x = 10, 14, 18 with a missing value gives 0.896 instead of 0.949.</p>
+</details>
+
+<h2 id="check">7 Check yourself</h2>
+<div class="clab-box clab-box--check">
+  <p class="clab-box-title">Your answer is correct if</p>
+  <ul>
+  <li>all three tests give TRUE (R) or True (Python);</li>
+  <li>d for 10, 14, 18 and a missing value is 0.949;</li>
+  <li>your check stops the original formula.</li>
+  </ul>
+</div>
+
+<h2 id="why">8 Why it matters</h2>
+<div class="clab-box clab-box--ai">
+  <p class="clab-box-title">Code from an assistant or a colleague</p>
+  <p>Generated or inherited code usually runs. That is why its errors are silent ones. You need not understand every line before you can test it: ask which limits the result cannot leave and which changes must not matter.</p>
+</div>
+
+<h2 id="further">9 Going further</h2>
+<ul>
+  <li><strong>Both:</strong> exchange x and y. What must happen to d? Add this as a fourth test.</li>
+  <li><strong>Both:</strong> multiply all values by 10. What must happen to d now?</li>
+  <li><strong>Both:</strong> the lesson <a href="/inference/interpretation-reporting/interpreting-effect-sizes/">Interpreting Effect Sizes</a> explains d and its small-sample bias.</li>
+</ul>
+
+<h2 id="references">10 References</h2>
+<ul>
+  <li>R documentation: <code>?browser</code> and <code>?stopifnot</code>.</li>
+  <li>Python documentation: the debugger <code>pdb</code> and the <code>assert</code> statement.</li>
+</ul>
+
+{% endraw %}
+  <div class="lesson-nav">
+    <a class="btn btn-outline" href="/code-lab/intermediate/debugging/reading-errors/">← Exercise 10.1: Read the Error Message First</a>
+    <a class="btn" href="/code-lab/intermediate/debugging/minimal-example/">Exercise 10.3: From 1000 Rows to 2: A Minimal Example →</a>
+  </div>
+</div>
+</section>
+
+<script src="/js/code-lab.js" defer></script>

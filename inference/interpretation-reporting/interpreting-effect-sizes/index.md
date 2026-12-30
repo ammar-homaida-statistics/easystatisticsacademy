@@ -281,7 +281,7 @@ translation_pair: interpreting-effect-sizes
     </p>
 
     <p>
-      They describe the strength of a relationship between variables.
+      Pearson's r describes the direction and strength of a linear relationship between two variables.
     </p>
 
     <p>
@@ -296,7 +296,7 @@ translation_pair: interpreting-effect-sizes
     </div>
 
     <p>
-      indicate stronger associations.
+      indicate stronger linear associations.
     </p>
 
     <p>
@@ -311,7 +311,7 @@ translation_pair: interpreting-effect-sizes
     </div>
 
     <p>
-      indicate weak relationships.
+      indicate a weak linear relationship. A strong curved relationship can also give r = 0: for y = x² and x values spread evenly from −5 to 5, r is exactly 0 although x determines y. Look at the scatterplot before you interpret r.
     </p>
 
     <h2>Effect Sizes for Proportions</h2>

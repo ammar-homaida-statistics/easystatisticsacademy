@@ -1430,3 +1430,21 @@
 - id: course-ordinary-least-squares
   en: /courses/regression/module-1/ordinary-least-squares/
   ar: /ar/courses/regression/module-1/ordinary-least-squares/
+- id: course-ols-properties
+  en: /courses/regression/module-1/ols-properties/
+  ar: /ar/courses/regression/module-1/ols-properties/
+- id: course-interpreting-coefficients
+  en: /courses/regression/module-1/interpreting-coefficients/
+  ar: /ar/courses/regression/module-1/interpreting-coefficients/
+- id: course-goodness-of-fit
+  en: /courses/regression/module-1/goodness-of-fit/
+  ar: /ar/courses/regression/module-1/goodness-of-fit/
+- id: codelab-reading-errors
+  en: /code-lab/intermediate/debugging/reading-errors/
+  ar: /ar/code-lab/intermediate/debugging/reading-errors/
+- id: codelab-silent-errors
+  en: /code-lab/intermediate/debugging/silent-errors/
+  ar: /ar/code-lab/intermediate/debugging/silent-errors/
+- id: codelab-minimal-example
+  en: /code-lab/intermediate/debugging/minimal-example/
+  ar: /ar/code-lab/intermediate/debugging/minimal-example/

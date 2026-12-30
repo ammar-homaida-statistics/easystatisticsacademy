@@ -195,6 +195,59 @@ translation_pair: distributions-hub
 <div class="mini"><div class="mini-title">الانتقال الكبير</div><div class="mini-body">تصبح هذه النماذج لبنات الاستدلال.</div></div>
 </div></div></section>
 
+<section class="section" id="self-check" aria-labelledby="esa-dist-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-dist-check" data-self-check>
+    <h2 id="esa-dist-check-heading">اختبر فهمك: التوزيعات الشائعة</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح، وعلى رابط الدرس لمراجعته. لا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="b" data-lesson="/ar/probability/distributions/binomial-distribution/" data-title="التوزيع ذو الحدين (Binomial Distribution)">
+      <legend>1. أي هذه الأعداد يتبع التوزيع ذا الحدين؟</legend>
+      <label><input type="radio" name="esa-dist-check-1" value="a" data-why="تُسحب الأوراق من دون إرجاع، فالسحوبات غير مستقلة. وهذا العدد يتبع التوزيع فوق الهندسي."> <span>عدد الآسات بين 5 أوراق مسحوبة من رزمة واحدة.</span></label>
+      <label><input type="radio" name="esa-dist-check-1" value="b" data-why="عدد المحاولات ثابت، والمحاولات مستقلة، والاحتمال نفسه في كل مرة."> <span>عدد القطع المعيبة بين 20 قطعة، إذا كانت كل قطعة معيبة باستقلال وباحتمال 0.05.</span></label>
+      <label><input type="radio" name="esa-dist-check-1" value="c" data-why="عدد المحاولات هنا غير ثابت. وهذا العدد يتبع التوزيع الهندسي."> <span>عدد رميات قطعة نقد حتى ظهور أول صورة.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/probability/distributions/hypergeometric-distribution/" data-title="التوزيع فوق الهندسي (Hypergeometric Distribution)">
+      <legend>2. في صندوق 10 مصابيح، منها 4 معيبة. تأخذ مصباحين من دون إرجاع. ما احتمال أن يكون كلاهما معيبًا؟</legend>
+      <label><input type="radio" name="esa-dist-check-2" value="a" data-why="هذا هو ⁦0.4 × 0.4⁩، ويصح فقط إذا أعدت المصباح الأول."> <span>0.16</span></label>
+      <label><input type="radio" name="esa-dist-check-2" value="b" data-why="هذا احتمال أن يكون مصباح واحد بعينه معيبًا."> <span>0.40</span></label>
+      <label><input type="radio" name="esa-dist-check-2" value="c" data-why="⁦4/10 × 3/9 = 12/90 = 0.133⁩. فبعد المصباح المعيب الأول تبقى 3 مصابيح معيبة من 9."> <span>0.133</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/probability/distributions/geometric-distribution/" data-title="التوزيع الهندسي (Geometric Distribution)">
+      <legend>3. ترمي قطعة نقد متوازنة حتى ظهور أول صورة. كانت الرميات العشر الأولى كلها كتابة. كم رمية إضافية تتوقع؟</legend>
+      <label><input type="radio" name="esa-dist-check-3" value="a" data-why="الرميات مستقلة، فلا أثر للماضي. ومتوسط التوزيع الهندسي ⁦1/p = 2⁩."> <span>2</span></label>
+      <label><input type="radio" name="esa-dist-check-3" value="b" data-why="لا ذاكرة لقطعة النقد. وما زال احتمال الصورة 0.5."> <span>أقل من 2، لأن الصورة تأخرت.</span></label>
+      <label><input type="radio" name="esa-dist-check-3" value="c" data-why="هذا هو العدد الكلي المتوقع مع الرميات العشر التي تمت. والسؤال عن الرميات الإضافية."> <span>12</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/probability/distributions/poisson-distribution/" data-title="التوزيع البواسوني (Poisson Distribution)">
+      <legend>4. تصل المكالمات وفق عملية بواسون بمتوسط 3 في الساعة. ما احتمال ألا تصل أي مكالمة في ساعة؟</legend>
+      <label><input type="radio" name="esa-dist-check-4" value="a" data-why="هذا احتمال مكالمة واحدة بالضبط، ⁦3e⁻³⁩."> <span>0.149</span></label>
+      <label><input type="radio" name="esa-dist-check-4" value="b" data-why="لا يستبعد المتوسط القيم الأخرى. فقد تمر أي ساعة بلا مكالمات."> <span>0، لأن المتوسط 3.</span></label>
+      <label><input type="radio" name="esa-dist-check-4" value="c" data-why="⁦P(X = 0) = e⁻³ = 0.050⁩، أي نحو ساعة من كل عشرين."> <span>0.050</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/probability/distributions/exponential-distribution/" data-title="التوزيع الأسي (Exponential Distribution)">
+      <legend>5. زمن انتظار الحافلة أسي بمتوسط 10 دقائق. وقد انتظرت 10 دقائق. ما احتمال أن تنتظر 10 دقائق أخرى على الأقل؟</legend>
+      <label><input type="radio" name="esa-dist-check-5" value="a" data-why="هذا احتمال الانتظار أكثر من 20 دقيقة محسوبًا من البداية: ⁦e⁻² = 0.135⁩."> <span>0.135</span></label>
+      <label><input type="radio" name="esa-dist-check-5" value="b" data-why="لا ذاكرة للتوزيع الأسي، فالإجابة هي نفسها كما في البداية: ⁦e⁻¹ = 0.368⁩."> <span>0.368</span></label>
+      <label><input type="radio" name="esa-dist-check-5" value="c" data-why="المتوسط ليس الوسيط. فالأزمنة الأطول من المتوسط ⁦36.8%⁩ فقط."> <span>0.5</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/probability/distributions/lognormal-distribution/" data-title="التوزيع اللوغاريتمي الطبيعي (Lognormal Distribution)">
+      <legend>6. يتبع لوغاريتم X التوزيع الطبيعي بمتوسط 0 وانحراف معياري 1. أي عبارة عن X صحيحة؟</legend>
+      <label><input type="radio" name="esa-dist-check-6" value="a" data-why="الوسيط ⁦e⁰ = 1⁩. ويرفع الذيل الأيمن الطويل المتوسط إلى ⁦e^(0 + 1/2) = 1.65⁩."> <span>وسيطه 1، ومتوسطه أكبر، نحو 1.65.</span></label>
+      <label><input type="radio" name="esa-dist-check-6" value="b" data-why="القيمة ⁦e⁰⁩ هي الوسيط. ولا يعطي عكسُ تحويل متوسط اللوغاريتم متوسطَ X."> <span>متوسطه ⁦e⁰ = 1⁩.</span></label>
+      <label><input type="radio" name="esa-dist-check-6" value="c" data-why="اللوغاريتم هو السالب في نصف الحالات. أما X نفسه فموجب دائمًا، وهو في هذه الحالات أصغر من 1."> <span>يكون سالبًا في نصف الحالات.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">ابدأ من جديد</button>
+    <noscript><p class="esa-noscript" role="note">يحتاج التصحيح إلى JavaScript. الإجابات الصحيحة: 1: الخيار الثاني؛ 2: الخيار الثالث؛ 3: الخيار الأول؛ 4: الخيار الثالث؛ 5: الخيار الثاني؛ 6: الخيار الأول.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <section class="section section-slim"><div class="lesson-nav">
 <a class="btn btn-outline" href="/ar/probability/expectation-variance/">→ الوحدة السابقة: التوقع والتباين</a>
 <a class="btn" href="/ar/probability/lln-clt/">الوحدة التالية: قانون الأعداد الكبيرة ومبرهنة النهاية المركزية ←</a>

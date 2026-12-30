@@ -231,7 +231,7 @@ print([round(float(v), 3) for v in (b0, b1, b2)])</code></pre>
 {% endraw %}
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/ar/code-lab/intermediate/linear-algebra/redundant-columns/">→ السابق: التمرين 9.2، الأعمدة الزائدة</a>
-    <a class="btn" href="/ar/code-lab/intermediate/">تمارين المستوى المتوسط ←</a>
+    <a class="btn" href="/ar/code-lab/intermediate/debugging/reading-errors/">التالي: التمرين 10.1، اقرأ رسالة الخطأ أولًا ←</a>
   </div>
 </div>
 </section>

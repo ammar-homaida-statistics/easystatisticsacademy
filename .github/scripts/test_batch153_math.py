@@ -69,9 +69,9 @@ class ArabicCodeLab(unittest.TestCase):
             self.assertEqual((e.count("<noscript>"),a.count("<noscript>")),(1,1));[self.assertEqual(h,u) for h in re.findall(r'href="(/(?!ar/)[^"]*)"',a)]
         for a,b in zip(chain,chain[1:]):self.assertIn('<a class="btn" href="/ar%s">'%b,page("/ar"+a));self.assertIn('<a class="btn btn-outline" href="/ar%s">'%a,page("/ar"+b))
         self.assertIn(("code-lab-intermediate-section",CL,"/ar"+CL),rows)
-        ex=lambda t,p:re.findall(r'<li><a href="%s(/code-lab/[^"]+)">([\d.]+)'%p,t);self.assertEqual(ex(page(CL),""),ex(level,"/ar"));self.assertEqual(len(ex(level,"/ar")),9)
+        ex=lambda t,p:re.findall(r'<li><a href="%s(/code-lab/[^"]+)">([\d.]+)'%p,t);self.assertEqual(ex(page(CL),""),ex(level,"/ar"));self.assertEqual(len(ex(level,"/ar")),12)
         for tag in ("h1","h2","h3","p","li","section"):self.assertEqual(len(re.findall("<%s[ >]"%tag,main(page(CL)))),len(re.findall("<%s[ >]"%tag,main(level))),tag)
-        self.assertIn("متاح · 9 تمارين (كلها بالعربية)",home)
+        self.assertIn("متاح · 12 تمرينًا (كلها بالعربية)",home)
         for f in (ROOT/"ar").rglob("*.md"):self.assertNotRegex(f.read_text(encoding="utf-8"),r'href="/code-lab/intermediate/[^"]*"(?! lang="en" dir="ltr">English version)',f)
 
 def lab(calls):

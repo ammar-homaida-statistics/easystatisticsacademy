@@ -122,7 +122,7 @@ class LinearAlgebra(unittest.TestCase):
         for d in (F(1,100),F(-1,100)):self.assertGreater((a+d)**2+(b-d)**2+(c-d)**2,a*a+b*b+c*c)
         t=text(page(G9[1]));[self.assertIn(w,t) for w in ("[11.333 0.667 10.667]","22 -10 NA","[12. 12. 12. 22. 22. 22.]","True 10.0")]
     def test_pages(self):
-        chain=["/code-lab/intermediate/testing/reference-check/"]+G9+["/code-lab/intermediate/"]
+        chain=["/code-lab/intermediate/testing/reference-check/"]+G9+["/code-lab/intermediate/debugging/reading-errors/"]
         for u in G9:
             t=page(u);balanced(self,t,u);self.assertEqual(t.count("{% raw %}"),1);self.assertEqual(t.count("<noscript>"),1);self.assertTrue(70<=len(front(t,"description"))<=200);self.assertEqual(re.findall(r'href="#([^"]+)"',t),re.findall(r'<h2 id="([^"]+)"',t))
             for c in re.findall(r'<pre class="python"><code>(.*?)</code></pre>',t,re.S):compile(html.unescape(c),u,"exec")
@@ -130,7 +130,7 @@ class LinearAlgebra(unittest.TestCase):
             for f in ("code-lab/intermediate/index.md","index.html"):self.assertIn('href="%s"'%u,raw(f))
         for a,b in zip(chain,chain[1:]):self.assertIn('<a class="btn" href="%s">'%b,page(a))
         for a,b in zip(chain,chain[1:-1]):self.assertIn('<a class="btn btn-outline" href="%s">'%a,page(b))
-        n=len(list((ROOT/"code-lab/intermediate").glob("*/*/index.html")));self.assertIn("Status: Available · %d exercises"%n,page("/code-lab/"));self.assertIn("متاح · %d تمارين"%n,page("/ar/code-lab/"))
+        n=len(list((ROOT/"code-lab/intermediate").glob("*/*/index.html")));self.assertIn("Status: Available · %d exercises"%n,page("/code-lab/"));self.assertIn("متاح · %d تمرينًا"%n,page("/ar/code-lab/"))
 
 class SelfChecks(unittest.TestCase):
     def test_structure_keys_and_parity(self):

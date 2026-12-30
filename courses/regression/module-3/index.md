@@ -5,6 +5,8 @@ description: "Module 3 of the regression course: what each assumption protects, 
 permalink: /courses/regression/module-3/
 sidebar: false
 paths_styles: true
+learning_resource: true
+resource_type: Unit overview
 ---
 
 <div class="esa-paths">

@@ -34,7 +34,7 @@ translation_pair: code-lab-section
 <section class="section" id="exercises">
   <div class="section-head">
     <h2>التمارين المتاحة بالعربية</h2>
-    <p>المستوى المبتدئ كاملًا: 18 تمرينًا في ست مجموعات. والمستوى المتوسط: 9 تمارين في ثلاث مجموعات.</p>
+    <p>المستوى المبتدئ كاملًا: 18 تمرينًا في ست مجموعات. والمستوى المتوسط: 12 تمرينًا في أربع مجموعات.</p>
   </div>
 
   <div class="grid grid-3">
@@ -173,6 +173,21 @@ translation_pair: code-lab-section
       <p>النموذج نفسه بأعداد لا يفقد فيها الحاسوب أرقامه.</p>
       <a class="card-foot" href="/ar/code-lab/intermediate/linear-algebra/centring-and-scaling/">افتح التمرين 9.3 ←</a>
     </div>
+    <div class="card">
+      <h3>10.1 قراءة رسالة الخطأ</h3>
+      <p>أين يتوقف البرنامج، وأين يقع السبب فعلًا.</p>
+      <a class="card-foot" href="/ar/code-lab/intermediate/debugging/reading-errors/">افتح التمرين 10.1 ←</a>
+    </div>
+    <div class="card">
+      <h3>10.2 الأخطاء الصامتة</h3>
+      <p>دالة تعمل وتعطي عددًا معقولًا لكنه خاطئ.</p>
+      <a class="card-foot" href="/ar/code-lab/intermediate/debugging/silent-errors/">افتح التمرين 10.2 ←</a>
+    </div>
+    <div class="card">
+      <h3>10.3 المثال الأصغر</h3>
+      <p>من 1000 صف إلى الصفين اللذين يسببان الخطأ.</p>
+      <a class="card-foot" href="/ar/code-lab/intermediate/debugging/minimal-example/">افتح التمرين 10.3 ←</a>
+    </div>
   </div>
 </section>
 
@@ -197,7 +212,7 @@ translation_pair: code-lab-section
       <span class="clab-level-badge">المستوى 2</span>
       <h3>المتوسط</h3>
       <p>كتابة الدوال واختبارها، والمحاكاة ومونت كارلو، والجبر الخطي العددي للانحدار، وتصحيح شيفرة لم تكتبها أنت.</p>
-      <p class="muted-mini">الحالة: متاح · 9 تمارين (كلها بالعربية)</p>
+      <p class="muted-mini">الحالة: متاح · 12 تمرينًا (كلها بالعربية)</p>
       <a class="card-foot" href="/ar/code-lab/intermediate/">افتح المستوى المتوسط ←</a>
     </div>
 

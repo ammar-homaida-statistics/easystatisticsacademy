@@ -1,0 +1,489 @@
+---
+layout: default
+title: "جودة الملاءمة ومعامل التحديد — مقرر الانحدار، الدرس 1.6"
+description: "درس بمستوى جامعي: تجزئة مجموع المربعات، ومعامل التحديد R² وعلاقته بالارتباط، والخطأ المعياري للبواقي، ورباعية أنسكومب، وما لا يخبرنا به R²، في R وPython."
+permalink: /ar/courses/regression/module-1/goodness-of-fit/
+lang: ar
+sidebar: false
+learning_resource: true
+translation_pair: course-goodness-of-fit
+math: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span>
+      <span class="badge">تحليل الانحدار</span>
+      <span class="badge">الوحدة 1 · الأسس</span>
+      <span class="badge">الدرس 1.6</span>
+    </div>
+    <h1>الدرس 1.6 — جودة الملاءمة</h1>
+    <p><a href="/courses/regression/module-1/goodness-of-fit/" lang="en" dir="ltr">English version</a></p>
+    <p class="lead"><span dir="ltr" style="white-space:nowrap">R²</span> أكثر عدد يُذكر في الانحدار التطبيقي ومن أكثرها سوءَ فهم. يشتق هذا الدرس هذا العدد ويفسّره، ويبيّن بأربع مجموعات بيانات شهيرة لماذا لا يغني عدد عن رسم.</p>
+    <p class="muted-mini">المستوى: من تمهيدي إلى متوسط · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: الدروس من 1.2 إلى 1.4 · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span> ورباعية أنسكومب</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-1/">دروس الوحدة 1</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-1-6.py">نص Python البرمجي</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-1-6.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-examples">أمثلة محلولة</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تبرهن التجزئة <span class="math inline">\(\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}\)</span> وتفسّرها هندسيًا؛</li>
+<li>تعرّف <span class="math inline">\(R^2\)</span>، وتبرهن أن <span class="math inline">\(R^2 = r^2 = [\operatorname{corr}(y, \hat y)]^2\)</span> في الانحدار البسيط، وتفسّره تفسيرًا صحيحًا؛</li>
+<li>تستخدم الخطأ المعياري للبواقي <span class="math inline">\(\hat\sigma\)</span> مقياسًا للملاءمة بوحدات <span class="math inline">\(y\)</span>؛</li>
+<li>تشرح ما <strong>لا</strong> يقيسه <span class="math inline">\(R^2\)</span>، مستعينًا برباعية أنسكومب وبتأثير مدى <span class="math inline">\(x\)</span>؛</li>
+<li>تشرح لماذا لا تصح المقارنة المباشرة بين قيم <span class="math inline">\(R^2\)</span> لمقاييس استجابة مختلفة.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>لملاءمة mpg على الوزن في بيانات Auto MPG <span class="math inline">\(R^2 = 0.692\)</span>. فهل هذا جيد؟ وهل الخط المستقيم هو النموذج الصحيح؟ وهل تعطي عيّنة أخرى من السيارات قيمة مشابهة؟ <span class="math inline">\(R^2\)</span> أكثر عدد يُذكر في الانحدار التطبيقي ومن أكثرها سوءَ فهم. يشتق هذا الدرس هذا العدد ويعطيه معنى دقيقًا، ويبيّن بأربع مجموعات بيانات شهيرة لها جميعًا <span class="math inline">\(R^2\)</span> نفسه لماذا لا يغني عدد عن رسم.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\mathrm{SST} = \sum (y_i - \bar y)^2 = S_{yy}\)</span></td>
+<td>مجموع المربعات الكلي</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathrm{SSR} = \sum (\hat y_i - \bar y)^2\)</span></td>
+<td>مجموع مربعات الانحدار</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathrm{SSE} = \sum (y_i - \hat y_i)^2\)</span></td>
+<td>مجموع مربعات الخطأ (البواقي)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(R^2\)</span></td>
+<td>معامل التحديد</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\hat\sigma = \sqrt{\mathrm{SSE}/(n-2)}\)</span></td>
+<td>الخطأ المعياري للبواقي</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(s_y = \sqrt{\mathrm{SST}/(n-1)}\)</span></td>
+<td>الانحراف المعياري لـ <span class="math inline">\(y\)</span> في العيّنة</td>
+</tr>
+</tbody>
+</table></div>
+<p>تتبع جميع الرموز معيار الترميز الموحد للمقرر (D2: <span dir="ltr" style="white-space:nowrap">SST = SSR + SSE</span>).</p>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>الافتراضات المستخدمة في هذا الدرس</strong>
+</p>
+<p>نموذج الانحدار الخطي البسيط هو <span class="math inline">\(y_i = \beta_0 + \beta_1 x_i + \varepsilon_i\)</span>، حيث <span class="math inline">\(i = 1, \dots, n\)</span>، مع معاملة <span class="math inline">\(x_i\)</span> على أنها ثابتة، و</p>
+<ul>
+<li><strong>A1 (دالة متوسط صحيحة).</strong> <span class="math inline">\(E(\varepsilon_i) = 0\)</span> لكل <span class="math inline">\(i\)</span>، أي <span class="math inline">\(E(y_i) = \beta_0 + \beta_1 x_i\)</span>.</li>
+<li><strong>A2 (تباين ثابت).</strong> <span class="math inline">\(\operatorname{Var}(\varepsilon_i) = \sigma^2\)</span> لكل <span class="math inline">\(i\)</span>.</li>
+<li><strong>A3 (أخطاء غير مترابطة).</strong> <span class="math inline">\(\operatorname{Cov}(\varepsilon_i, \varepsilon_j) = 0\)</span> عندما <span class="math inline">\(i \ne j\)</span>.</li>
+<li><strong>A4 (الطبيعية).</strong> الأخطاء طبيعية <em>معًا</em> (توزيعها المشترك طبيعي). ومع <span dir="ltr" style="white-space:nowrap">A1–A3</span> يجعلها هذا مستقلة، وكل منها <span class="math inline">\(\varepsilon_i \sim N(0, \sigma^2)\)</span>.</li>
+</ul>
+<p>تذكر كل نتيجة أدناه أي الافتراضات من A1 إلى A4 تستخدم. ولمعرفة سبب هذه الافتراضات وفيمَ يلزم كل منها: <a href="/ar/courses/regression/module-1/what-is-regression/#assumptions-and-what-they-are-used-for">الدرس 1.1، الافتراضات</a>.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<h3 data-number="4.1" id="the-analysis-of-variance-decomposition"><span class="header-section-number">4.1</span> تجزئة تحليل التباين</h3>
+<p>لكل مشاهدة: <span class="math display">\[
+\underbrace{y_i - \bar y}_{\text{total deviation}} = \underbrace{\hat y_i - \bar y}_{\text{explained by the line}} + \underbrace{y_i - \hat y_i}_{\text{residual}} .
+\]</span></p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 1.6.1 (تجزئة مجموع المربعات الكلي)</strong>
+</p>
+<p>لملاءمة المربعات الصغرى مع حد ثابت: <span class="math display">\[
+\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}, \qquad \text{with} \quad \mathrm{SSR} = \hat\beta_1^2 S_{xx} = \frac{S_{xy}^2}{S_{xx}} .
+\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>نربّع المتطابقة أعلاه ونجمع: <span class="esa-long-math"><span class="math inline">\(\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE} + 2\sum (\hat y_i - \bar y)e_i\)</span>.</span> والحد المتقاطع <span class="math inline">\(2\sum \hat y_i e_i - 2\bar y \sum e_i = 0\)</span> وفق الجزأين <span dir="ltr" style="white-space:nowrap">(a)</span> و<span dir="ltr" style="white-space:nowrap">(c)</span> من <a href="/ar/courses/regression/module-1/ordinary-least-squares/">النظرية 1.3.2، الدرس 1.3</a>. وبما أن <span class="math inline">\(\hat y_i - \bar y = \hat\beta_1(x_i - \bar x)\)</span>، فإن <span class="math inline">\(\mathrm{SSR} = \hat\beta_1^2 S_{xx} = S_{xy}^2/S_{xx}\)</span>.</p>
+</details>
+<p><strong>هندسيًا.</strong> في <span class="math inline">\(\mathbb R^n\)</span>، المتجه <span class="math inline">\(\mathbf y - \bar y\mathbf 1\)</span> هو مجموع <span class="math inline">\(\hat{\mathbf y} - \bar y\mathbf 1\)</span> و<span class="math inline">\(\mathbf e\)</span>، وهذان المتجهان متعامدان (الدرس 1.3). فالتجزئة هي نظرية فيثاغورس.</p>
+<p>تتطلب المتطابقة <strong>حدًا ثابتًا</strong>: فمن دونه يكون <span class="math inline">\(\sum e_i \neq 0\)</span> عمومًا، ولا يلزم أن يتلاشى الحد المتقاطع (الدرس 1.3، التمرين ب.2).</p>
+<h3 data-number="4.2" id="the-coefficient-of-determination"><span class="header-section-number">4.2</span> معامل التحديد</h3>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>التعريف 1.6.1 (<span class="math inline">\(R^2\)</span>)</strong>
+</p>
+<p><span class="math display">\[
+R^2 = \frac{\mathrm{SSR}}{\mathrm{SST}} = 1 - \frac{\mathrm{SSE}}{\mathrm{SST}}, \qquad 0 \le R^2 \le 1 .
+\]</span> <span class="math inline">\(R^2\)</span> هو نسبة التغيّر الكلي لـ <span class="math inline">\(y\)</span> حول متوسطه التي يفسّرها خط المربعات الصغرى.</p>
+</div>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 1.6.2 (<span class="math inline">\(R^2\)</span> والارتباط)</strong>
+</p>
+<p>في الانحدار الخطي البسيط: <span class="math display">\[
+R^2 = r^2 = \bigl[\operatorname{corr}(y, \hat y)\bigr]^2 .
+\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p><span class="esa-long-math"><span class="math inline">\(R^2 = \mathrm{SSR}/\mathrm{SST} = S_{xy}^2/(S_{xx}S_{yy}) = r^2\)</span></span> (أو بصورة مكافئة <span class="math inline">\(1 - \mathrm{SSE}/S_{yy} = r^2\)</span> وفق <a href="/ar/courses/regression/module-1/correlation-vs-regression/">النظرية 1.2.1، الدرس 1.2</a>). ولأن <span class="math inline">\(\hat y_i\)</span> دالة خطية في <span class="math inline">\(x_i\)</span> ميلها <span class="math inline">\(\hat\beta_1\)</span>، فإن <span class="math inline">\(\operatorname{corr}(y, \hat y) = \operatorname{sign}(\hat\beta_1)\,r\)</span> (<a href="/ar/courses/regression/module-1/correlation-vs-regression/">النظرية 1.2.2، الدرس 1.2</a>)، والتربيع يزيل الإشارة.</p>
+</details>
+<p>الصيغة الثانية، <span class="math inline">\([\operatorname{corr}(y, \hat y)]^2\)</span>، هي التي تُعمَّم إلى الانحدار المتعدد (الوحدة 2): فيقيس <span class="math inline">\(R^2\)</span> مدى اقتراب القيم الملائَمة من الاستجابات المشاهدة.</p>
+<h3 data-number="4.3" id="the-residual-standard-error"><span class="header-section-number">4.3</span> الخطأ المعياري للبواقي</h3>
+<p><span class="math inline">\(R^2\)</span> بلا وحدة؛ أما <span class="math inline">\(\hat\sigma\)</span> فبوحدات <span class="math inline">\(y\)</span>. ويربط بينهما <span class="math display">\[
+\hat\sigma^2 = \frac{n-1}{n-2}\, s_y^2\,(1 - R^2),
+\tag{1.6.1}
+\]</span> لذلك يقارن <span class="math inline">\(\hat\sigma\)</span> التبعثر النموذجي <strong>حول الخط</strong> بالتبعثر <span class="math inline">\(s_y\)</span> <strong>حول المتوسط</strong>. وفي التنبؤ يكون <span class="math inline">\(\hat\sigma\)</span> غالبًا العدد الأكثر فائدة: فهو يقول تقريبًا كم تبتعد المشاهدات عن الخط بالوحدات التي تهمّنا (الدرس 1.8).</p>
+<h3 data-number="4.4" id="what-r2-does-not-tell-us"><span class="header-section-number">4.4</span> ما لا يخبرنا به <span class="math inline">\(R^2\)</span></h3>
+<div class="example-box esa-callout-warning">
+<p class="esa-box-title">
+<strong>حدود <span class="math inline">\(R^2\)</span></strong>
+</p>
+<ol type="1">
+<li><strong>لا يُثبت أن النموذج صحيح.</strong> فقد يكون لعلاقة منحنية <span class="math inline">\(R^2\)</span> مرتفع مع خط مستقيم، وقد يكون لبيانات من نموذج خطي صحيح <span class="math inline">\(R^2\)</span> منخفض إذا كان <span class="math inline">\(\sigma\)</span> كبيرًا.</li>
+<li><strong>يعتمد على مدى <span class="math inline">\(x\)</span>.</strong> تحت النموذج الخطي مع <span class="math inline">\(\sigma\)</span> ثابت، يعطي انتشار أوسع لـ <span class="math inline">\(x\)</span> قيمة أكبر لـ <span class="math inline">\(R^2\)</span> مع الميل نفسه (الدرس 1.2، التمرين ب.3).</li>
+<li><strong>موجب بالمصادفة.</strong> إذا كان <span class="math inline">\(\beta_1 = 0\)</span> وكانت الأخطاء طبيعية، يتبع <span class="math inline">\(R^2\)</span> التوزيع <span class="math inline">\(\text{Beta}\bigl(\tfrac12, \tfrac{n-2}{2}\bigr)\)</span> ومتوسطه <span class="math inline">\(1/(n-1)\)</span>: نحو 0.11 عندما <span class="math inline">\(n = 10\)</span> (التمرين ج.2).</li>
+<li><strong>لا تصح مقارنته بين استجابات مختلفة.</strong> فقيمة <span class="math inline">\(R^2\)</span> لـ mpg وقيمة <span class="math inline">\(R^2\)</span> لـ <span class="math inline">\(\log(\text{mpg})\)</span> تقيسان نسبتين من تباينين مختلفين.</li>
+<li><strong>لا يقيس دقة التنبؤ لبيانات جديدة.</strong> فهذا سؤال الوحدة 4 (التحقق المتقاطع).</li>
+<li><strong>لا ينقص أبدًا عند إضافة متنبئات</strong>، وهذا هو الدافع إلى <span class="math inline">\(R^2\)</span> المعدَّل (<a href="/courses/regression/module-4/selection-criteria/" hreflang="en">الدرس 4.1، بالإنجليزية</a>).</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-examples"><span class="header-section-number">5</span> أمثلة محلولة</h2>
+<h3 data-number="5.1" id="the-auto-mpg-fit"><span class="header-section-number">5.1</span> ملاءمة Auto MPG</h3>
+<p>لانحدار mpg على الوزن (بآلاف الأرطال)، <span class="math inline">\(n = 398\)</span>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">المصدر</th>
+<th scope="col">مجموع المربعات</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الانحدار (SSR)</td>
+<td>16777.76</td>
+</tr>
+<tr class="even">
+<td>الخطأ (SSE)</td>
+<td>7474.81</td>
+</tr>
+<tr class="odd">
+<td>الكلي (SST)</td>
+<td>24252.58</td>
+</tr>
+</tbody>
+</table></div>
+<p>إذن <span class="esa-long-math"><span class="math inline">\(R^2 = 16777.76/24252.58 = 0.6918\)</span>,</span> وهو يساوي <span class="math inline">\(r^2 = (-0.8317)^2\)</span>. والخطأ المعياري للبواقي <span class="math inline">\(\hat\sigma = 4.34\)</span> ميل لكل غالون، مقابل <span class="math inline">\(s_y = 7.82\)</span> ميل لكل غالون: فالخط يخفض الانحراف النموذجي من نحو 7.8 (حول المتوسط) إلى نحو 4.3 ميل لكل غالون (حول الخط).</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;)
+x &lt;- auto$weight / 1000; y &lt;- auto$mpg
+fit &lt;- lm(y ~ x)
+
+SST &lt;- sum((y - mean(y))^2)
+SSE &lt;- sum(resid(fit)^2)
+SSR &lt;- sum((fitted(fit) - mean(y))^2)
+c(SST = SST, SSR = SSR, SSE = SSE, SSR_plus_SSE = SSR + SSE,
+  R2 = SSR / SST, r_squared = cor(x, y)^2, corr_y_yhat_sq = cor(y, fitted(fit))^2,
+  sigma_hat = sigma(fit), s_y = sd(y))
+anova(fit)                       # the same decomposition as an ANOVA table</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;)
+x = auto[&quot;weight&quot;].to_numpy() / 1000
+y = auto[&quot;mpg&quot;].to_numpy()
+n = len(y)
+
+def ols(x, y):
+    Sxx = np.sum((x - x.mean())**2)
+    b1 = np.sum((x - x.mean()) * (y - y.mean())) / Sxx
+    return y.mean() - b1 * x.mean(), b1
+
+b0, b1 = ols(x, y)
+yhat = b0 + b1 * x
+SST = np.sum((y - y.mean())**2)
+SSE = np.sum((y - yhat)**2)
+SSR = np.sum((yhat - y.mean())**2)
+print(f&quot;SST = {SST:.4f}, SSR = {SSR:.4f}, SSE = {SSE:.4f}, SSR + SSE = {SSR + SSE:.4f}&quot;)
+print(f&quot;R2 = {SSR / SST:.6f}, r^2 = {np.corrcoef(x, y)[0, 1]**2:.6f}, &quot;
+      f&quot;corr(y, yhat)^2 = {np.corrcoef(y, yhat)[0, 1]**2:.6f}&quot;)
+print(f&quot;sigma_hat = {np.sqrt(SSE / (n - 2)):.4f}, s_y = {y.std(ddof=1):.4f}&quot;)</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>SST = 24252.5755, SSR = 16777.7615, SSE = 7474.8140, SSR + SSE = 24252.5755
+R2 = 0.691793, r^2 = 0.691793, corr(y, yhat)^2 = 0.691793
+sigma_hat = 4.3446, s_y = 7.8160</code></pre>
+</details>
+</div>
+<p>جدول تحليل التباين الذي تطبعه R هو نقطة البداية لاختبار <span class="math inline">\(F\)</span> في الدرس 1.7.</p>
+<h3 data-number="5.2" id="anscombes-quartet"><span class="header-section-number">5.2</span> رباعية أنسكومب</h3>
+<p>أنشأ أنسكومب <span dir="ltr" style="white-space:nowrap">(Anscombe, 1973)</span> أربع مجموعات بيانات، في كل منها إحدى عشرة نقطة، لها (حتى منزلتين أو ثلاث منازل عشرية) المتوسطات والتباينات والارتباط وخط الانحدار و<span class="math inline">\(R^2\)</span> نفسها، لكن بنيتها مختلفة تمامًا.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">مجموعة البيانات</th>
+<th scope="col"><span class="math inline">\(\hat\beta_0\)</span></th>
+<th scope="col"><span class="math inline">\(\hat\beta_1\)</span></th>
+<th scope="col"><span class="math inline">\(R^2\)</span></th>
+<th scope="col"><span class="math inline">\(\hat\sigma\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>I</td>
+<td>3.000</td>
+<td>0.500</td>
+<td>0.667</td>
+<td>1.24</td>
+</tr>
+<tr class="even">
+<td>II</td>
+<td>3.001</td>
+<td>0.500</td>
+<td>0.666</td>
+<td>1.24</td>
+</tr>
+<tr class="odd">
+<td>III</td>
+<td>3.002</td>
+<td>0.500</td>
+<td>0.666</td>
+<td>1.24</td>
+</tr>
+<tr class="even">
+<td>IV</td>
+<td>3.002</td>
+<td>0.500</td>
+<td>0.667</td>
+<td>1.24</td>
+</tr>
+</tbody>
+</table></div>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># &#39;anscombe&#39; is a data set built into R
+op &lt;- par(mfrow = c(2, 2), mar = c(4, 4, 1, 1))
+for (k in 1:4) {
+  xk &lt;- anscombe[[paste0(&quot;x&quot;, k)]]; yk &lt;- anscombe[[paste0(&quot;y&quot;, k)]]
+  fk &lt;- lm(yk ~ xk)
+  plot(xk, yk, pch = 19, xlim = c(3, 20), ylim = c(2, 14),
+       xlab = paste0(&quot;x&quot;, k), ylab = paste0(&quot;y&quot;, k))
+  abline(fk, lwd = 2)
+  print(round(c(set = k, b0 = coef(fk)[[1]], b1 = coef(fk)[[2]],
+                R2 = summary(fk)$r.squared, sigma = sigma(fk)), 4))
+}
+par(op)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses np and ols from Section 5.1 (run that code first).
+import matplotlib.pyplot as plt
+
+x123 = np.array([10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5], dtype=float)
+x4   = np.array([8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8], dtype=float)
+ys = {
+    1: [8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68],
+    2: [9.14, 8.14, 8.74, 8.77, 9.26, 8.10, 6.13, 3.10, 9.13, 7.26, 4.74],
+    3: [7.46, 6.77, 12.74, 7.11, 7.81, 8.84, 6.08, 5.39, 8.15, 6.42, 5.73],
+    4: [6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.50, 5.56, 7.91, 6.89],
+}
+fig, axes = plt.subplots(2, 2, figsize=(7, 5.5), sharex=True, sharey=True)
+grid = np.array([3, 20])
+for k, ax in zip(ys, axes.ravel()):
+    xk = x4 if k == 4 else x123
+    yk = np.array(ys[k])
+    a0, a1 = ols(xk, yk)
+    ek = yk - a0 - a1 * xk
+    R2k = 1 - ek @ ek / np.sum((yk - yk.mean())**2)
+    print(f&quot;set {k}: b0 = {a0:.4f}, b1 = {a1:.4f}, R2 = {R2k:.4f}, sigma = {np.sqrt(ek @ ek / 9):.4f}&quot;)
+    ax.scatter(xk, yk, color=&quot;black&quot;, s=20)
+    ax.plot(grid, a0 + a1 * grid, linewidth=2)
+    ax.set_title(f&quot;Data set {k}&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>set 1: b0 = 3.0001, b1 = 0.5001, R2 = 0.6665, sigma = 1.2366
+set 2: b0 = 3.0009, b1 = 0.5000, R2 = 0.6662, sigma = 1.2372
+set 3: b0 = 3.0025, b1 = 0.4997, R2 = 0.6663, sigma = 1.2363
+set 4: b0 = 3.0017, b1 = 0.4999, R2 = 0.6667, sigma = 1.2357</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-1-6-fig1.png" alt="رباعية أنسكومب: أربعة مخططات انتشار لها خط المربعات الصغرى نفسه ومعامل التحديد نفسه، وبنيتها مختلفة." loading="lazy" width="900" height="705">
+<figcaption>
+رباعية أنسكومب: أربع مجموعات بيانات لها خط المربعات الصغرى نفسه و<span dir="ltr" style="white-space:nowrap">R²</span> نفسه.
+</figcaption>
+</figure>
+</details>
+</div>
+<ul>
+<li><strong>I</strong> — علاقة خطية معقولة مع تبعثر.</li>
+<li><strong>II</strong> — منحنى تام؛ فالخط المستقيم هو النموذج الخاطئ مع أن <span class="math inline">\(R^2 = 0.67\)</span>.</li>
+<li><strong>III</strong> — خط مستقيم تام باستثناء قيمة شاذة واحدة تجذب الخط الملائَم.</li>
+<li><strong>IV</strong> — لا معلومات عن العلاقة إلا من نقطة واحدة عالية الرفع؛ وإذا أُزيلت تعذّر تقدير الميل.</li>
+</ul>
+<p>تصف الإحصاءات الملخِّصة نفسها أربع حالات مختلفة. <strong>ارسم البيانات والبواقي دائمًا</strong> (الوحدة 3).</p>
+<h3 data-number="5.3" id="the-range-of-x-matters"><span class="header-section-number">5.3</span> مدى <span class="math inline">\(x\)</span> مهم</h3>
+<p>يؤدي قصر بيانات Auto MPG على السيارات التي وزنها بين 2000 و3500 رطل (246 سيارة) إلى خفض الانحراف المعياري للوزن إلى النصف تقريبًا (من 0.847 إلى 0.434 ألف رطل)، ويخفض <span class="math inline">\(R^2\)</span> من 0.692 إلى 0.442، مع أن <span class="math inline">\(\hat\sigma\)</span> لا يتغير إلا قليلًا (من 4.34 إلى 4.76 ميل لكل غالون). ويتغير الميل أيضًا من <span class="math inline">\(-7.68\)</span> إلى <span class="math inline">\(-9.74\)</span>؛ وتحت نموذج خطي تمامًا ما كان ليتغير منهجيًا، لكنه يتغير هنا لأن دالة المتوسط الحقيقية منحنية وأشد انحدارًا في وسط مدى الوزن (الدرس 1.1). وهذا هو التمرين ج.3.</p>
+<h3 data-number="5.4" id="different-responses-different-r2"><span class="header-section-number">5.4</span> استجابات مختلفة، و<span class="math inline">\(R^2\)</span> مختلف</h3>
+<p>أعطت ملاءمات الدرس 1.5 على الوزن <span class="math inline">\(R^2 = 0.692\)</span> لـ mpg، و<span class="math inline">\(0.767\)</span> لـ <span class="math inline">\(\log(\text{mpg})\)</span>، و<span class="math inline">\(0.784\)</span> للتر لكل 100 كم. <strong>لا</strong> تبيّن هذه الأعداد أي النماذج أفضل: فكل منها نسبة من مجموع مربعات كلي مختلف. وتحتاج مقارنة نماذج لمقاييس استجابة مختلفة إلى أدوات أخرى (مخططات البواقي، وأخطاء التنبؤ بعد التحويل العكسي؛ الدرس 2.12).</p>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«<span class="math inline">\(R^2 = 0.69\)</span> يعني أن النموذج صحيح بنسبة <span dir="ltr" style="white-space:nowrap">69%</span>.»</strong> <span class="math inline">\(R^2\)</span> نسبة من التباين يفسّرها الخط الملائَم، لا مقياس للصحة.</li>
+<li><strong>«<span class="math inline">\(R^2\)</span> المرتفع يعني أن الخط المستقيم مناسب.»</strong> لمجموعة أنسكومب II قيمة <span class="math inline">\(R^2 = 0.67\)</span> وهي منحنى تام.</li>
+<li><strong>«<span class="math inline">\(R^2\)</span> المنخفض يعني أن <span class="math inline">\(x\)</span> لا أثر له في <span class="math inline">\(y\)</span>.»</strong> قد يجتمع ميل مهم مقدَّر بدقة مع <span class="math inline">\(R^2\)</span> منخفض عندما يكون <span class="math inline">\(\sigma\)</span> كبيرًا أو مدى <span class="math inline">\(x\)</span> ضيقًا.</li>
+<li><strong>«النموذج ذو <span class="math inline">\(R^2\)</span> الأعلى أفضل.»</strong> ليس بين مقاييس استجابة مختلفة، ولا بين نماذج فيها أعداد مختلفة من المتنبئات (الدرس 4.1).</li>
+<li><strong>«<span class="math inline">\(R^2\)</span> خاصية للعلاقة.»</strong> بل هو خاصية للعلاقة <strong>وللتصميم</strong>: أي لانتشار <span class="math inline">\(x\)</span> في العيّنة.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li><span class="math inline">\(\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}\)</span> هي نظرية فيثاغورس للمتجهين المتعامدين <span class="math inline">\(\hat{\mathbf y} - \bar y\mathbf 1\)</span> و<span class="math inline">\(\mathbf e\)</span>؛ وتحتاج إلى حد ثابت.</li>
+<li><span class="esa-long-math"><span class="math inline">\(R^2 = \mathrm{SSR}/\mathrm{SST} = r^2 = [\operatorname{corr}(y, \hat y)]^2\)</span>.</span></li>
+<li>يعطي <span class="math inline">\(\hat\sigma\)</span> الحجم النموذجي للبواقي بوحدات <span class="math inline">\(y\)</span>؛ وهو غالبًا أكثر فائدة من <span class="math inline">\(R^2\)</span>.</li>
+<li>يعتمد <span class="math inline">\(R^2\)</span> على مدى <span class="math inline">\(x\)</span>، وهو موجب بالمصادفة، ولا يقول شيئًا عن صحة النموذج.</li>
+<li>ارسم البيانات دائمًا: فلمجموعات أنسكومب الأربع المتوسطات والتباينات والارتباط والخط الملائَم نفسها.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a.-conceptual"><span class="header-section-number">8.1</span> أ. تمارين مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). تقدّر دراستان الميل نفسه لضغط الدم على تناول الملح، مع <span class="math inline">\(\hat\sigma\)</span> نفسه. ضمّت الدراسة A أشخاصًا يتفاوت تناولهم للملح تفاوتًا واسعًا، وذكرت <span class="math inline">\(R^2 = 0.40\)</span>؛ وضمّت الدراسة B أشخاصًا تناولهم معتدل فقط، وذكرت <span class="math inline">\(R^2 = 0.08\)</span>. هل تتناقض الدراستان؟ اشرح.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>لا. فمع الميل وتباين الخطأ نفسيهما يكبر <span class="esa-long-math"><span class="math inline">\(R^2 = \hat\beta_1^2 S_{xx}/(\hat\beta_1^2 S_{xx} + \mathrm{SSE})\)</span></span> مع انتشار <span class="math inline">\(x\)</span>. ويعطي المدى الضيق لتناول الملح في الدراسة B قيمة صغيرة لـ <span class="math inline">\(S_{xx}\)</span> ومن ثم <span class="math inline">\(R^2\)</span> صغيرًا؛ أما العلاقة المقدَّرة فهي نفسها.</p>
+</details>
+<p><strong>أ.2</strong> (★). أي من مجموعات أنسكومب الأربع يطمئنك تلخيصها بخط انحدارها، ولماذا لا تلخّص البقية به؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>المجموعة I فقط. فالمجموعة II منحنية (دالة متوسط خاطئة)؛ وفي III قيمة شاذة واحدة تزيح الخط عن النقاط العشر الأخرى التي تقع تمامًا على خط آخر؛ وفي IV يتحدد الميل كليًا بنقطة واحدة، من دون معلومات عن كيفية تغيّر <span class="math inline">\(y\)</span> مع <span class="math inline">\(x\)</span> في غيرها.</p>
+</details>
+<h3 data-number="8.2" id="b.-mathematical"><span class="header-section-number">8.2</span> ب. تمارين رياضية</h3>
+<p><strong>ب.1</strong> (★★). برهن النظرية 1.6.1 وبيّن أن <span class="math inline">\(\mathrm{SSR} = \hat\beta_1 S_{xy}\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>انظر الاشتقاق بعد النظرية 1.6.1. وبما أن <span class="math inline">\(\mathrm{SSR} = \hat\beta_1^2 S_{xx}\)</span> و<span class="math inline">\(\hat\beta_1 S_{xx} = S_{xy}\)</span>، فإن <span class="math inline">\(\mathrm{SSR} = \hat\beta_1 S_{xy}\)</span>. تحقق ببيانات Auto MPG: <span class="esa-long-math"><span class="math inline">\(\hat\beta_1 S_{xy} = (-7.676610)(-2185.569063) = 16777.76\)</span>.</span></p>
+</details>
+<p><strong>ب.2</strong> (★★). برهن <span dir="ltr" style="white-space:nowrap">(1.6.1)</span>. واستنتج أن إضافة متنبئ لا يزيد <span class="math inline">\(R^2\)</span> إلا قليلًا قد تزيد <span class="math inline">\(\hat\sigma\)</span> في الانحدار المتعدد، حيث يصبح المقام <span class="math inline">\(n - p - 1\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="esa-long-math"><span class="math inline">\(\hat\sigma^2 = \mathrm{SSE}/(n-2) = \mathrm{SST}(1 - R^2)/(n-2) = (n-1)s_y^2(1 - R^2)/(n-2)\)</span>.</span> وفي الانحدار المتعدد <span class="esa-long-math"><span class="math inline">\(\hat\sigma^2 = (n-1)s_y^2(1 - R^2)/(n-p-1)\)</span>:</span> تخفض إضافة متنبئ <span class="math inline">\(1 - R^2\)</span>، لكنها تخفض المقام أيضًا بمقدار واحد، لذلك يزيد <span class="math inline">\(\hat\sigma^2\)</span> إذا كان الانخفاض النسبي في <span class="math inline">\(1 - R^2\)</span> أصغر من <span class="math inline">\(1/(n-p-1)\)</span>. وهذه هي الفكرة وراء <span class="math inline">\(R^2\)</span> المعدَّل (الدرس 4.1).</p>
+</details>
+<p><strong>ب.3</strong> (★★★). من المعلوم أنه تحت <span class="math inline">\(H_0\!: \beta_1 = 0\)</span> ومع أخطاء طبيعية يكون <span class="math inline">\(R^2 \sim \text{Beta}\bigl(\tfrac12, \tfrac{n-2}{2}\bigr)\)</span>. أوجد <span class="math inline">\(E(R^2)\)</span>، واشرح لماذا قد يكون <span class="math inline">\(R^2\)</span> «صغير» دالًا إحصائيًا مع ذلك عندما يكون <span class="math inline">\(n\)</span> كبيرًا.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>متوسط <span class="math inline">\(\text{Beta}(a, b)\)</span> هو <span class="esa-long-math"><span class="math inline">\(a/(a+b) = \tfrac12 / \tfrac{n-1}{2} = 1/(n-1)\)</span>.</span> وتحت <span class="math inline">\(H_0\)</span> يتركز <span class="math inline">\(R^2\)</span> قرب <span class="math inline">\(1/(n-1)\)</span>، وهذا يؤول إلى 0 كلما كبر <span class="math inline">\(n\)</span>. لذلك تكون حتى القيمة <span class="math inline">\(R^2 = 0.05\)</span> عندما يكون <span class="math inline">\(n\)</span> كبيرًا أعلى بكثير مما تنتجه المصادفة (مثلًا <span class="math inline">\(n = 398\)</span>: <span class="math inline">\(E(R^2) = 0.0025\)</span>). فالدلالة الإحصائية وحجم <span class="math inline">\(R^2\)</span> يجيبان عن سؤالين مختلفين. ويوضح الدرس 1.7 بدقة الصلة بين <span class="math inline">\(R^2\)</span> واختبار <span class="math inline">\(F\)</span>.</p>
+</details>
+<h3 data-number="8.3" id="c.-computational"><span class="header-section-number">8.3</span> ج. تمارين حسابية</h3>
+<p><strong>ج.1</strong> (★). لائم انحدارات أنسكومب الأربعة في R (البيانات <code dir="ltr">anscombe</code>) أو في Python، وتحقق من الجدول أعلاه، وارسم المخططات الأربعة للبواقي مقابل القيم الملائَمة. صف ما يكشفه كل مخطط.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>تتفق الملاءمات الأربع حتى نحو ثلاث منازل عشرية: <span class="math inline">\(\hat\beta_0 \approx 3.00\)</span> و<span class="math inline">\(\hat\beta_1 \approx 0.500\)</span> و<span class="math inline">\(R^2 \approx 0.67\)</span> و<span class="math inline">\(\hat\sigma \approx 1.24\)</span>. مخططات البواقي: I — تبعثر عشوائي؛ II — نمط واضح على شكل حرف U مقلوب (انحناء)؛ III — عشر بواقٍ صغيرة في اتجاه خطي وبقية واحدة كبيرة (قيمة شاذة)؛ IV — عشر بواقٍ عند قيمة ملائَمة واحدة ونقطة بقيتها 0 تمامًا (وهي التي تحدد الميل).</p>
+</details>
+<p><strong>ج.2</strong> (★★). <em><span class="math inline">\(R^2\)</span> بالمصادفة.</em> حاكِ 10,000 مجموعة بيانات حيث <span class="math inline">\(x = 1, \dots, 10\)</span> ثابتة وقيم <span class="math inline">\(y\)</span> مستقلة تتبع <span class="math inline">\(N(0, 1)\)</span> (البذرة 2026). واحسب متوسط <span class="math inline">\(R^2\)</span> ونسبة المجموعات التي فيها <span class="math inline">\(R^2 &gt; 0.3\)</span>. وقارنهما مع <span class="math inline">\(1/(n-1)\)</span> ومع احتمال ذيل توزيع بيتا.</p>
+<details class="esa-solution">
+<summary>
+الحل (Python)
+</summary>
+<pre class="python"><code>import numpy as np
+from scipy import stats
+rng = np.random.default_rng(2026)
+n, R = 10, 10_000
+x = np.arange(1, n + 1, dtype=float)
+Y = rng.normal(0, 1, size=(R, n))
+r2 = np.array([np.corrcoef(x, yy)[0, 1]**2 for yy in Y])
+print(round(r2.mean(), 4), round((r2 &gt; 0.3).mean(), 4),
+      round(1 / (n - 1), 4), round(stats.beta.sf(0.3, 0.5, (n - 2) / 2), 4))</code></pre>
+<p>المخرجات: المتوسط 0.1117 (النظري 0.1111)؛ و<span class="math inline">\(P(R^2 &gt; 0.3)\)</span> يساوي 0.1004 (ذيل بيتا 0.1012). فمع عشر مشاهدات و<strong>من دون</strong> أي علاقة تكون في واحدة من كل عشر مجموعات بيانات <span class="math inline">\(R^2 &gt; 0.3\)</span>.</p>
+</details>
+<p><strong>ج.3</strong> (★★). أعد ملاءمة mpg على الوزن للسيارات التي وزنها بين 2000 و3500 رطل فقط (الحد الأدنى مشمول والأعلى مستثنى). اذكر <span class="math inline">\(n\)</span> والانحراف المعياري للوزن و<span class="math inline">\(\hat\beta_1\)</span> و<span class="math inline">\(\hat\sigma\)</span> و<span class="math inline">\(R^2\)</span>، واشرح التغيّرات.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(n = 246\)</span>؛ والانحراف المعياري للوزن 0.434 (ألف رطل) مقابل 0.847 لجميع السيارات؛ و<span class="math inline">\(\hat\beta_1 = -9.739\)</span> و<span class="math inline">\(\hat\sigma = 4.755\)</span> و<span class="math inline">\(R^2 = 0.442\)</span> (مقابل 0.692). ينخفض <span class="math inline">\(R^2\)</span> أساسًا لأن انتشار <span class="math inline">\(x\)</span> أصغر، مع أن <span class="math inline">\(\hat\sigma\)</span> متقارب. والميل أشد لأن دالة المتوسط منحنية وأشد انحدارًا في هذا المدى الأوسط؛ ولو كانت دالة المتوسط خطية فعلًا لما غيّر تقييد المدى توقعَ الميل.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Anscombe, F. J. (1973). Graphs in statistical analysis. <em>The American Statistician</em>, 27(1), 17–21.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 2, Inferences in Regression and Correlation Analysis (analysis of variance approach; descriptive measures of linear association).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 2, Simple Linear Regression (analysis of variance; coefficient of determination).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Weisberg, S. (2014). <em>Applied Linear Regression</em> (4th ed.). Wiley. — Chapter 2, Simple Linear Regression (the coefficient of determination).</span></li>
+<li style="overflow-wrap:anywhere"><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-1/interpreting-coefficients/">→ الدرس 1.5: تفسير المعاملات</a> <a class="btn" href="/courses/regression/module-1/inference/" hreflang="en">التالي: الدرس 1.7 (بالإنجليزية) ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Formulas run from left to right in the Arabic text, also when they scroll. */
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  /* A numbered display formula is wider than a phone; its box scrolls. */
+  .esa-course-lesson .math.display{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+  /* Long formulas inside a sentence: on phones they get their own line and scroll sideways; on wide screens nothing changes. */
+  @media (max-width:760px){.esa-course-lesson .esa-long-math{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;margin:.35rem 0;padding:.1rem 0}}
+</style>

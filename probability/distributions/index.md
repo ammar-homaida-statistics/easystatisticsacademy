@@ -720,6 +720,59 @@ translation_pair: distributions-hub
 
 </section>
 
+<section class="section" id="self-check" aria-labelledby="esa-dist-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-dist-check" data-self-check>
+    <h2 id="esa-dist-check-heading">Check Your Understanding: Common Distributions</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="b" data-lesson="/probability/distributions/binomial-distribution/" data-title="Binomial Distribution">
+      <legend>1. Which of these counts follows a binomial distribution?</legend>
+      <label><input type="radio" name="esa-dist-check-1" value="a" data-why="The cards are drawn without replacement, so the draws are dependent. This count is hypergeometric."> <span>The number of aces among 5 cards dealt from one deck.</span></label>
+      <label><input type="radio" name="esa-dist-check-1" value="b" data-why="The number of trials is fixed, the trials are independent, and the probability is the same each time."> <span>The number of defective items among 20, if each is defective independently with probability 0.05.</span></label>
+      <label><input type="radio" name="esa-dist-check-1" value="c" data-why="Here the number of trials is not fixed. This count is geometric."> <span>The number of tosses of a coin until the first head.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/probability/distributions/hypergeometric-distribution/" data-title="Hypergeometric Distribution">
+      <legend>2. A box holds 10 lamps, and 4 of them are defective. You take 2 without putting any back. What is the probability that both are defective?</legend>
+      <label><input type="radio" name="esa-dist-check-2" value="a" data-why="This is 0.4 × 0.4, which is correct only if you put the first lamp back."> <span>0.16</span></label>
+      <label><input type="radio" name="esa-dist-check-2" value="b" data-why="This is the probability that one particular lamp is defective."> <span>0.40</span></label>
+      <label><input type="radio" name="esa-dist-check-2" value="c" data-why="4/10 × 3/9 = 12/90 = 0.133. After the first defective lamp only 3 of 9 are left."> <span>0.133</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/probability/distributions/geometric-distribution/" data-title="Geometric Distribution">
+      <legend>3. You toss a fair coin until the first head. The first ten tosses were all tails. How many more tosses do you expect?</legend>
+      <label><input type="radio" name="esa-dist-check-3" value="a" data-why="The tosses are independent, so the past does not matter. The mean of the geometric distribution is 1/p = 2."> <span>2</span></label>
+      <label><input type="radio" name="esa-dist-check-3" value="b" data-why="The coin has no memory. The probability of a head is still 0.5."> <span>Fewer than 2, because a head is overdue.</span></label>
+      <label><input type="radio" name="esa-dist-check-3" value="c" data-why="This is the expected total, including the ten tosses that you have already made. The question asks for the additional ones."> <span>12</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/probability/distributions/poisson-distribution/" data-title="Poisson Distribution">
+      <legend>4. Calls arrive as a Poisson process with an average of 3 per hour. What is the probability of no call in one hour?</legend>
+      <label><input type="radio" name="esa-dist-check-4" value="a" data-why="This is the probability of exactly one call, 3e⁻³."> <span>0.149</span></label>
+      <label><input type="radio" name="esa-dist-check-4" value="b" data-why="The average does not exclude other values. Zero calls are possible in any hour."> <span>0, because the average is 3.</span></label>
+      <label><input type="radio" name="esa-dist-check-4" value="c" data-why="P(X = 0) = e⁻³ = 0.050, about one hour in twenty."> <span>0.050</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/probability/distributions/exponential-distribution/" data-title="Exponential Distribution">
+      <legend>5. The waiting time for a bus is exponential with a mean of 10 minutes. You have already waited 10 minutes. What is the probability that you wait at least 10 more?</legend>
+      <label><input type="radio" name="esa-dist-check-5" value="a" data-why="This is the probability of waiting more than 20 minutes, seen from the start: e⁻² = 0.135."> <span>0.135</span></label>
+      <label><input type="radio" name="esa-dist-check-5" value="b" data-why="The exponential distribution has no memory, so the answer is the same as at the start: e⁻¹ = 0.368."> <span>0.368</span></label>
+      <label><input type="radio" name="esa-dist-check-5" value="c" data-why="The mean is not the median. Only 36.8% of waiting times are longer than the mean."> <span>0.5</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/probability/distributions/lognormal-distribution/" data-title="Lognormal Distribution">
+      <legend>6. The logarithm of X is normal with mean 0 and standard deviation 1. Which statement about X is correct?</legend>
+      <label><input type="radio" name="esa-dist-check-6" value="a" data-why="The median is e⁰ = 1. The long right tail pulls the mean up to e^(0 + 1/2) = 1.65."> <span>Its median is 1, and its mean is larger, about 1.65.</span></label>
+      <label><input type="radio" name="esa-dist-check-6" value="b" data-why="e⁰ is the median. The mean of the logarithm cannot simply be transformed back into the mean of X."> <span>Its mean is e⁰ = 1.</span></label>
+      <label><input type="radio" name="esa-dist-check-6" value="c" data-why="The logarithm is negative in half of all cases. X itself is always positive; in these cases it is below 1."> <span>It is negative in half of all cases.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: second option; 2: third option; 3: first option; 4: third option; 5: second option; 6: first option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- NAVIGATION -->
 
 <section class="section section-slim">

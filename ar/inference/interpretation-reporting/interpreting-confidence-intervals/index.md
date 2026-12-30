@@ -63,7 +63,8 @@ translation_pair: interpreting-confidence-intervals
 <tr><td>ضيقة</td><td>تقدير أدق</td></tr>
 <tr><td>واسعة</td><td>تقدير أقل دقة</td></tr>
 </tbody></table></div>
-<p>فالفترات الضيقة تدل على عدم يقين أقل بشأن المعلمة.</p>
+<p>فالفترة الضيقة تعني تغيّرًا قليلًا بسبب المعاينة، ولا تقول شيئًا عن التحيز.</p>
+<p><strong>مثال.</strong> نسبة المؤيدين الحقيقية <span dir="ltr" style="white-space:nowrap">50%</span>، لكن طريقة المعاينة تصل إلى عدد زائد منهم، فيكون متوسط نسب العيّنات <span dir="ltr" style="white-space:nowrap">53%</span>. عندئذ تحتوي فترة <span dir="ltr" style="white-space:nowrap">95%</span> المعتادة النسبة الحقيقية <span dir="ltr" style="white-space:nowrap">50%</span> في <span dir="ltr" style="white-space:nowrap">90%</span> من العيّنات حين يكون <span dir="ltr" style="white-space:nowrap">n = 100</span>، وفي <span dir="ltr" style="white-space:nowrap">51%</span> منها حين يكون <span dir="ltr" style="white-space:nowrap">n = 1,000</span>، ولا تكاد تحتويها أبدًا حين يكون <span dir="ltr" style="white-space:nowrap">n = 10,000</span>. فكلما كبرت العيّنة زادت دقة تقديرها للقيمة الخاطئة.</p>
 
 <h2>9. مستوى الثقة والعرض</h2>
 <p>زيادة مستوى الثقة تزيد عرض الفترة عمومًا:</p>
@@ -103,8 +104,8 @@ translation_pair: interpreting-confidence-intervals
 
 <h2>14. الأهمية العملية</h2>
 <p>تساعد فترات الثقة على تقييم الدلالة العملية. تأمّل فترتين:</p>
-<div class="example-box"><p dir="ltr">(0.01, 0.02)</p><p dir="ltr">(5.0, 8.0)</p></div>
-<p>قد تستبعد الفترتان الصفر فتكونان دالّتين إحصائيًا، لكن انعكاساتهما العملية قد تختلف اختلافًا كبيرًا.</p>
+<div class="example-box"><p>التجربة A: <span dir="ltr" style="white-space:nowrap">(0.1, 0.4) mmHg</span></p><p>التجربة B: <span dir="ltr" style="white-space:nowrap">(5.0, 8.0) mmHg</span></p></div>
+<p>تستبعد الفترتان الصفر، فالنتيجتان دالّتان إحصائيًا. لكن أكبر فرق معقول في التجربة A أصغر من أن يهمّ، أما في التجربة B فأصغر فرق معقول مهم. ويحتاج هذا الحكم إلى وحدة القياس وإلى حدّ للأهمية، ولا تكفي له الأعداد وحدها.</p>
 
 <h2>15. فترات الثقة ليست فترات تنبؤ</h2>
 <p>ومن الأخطاء الشائعة الخلط بين فترات الثقة وفترات التنبؤ:</p>

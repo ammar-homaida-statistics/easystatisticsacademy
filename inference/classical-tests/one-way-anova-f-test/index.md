@@ -201,7 +201,7 @@ translation_pair: one-way-anova
     </ul>
 
     <p>
-      If group means differ substantially relative to within-group variation, evidence against the null hypothesis increases.
+      The evidence against equal means grows with three things: the distance between the group means, a small variation within the groups, and the number of observations per group.
     </p>
 
     <h2>Between-Group Variation</h2>
@@ -231,7 +231,11 @@ translation_pair: one-way-anova
       <strong>Interpretation:</strong>
 
       <p>
-        If between-group variation is much larger than within-group variation, the observed group differences are unlikely to be explained by random sampling alone.
+        If the group means lie further apart than their own sampling variation would produce, random sampling alone is an unlikely explanation. A group mean varies much less than a single observation: its variance is σ²/n. The means can therefore differ by far less than the observations within a group and still give strong evidence.
+      </p>
+
+      <p>
+        <strong>Example.</strong> Three sample means are 0, 0.2 and 0.4, and the standard deviation within each group is 1. The variance of the three means is only 0.04. With n = 10 per group, F = 10 × 0.04 / 1 = 0.4 (p = 0.67). With n = 200 per group, F = 200 × 0.04 / 1 = 8 (p = 0.0004).
       </p>
 
     </div>
@@ -249,7 +253,7 @@ translation_pair: one-way-anova
 
 
     <p>
-      The F statistic is a ratio of variances.
+      The F statistic is a ratio of two variance estimates. MS between already contains the group sizes. If all population means are equal, both estimate σ², and F varies around 1.
     </p>
 
     <h2>Interpreting F</h2>
@@ -287,6 +291,10 @@ translation_pair: one-way-anova
       </table>
 
     </div>
+
+    <p>
+      No fixed value of F counts as large. The reference is the F distribution with the two degrees of freedom of the study. For three groups, F = 4 gives p = 0.079 with 9 observations in total and p = 0.019 with 300.
+    </p>
 
     <h2>Example Dataset</h2>
 
@@ -714,7 +722,7 @@ translation_pair: one-way-anova
 
         <li>The F statistic compares between-group variation to within-group variation</li>
 
-        <li>Large F values indicate stronger evidence against equal means</li>
+        <li>For given degrees of freedom, larger F values indicate stronger evidence against equal means</li>
 
         <li>A significant result is evidence that at least one mean differs, not proof</li>
 

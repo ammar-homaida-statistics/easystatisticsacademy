@@ -263,7 +263,11 @@ translation_pair: interpreting-confidence-intervals
     </div>
 
     <p>
-      Narrow intervals indicate less uncertainty about the parameter.
+      A narrow interval means little sampling variation. It says nothing about bias.
+    </p>
+
+    <p>
+      <strong>Example.</strong> The true share of supporters is 50%, but the way of sampling reaches too many of them, so that samples average 53%. The usual 95% interval then contains the true 50% in 90% of samples with n = 100, in 51% with n = 1,000, and almost never with n = 10,000. The larger the sample, the more precisely it estimates the wrong value.
     </p>
 
     <h2>Confidence Level and Width</h2>
@@ -408,27 +412,27 @@ translation_pair: interpreting-confidence-intervals
     </p>
 
     <p>
-      Consider two intervals:
+      Consider two trials that compare a new drug with a standard drug. The outcome is the reduction in blood pressure, and the team has decided that a difference below 2 mmHg does not matter:
     </p>
 
     <div class="example-box">
 
       <p>
-        (0.01, 0.02)
+        Trial A: (0.1, 0.4) mmHg
       </p>
 
       <p>
-        (5.0, 8.0)
+        Trial B: (5.0, 8.0) mmHg
       </p>
 
     </div>
 
     <p>
-      Both might exclude zero and therefore be statistically significant.
+      Both intervals exclude zero, so both results are statistically significant.
     </p>
 
     <p>
-      However, the practical implications could be dramatically different.
+      In trial A even the largest plausible difference is too small to matter. In trial B even the smallest one matters. This judgement needs the unit and a threshold; the numbers alone do not give it.
     </p>
 
     <h2>Confidence Intervals Are Not Prediction Intervals</h2>
@@ -524,7 +528,7 @@ translation_pair: interpreting-confidence-intervals
       <strong>Core message:</strong>
 
       <p>
-        Confidence intervals provide a range of plausible values for a population parameter. Their width reflects precision, and their position reflects the magnitude and direction of the estimated effect.
+        Confidence intervals provide a range of plausible values for a population parameter. Their width reflects sampling precision, not bias, and their position reflects the magnitude and direction of the estimated effect.
       </p>
 
     </div>
