@@ -221,6 +221,7 @@ translation_pair: inf-statistics-as-random-variables
     <div class="table-wrap">
 
       <table>
+        <caption>مقارنة المعلمات بالإحصاءات</caption>
 
         <thead>
 

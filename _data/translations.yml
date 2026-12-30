@@ -1448,3 +1448,18 @@
 - id: codelab-minimal-example
   en: /code-lab/intermediate/debugging/minimal-example/
   ar: /ar/code-lab/intermediate/debugging/minimal-example/
+- id: course-inference
+  en: /courses/regression/module-1/inference/
+  ar: /ar/courses/regression/module-1/inference/
+- id: course-confidence-and-prediction-intervals
+  en: /courses/regression/module-1/confidence-and-prediction-intervals/
+  ar: /ar/courses/regression/module-1/confidence-and-prediction-intervals/
+- id: course-case-study
+  en: /courses/regression/module-1/case-study/
+  ar: /ar/courses/regression/module-1/case-study/
+- id: software-multiple-linear-regression
+  en: /software/multiple-linear-regression/
+  ar: /ar/software/multiple-linear-regression/
+- id: probability-summary
+  en: /probability/summary/
+  ar: /ar/probability/summary/

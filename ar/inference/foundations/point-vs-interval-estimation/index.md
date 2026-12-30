@@ -92,6 +92,7 @@ translation_pair: inf-point-vs-interval-estimation
     <div class="table-wrap">
 
       <table>
+        <caption>ناتج التقدير النقطي والتقدير بفترة</caption>
 
         <thead>
 
@@ -141,6 +142,7 @@ translation_pair: inf-point-vs-interval-estimation
     <div class="table-wrap">
 
       <table>
+        <caption>التقديرات النقطية لمعلمات شائعة</caption>
 
         <thead>
 
@@ -303,6 +305,7 @@ translation_pair: inf-point-vs-interval-estimation
     <div class="table-wrap">
 
       <table>
+        <caption>خصائص التقدير النقطي والتقدير بفترة</caption>
 
         <thead>
 
@@ -386,6 +389,7 @@ translation_pair: inf-point-vs-interval-estimation
     <div class="table-wrap">
 
       <table>
+        <caption>ما يخبرنا به عرض الفترة</caption>
 
         <thead>
 

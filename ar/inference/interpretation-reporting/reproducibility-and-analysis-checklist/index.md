@@ -43,6 +43,7 @@ translation_pair: reproducibility-and-analysis-checklist
 <h2>4. قابلية إعادة الإنتاج والتكرار</h2>
 <p>المصطلحان مترابطان لكنهما مختلفان.</p>
 <div class="table-wrap"><table>
+<caption>معنى قابلية إعادة الإنتاج والتكرار</caption>
 <thead><tr><th scope="col">المفهوم</th><th scope="col">المعنى</th></tr></thead>
 <tbody>
 <tr><td>قابلية إعادة الإنتاج</td><td>البيانات والطرق نفسها تعطي النتائج نفسها</td></tr>

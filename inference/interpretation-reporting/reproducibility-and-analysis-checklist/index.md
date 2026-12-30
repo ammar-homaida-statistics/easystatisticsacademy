@@ -146,6 +146,7 @@ translation_pair: reproducibility-and-analysis-checklist
     <div class="table-wrap">
 
       <table>
+        <caption>Meaning of reproducibility and replication</caption>
 
         <thead>
           <tr>

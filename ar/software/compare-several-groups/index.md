@@ -266,7 +266,8 @@ print(f"F({k - 1}, {n - k}) = {res.statistic:.2f}, p = {res.pvalue:.4f}, "
 
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/ar/software/simple-linear-regression/">→ الدليل 4: الانحدار الخطي البسيط</a>
-    <a class="btn" href="/ar/inference/classical-tests/one-way-anova-f-test/">التالي: درس تحليل التباين الأحادي ←</a>
+    <a class="btn btn-outline" href="/ar/inference/classical-tests/one-way-anova-f-test/">درس تحليل التباين الأحادي</a>
+    <a class="btn" href="/ar/software/multiple-linear-regression/">الدليل 6: الانحدار الخطي المتعدد ←</a>
   </div>
 </div>
 </section>

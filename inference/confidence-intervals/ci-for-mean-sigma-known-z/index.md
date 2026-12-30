@@ -177,6 +177,7 @@ translation_pair: ci-for-mean-sigma-known-z
     <div class="table-wrap">
 
       <table>
+        <caption>Symbols in the formula of the z interval</caption>
 
         <thead>
           <tr>
@@ -218,6 +219,7 @@ translation_pair: ci-for-mean-sigma-known-z
     <div class="table-wrap">
 
       <table>
+        <caption>Critical z values by confidence level</caption>
 
         <thead>
 

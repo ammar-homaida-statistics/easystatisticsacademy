@@ -97,6 +97,7 @@ translation_pair: inf-estimators-vs-estimates
     <div class="table-wrap">
 
       <table>
+        <caption>المعلمات ومقدِّراتها المعتادة</caption>
 
         <thead>
 
@@ -199,6 +200,7 @@ translation_pair: inf-estimators-vs-estimates
     <div class="table-wrap">
 
       <table>
+        <caption>المقدِّر قبل المعاينة والتقدير بعدها</caption>
 
         <thead>
 

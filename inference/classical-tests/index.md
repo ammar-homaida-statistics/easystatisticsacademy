@@ -728,6 +728,7 @@ sidebar: false
       <div class="table-wrap">
 
         <table>
+          <caption>Families of classical tests and their main use</caption>
 
           <thead>
 

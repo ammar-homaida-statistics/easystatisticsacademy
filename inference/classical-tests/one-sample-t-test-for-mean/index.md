@@ -176,6 +176,7 @@ H_1:\mu\ne\mu_0
     <div class="table-wrap">
 
       <table>
+        <caption>Alternative hypotheses for one mean</caption>
 
         <thead>
           <tr>
@@ -564,6 +565,7 @@ t_{1-\alpha/2,n-1}\ \text{is the t critical value with }n-1\text{ degrees of fre
     <div class="table-wrap">
 
       <table>
+        <caption>z test and t test compared</caption>
 
         <thead>
 

@@ -50,6 +50,7 @@ translation_pair: practical-significance
 
 <h2>2. الدلالة الإحصائية مقابل الأهمية العملية</h2>
 <div class="table-wrap"><table>
+<caption>سؤالا الدلالة الإحصائية والأهمية العملية</caption>
 <thead><tr><th scope="col">المفهوم</th><th scope="col">السؤال الذي يجيب عنه</th></tr></thead>
 <tbody>
 <tr><td>الدلالة الإحصائية</td><td>هل يوجد دليل على أثر؟</td></tr>

@@ -118,6 +118,7 @@ translation_pair: inf-point-vs-interval-estimation
     <div class="table-wrap">
 
       <table>
+        <caption>Output of point and interval estimation</caption>
 
         <thead>
 
@@ -167,6 +168,7 @@ translation_pair: inf-point-vs-interval-estimation
     <div class="table-wrap">
 
       <table>
+        <caption>Point estimates of common parameters</caption>
 
         <thead>
 
@@ -332,6 +334,7 @@ translation_pair: inf-point-vs-interval-estimation
     <div class="table-wrap">
 
       <table>
+        <caption>Properties of point and interval estimation</caption>
 
         <thead>
 
@@ -413,6 +416,7 @@ translation_pair: inf-point-vs-interval-estimation
     <div class="table-wrap">
 
       <table>
+        <caption>What the interval width tells us</caption>
 
         <thead>
 

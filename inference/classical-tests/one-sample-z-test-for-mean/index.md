@@ -152,6 +152,7 @@ H_1:\mu\ne\mu_0
     <div class="table-wrap">
 
       <table>
+        <caption>Alternative hypotheses for one mean</caption>
 
         <thead>
           <tr>
@@ -224,6 +225,7 @@ Z=\frac{\bar X-\mu_0}{\sigma/\sqrt{n}}
     <div class="table-wrap">
 
       <table>
+        <caption>Reading values of the z statistic</caption>
 
         <thead>
           <tr>

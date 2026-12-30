@@ -411,6 +411,7 @@ T=\frac{\hat\theta-\theta_0}{\operatorname{SE}(\hat\theta)}
     <div class="table-wrap">
 
       <table>
+        <caption>أهداف الاستدلال وناتجها الرئيسي</caption>
 
         <thead>
 

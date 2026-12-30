@@ -261,6 +261,7 @@ translation_pair: one-way-anova
     <div class="table-wrap">
 
       <table>
+        <caption>Reading values of the F statistic</caption>
 
         <thead>
           <tr>
@@ -305,6 +306,7 @@ translation_pair: one-way-anova
     <div class="table-wrap">
 
       <table>
+        <caption>Sample mean of each group</caption>
 
         <thead>
           <tr>
@@ -420,6 +422,7 @@ translation_pair: one-way-anova
     <div class="table-wrap">
 
       <table>
+        <caption>ANOVA table: sums of squares, degrees of freedom and mean squares</caption>
 
         <thead>
 
@@ -611,6 +614,7 @@ translation_pair: one-way-anova
     <div class="table-wrap">
 
       <table>
+        <caption>Several t tests and one ANOVA compared</caption>
 
         <thead>
 

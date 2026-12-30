@@ -166,6 +166,7 @@ translation_pair: inf-sd-vs-se-common-confusion
     <div class="table-wrap">
 
       <table>
+        <caption>Which question the SD and the SE answer</caption>
 
         <thead>
 
@@ -359,6 +360,7 @@ translation_pair: inf-sd-vs-se-common-confusion
     <div class="table-wrap">
 
       <table>
+        <caption>Measure of spread for each distribution</caption>
 
         <thead>
 
@@ -396,6 +398,7 @@ translation_pair: inf-sd-vs-se-common-confusion
     <div class="table-wrap">
 
       <table>
+        <caption>Purpose of reporting each measure</caption>
 
         <thead>
 

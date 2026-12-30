@@ -27,6 +27,7 @@ translation_pair: interpreting-effect-sizes
 <h2>2. الدلالة الإحصائية وحجم الأثر</h2>
 <p>تجيب هاتان الكميتان عن سؤالين مختلفين:</p>
 <div class="table-wrap"><table>
+<caption>سؤالا الدلالة الإحصائية وحجم الأثر</caption>
 <thead><tr><th scope="col">المقياس</th><th scope="col">السؤال الرئيسي</th></tr></thead>
 <tbody>
 <tr><td>القيمة الاحتمالية</td><td>هل يوجد دليل ضد H₀؟</td></tr>
@@ -64,6 +65,7 @@ s_p=\sqrt{\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}}
 <h2>6. الإرشادات التقليدية</h2>
 <p>اقترح كوهين معايير تقريبية:</p>
 <div class="table-wrap"><table>
+<caption>التسميات التقليدية لقيم d لكوهين</caption>
 <thead><tr><th scope="col">d لكوهين</th><th scope="col">التفسير التقليدي</th></tr></thead>
 <tbody>
 <tr><td dir="ltr">0.2</td><td>صغير</td></tr>

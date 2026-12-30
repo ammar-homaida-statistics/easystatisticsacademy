@@ -146,6 +146,7 @@ translation_pair: critical-values-z-and-t
     <div class="table-wrap">
 
       <table>
+        <caption>Confidence levels and their coverage goals</caption>
 
         <thead>
 
@@ -224,6 +225,7 @@ P(-1.96\le Z\le1.96)\approx0.95,\qquad Z\sim N(0,1)
     <div class="table-wrap">
 
       <table>
+        <caption>Critical z values by confidence level</caption>
 
         <thead>
 
@@ -436,6 +438,7 @@ P(-1.96\le Z\le1.96)\approx0.95,\qquad Z\sim N(0,1)
     <div class="table-wrap">
 
       <table>
+        <caption>Critical values of z and t for the same confidence level</caption>
 
         <thead>
 
@@ -478,6 +481,7 @@ P(-1.96\le Z\le1.96)\approx0.95,\qquad Z\sim N(0,1)
     <div class="table-wrap">
 
       <table>
+        <caption>When to use z and when to use t</caption>
 
         <thead>
 

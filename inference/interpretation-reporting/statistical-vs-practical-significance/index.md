@@ -82,6 +82,7 @@ translation_pair: statistical-vs-practical-significance
     <div class="table-wrap">
 
       <table>
+        <caption>Which tool answers which question</caption>
 
         <thead>
           <tr>

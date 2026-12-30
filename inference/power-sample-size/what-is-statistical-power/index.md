@@ -204,6 +204,7 @@ translation_pair: what-is-statistical-power
     <div class="table-wrap">
 
       <table>
+        <caption>Outcomes of a test by reality and decision</caption>
 
         <thead>
           <tr>
@@ -271,6 +272,7 @@ translation_pair: what-is-statistical-power
     <div class="table-wrap">
 
       <table>
+        <caption>Common power targets</caption>
 
         <thead>
           <tr>

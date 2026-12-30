@@ -176,7 +176,7 @@ translation_pair: lln-inference-bridge
     </div>
 
     <p>
-      This tells us that large samples are informative.
+      This tells us that large random samples are informative. A larger sample does not repair a biased one: its average settles near the wrong value.
     </p>
 
     <h2>The Role of the Central Limit Theorem</h2>
@@ -411,11 +411,11 @@ translation_pair: lln-inference-bridge
     <h2>Why LLN and CLT Are Foundational</h2>
 
     <p>
-      The Law of Large Numbers ensures that sample statistics move toward truth.
+      The Law of Large Numbers explains why averages and proportions from random samples move toward their population values.
     </p>
 
     <p>
-      The Central Limit Theorem explains how those statistics vary around truth.
+      The Central Limit Theorem explains how they vary around those values.
     </p>
 
     <p>

@@ -79,6 +79,7 @@ translation_pair: inf-practical-inference-what-can-we-claim
     <div class="table-wrap">
 
       <table>
+        <caption>الاستنتاجات التي تدعمها كل سمة من سمات التصميم</caption>
 
         <thead>
           <tr>
@@ -274,6 +275,7 @@ translation_pair: inf-practical-inference-what-can-we-claim
     <div class="table-wrap">
 
       <table>
+        <caption>الأدلة والادعاءات التي تسمح بها</caption>
 
         <thead>
           <tr>

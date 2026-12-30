@@ -153,6 +153,7 @@ p_1-p_2
     <div class="table-wrap">
 
       <table>
+        <caption>What the sign of the difference means</caption>
 
         <thead>
           <tr>
@@ -667,6 +668,7 @@ p_1-p_2
     <div class="table-wrap">
 
       <table>
+        <caption>Intervals for means and for proportions compared</caption>
 
         <thead>
 

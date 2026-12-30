@@ -27,6 +27,7 @@ translation_pair: ci-for-difference-of-proportions
 
 <h2>3. تفسير الفرق</h2>
 <div class="table-wrap"><table>
+<caption>معنى إشارة الفرق بين النسبتين</caption>
 <thead><tr><th scope="col">الفرق</th><th scope="col">التفسير</th></tr></thead>
 <tbody>
 <tr><td>موجب</td><td>نسبة المجموعة 1 أكبر</td></tr>
@@ -217,6 +218,7 @@ translation_pair: ci-for-difference-of-proportions
 
 <h2>11. الفرق بين متوسطين مقابل الفرق بين نسبتين</h2>
 <div class="table-wrap"><table>
+<caption>مقارنة فترات المتوسطات بفترات النسب</caption>
 <thead><tr><th scope="col">الخاصية</th><th scope="col">المتوسطات</th><th scope="col">النسب</th></tr></thead>
 <tbody>
 <tr><td>المعلمة</td><td dir="ltr">μ₁ − μ₂</td><td dir="ltr">p₁ − p₂</td></tr>

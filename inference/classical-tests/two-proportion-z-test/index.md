@@ -161,6 +161,7 @@ H_1:p_1\ne p_2
     <div class="table-wrap">
 
       <table>
+        <caption>Alternative hypotheses for two proportions</caption>
 
         <thead>
           <tr>
@@ -534,6 +535,7 @@ H_0
     <div class="table-wrap">
 
       <table>
+        <caption>One-proportion and two-proportion z tests compared</caption>
 
         <thead>
 

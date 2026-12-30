@@ -107,6 +107,7 @@ translation_pair: ci-and-test-connection
     <div class="table-wrap">
 
       <table>
+        <caption>The question behind each method</caption>
 
         <thead>
           <tr>
@@ -320,6 +321,7 @@ translation_pair: ci-and-test-connection
     <div class="table-wrap">
 
       <table>
+        <caption>Confidence level and the matching test level</caption>
 
         <thead>
           <tr>
@@ -540,6 +542,7 @@ translation_pair: ci-and-test-connection
     <div class="table-wrap">
 
       <table>
+        <caption>Interval result and the matching p-value</caption>
 
         <thead>
           <tr>

@@ -134,6 +134,7 @@ translation_pair: inf-what-is-statistical-inference
     <div class="table-wrap">
 
       <table>
+        <caption>Descriptive statistics and inference compared</caption>
 
         <thead>
 
@@ -277,6 +278,7 @@ translation_pair: inf-what-is-statistical-inference
     <div class="table-wrap">
 
       <table>
+        <caption>Goals of inference and their questions</caption>
 
         <thead>
 

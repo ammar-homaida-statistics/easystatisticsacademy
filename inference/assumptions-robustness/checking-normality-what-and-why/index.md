@@ -120,6 +120,7 @@ translation_pair: checking-normality-what-and-why
     <div class="table-wrap">
 
       <table>
+        <caption>What must be normal for each method</caption>
 
         <thead>
           <tr>

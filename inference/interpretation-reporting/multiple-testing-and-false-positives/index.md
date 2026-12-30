@@ -489,6 +489,7 @@ translation_pair: multiple-testing-and-false-positives
     <div class="table-wrap">
 
       <table>
+        <caption>Purpose of exploratory and confirmatory analysis</caption>
 
         <thead>
           <tr>
@@ -586,6 +587,7 @@ translation_pair: multiple-testing-and-false-positives
       </div>
       <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="False discovery summary">
         <table style="min-width:475px;width:100%">
+          <caption>Rejections and false positives of each method</caption>
           <thead><tr><th scope="col">Method</th><th scope="col">Rejections R</th><th scope="col">False positives V</th><th scope="col">Observed FDP = V/max(R, 1)</th></tr></thead>
           <tbody id="esa-mt-summary"></tbody>
         </table>

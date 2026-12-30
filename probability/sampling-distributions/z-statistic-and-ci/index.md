@@ -104,8 +104,8 @@ translation_pair: sd-z-statistic-and-ci
     </div>
 
     <p>
-      To compare results fairly,
-      statisticians convert them to a common scale.
+      To judge how far a result lies from a reference value,
+      statisticians express the distance in standard units.
     </p>
 
     <p>
@@ -127,6 +127,10 @@ translation_pair: sd-z-statistic-and-ci
       </p>
 
     </div>
+
+    <p>
+      It measures evidence against the reference value, not the size of the difference. For the same difference, z doubles when the sample is four times as large. So z-values from studies of different sizes do not show which effect is larger.
+    </p>
 
     <h2>The Formula</h2>
 

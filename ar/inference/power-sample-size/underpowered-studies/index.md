@@ -36,6 +36,7 @@ translation_pair: underpowered-studies
 <h2>3. ما القوة التي تُعدّ منخفضة؟</h2>
 <p>لا توجد عتبة عامة، لكن مجالات كثيرة تعتمد التفسير الآتي:</p>
 <div class="table-wrap"><table>
+<caption>القراءة الشائعة لقيم القوة</caption>
 <thead><tr><th scope="col">القوة</th><th scope="col">التفسير الشائع</th></tr></thead>
 <tbody>
 <tr><td>0.50</td><td>منخفضة جدًا</td></tr>

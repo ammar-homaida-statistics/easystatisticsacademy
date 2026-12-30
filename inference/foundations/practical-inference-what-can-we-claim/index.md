@@ -104,6 +104,7 @@ translation_pair: inf-practical-inference-what-can-we-claim
     <div class="table-wrap">
 
       <table>
+        <caption>Which conclusions each design feature supports</caption>
 
         <thead>
           <tr>
@@ -303,6 +304,7 @@ translation_pair: inf-practical-inference-what-can-we-claim
     <div class="table-wrap">
 
       <table>
+        <caption>Evidence and the claims it allows</caption>
 
         <thead>
           <tr>

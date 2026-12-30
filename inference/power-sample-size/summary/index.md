@@ -86,7 +86,7 @@ math: true
 <section class="section">
   <h2>Per group for a two-sample t test</h2>
 <p>Two-sided α = 0.05, equal groups:</p>
-<div class="table-wrap"><table class="esa-pw-table" style="display:table;min-width:0;white-space:normal"><thead><tr><th scope="col">Effect d</th><th scope="col">Power 0.80</th><th scope="col">Power 0.90</th></tr></thead><tbody><tr><th scope="row">0.2</th><td>394</td><td>527</td></tr><tr><th scope="row">0.5</th><td>64</td><td>86</td></tr><tr><th scope="row">0.8</th><td>26</td><td>34</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="esa-pw-table" style="display:table;min-width:0;white-space:normal"><caption>Sample size per group by effect size and power</caption><thead><tr><th scope="col">Effect d</th><th scope="col">Power 0.80</th><th scope="col">Power 0.90</th></tr></thead><tbody><tr><th scope="row">0.2</th><td>394</td><td>527</td></tr><tr><th scope="row">0.5</th><td>64</td><td>86</td></tr><tr><th scope="row">0.8</th><td>26</td><td>34</td></tr></tbody></table></div>
 <p>Half the effect needs about four times the sample. With 50 per group, power 0.80 is reached for d = 0.57, not for smaller effects.</p>
 </section>
 
@@ -104,7 +104,7 @@ math: true
 <section class="section">
   <h2>What low power does</h2>
 <p>If only significant results are reported, their estimates are too large on average:</p>
-<div class="table-wrap"><table class="esa-pw-table" style="display:table;min-width:0;white-space:normal"><thead><tr><th scope="col">Power</th><th scope="col">Average significant estimate</th></tr></thead><tbody><tr><th scope="row">0.20</th><td>2.3 times the true effect</td></tr><tr><th scope="row">0.50</th><td>1.4 times</td></tr><tr><th scope="row">0.80</th><td>1.1 times</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="esa-pw-table" style="display:table;min-width:0;white-space:normal"><caption>Power and the average significant estimate</caption><thead><tr><th scope="col">Power</th><th scope="col">Average significant estimate</th></tr></thead><tbody><tr><th scope="row">0.20</th><td>2.3 times the true effect</td></tr><tr><th scope="row">0.50</th><td>1.4 times</td></tr><tr><th scope="row">0.80</th><td>1.1 times</td></tr></tbody></table></div>
 <p>The values hold for an estimate with a normal distribution and a known standard error. See <a href="/inference/power-sample-size/underpowered-studies/">Underpowered Studies</a>.</p>
 </section>
 

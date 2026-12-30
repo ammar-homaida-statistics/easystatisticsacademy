@@ -22,6 +22,7 @@ translation_pair: ci-and-test-connection
 <h2>1. أداتان وهدف واحد</h2>
 <p>تستخدم فترات الثقة واختبارات الفرضيات بيانات العيّنة لإصدار عبارات حول معالم المجتمع، وتعتمدان معًا على توزيعات المعاينة والأخطاء المعيارية والنماذج الاحتمالية وافتراضات المعاينة العشوائية. لكن هدفيهما مختلفان قليلًا:</p>
 <div class="table-wrap"><table>
+<caption>السؤال وراء كل طريقة</caption>
 <thead><tr><th scope="col">الطريقة</th><th scope="col">السؤال الرئيس</th></tr></thead>
 <tbody>
 <tr><td>فترة الثقة</td><td>ما قيم المعلمة المعقولة؟</td></tr>
@@ -53,6 +54,7 @@ translation_pair: ci-and-test-connection
 
 <h2>8. الصلة بين مستوى الثقة ومستوى الدلالة</h2>
 <div class="table-wrap"><table>
+<caption>مستوى الثقة ومستوى الاختبار المقابل</caption>
 <thead><tr><th scope="col">فترة الثقة (ثنائية الطرف)</th><th scope="col">مستوى الاختبار ثنائي الطرف المكافئ</th></tr></thead>
 <tbody dir="ltr">
 <tr><td>90%</td><td>α = 0.10</td></tr>
@@ -121,6 +123,7 @@ translation_pair: ci-and-test-connection
 <h2>11. العلاقة بالقيم الاحتمالية</h2>
 <p>عندما تأتي الفترة من الاختبار نفسه تتسق فترات الثقة والقيم الاحتمالية:</p>
 <div class="table-wrap"><table>
+<caption>نتيجة الفترة والقيمة الاحتمالية المقابلة</caption>
 <thead><tr><th scope="col">نتيجة فترة الثقة</th><th scope="col">نتيجة القيمة الاحتمالية</th></tr></thead>
 <tbody>
 <tr><td>قيمة العدم خارج الفترة</td><td dir="ltr">p &lt; α</td></tr>

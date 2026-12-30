@@ -294,6 +294,7 @@ translation_pair: what-is-a-hypothesis-test
     <div class="table-wrap">
 
       <table>
+        <caption>Possible explanations of an observed difference</caption>
 
         <thead>
           <tr>

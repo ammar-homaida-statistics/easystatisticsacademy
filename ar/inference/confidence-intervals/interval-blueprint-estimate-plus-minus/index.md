@@ -25,6 +25,7 @@ translation_pair: interval-blueprint-estimate-plus-minus
 
 <h2>2. جزءا هذه الفترة المتماثلة</h2>
 <div class="table-wrap"><table>
+<caption>التقدير وهامش الخطأ</caption>
 <thead><tr><th scope="col">المكوّن</th><th scope="col">الغرض</th></tr></thead>
 <tbody>
 <tr><td>التقدير</td><td>أفضل تخمين للمعلمة</td></tr>
@@ -63,6 +64,7 @@ translation_pair: interval-blueprint-estimate-plus-minus
 
 <h2>11. الموازنة</h2>
 <div class="table-wrap"><table>
+<caption>أثر كل هدف في عرض الفترة</caption>
 <thead><tr><th scope="col">الهدف</th><th scope="col">الأثر في عرض الفترة</th></tr></thead>
 <tbody>
 <tr><td>ثقة أعلى</td><td>فترة أعرض</td></tr>
@@ -72,6 +74,7 @@ translation_pair: interval-blueprint-estimate-plus-minus
 
 <h2>12. فهم عرض الفترة</h2>
 <div class="table-wrap"><table>
+<caption>معنى عرض الفترة</caption>
 <thead><tr><th scope="col">عرض الفترة</th><th scope="col">المعنى</th></tr></thead>
 <tbody>
 <tr><td>ضيق</td><td>دقة عالية</td></tr>

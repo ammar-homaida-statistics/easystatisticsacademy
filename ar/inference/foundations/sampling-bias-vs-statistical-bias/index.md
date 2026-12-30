@@ -83,6 +83,7 @@ translation_pair: inf-sampling-bias-vs-statistical-bias
     <div class="table-wrap">
 
       <table>
+        <caption>مصدر كل نوع من التحيز</caption>
 
         <thead>
 
@@ -292,6 +293,7 @@ translation_pair: inf-sampling-bias-vs-statistical-bias
     <div class="table-wrap">
 
       <table>
+        <caption>مقارنة تحيز المعاينة بالتحيز الإحصائي</caption>
 
         <thead>
 
@@ -453,6 +455,7 @@ translation_pair: inf-sampling-bias-vs-statistical-bias
     <div class="table-wrap">
 
       <table>
+        <caption>مصدر القلق الرئيسي في كل مجال</caption>
 
         <thead>
 

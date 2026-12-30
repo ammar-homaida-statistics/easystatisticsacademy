@@ -189,6 +189,7 @@ H_1:p\ne p_0
     <div class="table-wrap">
 
       <table>
+        <caption>Alternative hypotheses for one proportion</caption>
 
         <thead>
           <tr>

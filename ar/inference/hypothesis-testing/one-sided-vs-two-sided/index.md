@@ -46,6 +46,7 @@ translation_pair: one-sided-vs-two-sided
 <h2>5. مفهوم الذيل</h2>
 <p>يشير «الذيل» إلى المناطق المتطرفة من التوزيع الاحتمالي. ففي الاختبار أحادي الطرف تقع منطقة الرفض كلها في ذيل واحد، وفي الاختبار ثنائي الطرف تُقسم بين الذيلين.</p>
 <div class="table-wrap"><table>
+<caption>موضع الدليل في كل نوع من الاختبارات</caption>
 <thead><tr><th scope="col">نوع الاختبار</th><th scope="col">موضع الدليل</th></tr></thead>
 <tbody>
 <tr><td>الطرف الأيسر</td><td>الذيل الأدنى فقط</td></tr>
@@ -56,6 +57,7 @@ translation_pair: one-sided-vs-two-sided
 <h2>6. القيم الحرجة لاختبار z</h2>
 <p>في اختبار z بتوزيع عدم طبيعي معياري، تتحدد منطقة الرفض بالقيم الحرجة التالية (مقرّبة إلى ثلاث منازل عشرية):</p>
 <div class="table-wrap"><table>
+<caption>قواعد الرفض في اختبار z</caption>
 <thead><tr><th scope="col">α</th><th scope="col">الطرف الأيمن: ارفض إذا</th><th scope="col">الطرف الأيسر: ارفض إذا</th><th scope="col">ثنائي الطرف: ارفض إذا</th></tr></thead>
 <tbody dir="ltr">
 <tr><td>0.05</td><td>z ≥ 1.645</td><td>z ≤ −1.645</td><td>|z| ≥ 1.960</td></tr>
@@ -104,6 +106,7 @@ p_{\mathrm{two}}&=2\min\{\Phi(z_{\mathrm{obs}}),1-\Phi(z_{\mathrm{obs}})\}=2[1-\
 
 <h2>14. مقارنة المنهجين</h2>
 <div class="table-wrap"><table>
+<caption>مقارنة الاختبار أحادي الطرف بثنائي الطرف</caption>
 <thead><tr><th scope="col">الخاصية</th><th scope="col">أحادي الطرف</th><th scope="col">ثنائي الطرف</th></tr></thead>
 <tbody>
 <tr><td>يختبر اتجاهًا واحدًا فقط</td><td>نعم</td><td>لا</td></tr>

@@ -107,6 +107,7 @@ translation_pair: interval-blueprint-estimate-plus-minus
     <div class="table-wrap">
 
       <table>
+        <caption>The estimate and the margin of error</caption>
 
         <thead>
           <tr>
@@ -338,6 +339,7 @@ translation_pair: interval-blueprint-estimate-plus-minus
     <div class="table-wrap">
 
       <table>
+        <caption>How each goal changes the interval width</caption>
 
         <thead>
           <tr>
@@ -377,6 +379,7 @@ translation_pair: interval-blueprint-estimate-plus-minus
     <div class="table-wrap">
 
       <table>
+        <caption>What the interval width means</caption>
 
         <thead>
           <tr>

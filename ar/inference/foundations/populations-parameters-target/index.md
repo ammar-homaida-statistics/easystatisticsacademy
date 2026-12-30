@@ -157,6 +157,7 @@ translation_pair: inf-populations-parameters-target
     <div class="table-wrap">
 
       <table>
+        <caption>خصائص المجتمع وخصائص العيّنة</caption>
 
         <thead>
 
@@ -211,6 +212,7 @@ translation_pair: inf-populations-parameters-target
     <div class="table-wrap">
 
       <table>
+        <caption>رموز المعلمات الشائعة ومعانيها</caption>
 
         <thead>
 
@@ -338,6 +340,7 @@ translation_pair: inf-populations-parameters-target
     <div class="table-wrap">
 
       <table>
+        <caption>أسئلة بحثية وأهدافها</caption>
 
         <thead>
 
@@ -385,6 +388,7 @@ translation_pair: inf-populations-parameters-target
     <div class="table-wrap">
 
       <table>
+        <caption>كميات المجتمع وما يقابلها في العيّنة</caption>
 
         <thead>
 

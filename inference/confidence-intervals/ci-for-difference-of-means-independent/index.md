@@ -171,6 +171,7 @@ translation_pair: ci-for-difference-of-means-independent
     <div class="table-wrap">
 
       <table>
+        <caption>What the sign of the difference means</caption>
 
         <thead>
           <tr>

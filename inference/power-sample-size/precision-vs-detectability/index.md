@@ -202,6 +202,7 @@ translation_pair: precision-vs-detectability
     <div class="table-wrap">
 
       <table>
+        <caption>Main focus of precision and of detectability</caption>
 
         <thead>
           <tr>
@@ -425,6 +426,7 @@ translation_pair: precision-vs-detectability
     <div class="table-wrap">
 
       <table>
+        <caption>Study types and their primary goal</caption>
 
         <thead>
           <tr>

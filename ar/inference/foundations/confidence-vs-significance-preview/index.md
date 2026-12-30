@@ -73,6 +73,7 @@ translation_pair: inf-confidence-vs-significance-preview
     <div class="table-wrap">
 
       <table>
+        <caption>أهداف الاستدلال وأدواتها</caption>
 
         <thead>
           <tr>

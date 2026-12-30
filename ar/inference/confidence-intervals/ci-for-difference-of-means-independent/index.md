@@ -45,6 +45,7 @@ translation_pair: ci-for-difference-of-means-independent
 
 <h2>3. تفسير الفرق</h2>
 <div class="table-wrap"><table>
+<caption>معنى إشارة الفرق بين المتوسطين</caption>
 <thead><tr><th scope="col">الفرق</th><th scope="col">التفسير</th></tr></thead>
 <tbody>
 <tr><td>موجب</td><td>متوسط المجموعة 1 أكبر</td></tr>

@@ -25,6 +25,7 @@ translation_pair: width-and-precision-what-controls
 
 <h2>2. الدقة مقابل الصحة</h2>
 <div class="table-wrap"><table>
+<caption>معنى الدقة والصحة</caption>
 <thead><tr><th scope="col">المفهوم</th><th scope="col">المعنى</th></tr></thead>
 <tbody>
 <tr><td>الصحة (Accuracy)</td><td>القرب من القيمة الحقيقية</td></tr>
@@ -44,6 +45,7 @@ translation_pair: width-and-precision-what-controls
 
 <h2>5. العامل الأول: مستوى الثقة</h2>
 <div class="table-wrap"><table>
+<caption>القيمة الحرجة التقريبية لكل مستوى ثقة</caption>
 <thead><tr><th scope="col">مستوى الثقة</th><th scope="col">z* التقريبية</th></tr></thead>
 <tbody dir="ltr">
 <tr><td>90%</td><td>1.645</td></tr>
@@ -103,6 +105,7 @@ translation_pair: width-and-precision-what-controls
 
 <h2>8. مثال على أثر حجم العيّنة</h2>
 <div class="table-wrap"><table>
+<caption>حجم العيّنة والخطأ المعياري النسبي</caption>
 <thead><tr><th scope="col">حجم العيّنة</th><th scope="col">الخطأ المعياري النسبي</th></tr></thead>
 <tbody dir="ltr">
 <tr><td>100</td><td>1.00</td></tr>

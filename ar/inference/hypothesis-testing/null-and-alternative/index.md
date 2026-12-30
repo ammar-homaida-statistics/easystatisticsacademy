@@ -38,6 +38,7 @@ translation_pair: null-and-alternative
 <h2>5. لماذا تظهر المساواة في الفرضية الصفرية؟</h2>
 <p>في الاختبارات الكلاسيكية تتضمن الفرضية الصفرية المساواة (مساواةً صريحة أو ضمن متباينة)، بينما تستبعد البديلة المنافسة حدّ العدم.</p>
 <div class="table-wrap"><table>
+<caption>الإشارات المسموحة في الفرضية الصفرية</caption>
 <thead><tr><th scope="col">مسموح في <span dir="ltr">H₀</span></th><th scope="col">لا يُستخدم وحده في <span dir="ltr">H₀</span></th></tr></thead>
 <tbody dir="ltr">
 <tr><td>=</td><td>≠</td></tr>
@@ -60,6 +61,7 @@ translation_pair: null-and-alternative
 <h2>7. اختيار البديلة</h2>
 <p>ينبغي أن يحدد السؤال البحثي اتجاه البديلة قبل فحص نتائج العيّنة؛ فاختيار الطرف بعد رؤية البيانات يغيّر خصائص الخطأ في الاختبار (انظر <a href="/ar/inference/hypothesis-testing/one-sided-vs-two-sided/">الاختبارات أحادية الطرف وثنائية الطرف</a>).</p>
 <div class="table-wrap"><table>
+<caption>الأسئلة البحثية وشكل الفرضية البديلة</caption>
 <thead><tr><th scope="col">السؤال البحثي</th><th scope="col">شكل البديلة</th></tr></thead>
 <tbody>
 <tr><td>هل يختلف؟</td><td dir="ltr">≠</td></tr>
@@ -74,6 +76,7 @@ translation_pair: null-and-alternative
 
 <h2>9. تشبيه المحكمة</h2>
 <div class="table-wrap"><table>
+<caption>مصطلحات الاختبار وما يقابلها في المحكمة</caption>
 <thead><tr><th scope="col">الإحصاء</th><th scope="col">ما يقابله في المحكمة</th></tr></thead>
 <tbody>
 <tr><td>الفرضية الصفرية</td><td>افتراض البراءة</td></tr>
@@ -91,6 +94,7 @@ translation_pair: null-and-alternative
 <h2>12. الفرضيات تخص معالم المجتمع</h2>
 <p>الفرضيات عبارات عن معالم المجتمع، لا عن إحصاءات العيّنة:</p>
 <div class="table-wrap"><table>
+<caption>صياغات صحيحة وغير صحيحة للفرضيات</caption>
 <thead><tr><th scope="col">صحيح</th><th scope="col">غير صحيح</th></tr></thead>
 <tbody dir="ltr">
 <tr><td>μ = 100</td><td>x̄ = 100</td></tr>

@@ -200,6 +200,7 @@ translation_pair: common-mistakes-and-interpretation
     <div class="table-wrap">
 
       <table>
+        <caption>What narrow and wide intervals mean</caption>
 
         <thead>
           <tr>

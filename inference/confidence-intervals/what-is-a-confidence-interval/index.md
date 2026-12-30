@@ -451,6 +451,7 @@ translation_pair: confidence-interval-introduction
     <div class="table-wrap">
 
       <table>
+        <caption>Point estimate and confidence interval compared</caption>
 
         <thead>
 

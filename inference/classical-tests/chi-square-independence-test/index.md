@@ -160,6 +160,7 @@ sidebar: false
     <div class="table-wrap">
 
       <table>
+        <caption>Observed counts in a contingency table</caption>
 
         <thead>
 
@@ -348,6 +349,7 @@ sidebar: false
     <div class="table-wrap">
 
       <table>
+        <caption>Reading the size of the chi-square statistic</caption>
 
         <thead>
           <tr>
@@ -567,6 +569,7 @@ sidebar: false
     <div class="table-wrap">
 
       <table>
+        <caption>Goodness-of-fit test and independence test compared</caption>
 
         <thead>
 

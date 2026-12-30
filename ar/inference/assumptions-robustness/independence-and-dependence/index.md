@@ -113,6 +113,7 @@ translation_pair: independence-and-dependence
 
 <h2>15. الاستقلال مقابل الطبيعية</h2>
 <div class="table-wrap"><table>
+<caption>عواقب انتهاك الاستقلال والطبيعية</caption>
 <thead><tr><th scope="col">الانتهاك</th><th scope="col">العاقبة المعتادة</th></tr></thead>
 <tbody>
 <tr><td>انحراف طفيف عن الطبيعية</td><td>طفيفة غالبًا</td></tr>

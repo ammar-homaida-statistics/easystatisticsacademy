@@ -314,6 +314,7 @@ translation_pair: test-statistic-standardization
     <div class="table-wrap">
 
       <table>
+        <caption>Reading the size of a test statistic</caption>
 
         <thead>
           <tr>
@@ -354,6 +355,7 @@ translation_pair: test-statistic-standardization
     <div class="table-wrap">
 
       <table>
+        <caption>Reading the sign of a test statistic</caption>
 
         <thead>
           <tr>

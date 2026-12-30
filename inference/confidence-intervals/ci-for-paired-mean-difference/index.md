@@ -215,6 +215,7 @@ translation_pair: ci-for-paired-mean-difference
     <div class="table-wrap">
 
       <table>
+        <caption>Measurements before and after the program, with the differences</caption>
 
         <thead>
           <tr>
@@ -666,6 +667,7 @@ translation_pair: ci-for-paired-mean-difference
     <div class="table-wrap">
 
       <table>
+        <caption>What independent and paired designs analyze</caption>
 
         <thead>
 

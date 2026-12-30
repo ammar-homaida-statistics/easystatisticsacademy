@@ -265,7 +265,8 @@ print(f"F({k - 1}, {n - k}) = {res.statistic:.2f}, p = {res.pvalue:.4f}, "
 
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/software/simple-linear-regression/">← Guide 4: simple linear regression</a>
-    <a class="btn" href="/inference/classical-tests/one-way-anova-f-test/">Next: the lesson on one-way ANOVA →</a>
+    <a class="btn btn-outline" href="/inference/classical-tests/one-way-anova-f-test/">The lesson on one-way ANOVA</a>
+    <a class="btn" href="/software/multiple-linear-regression/">Guide 6: multiple linear regression →</a>
   </div>
 </div>
 </section>

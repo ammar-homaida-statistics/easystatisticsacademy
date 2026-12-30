@@ -34,6 +34,7 @@ translation_pair: power-and-effect-size
 
 <h2>4. جدول القرار من جديد</h2>
 <div class="table-wrap"><table>
+<caption>القرارات والأخطاء والقوة</caption>
 <thead><tr><th scope="col">الواقع</th><th scope="col">رفض <span dir="ltr">H₀</span></th><th scope="col">عدم رفض <span dir="ltr">H₀</span></th></tr></thead>
 <tbody>
 <tr><td><span dir="ltr">H₀</span> صحيحة</td><td>خطأ من النوع الأول</td><td>قرار صحيح</td></tr>
@@ -102,6 +103,7 @@ translation_pair: power-and-effect-size
 
 <h2>14. الدلالة الإحصائية مقابل حجم الأثر</h2>
 <div class="table-wrap"><table>
+<caption>ما تقيسه الدلالة الإحصائية وما يقيسه حجم الأثر</caption>
 <thead><tr><th scope="col">المفهوم</th><th scope="col">ما الذي يقيسه</th></tr></thead>
 <tbody>
 <tr><td>القيمة الاحتمالية</td><td>الدليل ضد <span dir="ltr">H₀</span></td></tr>

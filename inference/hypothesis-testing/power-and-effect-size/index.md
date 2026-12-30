@@ -161,6 +161,7 @@ translation_pair: power-and-effect-size
     <div class="table-wrap">
 
       <table>
+        <caption>Decisions, errors and power</caption>
 
         <thead>
 
@@ -475,6 +476,7 @@ translation_pair: power-and-effect-size
     <div class="table-wrap">
 
       <table>
+        <caption>What significance and effect size measure</caption>
 
         <thead>
           <tr>

@@ -41,6 +41,7 @@ translation_pair: ci-for-mean-sigma-known-z
 
 <h2>6. مكوّنات الصيغة</h2>
 <div class="table-wrap"><table>
+<caption>رموز صيغة فترة z</caption>
 <thead><tr><th scope="col">الرمز</th><th scope="col">المعنى</th></tr></thead>
 <tbody>
 <tr><td dir="ltr">x̄</td><td>متوسط العيّنة</td></tr>
@@ -51,6 +52,7 @@ translation_pair: ci-for-mean-sigma-known-z
 
 <h2>7. قيم z الحرجة الشائعة</h2>
 <div class="table-wrap"><table>
+<caption>قيم z الحرجة حسب مستوى الثقة</caption>
 <thead><tr><th scope="col">مستوى الثقة</th><th scope="col">z*</th></tr></thead>
 <tbody dir="ltr">
 <tr><td>90%</td><td>1.645</td></tr>

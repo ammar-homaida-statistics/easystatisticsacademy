@@ -251,6 +251,7 @@ translation_pair: p-value-meaning
     <div class="table-wrap">
 
       <table>
+        <caption>Reading a large p-value</caption>
 
         <thead>
           <tr>
@@ -286,6 +287,7 @@ translation_pair: p-value-meaning
     <div class="table-wrap">
 
       <table>
+        <caption>Reading a small p-value</caption>
 
         <thead>
           <tr>
@@ -321,6 +323,7 @@ translation_pair: p-value-meaning
     <div class="table-wrap">
 
       <table>
+        <caption>Illustrative scale for p-values</caption>
 
         <thead>
           <tr>

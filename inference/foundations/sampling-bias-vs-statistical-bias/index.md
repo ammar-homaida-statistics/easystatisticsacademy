@@ -108,6 +108,7 @@ translation_pair: inf-sampling-bias-vs-statistical-bias
     <div class="table-wrap">
 
       <table>
+        <caption>Where each type of bias comes from</caption>
 
         <thead>
 
@@ -319,6 +320,7 @@ translation_pair: inf-sampling-bias-vs-statistical-bias
     <div class="table-wrap">
 
       <table>
+        <caption>Sampling bias and statistical bias compared</caption>
 
         <thead>
 
@@ -486,6 +488,7 @@ translation_pair: inf-sampling-bias-vs-statistical-bias
     <div class="table-wrap">
 
       <table>
+        <caption>Main concern in each area</caption>
 
         <thead>
 

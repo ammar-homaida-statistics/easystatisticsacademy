@@ -28,7 +28,7 @@ paths_styles: true
 <section class="section" id="module-1-lessons">
   <div class="section-head">
     <h2>الدروس</h2>
-    <p>تُنشر الدروس بعد إكمالها ومراجعتها. والمثال المستمر هو بيانات Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span>. الدروس من 1.7 إلى 1.9 متاحة حاليًا بالإنجليزية فقط.</p>
+    <p>تُنشر الدروس بعد إكمالها ومراجعتها. والمثال المستمر هو بيانات Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span>. دروس الوحدة كلها متاحة بالعربية والإنجليزية.</p>
   </div>
 
   <div class="grid grid-3">
@@ -78,22 +78,22 @@ paths_styles: true
     <div class="card">
       <h3>1.7 الاستدلال على معلمات الانحدار</h3>
       <p>اختبارات t، وفترات الثقة، وجدول تحليل التباين، والعلاقة <span dir="ltr" style="white-space:nowrap">F = t²</span>.</p>
-      <p class="muted-mini">الحالة: متاح بالإنجليزية</p>
-      <a class="card-foot" href="/courses/regression/module-1/inference/" hreflang="en">افتح الدرس (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: متاح</p>
+      <a class="card-foot" href="/ar/courses/regression/module-1/inference/">افتح الدرس ←</a>
     </div>
 
     <div class="card">
       <h3>1.8 فترات الثقة لمتوسط الاستجابة وفترات التنبؤ</h3>
       <p>فترات لمتوسط الاستجابة ولمشاهدة جديدة، ولماذا تهم الافتراضات.</p>
-      <p class="muted-mini">الحالة: متاح بالإنجليزية</p>
-      <a class="card-foot" href="/courses/regression/module-1/confidence-and-prediction-intervals/" hreflang="en">افتح الدرس (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: متاح</p>
+      <a class="card-foot" href="/ar/courses/regression/module-1/confidence-and-prediction-intervals/">افتح الدرس ←</a>
     </div>
 
     <div class="card">
       <h3>1.9 دراسة حالة</h3>
       <p>تحليل كامل بالانحدار البسيط لبيانات Auto MPG في R وPython.</p>
-      <p class="muted-mini">الحالة: متاح بالإنجليزية</p>
-      <a class="card-foot" href="/courses/regression/module-1/case-study/" hreflang="en">افتح الدرس (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: متاح</p>
+      <a class="card-foot" href="/ar/courses/regression/module-1/case-study/">افتح الدرس ←</a>
     </div>
 
   </div>

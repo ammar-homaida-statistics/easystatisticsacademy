@@ -82,6 +82,7 @@ translation_pair: model-assumptions-vs-design-assumptions
     <div class="table-wrap">
 
       <table>
+        <caption>Design and model assumptions and the question each one asks</caption>
 
         <thead>
           <tr>

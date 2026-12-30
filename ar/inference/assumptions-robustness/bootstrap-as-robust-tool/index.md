@@ -144,6 +144,7 @@ sidebar: false
 
 <h2>14. بوتستراب مقابل الصيغ الكلاسيكية</h2>
 <div class="table-wrap"><table>
+<caption>مقارنة الطرق الكلاسيكية بطرق بوتستراب</caption>
 <thead><tr><th scope="col">الخاصية</th><th scope="col">الطرق الكلاسيكية</th><th scope="col">طرق بوتستراب</th></tr></thead>
 <tbody>
 <tr><td>تعتمد على الصيغ</td><td>نعم</td><td>لا</td></tr>

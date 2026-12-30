@@ -469,6 +469,7 @@ translation_pair: independence-and-dependence
     <div class="table-wrap">
 
       <table>
+        <caption>Consequences of violating independence and normality</caption>
 
         <thead>
           <tr>

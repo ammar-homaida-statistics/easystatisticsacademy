@@ -295,6 +295,7 @@ translation_pair: conditions-normality-clt-independence
     <div class="table-wrap">
 
       <table>
+        <caption>Sample size and the quality of the normal approximation</caption>
 
         <thead>
 

@@ -20,6 +20,7 @@ translation_pair: model-assumptions-vs-design-assumptions
 
 <h2>1. مصدران للافتراضات</h2>
 <div class="table-wrap"><table>
+<caption>افتراضات التصميم والنموذج والسؤال الذي يطرحه كل نوع</caption>
 <thead><tr><th scope="col">النوع</th><th scope="col">السؤال الرئيس</th></tr></thead>
 <tbody>
 <tr><td>افتراضات التصميم</td><td>كيف جُمعت البيانات؟</td></tr>

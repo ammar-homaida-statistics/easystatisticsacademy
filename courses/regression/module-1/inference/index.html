@@ -6,6 +6,7 @@ permalink: /courses/regression/module-1/inference/
 sidebar: false
 math: true
 learning_resource: true
+translation_pair: course-inference
 ---
 
 <section class="hero hero-section">
@@ -17,6 +18,7 @@ learning_resource: true
       <span class="badge">Lesson 1.7</span>
     </div>
     <h1>Lesson 1.7 — Inference for the Regression Parameters</h1>
+    <p><a href="/ar/courses/regression/module-1/inference/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية</a></p>
     <p class="lead">A slope estimate varies from sample to sample. This lesson derives its exact distribution under the normal model and builds intervals and tests — then checks them on data that break the assumptions.</p>
     <p class="muted-mini">Level: Intermediate · Study time: 50 min + exercises · Prerequisites: Lessons 1.4 and 1.6 · Data: a simulated teaching data set and Auto MPG (UCI, CC BY 4.0)</p>
     <div class="hero-actions">
@@ -484,7 +486,7 @@ Solution
 <summary>
 Solution
 </summary>
-<p>With <span class="math inline">\(t_{23;0.95} = 1.7139\)</span> and <span class="math inline">\(t_{23;0.995} = 2.8073\)</span>: 90% CI <span class="math inline">\((-11.134, -7.464)\)</span>; 99% CI <span class="math inline">\((-12.305, -6.293)\)</span>. The 99% interval contains <span class="math inline">\(-7.7\)</span>; the 90% interval does not. This is consistent with <span class="math inline">\(p = 0.149\)</span> for <span class="math inline">\(H_0\!: \beta_1 = -7.7\)</span>: the hypothesis is rejected at the 15% level but not at 10%, 5% or 1%. (R: <code>confint(fit, level = 0.90)</code>.)</p>
+<p>With <span class="math inline">\(t_{23;0.95} = 1.7139\)</span> and <span class="math inline">\(t_{23;0.995} = 2.8073\)</span>: 90% CI <span class="math inline">\((-11.134, -7.464)\)</span>; 99% CI <span class="math inline">\((-12.305, -6.293)\)</span>. Both intervals contain <span class="math inline">\(-7.7\)</span>. This is consistent with <span class="math inline">\(p = 0.149\)</span> for <span class="math inline">\(H_0\!: \beta_1 = -7.7\)</span>: the hypothesis is not rejected at the 10% or 1% level. It is rejected only at levels above 14.9%; for example, the 80% interval, <span class="math inline">\((-10.712, -7.886)\)</span>, does not contain <span class="math inline">\(-7.7\)</span>. (R: <code>confint(fit, level = 0.90)</code>.)</p>
 </details>
 <p><strong>C.2</strong> (★★). <em>Coverage by simulation.</em> Fix the 25 <span class="math inline">\(x\)</span> values of a design drawn from Uniform(1.6, 5.1) and simulate 10,000 data sets from <span class="math inline">\(y = 46 - 7.7x + \varepsilon\)</span>, <span class="math inline">\(\varepsilon \sim N(0, 16)\)</span> (seed 2026). Estimate the coverage of the 95% interval for <span class="math inline">\(\beta_1\)</span>.</p>
 <details class="esa-solution">

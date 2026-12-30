@@ -370,6 +370,7 @@ translation_pair: p-values-what-they-mean
     <div class="table-wrap">
 
       <table>
+        <caption>General reading of p-values</caption>
 
         <thead>
           <tr>

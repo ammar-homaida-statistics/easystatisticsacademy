@@ -457,6 +457,7 @@ translation_pair: interpretation-reporting-hub
       <div class="table-wrap">
 
         <table>
+          <caption>Concepts of this block and where they are used later</caption>
 
           <thead>
 

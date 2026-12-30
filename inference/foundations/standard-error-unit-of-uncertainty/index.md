@@ -169,6 +169,7 @@ translation_pair: inf-standard-error-unit-of-uncertainty
     <div class="table-wrap">
 
       <table>
+        <caption>What small and large standard errors mean</caption>
 
         <thead>
 
@@ -455,6 +456,7 @@ translation_pair: inf-standard-error-unit-of-uncertainty
     <div class="table-wrap">
 
       <table>
+        <caption>Meaning of precision and accuracy</caption>
 
         <thead>
 

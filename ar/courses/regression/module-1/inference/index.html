@@ -1,0 +1,546 @@
+---
+layout: default
+title: "الاستدلال على معلمات الانحدار — مقرر الانحدار، الدرس 1.7"
+description: "درس بمستوى جامعي: اختبارات t وفترات الثقة للميل والحد الثابت، واختبار F لتحليل التباين، والعلاقة F = t²، واختبار انعدام الارتباط، واختلال الافتراضات، في R وPython."
+permalink: /ar/courses/regression/module-1/inference/
+lang: ar
+sidebar: false
+learning_resource: true
+translation_pair: course-inference
+math: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span> <span class="badge">تحليل الانحدار</span> <span class="badge">الوحدة 1 · الأسس</span> <span class="badge">الدرس 1.7</span>
+    </div>
+    <h1>الدرس 1.7 — الاستدلال على معلمات الانحدار</h1>
+    <p><a href="/courses/regression/module-1/inference/" lang="en" dir="ltr">English version</a></p>
+    <p class="lead">يتغير تقدير الميل من عيّنة إلى أخرى. يشتق هذا الدرس توزيعه الدقيق تحت النموذج الطبيعي، ويبني الفترات والاختبارات، ثم يفحصها على بيانات تخالف الافتراضات.</p>
+    <p class="muted-mini">المستوى: متوسط · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: الدرسان 1.4 و1.6 · البيانات: بيانات تعليمية مولَّدة بالمحاكاة وAuto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-1/">دروس الوحدة 1</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-1-7.py">نص Python البرمجي</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-1-7.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example-1-data-that-satisfy-the-assumptions">مثال محلول 1: بيانات تحقق الافتراضات</a></li><li><a href="#worked-example-2-auto-mpg">مثال محلول 2: Auto MPG</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تشتق توزيع <span class="math inline">\(t\)</span> للميل والحد الثابت المعياريين تحت نموذج الأخطاء الطبيعية؛</li>
+<li>تنشئ فترات الثقة واختبارات الفرضيات للمعلمتين <span class="math inline">\(\beta_0\)</span> و<span class="math inline">\(\beta_1\)</span> وتفسّرها، بما في ذلك اختبارات قيم غير الصفر؛</li>
+<li>تنشئ فترة ثقة للتباين <span class="math inline">\(\sigma^2\)</span>؛</li>
+<li>تشتق اختبار <span class="math inline">\(F\)</span> لتحليل التباين وتبرهن أن <span class="math inline">\(F = t^2\)</span>؛ وتبيّن أن اختبار <span class="math inline">\(\rho = 0\)</span> يعطي الإحصاءة نفسها؛</li>
+<li>تميّز الدلالة الإحصائية من الأهمية العملية، وتشرح ما يحدث لهذه الإجراءات عندما تختل الافتراضات.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>بيّن الدرس 1.4 أن <span class="math inline">\(\hat\beta_1\)</span> يتغير من عيّنة إلى أخرى بخطأ معياري <span class="math inline">\(\sigma/\sqrt{S_{xx}}\)</span>. ولتحويل ذلك إلى قول عن المعلمة المجهولة <span class="math inline">\(\beta_1\)</span>، سواء كان فترة من القيم المعقولة أو اختبارًا لفرضية، نحتاج إلى <strong>توزيع</strong> <span class="math inline">\(\hat\beta_1\)</span> لا إلى متوسطه وتباينه فقط، وعلينا أن نضع <span class="math inline">\(\hat\sigma\)</span> مكان <span class="math inline">\(\sigma\)</span> المجهول. يفعل هذا الدرس الأمرين معًا، أولًا على بيانات تحقق الافتراضات بحكم إنشائها، ثم على بيانات Auto MPG التي لا تحققها.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\operatorname{se}(\hat\beta_j)\)</span></td>
+<td>الخطأ المعياري المقدَّر (الدرس 1.4)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(t_{\nu}\)</span>, <span class="math inline">\(t_{\nu;\,q}\)</span></td>
+<td>توزيع <span class="math inline">\(t\)</span> بدرجات حرية <span class="math inline">\(\nu\)</span>، ومئينه من الرتبة <span class="math inline">\(q\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\chi^2_\nu\)</span>, <span class="math inline">\(F_{\nu_1,\nu_2}\)</span></td>
+<td>توزيع كاي تربيع وتوزيع <span class="math inline">\(F\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathrm{MS}_{\text{Reg}} = \mathrm{SSR}/1\)</span>, <span class="math inline">\(\mathrm{MS}_{\text{Res}} = \mathrm{SSE}/(n-2)\)</span></td>
+<td>متوسطات المربعات</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\alpha\)</span></td>
+<td>مستوى الدلالة؛ ومستوى الثقة <span class="math inline">\(1-\alpha\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>تتبع جميع الرموز معيار الترميز الموحد للمقرر.</p>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>الافتراضات المستخدمة في هذا الدرس</strong>
+</p>
+<p>نموذج الانحدار الخطي البسيط هو <span class="math inline">\(y_i = \beta_0 + \beta_1 x_i + \varepsilon_i\)</span>، حيث <span class="math inline">\(i = 1, \dots, n\)</span>، مع معاملة <span class="math inline">\(x_i\)</span> على أنها ثابتة، و</p>
+<ul>
+<li><strong>A1 (دالة متوسط صحيحة).</strong> <span class="math inline">\(E(\varepsilon_i) = 0\)</span> لكل <span class="math inline">\(i\)</span>، أي <span class="math inline">\(E(y_i) = \beta_0 + \beta_1 x_i\)</span>.</li>
+<li><strong>A2 (تباين ثابت).</strong> <span class="math inline">\(\operatorname{Var}(\varepsilon_i) = \sigma^2\)</span> لكل <span class="math inline">\(i\)</span>.</li>
+<li><strong>A3 (أخطاء غير مترابطة).</strong> <span class="math inline">\(\operatorname{Cov}(\varepsilon_i, \varepsilon_j) = 0\)</span> عندما <span class="math inline">\(i \ne j\)</span>.</li>
+<li><strong>A4 (الطبيعية).</strong> الأخطاء طبيعية <em>معًا</em> (توزيعها المشترك طبيعي). ومع <span dir="ltr" style="white-space:nowrap">A1–A3</span> يجعلها هذا مستقلة، وكل منها <span class="math inline">\(\varepsilon_i \sim N(0, \sigma^2)\)</span>.</li>
+</ul>
+<p>تذكر كل نتيجة أدناه أي الافتراضات من A1 إلى A4 تستخدم. ولمعرفة سبب هذه الافتراضات وفيمَ يلزم كل منها: <a href="/ar/courses/regression/module-1/what-is-regression/#assumptions-and-what-they-are-used-for">الدرس 1.1، الافتراضات</a>.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<p>نفترض في كل ما يلي تحقق الافتراضات <span dir="ltr" style="white-space:nowrap"><strong>A1–A4</strong></span>: أي <span class="math inline">\(y_i = \beta_0 + \beta_1 x_i + \varepsilon_i\)</span>، حيث <span class="math inline">\(\varepsilon_i\)</span> مستقلة وتتبع <span class="math inline">\(N(0, \sigma^2)\)</span>، و<span class="math inline">\(x_i\)</span> ثابتة مع <span class="math inline">\(S_{xx} &gt; 0\)</span>.</p>
+<h3 data-number="4.1" id="sampling-distributions"><span class="header-section-number">4.1</span> توزيعات المعاينة</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 1.7.1 (توزيعات المعاينة) — تستخدم <span dir="ltr" style="white-space:nowrap">A1–A4</span></strong>
+</p>
+<ol type="a">
+<li><span class="math inline">\(\hat\beta_1 \sim N\bigl(\beta_1, \sigma^2/S_{xx}\bigr)\)</span> و<span class="esa-long-math"><span class="math inline">\(\hat\beta_0 \sim N\bigl(\beta_0, \sigma^2(1/n + \bar x^2/S_{xx})\bigr)\)</span>.</span></li>
+<li><span class="math inline">\(\mathrm{SSE}/\sigma^2 \sim \chi^2_{n-2}\)</span>.</li>
+<li><span class="math inline">\(\mathrm{SSE}\)</span> مستقل عن <span class="math inline">\((\hat\beta_0, \hat\beta_1)\)</span>.</li>
+<li>وبناءً على ذلك <span class="math display">\[
+T_1 = \frac{\hat\beta_1 - \beta_1}{\operatorname{se}(\hat\beta_1)} \sim t_{n-2}, \qquad
+T_0 = \frac{\hat\beta_0 - \beta_0}{\operatorname{se}(\hat\beta_0)} \sim t_{n-2}.
+\]</span></li>
+</ol>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<ol type="a">
+<li><p>الدرس 1.4: تركيبات خطية من متغيرات طبيعية مستقلة، لها المتوسطات والتباينات المذكورة.</p></li>
+<li><p>تحت افتراض الطبيعية يكون التوزيع المشترك للمتغيرات <span class="math inline">\((\hat\beta_0, \hat\beta_1, e_1, \dots, e_n)\)</span> طبيعيًا (كلها خطية في <span class="math inline">\(\mathbf y\)</span>)، ولذلك يستلزم التغاير الصفري الاستقلال. وباستخدام <span class="math inline">\(\operatorname{Cov}(y_i, \hat\beta_1) = \sigma^2 k_i\)</span> و<span class="math inline">\(\operatorname{Cov}(\bar y, \hat\beta_1) = 0\)</span> و<span class="math inline">\(e_i = y_i - \bar y - \hat\beta_1(x_i - \bar x)\)</span>: <span class="math display">\[
+\operatorname{Cov}(e_i, \hat\beta_1) = \sigma^2 k_i - 0 - (x_i - \bar x)\frac{\sigma^2}{S_{xx}} = 0, \qquad
+\operatorname{Cov}(e_i, \bar y) = \frac{\sigma^2}{n} - \frac{\sigma^2}{n} - (x_i - \bar x)\cdot 0 = 0 .
+\]</span> إذن كل باقٍ مستقل عن <span class="math inline">\((\bar y, \hat\beta_1)\)</span>، ومن ثم عن <span class="math inline">\((\hat\beta_0, \hat\beta_1)\)</span>؛ و<span class="math inline">\(\mathrm{SSE} = \sum e_i^2\)</span> دالة في البواقي.</p></li>
+<li><p>نذكره هنا دون برهان؛ فالبرهان يستخدم المصفوفة متساوية القوى <span class="math inline">\(\mathbf I - \mathbf H\)</span> ذات الرتبة <span class="math inline">\(n-2\)</span>، وهو في الوحدة 2. ويتفق ذلك مع الدرس 1.4: <span class="math inline">\(E(\mathrm{SSE}/\sigma^2) = n - 2\)</span>، وهو متوسط <span class="math inline">\(\chi^2_{n-2}\)</span>.</p></li>
+<li><p><span class="esa-long-math"><span class="math inline">\(T_1 = \dfrac{(\hat\beta_1 - \beta_1)/(\sigma/\sqrt{S_{xx}})}{\sqrt{(\mathrm{SSE}/\sigma^2)/(n-2)}}\)</span></span> متغير طبيعي معياري مقسوم على الجذر التربيعي لمتغير <span class="math inline">\(\chi^2_{n-2}\)</span> مستقل عنه ومقسوم على درجات حريته: وهذا تعريف <span class="math inline">\(t_{n-2}\)</span>. وتنطبق الحجة نفسها على <span class="math inline">\(T_0\)</span>.</p></li>
+</ol>
+</details>
+<h3 data-number="4.2" id="confidence-intervals"><span class="header-section-number">4.2</span> فترات الثقة</h3>
+<p>يعطي قلب النظرية 1.7.1، الجزأين <span dir="ltr" style="white-space:nowrap">(d)</span> و<span dir="ltr" style="white-space:nowrap">(b)</span>، فترات <span class="math inline">\(100(1-\alpha)\%\)</span> دقيقة: <span class="math display">\[
+\hat\beta_1 \pm t_{n-2;\,1-\alpha/2}\,\operatorname{se}(\hat\beta_1), \qquad
+\hat\beta_0 \pm t_{n-2;\,1-\alpha/2}\,\operatorname{se}(\hat\beta_0), \qquad
+\left[\frac{\mathrm{SSE}}{\chi^2_{n-2;\,1-\alpha/2}},\ \frac{\mathrm{SSE}}{\chi^2_{n-2;\,\alpha/2}}\right] \text{ for } \sigma^2 .
+\]</span></p>
+<div class="example-box esa-callout-warning">
+<p class="esa-box-title">
+<strong>تفسير فترة الثقة</strong>
+</p>
+<p>يتعلق القول الاحتمالي <strong>بالإجراء</strong>: ففي العيّنات المتكررة تحتوي 95% من الفترات المنشأة بهذه الطريقة على <span class="math inline">\(\beta_1\)</span>. أما الفترة المحسوبة بعينها فإما أن تحتوي على <span class="math inline">\(\beta_1\)</span> وإما ألا تحتوي عليه. والقول «هناك احتمال 95% أن يقع <span class="math inline">\(\beta_1\)</span> في <span class="math inline">\([-11.5, -7.1]\)</span>» ليس قولًا تكراريًا.</p>
+</div>
+<h3 data-number="4.3" id="hypothesis-tests"><span class="header-section-number">4.3</span> اختبارات الفرضيات</h3>
+<p>لاختبار <span class="math inline">\(H_0\!: \beta_1 = \beta_{10}\)</span> نستخدم <span class="math display">\[
+t = \frac{\hat\beta_1 - \beta_{10}}{\operatorname{se}(\hat\beta_1)} \ \overset{H_0}{\sim}\ t_{n-2},
+\]</span> والقيمة <span class="math inline">\(p\)</span> هي <span class="math inline">\(2P(t_{n-2} \ge |t|)\)</span> للفرضية البديلة ثنائية الطرف، أو <span class="math inline">\(P(t_{n-2} \ge t)\)</span> أو <span class="math inline">\(P(t_{n-2} \le t)\)</span> للفرضيتين البديلتين أحاديتي الطرف. وتختبر القيمة المعتادة <span class="math inline">\(\beta_{10} = 0\)</span> وجود أي ارتباط خطي؛ أما القيم الأخرى فتختبر ادعاءً محددًا (مثل ميل تتوقعه نظرية أو ورد في دراسة سابقة).</p>
+<p>يرفض الاختبار ثنائي الطرف عند المستوى <span class="math inline">\(\alpha\)</span> الفرضية <span class="math inline">\(H_0\!: \beta_1 = \beta_{10}\)</span> إذا وفقط إذا وقعت <span class="math inline">\(\beta_{10}\)</span> خارج فترة الثقة <span class="math inline">\(100(1-\alpha)\%\)</span>: <strong>فالفترة هي مجموعة القيم التي لا تُرفض</strong>.</p>
+<h3 data-number="4.4" id="the-anova-f-test"><span class="header-section-number">4.4</span> اختبار <span class="math inline">\(F\)</span> لتحليل التباين</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 1.7.2 (اختبار <span class="math inline">\(F\)</span> وما يكافئه) — تستخدم <span dir="ltr" style="white-space:nowrap">A1–A4</span></strong>
+</p>
+<p>تحت الفرضية <span class="math inline">\(H_0\!: \beta_1 = 0\)</span>، <span class="math display">\[
+F = \frac{\mathrm{MS}_{\text{Reg}}}{\mathrm{MS}_{\text{Res}}} = \frac{\mathrm{SSR}/1}{\mathrm{SSE}/(n-2)} \sim F_{1,\,n-2},
+\]</span> و <span class="math display">\[
+F = t^2 = \frac{(n-2)\,R^2}{1 - R^2}, \qquad t = \frac{\hat\beta_1}{\operatorname{se}(\hat\beta_1)} = \frac{r\sqrt{n-2}}{\sqrt{1 - r^2}} .
+\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>وفق الدرس 1.6، <span class="math inline">\(\mathrm{SSR} = \hat\beta_1^2 S_{xx}\)</span>، ولذلك <span class="esa-long-math"><span class="math inline">\(F = \hat\beta_1^2 S_{xx}/\hat\sigma^2 = \bigl(\hat\beta_1/\operatorname{se}(\hat\beta_1)\bigr)^2 = t^2\)</span>.</span> ومربع متغير <span class="math inline">\(t_{n-2}\)</span> هو <span class="math inline">\(F_{1,n-2}\)</span>. ثم إن <span class="esa-long-math"><span class="math inline">\(\hat\sigma^2 = \mathrm{SSE}/(n-2) = S_{yy}(1 - r^2)/(n-2)\)</span></span> و<span class="esa-long-math"><span class="math inline">\(\hat\beta_1\sqrt{S_{xx}} = S_{xy}/\sqrt{S_{xx}} = r\sqrt{S_{yy}}\)</span>،</span> فيكون <span class="esa-long-math"><span class="math inline">\(t = \hat\beta_1\sqrt{S_{xx}}/\hat\sigma = r\sqrt{n-2}/\sqrt{1 - r^2}\)</span>.</span> وبالتربيع واستخدام <span class="math inline">\(R^2 = r^2\)</span> نحصل على <span class="math inline">\(F = (n-2)R^2/(1 - R^2)\)</span>.</p>
+</details>
+<p>الصيغة الأخيرة هي الاختبار الكلاسيكي للفرضية <span class="math inline">\(H_0\!: \rho = 0\)</span> لعيّنة من توزيع طبيعي ثنائي المتغير (الدرس 1.2): فاختبار <span class="math inline">\(t\)</span> للانحدار واختبار الارتباط هما <strong>الاختبار نفسه</strong>. ولا يضيف اختبار <span class="math inline">\(F\)</span> شيئًا جديدًا في الانحدار البسيط؛ أما في الانحدار المتعدد (الوحدة 2) فيختبر عدة معاملات في وقت واحد.</p>
+<h3 data-number="4.5" id="statistical-and-practical-significance"><span class="header-section-number">4.5</span> الدلالة الإحصائية والأهمية العملية</h3>
+<p>تقول القيمة <span class="math inline">\(p\)</span> الصغيرة إن البيانات لا تتوافق مع <span class="math inline">\(\beta_1 = \beta_{10}\)</span> <strong>تحت النموذج</strong>. ولا تقول إن الأثر كبير أو مهم أو سببي. فعندما يكون <span class="math inline">\(n\)</span> كبيرًا تصبح ميول لا تكاد تُذكر عمليًا «دالة إحصائيًا»؛ وعندما يكون <span class="math inline">\(n\)</span> صغيرًا قد لا تكون ميول مهمة كذلك. اذكر التقدير مع <strong>فترة الثقة</strong> وفسّر حجمه في سياقه.</p>
+<h3 data-number="4.6" id="when-the-assumptions-fail"><span class="header-section-number">4.6</span> عندما تختل الافتراضات</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">الافتراض المختل</th>
+<th scope="col">النتيجة على هذه الإجراءات</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A4 (الطبيعية)، مع <span class="math inline">\(n\)</span> كبير</td>
+<td>تبقى فترات <span class="math inline">\(t\)</span> واختباراته صحيحة تقريبًا (نظرية الحد المركزي)، بشرط تحقق <span dir="ltr" style="white-space:nowrap">A1–A3</span>.</td>
+</tr>
+<tr class="even">
+<td>A4، مع <span class="math inline">\(n\)</span> صغير وذيول ثقيلة أو قيم شاذة</td>
+<td>قد تكون التغطية ومعدلات الخطأ سيئة.</td>
+</tr>
+<tr class="odd">
+<td>A2 (ثبات التباين)</td>
+<td><span class="math inline">\(\operatorname{se}(\hat\beta_1)\)</span> خاطئ؛ وقد تكون التغطية أعلى <strong>أو</strong> أقل من اللازم بحسب النمط (المثال المحلول).</td>
+</tr>
+<tr class="even">
+<td>A3 (الاستقلال)</td>
+<td>الأخطاء المعيارية أصغر من اللازم عادةً، والفترات أضيق من اللازم (السلاسل الزمنية؛ الوحدة 3).</td>
+</tr>
+<tr class="odd">
+<td>A1 (دالة متوسط خاطئة)</td>
+<td>الهدف <span class="math inline">\(\beta_1\)</span> نفسه مجرد تقريب؛ وقد لا يجيب الاستدلال عليه عن السؤال العلمي.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example-1-data-that-satisfy-the-assumptions"><span class="header-section-number">5</span> مثال محلول 1: بيانات تحقق الافتراضات</h2>
+<p>لنرى الإجراءات تعمل كما ينبغي نستخدم <strong>بيانات تعليمية مولَّدة بالمحاكاة</strong> من <span class="math inline">\(n = 25\)</span> نقطة ولّدناها من <span class="math display">\[
+y_i = 46 - 7.7\,x_i + \varepsilon_i, \qquad \varepsilon_i \sim N(0, 4^2), \qquad x_i \sim \text{Uniform}(1.6, 5.1),
+\]</span> (البذرة 2026 في Python؛ والقيم مقرّبة إلى 3 منازل ومنزلتين عشريتين ومسرودة في الشيفرة). ولأننا ولّدنا البيانات فنحن نعرف القيم الحقيقية <span class="math inline">\(\beta_0 = 46\)</span> و<span class="math inline">\(\beta_1 = -7.7\)</span> و<span class="math inline">\(\sigma^2 = 16\)</span>، وهذا فحص لا تتيحه البيانات الحقيقية أبدًا.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>x &lt;- c(2.226, 3.84, 3.235, 2.897, 2.842, 4.367, 4.768, 2.221, 3.885, 2.644, 4.984, 4.819, 3.826,
+       4.235, 3.403, 4.491, 3.169, 2.786, 2.573, 2.392, 3.44, 3.108, 3.921, 1.645, 3.167)
+y &lt;- c(36.16, 13.58, 26.48, 18.77, 24.81, 7.7, 14.69, 32.24, 20.64, 22.1, 10.36, 6.81, 14.71,
+       15.42, 23.3, 12.24, 19.08, 21.25, 31.97, 29.96, 22.39, 30.8, 12.54, 43.57, 34.22)
+fit &lt;- lm(y ~ x)
+summary(fit)$coefficients            # estimates, se, t and p-values for H0: beta = 0
+confint(fit, level = 0.95)           # t-intervals for beta0 and beta1
+anova(fit)                           # F = t^2
+
+# Test H0: beta1 = -7.7 (the true value)
+b1 &lt;- coef(fit)[[&quot;x&quot;]]; se1 &lt;- coef(summary(fit))[&quot;x&quot;, &quot;Std. Error&quot;]
+t_stat &lt;- (b1 - (-7.7)) / se1
+c(t = t_stat, p = 2 * pt(-abs(t_stat), df = df.residual(fit)))
+
+# 95% interval for sigma^2
+SSE &lt;- deviance(fit); dfr &lt;- df.residual(fit)
+c(lower = SSE / qchisq(0.975, dfr), upper = SSE / qchisq(0.025, dfr))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+from scipy import stats
+
+x = np.array([2.226, 3.84, 3.235, 2.897, 2.842, 4.367, 4.768, 2.221, 3.885, 2.644, 4.984, 4.819, 3.826,
+              4.235, 3.403, 4.491, 3.169, 2.786, 2.573, 2.392, 3.44, 3.108, 3.921, 1.645, 3.167])
+y = np.array([36.16, 13.58, 26.48, 18.77, 24.81, 7.7, 14.69, 32.24, 20.64, 22.1, 10.36, 6.81, 14.71,
+              15.42, 23.3, 12.24, 19.08, 21.25, 31.97, 29.96, 22.39, 30.8, 12.54, 43.57, 34.22])
+
+def slr_inference(x, y, beta10=0.0, level=0.95):
+    n = len(y)
+    Sxx = np.sum((x - x.mean())**2)
+    b1 = np.sum((x - x.mean()) * (y - y.mean())) / Sxx
+    b0 = y.mean() - b1 * x.mean()
+    e = y - b0 - b1 * x
+    SSE = e @ e; dfr = n - 2; s2 = SSE / dfr
+    se1 = np.sqrt(s2 / Sxx); se0 = np.sqrt(s2 * (1 / n + x.mean()**2 / Sxx))
+    q = stats.t.ppf(1 - (1 - level) / 2, dfr)
+    t1 = (b1 - beta10) / se1
+    SSR = np.sum((b0 + b1 * x - y.mean())**2)
+    return dict(b0=b0, se0=se0, ci0=(b0 - q * se0, b0 + q * se0),
+                b1=b1, se1=se1, ci1=(b1 - q * se1, b1 + q * se1),
+                t1=t1, p1=2 * stats.t.sf(abs(t1), dfr),
+                F=SSR / s2, pF=stats.f.sf(SSR / s2, 1, dfr), SSE=SSE, dfr=dfr,
+                ci_sigma2=(SSE / stats.chi2.ppf(1 - (1 - level) / 2, dfr),
+                           SSE / stats.chi2.ppf((1 - level) / 2, dfr)))
+
+res = slr_inference(x, y)
+print(f&quot;b0 = {res[&#39;b0&#39;]:.4f} (se {res[&#39;se0&#39;]:.4f}), 95% CI ({res[&#39;ci0&#39;][0]:.4f}, {res[&#39;ci0&#39;][1]:.4f})&quot;)
+print(f&quot;b1 = {res[&#39;b1&#39;]:.4f} (se {res[&#39;se1&#39;]:.4f}), 95% CI ({res[&#39;ci1&#39;][0]:.4f}, {res[&#39;ci1&#39;][1]:.4f})&quot;)
+print(f&quot;H0: beta1 = 0:  t = {res[&#39;t1&#39;]:.4f}, p = {res[&#39;p1&#39;]:.2e};  F = {res[&#39;F&#39;]:.4f} = t^2 = {res[&#39;t1&#39;]**2:.4f}&quot;)
+r7 = slr_inference(x, y, beta10=-7.7)
+print(f&quot;H0: beta1 = -7.7: t = {r7[&#39;t1&#39;]:.4f}, p = {r7[&#39;p1&#39;]:.4f}&quot;)
+print(f&quot;95% CI for sigma^2: ({res[&#39;ci_sigma2&#39;][0]:.4f}, {res[&#39;ci_sigma2&#39;][1]:.4f})&quot;)</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>b0 = 53.4051 (se 3.7555), 95% CI (45.6362, 61.1740)
+b1 = -9.2990 (se 1.0707), 95% CI (-11.5139, -7.0842)
+H0: beta1 = 0:  t = -8.6853, p = 1.02e-08;  F = 75.4337 = t^2 = 75.4337
+H0: beta1 = -7.7: t = -1.4935, p = 0.1489
+95% CI for sigma^2: (13.4203, 43.7167)</code></pre>
+</details>
+</div>
+<p><strong>النتائج.</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col"></th>
+<th scope="col">التقدير</th>
+<th scope="col">الخطأ المعياري</th>
+<th scope="col">فترة الثقة 95%</th>
+<th scope="col">القيمة الحقيقية</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\beta_0\)</span></td>
+<td>53.405</td>
+<td>3.756</td>
+<td>(45.636, 61.174)</td>
+<td>46</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\beta_1\)</span></td>
+<td>−9.299</td>
+<td>1.071</td>
+<td>(−11.514, −7.084)</td>
+<td>−7.7</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\sigma^2\)</span></td>
+<td>22.217</td>
+<td>—</td>
+<td>(13.420, 43.717)</td>
+<td>16</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>يعطي اختبار <span class="math inline">\(H_0\!: \beta_1 = 0\)</span> القيمة <span class="math inline">\(t = -8.685\)</span> (<span class="math inline">\(p \approx 10^{-8}\)</span>) و<span class="math inline">\(F = 75.43 = t^2\)</span>: وهذا دليل قوي جدًا على ارتباط خطي.</li>
+<li>يبعد التقدير <span class="math inline">\(-9.30\)</span> عن الميل الحقيقي 1.6 وحدة، ومع ذلك تغطي فترة 95% القيمة <span class="math inline">\(-7.7\)</span>، ولا يرفضها اختبار <span class="math inline">\(H_0\!: \beta_1 = -7.7\)</span> (<span class="math inline">\(t = -1.493\)</span>، <span class="math inline">\(p = 0.149\)</span>). قد تكون عيّنة واحدة بعيدة عن الحقيقة؛ والفترة تأخذ ذلك في الحسبان.</li>
+<li>تغطي الفترات الثلاث كلها قيمها الحقيقية. ويحدث ذلك لكل فترة في نحو 95% من العيّنات؛ ويتحقق التمرين ج.2 من ذلك بالمحاكاة.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="6" id="worked-example-2-auto-mpg"><span class="header-section-number">6</span> مثال محلول 2: Auto MPG</h2>
+<p>لانحدار mpg على الوزن (بآلاف الأرطال)، <span class="math inline">\(n = 398\)</span> و<span class="math inline">\(t_{396;\,0.975} = 1.966\)</span>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col"></th>
+<th scope="col">التقدير</th>
+<th scope="col">الخطأ المعياري</th>
+<th scope="col"><span class="math inline">\(t\)</span></th>
+<th scope="col">فترة الثقة 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\beta_0\)</span></td>
+<td>46.317</td>
+<td>0.795</td>
+<td>58.24</td>
+<td>(44.754, 47.881)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\beta_1\)</span></td>
+<td>−7.677</td>
+<td>0.257</td>
+<td>−29.81</td>
+<td>(−8.183, −7.170)</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="math inline">\(F = 888.85 = (-29.81)^2\)</span>، وفترة 95% للتباين <span class="math inline">\(\sigma^2\)</span> هي <span class="math inline">\((16.50, 21.81)\)</span>. ويعطي اختبار الادعاء «<span class="math inline">\(\beta_1 = -8\)</span>» القيمتين <span class="math inline">\(t = 1.256\)</span> و<span class="math inline">\(p = 0.210\)</span>: فالبيانات متوافقة مع ميل قدره <span class="math inline">\(-8\)</span> ميل لكل غالون لكل 1000 رطل.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;)
+fit_auto &lt;- lm(mpg ~ I(weight / 1000), data = auto)
+summary(fit_auto)$coefficients
+confint(fit_auto)
+anova(fit_auto)
+b1 &lt;- coef(fit_auto)[[2]]; se1 &lt;- coef(summary(fit_auto))[2, 2]
+t8 &lt;- (b1 - (-8)) / se1
+c(t = t8, p = 2 * pt(-abs(t8), df.residual(fit_auto)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses slr_inference from Section 5 (run that code first).
+import pandas as pd
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;)
+xa = auto[&quot;weight&quot;].to_numpy() / 1000
+ya = auto[&quot;mpg&quot;].to_numpy()
+ra = slr_inference(xa, ya)
+print(f&quot;b0 = {ra[&#39;b0&#39;]:.4f} (se {ra[&#39;se0&#39;]:.4f}), 95% CI ({ra[&#39;ci0&#39;][0]:.4f}, {ra[&#39;ci0&#39;][1]:.4f})&quot;)
+print(f&quot;b1 = {ra[&#39;b1&#39;]:.4f} (se {ra[&#39;se1&#39;]:.4f}), t = {ra[&#39;t1&#39;]:.4f}, 95% CI ({ra[&#39;ci1&#39;][0]:.4f}, {ra[&#39;ci1&#39;][1]:.4f})&quot;)
+print(f&quot;F = {ra[&#39;F&#39;]:.2f}; 95% CI for sigma^2: ({ra[&#39;ci_sigma2&#39;][0]:.4f}, {ra[&#39;ci_sigma2&#39;][1]:.4f})&quot;)
+r8 = slr_inference(xa, ya, beta10=-8)
+print(f&quot;H0: beta1 = -8: t = {r8[&#39;t1&#39;]:.4f}, p = {r8[&#39;p1&#39;]:.4f}&quot;)</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>b0 = 46.3174 (se 0.7952), 95% CI (44.7539, 47.8808)
+b1 = -7.6766 (se 0.2575), t = -29.8136, 95% CI (-8.1828, -7.1704)
+F = 888.85; 95% CI for sigma^2: (16.4997, 21.8077)
+H0: beta1 = -8: t = 1.2559, p = 0.2099</code></pre>
+</details>
+</div>
+<div class="example-box esa-callout-warning">
+<p class="esa-box-title">
+<strong>هل يمكن الوثوق بهذه الفترات في Auto MPG؟</strong>
+</p>
+<p>بيّن الدرسان 1.1 و1.4 أن تباين الأخطاء يتناقص مع الوزن وأن دالة المتوسط منحنية. فالفترات أعلاه تقوم إذن على افتراضات تخالفها البيانات بوضوح. فما مقدار أهمية ذلك؟ تُبقي محاكاةٌ على الأوزان المشاهدة وعددها 398 وعلى المتوسط ذي الخط المستقيم، لكنها تجعل الانحراف المعياري للأخطاء يتغير مع الوزن (10,000 مجموعة بيانات، البذرة 2026):</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">الانحراف المعياري للأخطاء</th>
+<th scope="col">التغطية الفعلية لفترة «95%» للميل <span class="math inline">\(\beta_1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ثابت، <span class="math inline">\(\sigma = 4.34\)</span> (A2 متحقق)</td>
+<td>0.951</td>
+</tr>
+<tr class="even">
+<td>يتناقص مع الوزن، <span class="math inline">\(\max(9.5 - 1.5x, 1)\)</span>، كما في البيانات الحقيقية</td>
+<td>0.968</td>
+</tr>
+<tr class="odd">
+<td>يتزايد مع الوزن، <span class="math inline">\(0.5 + 1.2(x - 1.6)\)</span></td>
+<td>0.880</td>
+</tr>
+</tbody>
+</table></div>
+<p>مع النمط الظاهر في البيانات الحقيقية تكون الفترة المعتادة متحفظة بالمصادفة (أوسع من اللازم)؛ ومع النمط المعاكس لا تغطي الميل الحقيقي إلا في 88% من الحالات. ولا يمكن معرفة اتجاه الخطأ دون فحص البيانات، ولهذا تقدّم الوحدة 3 التشخيص وأخطاء معيارية لا تعتمد على A2.</p>
+</div>
+<h3 data-number="6.1" id="interpretation-in-context"><span class="header-section-number">6.1</span> التفسير في السياق</h3>
+<blockquote>
+<p>بين السيارات الـ 398 يرتبط كل 1000 رطل إضافي بمتوسط اقتصاد وقود أقل بمقدار 7.7 أميال لكل غالون (فترة الثقة 95%: أقل بمقدار 7.2 إلى 8.2)، بافتراض متوسط على خط مستقيم وتباين ثابت للأخطاء. ولأن التباين يتناقص بوضوح مع الوزن ينبغي التعامل مع هذه الفترة على أنها تقريبية؛ أما الارتباط نفسه فلا لبس فيه (<span class="math inline">\(t = -29.8\)</span>).</p>
+</blockquote>
+<h2 class="esa-lesson-anchor" data-number="7" id="common-misconceptions"><span class="header-section-number">7</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«<span class="math inline">\(p &lt; 0.001\)</span>، إذن الأثر كبير.»</strong> تقيس القيمة <span class="math inline">\(p\)</span> عدم التوافق مع <span class="math inline">\(H_0\)</span> لا الحجم. اذكر الفترة.</li>
+<li><strong>«<span class="math inline">\(p = 0.21\)</span> للفرضية <span class="math inline">\(H_0\!: \beta_1 = -8\)</span> تبرهن أن <span class="math inline">\(\beta_1 = -8\)</span>.»</strong> عدم رفض <span class="math inline">\(H_0\)</span> يعني أن البيانات متوافقة معها، ومع كل قيمة أخرى في فترة الثقة.</li>
+<li><strong>«هناك احتمال 95% أن يقع <span class="math inline">\(\beta_1\)</span> في هذه الفترة.»</strong> تشير نسبة 95% إلى سلوك الإجراء على المدى الطويل.</li>
+<li><strong>«يتطلب اختبار <span class="math inline">\(t\)</span> أن يكون <span class="math inline">\(y\)</span> طبيعيًا.»</strong> بل يتطلب <strong>أخطاءً</strong> طبيعية (وتقريبًا فقط في العيّنات الكبيرة).</li>
+<li><strong>«إذا اختلت الافتراضات كانت الفترات دائمًا أضيق من اللازم.»</strong> قد تكون أضيق من اللازم أو أوسع منه؛ ويعتمد الاتجاه على نمط المخالفة.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="8" id="key-takeaways"><span class="header-section-number">8</span> أهم النقاط</h2>
+<ul>
+<li>تحت <span dir="ltr" style="white-space:nowrap">A1–A4</span> يكون <span class="math inline">\((\hat\beta_j - \beta_j)/\operatorname{se}(\hat\beta_j) \sim t_{n-2}\)</span>، لأن <span class="math inline">\(\hat\beta_j\)</span> طبيعي ومستقل عن <span class="math inline">\(\mathrm{SSE} \sim \sigma^2\chi^2_{n-2}\)</span>.</li>
+<li>فترات الثقة هي <span class="math inline">\(\hat\beta_j \pm t_{n-2;\,1-\alpha/2}\operatorname{se}(\hat\beta_j)\)</span>؛ وهي مجموعات القيم التي لا يرفضها اختبار ثنائي الطرف.</li>
+<li>في الانحدار البسيط يتطابق اختبار <span class="math inline">\(F\)</span> واختبار <span class="math inline">\(t\)</span> للفرضية <span class="math inline">\(\beta_1 = 0\)</span> واختبار <span class="math inline">\(\rho = 0\)</span>: <span class="esa-long-math"><span class="math inline">\(F = t^2 = (n-2)R^2/(1-R^2)\)</span>.</span></li>
+<li>اذكر التقديرات مع فتراتها وفسّر حجمها؛ فالدلالة الإحصائية ليست هي الأهمية.</li>
+<li>تشوّه مخالفات A2 أو A3 الأخطاء المعيارية في أي من الاتجاهين؛ فافحصها (الوحدة 3).</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="9" id="exercises"><span class="header-section-number">9</span> التمارين</h2>
+<h3 data-number="9.1" id="a.-conceptual"><span class="header-section-number">9.1</span> أ. تمارين مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). تذكر دراسة فيها <span class="math inline">\(n = 20\,000\)</span> ميلًا قدره 0.002 كغ لكل ساعة مشاهدة للتلفاز في الأسبوع، <span class="math inline">\(p = 0.001\)</span>. وتذكر أخرى فيها <span class="math inline">\(n = 30\)</span> ميلًا قدره 1.5 كغ لكل ساعة، <span class="math inline">\(p = 0.08\)</span>. أي النتيجتين أهم؟ وماذا تطلب من كل مؤلف أن يذكر؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>تعتمد الأهمية على الحجم والدقة، لا على القيمة <span class="math inline">\(p\)</span> وحدها. فالميل الأول مقدَّر بدقة لكنه لا يكاد يُذكر عمليًا؛ والثاني كبير لكنه غير دقيق، وبياناته متوافقة مع الصفر ومع آثار كبيرة. اطلب من كليهما التقدير مع فترة ثقة بوحدات ذات معنى، وتصميم الدراسة (رصدية أم تجريبية).</p>
+</details>
+<p><strong>أ.2</strong> (★). اشرح لماذا يكافئ رفض <span class="math inline">\(H_0\!: \beta_1 = 0\)</span> عند مستوى 5% ألا تحتوي فترة الثقة 95% للميل <span class="math inline">\(\beta_1\)</span> على الصفر.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>يرفض الاختبار إذا وفقط إذا كان <span class="math inline">\(|\hat\beta_1 - 0|/\operatorname{se}(\hat\beta_1) &gt; t_{n-2;0.975}\)</span>، أي إذا وفقط إذا كان <span class="esa-long-math"><span class="math inline">\(0 \notin [\hat\beta_1 - t_{n-2;0.975}\operatorname{se},\ \hat\beta_1 + t_{n-2;0.975}\operatorname{se}]\)</span>.</span></p>
+</details>
+<h3 data-number="9.2" id="b.-mathematical"><span class="header-section-number">9.2</span> ب. تمارين رياضية</h3>
+<p><strong>ب.1</strong> (★★). بيّن أن <span class="math inline">\(\operatorname{Cov}(e_i, \hat\beta_1) = 0\)</span> لكل <span class="math inline">\(i\)</span>، واشرح لماذا يستلزم ذلك تحت افتراض الطبيعية استقلال <span class="math inline">\(\mathrm{SSE}\)</span> عن <span class="math inline">\(\hat\beta_1\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>انظر اشتقاق النظرية 1.7.1، الجزء <span dir="ltr" style="white-space:nowrap">(c)</span>: <span class="esa-long-math"><span class="math inline">\(\operatorname{Cov}(e_i, \hat\beta_1) = \operatorname{Cov}(y_i, \hat\beta_1) - \operatorname{Cov}(\bar y, \hat\beta_1) - (x_i - \bar x)\operatorname{Var}(\hat\beta_1) = \sigma^2 k_i - 0 - (x_i - \bar x)\sigma^2/S_{xx} = 0\)</span>.</span> وتحت افتراض الطبيعية يكون المتجه <span class="math inline">\((e_1, \dots, e_n, \hat\beta_1)\)</span> طبيعيًا متعدد المتغيرات، ولذلك تستلزم التغايرات الصفرية استقلال <span class="math inline">\(\hat\beta_1\)</span> عن متجه البواقي كله، ومن ثم عن أي دالة في البواقي مثل <span class="math inline">\(\mathrm{SSE}\)</span>.</p>
+</details>
+<p><strong>ب.2</strong> (★★). برهن أن <span class="math inline">\(F = (n-2)R^2/(1 - R^2)\)</span>. واحسب <span class="math inline">\(F\)</span> لبيانات Auto MPG (<span class="math inline">\(n = 398\)</span>، <span class="math inline">\(R^2 = 0.691793\)</span>)، وقارنها بجدول تحليل التباين.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="esa-long-math"><span class="math inline">\(F = \mathrm{SSR}/(\mathrm{SSE}/(n-2)) = (n-2)(\mathrm{SSR}/\mathrm{SST})/(\mathrm{SSE}/\mathrm{SST}) = (n-2)R^2/(1-R^2)\)</span>.</span> وعدديًا <span class="esa-long-math"><span class="math inline">\(396 \times 0.691793/0.308207 = 888.85\)</span>،</span> كما في جدول تحليل التباين.</p>
+</details>
+<p><strong>ب.3</strong> (★★★). بيّن أن الطول المتوقع لفترة ثقة <span class="math inline">\(100(1-\alpha)\%\)</span> للميل <span class="math inline">\(\beta_1\)</span> هو <span class="math inline">\(2\,t_{n-2;1-\alpha/2}\,E(\hat\sigma)/\sqrt{S_{xx}}\)</span>. كيف يعتمد الطول على <span class="math inline">\(n\)</span> وعلى انتشار <span class="math inline">\(x\)</span>؟ (يمكنك استخدام <span class="math inline">\(E(\hat\sigma) &lt; \sigma\)</span> دون حسابه بدقة.)</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>الطول هو <span class="math inline">\(2t_{n-2;1-\alpha/2}\hat\sigma/\sqrt{S_{xx}}\)</span>؛ و<span class="math inline">\(\hat\sigma\)</span> وحده عشوائي، فالطول المتوقع هو <span class="math inline">\(2t_{n-2;1-\alpha/2}E(\hat\sigma)/\sqrt{S_{xx}}\)</span>. وعندما يكبر <span class="math inline">\(n\)</span> يتناقص <span class="math inline">\(t_{n-2;1-\alpha/2}\)</span> نحو <span class="math inline">\(z_{1-\alpha/2}\)</span>، ويزداد <span class="math inline">\(S_{xx}\)</span> متناسبًا تقريبًا مع <span class="math inline">\(n\)</span> (عند انتشار ثابت للمتنبئ <span class="math inline">\(x\)</span>)، فيتناقص الطول مثل <span class="math inline">\(1/\sqrt n\)</span>. ويزيد انتشار أوسع للمتنبئ <span class="math inline">\(x\)</span> قيمة <span class="math inline">\(S_{xx}\)</span> ويقصّر الفترة، كما في الدرس 1.4.</p>
+</details>
+<h3 data-number="9.3" id="c.-computational"><span class="header-section-number">9.3</span> ج. تمارين حسابية</h3>
+<p><strong>ج.1</strong> (★). احسب للبيانات التعليمية فترتي الثقة 90% و99% للميل <span class="math inline">\(\beta_1\)</span>. أيهما تحتوي على القيمة الحقيقية <span class="math inline">\(-7.7\)</span>؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>مع <span class="math inline">\(t_{23;0.95} = 1.7139\)</span> و<span class="math inline">\(t_{23;0.995} = 2.8073\)</span>: فترة الثقة 90% هي <span class="math inline">\((-11.134, -7.464)\)</span>؛ وفترة الثقة 99% هي <span class="math inline">\((-12.305, -6.293)\)</span>. وتحتوي الفترتان كلتاهما على <span class="math inline">\(-7.7\)</span>. ويتفق ذلك مع <span class="math inline">\(p = 0.149\)</span> للفرضية <span class="math inline">\(H_0\!: \beta_1 = -7.7\)</span>: فلا تُرفض الفرضية عند مستوى 10% أو 1%. ولا تُرفض إلا عند مستويات أعلى من 14.9%؛ فمثلًا لا تحتوي فترة الثقة 80%، وهي <span class="math inline">\((-10.712, -7.886)\)</span>، على <span class="math inline">\(-7.7\)</span>. (في R: <code dir="ltr">confint(fit, level = 0.90)</code>.)</p>
+</details>
+<p><strong>ج.2</strong> (★★). <em>التغطية بالمحاكاة.</em> ثبّت قيم <span class="math inline">\(x\)</span> الخمس والعشرين لتصميم مسحوب من <span dir="ltr" style="white-space:nowrap">Uniform(1.6, 5.1)</span>، وولّد بالمحاكاة 10,000 مجموعة بيانات من <span class="math inline">\(y = 46 - 7.7x + \varepsilon\)</span>، حيث <span class="math inline">\(\varepsilon \sim N(0, 16)\)</span> (البذرة 2026). قدّر تغطية فترة 95% للميل <span class="math inline">\(\beta_1\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل (Python)
+</summary>
+<pre class="python"><code>import numpy as np
+from scipy import stats
+rng = np.random.default_rng(2026)
+n, R = 25, 10_000
+X = rng.uniform(1.6, 5.1, n)
+Sxx = np.sum((X - X.mean())**2); k = (X - X.mean()) / Sxx
+Y = 46 - 7.7 * X + rng.normal(0, 4, size=(R, n))
+b1 = Y @ k; b0 = Y.mean(axis=1) - b1 * X.mean()
+s2 = ((Y - b0[:, None] - b1[:, None] * X)**2).sum(axis=1) / (n - 2)
+covered = np.abs(b1 + 7.7) &lt;= stats.t.ppf(0.975, n - 2) * np.sqrt(s2 / Sxx)
+print(round(covered.mean(), 4))</code></pre>
+<p>المخرجات: 0.947. تتفق التغطية المقدَّرة مع القيمة الاسمية 95% في حدود خطأ المحاكاة (الخطأ المعياري لنسبة قريبة من 0.95 من 10,000 تكرار هو نحو 0.002).</p>
+</details>
+<p><strong>ج.3</strong> (★★). اختبر لبيانات Auto MPG الفرضية <span class="math inline">\(H_0\!: \beta_1 = -8\)</span> مقابل <span class="math inline">\(H_1\!: \beta_1 &gt; -8\)</span> (تفقد السيارات الأثقل <em>أقل</em> من 8 أميال لكل غالون لكل 1000 رطل). اذكر القيمة <span class="math inline">\(p\)</span> أحادية الطرف واكتب الاستنتاج بالكلمات.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="esa-long-math"><span class="math inline">\(t = (-7.67661 + 8)/0.257487 = 1.256\)</span></span> بدرجات حرية 396؛ والقيمة أحادية الطرف <span class="esa-long-math"><span class="math inline">\(p = P(t_{396} \ge 1.256) = 0.105\)</span>.</span> لا تقدّم البيانات دليلًا مقنعًا على أن النقص أقل من 8 أميال لكل غالون لكل 1000 رطل (تحت افتراضات النموذج التي بيّن الدرس 1.4 أنها هنا تقريبية فقط).</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="10" id="references"><span class="header-section-number">10</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 2, Inferences in Regression and Correlation Analysis.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 2, Simple Linear Regression (hypothesis testing; interval estimation).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Seber, G. A. F., &amp; Lee, A. J. (2003). <em>Linear Regression Analysis</em> (2nd ed.). Wiley. — Chapter 3, Linear Regression: Estimation and Distribution Theory (distribution of SSE; independence).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Wasserstein, R. L., &amp; Lazar, N. A. (2016). The ASA statement on p-values: Context, process, and purpose. <em>The American Statistician</em>, 70(2), 129–133.</span></li>
+<li style="overflow-wrap:anywhere"><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-1/goodness-of-fit/">→ الدرس 1.6: جودة الملاءمة</a> <a class="btn" href="/ar/courses/regression/module-1/confidence-and-prediction-intervals/">التالي: الدرس 1.8 ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Formulas run from left to right in the Arabic text, also when they scroll. */
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  /* Long formulas inside a sentence: on phones they get their own line and scroll sideways; on wide screens nothing changes. */
+  @media (max-width:760px){.esa-course-lesson .esa-long-math{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;margin:.35rem 0;padding:.1rem 0}}
+</style>

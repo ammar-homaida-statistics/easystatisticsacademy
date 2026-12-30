@@ -36,6 +36,7 @@ translation_pair: robust-alternatives
 
 <h2>4. المعلمية مقابل اللامعلمية</h2>
 <div class="table-wrap"><table>
+<caption>مقارنة الطرق المعلمية باللامعلمية</caption>
 <thead><tr><th scope="col">الخاصية</th><th scope="col">الطرق المعلمية</th><th scope="col">الطرق اللامعلمية</th></tr></thead>
 <tbody>
 <tr><td>افتراضات التوزيع</td><td>أقوى</td><td>أضعف</td></tr>
@@ -50,6 +51,7 @@ translation_pair: robust-alternatives
 <h2>6. المتوسط مقابل الوسيط</h2>
 <p>من أبسط الأمثلة مقاييس النزعة المركزية:</p>
 <div class="table-wrap"><table>
+<caption>حساسية المتوسط والوسيط للقيم المتطرفة</caption>
 <thead><tr><th scope="col">الإحصاءة</th><th scope="col">الحساسية للقيم المتطرفة</th></tr></thead>
 <tbody><tr><td>المتوسط</td><td>عالية</td></tr><tr><td>الوسيط</td><td>منخفضة</td></tr></tbody></table></div>
 <p>لذلك يُعدّ الوسيط غالبًا مقياسًا أكثر حصانة للنزعة المركزية.</p>
@@ -67,7 +69,7 @@ translation_pair: robust-alternatives
 
 <h3>اختبارات الرتب لا تعالج عدم تساوي التباينات</h3>
 <p>تُحسب القيمة الاحتمالية لاختبار مان–ويتني بافتراض أن للمجموعتين التوزيع نفسه. فإذا تساوى الوسيطان ولم يتساوَ التباينان، فقد يرفض الاختبار، بوصفه اختبارًا للوسيطين، أكثر بكثير أو أقل بكثير مما ينبغي. وفي الجدول تتبع المجموعتان التوزيع الطبيعي بالمتوسط نفسه والوسيط نفسه، فكل رفض عند مستوى 5% نتيجة إيجابية كاذبة.</p>
-<div class="table-wrap"><table style="display:table;min-width:0;white-space:normal"><thead><tr><th scope="col">حجما العيّنتين</th><th scope="col">الانحرافان المعياريان</th><th scope="col">مان–ويتني</th><th scope="col">اختبار ويلش</th></tr></thead><tbody><tr><td><span dir="ltr">40, 10</span></td><td><span dir="ltr">1, 1</span></td><td><span dir="ltr">4.8%</span></td><td><span dir="ltr">5.2%</span></td></tr><tr><td><span dir="ltr">40, 10</span></td><td><span dir="ltr">1, 3</span></td><td><span dir="ltr">13.3%</span></td><td><span dir="ltr">5.1%</span></td></tr><tr><td><span dir="ltr">10, 40</span></td><td><span dir="ltr">1, 3</span></td><td><span dir="ltr">0.9%</span></td><td><span dir="ltr">5.0%</span></td></tr></tbody></table></div>
+<div class="table-wrap"><table style="display:table;min-width:0;white-space:normal"><caption>معدلات الرفض مع تباينات غير متساوية</caption><thead><tr><th scope="col">حجما العيّنتين</th><th scope="col">الانحرافان المعياريان</th><th scope="col">مان–ويتني</th><th scope="col">اختبار ويلش</th></tr></thead><tbody><tr><td><span dir="ltr">40, 10</span></td><td><span dir="ltr">1, 1</span></td><td><span dir="ltr">4.8%</span></td><td><span dir="ltr">5.2%</span></td></tr><tr><td><span dir="ltr">40, 10</span></td><td><span dir="ltr">1, 3</span></td><td><span dir="ltr">13.3%</span></td><td><span dir="ltr">5.1%</span></td></tr><tr><td><span dir="ltr">10, 40</span></td><td><span dir="ltr">1, 3</span></td><td><span dir="ltr">0.9%</span></td><td><span dir="ltr">5.0%</span></td></tr></tbody></table></div>
 <p class="muted-mini">محاكاة بعدد 100,000 زوج من العيّنات لكل صف (التقريب الطبيعي مع تصحيح الاستمرارية)، وخطأ المحاكاة نحو 0.1 نقطة مئوية. وعند مقارنة متوسطين بتباينين غير متساويين يكون اختبار ويلش لـ t هو الخيار الافتراضي الأفضل.</p>
 
 <h2>10. اختبار ويلكوكسون للرتب ذات الإشارة</h2>

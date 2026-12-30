@@ -214,6 +214,7 @@ H_1:\mu_1-\mu_2\ne0
     <div class="table-wrap">
 
       <table>
+        <caption>Alternative hypotheses for two means</caption>
 
         <thead>
           <tr>
@@ -577,6 +578,7 @@ H_0
     <div class="table-wrap">
 
       <table>
+        <caption>Paired and two-sample t tests compared</caption>
 
         <thead>
 

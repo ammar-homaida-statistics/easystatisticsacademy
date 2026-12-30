@@ -428,6 +428,7 @@ translation_pair: sample-size-for-mean
     <div class="table-wrap">
 
       <table>
+        <caption>Margin of error and relative sample size</caption>
 
         <thead>
           <tr>
@@ -487,6 +488,7 @@ translation_pair: sample-size-for-mean
 
     <section class="concept-box" id="esa-tss-lab" aria-labelledby="esa-tss-heading" style="min-width:0;overflow-wrap:anywhere">
       <h2 id="esa-tss-heading">Interactive Sample-Size Planner for a t Test</h2>
+      <p><strong>For one sample or for pairs only.</strong> Two independent groups need a different calculation, shown below the planner.</p>
       <p>When σ is unknown, the test uses the Student t statistic, and its power follows the <strong>noncentral t distribution</strong> with <span dir="ltr">n − 1</span> degrees of freedom and noncentrality <span dir="ltr">d√n</span>, where <span dir="ltr">d = (μ − μ₀)/σ</span> is the standardized effect assumed for planning. The laboratory searches for the smallest n whose exact power reaches the target and compares it with the familiar normal formula.</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px">
         <label for="esa-tss-d">Standardized effect d (0.05–3)<input id="esa-tss-d" type="number" min="0.05" max="3" step="0.05" value="0.5" style="width:100%"></label>
@@ -505,6 +507,25 @@ translation_pair: sample-size-for-mean
       <p class="muted-mini">Here k = 2 for a two-sided test and k = 1 for a one-sided test. Assumptions: independent observations from a normal population (or paired differences that are approximately normal — the same calculation applies to a paired t test with d = μ_d/σ_d). The planning effect d must be chosen on substantive grounds; using an effect estimated from a small pilot study usually makes the plan optimistic. Exact values agree with <code>scipy.stats.nct</code> and with simulated rejection rates. The two-sided power includes the small probability of rejecting in the wrong direction.</p>
     </section>
     <script defer src="/js/t-sample-size-planner.js"></script>
+
+    <h2 id="two-independent-groups">Comparing Two Independent Groups</h2>
+
+    <p>
+      When two independent groups are compared, both means vary, so more observations are needed. With equal groups, the normal formula for the size of <strong>each group</strong> is
+      <span style="white-space:nowrap">2(z₁₋α/₂ + z₁₋β)²/d²</span>, where d is the difference between the population means divided by the common standard deviation.
+    </p>
+
+    <p>
+      Example: d = 0.5, two-sided α = 0.05 and power 0.80. The formula gives 62.8, so 63 per group. The exact calculation for the t test gives 64 per group, 128 observations in total.
+    </p>
+
+    <p>
+      For the same d, the planner above gives 34. This is correct for one sample or for 34 pairs. With 34 observations in each of two independent groups the power is only 53%.
+    </p>
+
+    <p>
+      The <a href="/inference/power-sample-size/summary/">Power and Sample Size summary</a> has a table for other values of d.
+    </p>
 
     <h2>The Role of Effect Size</h2>
 
@@ -555,6 +576,7 @@ translation_pair: sample-size-for-mean
     <div class="table-wrap">
 
       <table>
+        <caption>Critical z values by confidence level</caption>
 
         <thead>
           <tr>

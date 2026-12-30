@@ -36,6 +36,7 @@ translation_pair: common-mistakes-and-interpretation
 <h2>5. الخطأ الثاني: «الفترة الأوسع تعني تقديرًا أدق»</h2>
 <p>الفترات الأوسع تدل على عدم يقين أكبر، أي دقة أقل، لا صحة أكبر.</p>
 <div class="table-wrap"><table>
+<caption>معنى الفترات الضيقة والواسعة</caption>
 <thead><tr><th scope="col">نوع الفترة</th><th scope="col">المعنى</th></tr></thead>
 <tbody>
 <tr><td>ضيقة</td><td>تقدير أدق</td></tr>

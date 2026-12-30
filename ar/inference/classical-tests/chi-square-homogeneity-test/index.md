@@ -84,7 +84,7 @@ r_{ij}=\frac{O_{ij}-E_{ij}}{\sqrt{E_{ij}\left(1-\frac{R_i}{N}\right)\left(1-\fra
 <p id="esa-hom-warning" role="status" aria-live="polite">جميع التكرارات المتوقعة لا تقل عن 5.</p>
 <p id="esa-hom-decision">عند α = 0.05 لا نرفض تساوي توزيعات الفئات.</p>
 <h4>أي الخلايا تقود الفرق؟ البواقي المعدّلة</h4>
-<div class="table-wrap"><table id="esa-hom-residuals"></table></div>
+<div class="table-wrap"><table id="esa-hom-residuals"><caption>التكرارات المشاهدة لكل مجموعة وفئة</caption></table></div>
 <p id="esa-hom-residual-note">3 من 9 خلايا لها |r| &gt; 2.</p>
 </section>
 <p class="muted-mini">التكرار المتوقع للخلية <strong>(i,j)</strong> هو <strong>(مجموع الصف × مجموع العمود) / N</strong>، ودرجات الحرية <strong>(الصفوف − 1)(الأعمدة − 1)</strong>. القيمة الاحتمالية هي الطرف الأيمن التقريبي دون تصحيح ييتس. تُرفض الجداول التي فيها صف أو عمود أصفاره كاملة لأن التكرارات المتوقعة تنعدم.</p>
