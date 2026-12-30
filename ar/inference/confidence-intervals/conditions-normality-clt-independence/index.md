@@ -47,6 +47,7 @@ translation_pair: conditions-normality-clt-independence
 
 <h2>8. أثر حجم العيّنة</h2>
 <div class="table-wrap"><table>
+<caption>حجم العيّنة وجودة التقريب الطبيعي</caption>
 <thead><tr><th scope="col">حجم العيّنة</th><th scope="col">التقريب الطبيعي</th></tr></thead>
 <tbody>
 <tr><td>صغير</td><td>قد يكون ضعيفًا</td></tr>

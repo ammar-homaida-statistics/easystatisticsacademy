@@ -456,6 +456,7 @@ n_0\propto\frac{1}{E^2}
     <div class="table-wrap">
 
       <table>
+        <caption>Margin of error and relative sample size</caption>
 
         <thead>
           <tr>
@@ -563,6 +564,19 @@ p_{\mathrm{plan}}=0.5
       Consequently, required sample sizes also depend on the expected baseline proportion.
     </p>
 
+    <p>
+      The direction depends on how the target effect is stated. The numbers below are sizes per group for comparing two proportions (two-sided α = 0.05, power 0.80, formula in the next section).
+    </p>
+
+    <ul class="bullets">
+      <li><strong>Fixed difference of 2 percentage points:</strong> 769 from a baseline of 1%, 3,841 from 10%, and 9,806 from 50%.</li>
+      <li><strong>Fixed relative increase of 10%:</strong> 163,095 from a baseline of 1%, 14,751 from 10%, and 1,565 from 50%.</li>
+    </ul>
+
+    <p>
+      A 10% relative increase from 1% is a change to only 1.1%, a difference of 0.1 percentage points. Rare outcomes therefore need very large studies when the target is a relative change.
+    </p>
+
     <h2>A Formula for Comparing Two Proportions</h2>
 
     <p>
@@ -637,6 +651,10 @@ n=\frac{\left[1.95996\sqrt{0.18795}+0.84162\sqrt{0.1879}\right]^2}{0.01^2}\appro
 
     <p>
       which explains why many polls collect roughly one thousand respondents.
+    </p>
+
+    <p>
+      This margin applies to one share. For the <strong>lead</strong> of one candidate over another in the same poll, the margin is about twice as large: ±6 percentage points when both are near 50% and n = 1,068. Neither margin includes errors from nonresponse or from an incomplete list of voters.
     </p>
 
     <h2>A/B Testing Example</h2>

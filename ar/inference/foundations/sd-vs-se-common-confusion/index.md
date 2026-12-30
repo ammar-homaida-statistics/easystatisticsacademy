@@ -141,6 +141,7 @@ translation_pair: inf-sd-vs-se-common-confusion
     <div class="table-wrap">
 
       <table>
+        <caption>السؤال الذي يجيب عنه كل من الانحراف المعياري والخطأ المعياري</caption>
 
         <thead>
 
@@ -334,6 +335,7 @@ translation_pair: inf-sd-vs-se-common-confusion
     <div class="table-wrap">
 
       <table>
+        <caption>مقياس الانتشار لكل توزيع</caption>
 
         <thead>
 
@@ -371,6 +373,7 @@ translation_pair: inf-sd-vs-se-common-confusion
     <div class="table-wrap">
 
       <table>
+        <caption>غرض ذكر كل مقياس</caption>
 
         <thead>
 

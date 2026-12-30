@@ -132,7 +132,7 @@ translation_pair: advanced-path-hub
         <div class="card card-highlight">
       <div class="pill">التطبيق</div>
       <h3>خطوات عمل متقدمة</h3>
-      <p class="muted-mini">نظرة عامة على منهج البرمجيات؛ توجد خمسة أدلة تمهيدية، والأدلة المتقدمة مخطط لها.</p>
+      <p class="muted-mini">نظرة عامة على منهج البرمجيات؛ توجد ستة أدلة تمهيدية، والأدلة المتقدمة مخطط لها.</p>
       <p>اجمع بين النظرية والتنفيذ.</p>
 
       <ul class="bullets">

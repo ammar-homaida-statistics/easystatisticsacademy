@@ -349,6 +349,7 @@ translation_pair: inf-what-makes-good-estimator
     <div class="table-wrap">
 
       <table>
+        <caption>Quality of an estimator by bias and variance</caption>
 
         <thead>
 
@@ -400,6 +401,7 @@ translation_pair: inf-what-makes-good-estimator
 
     <div class="table-wrap">
       <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+        <caption>Bias, standard error and mean squared error of two estimators</caption>
         <thead><tr><th scope="col">Estimator</th><th scope="col">Bias</th><th scope="col">SE</th><th scope="col">MSE</th></tr></thead>
         <tbody>
           <tr><td>A</td><td>0</td><td>5</td><td>0 + 25 = 25</td></tr>

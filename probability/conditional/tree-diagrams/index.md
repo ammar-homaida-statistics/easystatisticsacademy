@@ -43,7 +43,9 @@ math: true
       <span class="badge">Visualization</span>
     </div>
 
-    <h1>Tree Diagrams</h1><p><a href="/ar/probability/conditional/tree-diagrams/" lang="ar" dir="rtl">اقرأ الدرس بالعربية</a></p>
+    <h1>Tree Diagrams</h1>
+{% include lab-noscript.html %}
+<p><a href="/ar/probability/conditional/tree-diagrams/" lang="ar" dir="rtl">اقرأ الدرس بالعربية</a></p>
 
     <p class="lead">
       Conditional probability problems often involve multiple stages and possible pathways.
@@ -411,7 +413,18 @@ math: true
     </p>
 
     <p>
-      Tree diagrams display these changing probabilities clearly.
+      Two cards are drawn without replacement. The tree has four paths, and the second factor depends on the first card:
+    </p>
+
+    <div class="table-wrap"><table style="display:table;min-width:0;white-space:normal"><caption>The four paths for two cards</caption><thead><tr><th scope="col">Path</th><th scope="col">Product</th><th scope="col">Probability</th></tr></thead><tbody>
+<tr><td>Ace, then ace</td><td>4/52 × 3/51</td><td>0.0045</td></tr>
+<tr><td>Ace, then non-ace</td><td>4/52 × 48/51</td><td>0.0724</td></tr>
+<tr><td>Non-ace, then ace</td><td>48/52 × 4/51</td><td>0.0724</td></tr>
+<tr><td>Non-ace, then non-ace</td><td>48/52 × 47/51</td><td>0.8507</td></tr>
+</tbody></table></div>
+
+    <p>
+      The four probabilities add up to 1. Exactly one ace occurs on two paths: 0.0724 + 0.0724 = 0.1448. At least one ace has probability 1 − 0.8507 = 0.1493.
     </p>
 
     <h2>Visualizing Bayes' Theorem</h2>
@@ -439,6 +452,97 @@ math: true
     <p>
       Many Bayes' theorem problems become easier when drawn as trees.
     </p>
+
+    <!-- INTERACTIVE CONDITIONAL PROBABILITY TREE -->
+    <div class="concept-box esa-conditional-tree" id="esa-conditional-tree-explorer"
+         role="group" aria-labelledby="esa-conditional-tree-heading">
+      <h2 id="esa-conditional-tree-heading">Interactive Conditional Probability Tree</h2>
+      <p>Explore a hypothetical population of students. A student either studies or does not study,
+         and then either passes or does not pass. Multiply down a branch, add disjoint
+         passing branches, and use Bayes' theorem to reverse a conditional probability.</p>
+      <div class="esa-conditional-tree-fields">
+        <div>
+          <label for="esa-tree-study"><strong>Probability of studying:
+            <output id="esa-tree-study-value" for="esa-tree-study">0.60</output></strong></label>
+          <input id="esa-tree-study" type="range" min="0.05" max="0.95" step="0.05" value="0.6">
+        </div>
+        <div>
+          <label for="esa-tree-pass-study"><strong>Probability of passing given studying:
+            <output id="esa-tree-pass-study-value" for="esa-tree-pass-study">0.90</output></strong></label>
+          <input id="esa-tree-pass-study" type="range" min="0" max="1" step="0.05" value="0.9">
+        </div>
+        <div>
+          <label for="esa-tree-pass-no-study"><strong>Probability of passing given no studying:
+            <output id="esa-tree-pass-no-study-value" for="esa-tree-pass-no-study">0.40</output></strong></label>
+          <input id="esa-tree-pass-no-study" type="range" min="0" max="1" step="0.05" value="0.4">
+        </div>
+      </div>
+      <p class="muted-mini">All three sliders describe illustrative probabilities, not causal effects.
+         Each second-stage split has complementary pass and fail probabilities. The first-stage
+         branches have positive probability, so the input conditional probabilities are defined.</p>
+      <div class="esa-tree-results" role="status" aria-live="polite" aria-atomic="true">
+        <h3>Two-stage probability tree</h3>
+        <ul class="esa-tree-root">
+          <li>
+            <strong>Studies — P(Study) = <output id="esa-tree-p-study">0.6000</output></strong>
+            <ul>
+              <li>Pass: P(Pass | Study) = <output id="esa-tree-p-pass-study">0.9000</output>
+                <span class="esa-tree-path">Joint P(Study and Pass) = <output id="esa-tree-joint-study-pass">0.5400</output></span>
+              </li>
+              <li>No pass: P(No Pass | Study) = <output id="esa-tree-p-fail-study">0.1000</output>
+                <span class="esa-tree-path">Joint P(Study and No Pass) = <output id="esa-tree-joint-study-fail">0.0600</output></span>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <strong>No study — P(No Study) = <output id="esa-tree-p-no-study">0.4000</output></strong>
+            <ul>
+              <li>Pass: P(Pass | No Study) = <output id="esa-tree-p-pass-no-study">0.4000</output>
+                <span class="esa-tree-path">Joint P(No Study and Pass) = <output id="esa-tree-joint-no-study-pass">0.1600</output></span>
+              </li>
+              <li>No pass: P(No Pass | No Study) = <output id="esa-tree-p-fail-no-study">0.6000</output>
+                <span class="esa-tree-path">Joint P(No Study and No Pass) = <output id="esa-tree-joint-no-study-fail">0.2400</output></span>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <h3>Follow the paths</h3>
+        <p><strong>Multiply:</strong> P(Study and Pass) = P(Study) × P(Pass | Study) =
+          <output id="esa-tree-multiply">0.5400</output>.</p>
+        <p><strong>Add:</strong> P(Pass) = P(Study and Pass) + P(No Study and Pass) =
+          <output id="esa-tree-total-pass">0.7000</output>.</p>
+        <p><strong>Bayes:</strong> P(Study | Pass) = P(Study and Pass) / P(Pass) =
+          <output id="esa-tree-bayes">0.7714</output>.</p>
+        <p id="esa-tree-undefined-note" hidden>
+          A reverse conditional probability given Pass is undefined when P(Pass) = 0:
+          an event with zero probability cannot be used as the conditioning event.</p>
+      </div>
+      <svg id="esa-tree-chart" role="img" viewBox="0 0 620 260" dir="ltr" style="display:block;width:100%;height:auto" aria-label="Four path probabilities"></svg>
+      <button id="esa-tree-reset" class="btn btn-outline" type="button">Reset probability tree</button>
+      <p class="muted-mini">The four final joint probabilities sum to 1 (apart from displayed rounding).
+         The same example is worked out in the <a href="/probability/conditional/law-of-total-probability/">Law of Total Probability</a> lesson.
+         See <a href="/probability/conditional/bayes-theorem/">Bayes' Theorem</a> to interpret the reverse conditional.</p>
+    </div>
+    <style>
+      #esa-conditional-tree-explorer {box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere}
+      #esa-conditional-tree-explorer .esa-conditional-tree-fields {
+        display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:14px;
+        margin:16px 0
+      }
+      #esa-conditional-tree-explorer .esa-conditional-tree-fields>div {min-width:0}
+      #esa-conditional-tree-explorer label {display:block;margin-bottom:10px}
+      #esa-conditional-tree-explorer input[type="range"] {box-sizing:border-box;display:block;width:100%;max-width:100%;min-width:0;margin:0;padding:0}
+      #esa-conditional-tree-explorer .esa-tree-root,
+      #esa-conditional-tree-explorer .esa-tree-root ul {list-style:none;padding:0;margin:12px 0}
+      #esa-conditional-tree-explorer .esa-tree-root>li {margin:14px 0;padding-left:12px;border-left:3px solid #64748b}
+      #esa-conditional-tree-explorer .esa-tree-root>li>ul {padding-left:12px;margin:8px 0;border-left:2px solid #0d9488}
+      #esa-conditional-tree-explorer .esa-tree-root>li>ul>li {margin:10px 0;padding-left:8px}
+      #esa-conditional-tree-explorer .esa-tree-path {display:block;font-size:.94em}
+      #esa-conditional-tree-explorer .esa-tree-results h3 {font-size:1.05em;margin:12px 0 6px}
+      #esa-conditional-tree-explorer .esa-tree-results p {margin:10px 0}
+      #esa-conditional-tree-explorer [hidden] {display:none!important}
+    </style>
+    <script defer src="/js/conditional-tree-explorer.js"></script>
 
     <h2>Tree Diagrams and Partitions</h2>
 

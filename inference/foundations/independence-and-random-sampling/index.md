@@ -400,6 +400,7 @@ translation_pair: inf-independence-and-random-sampling
     <div class="table-wrap">
 
       <table>
+        <caption>Purpose of random sampling and of random assignment</caption>
 
         <thead>
 

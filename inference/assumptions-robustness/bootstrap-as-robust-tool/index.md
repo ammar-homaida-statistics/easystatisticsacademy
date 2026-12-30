@@ -433,6 +433,7 @@ translation_pair: bootstrap
     <div class="table-wrap">
 
       <table>
+        <caption>Classical and bootstrap methods compared</caption>
 
         <thead>
           <tr>

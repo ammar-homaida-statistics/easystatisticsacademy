@@ -156,6 +156,7 @@ sidebar: false
     <div class="table-wrap">
 
       <table>
+        <caption>Product preference in each city</caption>
 
         <thead>
 
@@ -291,6 +292,7 @@ sidebar: false
     <div class="table-wrap">
 
       <table>
+        <caption>Reading the size of the chi-square statistic</caption>
 
         <thead>
           <tr>
@@ -350,7 +352,7 @@ sidebar: false
         <p id="esa-hom-decision">At α = 0.05, do not reject equal categorical distributions.</p>
         <h3>Which cells drive the difference? Adjusted residuals</h3>
         <div class="table-wrap">
-          <table id="esa-hom-residuals"></table>
+          <table id="esa-hom-residuals"><caption>Adjusted residual of each cell</caption></table>
         </div>
         <p id="esa-hom-residual-note">3 of 9 cells have |r| &gt; 2.</p>
       </section>
@@ -555,6 +557,7 @@ sidebar: false
     <div class="table-wrap">
 
       <table>
+        <caption>Independence test and homogeneity test compared</caption>
 
         <thead>
 

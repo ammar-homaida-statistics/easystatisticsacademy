@@ -156,6 +156,7 @@ translation_pair: effect-size
     <div class="table-wrap">
 
       <table>
+        <caption>The questions behind significance and effect size</caption>
 
         <thead>
           <tr>
@@ -280,6 +281,7 @@ translation_pair: effect-size
     <div class="table-wrap">
 
       <table>
+        <caption>Usual labels for Cohen's d</caption>
 
         <thead>
           <tr>

@@ -174,6 +174,7 @@ math: true
     <div class="table-wrap">
 
       <table>
+        <caption>Decisions and the two types of error</caption>
 
         <thead>
 
@@ -375,6 +376,7 @@ math: true
     <div class="table-wrap">
 
       <table>
+        <caption>Test results as decisions in a medical test</caption>
 
         <thead>
           <tr>
@@ -518,6 +520,7 @@ math: true
     <div class="table-wrap">
 
       <table>
+        <caption>Terms of testing and of the courtroom</caption>
 
         <thead>
           <tr>

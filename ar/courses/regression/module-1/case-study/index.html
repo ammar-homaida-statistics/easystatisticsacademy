@@ -1,0 +1,508 @@
+---
+layout: default
+title: "دراسة حالة: تحليل كامل بالانحدار البسيط — مقرر الانحدار، الدرس 1.9"
+description: "دراسة حالة بمستوى جامعي: تحليل كامل بالانحدار البسيط لبيانات Auto MPG من السؤال إلى التقرير، مع فحص البواقي وذكر القيود بأمانة، في R وPython."
+permalink: /ar/courses/regression/module-1/case-study/
+lang: ar
+sidebar: false
+learning_resource: true
+translation_pair: course-case-study
+math: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span> <span class="badge">تحليل الانحدار</span> <span class="badge">الوحدة 1 · الأسس</span> <span class="badge">الدرس 1.9</span>
+    </div>
+    <h1>الدرس 1.9 — دراسة حالة: تحليل كامل بالانحدار البسيط</h1>
+    <p><a href="/courses/regression/module-1/case-study/" lang="en" dir="ltr">English version</a></p>
+    <p class="lead">كل ما في الوحدة 1 في تحليل واحد: السؤال، والبيانات، والاستكشاف، والملاءمة، والتفسير، والاستدلال، والتنبؤ، وفحص البواقي، والتقرير.</p>
+    <p class="muted-mini">المستوى: متوسط · مدة الدراسة: 50 دقيقة مع تمرين مشروع · المتطلبات: الدروس من 1.1 إلى 1.8 · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-1/">دروس الوحدة 1</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-1-9.py">نص Python البرمجي</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-1-9.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#the-question">السؤال</a></li><li><a href="#step-1-know-the-data">الخطوة 1 — اعرف البيانات</a></li><li><a href="#step-2-explore-before-modelling">الخطوة 2 — استكشف قبل النمذجة</a></li><li><a href="#step-3-fit-the-model">الخطوة 3 — لائم النموذج</a></li><li><a href="#step-4-interpret-the-coefficients">الخطوة 4 — فسّر المعاملات</a></li><li><a href="#step-5-fit-and-inference">الخطوة 5 — الملاءمة والاستدلال</a></li><li><a href="#step-6-prediction">الخطوة 6 — التنبؤ</a></li><li><a href="#step-7-check-the-assumptions-a-first-look-at-the-residuals">الخطوة 7 — افحص الافتراضات: نظرة أولى إلى البواقي</a></li><li><a href="#step-8-report">الخطوة 8 — التقرير</a></li><li><a href="#step-9-what-module-1-cannot-do-and-where-the-course-goes-next">الخطوة 9 — ما لا تستطيعه الوحدة 1، وإلى أين يتجه المقرر</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تنفّذ تحليلًا كاملًا بالانحدار البسيط من السؤال إلى التقرير، مستخدمًا كل أدوات الوحدة 1؛</li>
+<li>تربط كل خطوة بالافتراضات التي تحتاج إليها، وتفحص هذه الافتراضات بنظرة أولى إلى البواقي؛</li>
+<li>تكتب تقريرًا قصيرًا أمينًا: تقديرات مع فتراتها، وتفسيرًا في السياق، وقيودًا؛</li>
+<li>تتعرّف المشكلات التي لا يحلها خط مستقيم بمتنبئ واحد، والوحدات اللاحقة التي تعالجها.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="the-question"><span class="header-section-number">2</span> السؤال</h2>
+<blockquote>
+<p><strong>كيف يرتبط وزن السيارة باقتصاد وقودها، وبأي جودة يمكن التنبؤ باقتصاد الوقود من الوزن وحده؟</strong></p>
+</blockquote>
+<p>للسؤال جزآن. الأول <strong>وصفي</strong> (حجم الارتباط واتجاهه). والثاني <strong>تنبؤي</strong> (بأي دقة يمكن التنبؤ بقيمة mpg لسيارة جديدة). وليس أي منهما سببيًا: فالبيانات رصدية (الدرس 1.1)، ولذلك لن يدّعي التحليل ما يحدث إذا <em>غُيّر</em> الوزن.</p>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>الافتراضات المستخدمة في هذا الدرس</strong>
+</p>
+<p>نموذج الانحدار الخطي البسيط هو <span class="math inline">\(y_i = \beta_0 + \beta_1 x_i + \varepsilon_i\)</span>، حيث <span class="math inline">\(i = 1, \dots, n\)</span>، مع معاملة <span class="math inline">\(x_i\)</span> على أنها ثابتة، و</p>
+<ul>
+<li><strong>A1 (دالة متوسط صحيحة).</strong> <span class="math inline">\(E(\varepsilon_i) = 0\)</span> لكل <span class="math inline">\(i\)</span>، أي <span class="math inline">\(E(y_i) = \beta_0 + \beta_1 x_i\)</span>.</li>
+<li><strong>A2 (تباين ثابت).</strong> <span class="math inline">\(\operatorname{Var}(\varepsilon_i) = \sigma^2\)</span> لكل <span class="math inline">\(i\)</span>.</li>
+<li><strong>A3 (أخطاء غير مترابطة).</strong> <span class="math inline">\(\operatorname{Cov}(\varepsilon_i, \varepsilon_j) = 0\)</span> عندما <span class="math inline">\(i \ne j\)</span>.</li>
+<li><strong>A4 (الطبيعية).</strong> الأخطاء طبيعية <em>معًا</em> (توزيعها المشترك طبيعي). ومع <span dir="ltr" style="white-space:nowrap">A1–A3</span> يجعلها هذا مستقلة، وكل منها <span class="math inline">\(\varepsilon_i \sim N(0, \sigma^2)\)</span>.</li>
+</ul>
+<p>تذكر كل نتيجة أدناه أي الافتراضات من A1 إلى A4 تستخدم. ولمعرفة سبب هذه الافتراضات وفيمَ يلزم كل منها: <a href="/ar/courses/regression/module-1/what-is-regression/#assumptions-and-what-they-are-used-for">الدرس 1.1، الافتراضات</a>.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="3" id="step-1-know-the-data"><span class="header-section-number">3</span> الخطوة 1 — اعرف البيانات</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">البند</th>
+<th scope="col">القيمة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>المصدر</td>
+<td><span dir="ltr" style="white-space:nowrap">Quinlan (1993)</span>، مستودع تعلّم الآلة في جامعة كاليفورنيا في إرفاين، بترخيص <span dir="ltr" style="white-space:nowrap">CC BY 4.0</span></td>
+</tr>
+<tr class="even">
+<td>وحدات المشاهدة</td>
+<td>398 طراز سيارة، سنوات الطراز من 1970 إلى 1982</td>
+</tr>
+<tr class="odd">
+<td>المنشأ</td>
+<td>249 أمريكية، و70 أوروبية، و79 يابانية</td>
+</tr>
+<tr class="even">
+<td>الاستجابة</td>
+<td><code dir="ltr">mpg</code>: اقتصاد الوقود بالأميال لكل غالون (من 9.0 إلى 46.6؛ المتوسط 23.51، والانحراف المعياري 7.82)</td>
+</tr>
+<tr class="odd">
+<td>المتنبئ</td>
+<td><code dir="ltr">weight</code>: بالرطل (من 1613 إلى 5140؛ المتوسط 2970، والانحراف المعياري 847)، ويُستخدم بآلاف الأرطال</td>
+</tr>
+<tr class="even">
+<td>القيم المفقودة</td>
+<td>لا شيء في <code dir="ltr">mpg</code> أو <code dir="ltr">weight</code> (ست قيم في <code dir="ltr">horsepower</code>، وهو غير مستخدم هنا)</td>
+</tr>
+</tbody>
+</table></div>
+<p>لسمتين أهمية في التفسير: فالسيارات <strong>طرازات</strong> وليست عيّنة عشوائية من السيارات على الطرق، والمدة تشمل أزمة الوقود في سبعينيات القرن العشرين حين تحسّن اقتصاد الوقود بسرعة. وكلتاهما تحدّ من تعميم النتائج.</p>
+<h2 class="esa-lesson-anchor" data-number="4" id="step-2-explore-before-modelling"><span class="header-section-number">4</span> الخطوة 2 — استكشف قبل النمذجة</h2>
+<p>قدّر الدرس 1.1 المتوسط <span class="math inline">\(E(\text{mpg} \mid \text{weight})\)</span> دون افتراضات باستخدام متوسطات الفئات: ينخفض mpg من نحو 33 في أخف فئة إلى نحو 12 في أثقلها، بانحناء طفيف وانتشار يتقلص للسيارات الثقيلة. والارتباط <span class="math inline">\(r = -0.832\)</span> (الدرس 1.2). والخط المستقيم نموذج <strong>أول</strong> معقول، مع تحذيرين سبق تسجيلهما: انحناء محتمل (A1) وتباين غير ثابت (A2).</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="step-3-fit-the-model"><span class="header-section-number">5</span> الخطوة 3 — لائم النموذج</h2>
+<p><span class="math display">\[
+\widehat{\text{mpg}} = 46.317 - 7.677 \times \text{weight (1000 lb)}, \qquad n = 398 .
+\]</span></p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;)
+auto$w &lt;- auto$weight / 1000
+
+# Step 1: know the data
+summary(auto[, c(&quot;mpg&quot;, &quot;weight&quot;)])
+table(auto$origin)
+
+# Steps 3-5: fit, fit quality, inference
+fit &lt;- lm(mpg ~ w, data = auto)
+summary(fit)
+confint(fit)
+
+# Step 6: prediction for a 2800-lb car
+predict(fit, data.frame(w = 2.8), interval = &quot;confidence&quot;)
+predict(fit, data.frame(w = 2.8), interval = &quot;prediction&quot;)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;)
+x = auto[&quot;weight&quot;].to_numpy() / 1000
+y = auto[&quot;mpg&quot;].to_numpy()
+n = len(y)
+
+# Step 1: know the data
+print(auto[[&quot;mpg&quot;, &quot;weight&quot;]].describe().round(2))
+print(auto[&quot;origin&quot;].value_counts().sort_index().to_dict())
+
+# Steps 3-5: fit, fit quality, inference
+Sxx = np.sum((x - x.mean())**2)
+b1 = np.sum((x - x.mean()) * (y - y.mean())) / Sxx
+b0 = y.mean() - b1 * x.mean()
+fitted = b0 + b1 * x
+e = y - fitted
+s = np.sqrt(e @ e / (n - 2))
+se1 = s / np.sqrt(Sxx)
+q = stats.t.ppf(0.975, n - 2)
+R2 = 1 - (e @ e) / np.sum((y - y.mean())**2)
+print(f&quot;b0 = {b0:.4f}, b1 = {b1:.4f} (se {se1:.4f}), 95% CI ({b1 - q * se1:.4f}, {b1 + q * se1:.4f})&quot;)
+print(f&quot;t = {b1 / se1:.2f}, R2 = {R2:.4f}, sigma_hat = {s:.4f}&quot;)
+
+# Step 6: prediction for a 2800-lb car
+x0 = 2.8
+h0 = 1 / n + (x0 - x.mean())**2 / Sxx
+y0 = b0 + b1 * x0
+print(f&quot;x0 = 2800 lb: fit {y0:.3f}, CI ({y0 - q * s * np.sqrt(h0):.3f}, {y0 + q * s * np.sqrt(h0):.3f}), &quot;
+      f&quot;PI ({y0 - q * s * np.sqrt(1 + h0):.3f}, {y0 + q * s * np.sqrt(1 + h0):.3f})&quot;)</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>          mpg   weight
+count  398.00   398.00
+mean    23.51  2970.42
+std      7.82   846.84
+min      9.00  1613.00
+25%     17.50  2223.75
+50%     23.00  2803.50
+75%     29.00  3608.00
+max     46.60  5140.00
+{1: 249, 2: 70, 3: 79}
+b0 = 46.3174, b1 = -7.6766 (se 0.2575), 95% CI (-8.1828, -7.1704)
+t = -29.81, R2 = 0.6918, sigma_hat = 4.3446
+x0 = 2800 lb: fit 24.823, CI (24.386, 25.260), PI (16.270, 33.375)</code></pre>
+</details>
+</div>
+<h2 class="esa-lesson-anchor" data-number="6" id="step-4-interpret-the-coefficients"><span class="header-section-number">6</span> الخطوة 4 — فسّر المعاملات</h2>
+<ul>
+<li><strong>الميل</strong> (الدرس 1.5): بين طرازات السيارات هذه يرتبط فرق قدره 1000 رطل بمتوسط اقتصاد وقود أقل بمقدار 7.68 أميال لكل غالون.</li>
+<li><strong>الحد الثابت</strong>: القيمة 46.3 ميل لكل غالون عند الوزن 0 استقراء خارجي بعيد جدًا عن المدى من 1613 إلى 5140 رطلًا، ولا معنى عمليًا لها. ولو مُركز الوزن عند 3000 رطل (الدرس 1.5) لكان الحد الثابت 23.29 ميل لكل غالون، وهو المتوسط المقدَّر للطرازات التي وزنها 3000 رطل.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="7" id="step-5-fit-and-inference"><span class="header-section-number">7</span> الخطوة 5 — الملاءمة والاستدلال</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الكمية</th>
+<th scope="col">القيمة</th>
+<th scope="col">الدرس</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(R^2\)</span></td>
+<td>0.692</td>
+<td>1.6</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\hat\sigma\)</span></td>
+<td>4.34 ميل لكل غالون (مقابل <span class="math inline">\(s_y = 7.82\)</span>)</td>
+<td>1.6</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\operatorname{se}(\hat\beta_1)\)</span></td>
+<td>0.257</td>
+<td>1.4</td>
+</tr>
+<tr class="even">
+<td>فترة الثقة 95% للمتوسط <span class="math inline">\(\beta_1\)</span></td>
+<td>(−8.18, −7.17)</td>
+<td>1.7</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(t\)</span> للفرضية <span class="math inline">\(H_0\!: \beta_1 = 0\)</span></td>
+<td>−29.81 (<span class="math inline">\(F = 888.85\)</span>)</td>
+<td>1.7</td>
+</tr>
+</tbody>
+</table></div>
+<p>الارتباط قوي ومقدَّر بدقة، <strong>إذا</strong> تحققت الافتراضات.</p>
+<h2 class="esa-lesson-anchor" data-number="8" id="step-6-prediction"><span class="header-section-number">8</span> الخطوة 6 — التنبؤ</h2>
+<p>لطراز وزنه 2800 رطل:</p>
+<ul>
+<li><strong>متوسط</strong> اقتصاد الوقود المقدَّر: 24.82 ميل لكل غالون، وفترة الثقة 95% <span dir="ltr" style="white-space:nowrap">(24.39, 25.26)</span>؛</li>
+<li><strong>طراز جديد واحد</strong>: فترة التنبؤ 95% <span dir="ltr" style="white-space:nowrap">(16.27, 33.38)</span>.</li>
+</ul>
+<p>يتحدد المتوسط بهامش نحو 0.4 ميل لكل غالون في كل جهة؛ أما السيارة الواحدة فقد تقع في أي مكان من نطاق عرضه نحو 17 ميلًا لكل غالون (الدرس 1.8).</p>
+<h2 class="esa-lesson-anchor" data-number="9" id="step-7-check-the-assumptions-a-first-look-at-the-residuals"><span class="header-section-number">9</span> الخطوة 7 — افحص الافتراضات: نظرة أولى إلى البواقي</h2>
+<p>يعتمد كل عدد في الخطوتين 5 و6 على A1 (المتوسط على خط مستقيم) وA2 (ثبات التباين)، وتعتمد فترة التنبؤ أيضًا على A4. <strong>والبواقي</strong> <span class="math inline">\(e_i = y_i - \hat y_i\)</span> هي نافذتنا على الأخطاء. فلو كان النموذج صحيحًا لتبعثرت البواقي المرسومة مقابل الوزن بانتظام حول الصفر وبانتشار ثابت.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto and fit from Section 5, Step 3 (run that code first).
+e &lt;- resid(fit)
+six &lt;- cut(auto$w, quantile(auto$w, seq(0, 1, length.out = 7)), include.lowest = TRUE)
+round(rbind(mean_resid = tapply(e, six, mean), sd_resid = tapply(e, six, sd)), 2)
+
+op &lt;- par(mfrow = c(1, 2), mar = c(4, 4, 1, 1))
+plot(auto$w, auto$mpg, pch = 16, col = rgb(0, 0, 0, 0.3),
+     xlab = &quot;Weight (1000 lb)&quot;, ylab = &quot;Fuel economy (mpg)&quot;)
+abline(fit, lwd = 2)
+plot(auto$w, e, pch = 16, col = rgb(0, 0, 0, 0.3),
+     xlab = &quot;Weight (1000 lb)&quot;, ylab = &quot;Residual (mpg)&quot;)
+abline(h = 0, lty = 2)
+points(tapply(auto$w, six, mean), tapply(e, six, mean), pch = 19, cex = 1.6, type = &quot;b&quot;, lwd = 2)
+par(op)
+
+# The five largest residuals
+head(auto[order(-abs(e)), c(&quot;car_name&quot;, &quot;weight&quot;, &quot;mpg&quot;, &quot;model_year&quot;)], 5)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses np, pd, auto, x, y, b0, b1 and e from Section 5, Step 3 (run that code first).
+import matplotlib.pyplot as plt
+
+six = pd.qcut(x, 6)
+res = pd.DataFrame({&quot;w&quot;: x, &quot;e&quot;: e, &quot;six&quot;: six})
+by_six = res.groupby(&quot;six&quot;, observed=True).agg(w_mean=(&quot;w&quot;, &quot;mean&quot;), mean_resid=(&quot;e&quot;, &quot;mean&quot;),
+                                               sd_resid=(&quot;e&quot;, &quot;std&quot;))
+print(by_six.round(2))
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9, 3.6))
+ax1.scatter(x, y, s=10, alpha=0.3, color=&quot;black&quot;)
+grid = np.linspace(x.min(), x.max(), 100)
+ax1.plot(grid, b0 + b1 * grid, linewidth=2)
+ax1.set_xlabel(&quot;Weight (1000 lb)&quot;); ax1.set_ylabel(&quot;Fuel economy (mpg)&quot;)
+ax2.scatter(x, e, s=10, alpha=0.3, color=&quot;black&quot;)
+ax2.axhline(0, linestyle=&quot;--&quot;, color=&quot;gray&quot;)
+ax2.plot(by_six[&quot;w_mean&quot;], by_six[&quot;mean_resid&quot;], marker=&quot;o&quot;, markersize=8, linewidth=2)
+ax2.set_xlabel(&quot;Weight (1000 lb)&quot;); ax2.set_ylabel(&quot;Residual (mpg)&quot;)
+plt.tight_layout()
+plt.show()
+
+top = np.argsort(-np.abs(e))[:5]
+print(auto.loc[top, [&quot;car_name&quot;, &quot;weight&quot;, &quot;mpg&quot;, &quot;model_year&quot;]].assign(residual=e[top].round(2)))</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>                w_mean  mean_resid  sd_resid
+six                                         
+(1.612, 2.124]    1.95        1.68      5.26
+(2.124, 2.395]    2.24        0.10      5.42
+(2.395, 2.803]    2.61       -0.74      4.11
+(2.803, 3.297]    3.04       -1.34      4.53
+(3.297, 3.952]    3.60       -1.00      2.85
+(3.952, 5.14]     4.38        1.24      1.96
+                              car_name  weight   mpg  model_year  residual
+322                          mazda glc  2110.0  46.6          80     16.48
+326                 vw dasher (diesel)  2335.0  43.4          80     15.01
+387  oldsmobile cutlass ciera (diesel)  3015.0  38.0          82     14.83
+394                          vw pickup  2130.0  44.0          82     14.03
+325               vw rabbit c (diesel)  2085.0  44.3          80     13.99</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-1-9-fig1.png" alt="اليسار: البيانات وخط المربعات الصغرى. اليمين: البواقي مقابل الوزن، مع متوسط البواقي في كل سدس من السيارات مرتبةً حسب الوزن (النقاط الكبيرة). يشير شكل حرف U إلى الانحناء، ويشير الانتشار المتناقص إلى تباين غير ثابت." loading="lazy" width="900" height="354">
+<figcaption>
+اليسار: البيانات وخط المربعات الصغرى. اليمين: البواقي مقابل الوزن، مع متوسط البواقي في كل سدس من السيارات مرتبةً حسب الوزن (النقاط الكبيرة). يشير شكل حرف U إلى الانحناء؛ ويشير الانتشار المتناقص إلى تباين غير ثابت.
+</figcaption>
+</figure>
+</details>
+</div>
+<p><strong>ما تُظهره البواقي.</strong></p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">سدس الوزن (بآلاف الأرطال)</th>
+<th scope="col">1.61–2.12</th>
+<th scope="col">2.12–2.40</th>
+<th scope="col">2.40–2.80</th>
+<th scope="col">2.80–3.30</th>
+<th scope="col">3.30–3.95</th>
+<th scope="col">3.95–5.14</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>متوسط البواقي (ميل لكل غالون)</td>
+<td>+1.68</td>
+<td>+0.10</td>
+<td>−0.74</td>
+<td>−1.34</td>
+<td>−1.00</td>
+<td>+1.24</td>
+</tr>
+<tr class="even">
+<td>الانحراف المعياري للبواقي (ميل لكل غالون)</td>
+<td>5.26</td>
+<td>5.42</td>
+<td>4.11</td>
+<td>4.53</td>
+<td>2.85</td>
+<td>1.96</td>
+</tr>
+</tbody>
+</table></div>
+<ol type="1">
+<li><strong>الانحناء (A1).</strong> متوسط البواقي موجب عند الطرفين وسالب في الوسط: على شكل حرف U. فالخط المستقيم يعطي قيمًا أقل من اللازم لأخف السيارات وأثقلها، وأعلى من اللازم فيما بينها.</li>
+<li><strong>تباين غير ثابت (A2).</strong> ينخفض الانحراف المعياري للبواقي من أكثر من 5 أميال لكل غالون للسيارات الخفيفة إلى نحو ميلين لكل غالون للسيارات الثقيلة. ولهذا تغطي فترات التنبؤ 90% من السيارات الخفيفة و99% من الثقيلة (الدرس 1.8).</li>
+<li><strong>سيارات غير معتادة.</strong> أكبر خمسة بواقٍ (من 14+ إلى 16.5+ ميل لكل غالون) كلها لطرازات من 1980 إلى 1982، وثلاثة منها ديزل (مثل <em>vw dasher (diesel)</em>، بقيمة 43.4 ميل لكل غالون ووزن 2335 رطلًا). فنوع الوقود وسنة الطراز يؤثران في mpg لكنهما ليسا في النموذج، وهذه إشارة إلى <strong>متغير محذوف</strong>.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="10" id="step-8-report"><span class="header-section-number">10</span> الخطوة 8 — التقرير</h2>
+<p>ينبغي أن يذكر التقرير النموذج، ثم التقديرات مع عدم اليقين، ثم التفسير، ثم القيود، بهذا الترتيب.</p>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>مثال على تقرير</strong>
+</p>
+<p>حلّلنا اقتصاد الوقود والوزن لـ 398 طراز سيارة من 1970 إلى 1982 (بيانات Auto MPG). انخفض اقتصاد الوقود مع الوزن: ففي انحدار خطي بسيط ارتبط كل 1000 رطل إضافي بمتوسط اقتصاد وقود أقل بمقدار 7.7 أميال لكل غالون (فترة الثقة 95%: من 7.2 إلى 8.2؛ و<span class="math inline">\(R^2 = 0.69\)</span>، والانحراف المعياري للبواقي 4.3 أميال لكل غالون). ولطراز وزنه 2800 رطل كان المتوسط المقدَّر 24.8 ميل لكل غالون (فترة الثقة 95%: من 24.4 إلى 25.3)، بينما كانت فترة التنبؤ 95% لطراز جديد واحد من 16.3 إلى 33.4 ميل لكل غالون.</p>
+<p>تصف هذه النتائج ارتباطًا في بيانات رصدية، ولا ينبغي قراءتها على أنها أثر تغيير وزن سيارة. وأظهر تحليل البواقي أن العلاقة منحنية وأن التغيّر يتناقص مع الوزن؛ فالأخطاء المعيارية وفترات التنبؤ المذكورة تقريبية إذن، وفترات التنبؤ أضيق من اللازم للسيارات الخفيفة وأوسع من اللازم للثقيلة. وكانت أكبر الانحرافات لطرازات من 1980 إلى 1982، ثلاثة منها ديزل، مما يوحي بأن سنة الطراز ونوع الوقود، اللذين يتجاهلهما النموذج، مهمان أيضًا.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="11" id="step-9-what-module-1-cannot-do-and-where-the-course-goes-next"><span class="header-section-number">11</span> الخطوة 9 — ما لا تستطيعه الوحدة 1، وإلى أين يتجه المقرر</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">المشكلة المكتشفة</th>
+<th scope="col">الأداة</th>
+<th scope="col">الموضع</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>متغيرات أخرى مهمة (سنة الطراز، والمنشأ، وحجم المحرك)</td>
+<td>الانحدار المتعدد</td>
+<td>الوحدة 2</td>
+</tr>
+<tr class="even">
+<td>الانحناء</td>
+<td>التحويلات، والحدود كثيرة الحدود</td>
+<td>الوحدة 2</td>
+</tr>
+<tr class="odd">
+<td>تباين غير ثابت</td>
+<td>التشخيص، والتحويلات، والمربعات الصغرى الموزونة، والأخطاء المعيارية الحصينة</td>
+<td>الوحدة 3</td>
+</tr>
+<tr class="even">
+<td>سيارات غير معتادة ومؤثرة</td>
+<td>الرفع، ومقاييس التأثير</td>
+<td>الوحدة 3</td>
+</tr>
+<tr class="odd">
+<td>الاختيار بين النماذج؛ وتقدير أمين لخطأ التنبؤ</td>
+<td>معايير المعلومات، والتحقق المتقاطع</td>
+<td>الوحدة 4</td>
+</tr>
+<tr class="even">
+<td>متنبئات شديدة الارتباط (الوزن، وسعة المحرك، والقدرة بالحصان)</td>
+<td>ريدج، وليو، ولاسو</td>
+<td>الوحدة 5</td>
+</tr>
+</tbody>
+</table></div>
+<p>لمحة عن الفائدة: تجعل نمذجة <span class="math inline">\(\log(\text{mpg})\)</span> بدلًا من mpg الانتشار أكثر تساويًا بين الأوزان (تغطية فترة التنبؤ 0.933 و0.931 و0.970 حسب أثلاث الوزن بدلًا من 0.896 و0.939 و0.992؛ الدرس 1.8، التمرين ج.3).</p>
+<h2 class="esa-lesson-anchor" data-number="12" id="common-misconceptions"><span class="header-section-number">12</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«<span class="math inline">\(R^2\)</span> مرتفع وإحصاءة <span class="math inline">\(t\)</span> ضخمة يعنيان أن التحليل انتهى.»</strong> تقوم الخطوتان 5 و6 على الخطوة 7. والملاءمة هنا قوية لكن النموذج خاطئ بوضوح في الشكل والتباين.</li>
+<li><strong>«فحص البواقي إضافة اختيارية.»</strong> بل هو الدليل الرئيس الذي تقدمه البيانات على A1 وA2 وA4؛ أما A3 فيجب الحكم عليه أيضًا من طريقة جمع البيانات.</li>
+<li><strong>«ذكر القيود يضعف التقرير.»</strong> بل يمنحه المصداقية. فالمحكّمون يثقون بالتحليلات التي تذكر ما لا تستطيع إثباته.</li>
+<li><strong>«بما أن الخط غير مثالي فالتحليل بلا فائدة.»</strong> اتجاه الارتباط وحجمه التقريبي واضحان؛ والقيود تخبرنا بما ينبغي تحسينه.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="13" id="key-takeaways"><span class="header-section-number">13</span> أهم النقاط</h2>
+<ul>
+<li>يسير التحليل الكامل هكذا: السؤال ← البيانات ← الاستكشاف ← الملاءمة ← التفسير ← الاستدلال ← التنبؤ ← فحص البواقي ← التقرير.</li>
+<li>يأتي فحص البواقي <strong>قبل</strong> الوثوق بالفترات والاختبارات، لا بعده.</li>
+<li>في Auto MPG يرتبط الوزن باقتصاد الوقود ارتباطًا قويًا، لكن العلاقة منحنية، والتباين غير ثابت، وثمة متغيرات أخرى مهمة.</li>
+<li>يعطي التقرير الجيد التقديرات مع فتراتها، ويفسّرها في سياقها، ويذكر قيوده بوضوح.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="14" id="exercises"><span class="header-section-number">14</span> التمارين</h2>
+<h3 data-number="14.1" id="a.-conceptual"><span class="header-section-number">14.1</span> أ. تمارين مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). أعد كتابة هذه الجملة من تقرير طالب لتصبح صحيحة: «يبرهن نموذجنا أن إضافة 1000 رطل إلى سيارة تخفض اقتصاد وقودها بمقدار 7.68 أميال لكل غالون بالضبط <span dir="ltr" style="white-space:nowrap">(p &lt; 0.001)</span>.»</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>«بين طرازات السيارات هذه كان للسيارات الأثقل بمقدار 1000 رطل في المتوسط اقتصاد وقود أقل بنحو 7.7 أميال لكل غالون (فترة الثقة 95%: أقل بمقدار 7.2 إلى 8.2).» حُذفت: «يبرهن»، و«إضافة … تخفض» (قول سببي عن سيارة واحدة)، و«بالضبط» (يتجاهل عدم اليقين)؛ ولا تضيف القيمة <span class="math inline">\(p\)</span> الكثير بعد ذكر الفترة.</p>
+</details>
+<p><strong>أ.2</strong> (★★). تعود أكبر خمسة بواقٍ كلها إلى طرازات من 1980 إلى 1982، ثلاثة منها ديزل. اشرح لماذا يوحي ذلك بمتغير محذوف، ولماذا يكون مجرد حذف هذه السيارات الخمس استجابة سيئة.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>ليست هذه البواقي عشوائية: فهي تشترك في خصائص (نوع الوقود، وسنة الطراز) ترتبط بقيمة mpg وليست في النموذج، فيبقى جزء من أثرها في الأخطاء (وإذا كانت هذه الخصائص مرتبطة بالوزن جعلت الميل متحيزًا؛ الوحدة 2). والحذف يخفي الدليل بدلًا من نمذجته، ويجعل العيّنة أقل تمثيلًا، ولا تنطبق النتائج عندئذ إلا على السيارات الباقية. وتناقش الوحدة 3 متى يكون حذف المشاهدات مبررًا، إن كان كذلك أصلًا.</p>
+</details>
+<h3 data-number="14.2" id="b.-mathematical"><span class="header-section-number">14.2</span> ب. تمارين رياضية</h3>
+<p><strong>ب.1</strong> (★★). بيّن أن متوسط البواقي كلها صفر دائمًا (الدرس 1.3). فلماذا إذن يمكن أن يكون متوسط البواقي ضمن مدى من الأوزان بعيدًا عن الصفر، وعلامَ يدل نمط منهجي في هذه المتوسطات؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(\sum e_i = 0\)</span> هي المعادلة الطبيعية الأولى، فالمتوسط الكلي صفر بحكم البناء، وتُلزم <span class="math inline">\(\sum x_i e_i = 0\)</span> البواقي بألا يكون لها اتجاه خطي في <span class="math inline">\(x\)</span>. ولا شيء يُلزم المتوسط بأن يكون صفرًا داخل مجموعات جزئية من <span class="math inline">\(x\)</span>. فإذا كانت دالة المتوسط الحقيقية منحنية لاءم الخط الاتجاه الخطي المتوسط، تاركًا بواقي موجبة حيث يقع المنحنى فوق الخط وسالبة حيث يقع دونه: فالنمط المنهجي (وهو هنا على شكل حرف U) في متوسطات المجموعات الجزئية يدل على دالة متوسط خاطئة التوصيف (A1 غير متحقق).</p>
+</details>
+<h3 data-number="14.3" id="c.-computational-project"><span class="header-section-number">14.3</span> ج. تمارين حسابية — مشروع</h3>
+<p><strong>ج.1</strong> (★★★). <em>دراسة الحالة الخاصة بك.</em> كرّر الخطوات من 1 إلى 9 لانحدار <strong>mpg على القدرة بالحصان</strong> (392 سيارة سُجّلت قدرتها). اذكر التقديرات مع فترات الثقة 95%، و<span class="math inline">\(R^2\)</span> و<span class="math inline">\(\hat\sigma\)</span>؛ وأنشئ مخطط البواقي مع متوسطات الأسداس؛ واكتب تقريرًا لا يتجاوز 200 كلمة مع ذكر القيود.</p>
+<details class="esa-solution">
+<summary>
+الحل (النتائج الرئيسة)
+</summary>
+<p><span class="math inline">\(n = 392\)</span>؛ و<span class="math inline">\(\hat\beta_0 = 39.936\)</span>، و<span class="math inline">\(\hat\beta_1 = -0.1578\)</span> ميل لكل غالون لكل حصان (الخطأ المعياري 0.00645؛ وفترة الثقة 95% من <span dir="ltr" style="white-space:nowrap">−0.1705</span> إلى <span dir="ltr" style="white-space:nowrap">−0.1452</span>)؛ و<span class="math inline">\(R^2 = 0.606\)</span>؛ و<span class="math inline">\(\hat\sigma = 4.906\)</span> ميل لكل غالون. متوسطات البواقي حسب أسداس القدرة: <span dir="ltr">+3.69, +0.47, −1.29, −3.01, −1.14, +2.51</span>، وشكل حرف U هنا أقوى منه للوزن، فالانحناء أوضح. ويذكر التقرير الجيد أن كل 10 أحصنة إضافية ترتبط بمتوسط اقتصاد وقود أقل بنحو 1.6 ميل لكل غالون، وأن العلاقة منحنية بوضوح (لا يلائم الخط المستقيم الطرفين)، وأن ست سيارات استُبعدت لأن قدرتها مفقودة، وأن البيانات رصدية.</p>
+</details>
+<p><strong>ج.2</strong> (★★). لائم mpg على سعة المحرك (بوصة مكعبة). قارن <span class="math inline">\(R^2\)</span> و<span class="math inline">\(\hat\sigma\)</span> بنموذجي الوزن والقدرة. هل يمكنك أن تستنتج أي متنبئ هو «أهم سبب» لاقتصاد الوقود؟ ولماذا؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>سعة المحرك: <span class="math inline">\(\hat\beta_1 = -0.0603\)</span> ميل لكل غالون لكل بوصة مكعبة، و<span class="math inline">\(R^2 = 0.647\)</span>، و<span class="math inline">\(\hat\sigma = 4.65\)</span> (<span class="math inline">\(n = 398\)</span>). وللمقارنة: الوزن <span class="math inline">\(R^2 = 0.692\)</span> و<span class="math inline">\(\hat\sigma = 4.34\)</span> (<span class="math inline">\(n = 398\)</span>)؛ والقدرة <span class="math inline">\(R^2 = 0.606\)</span> و<span class="math inline">\(\hat\sigma = 4.91\)</span> (<span class="math inline">\(n = 392\)</span>، وهي عيّنة مختلفة قليلًا). يعطي الوزن أفضل ملاءمة بخط مستقيم ومتنبئ واحد، لكن هذا لا يحدد أي متغير هو أهم <em>سبب</em>: فالمتنبئات شديدة الارتباط فيما بينها (مثلًا <span class="math inline">\(r = 0.933\)</span> بين الوزن وسعة المحرك)، والبيانات رصدية، ويخلط كل انحدار بسيط ارتباط المتنبئ بارتباط المتنبئات الأخرى. ويتطلب الفصل بينها الانحدار المتعدد (الوحدة 2)، ومع هذه الارتباطات القوية طرائق الوحدة 5.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="15" id="references"><span class="header-section-number">15</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapters 1–3 (simple linear regression; diagnostics and remedial measures).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Weisberg, S. (2014). <em>Applied Linear Regression</em> (4th ed.). Wiley. — Chapter 2, Simple Linear Regression (residuals).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 2, Simple Linear Regression.</span></li>
+<li style="overflow-wrap:anywhere"><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-1/confidence-and-prediction-intervals/">→ الدرس 1.8: فترات الثقة والتنبؤ</a> <a class="btn" href="/courses/regression/module-2/from-one-to-many-predictors/" hreflang="en">التالي: الوحدة 2، الدرس 2.1 (بالإنجليزية) ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Formulas run from left to right in the Arabic text, also when they scroll. */
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  /* Long formulas inside a sentence: on phones they get their own line and scroll sideways; on wide screens nothing changes. */
+  @media (max-width:760px){.esa-course-lesson .esa-long-math{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;margin:.35rem 0;padding:.1rem 0}}
+</style>

@@ -183,6 +183,7 @@ translation_pair: inf-populations-parameters-target
     <div class="table-wrap">
 
       <table>
+        <caption>Properties of a population and of a sample</caption>
 
         <thead>
 
@@ -237,6 +238,7 @@ translation_pair: inf-populations-parameters-target
     <div class="table-wrap">
 
       <table>
+        <caption>Symbols and meaning of common parameters</caption>
 
         <thead>
 
@@ -364,6 +366,7 @@ translation_pair: inf-populations-parameters-target
     <div class="table-wrap">
 
       <table>
+        <caption>Research questions and their targets</caption>
 
         <thead>
 
@@ -411,6 +414,7 @@ translation_pair: inf-populations-parameters-target
     <div class="table-wrap">
 
       <table>
+        <caption>Population quantities and the matching sample quantities</caption>
 
         <thead>
 

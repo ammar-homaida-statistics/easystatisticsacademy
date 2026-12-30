@@ -47,6 +47,7 @@ translation_pair: assumptions-vs-robustness-mindset
 <h2>9. مثال رقمي: الطبيعية</h2>
 <p>تفترض طرائق كلاسيكية كثيرة بيانات طبيعية. لكن مع عيّنات كبيرة بما يكفي تبقى فترات الثقة والاختبارات دقيقة غالبًا، لأن مبرهنة النهاية المركزية توفّر حماية لمتوسط العيّنة. ففي محاكاة فترة t بمستوى 95%:</p>
 <div class="table-wrap"><table>
+<caption>التغطية الفعلية لفترة الثقة حسب المجتمع وحجم العيّنة</caption>
 <thead><tr><th scope="col">المجتمع</th><th scope="col">n</th><th scope="col">التغطية الفعلية التقريبية</th></tr></thead>
 <tbody>
 <tr><td>طبيعي</td><td>10</td><td dir="ltr">0.950</td></tr>

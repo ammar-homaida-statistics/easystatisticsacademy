@@ -278,6 +278,7 @@ P(\text{at least one false positive})
     <div class="table-wrap">
 
       <table>
+        <caption>Post-hoc procedures and their main purpose</caption>
 
         <thead>
           <tr>
@@ -497,6 +498,7 @@ q_{ij}=\frac{|\bar x_i-\bar x_j|}{\sqrt{\frac12\left(\frac{s_i^2}{n_i}+\frac{s_j
     <div class="table-wrap">
 
       <table>
+        <caption>Type I error and power of each approach</caption>
 
         <thead>
           <tr>

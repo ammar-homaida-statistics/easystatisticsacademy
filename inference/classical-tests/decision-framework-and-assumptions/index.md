@@ -475,6 +475,7 @@ learning_resource: true
     <div class="table-wrap">
 
       <table>
+        <caption>Steps for choosing a test and the purpose of each step</caption>
 
         <thead>
 

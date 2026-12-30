@@ -31,6 +31,7 @@ translation_pair: critical-values-z-and-t
 
 <h2>4. الصلة بمستوى الثقة</h2>
 <div class="table-wrap"><table>
+<caption>مستويات الثقة وأهداف التغطية</caption>
 <thead><tr><th scope="col">مستوى الثقة</th><th scope="col">هدف التغطية</th></tr></thead>
 <tbody>
 <tr><td dir="ltr">90%</td><td>الـ 90% الوسطى من التوزيع</td></tr>
@@ -49,6 +50,7 @@ translation_pair: critical-values-z-and-t
 
 <h2>7. قيم z الحرجة الشائعة</h2>
 <div class="table-wrap"><table>
+<caption>قيم z الحرجة حسب مستوى الثقة</caption>
 <thead><tr><th scope="col">مستوى الثقة</th><th scope="col">قيمة z الحرجة</th></tr></thead>
 <tbody dir="ltr">
 <tr><td>90%</td><td>1.645</td></tr>
@@ -99,6 +101,7 @@ translation_pair: critical-values-z-and-t
 
 <h2>16. الاختيار بين z وt</h2>
 <div class="table-wrap"><table>
+<caption>متى نستخدم z ومتى نستخدم t</caption>
 <thead><tr><th scope="col">الحالة</th><th scope="col">ما نستخدمه</th></tr></thead>
 <tbody>
 <tr><td>σ معلوم</td><td>قيمة z الحرجة</td></tr>

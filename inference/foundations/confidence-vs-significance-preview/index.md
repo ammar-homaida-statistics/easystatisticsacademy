@@ -98,6 +98,7 @@ translation_pair: inf-confidence-vs-significance-preview
     <div class="table-wrap">
 
       <table>
+        <caption>Goals of inference and their tools</caption>
 
         <thead>
           <tr>

@@ -99,6 +99,7 @@ translation_pair: p-values-what-they-mean
 <h2>15. الدليل متصل لا ثنائي</h2>
 <p>القيم الاحتمالية مقاييس متصلة للدليل. تأمّل ما يلي:</p>
 <div class="table-wrap"><table>
+<caption>القراءة العامة للقيم الاحتمالية</caption>
 <thead><tr><th scope="col">القيمة الاحتمالية</th><th scope="col">التفسير العام</th></tr></thead>
 <tbody>
 <tr><td dir="ltr">0.40</td><td>دليل ضئيل ضد H₀</td></tr>

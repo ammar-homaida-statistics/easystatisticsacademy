@@ -568,6 +568,7 @@ translation_pair: power-curve-and-tradeoffs
     <div class="table-wrap">
 
       <table>
+        <caption>Effect of changing α on power and on the Type I error</caption>
 
         <thead>
           <tr>
@@ -644,6 +645,7 @@ translation_pair: power-curve-and-tradeoffs
     <div class="table-wrap">
 
       <table>
+        <caption>Sample size and power of two studies</caption>
 
         <thead>
           <tr>
@@ -768,6 +770,7 @@ translation_pair: power-curve-and-tradeoffs
     <div class="table-wrap">
 
       <table>
+        <caption>Common power targets</caption>
 
         <thead>
           <tr>

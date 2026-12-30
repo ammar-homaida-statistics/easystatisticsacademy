@@ -144,6 +144,7 @@ translation_pair: chi-square-gof
     <div class="table-wrap">
 
       <table>
+        <caption>Observed and expected counts by category</caption>
 
         <thead>
           <tr>
@@ -324,6 +325,7 @@ E_i=120\times\frac16=20
     <div class="table-wrap">
 
       <table>
+        <caption>Reading the size of the chi-square statistic</caption>
 
         <thead>
           <tr>
@@ -359,6 +361,7 @@ E_i=120\times\frac16=20
     <div class="table-wrap">
 
       <table>
+        <caption>Observed and expected counts for the die</caption>
 
         <thead>
           <tr>
@@ -614,6 +617,7 @@ H_0:\ p_i=p_i^{(0)}\quad(i=1,\ldots,k)
     <div class="table-wrap">
 
       <table>
+        <caption>Proportion tests and the goodness-of-fit test compared</caption>
 
         <thead>
 

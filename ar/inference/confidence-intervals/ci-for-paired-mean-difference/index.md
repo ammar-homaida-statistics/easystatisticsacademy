@@ -63,6 +63,7 @@ translation_pair: ci-for-paired-mean-difference
 <h2>5. مثال بيانات</h2>
 <p>لنفترض أن خمسة أشخاص شاركوا في برنامج لياقة:</p>
 <div class="table-wrap"><table>
+<caption>القياسات قبل البرنامج وبعده مع الفروق</caption>
 <thead><tr><th scope="col">الشخص</th><th scope="col">قبل</th><th scope="col">بعد</th><th scope="col">الفرق</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>180</td><td>172</td><td dir="ltr">-8</td></tr>
@@ -164,6 +165,7 @@ update();})();
 
 <h2>12. التصميم المستقل مقابل الزوجي</h2>
 <div class="table-wrap"><table>
+<caption>ما يحلله التصميم المستقل والتصميم الزوجي</caption>
 <thead><tr><th scope="col">التصميم</th><th scope="col">ما يُحلَّل</th></tr></thead>
 <tbody>
 <tr><td>عيّنتان مستقلتان</td><td>الفرق بين متوسطي المجموعتين</td></tr>

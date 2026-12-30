@@ -236,6 +236,7 @@ translation_pair: interpreting-confidence-intervals
     <div class="table-wrap">
 
       <table>
+        <caption>What the interval width means</caption>
 
         <thead>
           <tr>
@@ -279,6 +280,7 @@ translation_pair: interpreting-confidence-intervals
     <div class="table-wrap">
 
       <table>
+        <caption>Confidence level and typical width</caption>
 
         <thead>
           <tr>

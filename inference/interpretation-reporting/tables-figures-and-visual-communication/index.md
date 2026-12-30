@@ -106,6 +106,7 @@ translation_pair: tables-figures-and-visual-communication
     <div class="table-wrap">
 
       <table>
+        <caption>What tables and figures are best for</caption>
 
         <thead>
           <tr>
@@ -529,6 +530,7 @@ translation_pair: tables-figures-and-visual-communication
     <div class="table-wrap">
 
       <table>
+        <caption>Goals and the usual type of chart</caption>
 
         <thead>
           <tr>

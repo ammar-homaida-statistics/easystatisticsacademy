@@ -149,6 +149,7 @@ byId("esa-mean-reset").addEventListener("click",reset);calculate();
 
 <h2>10. توضيح عملي</h2>
 <div class="table-wrap"><table>
+<caption>هامش الخطأ وحجم العيّنة النسبي</caption>
 <thead><tr><th scope="col">هامش الخطأ</th><th scope="col">حجم العيّنة النسبي</th></tr></thead>
 <tbody>
 <tr><td dir="ltr">8</td><td dir="ltr">1×</td></tr>
@@ -168,6 +169,7 @@ byId("esa-mean-reset").addEventListener("click",reset);calculate();
 
 <section class="concept-box" id="esa-tss-lab" data-locale="ar" aria-labelledby="esa-tss-heading" style="min-width:0;overflow-wrap:anywhere">
 <h2 id="esa-tss-heading">مخطِّط تفاعلي لحجم العيّنة في اختبار t</h2>
+<p><strong>لعيّنة واحدة أو للأزواج فقط.</strong> تحتاج المجموعتان المستقلتان إلى حساب آخر نعرضه أسفل المخطِّط.</p>
 <p>عندما يكون σ مجهولًا يستخدم الاختبار إحصاءة t لستيودنت، وتتبع قوته <strong>توزيع t غير المركزي</strong> بدرجات حرية <span dir="ltr">n − 1</span> ومعلمة لامركزية <span dir="ltr">d√n</span>، حيث <span dir="ltr">d = (μ − μ₀)/σ</span> حجم الأثر المعياري المفترض للتخطيط. يبحث المختبر عن أصغر n تبلغ قوته الدقيقة الهدف، ويقارنه بصيغة التوزيع الطبيعي المعروفة.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px">
 <label for="esa-tss-d">حجم الأثر المعياري d (من 0.05 إلى 3)<input id="esa-tss-d" type="number" min="0.05" max="3" step="0.05" value="0.5" dir="ltr" style="width:100%"></label>
@@ -187,6 +189,12 @@ byId("esa-mean-reset").addEventListener("click",reset);calculate();
 </section>
 <script defer src="/js/t-sample-size-planner.js"></script>
 
+<h2 id="two-independent-groups">مقارنة مجموعتين مستقلتين</h2>
+<p>عند مقارنة مجموعتين مستقلتين يتغير المتوسطان كلاهما، فيلزم عدد أكبر من المشاهدات. وعندما تتساوى المجموعتان في الحجم تكون الصيغة الطبيعية لحجم <strong>كل مجموعة</strong> هي <span dir="ltr" style="white-space:nowrap">2(z₁₋α/₂ + z₁₋β)²/d²</span>، حيث d هو الفرق بين متوسطي المجتمعين مقسومًا على الانحراف المعياري المشترك.</p>
+<p>مثال: <span dir="ltr" style="white-space:nowrap">d = 0.5</span>، و<span dir="ltr" style="white-space:nowrap">α = 0.05</span> للاختبار ثنائي الطرف، والقوة 0.80. تعطي الصيغة 62.8، أي 63 لكل مجموعة. ويعطي الحساب الدقيق لاختبار t العدد 64 لكل مجموعة، أي 128 مشاهدة في المجموع.</p>
+<p>يعطي المخطِّط أعلاه للقيمة d نفسها العدد 34. وهذا صحيح لعيّنة واحدة أو لـ 34 زوجًا. أما مع 34 مشاهدة في كل من مجموعتين مستقلتين فالقوة 53% فقط.</p>
+<p>في <a href="/ar/inference/power-sample-size/summary/">ملخص القوة وحجم العيّنة</a> جدول لقيم أخرى من d.</p>
+
 <h2>12. دور حجم الأثر</h2>
 <p>تذكّر أن الآثار الأكبر أسهل اكتشافًا؛ لذلك:</p>
 <div class="concept-box"><strong>قاعدة عامة:</strong><p>الآثار المستهدفة الأصغر تتطلب أحجام عيّنات أكبر.</p></div>
@@ -198,6 +206,7 @@ byId("esa-mean-reset").addEventListener("click",reset);calculate();
 <h2>14. دور مستوى الثقة</h2>
 <p>مستويات الثقة الأعلى تتطلب قيمًا حرجة أكبر:</p>
 <div class="table-wrap"><table>
+<caption>قيم z الحرجة حسب مستوى الثقة</caption>
 <thead><tr><th scope="col">مستوى الثقة</th><th scope="col">القيمة الحرجة</th></tr></thead>
 <tbody>
 <tr><td dir="ltr">90%</td><td dir="ltr">1.645</td></tr>

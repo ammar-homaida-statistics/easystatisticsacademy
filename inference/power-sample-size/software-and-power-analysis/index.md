@@ -166,6 +166,7 @@ translation_pair: software-and-power-analysis
     <div class="table-wrap">
 
       <table>
+        <caption>Statistical software and typical use</caption>
 
         <thead>
           <tr>
@@ -396,6 +397,7 @@ translation_pair: software-and-power-analysis
     <div class="table-wrap">
 
       <table>
+        <caption>Required sample size for several effect sizes</caption>
 
         <thead>
           <tr>

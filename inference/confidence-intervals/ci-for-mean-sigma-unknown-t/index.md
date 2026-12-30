@@ -201,6 +201,7 @@ translation_pair: ci-for-mean-sigma-unknown-t
     <div class="table-wrap">
 
       <table>
+        <caption>Symbols in the formula of the t interval</caption>
 
         <thead>
           <tr>
@@ -427,6 +428,7 @@ translation_pair: ci-for-mean-sigma-unknown-t
     <div class="table-wrap">
 
       <table>
+        <caption>z interval and t interval compared</caption>
 
         <thead>
 

@@ -299,6 +299,7 @@ translation_pair: inf-bias-and-variance-intuition
     <div class="table-wrap">
 
       <table>
+        <caption>السؤالان وراء التحيز والتباين</caption>
 
         <thead>
 
@@ -332,6 +333,7 @@ translation_pair: inf-bias-and-variance-intuition
     <div class="table-wrap">
 
       <table>
+        <caption>جودة المقدِّر حسب التحيز والتباين</caption>
 
         <thead>
 

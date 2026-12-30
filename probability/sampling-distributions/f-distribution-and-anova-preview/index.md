@@ -206,12 +206,12 @@ translation_pair: sd-f-distribution
     </div>
 
     <p>
-      Are these differences meaningful,
-      or could they simply be due to random sampling variation?
+      Are these differences larger than random sampling variation would usually produce
+      if all population means were equal?
     </p>
 
     <p>
-      ANOVA answers that question.
+      ANOVA addresses that question. It does not tell whether the differences are large enough to matter in practice.
     </p>
 
     <h2>What ANOVA Means</h2>
@@ -352,6 +352,10 @@ translation_pair: sd-f-distribution
       </table>
 
     </div>
+
+    <p>
+      How large is large depends on the degrees of freedom. F = 4 gives p = 0.079 with 2 and 6 degrees of freedom, p = 0.030 with 2 and 27, and p = 0.019 with 2 and 297. Read F together with its degrees of freedom and p-value.
+    </p>
 
     <h2>Why Not Use Multiple t Tests?</h2>
 

@@ -321,6 +321,7 @@ E[\widehat\theta]=\theta
     <div class="table-wrap">
 
       <table>
+        <caption>جودة المقدِّر حسب التحيز والتباين</caption>
 
         <thead>
 
@@ -373,6 +374,7 @@ E[\widehat\theta]=\theta
 
     <div class="table-wrap">
       <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+        <caption>التحيز والخطأ المعياري ومتوسط مربع الخطأ لمقدِّرين</caption>
         <thead><tr><th scope="col">المقدِّر</th><th scope="col">التحيز</th><th scope="col"><span dir="ltr">SE</span></th><th scope="col">متوسط مربع الخطأ</th></tr></thead>
         <tbody>
           <tr><td><span dir="ltr">A</span></td><td>0</td><td>5</td><td><span dir="ltr">0 + 25 = 25</span></td></tr>

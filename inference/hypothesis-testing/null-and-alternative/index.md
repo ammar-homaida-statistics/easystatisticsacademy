@@ -195,6 +195,7 @@ H_a:\ \mu\neq500\ \mathrm{mL}
     <div class="table-wrap">
 
       <table>
+        <caption>Signs allowed in the null hypothesis</caption>
 
         <thead>
           <tr>
@@ -293,6 +294,7 @@ H_a:\ \mu<\mu_0
     <div class="table-wrap">
 
       <table>
+        <caption>Research questions and the form of the alternative</caption>
 
         <thead>
 
@@ -359,6 +361,7 @@ H_a:\ p>0.50
     <div class="table-wrap">
 
       <table>
+        <caption>Terms of testing and of the courtroom</caption>
 
         <thead>
           <tr>

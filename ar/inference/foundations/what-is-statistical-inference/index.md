@@ -107,6 +107,7 @@ translation_pair: inf-what-is-statistical-inference
     <div class="table-wrap">
 
       <table>
+        <caption>مقارنة الإحصاء الوصفي بالاستدلال</caption>
 
         <thead>
 
@@ -249,6 +250,7 @@ translation_pair: inf-what-is-statistical-inference
     <div class="table-wrap">
 
       <table>
+        <caption>أهداف الاستدلال وأسئلتها</caption>
 
         <thead>
 

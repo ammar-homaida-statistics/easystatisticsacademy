@@ -130,6 +130,7 @@ translation_pair: practical-significance
     <div class="table-wrap">
 
       <table>
+        <caption>The questions behind statistical and practical significance</caption>
 
         <thead>
           <tr>

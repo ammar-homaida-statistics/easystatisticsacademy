@@ -334,6 +334,7 @@ translation_pair: inf-bias-and-variance-intuition
     <div class="table-wrap">
 
       <table>
+        <caption>The questions behind bias and variance</caption>
 
         <thead>
 
@@ -367,6 +368,7 @@ translation_pair: inf-bias-and-variance-intuition
     <div class="table-wrap">
 
       <table>
+        <caption>Quality of an estimator by bias and variance</caption>
 
         <thead>
 

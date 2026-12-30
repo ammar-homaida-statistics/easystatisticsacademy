@@ -108,7 +108,7 @@ math: true
 
 <section class="section">
   <h2>Errors and power</h2>
-<div class="table-wrap"><table class="esa-ht-table" style="display:table;min-width:0;white-space:normal"><thead><tr><th scope="col">Decision</th><th scope="col">H₀ is true</th><th scope="col">H₀ is false</th></tr></thead><tbody><tr><th scope="row">Reject H₀</th><td>Type I error, probability α</td><td>Correct, probability 1 − β (power)</td></tr><tr><th scope="row">Do not reject H₀</th><td>Correct, probability 1 − α</td><td>Type II error, probability β</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="esa-ht-table" style="display:table;min-width:0;white-space:normal"><caption>Decisions, errors and power</caption><thead><tr><th scope="col">Decision</th><th scope="col">H₀ is true</th><th scope="col">H₀ is false</th></tr></thead><tbody><tr><th scope="row">Reject H₀</th><td>Type I error, probability α</td><td>Correct, probability 1 − β (power)</td></tr><tr><th scope="row">Do not reject H₀</th><td>Correct, probability 1 − α</td><td>Type II error, probability β</td></tr></tbody></table></div>
 <ul class="bullets">
   <li>Power grows with a larger true effect, a larger sample, less variation and a larger α.</li>
   <li>Power belongs to an assumed effect. Calculate it before the study, not from the observed effect.</li>

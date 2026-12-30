@@ -141,6 +141,7 @@ translation_pair: inf-standard-error-unit-of-uncertainty
     <div class="table-wrap">
 
       <table>
+        <caption>معنى الأخطاء المعيارية الصغيرة والكبيرة</caption>
 
         <thead>
 
@@ -429,6 +430,7 @@ n
     <div class="table-wrap">
 
       <table>
+        <caption>معنى الدقة والقرب من القيمة الحقيقية</caption>
 
         <thead>
 

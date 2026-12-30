@@ -118,6 +118,7 @@ translation_pair: interpreting-effect-sizes
     <div class="table-wrap">
 
       <table>
+        <caption>The questions behind significance and effect size</caption>
 
         <thead>
           <tr>
@@ -215,6 +216,7 @@ translation_pair: interpreting-effect-sizes
     <div class="table-wrap">
 
       <table>
+        <caption>Traditional labels for Cohen's d</caption>
 
         <thead>
           <tr>

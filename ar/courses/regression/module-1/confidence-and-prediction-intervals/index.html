@@ -1,0 +1,556 @@
+---
+layout: default
+title: "فترات الثقة لمتوسط الاستجابة وفترات التنبؤ — مقرر الانحدار، الدرس 1.8"
+description: "درس بمستوى جامعي: فترة الثقة لمتوسط الاستجابة وفترة التنبؤ بمشاهدة جديدة، والنطاقات الآنية، ودور الطبيعية، وفحص التغطية على بيانات حقيقية، في R وPython."
+permalink: /ar/courses/regression/module-1/confidence-and-prediction-intervals/
+lang: ar
+sidebar: false
+learning_resource: true
+translation_pair: course-confidence-and-prediction-intervals
+math: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span> <span class="badge">تحليل الانحدار</span> <span class="badge">الوحدة 1 · الأسس</span> <span class="badge">الدرس 1.8</span>
+    </div>
+    <h1>الدرس 1.8 — فترات الثقة لمتوسط الاستجابة وفترات التنبؤ</h1>
+    <p><a href="/courses/regression/module-1/confidence-and-prediction-intervals/" lang="en" dir="ltr">English version</a></p>
+    <p class="lead">متوسط اقتصاد الوقود لكل السيارات التي وزنها 3000 رطل، واقتصاد الوقود للسيارة التالية بهذا الوزن، سؤالان مختلفان. يبني هذا الدرس الفترتين ويبيّن بدقة أين تختلفان.</p>
+    <p class="muted-mini">المستوى: متوسط · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: الدرسان 1.4 و1.7 · البيانات: البيانات التعليمية للدرس 1.7 وAuto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-1/">دروس الوحدة 1</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-1-8.py">نص Python البرمجي</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-1-8.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example-1-the-teaching-data-set">مثال محلول 1: البيانات التعليمية</a></li><li><a href="#worked-example-2-auto-mpg">مثال محلول 2: Auto MPG</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تميّز تقدير <strong>متوسط الاستجابة</strong> <span class="math inline">\(E(y \mid x_0)\)</span> من التنبؤ <strong>بمشاهدة جديدة</strong> <span class="math inline">\(y_0\)</span>؛</li>
+<li>تشتق تباين <span class="math inline">\(\hat y_0\)</span> وتباين خطأ التنبؤ <span class="math inline">\(y_0 - \hat y_0\)</span>، وفترتي الثقة والتنبؤ الناتجتين؛</li>
+<li>تشرح لماذا تتسع الفترتان كلما ابتعدنا عن <span class="math inline">\(\bar x\)</span>، ولماذا لا يتقلص عرض فترة التنبؤ إلى الصفر أبدًا؛</li>
+<li>تميّز الفترات عند نقطة واحدة من النطاقات الآنية (ووركينغ–هوتلينغ)؛</li>
+<li>تشرح لماذا تعتمد فترات التنبؤ على الطبيعية أكثر بكثير من فترات الثقة، وتفحص الفترات على البيانات.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>سؤالان عن سيارة وزنها 3000 رطل يبدوان متشابهين لكنهما مختلفان جدًا:</p>
+<ul>
+<li><em>ما متوسط اقتصاد الوقود لكل السيارات التي وزنها 3000 رطل؟</em> وهو سؤال عن <span class="math inline">\(E(y \mid x_0)\)</span>.</li>
+<li><em>ما اقتصاد الوقود للسيارة التالية التي نختبرها ووزنها 3000 رطل؟</em> وهو سؤال عن قيمة جديدة واحدة <span class="math inline">\(y_0\)</span>.</li>
+</ul>
+<p>يمكن الإجابة عن الأول بدقة متزايدة كلما تراكمت البيانات. أما الثاني فلا: فحتى لو عرفنا خط الانحدار بدقة تامة لتبعثرت السيارات الفردية حوله. يبني هذا الدرس الفترتين، ويبيّن بدقة من أين يأتي الفرق، ويفحص مدى نجاحهما على بيانات حقيقية.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(x_0\)</span></td>
+<td>قيمة معطاة للمتنبئ</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mu_0 = E(y \mid x_0) = \beta_0 + \beta_1 x_0\)</span></td>
+<td>متوسط الاستجابة عند <span class="math inline">\(x_0\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\hat y_0 = \hat\beta_0 + \hat\beta_1 x_0\)</span></td>
+<td>تقدير <span class="math inline">\(\mu_0\)</span>، والتنبؤ النقطي بقيمة <span class="math inline">\(y_0\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(y_0 = \mu_0 + \varepsilon_0\)</span></td>
+<td>مشاهدة جديدة عند <span class="math inline">\(x_0\)</span>، حيث <span class="math inline">\(\varepsilon_0\)</span> مستقل عن العيّنة</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(h_0 = \dfrac{1}{n} + \dfrac{(x_0 - \bar x)^2}{S_{xx}}\)</span></td>
+<td>العامل الذي يتحكم في دقة <span class="math inline">\(\hat y_0\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>تتبع جميع الرموز معيار الترميز الموحد للمقرر.</p>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>الافتراضات المستخدمة في هذا الدرس</strong>
+</p>
+<p>نموذج الانحدار الخطي البسيط هو <span class="math inline">\(y_i = \beta_0 + \beta_1 x_i + \varepsilon_i\)</span>، حيث <span class="math inline">\(i = 1, \dots, n\)</span>، مع معاملة <span class="math inline">\(x_i\)</span> على أنها ثابتة، و</p>
+<ul>
+<li><strong>A1 (دالة متوسط صحيحة).</strong> <span class="math inline">\(E(\varepsilon_i) = 0\)</span> لكل <span class="math inline">\(i\)</span>، أي <span class="math inline">\(E(y_i) = \beta_0 + \beta_1 x_i\)</span>.</li>
+<li><strong>A2 (تباين ثابت).</strong> <span class="math inline">\(\operatorname{Var}(\varepsilon_i) = \sigma^2\)</span> لكل <span class="math inline">\(i\)</span>.</li>
+<li><strong>A3 (أخطاء غير مترابطة).</strong> <span class="math inline">\(\operatorname{Cov}(\varepsilon_i, \varepsilon_j) = 0\)</span> عندما <span class="math inline">\(i \ne j\)</span>.</li>
+<li><strong>A4 (الطبيعية).</strong> الأخطاء طبيعية <em>معًا</em> (توزيعها المشترك طبيعي). ومع <span dir="ltr" style="white-space:nowrap">A1–A3</span> يجعلها هذا مستقلة، وكل منها <span class="math inline">\(\varepsilon_i \sim N(0, \sigma^2)\)</span>.</li>
+</ul>
+<p>تذكر كل نتيجة أدناه أي الافتراضات من A1 إلى A4 تستخدم. ولمعرفة سبب هذه الافتراضات وفيمَ يلزم كل منها: <a href="/ar/courses/regression/module-1/what-is-regression/#assumptions-and-what-they-are-used-for">الدرس 1.1، الافتراضات</a>.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<p>نفترض في كل ما يلي تحقق الافتراضات <span dir="ltr" style="white-space:nowrap">A1–A4</span>، وأن الخطأ الجديد <span class="math inline">\(\varepsilon_0 \sim N(0, \sigma^2)\)</span> مستقل عن <span class="math inline">\(\varepsilon_1, \dots, \varepsilon_n\)</span>.</p>
+<h3 data-number="4.1" id="estimating-the-mean-response"><span class="header-section-number">4.1</span> تقدير متوسط الاستجابة</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 1.8.1 (فترة الثقة لمتوسط الاستجابة)</strong>
+</p>
+<p><span class="math inline">\(\hat y_0\)</span> غير متحيز للمتوسط <span class="math inline">\(\mu_0\)</span>، و<span class="math inline">\(\operatorname{Var}(\hat y_0) = \sigma^2 h_0\)</span>، و <span class="math display">\[
+\frac{\hat y_0 - \mu_0}{\hat\sigma\sqrt{h_0}} \sim t_{n-2}.
+\]</span> فترة الثقة <span class="math inline">\(100(1-\alpha)\%\)</span> للمتوسط <span class="math inline">\(\mu_0\)</span> هي <span class="math display">\[
+\hat y_0 \ \pm\ t_{n-2;\,1-\alpha/2}\ \hat\sigma\sqrt{\frac{1}{n} + \frac{(x_0 - \bar x)^2}{S_{xx}}}\, .
+\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p><span class="math inline">\(\hat y_0 = \bar y + \hat\beta_1(x_0 - \bar x)\)</span>، ولذلك <span class="esa-long-math"><span class="math inline">\(E(\hat y_0) = \beta_0 + \beta_1\bar x + \beta_1(x_0 - \bar x) = \mu_0\)</span>.</span> وبما أن <span class="math inline">\(\operatorname{Cov}(\bar y, \hat\beta_1) = 0\)</span> (الدرس 1.4)، فإن <span class="esa-long-math"><span class="math inline">\(\operatorname{Var}(\hat y_0) = \sigma^2/n + (x_0 - \bar x)^2\sigma^2/S_{xx} = \sigma^2 h_0\)</span>.</span> وتحت A4 يكون <span class="math inline">\(\hat y_0\)</span> طبيعيًا ودالة في <span class="math inline">\((\hat\beta_0, \hat\beta_1)\)</span>، فهو مستقل عن <span class="math inline">\(\mathrm{SSE}\)</span> (<a href="/ar/courses/regression/module-1/inference/">النظرية 1.7.1، الدرس 1.7</a>). فالكمية المحورية متغير طبيعي معياري مقسوم على متغير مستقل عنه هو <span class="math inline">\(\sqrt{\chi^2_{n-2}/(n-2)}\)</span>: أي <span class="math inline">\(t_{n-2}\)</span>.</p>
+</details>
+<h3 data-number="4.2" id="predicting-a-new-observation"><span class="header-section-number">4.2</span> التنبؤ بمشاهدة جديدة</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 1.8.2 (فترة التنبؤ)</strong>
+</p>
+<p>لخطأ التنبؤ <span class="math inline">\(y_0 - \hat y_0\)</span> متوسط يساوي الصفر وتباين <span class="math inline">\(\sigma^2(1 + h_0)\)</span>، و <span class="math display">\[
+\frac{y_0 - \hat y_0}{\hat\sigma\sqrt{1 + h_0}} \sim t_{n-2}.
+\]</span> فترة التنبؤ <span class="math inline">\(100(1-\alpha)\%\)</span> للمشاهدة <span class="math inline">\(y_0\)</span> هي <span class="math display">\[
+\hat y_0 \ \pm\ t_{n-2;\,1-\alpha/2}\ \hat\sigma\sqrt{1 + \frac{1}{n} + \frac{(x_0 - \bar x)^2}{S_{xx}}}\, .
+\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p><span class="math inline">\(y_0 - \hat y_0 = (\mu_0 - \hat y_0) + \varepsilon_0\)</span>. والحدان مستقلان، لأن <span class="math inline">\(\hat y_0\)</span> يعتمد فقط على <span class="math inline">\(\varepsilon_1, \dots, \varepsilon_n\)</span>. ومن ثم <span class="math inline">\(E(y_0 - \hat y_0) = 0\)</span> و<span class="math inline">\(\operatorname{Var}(y_0 - \hat y_0) = \sigma^2 h_0 + \sigma^2\)</span>. وتحت A4 يكون الخطأ طبيعيًا؛ وهو مستقل عن <span class="math inline">\(\mathrm{SSE}\)</span> (الذي يعتمد فقط على بواقي العيّنة ومستقل عن <span class="math inline">\(\hat y_0\)</span>، كما أن <span class="math inline">\(\varepsilon_0\)</span> مستقل عن العيّنة كلها). فالكمية المحورية إذن هي <span class="math inline">\(t_{n-2}\)</span>.</p>
+</details>
+<h3 data-number="4.3" id="comparing-the-two-intervals"><span class="header-section-number">4.3</span> مقارنة الفترتين</h3>
+<p>الفرق الوحيد هو الحد <span dir="ltr" style="white-space:nowrap">«1 +»</span> تحت الجذر التربيعي. وهو تباين الخطأ الجديد <span class="math inline">\(\varepsilon_0\)</span>، الذي لا تستطيع أي كمية من البيانات إزالته.</p>
+<ul>
+<li><strong>العرض و<span class="math inline">\(n\)</span>.</strong> عندما <span class="math inline">\(n \to \infty\)</span> مع اتساع التصميم، فإن <span class="math inline">\(h_0 \to 0\)</span>: وتتقلص فترة الثقة إلى النقطة <span class="math inline">\(\mu_0\)</span>، أما فترة التنبؤ فتقترب من <span class="math inline">\(\mu_0 \pm z_{1-\alpha/2}\,\sigma\)</span>، أي نحو <span class="math inline">\(\pm 1.96\sigma\)</span> عند 95%.</li>
+<li><strong>العرض و<span class="math inline">\(x_0\)</span>.</strong> تكون الفترتان أضيق ما يمكن عند <span class="math inline">\(x_0 = \bar x\)</span>، وتتسعان كلما ابتعد <span class="math inline">\(x_0\)</span> عنه، لأن عدم اليقين في الميل يُضرب في <span class="math inline">\((x_0 - \bar x)\)</span>. وهذا الأثر كبير نسبيًا في فترة الثقة؛ أما في فترة التنبؤ فهو صغير عادةً داخل مدى البيانات.</li>
+<li><strong>الاستقراء الخارجي.</strong> خارج مدى <span class="math inline">\(x\)</span> المشاهد تظل الصيغ تعطي عددًا، لكنها تفترض أن الخط المستقيم يستمر، وهذا ما لا تستطيع البيانات تأكيده (الدرس 1.5).</li>
+</ul>
+<h3 data-number="4.4" id="pointwise-intervals-and-simultaneous-bands"><span class="header-section-number">4.4</span> الفترات عند نقطة واحدة والنطاقات الآنية</h3>
+<p>لكل فترة أعلاه تغطية 95% <strong>عند قيمة مختارة واحدة <span class="math inline">\(x_0\)</span></strong>. ويعطي رسم الفترات عند كل <span class="math inline">\(x\)</span> نطاقًا، لكن احتمال أن يقع الخط الحقيقي داخل النطاق كله أقل من 95%. أما نطاق <strong>ووركينغ–هوتلينغ</strong> <span class="math display">\[
+\hat y(x) \ \pm\ \sqrt{2F_{2,\,n-2;\,1-\alpha}}\ \hat\sigma\sqrt{h(x)} \qquad \text{for all } x
+\]</span> فيحتوي خط الانحدار الحقيقي كله باحتمال <span class="math inline">\(1-\alpha\)</span>. وله شكل نطاق الثقة عند نقطة واحدة نفسه، لكنه يستخدم مضاعفًا أكبر (عندما <span class="math inline">\(n = 398\)</span> وبمستوى 95%: 2.457 بدلًا من 1.966). ولعدد صغير <span class="math inline">\(k\)</span> من النقاط المحددة مسبقًا يكون تصحيح بونفيروني (<span class="math inline">\(t_{n-2;\,1-\alpha/(2k)}\)</span>) أضيق في الغالب.</p>
+<h3 data-number="4.5" id="the-role-of-normality"><span class="header-section-number">4.5</span> دور الطبيعية</h3>
+<p>تعتمد فترة الثقة للمتوسط <span class="math inline">\(\mu_0\)</span> على توزيع <span class="math inline">\(\hat y_0\)</span>، وهو <strong>متوسط</strong> موزون للقيم <span class="math inline">\(y_i\)</span>: ووفق نظرية الحد المركزي يكون طبيعيًا تقريبًا في العيّنات الكبيرة أيًا كان توزيع الأخطاء. أما فترة التنبؤ فتعتمد على توزيع الخطأ الجديد <strong>الواحد</strong> <span class="math inline">\(\varepsilon_0\)</span>، ولا ينفع هنا أي أخذ للمتوسط. فإذا كانت الأخطاء ملتوية أخطأت فترة التنبؤ المتماثلة في جهة واحدة غالبًا، مهما كبر <span class="math inline">\(n\)</span> (التمرين ج.2).</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example-1-the-teaching-data-set"><span class="header-section-number">5</span> مثال محلول 1: البيانات التعليمية</h2>
+<p>نستخدم البيانات التعليمية للدرس 1.7 (<span class="math inline">\(n = 25\)</span>؛ والنموذج الحقيقي <span class="math inline">\(y = 46 - 7.7x + \varepsilon\)</span>، مع <span class="math inline">\(\sigma = 4\)</span>)، عند <span class="math inline">\(x_0 = 3.0\)</span> و<span class="math inline">\(x_0 = 5.0\)</span>.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>x &lt;- c(2.226, 3.84, 3.235, 2.897, 2.842, 4.367, 4.768, 2.221, 3.885, 2.644, 4.984, 4.819, 3.826,
+       4.235, 3.403, 4.491, 3.169, 2.786, 2.573, 2.392, 3.44, 3.108, 3.921, 1.645, 3.167)
+y &lt;- c(36.16, 13.58, 26.48, 18.77, 24.81, 7.7, 14.69, 32.24, 20.64, 22.1, 10.36, 6.81, 14.71,
+       15.42, 23.3, 12.24, 19.08, 21.25, 31.97, 29.96, 22.39, 30.8, 12.54, 43.57, 34.22)
+fit &lt;- lm(y ~ x)
+new &lt;- data.frame(x = c(3.0, 5.0))
+predict(fit, new, interval = &quot;confidence&quot;, level = 0.95)
+predict(fit, new, interval = &quot;prediction&quot;, level = 0.95)
+c(true_mean_at_3 = 46 - 7.7 * 3, true_mean_at_5 = 46 - 7.7 * 5)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+from scipy import stats
+
+x = np.array([2.226, 3.84, 3.235, 2.897, 2.842, 4.367, 4.768, 2.221, 3.885, 2.644, 4.984, 4.819, 3.826,
+              4.235, 3.403, 4.491, 3.169, 2.786, 2.573, 2.392, 3.44, 3.108, 3.921, 1.645, 3.167])
+y = np.array([36.16, 13.58, 26.48, 18.77, 24.81, 7.7, 14.69, 32.24, 20.64, 22.1, 10.36, 6.81, 14.71,
+              15.42, 23.3, 12.24, 19.08, 21.25, 31.97, 29.96, 22.39, 30.8, 12.54, 43.57, 34.22])
+
+def slr_intervals(x, y, x0, level=0.95):
+    &quot;&quot;&quot;Fitted values, confidence intervals for the mean and prediction intervals at x0.&quot;&quot;&quot;
+    n = len(y)
+    Sxx = np.sum((x - x.mean())**2)
+    b1 = np.sum((x - x.mean()) * (y - y.mean())) / Sxx
+    b0 = y.mean() - b1 * x.mean()
+    s = np.sqrt(np.sum((y - b0 - b1 * x)**2) / (n - 2))
+    q = stats.t.ppf(1 - (1 - level) / 2, n - 2)
+    x0 = np.atleast_1d(np.asarray(x0, dtype=float))
+    h0 = 1 / n + (x0 - x.mean())**2 / Sxx
+    fit = b0 + b1 * x0
+    return dict(fit=fit,
+                ci=(fit - q * s * np.sqrt(h0), fit + q * s * np.sqrt(h0)),
+                pi=(fit - q * s * np.sqrt(1 + h0), fit + q * s * np.sqrt(1 + h0)))
+
+r = slr_intervals(x, y, [3.0, 5.0])
+for j, x0 in enumerate([3.0, 5.0]):
+    print(f&quot;x0 = {x0}: fit = {r[&#39;fit&#39;][j]:.4f}, &quot;
+          f&quot;95% CI ({r[&#39;ci&#39;][0][j]:.4f}, {r[&#39;ci&#39;][1][j]:.4f}), &quot;
+          f&quot;95% PI ({r[&#39;pi&#39;][0][j]:.4f}, {r[&#39;pi&#39;][1][j]:.4f}), &quot;
+          f&quot;true mean = {46 - 7.7 * x0:.2f}&quot;)</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>x0 = 3.0: fit = 25.5081, 95% CI (23.3704, 27.6457), 95% PI (15.5259, 35.4902), true mean = 22.90
+x0 = 5.0: fit = 6.9100, 95% CI (2.8561, 10.9639), 95% PI (-3.6497, 17.4697), true mean = 7.50</code></pre>
+</details>
+</div>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col"><span class="math inline">\(x_0\)</span></th>
+<th scope="col"><span class="math inline">\(\hat y_0\)</span></th>
+<th scope="col">فترة الثقة 95% للمتوسط <span class="math inline">\(\mu_0\)</span></th>
+<th scope="col">فترة التنبؤ 95% للمشاهدة <span class="math inline">\(y_0\)</span></th>
+<th scope="col">القيمة الحقيقية <span class="math inline">\(\mu_0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3.0</td>
+<td>25.51</td>
+<td>(23.37, 27.65)</td>
+<td>(15.53, 35.49)</td>
+<td>22.90</td>
+</tr>
+<tr class="even">
+<td>5.0</td>
+<td>6.91</td>
+<td>(2.86, 10.96)</td>
+<td>(−3.65, 17.47)</td>
+<td>7.50</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>عند <span class="math inline">\(x_0 = 3.0\)</span> <strong>لا تغطي</strong> فترة الثقة المتوسط الحقيقي 22.90. فتقدير الميل في هذه العيّنة (<span class="math inline">\(-9.30\)</span>) شديد الانحدار على غير المعتاد (الدرس 1.7)، وتخطئ فترة 95% في نحو 5% من العيّنات، وهذه إحداها عند هذه القيمة <span class="math inline">\(x_0\)</span>. أما عند <span class="math inline">\(x_0 = 5.0\)</span> فتغطي الفترة القيمة الحقيقية.</li>
+<li>عرض فترة الثقة عند 5.0 نحو ضعف عرضها عند 3.0 (8.1 مقابل 4.3 وحدة)، لأن 5.0 بعيدة عن <span class="math inline">\(\bar x = 3.40\)</span>.</li>
+<li>فترات التنبؤ أوسع بكثير (نحو 20 وحدة) ولا تتغير إلا قليلًا مع <span class="math inline">\(x_0\)</span>: فعرضها يحدده <span class="math inline">\(\sigma\)</span> في المقام الأول.</li>
+<li>الحد الأدنى للتنبؤ عند <span class="math inline">\(x_0 = 5.0\)</span> سالب، وهذا مستحيل لاقتصاد الوقود. فالنموذج الطبيعي ذو الخط المستقيم لا يعرف أن mpg موجب؛ وقد تعطي الصيغة قرب حافة البيانات قيمًا مستحيلة.</li>
+</ul>
+<h3 data-number="5.1" id="coverage-checked-by-simulation"><span class="header-section-number">5.1</span> فحص التغطية بالمحاكاة</h3>
+<p>نثبّت نقاط التصميم الخمس والعشرين، ونولّد بالمحاكاة 20,000 مجموعة بيانات جديدة ومشاهدات جديدة عند <span class="math inline">\(x_0 = 3.0\)</span> (البذرة 2026):</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">الأخطاء</th>
+<th scope="col">تغطية فترة الثقة للمتوسط <span class="math inline">\(\mu_0\)</span></th>
+<th scope="col">تغطية فترة التنبؤ للمشاهدة <span class="math inline">\(y_0\)</span></th>
+<th scope="col">أخطاء فترة التنبؤ: دون الفترة / فوقها</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>طبيعية، <span class="math inline">\(\sigma = 4\)</span></td>
+<td>0.952</td>
+<td>0.947</td>
+<td>0.025 / 0.028</td>
+</tr>
+<tr class="even">
+<td>ملتوية: <span class="math inline">\(4(\text{Exp}(1) - 1)\)</span>، وأيضًا <span class="math inline">\(\sigma = 4\)</span></td>
+<td>0.926</td>
+<td>0.940</td>
+<td>0.000 / 0.060</td>
+</tr>
+</tbody>
+</table></div>
+<p>مع الأخطاء الطبيعية تبلغ الفترتان تغطيتهما الاسمية، وتخطئان بالتساوي تقريبًا في كل جهة. ومع أخطاء ملتوية لها التباين نفسه لا تخطئ فترة التنبؤ أبدًا من الأسفل، وتخطئ من الأعلى في 6% من الحالات: فالفترة المتماثلة شكل خاطئ لتوزيع ملتوٍ. (التمرين ج.2.)</p>
+<h2 class="esa-lesson-anchor" data-number="6" id="worked-example-2-auto-mpg"><span class="header-section-number">6</span> مثال محلول 2: Auto MPG</h2>
+<p>لانحدار mpg على الوزن (بآلاف الأرطال)، <span class="math inline">\(n = 398\)</span> و<span class="math inline">\(\hat\sigma = 4.345\)</span> و<span class="math inline">\(\bar x = 2.970\)</span>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الوزن</th>
+<th scope="col"><span class="math inline">\(\hat y_0\)</span></th>
+<th scope="col">فترة الثقة 95% لمتوسط mpg</th>
+<th scope="col">فترة التنبؤ 95% لسيارة واحدة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2000 رطل</td>
+<td>30.96</td>
+<td>(30.31, 31.62)</td>
+<td>(22.40, 39.53)</td>
+</tr>
+<tr class="even">
+<td>3000 رطل</td>
+<td>23.29</td>
+<td>(22.86, 23.72)</td>
+<td>(14.74, 31.84)</td>
+</tr>
+<tr class="odd">
+<td>4500 رطل</td>
+<td>11.77</td>
+<td>(10.89, 12.66)</td>
+<td>(3.19, 20.36)</td>
+</tr>
+</tbody>
+</table></div>
+<p>مع <span class="math inline">\(n = 398\)</span> يُقدَّر المتوسط بهامش يتراوح بين نحو 0.4 و0.9 ميل لكل غالون في كل جهة، أما السيارة الواحدة فقد تقع في أي مكان من نطاق يمتد نحو 8.6 أميال لكل غالون في كل جهة.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;)
+auto$w &lt;- auto$weight / 1000
+fit_auto &lt;- lm(mpg ~ w, data = auto)
+predict(fit_auto, data.frame(w = c(2.0, 3.0, 4.5)), interval = &quot;confidence&quot;)
+predict(fit_auto, data.frame(w = c(2.0, 3.0, 4.5)), interval = &quot;prediction&quot;)
+
+grid &lt;- data.frame(w = seq(min(auto$w), max(auto$w), length.out = 200))
+ci &lt;- predict(fit_auto, grid, interval = &quot;confidence&quot;)
+pi &lt;- predict(fit_auto, grid, interval = &quot;prediction&quot;)
+plot(auto$w, auto$mpg, pch = 16, col = rgb(0, 0, 0, 0.3),
+     xlab = &quot;Weight (1000 lb)&quot;, ylab = &quot;Fuel economy (mpg)&quot;)
+polygon(c(grid$w, rev(grid$w)), c(pi[, &quot;lwr&quot;], rev(pi[, &quot;upr&quot;])),
+        col = rgb(0, 0.5, 0.5, 0.15), border = NA)
+polygon(c(grid$w, rev(grid$w)), c(ci[, &quot;lwr&quot;], rev(ci[, &quot;upr&quot;])),
+        col = rgb(0, 0.5, 0.5, 0.5), border = NA)
+lines(grid$w, ci[, &quot;fit&quot;], lwd = 2)
+
+# In-sample check: proportion of cars inside their 95% prediction interval, by weight third
+pi_obs &lt;- predict(fit_auto, auto, interval = &quot;prediction&quot;)
+inside &lt;- auto$mpg &gt;= pi_obs[, &quot;lwr&quot;] &amp; auto$mpg &lt;= pi_obs[, &quot;upr&quot;]
+third &lt;- cut(auto$w, quantile(auto$w, c(0, 1/3, 2/3, 1)), include.lowest = TRUE,
+             labels = c(&quot;light&quot;, &quot;medium&quot;, &quot;heavy&quot;))
+round(c(all = mean(inside), tapply(inside, third, mean)), 3)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses np and slr_intervals from Section 5 (run that code first).
+import pandas as pd
+import matplotlib.pyplot as plt
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;)
+xa = auto[&quot;weight&quot;].to_numpy() / 1000
+ya = auto[&quot;mpg&quot;].to_numpy()
+
+ra = slr_intervals(xa, ya, [2.0, 3.0, 4.5])
+for j, w in enumerate([2.0, 3.0, 4.5]):
+    print(f&quot;{w * 1000:.0f} lb: fit = {ra[&#39;fit&#39;][j]:.4f}, CI ({ra[&#39;ci&#39;][0][j]:.4f}, {ra[&#39;ci&#39;][1][j]:.4f}), &quot;
+          f&quot;PI ({ra[&#39;pi&#39;][0][j]:.4f}, {ra[&#39;pi&#39;][1][j]:.4f})&quot;)
+
+grid = np.linspace(xa.min(), xa.max(), 200)
+rg = slr_intervals(xa, ya, grid)
+fig, ax = plt.subplots(figsize=(6, 4))
+ax.scatter(xa, ya, s=12, alpha=0.3, color=&quot;black&quot;)
+ax.fill_between(grid, rg[&quot;pi&quot;][0], rg[&quot;pi&quot;][1], alpha=0.15, color=&quot;teal&quot;, label=&quot;95% prediction band&quot;)
+ax.fill_between(grid, rg[&quot;ci&quot;][0], rg[&quot;ci&quot;][1], alpha=0.5, color=&quot;teal&quot;, label=&quot;95% confidence band&quot;)
+ax.plot(grid, rg[&quot;fit&quot;], color=&quot;black&quot;, linewidth=2)
+ax.set_xlabel(&quot;Weight (1000 lb)&quot;)
+ax.set_ylabel(&quot;Fuel economy (mpg)&quot;)
+ax.legend(loc=&quot;upper right&quot;)
+plt.show()
+
+# In-sample check: proportion of cars inside their 95% prediction interval, by weight third
+ro = slr_intervals(xa, ya, xa)
+inside = (ya &gt;= ro[&quot;pi&quot;][0]) &amp; (ya &lt;= ro[&quot;pi&quot;][1])
+third = pd.qcut(xa, 3, labels=[&quot;light&quot;, &quot;medium&quot;, &quot;heavy&quot;])
+print(&quot;all:&quot;, round(inside.mean(), 3),
+      pd.Series(inside).groupby(third, observed=True).mean().round(3).to_dict())</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>2000 lb: fit = 30.9641, CI (30.3125, 31.6158), PI (22.3979, 39.5304)
+3000 lb: fit = 23.2875, CI (22.8591, 23.7159), PI (14.7354, 31.8397)
+4500 lb: fit = 11.7726, CI (10.8878, 12.6574), PI (3.1855, 20.3597)
+all: 0.942 {&#39;light&#39;: 0.896, &#39;medium&#39;: 0.939, &#39;heavy&#39;: 0.992}</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-1-8-fig1.png" alt="بيانات Auto MPG: خط المربعات الصغرى مع نطاق الثقة 95% للمتوسط عند كل نقطة (داكن) ونطاق التنبؤ 95% لسيارة جديدة (فاتح)." loading="lazy" width="900" height="634">
+<figcaption>
+بيانات Auto MPG: خط المربعات الصغرى مع نطاق الثقة 95% للمتوسط عند كل نقطة (داكن) ونطاق التنبؤ 95% لسيارة جديدة (فاتح).
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="6.1" id="how-well-do-the-prediction-intervals-work-here"><span class="header-section-number">6.1</span> ما مدى نجاح فترات التنبؤ هنا؟</h3>
+<p>نفحص كل سيارة من السيارات الـ 398 مقابل فترة التنبؤ 95% الخاصة بها (فحص تقريبي داخل العيّنة):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">عدد السيارات</th>
+<th scope="col">الكل</th>
+<th scope="col">الثلث الأخف</th>
+<th scope="col">الثلث الأوسط</th>
+<th scope="col">الثلث الأثقل</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>داخل فترة التنبؤ 95%</td>
+<td>0.942</td>
+<td>0.896</td>
+<td>0.939</td>
+<td>0.992</td>
+</tr>
+</tbody>
+</table></div>
+<p>تبدو التغطية الكلية جيدة، لكنها تخفي إخفاقًا منهجيًا: فالفترة <strong>أضيق من اللازم للسيارات الخفيفة</strong> و<strong>أوسع من اللازم للسيارات الثقيلة</strong>، لأنها تستخدم <span class="math inline">\(\hat\sigma\)</span> واحدًا لكل الأوزان بينما يتقلص الانتشار الحقيقي مع الوزن (الدرس 1.1). ولمن يشتري سيارة خفيفة تكون فترة «95%» المعلنة أقرب إلى 90%. وفترات التنبؤ ليست أفضل من افتراض التباين الذي تقوم عليه؛ ويبيّن الدرس 3.4 كيف نُنمذج التباين غير الثابت، ويستخدم الدرس 2.12 مقياسًا آخر للاستجابة.</p>
+<h2 class="esa-lesson-anchor" data-number="7" id="common-misconceptions"><span class="header-section-number">7</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«يبيّن نطاق الثقة أين ينبغي أن تقع 95% من البيانات.»</strong> لا. فهو يصف عدم اليقين في <strong>المتوسط</strong>؛ ومعظم نقاط البيانات تقع خارجه. أما النطاق الذي يخص المشاهدات الفردية فهو نطاق التنبؤ.</li>
+<li><strong>«مع بيانات كافية تصبح فترات التنبؤ ضيقة جدًا.»</strong> لا. فهي تقترب من <span class="math inline">\(\pm z_{1-\alpha/2}\sigma\)</span>، لا من الصفر.</li>
+<li><strong>«نطاق 95% المرسوم من فترات عند كل نقطة يحتوي الخط الحقيقي كله باحتمال 95%.»</strong> لا تفعل ذلك إلا النطاقات الآنية (ووركينغ–هوتلينغ).</li>
+<li><strong>«إذا كانت التغطية الكلية 95% ففترات التنبؤ سليمة.»</strong> قد تكون التغطية صحيحة في المتوسط وخاطئة لكل مجموعة جزئية، كما يبيّن فحص Auto MPG.</li>
+<li><strong>«يحمي <span class="math inline">\(n\)</span> الكبير فترات التنبؤ من الأخطاء غير الطبيعية.»</strong> إنه يحمي فترات الثقة للمتوسط، لا فترات التنبؤ بمشاهدات مفردة.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="8" id="key-takeaways"><span class="header-section-number">8</span> أهم النقاط</h2>
+<ul>
+<li>يستخدم تقدير <span class="math inline">\(E(y \mid x_0)\)</span> والتنبؤ بقيمة <span class="math inline">\(y_0\)</span> القيمة النقطية نفسها <span class="math inline">\(\hat y_0\)</span> لكن بفترتين مختلفتين.</li>
+<li><span class="math inline">\(\operatorname{Var}(\hat y_0) = \sigma^2 h_0\)</span>؛ و<span class="math inline">\(\operatorname{Var}(y_0 - \hat y_0) = \sigma^2(1 + h_0)\)</span>، حيث <span class="math inline">\(h_0 = 1/n + (x_0 - \bar x)^2/S_{xx}\)</span>.</li>
+<li>تكون الفترتان أضيق ما يمكن عند <span class="math inline">\(\bar x\)</span>؛ ولا يتقلص إلى الصفر مع ازدياد <span class="math inline">\(n\)</span> إلا عرض فترة الثقة.</li>
+<li>الفترات عند نقطة واحدة ليست نطاقات آنية؛ استخدم ووركينغ–هوتلينغ (أو بونفيروني) للأقوال التي تخص الخط كله.</li>
+<li>تعتمد فترات التنبؤ مباشرة على الطبيعية وثبات التباين؛ فافحصهما في المجموعات الجزئية لا في المجموع فقط.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="9" id="exercises"><span class="header-section-number">9</span> التمارين</h2>
+<h3 data-number="9.1" id="a.-conceptual"><span class="header-section-number">9.1</span> أ. تمارين مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). بيّن لكل سؤال هل المطلوب فترة ثقة للمتوسط أم فترة تنبؤ: <span dir="ltr" style="white-space:nowrap">(a)</span> متوسط اقتصاد الوقود لطرازات شركة مصنّعة وزنها 3000 رطل؛ <span dir="ltr" style="white-space:nowrap">(b)</span> اقتصاد الوقود للسيارة المحددة ذات 3000 رطل التي يوشك زبون على شرائها؛ <span dir="ltr" style="white-space:nowrap">(c)</span> تقدير جهة تنظيمية لاقتصاد الوقود المتوقع للسيارات التي وزنها 3500 رطل.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<ol type="a">
+<li>فترة ثقة للمتوسط (متوسط سيارات كثيرة). <span dir="ltr" style="white-space:nowrap">(b)</span> فترة تنبؤ (سيارة جديدة واحدة). <span dir="ltr" style="white-space:nowrap">(c)</span> فترة ثقة للمتوسط (قيمة متوقعة).</li>
+</ol>
+</details>
+<p><strong>أ.2</strong> (★). اشرح في جملة أو جملتين لماذا لا يمكن أن تكون فترة التنبؤ أضيق من نحو <span class="math inline">\(\pm 1.96\,\sigma\)</span> (عند 95%)، مهما كثرت البيانات المجموعة.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>حتى لو عُرف الخط بدقة تامة تنحرف المشاهدة الجديدة عنه بخطئها الخاص <span class="math inline">\(\varepsilon_0\)</span>، وانحرافه المعياري <span class="math inline">\(\sigma\)</span>. فالبيانات تقلل عدم اليقين في الخط (<span class="math inline">\(h_0 \to 0\)</span>)، لا تغيّر المشاهدات الفردية.</p>
+</details>
+<h3 data-number="9.2" id="b.-mathematical"><span class="header-section-number">9.2</span> ب. تمارين رياضية</h3>
+<p><strong>ب.1</strong> (★★). برهن أن <span class="math inline">\(\operatorname{Var}(y_0 - \hat y_0) = \sigma^2(1 + h_0)\)</span>، وبيّن بدقة أين يُستخدم استقلال <span class="math inline">\(\varepsilon_0\)</span> عن العيّنة.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(y_0 - \hat y_0 = \varepsilon_0 + (\mu_0 - \hat y_0)\)</span>. لدينا <span class="math inline">\(\operatorname{Var}(\varepsilon_0) = \sigma^2\)</span>؛ و<span class="math inline">\(\operatorname{Var}(\hat y_0) = \sigma^2 h_0\)</span> (النظرية 1.8.1). والتغاير <span class="math inline">\(\operatorname{Cov}(\varepsilon_0, \hat y_0)\)</span> يساوي الصفر لأن <span class="math inline">\(\hat y_0\)</span> دالة خطية في <span class="math inline">\(y_1, \dots, y_n\)</span>، و<span class="math inline">\(\varepsilon_0\)</span> غير مترابط مع <span class="math inline">\(\varepsilon_1, \dots, \varepsilon_n\)</span>؛ وهذا هو الموضع الوحيد الذي يُستخدم فيه استقلال الخطأ الجديد (أو عدم ترابطه). وبالجمع نحصل على <span class="math inline">\(\sigma^2(1 + h_0)\)</span>.</p>
+</details>
+<p><strong>ب.2</strong> (★★). بيّن أن نسبة عرض فترة التنبؤ إلى عرض فترة الثقة عند <span class="math inline">\(x_0\)</span> نفسها هي <span class="math inline">\(\sqrt{(1 + h_0)/h_0}\)</span>، واحسبها لبيانات Auto MPG عند 3000 رطل (<span class="math inline">\(h_0 = 0.002515\)</span>).</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>العرضان هما <span class="math inline">\(2t_{n-2;1-\alpha/2}\hat\sigma\)</span> مضروبًا في <span class="math inline">\(\sqrt{1+h_0}\)</span> وفي <span class="math inline">\(\sqrt{h_0}\)</span> على الترتيب؛ والنسبة هي <span class="math inline">\(\sqrt{(1+h_0)/h_0}\)</span>. وعندما <span class="esa-long-math"><span class="math inline">\(h_0 = 1/398 + (3 - 2.970425)^2/284.705 = 0.002515\)</span>:</span> تكون النسبة <span class="esa-long-math"><span class="math inline">\(= \sqrt{1.002515/0.002515} = 19.96\)</span>.</span> ففترة التنبؤ عند 3000 رطل (عرضها 17.10) أوسع بنحو 20 مرة من فترة الثقة (عرضها 0.86).</p>
+</details>
+<p><strong>ب.3</strong> (★★). قارن عندما <span class="math inline">\(n = 25\)</span> وعندما <span class="math inline">\(n = 398\)</span> مضاعف ووركينغ–هوتلينغ <span class="math inline">\(\sqrt{2F_{2,n-2;0.95}}\)</span> بالمضاعف عند نقطة واحدة <span class="math inline">\(t_{n-2;0.975}\)</span>. بأي نسبة مئوية يكون النطاق الآني أوسع؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(n = 25\)</span>: <span class="math inline">\(\sqrt{2F_{2,23;0.95}} = 2.616\)</span> مقابل <span class="math inline">\(t_{23;0.975} = 2.069\)</span>، أي أوسع بنحو 26%. <span class="math inline">\(n = 398\)</span>: <span class="math inline">\(2.457\)</span> مقابل <span class="math inline">\(1.966\)</span>، أي أوسع بنحو 25%. (في R: <code dir="ltr">sqrt(2 * qf(0.95, 2, n - 2))</code> و<code dir="ltr">qt(0.975, n - 2)</code>.)</p>
+</details>
+<h3 data-number="9.3" id="c.-computational"><span class="header-section-number">9.3</span> ج. تمارين حسابية</h3>
+<p><strong>ج.1</strong> (★). احسب من ملاءمة Auto MPG فترة الثقة 95% للمتوسط وفترة التنبؤ 95% عند 2500 رطل وعند 5000 رطل. أيهما يتضمن استقراءً خارجيًا؟ (الأوزان المشاهدة: من 1613 إلى 5140 رطلًا.)</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>عند 2500 رطل: القيمة الملائَمة 27.126، وفترة الثقة <span dir="ltr" style="white-space:nowrap">(26.636, 27.616)</span>، وفترة التنبؤ <span dir="ltr" style="white-space:nowrap">(18.570, 35.681)</span>. وعند 5000 رطل: القيمة الملائَمة 7.934، وفترة الثقة <span dir="ltr" style="white-space:nowrap">(6.821, 9.047)</span>، وفترة التنبؤ <span dir="ltr" style="white-space:nowrap">(−0.679, 16.548)</span>. وليس في أي منهما استقراء خارجي (كلتاهما بين 1613 و5140)، لكن 5000 رطل عند حافة البيانات: فالسيارات بهذا الثقل قليلة، وفترة الثقة واسعة، والحد الأدنى لفترة التنبؤ سالب، وبيّن الدرس 1.1 أن المتوسط الحقيقي يستوي هناك، فالخط المستقيم يبخس على الأرجح mpg للسيارات الثقيلة جدًا.</p>
+</details>
+<p><strong>ج.2</strong> (★★). <em>الطبيعية مهمة للتنبؤ.</em> بنقاط التصميم الخمس والعشرين للبيانات التعليمية ولّد بالمحاكاة 20,000 مجموعة بيانات ومشاهدات جديدة عند <span class="math inline">\(x_0 = 3.0\)</span> مع <span dir="ltr" style="white-space:nowrap">(i)</span> أخطاء طبيعية، <span class="math inline">\(\sigma = 4\)</span>، و<span dir="ltr" style="white-space:nowrap">(ii)</span> أخطاء <span class="math inline">\(4(E - 1)\)</span>، حيث <span class="math inline">\(E \sim \text{Exp}(1)\)</span> (البذرة 2026). وسجّل لفترة التنبؤ 95% كم مرة تقع <span class="math inline">\(y_0\)</span> دون الفترة وفوقها.</p>
+<details class="esa-solution">
+<summary>
+الحل (Python)
+</summary>
+<pre class="python"><code>import numpy as np
+from scipy import stats
+xt = np.array([2.226, 3.84, 3.235, 2.897, 2.842, 4.367, 4.768, 2.221, 3.885, 2.644, 4.984, 4.819, 3.826,
+               4.235, 3.403, 4.491, 3.169, 2.786, 2.573, 2.392, 3.44, 3.108, 3.921, 1.645, 3.167])
+rng = np.random.default_rng(2026)
+R, n, x0 = 20_000, len(xt), 3.0
+Sxx = np.sum((xt - xt.mean())**2); k = (xt - xt.mean()) / Sxx
+q = stats.t.ppf(0.975, n - 2)
+for name, gen in [(&quot;normal&quot;, lambda s: rng.normal(0, 4, s)),
+                  (&quot;skewed&quot;, lambda s: 4 * (rng.exponential(1, s) - 1))]:
+    Y = 46 - 7.7 * xt + gen((R, n))
+    b1 = Y @ k; b0 = Y.mean(axis=1) - b1 * xt.mean()
+    s = np.sqrt(((Y - b0[:, None] - b1[:, None] * xt)**2).sum(axis=1) / (n - 2))
+    y0 = 46 - 7.7 * x0 + gen(R)
+    fit = b0 + b1 * x0
+    half = q * s * np.sqrt(1 + 1 / n + (x0 - xt.mean())**2 / Sxx)
+    print(name, round((y0 &lt; fit - half).mean(), 4), round((y0 &gt; fit + half).mean(), 4))</code></pre>
+<p>المخرجات: الطبيعية 0.0252 دون الفترة و0.0276 فوقها؛ والملتوية 0.0000 دونها و0.0598 فوقها. فمع الأخطاء الملتوية تكون الفترة أطول من اللازم في اليسار وأقصر من اللازم في اليمين. ومن العلاجات تحويل <span class="math inline">\(y\)</span> أو استخدام طرائق تنبؤ تقوم على المئينات.</p>
+</details>
+<p><strong>ج.3</strong> (★★). أعد إنتاج جدول التغطية داخل العيّنة لبيانات Auto MPG (كل السيارات وحسب أثلاث الوزن). ثم كرّر ذلك لانحدار <span class="math inline">\(\log(\text{mpg})\)</span> على الوزن مع إعادة حدّي الفترة إلى المقياس الأصلي بالدالة <span class="math inline">\(\exp(\cdot)\)</span>. هل يحل المقياس اللوغاريتمي المشكلة؟</p>
+<details class="esa-solution">
+<summary>
+تلميح
+</summary>
+<p>احسب فترات التنبؤ على المقياس اللوغاريتمي ثم طبّق الدالة الأسية على الحدين؛ وتكون قيمة mpg داخل الفترة إذا وقعت بين الحدين الناتجين.</p>
+</details>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>مقياس mpg: 0.942 إجمالًا؛ و0.896 و0.939 و0.992 حسب أثلاث الوزن. المقياس اللوغاريتمي (بعد إعادة الحدين): 0.945 إجمالًا؛ و0.933 و0.931 و0.970 حسب أثلاث الوزن. يجعل التحويل اللوغاريتمي الانتشار أقرب إلى الثبات (القيمة <span class="math inline">\(p\)</span> لاختبار بروش–باغان على المقياس اللوغاريتمي 0.09)، فتصبح التغطية أكثر تساويًا بين الأوزان، ويقل نقصها للسيارات الخفيفة إذ ترتفع من 0.896 إلى 0.933. لكنه ليس مثاليًا: فما زالت تغطية الثلث الأثقل أعلى من اللازم. ويقارن الدرس 2.12 مقاييس للاستجابة، ويُنمذج الدرس 3.4 التباين.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="10" id="references"><span class="header-section-number">10</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 2 (interval estimation of the mean response; prediction of a new observation; confidence band for the regression line).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 2, Simple Linear Regression (interval estimation of the mean response; prediction of new observations).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Working, H., &amp; Hotelling, H. (1929). Applications of the theory of error to the interpretation of trends. <em>Journal of the American Statistical Association</em>, 24(165A), 73–85.</span></li>
+<li style="overflow-wrap:anywhere"><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-1/inference/">→ الدرس 1.7: الاستدلال على المعلمات</a> <a class="btn" href="/ar/courses/regression/module-1/case-study/">التالي: الدرس 1.9 ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Formulas run from left to right in the Arabic text, also when they scroll. */
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  /* Long formulas inside a sentence: on phones they get their own line and scroll sideways; on wide screens nothing changes. */
+  @media (max-width:760px){.esa-course-lesson .esa-long-math{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;margin:.35rem 0;padding:.1rem 0}}
+</style>

@@ -60,7 +60,7 @@ class ArabicLessons(unittest.TestCase):
         for l,e,a in self.both():
             u=M1+l+"/";self.assertIn(("course-"+l,u,"/ar"+u),rows);self.assertEqual((front(e,"translation_pair"),front(a,"translation_pair")),("course-"+l,)*2);self.assertEqual((front(a,"lang"),front(a,"permalink")),("ar","/ar"+u));self.assertTrue(70<=len(front(a,"description"))<=200)
             self.assertEqual((e.count('href="/ar%s"'%u),home.count('href="/ar%s"'%u),hub.count('href="/ar%s"'%u)),(1,1,1),l);self.assertNotIn('href="%s"'%u,hub);self.assertIn('href="%s" lang="en" dir="ltr">English version'%u,a);balanced(self,e,u);balanced(self,a,"/ar"+u)
-        self.assertIn("6 دروس بالعربية",page("/ar/courses/regression/"))
+        self.assertIn("مكتملة بالعربية والإنجليزية (9 دروس)",page("/ar/courses/regression/"))
     def test_same_structure_formulas_and_code(self):
         clean=lambda t:re.sub(r'<p><a [^>]*>(?:النسخة العربية|English version)</a></p>',"",t);pre=lambda t:re.findall(r"<pre.*?</pre>",t,re.S)
         for l,e,a in self.both():
@@ -69,7 +69,7 @@ class ArabicLessons(unittest.TestCase):
             self.assertEqual(re.findall(r'\bid="([^"]+)"',e),re.findall(r'\bid="([^"]+)"',a));self.assertEqual(sorted(re.findall(r"<code[^>]*>([^<]*)</code>",e)),sorted(re.findall(r"<code[^>]*>([^<]*)</code>",a)),l)
             cells=lambda t:[x for x in re.findall(r"<td>([^<]*)</td>",t) if re.fullmatch(r"[\d.,–−-]+",x)];self.assertEqual(cells(e),cells(a),l)
     def test_language_and_links(self):
-        known={"/ar"+M1+s+"/" for s in LESSONS+("what-is-regression","correlation-vs-regression","ordinary-least-squares")}|{"/ar"+M1}
+        known={"/ar"+M1+s+"/" for s in LESSONS+("what-is-regression","correlation-vs-regression","ordinary-least-squares","inference")}|{"/ar"+M1}
         for l,_,a in self.both():
             self.assertEqual([x for x in no_english(a) if x not in ("Auto MPG","L/100 km")],[],l);body=re.sub(r"<pre.*?</pre>|<style.*?</style>|<span class=\"math.*?</span>|<code.*?</code>","",a,flags=re.S);self.assertNotRegex(body,r"\[\[|\]\]|\{\d+\}|عبار(?:ة|ات) عن");self.assertNotIn("<code>",re.sub(r"<pre.*?</pre>","",a,flags=re.S))
             self.assertFalse(re.findall(r'(?:aria-label|alt)="[^"\u0600-\u06ff]*"',a))

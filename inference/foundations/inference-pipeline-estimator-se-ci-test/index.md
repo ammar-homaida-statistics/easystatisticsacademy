@@ -434,6 +434,7 @@ translation_pair: inf-inference-pipeline-estimator-se-ci-test
     <div class="table-wrap">
 
       <table>
+        <caption>Goals of inference and their main output</caption>
 
         <thead>
 

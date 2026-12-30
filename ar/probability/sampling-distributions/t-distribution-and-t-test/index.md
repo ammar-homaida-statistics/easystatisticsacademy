@@ -329,18 +329,22 @@ translation_pair: sd-t-distribution
     <div class="example-box">
 
       <p>
-        <span dir="ltr" style="white-space:nowrap">t = 0</span> ← تطابق تام
+        <span dir="ltr" style="white-space:nowrap">t = 0</span> ← متوسط العيّنة يساوي المتوسط المفترض
       </p>
 
       <p>
-        <span dir="ltr">t</span> موجبة كبيرة ← متوسط العيّنة أكبر بكثير
+        <span dir="ltr">t</span> موجبة كبيرة ← متوسط العيّنة فوقه بأخطاء معيارية مقدَّرة كثيرة
       </p>
 
       <p>
-        <span dir="ltr">t</span> سالبة كبيرة ← متوسط العيّنة أصغر بكثير
+        <span dir="ltr">t</span> سالبة كبيرة ← متوسط العيّنة دونه بأخطاء معيارية مقدَّرة كثيرة
       </p>
 
     </div>
+
+    <p>
+      لا تعني قيمة t الكبيرة فرقًا كبيرًا، لأن الخطأ المعياري يتقلص كلما كبرت العيّنة. ففرق قدره 0.1 انحراف معياري يعطي <span dir="ltr" style="white-space:nowrap">t = 5</span> عندما <span dir="ltr" style="white-space:nowrap">n = 2,500</span>، وفرق قدره 0.5 انحراف معياري لا يعطي إلا <span dir="ltr" style="white-space:nowrap">t = 2</span> عندما <span dir="ltr" style="white-space:nowrap">n = 16</span>. اذكر الفرق وفترة ثقته مع قيمة t.
+    </p>
 
     <h2>ما اختبار t؟</h2>
 

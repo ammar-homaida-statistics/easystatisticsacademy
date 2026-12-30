@@ -55,6 +55,7 @@ translation_pair: precision-vs-detectability
 
 <h2>6. مقارنة الهدفين</h2>
 <div class="table-wrap"><table>
+<caption>التركيز الرئيسي للدقة ولقابلية الكشف</caption>
 <thead><tr><th scope="col">الهدف</th><th scope="col">التركيز الرئيسي</th></tr></thead>
 <tbody>
 <tr><td>الدقة</td><td>التقدير المحكم</td></tr>
@@ -115,6 +116,7 @@ translation_pair: precision-vs-detectability
 
 <h2>16. مقارنة عملية</h2>
 <div class="table-wrap"><table>
+<caption>أنواع الدراسات وهدفها الرئيسي</caption>
 <thead><tr><th scope="col">نوع الدراسة</th><th scope="col">الهدف الرئيسي</th></tr></thead>
 <tbody>
 <tr><td>استطلاع رأي</td><td>الدقة</td></tr>

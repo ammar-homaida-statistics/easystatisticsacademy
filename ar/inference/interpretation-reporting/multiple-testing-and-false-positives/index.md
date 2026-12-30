@@ -160,6 +160,7 @@ translation_pair: multiple-testing-and-false-positives
 <h2>17. التحليل الاستكشافي مقابل التحليل التأكيدي</h2>
 <p>من المفيد التمييز بين:</p>
 <div class="table-wrap"><table>
+<caption>غرض التحليل الاستكشافي والتأكيدي</caption>
 <thead><tr><th scope="col">النوع</th><th scope="col">الغرض</th></tr></thead>
 <tbody>
 <tr><td>استكشافي</td><td>توليد الفرضيات</td></tr>
@@ -209,6 +210,7 @@ translation_pair: multiple-testing-and-false-positives
 </div>
 <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="ملخص الاكتشافات الكاذبة">
 <table style="min-width:475px;width:100%">
+<caption>حالات الرفض والنتائج الإيجابية الكاذبة لكل إجراء</caption>
 <thead><tr><th scope="col">الإجراء</th><th scope="col">عدد حالات الرفض R</th><th scope="col">النتائج الإيجابية الكاذبة V</th><th scope="col">نسبة الاكتشافات الكاذبة المشاهدة <span dir="ltr">V/max(R, 1)</span></th></tr></thead>
 <tbody id="esa-mt-summary"></tbody>
 </table>

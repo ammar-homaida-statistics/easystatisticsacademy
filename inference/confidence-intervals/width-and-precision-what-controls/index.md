@@ -107,6 +107,7 @@ translation_pair: width-and-precision-what-controls
     <div class="table-wrap">
 
       <table>
+        <caption>Meaning of precision and accuracy</caption>
 
         <thead>
           <tr>
@@ -187,6 +188,7 @@ translation_pair: width-and-precision-what-controls
     <div class="table-wrap">
 
       <table>
+        <caption>Approximate critical value for each confidence level</caption>
 
         <thead>
 
@@ -351,6 +353,7 @@ translation_pair: width-and-precision-what-controls
     <div class="table-wrap">
 
       <table>
+        <caption>Sample size and relative standard error</caption>
 
         <thead>
 

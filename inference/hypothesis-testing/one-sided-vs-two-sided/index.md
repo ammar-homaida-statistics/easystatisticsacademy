@@ -259,6 +259,7 @@ translation_pair: one-sided-vs-two-sided
     <div class="table-wrap">
 
       <table>
+        <caption>Where the evidence lies for each type of test</caption>
 
         <thead>
           <tr>
@@ -469,6 +470,7 @@ translation_pair: one-sided-vs-two-sided
     <div class="table-wrap">
 
       <table>
+        <caption>One-sided and two-sided tests compared</caption>
 
         <thead>
 

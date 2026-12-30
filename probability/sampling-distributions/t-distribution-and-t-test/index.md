@@ -346,18 +346,22 @@ translation_pair: sd-t-distribution
     <div class="example-box">
 
       <p>
-        t = 0 → perfect agreement
+        t = 0 → the sample mean equals the hypothesized mean
       </p>
 
       <p>
-        Large positive t → sample mean is much larger
+        Large positive t → the sample mean is many estimated standard errors above it
       </p>
 
       <p>
-        Large negative t → sample mean is much smaller
+        Large negative t → the sample mean is many estimated standard errors below it
       </p>
 
     </div>
+
+    <p>
+      A large t does not mean a large difference, because the standard error shrinks as the sample grows. A difference of 0.1 standard deviations gives t = 5 with n = 2,500. A difference of 0.5 standard deviations gives only t = 2 with n = 16. Report the difference and its confidence interval together with t.
+    </p>
 
     <h2>What Is a t Test?</h2>
 

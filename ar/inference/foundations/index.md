@@ -606,6 +606,7 @@ translation_pair: inference-foundations-hub
       <div class="table-wrap">
 
         <table>
+          <caption>مفاهيم الوحدة وموضع استخدامها لاحقًا</caption>
 
           <thead>
 

@@ -126,6 +126,7 @@ translation_pair: inf-estimators-vs-estimates
     <div class="table-wrap">
 
       <table>
+        <caption>Parameters and their usual estimators</caption>
 
         <thead>
 
@@ -231,6 +232,7 @@ translation_pair: inf-estimators-vs-estimates
     <div class="table-wrap">
 
       <table>
+        <caption>Estimator before sampling, estimate after sampling</caption>
 
         <thead>
 

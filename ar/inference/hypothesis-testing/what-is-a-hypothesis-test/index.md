@@ -25,6 +25,7 @@ translation_pair: what-is-a-hypothesis-test
 
 <h2>2. من التقدير إلى اتخاذ القرار</h2>
 <div class="table-wrap"><table>
+<caption>أدوات الاستدلال والأسئلة التي تجيب عنها</caption>
 <thead><tr><th scope="col">الأداة</th><th scope="col">السؤال الذي تجيب عنه</th></tr></thead>
 <tbody>
 <tr><td><a href="/ar/inference/confidence-intervals/what-is-a-confidence-interval/">فترة الثقة</a></td><td>ما القيم المعقولة للمعلمة؟</td></tr>
@@ -66,6 +67,7 @@ translation_pair: what-is-a-hypothesis-test
 <h2>9. التفسيرات الثلاثة الممكنة</h2>
 <p>كلما اختلفت البيانات عن ادعاء ما، فهناك عمومًا ثلاثة تفسيرات:</p>
 <div class="table-wrap"><table>
+<caption>التفسيرات الممكنة لفرق مشاهد</caption>
 <thead><tr><th scope="col">التفسير</th><th scope="col">المعنى</th></tr></thead>
 <tbody>
 <tr><td>التقلّب العشوائي</td><td>الادعاء صحيح، وتقلّب المعاينة هو الذي أحدث الفرق</td></tr>

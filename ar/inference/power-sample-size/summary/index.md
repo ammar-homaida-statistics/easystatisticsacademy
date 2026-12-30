@@ -87,7 +87,7 @@ math: true
 <section class="section">
   <h2>العدد في كل مجموعة لاختبار t لعيّنتين</h2>
 <p><span dir="ltr" style="white-space:nowrap">α = 0.05</span> ثنائي الطرف، ومجموعتان متساويتان:</p>
-<div class="table-wrap"><table class="esa-pw-table" style="display:table;min-width:0;white-space:normal"><thead><tr><th scope="col">الأثر d</th><th scope="col">القوة 0.80</th><th scope="col">القوة 0.90</th></tr></thead><tbody><tr><th scope="row">0.2</th><td>394</td><td>527</td></tr><tr><th scope="row">0.5</th><td>64</td><td>86</td></tr><tr><th scope="row">0.8</th><td>26</td><td>34</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="esa-pw-table" style="display:table;min-width:0;white-space:normal"><caption>حجم كل مجموعة حسب حجم الأثر والقوة</caption><thead><tr><th scope="col">الأثر d</th><th scope="col">القوة 0.80</th><th scope="col">القوة 0.90</th></tr></thead><tbody><tr><th scope="row">0.2</th><td>394</td><td>527</td></tr><tr><th scope="row">0.5</th><td>64</td><td>86</td></tr><tr><th scope="row">0.8</th><td>26</td><td>34</td></tr></tbody></table></div>
 <p>يحتاج نصف الأثر إلى نحو أربعة أمثال العيّنة. ومع 50 في كل مجموعة تُبلغ القوة 0.80 عند <span dir="ltr" style="white-space:nowrap">d = 0.57</span>، لا عند آثار أصغر.</p>
 </section>
 
@@ -105,7 +105,7 @@ math: true
 <section class="section">
   <h2>ماذا تفعل القوة المنخفضة؟</h2>
 <p>إذا ذُكرت النتائج الدالّة وحدها، كانت تقديراتها أكبر مما ينبغي في المتوسط:</p>
-<div class="table-wrap"><table class="esa-pw-table" style="display:table;min-width:0;white-space:normal"><thead><tr><th scope="col">القوة</th><th scope="col">متوسط التقدير الدالّ</th></tr></thead><tbody><tr><th scope="row">0.20</th><td>2.3 مرة قدر الأثر الحقيقي</td></tr><tr><th scope="row">0.50</th><td>1.4 مرة</td></tr><tr><th scope="row">0.80</th><td>1.1 مرة</td></tr></tbody></table></div>
+<div class="table-wrap"><table class="esa-pw-table" style="display:table;min-width:0;white-space:normal"><caption>القوة ومتوسط التقدير الدالّ</caption><thead><tr><th scope="col">القوة</th><th scope="col">متوسط التقدير الدالّ</th></tr></thead><tbody><tr><th scope="row">0.20</th><td>2.3 مرة قدر الأثر الحقيقي</td></tr><tr><th scope="row">0.50</th><td>1.4 مرة</td></tr><tr><th scope="row">0.80</th><td>1.1 مرة</td></tr></tbody></table></div>
 <p>تصح هذه القيم لتقدير يتبع التوزيع الطبيعي وخطؤه المعياري معلوم. انظر <a href="/ar/inference/power-sample-size/underpowered-studies/">الدراسات منخفضة القوة</a>.</p>
 </section>
 

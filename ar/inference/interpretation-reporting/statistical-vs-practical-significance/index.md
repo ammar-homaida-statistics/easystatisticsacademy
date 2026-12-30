@@ -20,6 +20,7 @@ translation_pair: statistical-vs-practical-significance
 <h2>1. سؤالان مختلفان</h2>
 <p>كثيرًا ما يجيب التحليل الإحصائي عن سؤالين منفصلين:</p>
 <div class="table-wrap"><table>
+<caption>الأداة التي تجيب عن كل سؤال</caption>
 <thead><tr><th scope="col">السؤال</th><th scope="col">ما الذي يجيب عنه</th></tr></thead>
 <tbody>
 <tr><td>هل يوجد دليل على أثر ما؟</td><td>الدلالة الإحصائية</td></tr>

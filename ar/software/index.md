@@ -18,7 +18,7 @@ translation_pair: software-section
       <div class="badge-row">
         <span class="badge">R</span>
         <span class="badge">Python</span>
-        <span class="badge">5 أدلة</span>
+        <span class="badge">6 أدلة</span>
       </div>
 
       <h1>البرمجيات الإحصائية</h1>
@@ -70,7 +70,7 @@ translation_pair: software-section
       <ul class="bullets">
         <li>استيراد ملف وفحصه وتنظيفه</li>
         <li>الرسوم والفترات والاختبارات</li>
-        <li>خط انحدار مع فحص البواقي</li>
+        <li>انحدار بمتنبئ واحد أو أكثر</li>
       </ul>
 
       <p><a class="btn btn-outline" href="/ar/software/import-to-description/">الدليل 1: من ملف CSV إلى الوصف</a></p>
@@ -78,16 +78,17 @@ translation_pair: software-section
       <p><a class="btn btn-outline" href="/ar/software/two-categorical-variables/">الدليل 3: متغيران فئويان</a></p>
       <p><a class="btn btn-outline" href="/ar/software/simple-linear-regression/">الدليل 4: الانحدار الخطي البسيط</a></p>
       <p><a class="btn btn-outline" href="/ar/software/compare-several-groups/">الدليل 5: مقارنة عدة مجموعات</a></p>
-      <span class="pill">5 أدلة متاحة · والمزيد مخطط له</span>
+      <p><a class="btn btn-outline" href="/ar/software/multiple-linear-regression/">الدليل 6: الانحدار الخطي المتعدد</a></p>
+      <span class="pill">6 أدلة متاحة · والمزيد مخطط له</span>
     </div>
 
     <div class="card lesson-card">
       <h3>Python</h3>
-      <p>التحليلات نفسها باستخدام pandas وMatplotlib وSciPy.</p>
+      <p>التحليلات نفسها باستخدام pandas وMatplotlib وSciPy، ومكتبة statsmodels في الدليل 6.</p>
       <ul class="bullets">
         <li>استيراد ملف وفحصه وتنظيفه</li>
         <li>الرسوم والفترات والاختبارات</li>
-        <li>خط انحدار مع فحص البواقي</li>
+        <li>انحدار بمتنبئ واحد أو أكثر</li>
       </ul>
 
       <p><a class="btn btn-outline" href="/ar/software/import-to-description/">الدليل 1: من ملف CSV إلى الوصف</a></p>
@@ -95,7 +96,8 @@ translation_pair: software-section
       <p><a class="btn btn-outline" href="/ar/software/two-categorical-variables/">الدليل 3: متغيران فئويان</a></p>
       <p><a class="btn btn-outline" href="/ar/software/simple-linear-regression/">الدليل 4: الانحدار الخطي البسيط</a></p>
       <p><a class="btn btn-outline" href="/ar/software/compare-several-groups/">الدليل 5: مقارنة عدة مجموعات</a></p>
-      <span class="pill">5 أدلة متاحة · والمزيد مخطط له</span>
+      <p><a class="btn btn-outline" href="/ar/software/multiple-linear-regression/">الدليل 6: الانحدار الخطي المتعدد</a></p>
+      <span class="pill">6 أدلة متاحة · والمزيد مخطط له</span>
     </div>
 
     <div class="card lesson-card">

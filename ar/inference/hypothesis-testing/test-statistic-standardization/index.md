@@ -55,6 +55,7 @@ translation_pair: test-statistic-standardization
 
 <h2>9. الإحصائيات الكبيرة والصغيرة</h2>
 <div class="table-wrap"><table>
+<caption>تفسير مقدار الإحصائية</caption>
 <thead><tr><th scope="col">مقدار الإحصائية</th><th scope="col">التفسير</th></tr></thead>
 <tbody>
 <tr><td>z أو t قريبة من 0</td><td>البيانات منسجمة مع <span dir="ltr">H₀</span></td></tr>
@@ -65,6 +66,7 @@ translation_pair: test-statistic-standardization
 <h2>10. الاتجاه مهم أيضًا</h2>
 <p>تحمل إحصائيات الاختبار معلومات عن الاتجاه:</p>
 <div class="table-wrap"><table>
+<caption>تفسير إشارة الإحصائية</caption>
 <thead><tr><th scope="col">القيمة</th><th scope="col">المعنى</th></tr></thead>
 <tbody>
 <tr><td>موجبة</td><td>القيمة المرصودة أكبر من المتوقع تحت العدم</td></tr>

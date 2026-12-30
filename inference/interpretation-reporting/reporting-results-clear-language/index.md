@@ -186,6 +186,7 @@ translation_pair: reporting-results-clear-language
     <div class="table-wrap">
 
       <table>
+        <caption>Technical phrases and clearer wording</caption>
 
         <thead>
           <tr>
@@ -351,6 +352,7 @@ translation_pair: reporting-results-clear-language
     <div class="table-wrap">
 
       <table>
+        <caption>Causal wording and safer wording</caption>
 
         <thead>
           <tr>
@@ -418,6 +420,7 @@ translation_pair: reporting-results-clear-language
     <div class="table-wrap">
 
       <table>
+        <caption>Writing style for each audience</caption>
 
         <thead>
           <tr>

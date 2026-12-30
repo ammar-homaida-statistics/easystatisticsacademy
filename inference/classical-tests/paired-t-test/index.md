@@ -194,6 +194,7 @@ H_1:\mu_D\ne0
     <div class="table-wrap">
 
       <table>
+        <caption>Alternative hypotheses for the mean difference</caption>
 
         <thead>
           <tr>
@@ -234,6 +235,7 @@ H_1:\mu_D\ne0
     <div class="table-wrap">
 
       <table>
+        <caption>Measurements before and after, with the difference for each person</caption>
 
         <thead>
           <tr>
@@ -646,6 +648,7 @@ t=\frac{\bar D-0}{s_D/\sqrt n}
     <div class="table-wrap">
 
       <table>
+        <caption>Paired and independent t tests compared</caption>
 
         <thead>
 

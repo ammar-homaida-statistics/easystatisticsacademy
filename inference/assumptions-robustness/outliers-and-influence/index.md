@@ -330,6 +330,7 @@ translation_pair: outliers-and-influence
     <div class="table-wrap">
 
       <table>
+        <caption>Outliers and influential observations</caption>
 
         <thead>
           <tr>

@@ -58,6 +58,7 @@ translation_pair: interpreting-confidence-intervals
 <h2>8. فترات الثقة والدقة</h2>
 <p>يقدّم عرض الفترة معلومات عن الدقة:</p>
 <div class="table-wrap"><table>
+<caption>معنى عرض الفترة</caption>
 <thead><tr><th scope="col">عرض الفترة</th><th scope="col">التفسير</th></tr></thead>
 <tbody>
 <tr><td>ضيقة</td><td>تقدير أدق</td></tr>
@@ -69,6 +70,7 @@ translation_pair: interpreting-confidence-intervals
 <h2>9. مستوى الثقة والعرض</h2>
 <p>زيادة مستوى الثقة تزيد عرض الفترة عمومًا:</p>
 <div class="table-wrap"><table>
+<caption>مستوى الثقة والعرض المعتاد</caption>
 <thead><tr><th scope="col">مستوى الثقة</th><th scope="col">العرض المعتاد</th></tr></thead>
 <tbody>
 <tr><td dir="ltr">90%</td><td>أضيق</td></tr>

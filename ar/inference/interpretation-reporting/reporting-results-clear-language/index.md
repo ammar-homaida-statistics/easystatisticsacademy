@@ -49,6 +49,7 @@ translation_pair: reporting-results-clear-language
 <h2>6. استعمل لغة بسيطة كلما أمكن</h2>
 <p>المصطلحات التقنية ضرورية أحيانًا، لكن ينبغي تجنّب ما لا حاجة إليه منها.</p>
 <div class="table-wrap"><table>
+<caption>عبارات تقنية وبدائل أوضح</caption>
 <thead><tr><th scope="col">العبارة التقنية</th><th scope="col">بديل أوضح</th></tr></thead>
 <tbody>
 <tr><td>رفض H₀</td><td>يشير الدليل إلى وجود فرق</td></tr>
@@ -89,6 +90,7 @@ translation_pair: reporting-results-clear-language
 <h2>12. احذر اللغة السببية</h2>
 <p>لا تسوّغ كل الدراسات استنتاجات سببية؛ فالدراسات الرصدية كثيرًا ما تكشف ارتباطات لا أسبابًا.</p>
 <div class="table-wrap"><table>
+<caption>صياغات سببية وبدائل أسلم</caption>
 <thead><tr><th scope="col">صياغة قد تكون مضلِّلة</th><th scope="col">بديل أسلم</th></tr></thead>
 <tbody>
 <tr><td>X يسبّب Y</td><td>X مرتبط بـ Y</td></tr>
@@ -105,6 +107,7 @@ translation_pair: reporting-results-clear-language
 <h2>14. راعِ الجمهور</h2>
 <p>تحتاج الجماهير المختلفة إلى مستويات مختلفة من التفصيل.</p>
 <div class="table-wrap"><table>
+<caption>أسلوب الكتابة لكل جمهور</caption>
 <thead><tr><th scope="col">الجمهور</th><th scope="col">الأسلوب المعتاد</th></tr></thead>
 <tbody>
 <tr><td>الباحثون</td><td>تقني ومفصّل</td></tr>

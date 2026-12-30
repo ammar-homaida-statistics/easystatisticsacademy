@@ -17,7 +17,7 @@ translation_pair: software-section
       <div class="badge-row">
         <span class="badge">R</span>
         <span class="badge">Python</span>
-        <span class="badge">5 guides</span>
+        <span class="badge">6 guides</span>
       </div>
 
       <h1>Statistical Software</h1>
@@ -69,7 +69,7 @@ translation_pair: software-section
       <ul class="bullets">
         <li>Import, check and clean a file</li>
         <li>Plots, intervals and tests</li>
-        <li>A regression line with residual checks</li>
+        <li>Regression with one or several predictors</li>
       </ul>
 
       <p><a class="btn btn-outline" href="/software/import-to-description/">Guide 1: from a CSV file to a description</a></p>
@@ -77,16 +77,17 @@ translation_pair: software-section
       <p><a class="btn btn-outline" href="/software/two-categorical-variables/">Guide 3: two categorical variables</a></p>
       <p><a class="btn btn-outline" href="/software/simple-linear-regression/">Guide 4: simple linear regression</a></p>
       <p><a class="btn btn-outline" href="/software/compare-several-groups/">Guide 5: comparing several groups</a></p>
-      <span class="pill">5 guides available · more planned</span>
+      <p><a class="btn btn-outline" href="/software/multiple-linear-regression/">Guide 6: multiple linear regression</a></p>
+      <span class="pill">6 guides available · more planned</span>
     </div>
 
     <div class="card lesson-card">
       <h3>Python</h3>
-      <p>The same analyses with pandas, Matplotlib and SciPy.</p>
+      <p>The same analyses with pandas, Matplotlib, SciPy and, in guide 6, statsmodels.</p>
       <ul class="bullets">
         <li>Import, check and clean a file</li>
         <li>Plots, intervals and tests</li>
-        <li>A regression line with residual checks</li>
+        <li>Regression with one or several predictors</li>
       </ul>
 
       <p><a class="btn btn-outline" href="/software/import-to-description/">Guide 1: from a CSV file to a description</a></p>
@@ -94,7 +95,8 @@ translation_pair: software-section
       <p><a class="btn btn-outline" href="/software/two-categorical-variables/">Guide 3: two categorical variables</a></p>
       <p><a class="btn btn-outline" href="/software/simple-linear-regression/">Guide 4: simple linear regression</a></p>
       <p><a class="btn btn-outline" href="/software/compare-several-groups/">Guide 5: comparing several groups</a></p>
-      <span class="pill">5 guides available · more planned</span>
+      <p><a class="btn btn-outline" href="/software/multiple-linear-regression/">Guide 6: multiple linear regression</a></p>
+      <span class="pill">6 guides available · more planned</span>
     </div>
 
     <div class="card lesson-card">

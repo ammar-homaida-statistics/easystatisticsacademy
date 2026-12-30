@@ -53,6 +53,7 @@ translation_pair: software-and-power-analysis
 <h2>4. برمجيات إحصائية شائعة</h2>
 <p>تدعم أدوات كثيرة تحليل القوة:</p>
 <div class="table-wrap"><table>
+<caption>البرمجيات الإحصائية واستخدامها المعتاد</caption>
 <thead><tr><th scope="col">البرنامج</th><th scope="col">الاستخدام المعتاد</th></tr></thead>
 <tbody>
 <tr><td dir="ltr">G*Power</td><td>برنامج مخصص لتحليل القوة</td></tr>
@@ -135,6 +136,7 @@ translation_pair: software-and-power-analysis
 <h2>12. تحليل الحساسية</h2>
 <p>يقيّم الباحثون كثيرًا عدة سيناريوهات ممكنة، مثل:</p>
 <div class="table-wrap"><table>
+<caption>حجم العيّنة المطلوب لعدة أحجام أثر</caption>
 <thead><tr><th scope="col">حجم الأثر</th><th scope="col">حجم العيّنة المطلوب</th></tr></thead>
 <tbody>
 <tr><td>صغير</td><td>كبير</td></tr>

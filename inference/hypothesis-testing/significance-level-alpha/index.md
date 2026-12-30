@@ -171,6 +171,7 @@ translation_pair: significance-level-alpha
     <div class="table-wrap">
 
       <table>
+        <caption>Common significance levels and their use</caption>
 
         <thead>
           <tr>
@@ -306,6 +307,7 @@ p=0.18>\alpha=0.05
     <div class="table-wrap">
 
       <table>
+        <caption>What each decision means</caption>
 
         <thead>
           <tr>
@@ -356,6 +358,7 @@ p=0.18>\alpha=0.05
     <div class="table-wrap">
 
       <table>
+        <caption>Confidence levels and the matching significance levels</caption>
 
         <thead>
           <tr>

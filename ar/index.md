@@ -12,6 +12,7 @@ lang: ar
 <p><a href="/ar/foundations/"><strong>قسم أسس الإحصاء — صفحة القسم بخمسة وثلاثين درسًا</strong></a></p>
 <p><a href="/ar/descriptive/"><strong>قسم الإحصاء الوصفي — صفحة القسم بسبع وحدات</strong></a></p>
 <p><a href="/ar/probability/"><strong>قسم الاحتمالات — صفحة القسم بسبع وحدات</strong></a></p>
+<p><a href="/ar/probability/summary/">الاحتمالات — ملخص قصير للطباعة</a></p>
 <p><a href="/ar/inference/"><strong>قسم الاستدلال الإحصائي — صفحة القسم بسبع وحدات</strong></a></p>
 <p><a href="/ar/modeling/"><strong>قسم النمذجة الإحصائية — صفحة القسم بسبع وحدات</strong></a></p>
 <p><a href="/ar/mathematical-statistics/"><strong>قسم الإحصاء الرياضي — صفحة القسم بسبع وحدات</strong></a></p>
@@ -20,13 +21,14 @@ lang: ar
 <p><a href="/ar/learning-paths/beginner/">مسار التعلّم للمبتدئين</a></p>
 <p><a href="/ar/learning-paths/intermediate/">مسار التعلّم المتوسط</a></p>
 <p><a href="/ar/learning-paths/advanced/">مسار التعلّم المتقدم</a></p>
-<p><a href="/ar/software/"><strong>قسم البرمجيات الإحصائية — صفحة القسم بخمسة أدلة</strong></a></p>
+<p><a href="/ar/software/"><strong>قسم البرمجيات الإحصائية — صفحة القسم بستة أدلة</strong></a></p>
 <p><a href="/ar/glossary/"><strong>مسرد المصطلحات الإحصائية — 127 مصطلحًا بالعربية والإنجليزية مع بحث</strong></a></p>
 <p><a href="/ar/software/import-to-description/"><strong>البرمجيات، الدليل 1 — من ملف CSV إلى الوصف في R وPython</strong></a></p>
 <p><a href="/ar/software/compare-two-groups/"><strong>البرمجيات، الدليل 2 — مقارنة مجموعتين في R وPython</strong></a></p>
 <p><a href="/ar/software/two-categorical-variables/"><strong>البرمجيات، الدليل 3 — متغيران فئويان في R وPython</strong></a></p>
 <p><a href="/ar/software/simple-linear-regression/"><strong>البرمجيات، الدليل 4 — الانحدار الخطي البسيط في R وPython</strong></a></p>
 <p><a href="/ar/software/compare-several-groups/"><strong>البرمجيات، الدليل 5 — مقارنة عدة مجموعات في R وPython</strong></a></p>
+<p><a href="/ar/software/multiple-linear-regression/"><strong>البرمجيات، الدليل 6 — الانحدار الخطي المتعدد في R وPython</strong></a></p>
 <p><a href="/ar/inference/classical-tests/"><strong>قسم الاختبارات الإحصائية الكلاسيكية — جميع الدروس وأداة اختيار الاختبار</strong></a></p>
 <p><a href="/ar/inference/classical-tests/post-hoc-tests-and-multiple-comparisons-preview/">الاختبارات اللاحقة والمقارنات المتعددة — توكي–كريمر وبونفيروني وهولم مع مختبرين تفاعليين</a></p>
 <p><a href="/ar/inference/classical-tests/one-way-anova-f-test/">تحليل التباين الأحادي واختبار F — مع تحليل ويلش ومختبر تفاعلي</a></p>
@@ -101,6 +103,9 @@ lang: ar
 <p><a href="/ar/courses/regression/module-1/ols-properties/">مقرر الانحدار، الدرس 1.4 — الخصائص الإحصائية لمقدِّرات المربعات الصغرى العادية</a></p>
 <p><a href="/ar/courses/regression/module-1/interpreting-coefficients/">مقرر الانحدار، الدرس 1.5 — تفسير المعاملات</a></p>
 <p><a href="/ar/courses/regression/module-1/goodness-of-fit/">مقرر الانحدار، الدرس 1.6 — جودة الملاءمة</a></p>
+<p><a href="/ar/courses/regression/module-1/inference/">مقرر الانحدار، الدرس 1.7 — الاستدلال على معلمات الانحدار</a></p>
+<p><a href="/ar/courses/regression/module-1/confidence-and-prediction-intervals/">مقرر الانحدار، الدرس 1.8 — فترات الثقة لمتوسط الاستجابة وفترات التنبؤ</a></p>
+<p><a href="/ar/courses/regression/module-1/case-study/">مقرر الانحدار، الدرس 1.9 — دراسة حالة: تحليل كامل بالانحدار البسيط</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/">وحدة الانحدار الخطي البسيط — صفحة الوحدة بتسعة دروس عربية</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/what-is-regression/">ما الانحدار؟ — درس عربي يفتتح الانحدار الخطي البسيط</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/regression-equation/">معادلة الانحدار الخطي البسيط — درس عربي في مكوناتها ومعانيها</a></p>

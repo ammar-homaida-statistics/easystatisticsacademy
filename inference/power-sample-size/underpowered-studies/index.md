@@ -135,6 +135,7 @@ translation_pair: underpowered-studies
     <div class="table-wrap">
 
       <table>
+        <caption>Common reading of power values</caption>
 
         <thead>
           <tr>

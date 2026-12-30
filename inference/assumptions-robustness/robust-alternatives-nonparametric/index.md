@@ -153,6 +153,7 @@ translation_pair: robust-alternatives
     <div class="table-wrap">
 
       <table>
+        <caption>Parametric and nonparametric methods compared</caption>
 
         <thead>
           <tr>
@@ -211,6 +212,7 @@ translation_pair: robust-alternatives
     <div class="table-wrap">
 
       <table>
+        <caption>How sensitive the mean and the median are to outliers</caption>
 
         <thead>
           <tr>
@@ -288,7 +290,7 @@ translation_pair: robust-alternatives
       The p-value of the Mann–Whitney test is calculated under the assumption that both groups have the same distribution. If the medians are equal but the variances are not, the test can reject far too often or far too rarely as a test of medians. In the table both groups are normal with the same mean and median, so every rejection at the 5% level is a false positive.
     </p>
 
-    <div class="table-wrap"><table style="display:table;min-width:0;white-space:normal"><thead><tr><th scope="col">Sample sizes</th><th scope="col">SDs</th><th scope="col">Mann–Whitney</th><th scope="col">Welch t-test</th></tr></thead><tbody><tr><td>40, 10</td><td>1, 1</td><td>4.8%</td><td>5.2%</td></tr><tr><td>40, 10</td><td>1, 3</td><td>13.3%</td><td>5.1%</td></tr><tr><td>10, 40</td><td>1, 3</td><td>0.9%</td><td>5.0%</td></tr></tbody></table></div>
+    <div class="table-wrap"><table style="display:table;min-width:0;white-space:normal"><caption>Rejection rates with unequal variances</caption><thead><tr><th scope="col">Sample sizes</th><th scope="col">SDs</th><th scope="col">Mann–Whitney</th><th scope="col">Welch t-test</th></tr></thead><tbody><tr><td>40, 10</td><td>1, 1</td><td>4.8%</td><td>5.2%</td></tr><tr><td>40, 10</td><td>1, 3</td><td>13.3%</td><td>5.1%</td></tr><tr><td>10, 40</td><td>1, 3</td><td>0.9%</td><td>5.0%</td></tr></tbody></table></div>
 
     <p class="muted-mini">Simulation with 100,000 pairs of samples per row (normal approximation with continuity correction); the simulation error is about 0.1 percentage points. For a difference of means with unequal variances, Welch’s t-test is the better default.</p>
 

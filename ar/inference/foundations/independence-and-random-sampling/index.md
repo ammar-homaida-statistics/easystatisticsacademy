@@ -370,6 +370,7 @@ translation_pair: inf-independence-and-random-sampling
     <div class="table-wrap">
 
       <table>
+        <caption>غرض المعاينة العشوائية وغرض التوزيع العشوائي</caption>
 
         <thead>
 

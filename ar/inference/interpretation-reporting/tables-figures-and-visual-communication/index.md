@@ -24,6 +24,7 @@ translation_pair: tables-figures-and-visual-communication
 <h2>2. الجداول والأشكال</h2>
 <p>للجداول والأشكال أغراض مختلفة.</p>
 <div class="table-wrap"><table>
+<caption>ما تناسبه الجداول وما تناسبه الأشكال</caption>
 <thead><tr><th scope="col">الصيغة</th><th scope="col">الأنسب لـ</th></tr></thead>
 <tbody>
 <tr><td>الجدول</td><td>القيم العددية الدقيقة</td></tr>
@@ -183,6 +184,7 @@ translation_pair: tables-figures-and-visual-communication
 <h2>17. اختيار التمثيل البصري المناسب</h2>
 <p>تتطلب الأسئلة المختلفة رسومًا مختلفة.</p>
 <div class="table-wrap"><table>
+<caption>الأهداف ونوع الرسم المعتاد</caption>
 <thead><tr><th scope="col">الهدف</th><th scope="col">الاختيار الشائع</th></tr></thead>
 <tbody>
 <tr><td>مقارنة الفئات</td><td>الأعمدة البيانية</td></tr>

@@ -37,6 +37,7 @@ translation_pair: outliers-and-influence
 <p>لننظر في القيم:</p>
 <div class="example-box"><p dir="ltr">5, 6, 7, 8, 100</p></div>
 <div class="table-wrap"><table>
+<caption>المتوسط والوسيط مع القيمة المتطرفة ومن دونها</caption>
 <thead><tr><th scope="col">الإحصاءة</th><th scope="col">مع القيمة 100</th><th scope="col">من دونها</th></tr></thead>
 <tbody dir="ltr">
 <tr><td>المتوسط</td><td>25.2</td><td>6.5</td></tr>
@@ -68,6 +69,7 @@ translation_pair: outliers-and-influence
 
 <h2>12. القيمة المتطرفة مقابل المشاهدة المؤثرة</h2>
 <div class="table-wrap"><table>
+<caption>القيم المتطرفة والمشاهدات المؤثرة</caption>
 <thead><tr><th scope="col">المفهوم</th><th scope="col">الفكرة الرئيسة</th></tr></thead>
 <tbody>
 <tr><td>القيمة المتطرفة</td><td>مشاهدة غير معتادة</td></tr>
