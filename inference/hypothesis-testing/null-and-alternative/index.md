@@ -88,7 +88,7 @@ translation_pair: null-and-alternative
     </p>
 
     <p>
-      The other assumes that a meaningful effect or difference exists.
+      The other assumes that some effect or difference exists. It may be too small to matter in practice.
     </p>
 
     <div class="concept-box">

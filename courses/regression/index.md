@@ -4,6 +4,8 @@ title: "Regression Analysis: From Foundations to Mastery"
 description: A university-level course in linear regression, from simple regression and least-squares theory to diagnostics, model selection, and ridge, Liu, and lasso estimation.
 permalink: /courses/regression/
 sidebar: false
+translation_pair: regression-course-section
+learning_resource: true
 paths_styles: true
 ---
 
@@ -13,6 +15,7 @@ paths_styles: true
 <section class="esa-paths-hero" aria-labelledby="esa-regression-course-title">
   <p class="esa-paths-eyebrow">Course · Intermediate–Advanced · In progress</p>
   <h1 id="esa-regression-course-title">Regression Analysis: From Foundations to Mastery</h1>
+  <p><a style="color:#fff" href="/ar/courses/regression/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية</a></p>
   <p class="esa-paths-lead">
     Theory, computation, and interpretation: a university-level course in linear regression.
   </p>
@@ -100,7 +103,7 @@ paths_styles: true
     <div class="card">
       <h3>Module 4: Model Selection and Validation</h3>
       <p>Information criteria, cross-validation, and the bias–variance tradeoff.</p>
-      <p class="muted-mini">Status: In progress · 2 lessons available</p>
+      <p class="muted-mini">Status: In progress · 3 lessons available</p>
       <a class="card-foot" href="/courses/regression/module-4/">Open Module 4 →</a>
     </div>
 

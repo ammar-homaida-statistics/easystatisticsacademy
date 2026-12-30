@@ -468,7 +468,15 @@ translation_pair: ci-for-paired-mean-difference
     </div>
 
     <p>
-      The negative values suggest the treatment tends to reduce the measured outcome.
+      The negative values mean that the measurement falls on average from “before” to “after”.
+    </p>
+
+    <p>
+      A before-and-after design without a control group is not enough to credit this change to the treatment. Part of it may come from time, from repeated measurement, or from regression to the mean.
+    </p>
+
+    <p>
+      For example, suppose a study enrolls only patients whose first blood pressure reading is 140 or more, from a population with mean 130 (standard deviation 12 between patients and 8 between readings of the same patient). With no treatment at all, the second reading is 5.7 lower on average, and the 95% interval excludes zero in 88% of studies with 36 patients.
     </p>
 
     <h2>The Importance of Zero</h2>

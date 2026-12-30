@@ -37,6 +37,7 @@ paths_styles: true
       <h3>Regression Analysis: From Foundations to Mastery</h3>
       <p>From simple linear regression and the matrix theory of least squares to diagnostics, model selection, and shrinkage estimation under multicollinearity.</p>
       <p class="muted-mini">Level: Intermediate–Advanced · Status: In progress · Modules 1 to 3 complete, Module 4 started</p>
+      <p><a href="/ar/courses/regression/" lang="ar" dir="rtl" hreflang="ar">بالعربية: تحليل الانحدار (الدروس من 1.1 إلى 1.3)</a></p>
       <a class="card-foot" href="/courses/regression/">View course →</a>
     </div>
 

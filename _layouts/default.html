@@ -92,15 +92,19 @@
   <!-- MAIN CONTENT -->
   <main id="main-content" class="container" tabindex="-1">
 
+    {%- comment -%} Page scripts get one version: the first 8 characters of the SHA-256 over all files js/*.js (names and contents, sorted). test_batch154_math.py fails when it is out of date. {%- endcomment -%}
+    {%- assign lab_version = '.js?v=f2ef06c7"' -%}
+    {%- assign body = content | replace: '.js"', lab_version -%}
+
     {% if page.sidebar %}
       <div class="layout-two-col">
         {% include sidebar.html %}
         <div class="content">
-          {{ content }}
+          {{ body }}
         </div>
       </div>
     {% else %}
-      {{ content }}
+      {{ body }}
     {% endif %}
 
   </main>

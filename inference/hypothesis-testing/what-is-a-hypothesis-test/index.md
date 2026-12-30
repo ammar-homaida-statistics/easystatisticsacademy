@@ -284,11 +284,11 @@ translation_pair: what-is-a-hypothesis-test
       A hypothesis test helps answer that question.
     </p>
 
-    <h2>The Two Possible Explanations</h2>
+    <h2>The Three Possible Explanations</h2>
 
     <p>
       Whenever data differ from a claim,
-      there are generally two explanations:
+      there are generally three explanations:
     </p>
 
     <div class="table-wrap">
@@ -314,6 +314,11 @@ translation_pair: what-is-a-hypothesis-test
             <td>The claim is false and a genuine difference exists</td>
           </tr>
 
+          <tr>
+            <td>Bias or a wrong assumption</td>
+            <td>The study itself created the difference, for example through a faulty instrument, a sample that does not represent the population, or dependent observations</td>
+          </tr>
+
         </tbody>
 
       </table>
@@ -321,7 +326,11 @@ translation_pair: what-is-a-hypothesis-test
     </div>
 
     <p>
-      A hypothesis test evaluates how compatible the data are with the first explanation. Data that would be unusual under it count as evidence against it. The test does not give the probability of either explanation.
+      A hypothesis test evaluates how compatible the data are with the first explanation. Data that would be unusual under it count as evidence against it. The test does not give the probability of any explanation, and it cannot tell the second from the third.
+    </p>
+
+    <p>
+      Suppose the bottles really contain 500 mL on average, with a standard deviation of 6 mL, but the scale reads 2 mL too low. A two-sided z test at the 5% level then rejects the true claim in 52% of samples of 36 bottles, and in nearly every sample of 400. A larger sample does not remove a bias; it makes the wrong conclusion more certain.
     </p>
 
     <h2>The Language of Hypotheses</h2>

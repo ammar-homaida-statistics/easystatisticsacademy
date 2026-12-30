@@ -1,0 +1,559 @@
+---
+layout: default
+title: "The Bias–Variance Tradeoff — Regression Course, Lesson 4.3"
+description: "University-level lesson on the bias–variance tradeoff in regression: the decomposition with proof, when a larger model predicts better, sample size, a lab, R and Python."
+permalink: /courses/regression/module-4/bias-variance-tradeoff/
+sidebar: false
+math: true
+learning_resource: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Course</span>
+      <span class="badge">Regression Analysis</span>
+      <span class="badge">Module 4 · Selection</span>
+      <span class="badge">Lesson 4.3</span>
+    </div>
+    <h1>Lesson 4.3 — The Bias–Variance Tradeoff</h1>
+    {% include lab-noscript.html %}
+    <p class="lead">Why the best model for prediction is often smaller than the truth, and why the answer changes when you collect more data.</p>
+    <p class="muted-mini">Level: Intermediate · Study time: 50 min + exercises · Prerequisites: Lessons 2.11, 3.2, 4.1 and 4.2 · Data: Auto MPG (UCI, CC BY 4.0)</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/courses/regression/module-4/">Module 4 lessons</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-4-3.py">Python script</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-4-3.R">R script</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol><li><a href="#learning-objectives">Learning objectives</a></li><li><a href="#motivation">Motivation</a></li><li><a href="#notation-for-this-lesson">Notation for this lesson</a></li><li><a href="#theory">Theory</a></li><li><a href="#worked-example">Worked example: a curve we know</a></li><li><a href="#common-misconceptions">Common misconceptions</a></li><li><a href="#key-takeaways">Key takeaways</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#references">References</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> Learning objectives</h2>
+<p>By the end of this lesson you will be able to:</p>
+<ol type="1">
+<li>split the expected prediction error into noise, squared bias and variance, and prove the formula;</li>
+<li>calculate both parts for least squares when the true mean is known;</li>
+<li>decide when a larger model predicts better than a smaller one;</li>
+<li>explain why the best model size grows with the sample size;</li>
+<li>say what a single data set can and cannot tell you about bias and variance.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> Motivation</h2>
+<p>Lessons 4.1 and 4.2 gave rules for choosing a model. Both can prefer a smaller model, even when every predictor in the larger one has a real effect. This lesson explains why.</p>
+<p>A small model is usually wrong in the same way in every sample. This is <strong>bias</strong>. A large model can follow the truth, but its estimates change a lot from sample to sample. This is <strong>variance</strong>. The prediction error contains both, so the best model balances them.</p>
+<p>In real data we know neither part. We therefore study a case in which the true curve is known, and then ask what remains visible when it is not.</p>
+<p>A first, intuitive version is in the lesson <a href="/modeling/model-fit-comparison/underfitting/">Underfitting</a>.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> Notation for this lesson</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Symbol</th>
+<th scope="col">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(k\)</span></td>
+<td>number of regression coefficients, with the intercept</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\boldsymbol\mu = E(\mathbf{y})\)</span></td>
+<td>true means of the responses</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{H}\)</span></td>
+<td>hat matrix of the fitted model (Lesson 3.2)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(B = \|(\mathbf{I} - \mathbf{H})\boldsymbol\mu\|^2\)</span></td>
+<td>part of the true means that the model cannot reach (Lesson 4.1)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(m(x)\)</span></td>
+<td>true mean of the response at <span class="math inline">\(x\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\hat y(x)\)</span></td>
+<td>fitted value at <span class="math inline">\(x\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\sigma^2\)</span></td>
+<td>error variance</td>
+</tr>
+</tbody>
+</table></div>
+<p>Assumptions A2 and A3 of the course hold throughout: the errors have the same variance and are uncorrelated. The model itself may be wrong, so A1 is not assumed.</p>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> Theory</h2>
+<h3 data-number="4.1" id="decomposition"><span class="header-section-number">4.1</span> Noise, bias and variance</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 4.3.1 (Decomposition)</strong>
+</p>
+<p>Let <span class="math inline">\(y_0 = m(x_0) + \varepsilon_0\)</span> be a new response, where <span class="math inline">\(\varepsilon_0\)</span> has mean 0 and variance <span class="math inline">\(\sigma^2\)</span> and is uncorrelated with the sample. If <span class="math inline">\(\hat y(x_0)\)</span> has a finite variance, then <span class="math display">\[E\bigl[(y_0 - \hat y(x_0))^2\bigr] = \sigma^2 + \text{bias}^2 + \text{variance},\]</span> where the bias is <span class="math inline">\(E[\hat y(x_0)] - m(x_0)\)</span> and the variance is <span class="math inline">\(\operatorname{Var}[\hat y(x_0)]\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Write <span class="math inline">\(a = E[\hat y(x_0)]\)</span>. Then <span class="math display">\[y_0 - \hat y(x_0) = \varepsilon_0 - (a - m(x_0)) - (\hat y(x_0) - a).\]</span> The middle term is a constant. The other two have mean 0 and are uncorrelated with each other. All cross terms therefore have mean 0, and the squares give the three parts.</p>
+</details>
+<p>The mean is taken over new samples <em>and</em> the new response. The three parts have different causes:</p>
+<ul>
+<li><strong>Noise</strong> does not depend on the model. No method removes it.</li>
+<li><strong>Bias</strong> is the average miss. It would remain if we could average the predictions of infinitely many samples.</li>
+<li><strong>Variance</strong> is the change of the prediction from sample to sample. It exists even for a model that is exactly right.</li>
+</ul>
+<p>The formula holds for every method of prediction, not only for least squares.</p>
+<h3 data-number="4.2" id="least-squares"><span class="header-section-number">4.2</span> The two parts for least squares</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 4.3.2 (Average over the design points)</strong>
+</p>
+<p>For a least-squares fit with <span class="math inline">\(k\)</span> linearly independent columns, the averages over the <span class="math inline">\(n\)</span> cases are <span class="math display">\[\text{bias}^2 = \frac{B}{n}, \qquad \text{variance} = \frac{k\sigma^2}{n}.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>The fitted values are <span class="math inline">\(\mathbf{H}\mathbf{y}\)</span>, with mean <span class="math inline">\(\mathbf{H}\boldsymbol\mu\)</span>. The biases are the elements of <span class="math inline">\((\mathbf{H} - \mathbf{I})\boldsymbol\mu\)</span>, and their squares add up to <span class="math inline">\(B\)</span>. The variances are the diagonal elements of <span class="math inline">\(\sigma^2\mathbf{H}\)</span>, because <span class="math inline">\(\mathbf{H}\mathbf{H}^\top = \mathbf{H}\)</span>. Their sum is <span class="math inline">\(\sigma^2\)</span> times the trace of <span class="math inline">\(\mathbf{H}\)</span>, which is <span class="math inline">\(k\)</span>.</p>
+</details>
+<p>The variance does not depend on the truth or on how good the model is. Every coefficient costs <span class="math inline">\(\sigma^2/n\)</span>, whether it is useful or not. The bias part depends on the truth, and it can only fall when columns are added.</p>
+<p>The residuals hide this price. By Theorem 4.1.1 the expected mean squared residual is <span class="math display">\[\frac{E(\mathrm{SSE})}{n} = \sigma^2 + \frac{B}{n} - \frac{k\sigma^2}{n}.\]</span> The variance enters with a <em>minus</em> sign. The fit to the data improves with every column, and for a pure noise column it improves by exactly the amount by which the prediction gets worse.</p>
+<h3 data-number="4.3" id="larger-model"><span class="header-section-number">4.3</span> When does a larger model predict better?</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 4.3.3 (Price of q more coefficients)</strong>
+</p>
+<p>Let model 1 be contained in model 2, which has <span class="math inline">\(q\)</span> more coefficients. Model 2 has the smaller average error at the design points if and only if <span class="math display">\[\boldsymbol\mu^\top(\mathbf{H}_2 - \mathbf{H}_1)\boldsymbol\mu &gt; q\,\sigma^2.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>By Theorem 4.3.2 the sums of squared bias and variance, times <span class="math inline">\(n\)</span>, are <span class="math inline">\(\boldsymbol\mu^\top(\mathbf{I} - \mathbf{H}_j)\boldsymbol\mu + k_j\sigma^2\)</span> for <span class="math inline">\(j = 1, 2\)</span>. Subtract the two and use <span class="math inline">\(k_2 - k_1 = q\)</span>.</p>
+</details>
+<p>The left side is the reduction of <span class="math inline">\(B\)</span>. For a single added predictor in a correct model 2, it equals <span class="math inline">\(\beta_2^2\,S\)</span>, where <span class="math inline">\(S\)</span> is the residual sum of squares of that predictor after a regression on the others. The variance of its estimate is <span class="math inline">\(\sigma^2/S\)</span>. The rule becomes <span class="math display">\[|\beta_2| &gt; \operatorname{SD}(\hat\beta_2).\]</span> This is the rule of Lessons 2.11 and 3.6. A real effect that is smaller than its standard deviation should be left out <strong>if the only goal is prediction</strong> for cases like those in the sample. For estimating the effects of the other predictors, its omission still causes bias.</p>
+<h3 data-number="4.4" id="sample-size"><span class="header-section-number">4.4</span> What more data change</h3>
+<p>Repeat the whole design <span class="math inline">\(r\)</span> times. Then <span class="math inline">\(B/n\)</span> stays the same, and the variance <span class="math inline">\(k\sigma^2/n\)</span> is divided by <span class="math inline">\(r\)</span>. Two results follow:</p>
+<ul>
+<li><strong>More data do not repair a wrong model.</strong> Its average error approaches <span class="math inline">\(\sigma^2 + B/n\)</span>, not <span class="math inline">\(\sigma^2\)</span>.</li>
+<li><strong>The best size grows with the sample.</strong> A term that is too expensive in a small sample pays for itself in a large one.</li>
+</ul>
+<p>So “the best model” is not a property of the truth alone. It also depends on <span class="math inline">\(n\)</span> and on <span class="math inline">\(\sigma^2\)</span>.</p>
+<h3 data-number="4.5" id="biased-on-purpose"><span class="header-section-number">4.5</span> Biased on purpose</h3>
+<p>Leaving out a term is not the only way to buy less variance with some bias. Let <span class="math inline">\(\hat\beta\)</span> be unbiased for <span class="math inline">\(\beta \neq 0\)</span> with variance <span class="math inline">\(v\)</span>, and use <span class="math inline">\(c\hat\beta\)</span> with a constant <span class="math inline">\(c\)</span>. Its mean squared error is <span class="math display">\[(1 - c)^2\beta^2 + c^2 v.\]</span> The smallest value is at <span class="math display">\[c^* = \frac{\beta^2}{\beta^2 + v} &lt; 1.\]</span> So some shrinkage towards 0 always beats the unbiased estimator. With <span class="math inline">\(\beta = 1\)</span> and <span class="math inline">\(v = 0.5\)</span>, the best factor is 2/3, and the error falls from 0.50 to 0.33.</p>
+<p>This is not yet a method, because <span class="math inline">\(c^*\)</span> contains the unknown <span class="math inline">\(\beta\)</span>. If we estimate <span class="math inline">\(c^*\)</span>, a part of the gain is lost. Module 5 studies estimators that shrink all slopes together, such as ridge regression.</p>
+<h3 data-number="4.6" id="what-data-show"><span class="header-section-number">4.6</span> What one data set can show</h3>
+<p>Bias and variance are averages over many samples, but we have only one. Their <em>sum</em> can be estimated: Mallows’ <span class="math inline">\(C_p\)</span> estimates <span class="math inline">\(k + B/\sigma^2\)</span> (Lesson 4.1), and cross-validation estimates the whole prediction error (Lesson 4.2). To separate the two parts we need either the variance <span class="math inline">\(\sigma^2\)</span> from a source that does not depend on the model, or a simulation with a known truth.</p>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>Remark: the U shape is not a law</strong>
+</p>
+<p>The usual picture shows a U: the error falls, reaches a minimum and rises again. For least squares with fewer coefficients than cases the variance does rise with every column, but the bias may fall in steps, so the sum can have several local minima. Methods with more coefficients than cases can behave differently: the error may fall a second time (Belkin et al., 2019). The decomposition of Theorem 4.3.1 holds there too.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> Worked example: a curve we know</h2>
+<h3 data-number="5.1" id="nine-models"><span class="header-section-number">5.1</span> Bias and variance of nine models</h3>
+<p>We need a truth that we know. A regression of mpg on 1/horsepower for the 392 cars gives the curve 3.94 + 1813/horsepower and the residual standard deviation 4.51. <strong>From here on we treat this curve as the truth.</strong> The question is then how well polynomials in horsepower follow it. The curve is not a polynomial, so every model below is wrong.</p>
+<p>We compare degrees 0 to 8 for 14, 56 and 392 cars. The smaller sets take every 28th and every 7th car of the list sorted by horsepower. No random numbers are needed: Theorem 4.3.2 gives both parts exactly.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+hp &lt;- sort(auto$horsepower)
+
+# The curve and sigma come from a fit to the cars. From here on we treat them as the truth.
+fit &lt;- lm(mpg ~ I(1 / horsepower), data = auto)
+b &lt;- unname(coef(fit)); sigma &lt;- summary(fit)$sigma
+cat(sprintf(&quot;true mean = %.3f + %.1f / horsepower, sigma = %.3f\n&quot;, b[1], b[2], sigma))
+
+truth &lt;- function(x) b[1] + b[2] / x
+basis &lt;- function(x, degree) outer((x - 100) / 50, 0:degree, `^`)     # powers of the scaled horsepower
+
+parts &lt;- function(x, degree) {                            # average squared bias and variance at the cars in x
+  Q &lt;- qr.Q(qr(basis(x, degree))); m &lt;- truth(x)
+  c(mean((m - Q %*% crossprod(Q, m))^2), sigma^2 * (degree + 1) / length(x))
+}
+
+sizes &lt;- list(&quot;14&quot; = hp[seq(15, 392, 28)], &quot;56&quot; = hp[seq(4, 392, 7)], &quot;392&quot; = hp)   # evenly spread through the sorted cars
+table &lt;- do.call(cbind, lapply(names(sizes), function(n) {
+  p &lt;- t(sapply(0:8, function(d) parts(sizes[[n]], d)))
+  setNames(data.frame(p, rowSums(p)), paste0(c(&quot;bias2_&quot;, &quot;var_&quot;, &quot;sum_&quot;), n))
+}))
+rownames(table) &lt;- 0:8
+print(round(table, 3))
+cat(&quot;smallest sum at degree&quot;, sapply(names(sizes), function(n) which.min(table[[paste0(&quot;sum_&quot;, n)]]) - 1), &quot;\n&quot;)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna()
+hp = np.sort(auto[&quot;horsepower&quot;].to_numpy())
+
+# The curve and sigma come from a fit to the cars. From here on we treat them as the truth.
+Z = np.column_stack([np.ones(len(auto)), 1 / auto[&quot;horsepower&quot;]])
+b, sse = np.linalg.lstsq(Z, auto[&quot;mpg&quot;], rcond=None)[:2]
+sigma = np.sqrt(sse[0] / (len(auto) - 2))
+print(f&quot;true mean = {b[0]:.3f} + {b[1]:.1f} / horsepower, sigma = {sigma:.3f}&quot;)
+
+def truth(x):
+    return b[0] + b[1] / x
+
+def basis(x, degree):                                     # powers of the scaled horsepower
+    return np.vander((x - 100) / 50, degree + 1, increasing=True)
+
+def parts(x, degree):                                     # average squared bias and variance at the cars in x
+    Q = np.linalg.qr(basis(x, degree))[0]
+    m = truth(x)
+    return np.mean((m - Q @ (Q.T @ m))**2), sigma**2 * (degree + 1) / len(x)
+
+sizes = {14: hp[14::28], 56: hp[3::7], 392: hp}           # evenly spread through the sorted cars
+table = pd.DataFrame(index=pd.RangeIndex(9, name=&quot;degree&quot;))
+for n, x in sizes.items():
+    p = np.array([parts(x, d) for d in range(9)])
+    table[f&quot;bias2_{n}&quot;], table[f&quot;var_{n}&quot;], table[f&quot;sum_{n}&quot;] = p[:, 0], p[:, 1], p.sum(axis=1)
+print(table.round(3).to_string())
+print(&quot;smallest sum at degree&quot;, [int(table[f&quot;sum_{n}&quot;].idxmin()) for n in sizes])</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>true mean = 3.936 + 1813.0 / horsepower, sigma = 4.509
+        bias2_14  var_14  sum_14  bias2_56  var_56  sum_56  bias2_392  var_392  sum_392
+degree                                                                                 
+0         36.922   1.452  38.374    40.454   0.363  40.817     40.535    0.052   40.587
+1          4.242   2.904   7.146     6.155   0.726   6.881      6.202    0.104    6.306
+2          0.475   4.357   4.832     1.133   1.089   2.222      1.122    0.156    1.278
+3          0.032   5.809   5.841     0.163   1.452   1.615      0.165    0.207    0.372
+4          0.002   7.261   7.263     0.026   1.815   1.841      0.028    0.259    0.288
+5          0.000   8.713   8.713     0.003   2.178   2.181      0.004    0.311    0.315
+6          0.000  10.166  10.166     0.000   2.541   2.542      0.001    0.363    0.364
+7          0.000  11.618  11.618     0.000   2.904   2.904      0.000    0.415    0.415
+8          0.000  13.070  13.070     0.000   3.268   3.268      0.000    0.467    0.467
+smallest sum at degree [2, 3, 4]</code></pre>
+</details>
+</div>
+<p>The smallest sums are:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">Cars</th>
+<th scope="col">Best degree</th>
+<th scope="col">Squared bias</th>
+<th scope="col">Variance</th>
+<th scope="col">Sum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>14</td>
+<td>2</td>
+<td>0.475</td>
+<td>4.357</td>
+<td>4.832</td>
+</tr>
+<tr class="even">
+<td>56</td>
+<td>3</td>
+<td>0.163</td>
+<td>1.452</td>
+<td>1.615</td>
+</tr>
+<tr class="odd">
+<td>392</td>
+<td>4</td>
+<td>0.028</td>
+<td>0.259</td>
+<td>0.288</td>
+</tr>
+</tbody>
+</table></div>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>old &lt;- par(mfrow = c(1, 3), mar = c(4, 4, 3, 1))
+for (n in names(sizes)) {
+  s &lt;- t(as.matrix(table[2:8, paste0(c(&quot;bias2_&quot;, &quot;var_&quot;), n)]))
+  barplot(s, col = c(&quot;#1d4ed8&quot;, &quot;#f59e0b&quot;), xlab = &quot;degree of the polynomial&quot;, ylim = c(0, 18),
+          ylab = &quot;average over the cars&quot;, main = paste0(&quot;n = &quot;, n, &quot;, best degree &quot;, which.min(table[[paste0(&quot;sum_&quot;, n)]]) - 1),
+          legend.text = if (n == &quot;14&quot;) c(&quot;squared bias&quot;, &quot;variance&quot;))
+}
+par(old)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>import matplotlib.pyplot as plt
+fig, axes = plt.subplots(1, 3, figsize=(10, 3.8), sharey=True)
+for ax, n in zip(axes, sizes):
+    s = table.loc[1:7]
+    ax.bar(s.index, s[f&quot;bias2_{n}&quot;], color=&quot;#1d4ed8&quot;, label=&quot;squared bias&quot;)
+    ax.bar(s.index, s[f&quot;var_{n}&quot;], bottom=s[f&quot;bias2_{n}&quot;], color=&quot;#f59e0b&quot;, label=&quot;variance&quot;)
+    ax.set_title(f&quot;n = {n}, best degree {table[f&#x27;sum_{n}&#x27;].idxmin()}&quot;)
+    ax.set_xlabel(&quot;degree of the polynomial&quot;)
+axes[0].set_ylabel(&quot;average over the cars&quot;)
+axes[0].legend()
+plt.tight_layout()
+plt.show()</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-4-3-fig1.png" alt="Squared bias and variance for polynomials of degree 1 to 7 with 14, 56 and 392 cars. The variance bars shrink as the number of cars grows, the bias bars do not. The smallest sum moves from degree 2 to 3 to 4." loading="lazy" width="900" height="342">
+<figcaption>
+Average squared bias (blue) and variance (orange) of polynomials in horsepower. More cars shrink the orange part only.
+</figcaption>
+</figure>
+</details>
+</div>
+<ul>
+<li>The variance is divided by 4 and then by 7. The bias of each model hardly changes from 56 to 392 cars. It is lower for the 14 cars, because they contain fewer extreme values of horsepower.</li>
+<li>The truth is the same in all three cases, but the best degree is 2, then 3, then 4.</li>
+<li>The straight line is a poor choice with 392 cars: its sum is 6.31, almost all of it bias. With 14 cars its sum of 7.15 is lower than that of degree 4 (7.26), although degree 4 has almost no bias.</li>
+</ul>
+<h3 data-number="5.2" id="one-car"><span class="header-section-number">5.2</span> One car at a time</h3>
+<p>An average hides where the errors are. We now look at a car with 100 hp, in the middle of the data, and at a car with 220 hp, near the end (the largest value is 230). The sample has 56 cars.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>x &lt;- sizes[[&quot;56&quot;]]
+at &lt;- function(point, degree) {                           # bias and standard deviation of the fitted value
+  X &lt;- basis(x, degree)
+  a &lt;- drop(basis(point, degree) %*% solve(crossprod(X), t(X)))        # fitted value = a&#x27;y
+  c(sum(a * truth(x)) - truth(point), sigma * sqrt(sum(a^2)))
+}
+for (point in c(100, 220)) for (degree in c(1, 3, 6)) {
+  v &lt;- at(point, degree)
+  cat(sprintf(&quot;%.0f hp, degree %d: bias %6.2f, sd %5.2f, bias^2 + variance %6.2f\n&quot;, point, degree, v[1], v[2], sum(v^2)))
+}</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>x = sizes[56]
+
+def at(point, degree):                                    # bias and standard deviation of the fitted value
+    X, x0 = basis(x, degree), basis(np.array([point]), degree)
+    a = (x0 @ np.linalg.pinv(X)).ravel()                  # fitted value = a&#x27;y
+    return a @ truth(x) - truth(point), sigma * np.sqrt(a @ a)
+
+for point in (100.0, 220.0):
+    for degree in (1, 3, 6):
+        bias, sd = at(point, degree)
+        print(f&quot;{point:.0f} hp, degree {degree}: bias {bias:6.2f}, sd {sd:5.2f}, bias^2 + variance {bias**2 + sd**2:6.2f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>100 hp, degree 1: bias   2.06, sd  0.61, bias^2 + variance   4.61
+100 hp, degree 3: bias  -0.22, sd  0.86, bias^2 + variance   0.79
+100 hp, degree 6: bias   0.01, sd  1.02, bias^2 + variance   1.04
+220 hp, degree 1: bias  -6.38, sd  1.91, bias^2 + variance  44.35
+220 hp, degree 3: bias  -0.33, sd  3.49, bias^2 + variance  12.26
+220 hp, degree 6: bias  -0.08, sd  4.26, bias^2 + variance  18.12</code></pre>
+</details>
+</div>
+<p>At 100 hp the prediction is easy for degrees 3 and 6. At 220 hp the standard deviation is about four times as large, because few cars are nearby. The straight line is 6.4 mpg too low there. Degree 6 has almost no bias, but its variance makes it worse than degree 3 (18.1 against 12.3).</p>
+<p>Both kinds of error are usually largest at the ends of the data. Beyond the ends they usually grow quickly (Lesson 2.11).</p>
+<h3 data-number="5.3" id="one-sample"><span class="header-section-number">5.3</span> Choosing from one sample</h3>
+<p>With real data we do not see this table. We take 20,000 samples of 56 cars from the known curve, with normal errors, and let the leave-one-out error of Lesson 4.2 choose the degree each time.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>set.seed(154)
+Q &lt;- lapply(0:8, function(d) qr.Q(qr(basis(x, d))))
+h &lt;- sapply(Q, function(q) rowSums(q^2))
+result &lt;- replicate(20000, {
+  y &lt;- truth(x) + rnorm(length(x), 0, sigma)
+  fits &lt;- sapply(Q, function(q) q %*% crossprod(q, y))
+  loo &lt;- colMeans(((y - fits) / (1 - h))^2)               # leave-one-out error (Lesson 4.2)
+  miss &lt;- colMeans((fits - truth(x))^2)                   # distance from the true curve
+  c(which.min(loo) - 1, miss[which.min(loo)], miss[4])
+})
+cat(&quot;share of samples for degrees 0 to 8:&quot;, round(tabulate(result[1, ] + 1, 9) / 20000, 3), &quot;\n&quot;)
+cat(sprintf(&quot;average squared distance from the true curve: chosen %.2f, always degree 3 %.2f\n&quot;,
+            mean(result[2, ]), mean(result[3, ])))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>rng = np.random.default_rng(154)
+Q = [np.linalg.qr(basis(x, d))[0] for d in range(9)]
+h = np.array([np.sum(q**2, axis=1) for q in Q])
+chosen, error, fixed = [], [], []
+for _ in range(20000):
+    y = truth(x) + rng.normal(0, sigma, len(x))
+    fits = np.array([q @ (q.T @ y) for q in Q])
+    loo = np.mean(((y - fits) / (1 - h))**2, axis=1)      # leave-one-out error (Lesson 4.2)
+    miss = np.mean((fits - truth(x))**2, axis=1)          # distance from the true curve
+    chosen.append(np.argmin(loo))
+    error.append(miss[chosen[-1]])
+    fixed.append(miss[3])
+print(&quot;share of samples for degrees 0 to 8:&quot;, np.round(np.bincount(chosen, minlength=9) / 20000, 3))
+print(f&quot;average squared distance from the true curve: chosen {np.mean(error):.2f}, always degree 3 {np.mean(fixed):.2f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>share of samples for degrees 0 to 8: [0.    0.012 0.346 0.381 0.155 0.07  0.027 0.007 0.002]
+average squared distance from the true curve: chosen 2.11, always degree 3 1.62</code></pre>
+</details>
+</div>
+<p>The best degree, 3, wins in only 38% of the samples, and degree 2 wins almost as often. The average squared distance from the true curve is 2.11. If we always used degree 3, it would be 1.62. The difference is the price of not knowing the truth. It is <strong>variance as well</strong>: the choice itself changes from sample to sample.</p>
+<p>The choice is still useful. The straight line has 6.88, and degree 8 has 3.27. (R uses other random numbers: 37%, 2.13 and 1.63.)</p>
+<h3 data-number="5.4" id="degree-lab"><span class="header-section-number">5.4</span> Change the truth yourself</h3>
+<div class="concept-box" id="esa-degree-lab" aria-labelledby="esa-degree-title" style="min-width:0;overflow-wrap:anywhere">
+<p class="esa-box-title" id="esa-degree-title"><strong>Interactive lab: a known curve and nine polynomials</strong></p>
+<p>The points are evenly spaced between −1 and 1. You choose the true curve, the number of points, the noise and the degree of the fitted polynomial. Bias and variance are exact averages over the points. A simulation of 2,000 samples checks them.</p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+<label style="flex:1 1 130px">True curve<select id="esa-degree-curve" style="display:block;width:100%;max-width:150px"><option value="line">Straight line</option><option value="bend" selected>Bend</option><option value="wave">Wave</option></select></label>
+<label style="flex:1 1 130px">Points (10 to 400)<input id="esa-degree-n" type="number" min="10" max="400" step="1" value="30" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Error SD (0.1 to 10)<input id="esa-degree-s" type="number" min="0.1" max="10" step="any" value="1" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Fitted degree (0 to 8)<input id="esa-degree-d" type="number" min="0" max="8" step="1" value="1" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Random seed<input id="esa-degree-seed" type="number" min="1" max="2147483646" step="1" value="154" style="display:block;width:100%;max-width:150px"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-degree-new">New samples</button>
+<button type="button" class="btn btn-outline" id="esa-degree-reset">Reset</button>
+</div>
+<p id="esa-degree-status" role="status" aria-live="polite"></p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem">
+<figure style="margin:0;flex:1 1 260px;min-width:0;max-width:460px"><svg id="esa-degree-lines" viewBox="0 0 340 210" role="img" aria-label="Fitted curves and the true curve" style="width:100%;height:auto"></svg>
+<figcaption>Orange: fits to 15 new samples. Dashed blue: their long-run average. Dark: the true curve. The gap between the last two is the bias, the spread of the orange lines is the variance.</figcaption>
+</figure>
+<figure style="margin:0;flex:1 1 260px;min-width:0;max-width:460px"><svg id="esa-degree-bars" viewBox="0 0 340 232" role="img" aria-label="Squared bias and variance for each degree" style="width:100%;height:auto"></svg>
+<figcaption>Squared bias plus variance. An arrow marks a bar that is cut off. Dashed frame: the fitted degree.</figcaption>
+</figure>
+</div>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Squared bias, variance, their sum and the expected training error for degrees 0 to 8">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>Averages over the points</caption>
+<thead><tr><th scope="col">Degree</th><th scope="col">Bias²</th><th scope="col">Variance</th><th scope="col">Sum</th><th scope="col">Training</th></tr></thead>
+<tbody id="esa-degree-table"></tbody>
+</table>
+</div>
+<p class="muted-mini">“Training” is the expected mean squared residual. It falls with every degree. The sum does not contain the noise, which is the same for all models.</p>
+</div>
+<script src="/js/degree-tradeoff-lab.js" defer></script>
+<p>At the start the truth is a bend and we fit a straight line to 30 points. The squared bias is 0.268 and the variance 0.067. The orange lines stay close together, but around the wrong curve. Degree 3 is best, with a sum of 0.140; degree 2 is close behind with 0.143.</p>
+<ul>
+<li><strong>More points.</strong> With 300 points the best degree is 4. The straight line improves only from 0.334 to 0.226.</li>
+<li><strong>More noise.</strong> With 30 points and an error standard deviation of 3, the straight line is best (0.868 against 0.943 for degree 2), although the truth is clearly curved.</li>
+<li><strong>A straight truth.</strong> Degree 1 has no bias, and each further degree only adds variance. Degree 8 has the sum 0.300 instead of 0.067.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> Common misconceptions</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>Misconceptions</strong>
+</p>
+<ol type="1">
+<li><strong>“The true model always predicts best.”</strong> — Not in a small sample. A smaller, wrong model can have a lower error (Theorem 4.3.3).</li>
+<li><strong>“More data make every model good.”</strong> — More data remove variance. The bias of a wrong model stays.</li>
+<li><strong>“A small training error means low bias.”</strong> — The training error falls with every column, even with pure noise.</li>
+<li><strong>“The gap between training and test error is the variance.”</strong> — For least squares at the design points the expected gap is twice the variance term, whatever the bias is.</li>
+<li><strong>“Bias here means a badly collected sample.”</strong> — It is a property of the fitted model when the data are fine. Sampling bias is a different problem, and no model size repairs it.</li>
+<li><strong>“An unbiased estimator is the best one.”</strong> — For the mean squared error a little shrinkage is better, if we know how much (Section 4.5).</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> Key takeaways</h2>
+<ul>
+<li>Expected prediction error = noise + squared bias + variance, for every method.</li>
+<li>For least squares the average variance is <span class="math inline">\(k\sigma^2/n\)</span>. It depends on the number of coefficients, not on their value.</li>
+<li>A larger model predicts better if it removes more than <span class="math inline">\(\sigma^2\)</span> of <span class="math inline">\(B\)</span> for each added coefficient.</li>
+<li>The best model size depends on the truth, on the noise and on the sample size.</li>
+<li>One data set shows the sum of both parts, through <span class="math inline">\(C_p\)</span> or cross-validation, but not the parts.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> Exercises</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> A. Conceptual</h3>
+<p><strong>A.1</strong> (★). The true mean is a straight line. A colleague fits a polynomial of degree 5 and says: “It contains the straight line, so nothing is lost.” What is lost, and does it matter in large samples?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Neither model has bias. The average variance is <span class="math inline">\(6\sigma^2/n\)</span> instead of <span class="math inline">\(2\sigma^2/n\)</span>, three times as much. Both go to 0 as <span class="math inline">\(n\)</span> grows, so the loss becomes small in absolute terms, but the ratio stays 3 for every <span class="math inline">\(n\)</span>. Near the ends of the data the difference is larger than the average.</p>
+</details>
+<p><strong>A.2</strong> (★★). A company collects ten times as many cases and finds that its straight-line model predicts hardly better than before. Which part of the error dominates? What should the company do?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>More data reduce only the variance. If the error hardly changes, it consists of noise and bias. The company should compare the model with a more flexible one, for example by cross-validation. If the flexible model is not better either, the noise dominates, and only better predictors can help.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> B. Mathematical</h3>
+<p><strong>B.1</strong> (★★). Derive the best factor <span class="math inline">\(c^*\)</span> of Section 4.5 and the smallest mean squared error. For which <span class="math inline">\(c\)</span> is <span class="math inline">\(c\hat\beta\)</span> better than <span class="math inline">\(\hat\beta\)</span>?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The derivative of <span class="math inline">\((1 - c)^2\beta^2 + c^2 v\)</span> is <span class="math inline">\(-2(1 - c)\beta^2 + 2cv\)</span>. It is 0 at <span class="math inline">\(c^* = \beta^2/(\beta^2 + v)\)</span>, and the second derivative is positive. The smallest value is <span class="math display">\[\frac{\beta^2 v}{\beta^2 + v} &lt; v.\]</span> For <span class="math inline">\(c &lt; 1\)</span> the error is below <span class="math inline">\(v\)</span> if and only if <span class="math inline">\((1 - c)\beta^2 &lt; (1 + c)v\)</span>, that is, <span class="math display">\[\frac{\beta^2 - v}{\beta^2 + v} &lt; c &lt; 1.\]</span> With <span class="math inline">\(\beta = 1\)</span> and <span class="math inline">\(v = 0.5\)</span> this is the interval from 1/3 to 1.</p>
+</details>
+<p><strong>B.2</strong> (★★★). Model 2 is correct and adds one predictor <span class="math inline">\(\mathbf{z}\)</span> with slope <span class="math inline">\(\beta_2\)</span> to model 1. Show that <span class="math inline">\(\boldsymbol\mu^\top(\mathbf{H}_2 - \mathbf{H}_1)\boldsymbol\mu = \beta_2^2\,S\)</span>, where <span class="math inline">\(S = \|(\mathbf{I} - \mathbf{H}_1)\mathbf{z}\|^2\)</span>.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Let <span class="math inline">\(\mathbf{u} = (\mathbf{I} - \mathbf{H}_1)\mathbf{z}\)</span>. The columns of model 2 span the columns of model 1 and <span class="math inline">\(\mathbf{u}\)</span>, which is orthogonal to them. So <span class="math inline">\(\mathbf{H}_2 - \mathbf{H}_1 = \mathbf{u}\mathbf{u}^\top/S\)</span>. The means are <span class="math inline">\(\boldsymbol\mu = \mathbf{X}_1\boldsymbol\beta_1 + \beta_2\mathbf{z}\)</span>. Because <span class="math inline">\(\mathbf{u}^\top\mathbf{X}_1 = \mathbf{0}\)</span> and <span class="math inline">\(\mathbf{u}^\top\mathbf{z} = S\)</span>, we get <span class="math inline">\(\mathbf{u}^\top\boldsymbol\mu = \beta_2 S\)</span>. The quadratic form is <span class="math inline">\((\beta_2 S)^2/S = \beta_2^2 S\)</span>.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> C. Applied</h3>
+<p><strong>C.1</strong> (★★). Use the values for 56 cars in Section 5.1. From about how many cars on does degree 3 beat degree 2? Assume that the bias parts stay the same.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>Degree 3 lowers the squared bias by 1.133 − 0.163 = 0.970. It costs one more coefficient, <span class="math inline">\(\sigma^2/n = 20.33/n\)</span>. It wins if <span class="math inline">\(n &gt; 20.33/0.970 = 20.96\)</span>, so from about 21 cars on. This agrees with the table: degree 2 is best for 14 cars and degree 3 for 56.</p>
+</details>
+<p><strong>C.2</strong> (★★). In the lab choose the wave, 30 points and an error standard deviation of 1. Why is degree 2 worse than degree 1, and what does this mean for a search that stops as soon as the next degree brings no gain?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The wave is symmetric around the origin: m(−x) = −m(x). An even power cannot help, so the squared bias stays at 0.744 and only the variance grows (0.811 for degree 1, 0.844 for degree 2). Degree 3 then falls to 0.148. A search that stops at the first step without gain would keep the straight line. Compare all candidates, not only neighbours.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> References</h2>
+<ul>
+<li>Belkin, M., Hsu, D., Ma, S., &amp; Mandal, S. (2019). Reconciling modern machine-learning practice and the classical bias–variance trade-off. <em>Proceedings of the National Academy of Sciences</em>, 116(32), 15849–15854.</li>
+<li>Geman, S., Bienenstock, E., &amp; Doursat, R. (1992). Neural networks and the bias/variance dilemma. <em>Neural Computation</em>, 4(1), 1–58.</li>
+<li>Mallows, C. L. (1973). Some comments on <em>C</em><sub>p</sub>. <em>Technometrics</em>, 15(4), 661–675.</li>
+<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/courses/regression/module-4/cross-validation/">← Lesson 4.2: Cross-Validation</a>
+      <a class="btn" href="/courses/regression/module-4/">Module 4 lessons →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+</style>

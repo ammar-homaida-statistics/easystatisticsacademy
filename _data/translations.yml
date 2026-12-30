@@ -1415,3 +1415,18 @@
 - id: ml-fair-comparison
   en: /machine-learning/model-comparison/fair-comparison/
   ar: /ar/machine-learning/model-comparison/fair-comparison/
+- id: regression-course-section
+  en: /courses/regression/
+  ar: /ar/courses/regression/
+- id: regression-module-1-hub
+  en: /courses/regression/module-1/
+  ar: /ar/courses/regression/module-1/
+- id: course-what-is-regression
+  en: /courses/regression/module-1/what-is-regression/
+  ar: /ar/courses/regression/module-1/what-is-regression/
+- id: course-correlation-vs-regression
+  en: /courses/regression/module-1/correlation-vs-regression/
+  ar: /ar/courses/regression/module-1/correlation-vs-regression/
+- id: course-ordinary-least-squares
+  en: /courses/regression/module-1/ordinary-least-squares/
+  ar: /ar/courses/regression/module-1/ordinary-least-squares/

@@ -1,0 +1,563 @@
+---
+layout: default
+title: "الارتباط مقابل الانحدار — مقرر الانحدار، الدرس 1.2"
+description: "درس بمستوى جامعي: ارتباط بيرسون، وصلته الدقيقة بميل المربعات الصغرى، وخطا الانحدار، والانحدار نحو المتوسط، وقيود معامل الارتباط، مع R وPython."
+permalink: /ar/courses/regression/module-1/correlation-vs-regression/
+lang: ar
+sidebar: false
+learning_resource: true
+translation_pair: course-correlation-vs-regression
+math: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span>
+      <span class="badge">تحليل الانحدار</span>
+      <span class="badge">الوحدة 1 · الأسس</span>
+      <span class="badge">الدرس 1.2</span>
+    </div>
+    <h1>الدرس 1.2 — الارتباط مقابل الانحدار</h1>
+    <p><a href="/courses/regression/module-1/correlation-vs-regression/" lang="en" dir="ltr">English version</a></p>
+    <p class="lead">يصف الارتباط وميل الانحدار مخطط الانتشار نفسه، لكنهما يجيبان عن سؤالين مختلفين. ويجعل هذا الدرس الصلة بينهما دقيقة.</p>
+    <p class="muted-mini">المستوى: تمهيدي · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: الدرس 1.1؛ تباين العيّنة وانحرافها المعياري · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-1/">دروس الوحدة 1</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-1-2.py">نص Python البرمجي</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-1-2.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example-correlation-and-the-two-regression-lines-for-auto-mpg">مثال محلول: الارتباط وخطا الانحدار لبيانات Auto MPG</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تعرّف معامل ارتباط بيرسون <span class="math inline">\(r\)</span>، وتبرهن أن <span class="math inline">\(-1 \le r \le 1\)</span>، وتذكر متى يكون <span class="math inline">\(|r| = 1\)</span>؛</li>
+<li>تبيّن أن ميل المربعات الصغرى يساوي <span class="math inline">\(r\,s_y/s_x\)</span>، وأن ميل الانحدار بالوحدات المعيارية <strong>هو</strong> <span class="math inline">\(r\)</span> نفسه؛</li>
+<li>تشرح لماذا يعطي انحدار <span class="math inline">\(y\)</span> على <span class="math inline">\(x\)</span> وانحدار <span class="math inline">\(x\)</span> على <span class="math inline">\(y\)</span> خطين مختلفين، وتبيّن أن حاصل ضرب ميليهما هو <span class="math inline">\(r^2\)</span>؛</li>
+<li>تشرح الانحدار نحو المتوسط وتتعرف على مغالطة الانحدار؛</li>
+<li>تقرر متى يجيب الارتباط ومتى يجيب الانحدار عن السؤال المطروح، وتذكر القيود الرئيسة على <span class="math inline">\(r\)</span>.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>في بيانات Auto MPG يبلغ الارتباط بين الوزن واقتصاد الوقود <span class="math inline">\(r = -0.832\)</span>، ويبلغ ميل المربعات الصغرى <span class="math inline">\(-7.68\)</span> ميل لكل غالون لكل 1000 رطل. ويصف الرقمان مخطط الانتشار نفسه. فهل هما طريقتان لقول الشيء ذاته؟ ليس تمامًا. الارتباط متناظر وبلا وحدات؛ أما الميل فله اتجاه ويحمل وحدات. ويجعل هذا الدرس الصلة دقيقة، ويبيّن ما تستطيع كل كمية قوله وما لا تستطيع، ويشرح نتيجة مفاجئة لكون <span class="math inline">\(|r| &lt; 1\)</span>: الانحدار نحو المتوسط.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(S_{xx}, S_{yy}, S_{xy}\)</span></td>
+<td>مجاميع المربعات وحواصل الضرب المصحَّحة</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(s_x = \sqrt{S_{xx}/(n-1)}\)</span>, <span class="math inline">\(s_y\)</span></td>
+<td>الانحرافان المعياريان للعيّنة</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(r\)</span></td>
+<td>معامل ارتباط العيّنة (بيرسون)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\rho\)</span></td>
+<td>معامل ارتباط المجتمع</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(z_{x,i} = (x_i - \bar x)/s_x\)</span></td>
+<td>القيمة المعيارية لـ <span class="math inline">\(x_i\)</span> (وبالمثل <span class="math inline">\(z_{y,i}\)</span>)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\hat\beta_1 = S_{xy}/S_{xx}\)</span></td>
+<td>ميل المربعات الصغرى لـ <span class="math inline">\(y\)</span> على <span class="math inline">\(x\)</span> (الدرس 1.3)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\hat\gamma_1 = S_{xy}/S_{yy}\)</span></td>
+<td>ميل المربعات الصغرى لـ <span class="math inline">\(x\)</span> على <span class="math inline">\(y\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>تتبع جميع الرموز معيار الترميز الموحد للمقرر.</p>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>الافتراضات المستخدمة في هذا الدرس</strong>
+</p>
+<p>نموذج الانحدار الخطي البسيط هو <span class="math inline">\(y_i = \beta_0 + \beta_1 x_i + \varepsilon_i\)</span> حيث <span class="math inline">\(i = 1, \dots, n\)</span>، مع معاملة قيم <span class="math inline">\(x_i\)</span> على أنها ثابتة، ومع الافتراضات الآتية:</p>
+<ul>
+<li><strong>A1 (دالة متوسط صحيحة).</strong> <span class="math inline">\(E(\varepsilon_i) = 0\)</span> لكل <span class="math inline">\(i\)</span>، أي <span class="math inline">\(E(y_i) = \beta_0 + \beta_1 x_i\)</span>.</li>
+<li><strong>A2 (تباين ثابت).</strong> <span class="math inline">\(\operatorname{Var}(\varepsilon_i) = \sigma^2\)</span> لكل <span class="math inline">\(i\)</span>.</li>
+<li><strong>A3 (أخطاء غير مترابطة).</strong> <span class="math inline">\(\operatorname{Cov}(\varepsilon_i, \varepsilon_j) = 0\)</span> عندما <span class="math inline">\(i \ne j\)</span>.</li>
+<li><strong>A4 (الطبيعية).</strong> الأخطاء طبيعية <em>معًا</em> (توزيعها المشترك طبيعي). ومع <span dir="ltr" style="white-space:nowrap">A1–A3</span> يجعلها هذا مستقلة، وكل منها <span class="math inline">\(\varepsilon_i \sim N(0, \sigma^2)\)</span>.</li>
+</ul>
+<p>تذكر كل نتيجة أدناه أي الافتراضات من A1 إلى A4 تستخدم. ولمعرفة سبب هذه الافتراضات وفيمَ يلزم كل منها: <a href="/ar/courses/regression/module-1/what-is-regression/#assumptions-and-what-they-are-used-for">الدرس 1.1، الافتراضات</a>.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<h3 data-number="4.1" id="the-correlation-coefficient"><span class="header-section-number">4.1</span> معامل الارتباط</h3>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>التعريف 1.2.1 (معامل ارتباط بيرسون)</strong>
+</p>
+<p>للبيانات <span class="math inline">\((x_i, y_i)\)</span> حيث <span class="math inline">\(i = 1,\dots,n\)</span>، مع <span class="math inline">\(S_{xx} &gt; 0\)</span> و<span class="math inline">\(S_{yy} &gt; 0\)</span>، <span class="math display">\[
+r = \frac{S_{xy}}{\sqrt{S_{xx}\,S_{yy}}} = \frac{1}{n-1}\sum_{i=1}^n z_{x,i}\, z_{y,i}.
+\]</span></p>
+</div>
+<p>تبيّن الصيغة الثانية أن <span class="math inline">\(r\)</span> هو متوسط حاصل ضرب القيم المعيارية (بالقاسم <span class="math inline">\(n-1\)</span>): فالنقاط في الربعين العلوي الأيمن والسفلي الأيسر حول <span class="math inline">\((\bar x, \bar y)\)</span> ترفع <span class="math inline">\(r\)</span>، والنقاط في الربعين الآخرين تخفضه.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 1.2.1 (مدى <span class="math inline">\(r\)</span>)</strong>
+</p>
+<p><span class="math inline">\(-1 \le r \le 1\)</span>، ويكون <span class="math inline">\(|r| = 1\)</span> إذا وفقط إذا وقعت جميع النقاط تمامًا على خط مستقيم ميله غير صفري. وفوق ذلك، فإن مجموع مربعات الأخطاء لخط المربعات الصغرى لـ <span class="math inline">\(y\)</span> على <span class="math inline">\(x\)</span> هو <span class="math display">\[
+\mathrm{SSE} = S_{yy}\,(1 - r^2).
+\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>مع <span class="math inline">\(\hat\beta_1 = S_{xy}/S_{xx}\)</span> و<span class="math inline">\(\hat y_i - \bar y = \hat\beta_1 (x_i - \bar x)\)</span> (الدرس 1.3)، <span class="math display">\[
+\mathrm{SSE} = \sum \bigl[(y_i - \bar y) - \hat\beta_1 (x_i - \bar x)\bigr]^2
+= S_{yy} - 2\hat\beta_1 S_{xy} + \hat\beta_1^2 S_{xx}
+= S_{yy} - \frac{S_{xy}^2}{S_{xx}}
+= S_{yy}\Bigl(1 - \frac{S_{xy}^2}{S_{xx}S_{yy}}\Bigr) = S_{yy}(1 - r^2).
+\]</span> وبما أن <span class="math inline">\(\mathrm{SSE} \ge 0\)</span> و<span class="math inline">\(S_{yy} &gt; 0\)</span>، فإن <span class="math inline">\(r^2 \le 1\)</span>. وتتحقق المساواة إذا وفقط إذا كان <span class="math inline">\(\mathrm{SSE} = 0\)</span>، أي إذا وقعت كل نقطة على الخط الملائَم؛ وعندئذ يكون الميل غير صفري لأن <span class="math inline">\(S_{yy} &gt; 0\)</span>. (وبصورة مكافئة، <span class="math inline">\(|r| \le 1\)</span> هي متباينة كوشي–شفارتز للمتجهين المتمركزين <span class="math inline">\(\mathbf x - \bar x\mathbf 1\)</span> و<span class="math inline">\(\mathbf y - \bar y\mathbf 1\)</span>.)</p>
+</details>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 1.2.2 (الثبات)</strong>
+</p>
+<ol type="a">
+<li><span class="math inline">\(r\)</span> متناظر: <span class="math inline">\(r(x, y) = r(y, x)\)</span>.</li>
+<li>إذا كان <span class="math inline">\(x_i^* = a + b\,x_i\)</span> و<span class="math inline">\(y_i^* = c + d\,y_i\)</span> مع <span class="math inline">\(b, d \ne 0\)</span>، فإن <span class="math inline">\(r(x^*, y^*) = \operatorname{sign}(bd)\, r(x, y)\)</span>. وبخاصة، <span class="math inline">\(r\)</span> بلا وحدات، ولا يتغير عندما يُزاح أحد المتغيرين أو يُضرب مقياسه في ثابت موجب.</li>
+</ol>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<ol type="a">
+<li>واضحة مباشرة من التعريف. وللفقرة <span dir="ltr" style="white-space:nowrap">(b)</span> لدينا <span class="math inline">\(x_i^* - \bar x^* = b(x_i - \bar x)\)</span> و<span class="math inline">\(y_i^* - \bar y^* = d(y_i - \bar y)\)</span>، إذن <span class="math inline">\(S_{x^*y^*} = bd\,S_{xy}\)</span> و<span class="math inline">\(S_{x^*x^*} = b^2 S_{xx}\)</span> و<span class="math inline">\(S_{y^*y^*} = d^2 S_{yy}\)</span> و<span class="esa-long-math"><span class="math inline">\(r(x^*, y^*) = bd\,S_{xy}/(|b|\,|d|\sqrt{S_{xx}S_{yy}}) = \operatorname{sign}(bd)\,r\)</span>.</span></li>
+</ol>
+</details>
+<h3 data-number="4.2" id="correlation-and-the-least-squares-slope"><span class="header-section-number">4.2</span> الارتباط وميل المربعات الصغرى</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 1.2.3 (الميل والارتباط)</strong>
+</p>
+<ol type="a">
+<li><span class="math inline">\(\hat\beta_1 = r\,\dfrac{s_y}{s_x}\)</span>.</li>
+<li>بالوحدات المعيارية يكون لخط المربعات الصغرى لـ <span class="math inline">\(z_y\)</span> على <span class="math inline">\(z_x\)</span> حد ثابت يساوي 0 وميل يساوي <span class="math inline">\(r\)</span>: <span class="math display">\[
+\hat z_y = r\, z_x .
+\]</span></li>
+</ol>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<ol type="a">
+<li><span class="esa-long-math"><span class="math inline">\(\hat\beta_1 = \dfrac{S_{xy}}{S_{xx}} = \dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}\sqrt{\dfrac{S_{yy}}{S_{xx}}} = r\,\dfrac{s_y}{s_x}\)</span>,</span> لأن العوامل <span class="math inline">\(n-1\)</span> تُختصر.</li>
+<li>للمتغيرات المعيارية متوسط 0 وانحراف معياري 1، لذلك وفق الدرس 1.3 يكون الحد الثابت <span class="math inline">\(0 - \hat\beta_1\cdot 0 = 0\)</span>، ووفق <span dir="ltr" style="white-space:nowrap">(a)</span> يكون الميل <span class="math inline">\(r \cdot 1/1 = r\)</span>؛ ووفق النظرية 1.2.2 يبقى الارتباط بين <span class="math inline">\(z_x\)</span> و<span class="math inline">\(z_y\)</span> مساويًا <span class="math inline">\(r\)</span>.</li>
+</ol>
+</details>
+<p>تقول النظرية 1.2.3 إن <strong>الميل والارتباط يحملان المعلومات نفسها عن الاتجاه والقوة متى ثُبِّتت المقاييس</strong>. ويترجم الميل <span class="math inline">\(r\)</span> إلى وحدات المسألة: فزيادة <span class="math inline">\(x\)</span> بمقدار انحراف معياري واحد ترتبط بتغير في متوسط <span class="math inline">\(y\)</span> قدره <span class="math inline">\(r\)</span> من الانحراف المعياري.</p>
+<h3 data-number="4.3" id="two-regression-lines"><span class="header-section-number">4.3</span> خطا الانحدار</h3>
+<p>انحدار <span class="math inline">\(x\)</span> على <span class="math inline">\(y\)</span> يصغّر المسافات <strong>الأفقية</strong> ويعطي <span class="math display">\[
+\hat x = \hat\gamma_0 + \hat\gamma_1 y, \qquad \hat\gamma_1 = \frac{S_{xy}}{S_{yy}} = r\,\frac{s_x}{s_y}, \qquad \hat\gamma_0 = \bar x - \hat\gamma_1 \bar y .
+\]</span></p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 1.2.4 (خطا الانحدار)</strong>
+</p>
+<ol type="a">
+<li>يمر الخطان كلاهما بالنقطة <span class="math inline">\((\bar x, \bar y)\)</span>.</li>
+<li><span class="math inline">\(\hat\beta_1\,\hat\gamma_1 = r^2\)</span>.</li>
+<li>إذا رُسم الخطان في المستوى نفسه <span class="math inline">\((x, y)\)</span>، فإنهما ينطبقان إذا وفقط إذا كان <span class="math inline">\(|r| = 1\)</span>. وعندما <span class="math inline">\(0 &lt; |r| &lt; 1\)</span> يكون خط <span class="math inline">\(x\)</span> على <span class="math inline">\(y\)</span> (وميله <span class="math inline">\(1/\hat\gamma_1\)</span> في ذلك المستوى) أشد انحدارًا من خط <span class="math inline">\(y\)</span> على <span class="math inline">\(x\)</span>.</li>
+</ol>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<ol type="a">
+<li>هي الفقرة <span dir="ltr" style="white-space:nowrap">(e)</span> من <a href="/ar/courses/regression/module-1/ordinary-least-squares/">النظرية 1.3.2، الدرس 1.3</a> مطبَّقة على كل انحدار. <span dir="ltr" style="white-space:nowrap">(b)</span> <span class="esa-long-math"><span class="math inline">\(\hat\beta_1\hat\gamma_1 = S_{xy}^2/(S_{xx}S_{yy}) = r^2\)</span>.</span> <span dir="ltr" style="white-space:nowrap">(c)</span> في المستوى <span class="math inline">\((x,y)\)</span> يكون لخط <span class="math inline">\(x\)</span> على <span class="math inline">\(y\)</span> ميل <span class="math inline">\(1/\hat\gamma_1\)</span> (عندما <span class="math inline">\(r \ne 0\)</span>). ويمر الخطان بالنقطة نفسها، فينطبقان إذا وفقط إذا كان <span class="math inline">\(\hat\beta_1 = 1/\hat\gamma_1\)</span>، أي إذا وفقط إذا كان <span class="math inline">\(\hat\beta_1\hat\gamma_1 = r^2 = 1\)</span>. وإذا كان <span class="math inline">\(0 &lt; r^2 &lt; 1\)</span> فإن <span class="math inline">\(|\hat\beta_1| = r^2/|\hat\gamma_1| &lt; 1/|\hat\gamma_1|\)</span>. (وإذا كان <span class="math inline">\(r = 0\)</span>، فإن خط <span class="math inline">\(y\)</span> على <span class="math inline">\(x\)</span> أفقي وخط <span class="math inline">\(x\)</span> على <span class="math inline">\(y\)</span> رأسي.)</li>
+</ol>
+</details>
+<p>يجيب الخطان عن سؤالين مختلفين: «ما متوسط <span class="math inline">\(y\)</span> عند قيمة معطاة لـ <span class="math inline">\(x\)</span>؟» و«ما متوسط <span class="math inline">\(x\)</span> عند قيمة معطاة لـ <span class="math inline">\(y\)</span>؟». وليس أي منهما «الخط الحقيقي». ويعتمد الاختيار بينهما على المتغير المراد التنبؤ به.</p>
+<h3 data-number="4.4" id="regression-toward-the-mean"><span class="header-section-number">4.4</span> الانحدار نحو المتوسط</h3>
+<p>من النظرية <span dir="ltr" style="white-space:nowrap">1.2.3(b)</span>، <span class="math inline">\(\hat z_y = r\,z_x\)</span>. وبما أن <span class="math inline">\(|r| &lt; 1\)</span> في أي بيانات حقيقية، فإن <span class="math inline">\(|\hat z_y| &lt; |z_x|\)</span> كلما كان <span class="math inline">\(z_x \neq 0\)</span>: <strong>فالوحدة المتطرفة في <span class="math inline">\(x\)</span> يُتنبأ بأن تكون أقل تطرفًا، بوحدات الانحراف المعياري، في <span class="math inline">\(y\)</span></strong>. وقد لاحظ فرانسيس غالتون ذلك عام 1886 عندما وجد أن أبناء الآباء الطوال جدًا كانوا في المتوسط طوالًا لكنهم أقل تطرفًا من آبائهم، وسمّاه «الانحدار نحو التوسط» — ومن هنا جاءت كلمة <em>الانحدار</em>.</p>
+<p>الانحدار نحو المتوسط <strong>خاصية للارتباط غير التام</strong>، لا قوة سببية. وهو يظهر في الاتجاهين: فآباء الأبناء الطوال جدًا هم أيضًا في المتوسط أقل تطرفًا من أبنائهم.</p>
+<div class="example-box esa-callout-warning">
+<p class="esa-box-title">
+<strong>مغالطة الانحدار</strong>
+</p>
+<p>عندما تُختار وحدات <strong>لأنها</strong> متطرفة في قياس أول، يميل قياسها الثاني إلى الاقتراب من المتوسط حتى لو لم يُفعل بها شيء. ونسبة هذا التغير إلى علاج أو عقوبة أو مكافأة هي <strong>مغالطة الانحدار</strong>. والحماية المعتادة منها هي مجموعة ضابطة اختيرت بالطريقة نفسها.</p>
+</div>
+<h3 data-number="4.5" id="when-to-use-correlation-and-when-to-use-regression"><span class="header-section-number">4.5</span> متى نستخدم الارتباط ومتى نستخدم الانحدار</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col"></th>
+<th scope="col">الارتباط <span class="math inline">\(r\)</span></th>
+<th scope="col">ميل الانحدار <span class="math inline">\(\hat\beta_1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>السؤال</td>
+<td>ما قوة الارتباط <strong>الخطي</strong> بين <span class="math inline">\(x\)</span> و<span class="math inline">\(y\)</span>؟</td>
+<td>كيف يتغير <strong>متوسط</strong> <span class="math inline">\(y\)</span> مع <span class="math inline">\(x\)</span>؟</td>
+</tr>
+<tr class="even">
+<td>التناظر</td>
+<td>متناظر في <span class="math inline">\(x\)</span> و<span class="math inline">\(y\)</span></td>
+<td>له اتجاه: <span class="math inline">\(y\)</span> على <span class="math inline">\(x\)</span></td>
+</tr>
+<tr class="odd">
+<td>الوحدات</td>
+<td>لا وحدات؛ <span class="math inline">\(-1 \le r \le 1\)</span></td>
+<td>وحدات <span class="math inline">\(y\)</span> لكل وحدة من <span class="math inline">\(x\)</span></td>
+</tr>
+<tr class="even">
+<td>التنبؤ</td>
+<td>ليس بمفرده</td>
+<td>نعم: <span class="math inline">\(\hat y = \hat\beta_0 + \hat\beta_1 x\)</span></td>
+</tr>
+<tr class="odd">
+<td>التصميم المعتاد</td>
+<td>المتغيران عشوائيان (مثل عيّنة ثنائية المتغير)</td>
+<td><span class="math inline">\(x\)</span> ثابت أو مشروط به</td>
+</tr>
+</tbody>
+</table></div>
+<p>يعطي اختبار <span class="math inline">\(H_0\!: \rho = 0\)</span> في عيّنة طبيعية ثنائية المتغير واختبار <span class="math inline">\(H_0\!: \beta_1 = 0\)</span> في نموذج الانحدار إحصائية <span class="math inline">\(t\)</span> <strong>نفسها</strong>؛ ويبرهن الدرس 1.7 ذلك.</p>
+<h3 data-number="4.6" id="limitations-of-r"><span class="header-section-number">4.6</span> قيود <span class="math inline">\(r\)</span></h3>
+<ul>
+<li><strong>الارتباط الخطي فقط.</strong> قد يكون <span class="math inline">\(r\)</span> صفرًا عندما تكون <span class="math inline">\(y\)</span> دالة تامة في <span class="math inline">\(x\)</span>: فعند <span class="math inline">\(x = -5, \dots, 5\)</span> و<span class="math inline">\(y = x^2\)</span> يكون <span class="math inline">\(r = 0\)</span> تمامًا (التمرين ج.3).</li>
+<li><strong>الحساسية للقيم الشاذة.</strong> قد تُنشئ نقطة واحدة غير معتادة ارتباطًا كبيرًا أو تُزيله (الوحدة 3).</li>
+<li><strong>الاعتماد على مدى <span class="math inline">\(x\)</span>.</strong> تحت النموذج الخطي مع <span class="math inline">\(\operatorname{Var}(\varepsilon) = \sigma^2\)</span> و<span class="math inline">\(x\)</span> عشوائي تباينه <span class="math inline">\(\sigma_x^2\)</span> ومستقل عن <span class="math inline">\(\varepsilon\)</span>، <span class="math display">\[
+\rho^2 = \frac{\beta_1^2\sigma_x^2}{\beta_1^2\sigma_x^2 + \sigma^2}.
+\]</span> وتضييق مدى <span class="math inline">\(x\)</span> يقلل <span class="math inline">\(\sigma_x^2\)</span> ومن ثم <span class="math inline">\(\rho^2\)</span>، مع أن الميل <span class="math inline">\(\beta_1\)</span> لا يتغير (التمرين ب.3). فالارتباط المنخفض في عيّنة ضيقة لا يعني أثرًا ضعيفًا.</li>
+<li><strong>ارتباط لا سببية.</strong> كما في الميل (الدرس 1.1).</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example-correlation-and-the-two-regression-lines-for-auto-mpg"><span class="header-section-number">5</span> مثال محلول: الارتباط وخطا الانحدار لبيانات Auto MPG</h2>
+<h3 data-number="5.1" id="computation"><span class="header-section-number">5.1</span> الحساب</h3>
+<p>الوزن <span class="math inline">\(x\)</span> بآلاف الأرطال، واقتصاد الوقود <span class="math inline">\(y\)</span> بالميل لكل غالون، و<span class="math inline">\(n = 398\)</span> <span dir="ltr">(Auto MPG; Quinlan, 1993; CC BY 4.0)</span>.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;)
+x &lt;- auto$weight / 1000; y &lt;- auto$mpg
+
+r  &lt;- cor(x, y)
+b1 &lt;- r * sd(y) / sd(x)                       # Theorem 1.2.3(a)
+g1 &lt;- r * sd(x) / sd(y)                       # slope of x on y
+c(r = r, sd_x = sd(x), sd_y = sd(y), b1 = b1, g1 = g1,
+  product = b1 * g1, r_squared = r^2)
+
+coef(lm(y ~ x))                               # same slope as b1
+coef(lm(x ~ y))                               # same slope as g1
+cor(auto$weight * 0.45359237, auto$mpg)       # weight in kg: r unchanged</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;)
+x = auto[&quot;weight&quot;].to_numpy() / 1000
+y = auto[&quot;mpg&quot;].to_numpy()
+
+r = np.corrcoef(x, y)[0, 1]
+sx, sy = x.std(ddof=1), y.std(ddof=1)
+b1 = r * sy / sx                               # Theorem 1.2.3(a)
+g1 = r * sx / sy                               # slope of x on y
+print(f&quot;r = {r:.6f}, s_x = {sx:.6f}, s_y = {sy:.6f}&quot;)
+print(f&quot;b1 = {b1:.6f}, g1 = {g1:.6f}, b1*g1 = {b1*g1:.6f}, r^2 = {r**2:.6f}&quot;)
+print(&quot;Line of x on y, drawn in the (x, y) plane, has slope&quot;, round(1 / g1, 4))
+print(&quot;r with weight in kg:&quot;, round(np.corrcoef(auto[&quot;weight&quot;] * 0.45359237, y)[0, 1], 6))</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>r = -0.831741, s_x = 0.846842, s_y = 7.815984
+b1 = -7.676610, g1 = -0.090117, b1*g1 = 0.691793, r^2 = 0.691793
+Line of x on y, drawn in the (x, y) plane, has slope -11.0967
+r with weight in kg: -0.831741</code></pre>
+</details>
+</div>
+<p>النتائج: <span class="math inline">\(r = -0.831741\)</span> و<span class="math inline">\(s_x = 0.846842\)</span> و<span class="math inline">\(s_y = 7.815984\)</span>. إذن</p>
+<p><span class="math display">\[
+\hat\beta_1 = r\,\frac{s_y}{s_x} = -0.831741 \times \frac{7.815984}{0.846842} = -7.676610,
+\]</span></p>
+<p>وهو بالضبط الميل الذي نجده في الدرس 1.3. وميل <span class="math inline">\(x\)</span> على <span class="math inline">\(y\)</span> هو <span class="math inline">\(\hat\gamma_1 = -0.090117\)</span> ألف رطل لكل ميل لكل غالون، و<span class="math inline">\(\hat\beta_1\hat\gamma_1 = 0.691793 = r^2\)</span>. وإذا قيس الوزن بالكيلوغرام كانت قيمة <span class="math inline">\(r\)</span> نفسها (النظرية 1.2.2).</p>
+<h3 data-number="5.2" id="figure-two-lines-through-the-point-of-means"><span class="header-section-number">5.2</span> الشكل: خطان يمران بنقطة المتوسطين</h3>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses x, y, b1 and g1 from Section 5.1 (run that code first).
+plot(x, y, pch = 16, col = rgb(0, 0, 0, 0.3),
+     xlab = &quot;Weight (1000 lb)&quot;, ylab = &quot;Fuel economy (mpg)&quot;)
+abline(a = mean(y) - b1 * mean(x), b = b1, lwd = 2)
+abline(a = mean(y) - mean(x) / g1, b = 1 / g1, lwd = 2, lty = 2)
+points(mean(x), mean(y), pch = 4, cex = 2, lwd = 2)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses np, x, y, b1 and g1 from Section 5.1 (run that code first).
+import matplotlib.pyplot as plt
+grid = np.linspace(x.min(), x.max(), 100)
+fig, ax = plt.subplots(figsize=(6, 4))
+ax.scatter(x, y, s=12, alpha=0.3, color=&quot;black&quot;)
+ax.plot(grid, y.mean() + b1 * (grid - x.mean()), linewidth=2, label=&quot;y on x&quot;)
+ax.plot(grid, y.mean() + (grid - x.mean()) / g1, linewidth=2, linestyle=&quot;--&quot;, label=&quot;x on y&quot;)
+ax.plot(x.mean(), y.mean(), marker=&quot;x&quot;, markersize=12, markeredgewidth=2, color=&quot;black&quot;)
+ax.set_ylim(y.min() - 3, y.max() + 3)
+ax.set_xlabel(&quot;Weight (1000 lb)&quot;)
+ax.set_ylabel(&quot;Fuel economy (mpg)&quot;)
+ax.legend()
+plt.show()</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-1-2-fig1.png" alt="اقتصاد الوقود مقابل الوزن مع خط المربعات الصغرى لـ y على x (متصل) ولـ x على y (متقطع). يمر الخطان بنقطة المتوسطين (علامة الصليب). Auto MPG، 398 سيارة." loading="lazy" width="900" height="634">
+<figcaption>
+اقتصاد الوقود مقابل الوزن مع خط المربعات الصغرى لـ y على x (متصل) ولـ x على y (متقطع). يمر الخطان بنقطة المتوسطين (علامة الصليب). Auto MPG، 398 سيارة.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.3" id="regression-toward-the-mean-in-the-data"><span class="header-section-number">5.3</span> الانحدار نحو المتوسط في البيانات</h3>
+<p>خذ أثقل 10% من السيارات (40 سيارة). متوسط وزنها المعياري <span class="math inline">\(\bar z_x = 1.868\)</span>. والتنبؤ بالخط المستقيم لمتوسط mpg المعياري لها هو <span class="math inline">\(r\,\bar z_x = -1.553\)</span>؛ أما متوسطه الفعلي فهو <span class="math inline">\(-1.301\)</span>. وكلاهما <strong>أقل تطرفًا</strong> من 1.868: فالسيارات الثقيلة جدًا أقل تطرفًا في المتوسط في اقتصاد الوقود منها في الوزن. (والقيمة الفعلية أقرب إلى المتوسط حتى من التنبؤ الخطي، لأن دالة المتوسط تتسطح عند السيارات الثقيلة، وهو الانحناء الذي رأيناه في الدرس 1.1.)</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses x, y and r from Section 5.1 (run that code first).
+zx &lt;- (x - mean(x)) / sd(x); zy &lt;- (y - mean(y)) / sd(y)
+heavy &lt;- x &gt;= quantile(x, 0.9)
+c(n = sum(heavy), mean_zx = mean(zx[heavy]),
+  linear_prediction = r * mean(zx[heavy]), mean_zy = mean(zy[heavy]))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses np, x, y, r, sx and sy from Section 5.1 (run that code first).
+zx = (x - x.mean()) / sx
+zy = (y - y.mean()) / sy
+heavy = x &gt;= np.quantile(x, 0.9)
+print(f&quot;n = {heavy.sum()}, mean z_x = {zx[heavy].mean():.3f}, &quot;
+      f&quot;r * mean z_x = {r * zx[heavy].mean():.3f}, mean z_y = {zy[heavy].mean():.3f}&quot;)</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>n = 40, mean z_x = 1.868, r * mean z_x = -1.553, mean z_y = -1.301</code></pre>
+</details>
+</div>
+<h3 data-number="5.4" id="interpretation"><span class="header-section-number">5.4</span> التفسير</h3>
+<ul>
+<li><span class="math inline">\(r = -0.832\)</span>: ارتباط <strong>خطي</strong> سالب قوي بين الوزن واقتصاد الوقود؛ و<span class="math inline">\(r^2 = 0.692\)</span> هي نسبة التغير في mpg التي يفسّرها خط المربعات الصغرى (ويجعل الدرس 1.6 ذلك دقيقًا).</li>
+<li>الميل <span class="math inline">\(-7.68\)</span> ميل لكل غالون لكل 1000 رطل يعبّر عن الارتباط نفسه بوحدات المسألة، وفي اتجاه واحد فقط هو «mpg بمعلومية الوزن».</li>
+<li>للتنبؤ <strong>بالوزن من mpg</strong> استخدم الخط المتقطع، لا الخط المتصل معكوسًا: فعكس <span class="math inline">\(\hat y = \hat\beta_0 + \hat\beta_1 x\)</span> يعطي ميلًا قدره <span class="math inline">\(1/\hat\beta_1 = -0.130\)</span> ألف رطل لكل ميل لكل غالون، بينما ميل المربعات الصغرى لـ <span class="math inline">\(x\)</span> على <span class="math inline">\(y\)</span> هو <span class="math inline">\(-0.090\)</span>.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«<span class="math inline">\(r = -0.83\)</span> تعني أن 83% من التغير مفسَّر.»</strong> لا. النسبة هي <span class="math inline">\(r^2 = 0.69\)</span> (الدرس 1.6)، وإشارة <span class="math inline">\(r\)</span> تحمل الاتجاه فقط.</li>
+<li><strong>«<span class="math inline">\(r = 0\)</span> تعني عدم وجود علاقة.»</strong> لا. تعني عدم وجود ارتباط <strong>خطي</strong>؛ وقد يكون للعلاقات غير الخطية القوية <span class="math inline">\(r = 0\)</span>.</li>
+<li><strong>«انحدار <span class="math inline">\(x\)</span> على <span class="math inline">\(y\)</span> هو مجرد معكوس انحدار <span class="math inline">\(y\)</span> على <span class="math inline">\(x\)</span>.»</strong> فقط إذا كان <span class="math inline">\(|r| = 1\)</span> (النظرية 1.2.4).</li>
+<li><strong>«تحسّن أصحاب أسوأ أداء يُظهر أن التدخّل نجح.»</strong> ربما كان انحدارًا نحو المتوسط؛ فلا بد من مجموعة ضابطة قابلة للمقارنة.</li>
+<li><strong>«الارتباط المنخفض في عيّنة ضيقة يعني أن أثر <span class="math inline">\(x\)</span> في <span class="math inline">\(y\)</span> قليل.»</strong> تضييق مدى <span class="math inline">\(x\)</span> يخفض <span class="math inline">\(r\)</span> حتى عندما لا يتغير الميل.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li><span class="math inline">\(r = S_{xy}/\sqrt{S_{xx}S_{yy}}\)</span> متناظر وبلا وحدات ويقع في <span class="math inline">\([-1, 1]\)</span>؛ <span class="math inline">\(\mathrm{SSE} = S_{yy}(1 - r^2)\)</span>.</li>
+<li><span class="math inline">\(\hat\beta_1 = r\,s_y/s_x\)</span>؛ وبالوحدات المعيارية يكون ميل الانحدار <span class="math inline">\(r\)</span>.</li>
+<li>انحدار <span class="math inline">\(y\)</span> على <span class="math inline">\(x\)</span> وانحدار <span class="math inline">\(x\)</span> على <span class="math inline">\(y\)</span> خطان مختلفان، مع <span class="math inline">\(\hat\beta_1\hat\gamma_1 = r^2\)</span>.</li>
+<li>بما أن <span class="math inline">\(|r| &lt; 1\)</span>، فإن التنبؤات تنحدر نحو المتوسط؛ وتجاهل ذلك يقود إلى مغالطة الانحدار.</li>
+<li>استخدم الارتباط لتلخيص الارتباط الخطي، والانحدار لنمذجة المتوسط الشرطي والتنبؤ به.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a.-conceptual"><span class="header-section-number">8.1</span> أ. تمارين مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). يقول تقرير: «بلغ الارتباط بين ساعات الدراسة ودرجة الامتحان 0.5، فساعات الدراسة تفسّر 50% من التغير في الدرجات.» صحّح العبارة.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>نسبة التغير في الدرجات التي يفسّرها انحدار بخط مستقيم على ساعات الدراسة هي <span class="math inline">\(r^2 = 0.25\)</span>، أي 25% لا 50%. وفوق ذلك، لا ينبغي قراءة كلمة «تفسّر» قراءة سببية مع بيانات رصدية.</p>
+</details>
+<p><strong>أ.2</strong> (★). بعد برنامج لكاميرات السرعة تفيد مدينة بأن التقاطعات العشرين التي شهدت أكبر عدد من الحوادث في العام الماضي شهدت هذا العام حوادث أقل بنسبة 30%. اذكر سببًا غير الكاميرات لانخفاض الحوادث في هذه التقاطعات، وبيّن كيف يمكن فحص ما إذا كان للكاميرات أثر.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>اختيرت التقاطعات لأن أعداد حوادثها كانت متطرفة. وتتغير الأعداد من سنة إلى أخرى، فالأعداد المتطرفة ترجع جزئيًا إلى المصادفة، ويميل ما يليها إلى قيم أقرب إلى المتوسط (الانحدار نحو المتوسط) حتى من دون تدخّل. ولتقدير أثر الكاميرات قارن بتقاطعات مشابهة كثيرة الحوادث لم تُركَّب فيها كاميرات (مجموعة ضابطة اختيرت بالطريقة نفسها)، والأفضل أن توزَّع الكاميرات عشوائيًا.</p>
+</details>
+<p><strong>أ.3</strong> (★★). اشرح لماذا لا ينبغي لطبيب يريد التنبؤ بوزن المريض من طوله ومهندس يريد التنبؤ بالطول من الوزن أن يستخدما الخط الملائَم نفسه، حتى مع البيانات نفسها.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>يريد كل منهما المتوسط الشرطي لمتغير مختلف. فخط المربعات الصغرى للوزن على الطول يصغّر الأخطاء في الوزن، وخط الطول على الوزن يصغّر الأخطاء في الطول. وما لم يكن <span class="math inline">\(|r| = 1\)</span>، فإن الخطين مختلفان (النظرية 1.2.4)، وعكس أحدهما لا يعطي الآخر.</p>
+</details>
+<h3 data-number="8.2" id="b.-mathematical"><span class="header-section-number">8.2</span> ب. تمارين رياضية</h3>
+<p><strong>ب.1</strong> (★★). برهن النظرية <span dir="ltr" style="white-space:nowrap">1.2.2(b)</span>، واستنتج أن <span class="math inline">\(r\)</span> لا يتغير عند تحويل الوزن من الأرطال إلى الكيلوغرامات.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>انظر الاشتقاق بعد النظرية 1.2.2. تحويل الأرطال إلى كيلوغرامات هو <span class="math inline">\(x^* = 0.45359237\,x\)</span>، أي <span class="math inline">\(a = 0\)</span> و<span class="math inline">\(b = 0.45359237 &gt; 0\)</span>؛ ومع بقاء <span class="math inline">\(y\)</span> دون تغيير (<span class="math inline">\(c = 0\)</span> و<span class="math inline">\(d = 1\)</span>)، يكون <span class="math inline">\(\operatorname{sign}(bd) = +1\)</span> و<span class="math inline">\(r(x^*, y) = r(x, y)\)</span>. ويؤكد حساب Auto MPG أن <span class="math inline">\(r = -0.831741\)</span> بالوحدتين.</p>
+</details>
+<p><strong>ب.2</strong> (★★). بيّن أن خط المربعات الصغرى لـ <span class="math inline">\(z_x\)</span> على <span class="math inline">\(z_y\)</span> بالوحدات المعيارية هو <span class="math inline">\(\hat z_x = r z_y\)</span>. ثم بيّن أن الانحدارين المعياريين كليهما «ينكمشان» نحو 0، واشرح لماذا يعني هذا أن الانحدار نحو المتوسط يعمل في الاتجاهين.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>بالتناظر مع النظرية <span dir="ltr" style="white-space:nowrap">1.2.3(b)</span> بعد تبديل دوري <span class="math inline">\(x\)</span> و<span class="math inline">\(y\)</span>، ومع <span class="math inline">\(r(y, x) = r(x, y)\)</span>، يكون الخط <span class="math inline">\(\hat z_x = r z_y\)</span>. وعندما <span class="math inline">\(|r| &lt; 1\)</span> يكون <span class="math inline">\(|\hat z_x| &lt; |z_y|\)</span> و<span class="math inline">\(|\hat z_y| &lt; |z_x|\)</span>: فأيًّا كان المتغير المستخدم لاختيار الوحدات المتطرفة، يُتنبأ بأن يكون المتغير الآخر أقرب إلى متوسطه. فالانحدار نحو المتوسط إذن نتيجة للارتباط غير التام، لا للترتيب الزمني ولا للسببية.</p>
+</details>
+<p><strong>ب.3</strong> (★★★). افترض <span class="math inline">\(y = \beta_0 + \beta_1 x + \varepsilon\)</span> مع <span class="math inline">\(x\)</span> عشوائي، و<span class="math inline">\(\operatorname{Var}(x) = \sigma_x^2 &gt; 0\)</span> و<span class="math inline">\(\operatorname{Var}(\varepsilon) = \sigma^2\)</span>، و<span class="math inline">\(x\)</span> مستقل عن <span class="math inline">\(\varepsilon\)</span>. بيّن أن <span class="math display">\[
+\rho^2 = \operatorname{Corr}(x, y)^2 = \frac{\beta_1^2\sigma_x^2}{\beta_1^2\sigma_x^2 + \sigma^2},
+\]</span> واشرح ما يحدث لـ <span class="math inline">\(\rho^2\)</span> ولـ <span class="math inline">\(\beta_1\)</span> إذا اقتصر المجتمع على مدى أضيق لـ <span class="math inline">\(x\)</span> (افترض أن النموذج الخطي يبقى صحيحًا هناك).</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="esa-long-math"><span class="math inline">\(\operatorname{Cov}(x, y) = \operatorname{Cov}(x, \beta_1 x + \varepsilon) = \beta_1\sigma_x^2\)</span></span> و<span class="math inline">\(\operatorname{Var}(y) = \beta_1^2\sigma_x^2 + \sigma^2\)</span> (يجعل الاستقلال الحد المتقاطع صفرًا). إذن <span class="esa-long-math"><span class="math inline">\(\rho^2 = \beta_1^2\sigma_x^4 / [\sigma_x^2(\beta_1^2\sigma_x^2 + \sigma^2)] = \beta_1^2\sigma_x^2/(\beta_1^2\sigma_x^2 + \sigma^2)\)</span>.</span> وتضييق مدى <span class="math inline">\(x\)</span> يقلل <span class="math inline">\(\sigma_x^2\)</span>؛ ومع بقاء <span class="math inline">\(\beta_1\)</span> و<span class="math inline">\(\sigma^2\)</span> دون تغيير تنخفض <span class="math inline">\(\rho^2\)</span> (وهي متزايدة في <span class="math inline">\(\sigma_x^2\)</span>). أما الميل <span class="math inline">\(\beta_1\)</span>، أي التغير في <span class="math inline">\(E(y \mid x)\)</span> لكل وحدة من <span class="math inline">\(x\)</span>، فلا يتأثر. وبدقة، لا يتغير التوزيع الشرطي لـ <span class="math inline">\(\varepsilon\)</span> بمعلومية <span class="math inline">\(x\)</span> المقيَّد لأن <span class="math inline">\(x\)</span> و<span class="math inline">\(\varepsilon\)</span> مستقلان.</p>
+</details>
+<h3 data-number="8.3" id="c.-computational"><span class="header-section-number">8.3</span> ج. تمارين حسابية</h3>
+<p><strong>ج.1</strong> (★). باستخدام سيارات Auto MPG ذات البيانات الكاملة، وعددها 392، احسب ارتباط mpg بكل من الوزن وسعة المحرك والقدرة بالحصان والتسارع وسنة الطراز. أي متغير له أقوى ارتباط خطي مع mpg؟ وأي الارتباطات موجب، وهل هي منطقية؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>في R: <code dir="ltr">cor(na.omit(auto)[, c("mpg", "weight", "displacement", "horsepower", "acceleration", "model_year")])[, "mpg"]</code>. وفي Python: <code dir="ltr">auto.dropna()[["mpg", "weight", "displacement", "horsepower", "acceleration", "model_year"]].corr()["mpg"]</code>.</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col"></th>
+<th scope="col">الوزن</th>
+<th scope="col">سعة المحرك</th>
+<th scope="col">القدرة بالحصان</th>
+<th scope="col">التسارع</th>
+<th scope="col">سنة الطراز</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(r\)</span> مع mpg</td>
+<td><span class="math inline">\(-0.8322\)</span></td>
+<td><span class="math inline">\(-0.8051\)</span></td>
+<td><span class="math inline">\(-0.7784\)</span></td>
+<td><span class="math inline">\(0.4233\)</span></td>
+<td><span class="math inline">\(0.5805\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>للوزن أقوى ارتباط خطي. وارتباط التسارع (الثواني من 0 إلى 60 ميلًا في الساعة) موجب: فالسيارات التي تستغرق زمنًا أطول في التسارع تميل إلى محركات أصغر واقتصاد أفضل. وارتباط سنة الطراز موجب: فقد تحسّن اقتصاد الوقود بين 1970 و1982. (مع جميع السيارات الـ 398 يساوي <span class="math inline">\(r\)</span> بين mpg والوزن <span class="math inline">\(-0.8317\)</span>؛ ويعود الفرق الصغير إلى السيارات الست المحذوفة لغياب القدرة، فاذكر العيّنة دائمًا.)</p>
+</details>
+<p><strong>ج.2</strong> (★★). <em>محاكاة الانحدار نحو المتوسط.</em> ولّد <span class="math inline">\(n = 10\,000\)</span> درجة حقيقية <span class="math inline">\(T \sim N(100, 15^2)\)</span> ودرجتي اختبارين <span class="math inline">\(t_1 = T + e_1\)</span> و<span class="math inline">\(t_2 = T + e_2\)</span> بأخطاء مستقلة <span class="math inline">\(e_1, e_2 \sim N(0, 10^2)\)</span>، باستخدام البذرة 2026. اختر أعلى 10% في <span class="math inline">\(t_1\)</span>. قارن متوسط <span class="math inline">\(t_1\)</span> لهم بمتوسط <span class="math inline">\(t_2\)</span>، وقارن متوسط <span class="math inline">\(t_2\)</span> بالتنبؤ <span class="math inline">\(\bar t + r(\bar t_{1,\text{sel}} - \bar t)\)</span>. ما الارتباط النظري بين <span class="math inline">\(t_1\)</span> و<span class="math inline">\(t_2\)</span>؟</p>
+<details class="esa-solution">
+<summary>
+تلميح
+</summary>
+<p><span class="math inline">\(\operatorname{Cov}(t_1, t_2) = \operatorname{Var}(T)\)</span> و<span class="esa-long-math"><span class="math inline">\(\operatorname{Var}(t_1) = \operatorname{Var}(T) + \operatorname{Var}(e_1)\)</span>.</span></p>
+</details>
+<details class="esa-solution">
+<summary>
+الحل (Python)
+</summary>
+<pre class="python"><code>import numpy as np
+rng = np.random.default_rng(2026)
+n = 10_000
+T  = rng.normal(100, 15, n)
+t1 = T + rng.normal(0, 10, n)
+t2 = T + rng.normal(0, 10, n)
+r = np.corrcoef(t1, t2)[0, 1]
+sel = t1 &gt;= np.quantile(t1, 0.9)
+print(round(r, 4), round(t1[sel].mean(), 2), round(t2[sel].mean(), 2))
+print(round(t1.mean() + r * (t1[sel].mean() - t1.mean()), 2))</code></pre>
+<p>نظريًا: <span class="esa-long-math"><span class="math inline">\(\rho = 15^2/(15^2 + 10^2) = 225/325 = 0.6923\)</span>.</span> وبهذه البذرة <span class="math inline">\(r = 0.6946\)</span>؛ وللمجموعة المختارة متوسط <span class="math inline">\(t_1 = 131.51\)</span> لكن متوسط <span class="math inline">\(t_2 = 121.79\)</span>، مع أنه لم يُفعل بها شيء، وهو قريب من التنبؤ <span class="esa-long-math"><span class="math inline">\(100.00 + 0.6946 \times 31.51 \approx 121.9\)</span>.</span> (للاختبارين هنا تباينان متساويان، فيمكن كتابة التنبؤ المعياري بالوحدات الخام. وفي R يعطي <code dir="ltr">set.seed(2026)</code> سحوبات مختلفة وأرقامًا مختلفة قليلًا.)</p>
+</details>
+<p><strong>ج.3</strong> (★). احسب <span class="math inline">\(r\)</span> للقيم <span class="math inline">\(x = -5, -4, \dots, 5\)</span> و<span class="math inline">\(y = x^2\)</span>. ارسم البيانات. ماذا يبيّن هذا عن <span class="math inline">\(r\)</span>؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(r = 0\)</span> تمامًا: <span class="esa-long-math"><span class="math inline">\(S_{xy} = \sum (x_i - 0)(x_i^2 - \bar y) = \sum x_i^3 - \bar y\sum x_i = 0\)</span></span> لأن قيم <span class="math inline">\(x_i\)</span> متناظرة حول 0. ومع ذلك فإن <span class="math inline">\(y\)</span> دالة تامة في <span class="math inline">\(x\)</span>. فالارتباط يقيس الارتباط <strong>الخطي</strong> فقط؛ ارسم البيانات دائمًا.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Galton, F. (1886). Regression towards mediocrity in hereditary stature. <em>The Journal of the Anthropological Institute of Great Britain and Ireland</em>, 15, 246–263.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 1 (history of regression); Chapter 2, Inferences in Regression and Correlation Analysis (normal correlation models).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 2, Simple Linear Regression (regression and correlation).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Weisberg, S. (2014). <em>Applied Linear Regression</em> (4th ed.). Wiley. — Chapter 2, Simple Linear Regression.</span></li>
+<li style="overflow-wrap:anywhere"><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-1/what-is-regression/">→ الدرس 1.1: ما الانحدار؟</a>
+      <a class="btn" href="/ar/courses/regression/module-1/ordinary-least-squares/">التالي: الدرس 1.3 ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Formulas run from left to right in the Arabic text, also when they scroll. */
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  /* Long formulas inside a sentence: on phones they get their own line and scroll sideways; on wide screens nothing changes. */
+  @media (max-width:760px){.esa-course-lesson .esa-long-math{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;margin:.35rem 0;padding:.1rem 0}}
+</style>

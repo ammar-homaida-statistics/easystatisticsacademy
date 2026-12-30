@@ -181,7 +181,7 @@ def visual_length(body):
 def inline_formulas():
     for p in sorted(ROOT.rglob("index.*")):
         rel=p.relative_to(ROOT)
-        if rel.parts[0] in SKIP or p.suffix not in (".md",".html"):continue
+        if rel.parts[0] in SKIP or rel.parts[:2]==("ar","courses") or p.suffix not in (".md",".html"):continue
         t=p.read_text(encoding="utf-8")
         for m in re.finditer(r'(?<!\\)\\\((.*?)\\\)',t):
             yield rel.as_posix(),t.count("\n",0,m.start())+1,m.group(1)

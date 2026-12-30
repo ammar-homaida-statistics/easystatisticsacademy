@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Module 4: Model Selection and Validation — Regression Analysis Course"
-description: "Module 4 of the regression course: adjusted R², Mallows' Cp, AIC and BIC in Lesson 4.1, and cross-validation in Lesson 4.2. Further lessons are in preparation."
+description: "Module 4 of the regression course: adjusted R², Mallows' Cp, AIC and BIC in Lesson 4.1, cross-validation in Lesson 4.2, and the bias–variance tradeoff in Lesson 4.3."
 permalink: /courses/regression/module-4/
 sidebar: false
 paths_styles: true
@@ -45,8 +45,15 @@ paths_styles: true
     </div>
 
     <div class="card">
-      <h3>Next lessons</h3>
-      <p>The bias–variance tradeoff, and validation on new data.</p>
+      <h3>4.3 The Bias–Variance Tradeoff</h3>
+      <p>Noise, bias and variance with proofs, when a larger model predicts better, and why the best size grows with the sample, with an interactive lab.</p>
+      <p class="muted-mini">Status: Available</p>
+      <a class="card-foot" href="/courses/regression/module-4/bias-variance-tradeoff/">Open lesson →</a>
+    </div>
+
+    <div class="card">
+      <h3>Next lesson</h3>
+      <p>Validation on new data.</p>
       <p class="muted-mini">Status: In preparation</p>
     </div>
 

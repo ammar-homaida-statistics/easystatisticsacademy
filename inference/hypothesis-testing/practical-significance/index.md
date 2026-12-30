@@ -47,7 +47,7 @@ translation_pair: practical-significance
 {% include lab-noscript.html %}
 
     <p class="lead">
-      Statistical significance answers whether an effect is detectable.
+      Statistical significance answers whether the data provide evidence of an effect.
     </p>
 
     <p class="lead">
@@ -231,7 +231,7 @@ translation_pair: practical-significance
     <div class="example-box">
 
       <p>
-        Large effect
+        Large observed effect
       </p>
 
       <p>
@@ -255,7 +255,7 @@ translation_pair: practical-significance
 
 
     <p>
-      Yet the effect may still be practically important.
+      Yet the effect may still be practically important. A larger study is needed to find out: in a small sample the observed effect is imprecise, and the true effect may be much smaller.
     </p>
 
     <h2>Evidence and Importance Are Different</h2>
@@ -346,7 +346,7 @@ translation_pair: practical-significance
     <h2>Example Using a Confidence Interval</h2>
 
     <p>
-      Suppose a treatment effect has a 95% confidence interval:
+      Suppose a treatment changes a symptom score from 0 to 100, and experts agree that a change of less than 5 points does not matter to patients. The 95% confidence interval for the effect, in points, is:
     </p>
 
     <div class="example-box">
@@ -362,12 +362,11 @@ translation_pair: practical-significance
     </p>
 
     <p>
-      However,
-      all plausible effects are very small.
+      However, every value in the interval is far below the 5 points that matter.
     </p>
 
     <p>
-      Practical importance may still be limited.
+      The numbers alone do not show this: without the scale and the threshold, nobody can say whether 0.1 to 0.3 is small.
     </p>
 
     <h2>Domain Knowledge Matters</h2>
@@ -501,7 +500,7 @@ translation_pair: practical-significance
       <strong>Core message:</strong>
 
       <p>
-        Statistical significance tells us whether an effect is detectable. Practical significance tells us whether the effect is meaningful. Good statistical reasoning requires considering both.
+        Statistical significance tells us whether the data provide evidence of an effect. Practical significance tells us whether the effect is meaningful. Good statistical reasoning requires considering both.
       </p>
 
     </div>

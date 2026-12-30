@@ -21,7 +21,7 @@ lang: ar
 <p><a href="/ar/learning-paths/intermediate/">مسار التعلّم المتوسط</a></p>
 <p><a href="/ar/learning-paths/advanced/">مسار التعلّم المتقدم</a></p>
 <p><a href="/ar/software/"><strong>قسم البرمجيات الإحصائية — صفحة القسم بخمسة أدلة</strong></a></p>
-<p><a href="/ar/glossary/"><strong>مسرد المصطلحات الإحصائية — 115 مصطلحًا بالعربية والإنجليزية مع بحث</strong></a></p>
+<p><a href="/ar/glossary/"><strong>مسرد المصطلحات الإحصائية — 127 مصطلحًا بالعربية والإنجليزية مع بحث</strong></a></p>
 <p><a href="/ar/software/import-to-description/"><strong>البرمجيات، الدليل 1 — من ملف CSV إلى الوصف في R وPython</strong></a></p>
 <p><a href="/ar/software/compare-two-groups/"><strong>البرمجيات، الدليل 2 — مقارنة مجموعتين في R وPython</strong></a></p>
 <p><a href="/ar/software/two-categorical-variables/"><strong>البرمجيات، الدليل 3 — متغيران فئويان في R وPython</strong></a></p>
@@ -93,6 +93,11 @@ lang: ar
 <p><a href="/ar/modeling/foundations/signal-noise/">الإشارة والضجيج — درس عربي مع مثال محسوب عن حجم العيّنة</a></p>
 <p><a href="/ar/modeling/foundations/parameters/">المعلمات — درس عربي في الفرق بين المعلمة والإحصاءة وفي التقدير</a></p>
 <p><a href="/ar/modeling/foundations/prediction-vs-explanation/">التنبؤ مقابل التفسير — درس عربي ومستكشف تفاعلي لنموذج أصغر يتنبأ أفضل</a></p>
+<p><a href="/ar/courses/regression/"><strong>مقرر تحليل الانحدار: من الأسس إلى الإتقان — مقرر جامعي بالعربية، قيد الإعداد</strong></a></p>
+<p><a href="/ar/courses/regression/module-1/">مقرر الانحدار، الوحدة 1 — الأسس</a></p>
+<p><a href="/ar/courses/regression/module-1/what-is-regression/">مقرر الانحدار، الدرس 1.1 — ما الانحدار؟ (مع البراهين وشيفرة R وPython)</a></p>
+<p><a href="/ar/courses/regression/module-1/correlation-vs-regression/">مقرر الانحدار، الدرس 1.2 — الارتباط مقابل الانحدار</a></p>
+<p><a href="/ar/courses/regression/module-1/ordinary-least-squares/">مقرر الانحدار، الدرس 1.3 — التقدير بالمربعات الصغرى العادية</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/">وحدة الانحدار الخطي البسيط — صفحة الوحدة بتسعة دروس عربية</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/what-is-regression/">ما الانحدار؟ — درس عربي يفتتح الانحدار الخطي البسيط</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/regression-equation/">معادلة الانحدار الخطي البسيط — درس عربي في مكوناتها ومعانيها</a></p>

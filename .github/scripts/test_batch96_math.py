@@ -194,7 +194,7 @@ class LanguageSwitcher(unittest.TestCase):
         data=pairs();self.assertGreaterEqual(len(data),48)
         self.assertEqual(len({p["id"] for p in data}),len(data))
         pages={}
-        for path in [*ROOT.rglob("*.md"),*(ROOT/"code-lab").rglob("*.html")]:  # Code Lab exercises are HTML files (#150)
+        for path in [*ROOT.rglob("*.md"),*(ROOT/"code-lab").rglob("*.html"),*(ROOT/"courses").rglob("*.html"),*(ROOT/"ar/courses").rglob("*.html")]:  # Code Lab exercises (#150) and course lessons (#154) are HTML files
             if "_site" in path.parts or "node_modules" in path.parts: continue
             fm=front_matter(path)
             if fm.get("translation_pair"):pages.setdefault(fm["translation_pair"],[]).append(fm)
