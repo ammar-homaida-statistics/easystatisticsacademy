@@ -1,0 +1,17 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "url": {{ site.url | append: page.url | jsonify }},
+  "inLanguage": {{ page.lang | default: 'en' | jsonify }},
+  "educationalLevel": {% if page.lang == "ar" %}"جامعي"{% else %}"University"{% endif %},
+  "isAccessibleForFree": true,
+  "provider": {
+    "@type": "EducationalOrganization",
+    "name": "EasyStatisticsAcademy",
+    "url": {{ site.url | append: "/" | jsonify }}
+  }
+}
+</script>

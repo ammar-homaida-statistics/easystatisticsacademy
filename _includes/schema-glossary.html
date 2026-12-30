@@ -1,0 +1,22 @@
+{%- comment -%} The terms are read from the page itself: one row per term, <div id="..."><dt>term</dt><dd>...</dd></div>. {%- endcomment -%}
+{%- assign esa_page_url = site.url | append: page.url -%}
+{%- assign esa_rows = content | split: '<dt>' -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DefinedTermSet",
+  "@id": {{ esa_page_url | append: "#terms" | jsonify }},
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "url": {{ esa_page_url | jsonify }},
+  "inLanguage": {{ page.lang | default: 'en' | jsonify }},
+  "hasDefinedTerm": [
+{%- for row in esa_rows offset:1 -%}
+{%- assign esa_before = forloop.index0 -%}
+{%- assign esa_id = esa_rows[esa_before] | split: '<div id="' | last | split: '"' | first -%}
+{%- assign esa_term = row | split: '</dt>' | first | strip_html | normalize_whitespace -%}
+{"@type":"DefinedTerm","name":{{ esa_term | jsonify }},"url":{{ esa_page_url | append: "#" | append: esa_id | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]
+}
+</script>

@@ -19,7 +19,7 @@
     "description": {{ meta_description | jsonify }},
     "inLanguage": {{ page.lang | default: 'en' | jsonify }},
     "url": {{ canonical_url | jsonify }},
-    "learningResourceType": {% if page.translation_pair contains "-hub" or page.translation_pair contains "-section" %}"Unit overview"{% else %}"Lesson"{% endif %},
+    "learningResourceType": {% if page.resource_type %}{{ page.resource_type | jsonify }}{% elsif page.translation_pair contains "-hub" or page.translation_pair contains "-section" %}"Unit overview"{% else %}"Lesson"{% endif %},
     "isAccessibleForFree": true
   }
   </script>
@@ -71,6 +71,8 @@
 
   {% include schema-org.html %}
   {% include schema-breadcrumb.html %}
+  {% if page.structured_data == "course" %}{% include schema-course.html %}{% endif %}
+  {% if page.structured_data == "glossary" %}{% include schema-glossary.html %}{% endif %}
 
   <!-- TeX configuration is cheap; only math pages fetch the MathJax library. -->
   <script>

@@ -89,7 +89,7 @@ class CodeLab(unittest.TestCase):
             for x in w:self.assertIn(x,html.unescape(t),s)
             self.assertEqual(re.findall(r'<h2 id="[a-z]+">(\d+) ',t),[str(k) for k in range(1,11)]);ids=re.findall(r'\bid="([^"]+)"',t);[self.assertIn(a,ids) for a in re.findall(r'href="#([^"]+)"',t)]
             for p in (index,home):self.assertIn('href="%s%s/"'%(CL,s),p)
-        self.assertIn("Status: Available · 9 exercises",page("/code-lab/"));self.assertIn('href="%srandom-seeds/"'%CL,page("/code-lab/beginner/functions-and-loops/loop-or-vectorised/"))
+        self.assertIn("Status: Available · 12 exercises",page("/code-lab/"));self.assertIn('href="%srandom-seeds/"'%CL,page("/code-lab/beginner/functions-and-loops/loop-or-vectorised/"))
     def test_python_code_compiles(self):
         for s in LABS:
             for b in re.findall(r'<pre class="python"><code>(.*?)</code></pre>',page(CL+s),re.S):compile(html.unescape(b),s,"exec")

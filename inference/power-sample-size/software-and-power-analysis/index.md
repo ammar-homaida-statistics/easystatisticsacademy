@@ -367,7 +367,7 @@ translation_pair: software-and-power-analysis
 
       <li>Previous studies</li>
 
-      <li>Pilot studies</li>
+      <li>Pilot studies (with caution, see below)</li>
 
       <li>Meta-analyses</li>
 
@@ -377,6 +377,10 @@ translation_pair: software-and-power-analysis
 
     <p>
       Poor assumptions can produce misleading sample-size recommendations.
+    </p>
+
+    <p>
+      <strong>A small pilot study is a weak source.</strong> Suppose the true effect is d = 0.5, so that 64 participants per group give 80% power. A pilot study with 10 per group estimates d. In 13% of pilots the estimate even has the wrong sign. In the others, a team that plans 80% power for the estimated effect gets a true power of only 67% in the median case, and less than 50% in more than a third of cases (37%). Use a pilot to test the procedures and to get an idea of the variability. Base the target effect on what would matter, and compare it with earlier evidence.
     </p>
 
     <h2>Sensitivity Analysis</h2>

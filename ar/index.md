@@ -98,6 +98,9 @@ lang: ar
 <p><a href="/ar/courses/regression/module-1/what-is-regression/">مقرر الانحدار، الدرس 1.1 — ما الانحدار؟ (مع البراهين وشيفرة R وPython)</a></p>
 <p><a href="/ar/courses/regression/module-1/correlation-vs-regression/">مقرر الانحدار، الدرس 1.2 — الارتباط مقابل الانحدار</a></p>
 <p><a href="/ar/courses/regression/module-1/ordinary-least-squares/">مقرر الانحدار، الدرس 1.3 — التقدير بالمربعات الصغرى العادية</a></p>
+<p><a href="/ar/courses/regression/module-1/ols-properties/">مقرر الانحدار، الدرس 1.4 — الخصائص الإحصائية لمقدِّرات المربعات الصغرى العادية</a></p>
+<p><a href="/ar/courses/regression/module-1/interpreting-coefficients/">مقرر الانحدار، الدرس 1.5 — تفسير المعاملات</a></p>
+<p><a href="/ar/courses/regression/module-1/goodness-of-fit/">مقرر الانحدار، الدرس 1.6 — جودة الملاءمة</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/">وحدة الانحدار الخطي البسيط — صفحة الوحدة بتسعة دروس عربية</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/what-is-regression/">ما الانحدار؟ — درس عربي يفتتح الانحدار الخطي البسيط</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/regression-equation/">معادلة الانحدار الخطي البسيط — درس عربي في مكوناتها ومعانيها</a></p>
@@ -388,6 +391,9 @@ lang: ar
 <p><a href="/ar/code-lab/intermediate/linear-algebra/normal-equations-or-qr/">التمرين 9.1: المعادلات الطبيعية أم QR</a></p>
 <p><a href="/ar/code-lab/intermediate/linear-algebra/redundant-columns/">التمرين 9.2: الأعمدة الزائدة</a></p>
 <p><a href="/ar/code-lab/intermediate/linear-algebra/centring-and-scaling/">التمرين 9.3: التمركز وتغيير المقياس</a></p>
+<p><a href="/ar/code-lab/intermediate/debugging/reading-errors/">التمرين 10.1: قراءة رسالة الخطأ</a></p>
+<p><a href="/ar/code-lab/intermediate/debugging/silent-errors/">التمرين 10.2: الأخطاء الصامتة</a></p>
+<p><a href="/ar/code-lab/intermediate/debugging/minimal-example/">التمرين 10.3: المثال الأصغر</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-independence-test/">اختبار كاي تربيع للاستقلال — درس عربي ومختبر تفاعلي لجدول 2 × 2</a></p>

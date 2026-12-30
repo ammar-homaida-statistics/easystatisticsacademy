@@ -5,6 +5,8 @@ description: "Module 2 of the regression course: multiple regression in matrix f
 permalink: /courses/regression/module-2/
 sidebar: false
 paths_styles: true
+learning_resource: true
+resource_type: Unit overview
 ---
 
 <div class="esa-paths">

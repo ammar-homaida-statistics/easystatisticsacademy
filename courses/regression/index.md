@@ -7,6 +7,7 @@ sidebar: false
 translation_pair: regression-course-section
 learning_resource: true
 paths_styles: true
+structured_data: course
 ---
 
 <div class="esa-paths">

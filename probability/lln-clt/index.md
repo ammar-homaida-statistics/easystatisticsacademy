@@ -511,6 +511,59 @@ translation_pair: lln-clt-hub
 
 </section>
 
+<section class="section" id="self-check" aria-labelledby="esa-lln-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-lln-check" data-self-check>
+    <h2 id="esa-lln-check-heading">Check Your Understanding: Law of Large Numbers and CLT</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="c" data-lesson="/probability/lln-clt/convergence-intuition/" data-title="Convergence Intuition">
+      <legend>1. You toss a fair coin 10,000 times. What should you expect?</legend>
+      <label><input type="radio" name="esa-lln-check-1" value="a" data-why="This single value has a probability of only about 0.8%."> <span>Exactly 5,000 heads.</span></label>
+      <label><input type="radio" name="esa-lln-check-1" value="b" data-why="The difference between the two counts typically grows with √n. Here a difference of about 80 is usual."> <span>The numbers of heads and tails differ by at most one or two.</span></label>
+      <label><input type="radio" name="esa-lln-check-1" value="c" data-why="The standard error of the proportion is 0.005. The proportion settles, but the counts need not become equal."> <span>A proportion of heads close to 0.5, although the two counts may differ by dozens.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/probability/lln-clt/law-of-large-numbers/" data-title="Law of Large Numbers">
+      <legend>2. The first 10 tosses of a fair coin gave 8 heads. You toss it 990 more times. What happens to the proportion of heads?</legend>
+      <label><input type="radio" name="esa-lln-check-2" value="a" data-why="The expected total is 8 + 495 = 503 heads in 1,000 tosses, a proportion of 0.503."> <span>It moves toward 0.5, because the first ten tosses carry less and less weight.</span></label>
+      <label><input type="radio" name="esa-lln-check-2" value="b" data-why="The coin does not compensate. In the next 990 tosses heads and tails are equally likely."> <span>It moves toward 0.5, because tails now appear more often.</span></label>
+      <label><input type="radio" name="esa-lln-check-2" value="c" data-why="This would need a coin with a probability of 0.8 for heads."> <span>It stays near 0.8.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/probability/lln-clt/weak-vs-strong-lln/" data-title="Weak vs Strong LLN">
+      <legend>3. What does the strong law say about the running mean?</legend>
+      <label><input type="radio" name="esa-lln-check-3" value="a" data-why="This is the weak law. It looks at one n at a time."> <span>At each large n, the mean is probably close to μ, and nothing more.</span></label>
+      <label><input type="radio" name="esa-lln-check-3" value="b" data-why="It is a statement about the whole path. For any distance, the mean eventually stays within it."> <span>With probability 1, the whole sequence of means converges to μ.</span></label>
+      <label><input type="radio" name="esa-lln-check-3" value="c" data-why="Convergence means closer and closer. The mean need never be equal to μ."> <span>From some n on, the mean is exactly equal to μ.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/probability/lln-clt/central-limit-theorem/" data-title="Central Limit Theorem">
+      <legend>4. Waiting times have an exponential distribution. You take samples of 100 waiting times. What is approximately normal?</legend>
+      <label><input type="radio" name="esa-lln-check-4" value="a" data-why="A histogram of the observations keeps the skewed shape of the population, however large the sample."> <span>The 100 waiting times in one sample.</span></label>
+      <label><input type="radio" name="esa-lln-check-4" value="b" data-why="The population does not change when you take a sample."> <span>The population, because the sample is large.</span></label>
+      <label><input type="radio" name="esa-lln-check-4" value="c" data-why="The theorem is about standardized sums and means. It needs independent observations and a finite variance."> <span>The distribution of the sample mean over many samples.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/probability/lln-clt/normal-approximation/" data-title="Normal Approximation">
+      <legend>5. X is the number of heads in 100 tosses of a fair coin. You approximate P(X ≥ 60) by a normal distribution with a continuity correction. Where does the area begin?</legend>
+      <label><input type="radio" name="esa-lln-check-5" value="a" data-why="The bar for 60 runs from 59.5 to 60.5 and must be included. This gives 0.0287; the exact value is 0.0284."> <span>At 59.5.</span></label>
+      <label><input type="radio" name="esa-lln-check-5" value="b" data-why="This leaves out half of the bar for 60 and gives 0.0228, which is too small."> <span>At 60.</span></label>
+      <label><input type="radio" name="esa-lln-check-5" value="c" data-why="This leaves out 60 altogether. It approximates P(X &gt; 60)."> <span>At 60.5.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/probability/lln-clt/inference-bridge/" data-title="Inference Bridge">
+      <legend>6. 100,000 visitors of one website choose to answer a survey. What does the large number guarantee?</legend>
+      <label><input type="radio" name="esa-lln-check-6" value="a" data-why="Only a suitable way of sampling can justify this. A larger number does not remove selection bias."> <span>Their average is close to the average of the whole country.</span></label>
+      <label><input type="radio" name="esa-lln-check-6" value="b" data-why="The mean settles at the mean of the group that is really sampled. That group can differ from the population of interest."> <span>At most that their average is close to the mean of the people who choose to answer.</span></label>
+      <label><input type="radio" name="esa-lln-check-6" value="c" data-why="The shape of the answers does not depend on their number."> <span>Their answers follow a normal distribution.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: third option; 2: first option; 3: second option; 4: third option; 5: first option; 6: second option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- NAVIGATION -->
 
 <section class="section section-slim">

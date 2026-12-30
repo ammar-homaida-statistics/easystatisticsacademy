@@ -126,7 +126,7 @@ translation_pair: p-values-what-they-mean
       <strong>Definition:</strong>
 
       <p>
-        A p-value is the probability of obtaining results at least as extreme as those observed, assuming the null hypothesis is true.
+        A p-value is the probability of obtaining results at least as extreme as those observed, assuming the null hypothesis and all other assumptions of the test are true.
       </p>
 
     </div>
@@ -141,6 +141,10 @@ translation_pair: p-values-what-they-mean
         Assuming the null hypothesis is true.
       </p>
     </div>
+
+    <p>
+      The other assumptions matter as well: how the sample was drawn, independence, the form of the distribution, and that this test was not picked from many. A small p-value says that the data fit badly with the whole set of assumptions. The null hypothesis may be the wrong one, but so may one of the others.
+    </p>
 
     <h2>Interpreting Small P-Values</h2>
 
@@ -282,7 +286,7 @@ translation_pair: p-values-what-they-mean
     </div>
 
     <p>
-      This statement oversimplifies and often misrepresents the meaning of the p-value.
+      This statement is also wrong.
     </p>
 
     <p>

@@ -5,6 +5,8 @@ description: "Module 4 of the regression course: adjusted R², Mallows' Cp, AIC 
 permalink: /courses/regression/module-4/
 sidebar: false
 paths_styles: true
+learning_resource: true
+resource_type: Unit overview
 ---
 
 <div class="esa-paths">

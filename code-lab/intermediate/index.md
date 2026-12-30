@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Intermediate — Code Lab"
-description: "Intermediate R and Python exercises for statistics: random seeds, coverage by simulation, Monte Carlo error, three ways to test a function, and linear algebra for regression."
+description: "Intermediate R and Python exercises for statistics: random seeds, coverage by simulation, Monte Carlo error, ways to test a function, linear algebra for regression, and debugging."
 permalink: /code-lab/intermediate/
 sidebar: false
 paths_styles: true
@@ -70,10 +70,16 @@ translation_pair: code-lab-intermediate-section
       <a class="card-foot" href="/code-lab/intermediate/linear-algebra/normal-equations-or-qr/">Start the group →</a>
     </div>
 
-    <div class="card card-muted">
-      <h3>Next groups</h3>
-      <p>Debugging code you did not write.</p>
-      <p class="muted-mini">Status: Planned</p>
+    <div class="card">
+      <h3>10. Debugging</h3>
+      <p>From an error message to its cause, silent errors in code you did not write, and how to reduce a failing data set to a few rows.</p>
+      <ul class="bullets">
+        <li><a href="/code-lab/intermediate/debugging/reading-errors/">10.1 Read the error message</a></li>
+        <li><a href="/code-lab/intermediate/debugging/silent-errors/">10.2 Silent errors</a></li>
+        <li><a href="/code-lab/intermediate/debugging/minimal-example/">10.3 A minimal example</a></li>
+      </ul>
+      <p class="muted-mini">Status: Available · 3 exercises</p>
+      <a class="card-foot" href="/code-lab/intermediate/debugging/reading-errors/">Start the group →</a>
     </div>
 
   </div>

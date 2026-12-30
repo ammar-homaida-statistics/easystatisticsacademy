@@ -1,0 +1,469 @@
+---
+layout: default
+title: "تفسير معاملات الانحدار — مقرر الانحدار، الدرس 1.5"
+description: "درس بمستوى جامعي: كيف تفسّر الميل والحد الثابت تفسيرًا صحيحًا، وما الذي يتغير مع الوحدات، والتمركز والاستقراء الخارجي والاستجابة اللوغاريتمية، في R وPython."
+permalink: /ar/courses/regression/module-1/interpreting-coefficients/
+lang: ar
+sidebar: false
+learning_resource: true
+translation_pair: course-interpreting-coefficients
+math: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span>
+      <span class="badge">تحليل الانحدار</span>
+      <span class="badge">الوحدة 1 · الأسس</span>
+      <span class="badge">الدرس 1.5</span>
+    </div>
+    <h1>الدرس 1.5 — تفسير المعاملات</h1>
+    <p><a href="/courses/regression/module-1/interpreting-coefficients/" lang="en" dir="ltr">English version</a></p>
+    <p class="lead">«ترتبط كل زيادة قدرها 1000 رطل بانخفاض قدره 7.7 أميال لكل غالون.» لكل جزء من هذه الجملة معنى. يجعل هذا الدرس التفسير دقيقًا، ويبيّن ما الذي يتغير وما الذي لا يتغير عندما تتغير الوحدات.</p>
+    <p class="muted-mini">المستوى: من تمهيدي إلى متوسط · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: الدروس من 1.1 إلى 1.4 · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-1/">دروس الوحدة 1</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-1-5.py">نص Python البرمجي</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-1-5.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example">مثال محلول</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تفسّر الميل على أنه تغيّر في <strong>متوسط</strong> الاستجابة، بالوحدات الصحيحة وضمن النطاق الصحيح؛</li>
+<li>تقرر متى يكون للحد الثابت تفسير ذو معنى، وتستخدم التمركز لتجعله كذلك؛</li>
+<li>تشتق بالضبط كيف تؤثر التغييرات الخطية لوحدات <span class="math inline">\(x\)</span> و<span class="math inline">\(y\)</span> في التقديرات والأخطاء المعيارية وإحصاءات <span class="math inline">\(t\)</span> و<span class="math inline">\(R^2\)</span>؛</li>
+<li>تتعرّف متى يكون تغيير الوحدات <strong>غير</strong> خطي، فتجب إعادة ملاءمة النموذج؛</li>
+<li>تفسّر الميل عندما تكون الاستجابة على المقياس اللوغاريتمي.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>«ترتبط كل زيادة قدرها 1000 رطل بانخفاض قدره 7.7 أميال لكل غالون.» هذه جملة قصيرة، لكن لكل جزء منها معنى: <em>كل زيادة</em> (فرق في <span class="math inline">\(x\)</span>)، و<em>1000 رطل</em> (الوحدة)، و<em>ترتبط</em> (لا <em>تسبب</em>)، و<em>انخفاض في mpg</em> (في المتوسط، لا لكل سيارة). كثيرًا ما يخطئ الطلاب والباحثون في أحد هذه الأجزاء، ويلاحظ المحكّمون ذلك. يجعل هذا الدرس التفسير دقيقًا، ويبيّن ما يحدث لكل عدد في المخرجات عندما تتغير الوحدات، ويحدد الحدود التي لا يقول الخط الملائَم وراءها شيئًا.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\hat\beta_0, \hat\beta_1\)</span></td>
+<td>تقديرات انحدار <span class="math inline">\(y\)</span> على <span class="math inline">\(x\)</span> بالوحدات الأصلية</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(x^* = a + b\,x\)</span>, <span class="math inline">\(y^* = c + d\,y\)</span></td>
+<td>المتغيران بعد تحويل خطي (<span class="math inline">\(b, d \ne 0\)</span>)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\hat\beta_0^*, \hat\beta_1^*\)</span></td>
+<td>تقديرات انحدار <span class="math inline">\(y^*\)</span> على <span class="math inline">\(x^*\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(t_1 = \hat\beta_1/\operatorname{se}(\hat\beta_1)\)</span></td>
+<td>إحصاءة <span class="math inline">\(t\)</span> للميل (تُستخدم رسميًا في الدرس 1.7)</td>
+</tr>
+</tbody>
+</table></div>
+<p>تتبع جميع الرموز معيار الترميز الموحد للمقرر.</p>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>الافتراضات المستخدمة في هذا الدرس</strong>
+</p>
+<p>نموذج الانحدار الخطي البسيط هو <span class="math inline">\(y_i = \beta_0 + \beta_1 x_i + \varepsilon_i\)</span>، حيث <span class="math inline">\(i = 1, \dots, n\)</span>، مع معاملة <span class="math inline">\(x_i\)</span> على أنها ثابتة، و</p>
+<ul>
+<li><strong>A1 (دالة متوسط صحيحة).</strong> <span class="math inline">\(E(\varepsilon_i) = 0\)</span> لكل <span class="math inline">\(i\)</span>، أي <span class="math inline">\(E(y_i) = \beta_0 + \beta_1 x_i\)</span>.</li>
+<li><strong>A2 (تباين ثابت).</strong> <span class="math inline">\(\operatorname{Var}(\varepsilon_i) = \sigma^2\)</span> لكل <span class="math inline">\(i\)</span>.</li>
+<li><strong>A3 (أخطاء غير مترابطة).</strong> <span class="math inline">\(\operatorname{Cov}(\varepsilon_i, \varepsilon_j) = 0\)</span> عندما <span class="math inline">\(i \ne j\)</span>.</li>
+<li><strong>A4 (الطبيعية).</strong> الأخطاء طبيعية <em>معًا</em> (توزيعها المشترك طبيعي). ومع <span dir="ltr" style="white-space:nowrap">A1–A3</span> يجعلها هذا مستقلة، وكل منها <span class="math inline">\(\varepsilon_i \sim N(0, \sigma^2)\)</span>.</li>
+</ul>
+<p>تذكر كل نتيجة أدناه أي الافتراضات من A1 إلى A4 تستخدم. ولمعرفة سبب هذه الافتراضات وفيمَ يلزم كل منها: <a href="/ar/courses/regression/module-1/what-is-regression/#assumptions-and-what-they-are-used-for">الدرس 1.1، الافتراضات</a>.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<h3 data-number="4.1" id="interpreting-the-slope"><span class="header-section-number">4.1</span> تفسير الميل</h3>
+<p>تحت النموذج <span class="math inline">\(E(y \mid x) = \beta_0 + \beta_1 x\)</span>: <span class="math display">\[
+\beta_1 = E(y \mid x + 1) - E(y \mid x)\quad\text{for every } x .
+\]</span></p>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>قالب لعبارة صحيحة عن الميل</strong>
+</p>
+<p>«في [المجتمع أو العيّنة]، يرتبط فرق قدره [وحدة واحدة، مع اسم الوحدة] في [x] بفرق قدره [<span class="math inline">\(\hat\beta_1\)</span>، مع اسم الوحدة] في <strong>متوسط</strong> [y]، [ضمن المدى المشاهد لـ x].»</p>
+</div>
+<p>يحمي كل عنصر من خطأ محدد:</p>
+<ul>
+<li><strong>«متوسط»</strong> — يصف <span class="math inline">\(\beta_1\)</span> المتوسط الشرطي، لا كل وحدة. فالسيارات المفردة تتبعثر حول الخط (الدرس 1.1).</li>
+<li><strong>«يرتبط»</strong> — مع البيانات الرصدية ليس <span class="math inline">\(\beta_1\)</span> أثرًا سببيًا؛ فالوحدات المختلفة في <span class="math inline">\(x\)</span> قد تختلف في نواحٍ أخرى (الدرس 1.1).</li>
+<li><strong>«فرق قدره»</strong> — المقارنة بين وحدات لها قيم مختلفة لـ <span class="math inline">\(x\)</span>، لا تغيّر داخل وحدة واحدة عبر الزمن.</li>
+<li><strong>الوحدات</strong> — لا معنى للعدد <span class="math inline">\(\hat\beta_1\)</span> من دون وحدات <span class="math inline">\(y\)</span> لكل وحدة من <span class="math inline">\(x\)</span>.</li>
+<li><strong>المدى</strong> — لا تقول البيانات شيئًا عن <span class="math inline">\(E(y \mid x)\)</span> خارج قيم <span class="math inline">\(x\)</span> المشاهدة.</li>
+</ul>
+<p>تغيير مقدار الزيادة مسألة ضرب: فالفرق المرتبط بـ <span class="math inline">\(\Delta\)</span> من وحدات <span class="math inline">\(x\)</span> هو <span class="math inline">\(\Delta\cdot\beta_1\)</span>.</p>
+<h3 data-number="4.2" id="interpreting-the-intercept"><span class="header-section-number">4.2</span> تفسير الحد الثابت</h3>
+<p><span class="math inline">\(\beta_0 = E(y \mid x = 0)\)</span>. وله تفسير موضوعي فقط إذا</p>
+<ol type="1">
+<li>كانت <span class="math inline">\(x = 0\)</span> قيمة ذات معنى للمتنبئ، <strong>و</strong></li>
+<li>وقعت <span class="math inline">\(x = 0\)</span> داخل مدى قيم <span class="math inline">\(x\)</span> المشاهدة أو قريبًا جدًا منه.</li>
+</ol>
+<p>وفي غير ذلك يكون <span class="math inline">\(\hat\beta_0\)</span> <strong>استقراءً خارجيًا</strong> لا يلزم إلا لتحديد موضع الخط. والعلاج الشائع هو <strong>التمركز</strong>: ضع <span class="math inline">\(x - c\)</span> مكان <span class="math inline">\(x\)</span>، حيث <span class="math inline">\(c\)</span> قيمة ذات معنى داخل مدى البيانات. لا يتغير الميل (الدرس 1.3، التمرين ب.1)، ويصبح الحد الثابت الجديد متوسط الاستجابة المقدَّر عند <span class="math inline">\(x = c\)</span>.</p>
+<h3 data-number="4.3" id="changes-of-units-linear-transformations"><span class="header-section-number">4.3</span> تغيير الوحدات: التحويلات الخطية</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 1.5.1 (التحويلات الخطية)</strong>
+</p>
+<p>ليكن <span class="math inline">\(x_i^* = a + b\,x_i\)</span> و<span class="math inline">\(y_i^* = c + d\,y_i\)</span> مع <span class="math inline">\(b \ne 0\)</span> و<span class="math inline">\(d \ne 0\)</span>. عندئذ يكون في خط المربعات الصغرى لانحدار <span class="math inline">\(y^*\)</span> على <span class="math inline">\(x^*\)</span>:</p>
+<ol type="a">
+<li><span class="math inline">\(\hat\beta_1^* = \dfrac{d}{b}\,\hat\beta_1\)</span>، و<span class="math inline">\(\hat\beta_0^* = c + d\,\hat\beta_0 - \dfrac{a\,d}{b}\,\hat\beta_1\)</span>؛</li>
+<li><span class="math inline">\(\hat y_i^* = c + d\,\hat y_i\)</span> و<span class="math inline">\(e_i^* = d\,e_i\)</span>، ومن ذلك <span class="math inline">\(\mathrm{SSE}^* = d^2\,\mathrm{SSE}\)</span> و<span class="math inline">\(\hat\sigma^* = |d|\,\hat\sigma\)</span>؛</li>
+<li><span class="math inline">\(\operatorname{se}(\hat\beta_1^*) = \left|\dfrac{d}{b}\right|\operatorname{se}(\hat\beta_1)\)</span>، ومن ذلك <span class="math inline">\(t_1^* = \operatorname{sign}(bd)\, t_1\)</span>؛</li>
+<li><span class="math inline">\(R^{2*} = R^2\)</span> و<span class="math inline">\(r^* = \operatorname{sign}(bd)\,r\)</span>.</li>
+</ol>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<ol type="a">
+<li><p><span class="math inline">\(x_i^* - \bar x^* = b(x_i - \bar x)\)</span> و<span class="math inline">\(y_i^* - \bar y^* = d(y_i - \bar y)\)</span>، ومن ذلك <span class="math inline">\(S_{x^*y^*} = bd\,S_{xy}\)</span> و<span class="math inline">\(S_{x^*x^*} = b^2 S_{xx}\)</span>؛ إذن <span class="math inline">\(\hat\beta_1^* = (d/b)\hat\beta_1\)</span>. ثم <span class="esa-long-math"><span class="math inline">\(\hat\beta_0^* = \bar y^* - \hat\beta_1^*\bar x^* = c + d\bar y - (d/b)\hat\beta_1(a + b\bar x) = c + d(\bar y - \hat\beta_1\bar x) - (ad/b)\hat\beta_1\)</span>.</span></p></li>
+<li><p><span class="esa-long-math"><span class="math inline">\(\hat y_i^* = \hat\beta_0^* + \hat\beta_1^* x_i^* = c + d\hat\beta_0 - (ad/b)\hat\beta_1 + (d/b)\hat\beta_1(a + bx_i) = c + d(\hat\beta_0 + \hat\beta_1 x_i) = c + d\,\hat y_i\)</span>,</span> ومن ذلك <span class="math inline">\(e_i^* = y_i^* - \hat y_i^* = d\,e_i\)</span>. ولا تتغير درجات الحرية <span class="math inline">\(n - 2\)</span>.</p></li>
+<li><p><span class="esa-long-math"><span class="math inline">\(\operatorname{se}(\hat\beta_1^*) = \hat\sigma^*/\sqrt{S_{x^*x^*}} = |d|\hat\sigma/(|b|\sqrt{S_{xx}})\)</span>.</span> وبالقسمة: <span class="esa-long-math"><span class="math inline">\(t_1^* = (d/b)\hat\beta_1 \big/ (|d/b|\operatorname{se}(\hat\beta_1)) = \operatorname{sign}(bd)\,t_1\)</span>.</span></p></li>
+<li><p><span class="esa-long-math"><span class="math inline">\(R^{2*} = 1 - \mathrm{SSE}^*/S_{y^*y^*} = 1 - d^2\mathrm{SSE}/(d^2 S_{yy}) = R^2\)</span>;</span> أما النتيجة الخاصة بـ <span class="math inline">\(r\)</span> فهي <a href="/ar/courses/regression/module-1/correlation-vs-regression/">النظرية 1.2.2، الدرس 1.2</a>.</p></li>
+</ol>
+</details>
+<p>الرسالة العملية: <strong>يغيّر تغييرُ الوحدات المعاملاتِ وأخطاءها المعيارية، لكنه لا يغيّر الدليل</strong>. فإحصاءة <span class="math inline">\(t\)</span> والقيمة <span class="math inline">\(p\)</span> و<span class="math inline">\(R^2\)</span> لا تتأثر، لذلك قد يجعل اختيار الوحدات المعامل يبدو كبيرًا أو صغيرًا من دون أن يتغير شيء جوهري.</p>
+<p>لا يُضرب الخطأ المعياري <strong>للحد الثابت</strong> في عامل فحسب عندما <span class="math inline">\(a \neq 0\)</span> (التمرين ب.2): فإزاحة <span class="math inline">\(x\)</span> تغيّر <em>أي</em> متوسط استجابة يقدّره الحد الثابت.</p>
+<h3 data-number="4.4" id="non-linear-changes-of-scale"><span class="header-section-number">4.4</span> تغييرات المقياس غير الخطية</h3>
+<p>تنطبق النظرية 1.5.1 على التحويلات <strong>الخطية</strong> وحدها. ويستخدم تحويل اقتصاد الوقود (mpg) إلى استهلاك الوقود باللتر لكل 100 كم الصيغة <span class="math display">\[
+\text{L/100 km} = \frac{235.215}{\text{mpg}},
+\]</span> وهي ليست خطية. فالخط المستقيم في mpg يصبح منحنى في <span dir="ltr" style="white-space:nowrap">L/100 km</span>، والعكس صحيح. ولا يمكن الحصول على ميل <span dir="ltr" style="white-space:nowrap">L/100 km</span> بتغيير مقياس ميل mpg؛ بل تجب <strong>إعادة ملاءمة</strong> النموذج، ويضع النموذجان افتراضين مختلفين عن المقياس الذي تكون عليه العلاقة خطية.</p>
+<h3 data-number="4.5" id="a-first-look-at-a-log-scale-response"><span class="header-section-number">4.5</span> نظرة أولى إلى استجابة على المقياس اللوغاريتمي</h3>
+<p>عندما تُنمذج الاستجابة على المقياس اللوغاريتمي، <span class="math inline">\(E(\log y \mid x) = \beta_0 + \beta_1 x\)</span>، يكون للميل تفسير <strong>ضربي</strong>. فالفرق بوحدة واحدة في <span class="math inline">\(x\)</span> يرتبط بضرب <strong>المتوسط الهندسي</strong> لـ <span class="math inline">\(y\)</span> (والوسيط أيضًا إذا كانت الأخطاء متماثلة على المقياس اللوغاريتمي) في <span class="math inline">\(e^{\beta_1}\)</span>، أي بتغيّر قدره <span class="math display">\[
+100\,(e^{\beta_1} - 1)\ \% .
+\]</span> وعندما يكون <span class="math inline">\(|\beta_1|\)</span> صغيرًا يكون <span class="math inline">\(100\,(e^{\beta_1}-1) \approx 100\,\beta_1\)</span>. نكتفي هنا بالتفسير. ويبيّن الدرس 2.12، للسيارات نفسها، كيف يُختار مقياس الاستجابة.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> مثال محلول</h2>
+<h3 data-number="5.1" id="the-same-fit-in-different-units"><span class="header-section-number">5.1</span> الملاءمة نفسها بوحدات مختلفة</h3>
+<p>ملاءمة mpg على الوزن في بيانات Auto MPG (<span class="math inline">\(n = 398\)</span>) بخمس صيغ لمتغير الوزن:</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">متغير الوزن</th>
+<th scope="col"><span class="math inline">\(\hat\beta_0\)</span></th>
+<th scope="col"><span class="math inline">\(\hat\beta_1\)</span></th>
+<th scope="col"><span class="math inline">\(\operatorname{se}(\hat\beta_1)\)</span></th>
+<th scope="col"><span class="math inline">\(t_1\)</span></th>
+<th scope="col"><span class="math inline">\(R^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>بالأرطال</td>
+<td>46.3174</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.007677</span> لكل رطل</td>
+<td>0.000257</td>
+<td>−29.81</td>
+<td>0.6918</td>
+</tr>
+<tr class="even">
+<td>بمئات الأرطال</td>
+<td>46.3174</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.7677</span> لكل 100 رطل</td>
+<td>0.02575</td>
+<td>−29.81</td>
+<td>0.6918</td>
+</tr>
+<tr class="odd">
+<td>بآلاف الأرطال</td>
+<td>46.3174</td>
+<td><span dir="ltr" style="white-space:nowrap">−7.6766</span> لكل 1000 رطل</td>
+<td>0.2575</td>
+<td>−29.81</td>
+<td>0.6918</td>
+</tr>
+<tr class="even">
+<td>بآلاف الكيلوغرامات</td>
+<td>46.3174</td>
+<td><span dir="ltr" style="white-space:nowrap">−16.9240</span> لكل 1000 كغ</td>
+<td>0.5677</td>
+<td>−29.81</td>
+<td>0.6918</td>
+</tr>
+<tr class="odd">
+<td>بآلاف الأرطال، متمركزًا عند 3000 رطل</td>
+<td>23.2875</td>
+<td><span dir="ltr" style="white-space:nowrap">−7.6766</span> لكل 1000 رطل</td>
+<td>0.2575</td>
+<td>−29.81</td>
+<td>0.6918</td>
+</tr>
+</tbody>
+</table></div>
+<p>كما تتوقع النظرية 1.5.1، يتغير الميل وخطؤه المعياري بالعامل نفسه، بينما لا يتغير <span class="math inline">\(t_1\)</span> ولا <span class="math inline">\(R^2\)</span>. ولا يغيّر التمركز سوى الحد الثابت: <span class="math inline">\(\hat\beta_0 = 23.29\)</span> ميل لكل غالون هو <strong>متوسط اقتصاد الوقود المقدَّر لسيارات وزنها 3000 رطل</strong>، وهي قيمة تقع بوضوح داخل البيانات، وخطؤه المعياري <span class="math inline">\(0.218\)</span> بدلًا من <span class="math inline">\(0.795\)</span>.</p>
+<p>أما تحويل <strong>الاستجابة</strong> خطيًا من mpg إلى كم/لتر (<span class="math inline">\(d = 0.425144\)</span>) فيضرب <span class="math inline">\(\hat\beta_0\)</span> و<span class="math inline">\(\hat\beta_1\)</span> وخطأيهما المعياريين و<span class="math inline">\(\hat\sigma\)</span> في 0.425144، ويترك <span class="math inline">\(t_1\)</span> و<span class="math inline">\(R^2\)</span> مرة أخرى من دون تغيير (التمرين ج.1).</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;)
+
+summarise_fit &lt;- function(x, y) {
+  s &lt;- summary(lm(y ~ x))
+  c(b0 = coef(s)[1, 1], b1 = coef(s)[2, 1], se_b0 = coef(s)[1, 2],
+    se_b1 = coef(s)[2, 2], t_b1 = coef(s)[2, 3], R2 = s$r.squared)
+}
+versions &lt;- list(
+  pounds           = auto$weight,
+  hundreds_lb      = auto$weight / 100,
+  thousands_lb     = auto$weight / 1000,
+  thousands_kg     = auto$weight * 0.45359237 / 1000,
+  centred_3000lb   = (auto$weight - 3000) / 1000)
+round(t(sapply(versions, summarise_fit, y = auto$mpg)), 6)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;)
+
+def summarise_fit(x, y):
+    n = len(y)
+    Sxx = np.sum((x - x.mean())**2)
+    b1 = np.sum((x - x.mean()) * (y - y.mean())) / Sxx
+    b0 = y.mean() - b1 * x.mean()
+    e = y - b0 - b1 * x
+    s = np.sqrt(e @ e / (n - 2))
+    se1 = s / np.sqrt(Sxx)
+    se0 = s * np.sqrt(1 / n + x.mean()**2 / Sxx)
+    R2 = 1 - (e @ e) / np.sum((y - y.mean())**2)
+    return dict(b0=b0, b1=b1, se_b0=se0, se_b1=se1, t_b1=b1 / se1, R2=R2)
+
+w, y = auto[&quot;weight&quot;].to_numpy(), auto[&quot;mpg&quot;].to_numpy()
+versions = {
+    &quot;pounds&quot;: w,
+    &quot;hundreds_lb&quot;: w / 100,
+    &quot;thousands_lb&quot;: w / 1000,
+    &quot;thousands_kg&quot;: w * 0.45359237 / 1000,
+    &quot;centred_3000lb&quot;: (w - 3000) / 1000,
+}
+table = pd.DataFrame({k: summarise_fit(v, y) for k, v in versions.items()}).T
+print(table.round(6))</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>                       b0         b1     se_b0     se_b1       t_b1        R2
+pounds          46.317364  -0.007677  0.795245  0.000257 -29.813599  0.691793
+hundreds_lb     46.317364  -0.767661  0.795245  0.025749 -29.813599  0.691793
+thousands_lb    46.317364  -7.676610  0.795245  0.257487 -29.813599  0.691793
+thousands_kg    46.317364 -16.924028  0.795245  0.567661 -29.813599  0.691793
+centred_3000lb  23.287534  -7.676610  0.217910  0.257487 -29.813599  0.691793</code></pre>
+</details>
+</div>
+<h3 data-number="5.2" id="extrapolation"><span class="header-section-number">5.2</span> الاستقراء الخارجي</h3>
+<p>تمتد الأوزان المشاهدة من 1613 إلى 5140 رطلًا. ويعطي الخط الملائَم</p>
+<ul>
+<li>38.6 ميل لكل غالون لسيارة وزنها 1000 رطل، أي أخف من أخف سيارة في البيانات؛</li>
+<li>0.26 ميل لكل غالون لسيارة وزنها 6000 رطل، أي أثقل من أثقل سيارة، وهي قيمة غير معقولة فيزيائيًا.</li>
+</ul>
+<p>لا تدعم البيانات أيًا من التنبؤين. ويُظهر الثاني أيضًا نتيجة الانحناء الذي رأيناه في الدرس 1.1: فالخط المستقيم يواصل الهبوط حيث يتسطح المتوسط الشرطي.</p>
+<h3 data-number="5.3" id="fuel-consumption-instead-of-fuel-economy"><span class="header-section-number">5.3</span> استهلاك الوقود بدلًا من اقتصاد الوقود</h3>
+<p>تعطي إعادة الملاءمة مع استجابة باللتر لكل 100 كم (تحويل غير خطي لـ mpg) <span class="math display">\[
+\widehat{\text{L/100 km}} = -0.903 + 4.079 \times \text{weight (1000 lb)}, \qquad R^2 = 0.784 .
+\]</span> ترتبط كل زيادة قدرها 1000 رطل بنحو 4.1 لترات إضافية لكل 100 كم في المتوسط. وتختلف قيمة <span class="math inline">\(R^2\)</span> هذه عن 0.692 لأن النموذجين يفترضان الخطية على مقياسين مختلفين؛ ولا يمكن الحصول عليها من ملاءمة mpg بأي تغيير للمقياس.</p>
+<h3 data-number="5.4" id="log-scale"><span class="header-section-number">5.4</span> المقياس اللوغاريتمي</h3>
+<p>تعطي ملاءمة <span class="math inline">\(\log(\text{mpg})\)</span> على الوزن (بآلاف الأرطال) <span class="math inline">\(\hat\beta_1 = -0.3512\)</span>. فترتبط كل زيادة قدرها 1000 رطل بتغيّر قدره <span class="math display">\[
+100\,(e^{-0.3512} - 1) = -29.6\%
+\]</span> في المتوسط الهندسي لـ mpg، أو نحو <span class="math inline">\(100\,(e^{-0.03512} - 1) = -3.5\%\)</span> لكل 100 رطل إضافية. ويكون التقريب <span class="math inline">\(100\,\hat\beta_1 = -35.1\%\)</span> لكل 1000 رطل ضعيفًا هنا، لأن <span class="math inline">\(|\hat\beta_1|\)</span> ليس صغيرًا.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto from Section 5.1 (run that code first).
+fit &lt;- lm(mpg ~ I(weight / 1000), data = auto)
+predict(fit, newdata = data.frame(weight = c(1000, 6000)))   # extrapolation
+range(auto$weight)
+
+auto$L100km &lt;- 235.214583 / auto$mpg                          # non-linear change
+coef(lm(L100km ~ I(weight / 1000), data = auto))
+summary(lm(L100km ~ I(weight / 1000), data = auto))$r.squared
+
+b_log &lt;- unname(coef(lm(log(mpg) ~ I(weight / 1000), data = auto))[2])
+c(b_log = b_log, pct_per_1000lb = 100 * (exp(b_log) - 1),
+  pct_per_100lb = 100 * (exp(b_log / 10) - 1))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses np, w, y and summarise_fit from Section 5.1 (run that code first).
+x = w / 1000
+f = summarise_fit(x, y)
+for x0 in (1.0, 6.0):
+    print(f&quot;prediction at {x0 * 1000:.0f} lb: {f[&#39;b0&#39;] + f[&#39;b1&#39;] * x0:.2f} mpg&quot;)
+print(&quot;observed weight range:&quot;, w.min(), &quot;to&quot;, w.max(), &quot;lb&quot;)
+
+L100 = 235.214583 / y                                          # non-linear change
+fL = summarise_fit(x, L100)
+print(f&quot;L/100 km fit: b0 = {fL[&#39;b0&#39;]:.4f}, b1 = {fL[&#39;b1&#39;]:.4f}, R2 = {fL[&#39;R2&#39;]:.4f}&quot;)
+
+b_log = summarise_fit(x, np.log(y))[&quot;b1&quot;]
+print(f&quot;log(mpg) slope = {b_log:.4f}; &quot;
+      f&quot;{100 * (np.exp(b_log) - 1):.1f}% per 1000 lb; {100 * (np.exp(b_log / 10) - 1):.2f}% per 100 lb&quot;)</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>prediction at 1000 lb: 38.64 mpg
+prediction at 6000 lb: 0.26 mpg
+observed weight range: 1613.0 to 5140.0 lb
+L/100 km fit: b0 = -0.9031, b1 = 4.0789, R2 = 0.7836
+log(mpg) slope = -0.3512; -29.6% per 1000 lb; -3.45% per 100 lb</code></pre>
+</details>
+</div>
+<h3 data-number="5.5" id="interpretation-in-context"><span class="header-section-number">5.5</span> التفسير في السياق</h3>
+<p>عبارة كاملة يمكن الدفاع عنها للملاءمة الأصلية:</p>
+<blockquote>
+<p>بين السيارات الـ 398 في بيانات Auto MPG (طرازات الأعوام <span dir="ltr" style="white-space:nowrap">1970–1982</span>)، يرتبط فرق قدره 1000 رطل في الوزن بفرق قدره نحو 7.7 أميال لكل غالون في متوسط اقتصاد الوقود (فترة الثقة <span dir="ltr" style="white-space:nowrap">95%</span> في الدرس 1.7)، ضمن مدى الأوزان المشاهد من نحو 1600 إلى 5100 رطل. ولأن البيانات رصدية والعلاقة تتسطح للسيارات الثقيلة، فهذا وصف لارتباط في المتوسط، لا لأثر تغيير وزن سيارة.</p>
+</blockquote>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«يُظهر ميل الوزن بالأرطال (<span class="math inline">\(-0.0077\)</span>) أن الوزن لا يكاد يهم.»</strong> يعتمد حجم المعامل على الوحدات. أما إحصاءة <span class="math inline">\(t\)</span> و<span class="math inline">\(R^2\)</span> فهما نفسهما بكل الوحدات.</li>
+<li><strong>«الحد الثابت هو mpg لسيارة بلا وزن.»</strong> شكليًا فقط. فالقيمة <span class="math inline">\(x = 0\)</span> بعيدة خارج البيانات، لذلك ليس للحد الثابت معنى عملي هنا.</li>
+<li><strong>«تخسر كل سيارة 7.7 أميال لكل غالون مع كل 1000 رطل إضافية.»</strong> يصف الميل فروقًا في المتوسط بين السيارات، لا ما يحدث لسيارة واحدة.</li>
+<li><strong>«للحصول على ميل <span dir="ltr" style="white-space:nowrap">L/100 km</span> يكفي تحويل ميل mpg.»</strong> غير ممكن: فالتحويل غير خطي، لذلك تجب إعادة ملاءمة النموذج.</li>
+<li><strong>«على المقياس اللوغاريتمي، الميل مضروبًا في 100 هو نسبة التغيّر المئوية.»</strong> تقريبًا فقط، وللميول الصغيرة فقط؛ أما التغيّر التام فهو <span class="math inline">\(100(e^{\beta_1} - 1)\%\)</span>.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li>الميل هو الفرق في <strong>متوسط</strong> الاستجابة لكل وحدة فرق في <span class="math inline">\(x\)</span>: اذكر الوحدات، وكلمة «متوسط»، وكلمة «يرتبط»، والمدى.</li>
+<li>للحد الثابت معنى فقط إذا كانت <span class="math inline">\(x = 0\)</span> ذات معنى وتقع داخل البيانات؛ ويجعله التمركز متوسط الاستجابة عند قيمة مختارة.</li>
+<li>تغيّر التحويلات الخطية للوحدات مقياس المعاملات والأخطاء المعيارية، لكنها تترك <span class="math inline">\(t\)</span> وقيم <span class="math inline">\(p\)</span> و<span class="math inline">\(R^2\)</span> من دون تغيير.</li>
+<li>تتطلب تغييرات المقياس غير الخطية إعادة الملاءمة؛ فهي تغيّر النموذج.</li>
+<li>على المقياس اللوغاريتمي تكون الميول نسبَ تغيّر مئوية: <span class="math inline">\(100(e^{\beta_1} - 1)\%\)</span>.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a.-conceptual"><span class="header-section-number">8.1</span> أ. تمارين مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). للملاءمة <span class="esa-long-math"><span class="math inline">\(\widehat{\text{mpg}} = 46.3 - 7.68 \times \text{weight (1000 lb)}\)</span>,</span> بيّن هل كل عبارة صحيحة، وصحّح الخاطئة منها. <span dir="ltr" style="white-space:nowrap">(a)</span> «السيارة التي يزيد وزنها 1000 رطل ستخسر 7.68 أميال لكل غالون.» <span dir="ltr" style="white-space:nowrap">(b)</span> «السيارات التي تزن 1000 رطل أكثر لها في المتوسط اقتصاد وقود أقل بـ 7.68 أميال لكل غالون.» <span dir="ltr" style="white-space:nowrap">(c)</span> «السيارة التي لا تزن شيئًا ستقطع 46.3 ميل لكل غالون.» <span dir="ltr" style="white-space:nowrap">(d)</span> «لأن <span dir="ltr" style="white-space:nowrap">−7.68</span> أكبر بكثير في المقدار من <span dir="ltr" style="white-space:nowrap">−0.0077</span>، يُظهر النموذج بآلاف الأرطال علاقة أقوى من النموذج بالأرطال.»</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<ol type="a">
+<li>خاطئة: سببية وتتعلق بسيارة واحدة. والصيغة الصحيحة هي <span dir="ltr" style="white-space:nowrap">(b)</span>. <span dir="ltr" style="white-space:nowrap">(b)</span> صحيحة، إذا فُهم منها «ضمن مدى الأوزان المشاهد» و«يرتبط» (بيانات رصدية). <span dir="ltr" style="white-space:nowrap">(c)</span> خاطئة: استقراء بعيد خارج البيانات؛ فالحد الثابت يحدد موضع الخط فقط. <span dir="ltr" style="white-space:nowrap">(d)</span> خاطئة: الملاءمتان نموذج واحد بوحدات مختلفة؛ و<span class="math inline">\(t\)</span> و<span class="math inline">\(R^2\)</span> متطابقان (النظرية 1.5.1).</li>
+</ol>
+</details>
+<p><strong>أ.2</strong> (★). في انحدار ضغط الدم الانقباضي <span dir="ltr" style="white-space:nowrap">(mmHg)</span> على العمر (بالسنوات) لبالغين أعمارهم من 30 إلى 70، يساوي الحد الثابت 95. هل له معنى؟ اقترح صياغة أخرى للمعلمات تعطي الحد الثابت معنى مفيدًا.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>لا: فالعمر 0 بعيد خارج المدى من 30 إلى 70 (والمجتمع من البالغين)، لذلك فالقيمة <span dir="ltr" style="white-space:nowrap">95 mmHg</span> استقراء خارجي. مركِز العمر، مثلًا عند 50 سنة: في النموذج ذي <span class="math inline">\(x - 50\)</span> يكون الحد الثابت متوسط ضغط الدم المقدَّر لمن عمرهم 50 سنة، وهي قيمة داخل البيانات. ولا يتغير الميل.</p>
+</details>
+<h3 data-number="8.2" id="b.-mathematical"><span class="header-section-number">8.2</span> ب. تمارين رياضية</h3>
+<p><strong>ب.1</strong> (★★). برهن الجزأين <span dir="ltr" style="white-space:nowrap">(a)</span> و<span dir="ltr" style="white-space:nowrap">(c)</span> من النظرية 1.5.1 للحالة الخاصة <span class="math inline">\(a = c = 0\)</span> (تغيير المقياس وحده).</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>مع <span class="math inline">\(x^* = bx\)</span> و<span class="math inline">\(y^* = dy\)</span>: <span class="math inline">\(S_{x^*y^*} = bd\,S_{xy}\)</span> و<span class="math inline">\(S_{x^*x^*} = b^2S_{xx}\)</span>، ومن ذلك <span class="math inline">\(\hat\beta_1^* = (d/b)\hat\beta_1\)</span>؛ <span class="esa-long-math"><span class="math inline">\(\hat\beta_0^* = d\bar y - (d/b)\hat\beta_1\,b\bar x = d\hat\beta_0\)</span>.</span> وتُضرب البواقي في <span class="math inline">\(d\)</span>، ومن ذلك <span class="math inline">\(\hat\sigma^* = |d|\hat\sigma\)</span> و<span class="esa-long-math"><span class="math inline">\(\operatorname{se}(\hat\beta_1^*) = |d|\hat\sigma/(|b|\sqrt{S_{xx}}) = |d/b|\operatorname{se}(\hat\beta_1)\)</span>;</span> وتعطي النسبة <span class="math inline">\(t_1^* = \operatorname{sign}(bd)\,t_1\)</span>.</p>
+</details>
+<p><strong>ب.2</strong> (★★). للتحويل <span class="math inline">\(x^* = x - c\)</span> (التمركز عند <span class="math inline">\(c\)</span>) بيّن أن <span class="esa-long-math"><span class="math inline">\(\operatorname{se}(\hat\beta_0^*) = \hat\sigma\sqrt{1/n + (\bar x - c)^2/S_{xx}}\)</span>.</span> متى يكون أصغر ما يمكن؟ تحقق من القيمة <span class="math inline">\(0.2179\)</span> في المثال المحلول.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>من الدرس 1.4: <span class="esa-long-math"><span class="math inline">\(\operatorname{se}(\hat\beta_0^*) = \hat\sigma\sqrt{1/n + \bar x^{*2}/S_{x^*x^*}}\)</span></span> مع <span class="math inline">\(\bar x^* = \bar x - c\)</span> و<span class="math inline">\(S_{x^*x^*} = S_{xx}\)</span>، وهذا يعطي الصيغة. وهو أصغر ما يمكن، أي <span class="math inline">\(\hat\sigma/\sqrt n\)</span>، عند <span class="math inline">\(c = \bar x\)</span>. وفي بيانات Auto MPG (الوزن بآلاف الأرطال): <span class="math inline">\(\hat\sigma = 4.344628\)</span> و<span class="math inline">\(n = 398\)</span> و<span class="math inline">\(\bar x = 2.970425\)</span> و<span class="math inline">\(c = 3\)</span> و<span class="math inline">\(S_{xx} = 284.704973\)</span>، ومن ذلك <span class="esa-long-math"><span class="math inline">\(\operatorname{se} = 4.344628\sqrt{1/398 + 0.029575^2/284.705} = 0.2179\)</span>.</span></p>
+</details>
+<p><strong>ب.3</strong> (★★). بيّن أنه إذا ضُربت الاستجابة في <span class="math inline">\(-1\)</span> (<span class="math inline">\(d = -1\)</span>) تغيّرت إشارة الميل والحد الثابت وإحصاءة <span class="math inline">\(t\)</span>، ولم يتغير <span class="math inline">\(R^2\)</span> ولا <span class="math inline">\(\hat\sigma\)</span>. وأعطِ مثالًا عمليًا.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>من النظرية 1.5.1 مع <span class="math inline">\(b = 1\)</span> و<span class="math inline">\(a = c = 0\)</span> و<span class="math inline">\(d = -1\)</span>: <span class="math inline">\(\hat\beta_1^* = -\hat\beta_1\)</span> و<span class="math inline">\(\hat\beta_0^* = -\hat\beta_0\)</span> و<span class="math inline">\(t_1^* = -t_1\)</span> و<span class="math inline">\(\hat\sigma^* = \hat\sigma\)</span> و<span class="math inline">\(R^{2*} = R^2\)</span>. مثال: إعادة ترميز درجة بحيث تعني القيمة الأعلى الأسوأ لا الأفضل.</p>
+</details>
+<h3 data-number="8.3" id="c.-computational"><span class="header-section-number">8.3</span> ج. تمارين حسابية</h3>
+<p><strong>ج.1</strong> (★). أعد ملاءمة نموذج Auto MPG مع استجابة بالكيلومتر لكل لتر (<span class="math inline">\(\text{km/L} = 0.425144 \times \text{mpg}\)</span>) ووزن بآلاف الأرطال. وتحقق من النظرية 1.5.1 عدديًا.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(\hat\beta_0 = 19.692\)</span>، و<span class="math inline">\(\hat\beta_1 = -3.2637\)</span> كم/لتر لكل 1000 رطل، و<span class="math inline">\(\operatorname{se}(\hat\beta_1) = 0.1095\)</span> و<span class="math inline">\(\hat\sigma = 1.8471\)</span> و<span class="math inline">\(t_1 = -29.81\)</span> و<span class="math inline">\(R^2 = 0.6918\)</span>. وكل من <span class="math inline">\(\hat\beta_0\)</span> و<span class="math inline">\(\hat\beta_1\)</span> و<span class="math inline">\(\operatorname{se}(\hat\beta_1)\)</span> و<span class="math inline">\(\hat\sigma\)</span> يساوي <span class="math inline">\(0.425144\)</span> مضروبًا في قيمته بوحدة mpg (<span class="math inline">\(46.3174\)</span> و<span class="math inline">\(-7.6766\)</span> و<span class="math inline">\(0.2575\)</span> و<span class="math inline">\(4.3446\)</span>)، ولا يتغير <span class="math inline">\(t_1\)</span> و<span class="math inline">\(R^2\)</span>.</p>
+</details>
+<p><strong>ج.2</strong> (★★). لائم mpg على قدرة المحرك للسيارات الـ 392 التي سُجّلت قدرتها، أولًا بالقدرة كما سُجّلت ثم متمركزةً عند 100 حصان. فسّر الحدين الثابتين والميل (لكل 10 أحصنة).</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>من دون تمركز: <span class="math inline">\(\hat\beta_0 = 39.936\)</span> و<span class="math inline">\(\hat\beta_1 = -0.1578\)</span> ميل لكل غالون لكل حصان. ليس للحد الثابت (سيارة قدرتها 0 حصان) معنى عملي؛ فالقدرات المشاهدة تمتد من 46 إلى 230. ومع التمركز عند 100 حصان: <span class="math inline">\(\hat\beta_0 = 24.151\)</span> (خطؤه المعياري 0.249)، وهو متوسط اقتصاد الوقود المقدَّر لسيارات قدرتها 100 حصان؛ ولا يتغير الميل. ولكل 10 أحصنة: نحو <span class="math inline">\(-1.58\)</span> ميل لكل غالون في المتوسط. (يبيّن الدرس 2.11 أن هذه العلاقة منحنية بوضوح، لذلك فالميل الواحد ملخص تقريبي.)</p>
+</details>
+<p><strong>ج.3</strong> (★★). لائم <span class="math inline">\(\log(\text{mpg})\)</span> على الوزن (بآلاف الأرطال). واذكر نسبة التغيّر المئوية التامة والتقريبية لكل 1000 رطل ولكل 100 رطل، واشرح لماذا يكون التقريب أفضل عند 100 رطل.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(\hat\beta_1 = -0.3512\)</span>. لكل 1000 رطل: التام <span class="esa-long-math"><span class="math inline">\(100(e^{-0.3512} - 1) = -29.6\%\)</span>,</span> والتقريبي <span class="math inline">\(-35.1\%\)</span>. ولكل 100 رطل: التام <span class="esa-long-math"><span class="math inline">\(100(e^{-0.03512} - 1) = -3.45\%\)</span>,</span> والتقريبي <span class="math inline">\(-3.51\%\)</span>. وخطأ التقريب <span class="math inline">\(e^{u} - 1 \approx u\)</span> من رتبة <span class="math inline">\(u^2/2\)</span>، وهو صغير عندما يكون <span class="math inline">\(|u|\)</span> صغيرًا (0.035) وكبير عندما لا يكون كذلك (0.35).</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Weisberg, S. (2014). <em>Applied Linear Regression</em> (4th ed.). Wiley. — Chapter 2, Simple Linear Regression (interpretation; centring), and Chapter 4, Interpretation of Main Effects (log transformations).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 1 (meaning of regression parameters; scope of the model).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 2, Simple Linear Regression.</span></li>
+<li style="overflow-wrap:anywhere"><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-1/ols-properties/">→ الدرس 1.4: خصائص مقدِّرات المربعات الصغرى العادية</a> <a class="btn" href="/ar/courses/regression/module-1/goodness-of-fit/">التالي: الدرس 1.6 ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Formulas run from left to right in the Arabic text, also when they scroll. */
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  /* Long formulas inside a sentence: on phones they get their own line and scroll sideways; on wide screens nothing changes. */
+  @media (max-width:760px){.esa-course-lesson .esa-long-math{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;margin:.35rem 0;padding:.1rem 0}}
+</style>
