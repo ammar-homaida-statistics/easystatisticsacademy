@@ -98,7 +98,7 @@ translation_pair: fnd-common-misconceptions
 
     <p>Before the 1936 US presidential election, the magazine <em>Literary Digest</em> mailed about 10 million ballots. About 2.4 million came back: 1,293,669 for Landon and 972,897 for Roosevelt. Of these two, Landon had 57%. Roosevelt won the election with about 61% of the vote.</p>
 
-    <p>A random sample of that size would have a margin of error of about 0.07 percentage points. The real error was far larger, because the people on the mailing list and the people who chose to reply both differed from the electorate (Squire, 1988; Lohr and Brick, 2017).</p>
+    <p>A random sample of that size would have a margin of error of about 0.06 percentage points. The real error was far larger, because the people on the mailing list and the people who chose to reply both differed from the electorate (Squire, 1988; Lohr and Brick, 2017).</p>
   </div>
 </section>
 

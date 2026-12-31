@@ -508,6 +508,59 @@ translation_pair: assumptions-validity-hub
 
 </section>
 
+<section class="section" id="self-check" aria-labelledby="esa-asm-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-asm-check" data-self-check>
+    <h2 id="esa-asm-check-heading">Check Your Understanding: Assumptions</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="c" data-lesson="/applied-statistics/assumptions/what-are-assumptions/" data-title="What Are Assumptions?">
+      <legend>1. Which of these is an assumption of the two-sample t-test with 15 people per group?</legend>
+      <label><input type="radio" name="esa-asm-check-1" value="a" data-why="This is the null hypothesis. The test examines it; it does not need it to be true."> <span>The two population means are equal.</span></label>
+      <label><input type="radio" name="esa-asm-check-1" value="b" data-why="Unequal sizes are allowed."> <span>The two groups have the same size.</span></label>
+      <label><input type="radio" name="esa-asm-check-1" value="c" data-why="With small groups the normal shape matters. Independence matters at every size."> <span>The observations are independent, and the data within each group are roughly normal.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/applied-statistics/assumptions/why-assumptions-matter/" data-title="Why Assumptions Matter">
+      <legend>2. The software prints p = 0.03 without a warning. What does this say about the assumptions?</legend>
+      <label><input type="radio" name="esa-asm-check-2" value="a" data-why="The software cannot know how the data were collected."> <span>They hold, otherwise there would be an error message.</span></label>
+      <label><input type="radio" name="esa-asm-check-2" value="b" data-why="The formula needs only numbers. Whether its result is valid depends on the design and the data."> <span>Nothing. The calculation runs in either case.</span></label>
+      <label><input type="radio" name="esa-asm-check-2" value="c" data-why="Ordinary procedures do not correct anything unless you choose a method that does."> <span>The p-value was corrected for violations.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/applied-statistics/assumptions/common-assumptions/" data-title="Common Assumptions">
+      <legend>3. In a regression the outcome has two peaks, because two groups have different means. The group is a predictor in the model, and the residuals look normal. Is normality violated?</legend>
+      <label><input type="radio" name="esa-asm-check-3" value="a" data-why="The model explains the two peaks. What remains is judged with the residuals."> <span>No. The assumption concerns the errors, not the outcome as a whole.</span></label>
+      <label><input type="radio" name="esa-asm-check-3" value="b" data-why="A transformation would solve a problem that does not exist here."> <span>Yes. The outcome must be transformed.</span></label>
+      <label><input type="radio" name="esa-asm-check-3" value="c" data-why="Regression makes no assumption about the distribution of the predictors."> <span>Yes. All variables in a regression must be normal.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/applied-statistics/assumptions/violations/" data-title="Assumption Violations">
+      <legend>4. 20 classes of 25 students are analyzed like 500 independent students. Students of one class are similar. What is the usual consequence?</legend>
+      <label><input type="radio" name="esa-asm-check-4" value="a" data-why="Similar students add less new information than independent ones."> <span>Standard errors that are too small and intervals that are too narrow.</span></label>
+      <label><input type="radio" name="esa-asm-check-4" value="b" data-why="The mean is not shifted by the similarity. Its uncertainty is misjudged."> <span>A mean that is systematically too high.</span></label>
+      <label><input type="radio" name="esa-asm-check-4" value="c" data-why="A larger sample of the same kind keeps the problem."> <span>None, because 500 is a large number.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/applied-statistics/assumptions/checking/" data-title="Checking Assumptions">
+      <legend>5. A normality test with 12 values gives p = 0.30. What follows?</legend>
+      <label><input type="radio" name="esa-asm-check-5" value="a" data-why="A non-significant result does not show that an assumption holds."> <span>The data come from a normal distribution.</span></label>
+      <label><input type="radio" name="esa-asm-check-5" value="b" data-why="A p-value is not the probability of a hypothesis."> <span>The data are normal with probability 30%.</span></label>
+      <label><input type="radio" name="esa-asm-check-5" value="c" data-why="Look at a Q-Q plot, use what you know about the variable, or choose a method that does not need normal data."> <span>Little. With 12 values the test often misses real departures.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/applied-statistics/assumptions/violations/" data-title="Assumption Violations">
+      <legend>6. Group A has 10 people, group B has 40. The standard deviation in A is three times as large as in B. Which test of the means is the safest choice?</legend>
+      <label><input type="radio" name="esa-asm-check-6" value="a" data-why="Here the small group has the large spread, and the pooled test finds differences too often that do not exist."> <span>The t-test with a pooled variance.</span></label>
+      <label><input type="radio" name="esa-asm-check-6" value="b" data-why="It uses the variance of each group separately, so it does not need equal variances."> <span>The Welch t-test.</span></label>
+      <label><input type="radio" name="esa-asm-check-6" value="c" data-why="Rank tests have assumptions too, and unequal spread also disturbs them."> <span>A rank test, because it has no assumptions.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: third option; 2: second option; 3: first option; 4: first option; 5: third option; 6: second option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- CONTINUE READING SCRIPT -->
 
 <script>

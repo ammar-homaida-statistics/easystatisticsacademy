@@ -34,7 +34,7 @@ translation_pair: code-lab-section
 <section class="section" id="exercises">
   <div class="section-head">
     <h2>التمارين المتاحة بالعربية</h2>
-    <p>المستوى المبتدئ كاملًا: 18 تمرينًا في ست مجموعات. والمستوى المتوسط: 12 تمرينًا في أربع مجموعات.</p>
+    <p>المستوى المبتدئ كاملًا: 18 تمرينًا في ست مجموعات. والمستوى المتوسط: 12 تمرينًا في أربع مجموعات. والمستوى المتقدم: 3 تمارين في مجموعة واحدة.</p>
   </div>
 
   <div class="grid grid-3">
@@ -188,6 +188,21 @@ translation_pair: code-lab-section
       <p>من 1000 صف إلى الصفين اللذين يسببان الخطأ.</p>
       <a class="card-foot" href="/ar/code-lab/intermediate/debugging/minimal-example/">افتح التمرين 10.3 ←</a>
     </div>
+    <div class="card">
+      <h3>11.1 فترة بوتستراب</h3>
+      <p>خطأ معياري صفري سببه وسيط واحد منسي، وفترة مئينية تتحقق منها.</p>
+      <a class="card-foot" href="/ar/code-lab/advanced/resampling/bootstrap-interval/">افتح التمرين 11.1 ←</a>
+    </div>
+    <div class="card">
+      <h3>11.2 اختبار التباديل</h3>
+      <p>لماذا لا تكون القيمة الاحتمالية صفرًا، وكيف يغيّر التقريب النتيجة.</p>
+      <a class="card-foot" href="/ar/code-lab/advanced/resampling/permutation-test/">افتح التمرين 11.2 ←</a>
+    </div>
+    <div class="card">
+      <h3>11.3 بوتستراب العناقيد</h3>
+      <p>سحب صفوف دراسية كاملة، ومرشّح يحذف المكرر منها بصمت.</p>
+      <a class="card-foot" href="/ar/code-lab/advanced/resampling/cluster-bootstrap/">افتح التمرين 11.3 ←</a>
+    </div>
   </div>
 </section>
 
@@ -216,11 +231,12 @@ translation_pair: code-lab-section
       <a class="card-foot" href="/ar/code-lab/intermediate/">افتح المستوى المتوسط ←</a>
     </div>
 
-    <div class="card card-muted">
+    <div class="card">
       <span class="clab-level-badge">المستوى 3</span>
       <h3>المتقدم</h3>
-      <p>الأداء، وسير العمل القابل لإعادة الإنتاج، وبناء حزم صغيرة، والعمل على البيانات بلغة SQL.</p>
-      <p class="muted-mini">الحالة: مخطط له</p>
+      <p>بوتستراب واختبارات التباديل مكتوبة من البداية. ومن المخطط له: الأداء، وسير العمل القابل لإعادة الإنتاج، والحزم الصغيرة، والبيانات بلغة SQL.</p>
+      <p class="muted-mini">الحالة: متاح · 3 تمارين (كلها بالعربية)</p>
+      <a class="card-foot" href="/ar/code-lab/advanced/">افتح المستوى المتقدم ←</a>
     </div>
 
   </div>
@@ -262,7 +278,7 @@ translation_pair: code-lab-section
   <div class="grid grid-3">
     <div class="card">
       <h3>ما الذي تحتاج إليه؟</h3>
-      <p>R (الإصدار 4.3 أو أحدث) و/أو Python (الإصدار 3.11 أو أحدث) مع NumPy وpandas. ويستعمل التمرين 7.2 أيضًا SciPy. وتصلح للعمل كل من RStudio وPositron و<span dir="ltr">VS Code</span> وJupyter.</p>
+      <p>R (الإصدار 4.3 أو أحدث) و/أو Python (الإصدار 3.11 أو أحدث) مع NumPy وpandas. ويستعمل التمرينان 7.2 و11.1 أيضًا SciPy. وتصلح للعمل كل من RStudio وPositron و<span dir="ltr">VS Code</span> وJupyter.</p>
     </div>
     <div class="card card-muted">
       <h3>هل تريد دليلًا خطوة بخطوة؟</h3>

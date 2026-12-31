@@ -410,7 +410,11 @@ translation_pair: standardization-when-and-when-not
     </ul>
 
     <p>
-      Standardization often improves numerical stability and interpretability in these methods.
+      The reason differs. In principal component analysis, cluster analysis and penalized regression, the result depends on the units, so variables with different units are usually standardized first.
+    </p>
+
+    <p>
+      In ordinary linear regression without interactions, standardizing the predictors changes the units of the slopes, but not the predictions, R² or the t-tests of the slopes. It can improve numerical stability. It does not always make a slope easier to understand: a standardized slope also depends on how much the predictor varies in the sample.
     </p>
 
     <h2>Questions to Ask Before Standardizing</h2>

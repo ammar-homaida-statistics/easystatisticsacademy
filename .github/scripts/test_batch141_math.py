@@ -107,7 +107,7 @@ class Parity(unittest.TestCase):
             en,raw=main(page(u)),page("/ar"+u);ar=main(raw);en=re.sub(r'<section[^>]*id="continue-reading.*?</section>',"",en,flags=re.S);balanced(self,raw,"/ar"+u);balanced(self,page(u),u)
             for tag in ("h1","h2","h3","p","li","tr","th","td","ul","ol","table","strong","section"):self.assertEqual(len(re.findall(r"<%s[ >]"%tag,en)),len(re.findall(r"<%s[ >]"%tag,ar)),(u,tag))
             self.assertEqual(nums(en),nums(re.sub(r"Open Block \d \(English\)","",ar)),u)
-            for bad in ("localStorage","[[","{{","عبارة عن","<script"):self.assertNotIn(bad,raw,u)
+            for bad in ("localStorage","[[","{{","عبارة عن","<script"):self.assertNotIn(bad,raw.replace('<script src="/js/self-check.js" defer></script>',""),u)  # Batch #158: self-check on the hub
             self.assertEqual(re.findall(r"<th>",raw),[],u)
     def test_pairs_and_links(self):
         index=page("/ar/");rows=pairs(ROOT);self.assertEqual(len(rows),len({r[0] for r in rows}))

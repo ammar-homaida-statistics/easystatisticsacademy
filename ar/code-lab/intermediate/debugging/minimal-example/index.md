@@ -256,7 +256,7 @@ print(time[rows].tolist(), count[rows].tolist())</code></pre>
 {% endraw %}
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/ar/code-lab/intermediate/debugging/silent-errors/">→ السابق: التمرين 10.2، البرنامج يعمل، لكن هل هو صحيح؟</a>
-    <a class="btn" href="/ar/code-lab/intermediate/">جميع تمارين المستوى المتوسط</a>
+    <a class="btn" href="/ar/code-lab/advanced/resampling/bootstrap-interval/">التالي: التمرين 11.1، أعد المعاينة مع الإرجاع ←</a>
   </div>
 </div>
 </section>

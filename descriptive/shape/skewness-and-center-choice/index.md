@@ -383,11 +383,20 @@ translation_pair: skewness-and-center-choice
             <td>Mean often preferred</td>
           </tr>
 
+          <tr>
+            <td>The question is about a total</td>
+            <td>Mean, also for skewed data</td>
+          </tr>
+
         </tbody>
 
       </table>
 
     </div>
+
+    <p>
+      The question comes before the shape. Suppose 100 hospital stays have a median of 4 days and a mean of 7 days. The median describes a typical patient. The hospital needs 100 × 7 = 700 bed days, and the median would suggest only 400.
+    </p>
 
     <h2>Reporting Both Measures</h2>
 

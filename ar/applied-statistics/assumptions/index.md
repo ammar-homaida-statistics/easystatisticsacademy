@@ -408,3 +408,56 @@ translation_pair: assumptions-validity-hub
   </div>
 
 </section>
+
+<section class="section" id="self-check" aria-labelledby="esa-asm-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-asm-check" data-self-check>
+    <h2 id="esa-asm-check-heading">اختبر فهمك: الافتراضات</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح، وعلى رابط الدرس لمراجعته. لا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="c" data-lesson="/ar/applied-statistics/assumptions/what-are-assumptions/" data-title="ما الافتراضات الإحصائية؟">
+      <legend>1. أي مما يأتي من افتراضات اختبار t لعينتين مستقلتين مع 15 شخصًا في كل مجموعة؟</legend>
+      <label><input type="radio" name="esa-asm-check-1" value="a" data-why="هذه هي الفرضية الصفرية. والاختبار يفحصها ولا يحتاج إلى أن تكون صحيحة."> <span>متوسطا المجتمعين متساويان.</span></label>
+      <label><input type="radio" name="esa-asm-check-1" value="b" data-why="يجوز أن يختلف الحجمان."> <span>للمجموعتين الحجم نفسه.</span></label>
+      <label><input type="radio" name="esa-asm-check-1" value="c" data-why="مع المجموعات الصغيرة يهم الشكل الطبيعي. أما الاستقلال فيهم عند كل حجم."> <span>المشاهدات مستقلة، والبيانات داخل كل مجموعة طبيعية تقريبًا.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/applied-statistics/assumptions/why-assumptions-matter/" data-title="لماذا تهم الافتراضات؟">
+      <legend>2. يطبع البرنامج <span dir="ltr" style="white-space:nowrap">p = 0.03</span> من دون تحذير. ماذا يقول ذلك عن الافتراضات؟</legend>
+      <label><input type="radio" name="esa-asm-check-2" value="a" data-why="لا يستطيع البرنامج أن يعرف كيف جُمعت البيانات."> <span>هي متحققة، وإلا لظهرت رسالة خطأ.</span></label>
+      <label><input type="radio" name="esa-asm-check-2" value="b" data-why="لا تحتاج الصيغة إلا إلى أعداد. أما صلاحية نتيجتها فتعتمد على التصميم والبيانات."> <span>لا شيء. فالحساب يعمل في الحالتين.</span></label>
+      <label><input type="radio" name="esa-asm-check-2" value="c" data-why="لا تصحح الإجراءات العادية شيئًا ما لم تختر طريقة تفعل ذلك."> <span>صُحّحت القيمة الاحتمالية بحسب المخالفات.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/applied-statistics/assumptions/common-assumptions/" data-title="الافتراضات الشائعة">
+      <legend>3. في انحدار ما للنتيجة قمتان، لأن لمجموعتين متوسطين مختلفين. والمجموعة متنبئ في النموذج، وتبدو البواقي طبيعية. هل خولف افتراض الطبيعية؟</legend>
+      <label><input type="radio" name="esa-asm-check-3" value="a" data-why="يفسر النموذج القمتين. وما يبقى يُحكم عليه بالبواقي."> <span>لا. فالافتراض يخص الأخطاء لا النتيجة كلها.</span></label>
+      <label><input type="radio" name="esa-asm-check-3" value="b" data-why="سيعالج التحويل مشكلة غير موجودة هنا."> <span>نعم. ويجب تحويل النتيجة.</span></label>
+      <label><input type="radio" name="esa-asm-check-3" value="c" data-why="لا يفترض الانحدار شيئًا عن توزيع المتنبئات."> <span>نعم. يجب أن تكون جميع المتغيرات في الانحدار طبيعية.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/applied-statistics/assumptions/violations/" data-title="مخالفة الافتراضات">
+      <legend>4. حُلّلت بيانات 20 صفًا دراسيًا في كل منها 25 طالبًا كأنها 500 طالب مستقل. وطلاب الصف الواحد متشابهون. ما النتيجة المعتادة؟</legend>
+      <label><input type="radio" name="esa-asm-check-4" value="a" data-why="يضيف الطلاب المتشابهون معلومات جديدة أقل مما يضيفه الطلاب المستقلون."> <span>أخطاء معيارية أصغر مما ينبغي وفترات أضيق مما ينبغي.</span></label>
+      <label><input type="radio" name="esa-asm-check-4" value="b" data-why="لا يزيح التشابهُ المتوسطَ، بل يُساء تقدير عدم اليقين فيه."> <span>متوسط أعلى من الحقيقة بصورة منهجية.</span></label>
+      <label><input type="radio" name="esa-asm-check-4" value="c" data-why="العيّنة الأكبر من النوع نفسه تُبقي المشكلة."> <span>لا شيء، لأن 500 عدد كبير.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/applied-statistics/assumptions/checking/" data-title="فحص الافتراضات">
+      <legend>5. يعطي اختبار للطبيعية على 12 قيمة <span dir="ltr" style="white-space:nowrap">p = 0.30</span>. ماذا ينتج عن ذلك؟</legend>
+      <label><input type="radio" name="esa-asm-check-5" value="a" data-why="النتيجة غير الدالة لا تثبت تحقق الافتراض."> <span>البيانات مأخوذة من توزيع طبيعي.</span></label>
+      <label><input type="radio" name="esa-asm-check-5" value="b" data-why="القيمة الاحتمالية ليست احتمال صحة فرضية."> <span>البيانات طبيعية باحتمال 30%.</span></label>
+      <label><input type="radio" name="esa-asm-check-5" value="c" data-why="انظر إلى مخطط Q-Q، أو استعمل ما تعرفه عن المتغير، أو اختر طريقة لا تحتاج إلى بيانات طبيعية."> <span>القليل. فمع 12 قيمة كثيرًا ما يُغفل الاختبار انحرافات حقيقية.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/applied-statistics/assumptions/violations/" data-title="مخالفة الافتراضات">
+      <legend>6. في المجموعة A 10 أشخاص وفي المجموعة B 40. والانحراف المعياري في A ثلاثة أمثال نظيره في B. أي اختبار للمتوسطين هو الخيار الأسلم؟</legend>
+      <label><input type="radio" name="esa-asm-check-6" value="a" data-why="المجموعة الصغيرة هنا هي الأكثر تشتتًا، فيجد الاختبار بتباين مشترك فروقًا غير موجودة أكثر مما ينبغي."> <span>اختبار t بتباين مشترك.</span></label>
+      <label><input type="radio" name="esa-asm-check-6" value="b" data-why="يستعمل تباين كل مجموعة على حدة، فلا يحتاج إلى تساوي التباينين."> <span>اختبار t لويلش.</span></label>
+      <label><input type="radio" name="esa-asm-check-6" value="c" data-why="لاختبارات الرتب افتراضات أيضًا، ويخلّ بها اختلاف التشتت كذلك."> <span>اختبار رتب، لأنه بلا افتراضات.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">ابدأ من جديد</button>
+    <noscript><p class="esa-noscript" role="note">يحتاج التصحيح إلى JavaScript. الإجابات الصحيحة: 1: الخيار الثالث؛ 2: الخيار الثاني؛ 3: الخيار الأول؛ 4: الخيار الأول؛ 5: الخيار الثالث؛ 6: الخيار الثاني.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>

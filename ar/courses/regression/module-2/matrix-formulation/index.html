@@ -528,6 +528,9 @@ theory:
 <style>
   /* Formulas run from left to right in the Arabic text, also when they scroll. */
   .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+  /* The parts are cited as (أ), (ب), (ج) in the text. */
+  @counter-style esa-abjad{system:fixed;symbols:"أ" "ب" "ج" "د" "هـ" "و" "ز" "ح";suffix:". "}
+  .esa-course-lesson ol[type="a"]{list-style-type:esa-abjad}
   .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
   .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
   .esa-course-lesson .esa-code-tabs{margin:1rem 0}

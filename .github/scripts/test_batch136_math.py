@@ -144,7 +144,7 @@ class Workflow(unittest.TestCase):
     def test_every_browser_test_kept_its_job(self):
         """Splitting browser-2 moved steps; none was dropped or repeated."""
         y=(ROOT/".github/workflows/jekyll-check.yml").read_text(encoding="utf-8");job=lambda a,b:[int(n) for n in re.findall(r"test_batch(\d+)_browser\.py --site _site",y[y.index("\n  %s:\n"%a):y.index("\n  %s:\n"%b)])]
-        self.assertEqual(job("browser-2","browser-3"),list(range(111,125)));self.assertEqual(job("browser-3","browser-4"),list(range(125,136)));four=job("browser-4","search");self.assertEqual(four,list(range(136,136+len(four))));self.assertGreaterEqual(len(four),14)
-        self.assertEqual(y.count("timeout-minutes: 50"),7)
+        self.assertEqual(job("browser-2","browser-3"),list(range(111,125)));self.assertEqual(job("browser-3","browser-4"),list(range(125,136)));self.assertEqual(job("browser-4","browser-5"),list(range(136,149)));five=job("browser-5","search");self.assertEqual(five,list(range(149,149+len(five))));self.assertGreaterEqual(len(five),10)
+        self.assertEqual(y.count("timeout-minutes: 50"),8)
 
 if __name__=="__main__":unittest.main()

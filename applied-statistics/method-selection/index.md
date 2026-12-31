@@ -513,6 +513,59 @@ translation_pair: method-selection-hub
 
 </section>
 
+<section class="section" id="self-check" aria-labelledby="esa-ms-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-ms-check" data-self-check>
+    <h2 id="esa-ms-check-heading">Check Your Understanding: Method Selection</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="a" data-lesson="/applied-statistics/method-selection/research-questions/" data-title="Research Questions">
+      <legend>1. You look through a data set and notice that customers spend more on Tuesdays. You test this on the same data and get p = 0.01. How should you report it?</legend>
+      <label><input type="radio" name="esa-ms-check-1" value="a" data-why="The data suggested the question, so they cannot confirm it as well. New data can."> <span>As an exploratory result that needs new data.</span></label>
+      <label><input type="radio" name="esa-ms-check-1" value="b" data-why="The p-value assumes that the question was fixed before you saw the data."> <span>As confirmed, because p is below 0.05.</span></label>
+      <label><input type="radio" name="esa-ms-check-1" value="c" data-why="Even a planned comparison of days would show an association, not a cause."> <span>As proof that Tuesday causes higher spending.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/applied-statistics/method-selection/variable-types/" data-title="Variable Types">
+      <legend>2. The means of transport is coded 1 = bus, 2 = car, 3 = bicycle. Which summary makes sense?</legend>
+      <label><input type="radio" name="esa-ms-check-2" value="a" data-why="The codes are only names. Other codes would give another mean for the same people."> <span>The mean of the codes, 1.8.</span></label>
+      <label><input type="radio" name="esa-ms-check-2" value="b" data-why="A median needs an order. A car is not “between” a bus and a bicycle."> <span>The median code, 2.</span></label>
+      <label><input type="radio" name="esa-ms-check-2" value="c" data-why="For a nominal variable you can count the categories and compare their shares."> <span>The percentage of people for each means of transport.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/applied-statistics/method-selection/comparisons-vs-relationships/" data-title="Comparisons vs Relationships">
+      <legend>3. Group 0 has a mean score of 70, group 1 a mean score of 74. You fit a linear regression of the score on the group (0 or 1). What is the slope?</legend>
+      <label><input type="radio" name="esa-ms-check-3" value="a" data-why="This is the intercept: the mean of the group with code 0."> <span>70</span></label>
+      <label><input type="radio" name="esa-ms-check-3" value="b" data-why="The slope is the difference between the two means. Its t-test equals the t-test with equal variances."> <span>4</span></label>
+      <label><input type="radio" name="esa-ms-check-3" value="c" data-why="This is intercept plus slope: the mean of the group with code 1."> <span>74</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/applied-statistics/method-selection/common-tests/" data-title="Common Tests">
+      <legend>4. An ANOVA compares the mean waiting times of four clinics and gives p = 0.01. What does this say?</legend>
+      <label><input type="radio" name="esa-ms-check-4" value="a" data-why="One deviating clinic can be enough for a small p-value."> <span>Every clinic differs from every other one.</span></label>
+      <label><input type="radio" name="esa-ms-check-4" value="b" data-why="ANOVA does not say which means differ. That needs comparisons with a correction."> <span>The clinic with the longest mean differs from the other three.</span></label>
+      <label><input type="radio" name="esa-ms-check-4" value="c" data-why="The null hypothesis is that all four means are equal. The next step is to compare the clinics."> <span>The data speak against four equal means.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/applied-statistics/method-selection/decision-framework/" data-title="Decision Framework">
+      <legend>5. Ten schools receive a new program and ten do not. In each school 50 pupils are tested. What must the analysis take into account?</legend>
+      <label><input type="radio" name="esa-ms-check-5" value="a" data-why="The program was given to schools, so the information comes mainly from 20 schools, not from 1000 pupils."> <span>Pupils of the same school are not independent.</span></label>
+      <label><input type="radio" name="esa-ms-check-5" value="b" data-why="More pupils per school do not repair the dependence between them."> <span>Nothing special, because 1000 pupils are many.</span></label>
+      <label><input type="radio" name="esa-ms-check-5" value="c" data-why="A pair has two members that belong together. These are clusters of 50."> <span>The pupils are paired, so a paired t-test is needed.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/applied-statistics/method-selection/decision-framework/" data-title="Decision Framework">
+      <legend>6. The same 80 people answer a yes-or-no question before and after a campaign. Which test fits?</legend>
+      <label><input type="radio" name="esa-ms-check-6" value="a" data-why="It would treat the two answers of one person as answers of two unrelated people."> <span>The chi-square test of independence with 160 answers.</span></label>
+      <label><input type="radio" name="esa-ms-check-6" value="b" data-why="The outcome is binary and the answers are paired. The test uses the people who changed their answer."> <span>McNemar’s test.</span></label>
+      <label><input type="radio" name="esa-ms-check-6" value="c" data-why="It needs two independent groups and a numerical outcome."> <span>The two-sample t-test.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: first option; 2: third option; 3: second option; 4: third option; 5: first option; 6: second option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- CONTINUE READING SCRIPT -->
 
 <script>

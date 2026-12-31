@@ -158,7 +158,7 @@ translation_pair: fnd-observational-units
 
     <ul class="bullets">
       <li>Confusing variables with observational units ❌</li>
-      <li>Mixing multiple units in the same dataset ❌</li>
+      <li>Letting some rows stand for one kind of unit and other rows for another ❌</li>
       <li>Not clearly defining what each row represents ❌</li>
     </ul>
 
@@ -167,8 +167,12 @@ translation_pair: fnd-observational-units
     </p>
 
     <ul class="bullets">
-      <li>Mixing different units in the same dataset leads to invalid analysis</li>
+      <li>Rows for students and rows for whole classes in the same table: the average of such a column has no clear meaning</li>
     </ul>
+
+    <p>
+      A column that describes a larger unit, such as the class size repeated for every student, is allowed. But then the students of one class are not independent, and the analysis must take the classes into account.
+    </p>
   </div>
 
   <!-- NUMERICAL EXAMPLE -->

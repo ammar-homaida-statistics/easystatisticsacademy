@@ -408,3 +408,56 @@ translation_pair: study-design-hub
   </div>
 
 </section>
+
+<section class="section" id="self-check" aria-labelledby="esa-sd-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-sd-check" data-self-check>
+    <h2 id="esa-sd-check-heading">اختبر فهمك: تصميم الدراسة</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح، وعلى رابط الدرس لمراجعته. لا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="b" data-lesson="/ar/applied-statistics/study-design/experimental-vs-observational/" data-title="الدراسات التجريبية مقابل الدراسات الرصدية">
+      <legend>1. ما الذي يحققه التوزيع العشوائي على مجموعتين؟</legend>
+      <label><input type="radio" name="esa-sd-check-1" value="a" data-why="هذه مهمة المعاينة العشوائية التي تحدد من يدخل الدراسة."> <span>يمثّل المشاركون المجتمع كله.</span></label>
+      <label><input type="radio" name="esa-sd-check-1" value="b" data-why="الصدفة وحدها تحدد من يتلقى المعالجة، فلا يؤثر في ذلك أي متغير سابق."> <span>تكون المجموعتان قابلتين للمقارنة في المتوسط، حتى في متغيرات لم يقسها أحد.</span></label>
+      <label><input type="radio" name="esa-sd-check-1" value="c" data-why="في الدراسة الواحدة تظل المجموعتان مختلفتين بالصدفة، ولا سيما إذا كانتا صغيرتين."> <span>تكون المجموعتان متطابقتين في كل دراسة.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/applied-statistics/study-design/common-designs/" data-title="تصاميم الدراسات الشائعة">
+      <legend>2. تضم دراسة حالات وشواهد 100 مريض بمرض ما و100 شخص غير مصاب. تعرّض للعامل 50 من المرضى و25 من الآخرين. ماذا يمكنك أن تقدّر؟</legend>
+      <label><input type="radio" name="esa-sd-check-2" value="a" data-why="⁦(50/50) / (25/75) = 3⁩. ولا تعتمد على عدد الشواهد المختارين."> <span>نسبة الأرجحية، وهي 3.</span></label>
+      <label><input type="radio" name="esa-sd-check-2" value="b" data-why="تتغير هذه النسبة بعدد الشواهد، وهو عدد يقرره الباحث."> <span>خطر المرض بين المتعرضين، <span dir="ltr" style="white-space:nowrap">50/75 = 67%</span>.</span></label>
+      <label><input type="radio" name="esa-sd-check-2" value="c" data-why="بُنيت الدراسة بعددين متساويين من المرضى والأصحاء."> <span>نسبة المرضى في المجتمع، 50%.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/applied-statistics/study-design/sampling-representativeness/" data-title="المعاينة والتمثيل">
+      <legend>3. يجمع موقع إلكتروني 50,000 إجابة تطوعية. ويسأل معهد عيّنة عشوائية من 500 شخص، ويجيب معظمهم تقريبًا. أي النتيجتين تصف المجتمع أفضل؟</legend>
+      <label><input type="radio" name="esa-sd-check-3" value="a" data-why="لا يشمل هامش الخطأ إلا الصدفة، ولا يقول شيئًا عمّن اختاروا الإجابة."> <span>نتيجة الموقع، لأن هامش خطئها عُشر هامش المعهد.</span></label>
+      <label><input type="radio" name="esa-sd-check-3" value="b" data-why="ليس عدد الإجابات هو الحاسم، بل طريقة الاختيار."> <span>النتيجتان متساويتان، لأن كلتيهما تسأل كثيرين.</span></label>
+      <label><input type="radio" name="esa-sd-check-3" value="c" data-why="قد يختلف المتطوعون عن غيرهم، ولا تزيل زيادة عددهم هذا التحيز."> <span>نتيجة المعهد على الأرجح، لأن الصدفة حددت من يُسأل.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/applied-statistics/study-design/bias-confounding/" data-title="التحيز والإرباك">
+      <legend>4. يصاب شاربو القهوة بسرطان الرئة أكثر من غيرهم. والمدخنون يشربون قهوة أكثر، والتدخين يسبب سرطان الرئة. ما دور التدخين هنا؟</legend>
+      <label><input type="radio" name="esa-sd-check-4" value="a" data-why="المتغير الوسيط تسببه القهوة وينقل أثرها."> <span>متغير وسيط بين القهوة والسرطان.</span></label>
+      <label><input type="radio" name="esa-sd-check-4" value="b" data-why="يؤثر في كمية القهوة وفي خطر السرطان، فيمكنه أن يولّد الارتباط من دون أي أثر للقهوة."> <span>متغير مُربِك.</span></label>
+      <label><input type="radio" name="esa-sd-check-4" value="c" data-why="المتغير المصادم نتيجة مشتركة. أما التدخين هنا فسبب مشترك."> <span>متغير مصادم.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/applied-statistics/study-design/bias-confounding/" data-title="التحيز والإرباك">
+      <legend>5. يعطي ميزان قراءة أعلى من الحقيقة بمقدار 2 كغ للجميع. وتكبر الدراسة من 100 إلى 10,000 شخص. ماذا يحدث لخطأ المتوسط؟</legend>
+      <label><input type="radio" name="esa-sd-check-5" value="a" data-why="لكل قراءة الإزاحة نفسها، فللمتوسط الإزاحة نفسها أيضًا."> <span>ينخفض الخطأ من 2 كغ إلى 0.02 كغ.</span></label>
+      <label><input type="radio" name="esa-sd-check-5" value="b" data-why="يصح هذا على الخطأ العشوائي فقط."> <span>ينخفض الخطأ العشوائي والـ 2 كغ كلاهما إلى العُشر.</span></label>
+      <label><input type="radio" name="esa-sd-check-5" value="c" data-why="يتناسب الخطأ المعياري عكسيًا مع √n، فيُقسم هنا على ⁦√100 = 10⁩. أما تحيز الأداة فلا يعتمد على n."> <span>ينخفض الخطأ العشوائي إلى العُشر وتبقى الـ 2 كغ.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/applied-statistics/study-design/design-and-conclusions/" data-title="التصميم والاستنتاجات">
+      <legend>6. يُوزَّع متطوعون عشوائيًا على معالجة أو دواء وهمي. وكانت نتائج مجموعة المعالجة أفضل (<span dir="ltr" style="white-space:nowrap">p = 0.002</span>). أي استنتاج له ما يبرره؟</legend>
+      <label><input type="radio" name="esa-sd-check-6" value="a" data-why="يدعم التوزيع العشوائي القول السببي. ومن دون معاينة عشوائية يكون الانتقال إلى أشخاص آخرين افتراضًا."> <span>كان للمعالجة أثر في هؤلاء المتطوعين. أما غيرهم فيحتاجون إلى حجة إضافية.</span></label>
+      <label><input type="radio" name="esa-sd-check-6" value="b" data-why="يستند القول السببي إلى التوزيع على المجموعتين، لا إلى المعاينة."> <span>ارتباط فقط، لأن المتطوعين ليسوا عيّنة عشوائية.</span></label>
+      <label><input type="radio" name="esa-sd-check-6" value="c" data-why="قد يستجيب المتطوعون استجابة مختلفة عن غيرهم."> <span>للأثر المقدار نفسه في المجتمع كله.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">ابدأ من جديد</button>
+    <noscript><p class="esa-noscript" role="note">يحتاج التصحيح إلى JavaScript. الإجابات الصحيحة: 1: الخيار الثاني؛ 2: الخيار الأول؛ 3: الخيار الثالث؛ 4: الخيار الثاني؛ 5: الخيار الثالث؛ 6: الخيار الأول.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>

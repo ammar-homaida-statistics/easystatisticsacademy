@@ -1,0 +1,597 @@
+---
+layout: default
+title: "تفسير المعاملات في الانحدار المتعدد — مقرر الانحدار، الدرس 2.5"
+description: "درس بمستوى جامعي في معاملات الانحدار المتعدد: نظرية فريش–وو–لوفل، ومخططات المتغير المضاف، وتحيز المتغير المحذوف، وعامل تضخم التباين، مع R وPython."
+permalink: /ar/courses/regression/module-2/interpreting-coefficients-multiple/
+lang: ar
+sidebar: false
+learning_resource: true
+translation_pair: course-interpreting-coefficients-multiple
+math: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span> <span class="badge">تحليل الانحدار</span> <span class="badge">الوحدة 2 · الانحدار المتعدد</span> <span class="badge">الدرس 2.5</span>
+    </div>
+    <h1>الدرس 2.5 — تفسير المعاملات في الانحدار المتعدد</h1>
+    <p><a href="/courses/regression/module-2/interpreting-coefficients-multiple/" lang="en" dir="ltr">English version</a></p>
+    <p class="lead">ما الذي يقيسه المعامل الجزئي فعلًا: نظرية فريش–وو–لوفل، ومخططات المتغير المضاف، وتحيز المتغير المحذوف، ولماذا تضخّم المتنبئات المترابطة التباينات.</p>
+    <p class="muted-mini">المستوى: متوسط–متقدم · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: الدروس من 2.1 إلى 2.4 · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span> ومحاكاة</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/">دروس الوحدة 2</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-2-5.py">نص Python البرمجي</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-2-5.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example">مثال محلول</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تذكر نظرية فريش–وو–لوفل وتبرهنها، وتستخدمها لشرح ما يقيسه المعامل الجزئي؛</li>
+<li>ترسم مخطط المتغير المضاف وتقرأه؛</li>
+<li>تشتق صيغة تحيز المتغير المحذوف، بوصفها متطابقة دقيقة في العيّنة وفي التوقع، وتتنبأ باتجاه التحيز؛</li>
+<li>تبرهن <span class="math inline">\(\operatorname{Var}(\hat\beta_j) = \sigma^2/[(1 - R_j^2)S_{jj}]\)</span> وتفسّر عامل تضخم التباين؛</li>
+<li>تشرح المفاضلة بين حذف متنبئ ذي صلة (تحيز) وإدراج متنبئ مترابط (تباين).</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>قال <a href="/ar/courses/regression/module-2/from-one-to-many-predictors/">الدرس 2.1</a> إن <span class="math inline">\(\beta_j\)</span> يقارن وحدات «لها القيم نفسها للمتنبئات الأخرى»، وبيّن بمتنبئين أن الميل يتغير عند إضافة متنبئ مترابط. ويجعل هذا الدرس القولين دقيقين لأي عدد من المتنبئات. وتقدم بيانات Auto MPG مثالًا واضحًا: ففي نموذج يضم الوزن وقوة المحرك يكون ميل القوة <span class="math inline">\(-4.73\)</span> ميل لكل غالون لكل 100 حصان؛ وبإضافة سنة الطراز يصبح الميل <span class="math inline">\(-0.50\)</span> بخطأ معياري <span class="math inline">\(0.94\)</span>. فأي العددين يصف قوة المحرك؟ تجيب أدوات هذا الدرس عن هذا السؤال.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{X} = [\mathbf{X}_1, \mathbf{X}_2]\)</span></td>
+<td>تقسيم الأعمدة إلى مجموعتين (تضم <span class="math inline">\(\mathbf{X}_1\)</span> الحد الثابت)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{H}_1\)</span>، <span class="math inline">\(\mathbf{M}_1 = \mathbf{I} - \mathbf{H}_1\)</span></td>
+<td>مصفوفة القبعة ومصفوفة تكوين البواقي لـ <span class="math inline">\(\mathbf{X}_1\)</span> وحدها</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{x}_j\)</span>، <span class="math inline">\(\mathbf{X}_{-j}\)</span></td>
+<td>العمود رقم <span class="math inline">\(j\)</span> من <span class="math inline">\(\mathbf{X}\)</span>، و<span class="math inline">\(\mathbf{X}\)</span> من دون ذلك العمود</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(R_j^2\)</span></td>
+<td><span class="math inline">\(R^2\)</span> من انحدار <span class="math inline">\(\mathbf{x}_j\)</span> على المتنبئات الأخرى (مع حد ثابت)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathrm{VIF}_j = 1/(1 - R_j^2)\)</span></td>
+<td>عامل تضخم التباين للمتنبئ <span class="math inline">\(j\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\tilde{\boldsymbol\beta}_1\)</span></td>
+<td>التقدير من النموذج <strong>القصير</strong> الذي يحذف <span class="math inline">\(\mathbf{X}_2\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\hat{\boldsymbol\Delta} = (\mathbf{X}_1^\top\mathbf{X}_1)^{-1}\mathbf{X}_1^\top\mathbf{X}_2\)</span></td>
+<td>معاملات انحدار كل عمود محذوف على <span class="math inline">\(\mathbf{X}_1\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>الافتراضات المستخدمة في هذا الدرس</strong>
+</p>
+<p>النموذج هو <span class="math inline">\(\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\varepsilon\)</span> (<a href="/ar/courses/regression/module-2/matrix-formulation/">الدرس 2.2</a>)، مع</p>
+<ul>
+<li><strong>A0 (الرتبة الكاملة).</strong> <span class="math inline">\(\mathbf{X}\)</span> ثابتة و<span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p + 1\)</span>.</li>
+<li><strong>A1 (دالة متوسط صحيحة).</strong> <span class="math inline">\(E(\boldsymbol\varepsilon) = \mathbf{0}\)</span>.</li>
+<li><strong><span dir="ltr" style="white-space:nowrap">A2–A3</span> (تباين ثابت، وأخطاء غير مترابطة).</strong> <span class="math inline">\(\operatorname{Cov}(\boldsymbol\varepsilon) = \sigma^2\mathbf{I}_n\)</span>.</li>
+<li><strong>A4 (الطبيعية).</strong> <span class="math inline">\(\boldsymbol\varepsilon \sim N_n(\mathbf{0}, \sigma^2\mathbf{I}_n)\)</span>.</li>
+</ul>
+<p>لا تحتاج النتائج الجبرية (النظرية 2.5.1 والنظرية 2.5.2 أ) إلا إلى A0؛ وتسمّي كل نتيجة أخرى ما تستخدمه. معنى كل افتراض: <a href="/ar/courses/regression/module-1/what-is-regression/#assumptions-and-what-they-are-used-for">الدرس 1.1، الافتراضات</a>.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<h3 data-number="4.1" id="the-frischwaughlovell-theorem"><span class="header-section-number">4.1</span> نظرية فريش–وو–لوفل</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.5.1 (فريش–وو–لوفل) — تستخدم A0</strong>
+</p>
+<p>قسّم <span class="math inline">\(\mathbf{X} = [\mathbf{X}_1, \mathbf{X}_2]\)</span>، وقسّم <span class="math inline">\(\hat{\boldsymbol\beta} = (\hat{\boldsymbol\beta}_1^\top, \hat{\boldsymbol\beta}_2^\top)^\top\)</span> بما يقابلها. عندئذ <span class="math display">\[
+\hat{\boldsymbol\beta}_2 = \bigl[(\mathbf{M}_1\mathbf{X}_2)^\top(\mathbf{M}_1\mathbf{X}_2)\bigr]^{-1}(\mathbf{M}_1\mathbf{X}_2)^\top(\mathbf{M}_1\mathbf{y}),
+\]</span> وهي معاملات المربعات الصغرى لانحدار البواقي <span class="math inline">\(\mathbf{M}_1\mathbf{y}\)</span> على البواقي <span class="math inline">\(\mathbf{M}_1\mathbf{X}_2\)</span>. وفوق ذلك، تساوي بواقي هذا الانحدار بواقي النموذج الكامل <span class="math inline">\(\mathbf{e}\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>المعادلات الطبيعية للنموذج الكامل هي <span class="esa-long-math"><span class="math inline">\(\mathbf{X}_1^\top\mathbf{X}_1\hat{\boldsymbol\beta}_1 + \mathbf{X}_1^\top\mathbf{X}_2\hat{\boldsymbol\beta}_2 = \mathbf{X}_1^\top\mathbf{y}\)</span></span> و<span class="esa-long-math"><span class="math inline">\(\mathbf{X}_2^\top\mathbf{X}_1\hat{\boldsymbol\beta}_1 + \mathbf{X}_2^\top\mathbf{X}_2\hat{\boldsymbol\beta}_2 = \mathbf{X}_2^\top\mathbf{y}\)</span>.</span> وتعطي الأولى <span class="math inline">\(\mathbf{X}_1\hat{\boldsymbol\beta}_1 = \mathbf{H}_1(\mathbf{y} - \mathbf{X}_2\hat{\boldsymbol\beta}_2)\)</span>. وبالتعويض في الثانية، <span class="esa-long-math"><span class="math inline">\(\mathbf{X}_2^\top(\mathbf{I} - \mathbf{H}_1)\mathbf{X}_2\hat{\boldsymbol\beta}_2 = \mathbf{X}_2^\top(\mathbf{I} - \mathbf{H}_1)\mathbf{y}\)</span>،</span> أي <span class="math inline">\(\mathbf{X}_2^\top\mathbf{M}_1\mathbf{X}_2\,\hat{\boldsymbol\beta}_2 = \mathbf{X}_2^\top\mathbf{M}_1\mathbf{y}\)</span>. ولأن <span class="math inline">\(\mathbf{M}_1\)</span> متناظرة ومتساوية القوى، <span class="esa-long-math"><span class="math inline">\(\mathbf{X}_2^\top\mathbf{M}_1\mathbf{X}_2 = (\mathbf{M}_1\mathbf{X}_2)^\top(\mathbf{M}_1\mathbf{X}_2)\)</span></span> و<span class="esa-long-math"><span class="math inline">\(\mathbf{X}_2^\top\mathbf{M}_1\mathbf{y} = (\mathbf{M}_1\mathbf{X}_2)^\top(\mathbf{M}_1\mathbf{y})\)</span>.</span> وهذه المصفوفة قابلة للعكس تحت A0: فإذا كان <span class="math inline">\(\mathbf{M}_1\mathbf{X}_2\mathbf{c} = \mathbf{0}\)</span> كان <span class="math inline">\(\mathbf{X}_2\mathbf{c} \in \mathcal{C}(\mathbf{X}_1)\)</span>، ولا تسمح الرتبة الكاملة بذلك إلا عندما <span class="math inline">\(\mathbf{c} = \mathbf{0}\)</span>.</p>
+<p>وللبواقي: <span class="esa-long-math"><span class="math inline">\(\mathbf{e} = \mathbf{y} - \mathbf{X}_1\hat{\boldsymbol\beta}_1 - \mathbf{X}_2\hat{\boldsymbol\beta}_2 = (\mathbf{I} - \mathbf{H}_1)(\mathbf{y} - \mathbf{X}_2\hat{\boldsymbol\beta}_2) = \mathbf{M}_1\mathbf{y} - \mathbf{M}_1\mathbf{X}_2\hat{\boldsymbol\beta}_2\)</span>.</span></p>
+</details>
+<p>عندما <span class="math inline">\(\mathbf{X}_2 = \mathbf{x}_j\)</span>، أي عمود واحد، تقول النظرية:</p>
+<blockquote>
+<p><span class="math inline">\(\hat\beta_j\)</span> هو ميل الانحدار البسيط <strong>لجزء <span class="math inline">\(y\)</span> الذي لا تفسره المتنبئات الأخرى</strong> على <strong>جزء <span class="math inline">\(x_j\)</span> الذي لا تفسره المتنبئات الأخرى</strong>.</p>
+</blockquote>
+<p>هذا هو المعنى الدقيق لعبارة «تثبيت المتنبئات الأخرى»: تُزال المتنبئات الأخرى خطيًا من <span class="math inline">\(y\)</span> ومن <span class="math inline">\(x_j\)</span> معًا، ولا يُستخدم إلا ما بقي من تغير <span class="math inline">\(x_j\)</span>. وإذا كان <span class="math inline">\(x_j\)</span> دالة خطية في المتنبئات الأخرى تقريبًا، لم يبق من تغيره إلا القليل، فيُقدَّر <span class="math inline">\(\hat\beta_j\)</span> من معلومات قليلة (القسم 4.4).</p>
+<h3 data-number="4.2" id="added-variable-plots"><span class="header-section-number">4.2</span> مخططات المتغير المضاف</h3>
+<p>يرسم <strong>مخطط المتغير المضاف</strong> (ويسمى أيضًا مخطط الانحدار الجزئي) للمتنبئ <span class="math inline">\(j\)</span> القيم <span class="math inline">\(\mathbf{M}_{-j}\mathbf{y}\)</span> مقابل <span class="math inline">\(\mathbf{M}_{-j}\mathbf{x}_j\)</span>، وهي بواقي انحدار <span class="math inline">\(y\)</span> و<span class="math inline">\(x_j\)</span> على جميع المتنبئات الأخرى. وبحسب النظرية 2.5.1:</p>
+<ul>
+<li>ميل خط المربعات الصغرى في المخطط هو <span class="math inline">\(\hat\beta_j\)</span> تمامًا، ويمر الخط بنقطة الأصل؛</li>
+<li>الانحرافات الرأسية عن هذا الخط هي بواقي النموذج الكامل تمامًا؛</li>
+<li>يبيّن الانتشار الأفقي مقدار التغير المستقل في <span class="math inline">\(x_j\)</span> الذي تحتويه البيانات.</li>
+</ul>
+<p>إذن يعرض مخطط المتغير المضاف معامل الانحدار المتعدد في صورة مخطط انتشار، ويكشف المشاهدات التي تحدد ذلك المعامل، وهذا ما لا يستطيعه رسم <span class="math inline">\(y\)</span> مقابل <span class="math inline">\(x_j\)</span>. وتستخدم الوحدة 3 هذه المخططات في التشخيص.</p>
+<h3 data-number="4.3" id="omitted-variable-bias"><span class="header-section-number">4.3</span> تحيز المتغير المحذوف</h3>
+<p>افترض أن النموذج الكامل <span class="math inline">\(\mathbf{y} = \mathbf{X}_1\boldsymbol\beta_1 + \mathbf{X}_2\boldsymbol\beta_2 + \boldsymbol\varepsilon\)</span> صحيح، لكننا نلائم النموذج <strong>القصير</strong> بـ <span class="math inline">\(\mathbf{X}_1\)</span> فقط: <span class="math inline">\(\tilde{\boldsymbol\beta}_1 = (\mathbf{X}_1^\top\mathbf{X}_1)^{-1}\mathbf{X}_1^\top\mathbf{y}\)</span>.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.5.2 (المتغيرات المحذوفة)</strong>
+</p>
+<ol type="a">
+<li><em>متطابقة دقيقة في العيّنة</em> (تستخدم A0): <span class="math inline">\(\tilde{\boldsymbol\beta}_1 = \hat{\boldsymbol\beta}_1 + \hat{\boldsymbol\Delta}\hat{\boldsymbol\beta}_2\)</span>، حيث <span class="math inline">\((\hat{\boldsymbol\beta}_1, \hat{\boldsymbol\beta}_2)\)</span> تقديرات النموذج الكامل.</li>
+<li><em>التحيز</em> (يستخدم A0 وA1 للنموذج الكامل): <span class="math inline">\(E(\tilde{\boldsymbol\beta}_1) = \boldsymbol\beta_1 + \hat{\boldsymbol\Delta}\boldsymbol\beta_2\)</span>. ويكون مقدِّر النموذج القصير غير متحيز لـ <span class="math inline">\(\boldsymbol\beta_1\)</span> إذا كان <span class="math inline">\(\boldsymbol\beta_2 = \mathbf{0}\)</span> أو <span class="math inline">\(\mathbf{X}_1^\top\mathbf{X}_2 = \mathbf{0}\)</span>.</li>
+<li><em>الدقة</em> (تستخدم <span dir="ltr" style="white-space:nowrap">A0–A3</span>): <span class="math inline">\(\operatorname{Cov}(\hat{\boldsymbol\beta}_1) - \operatorname{Cov}(\tilde{\boldsymbol\beta}_1) \succeq \mathbf{0}\)</span>: لا يكون مقدِّر النموذج القصير أقل دقة أبدًا.</li>
+</ol>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<ol type="a">
+<li>اكتب <span class="math inline">\(\mathbf{y} = \mathbf{X}_1\hat{\boldsymbol\beta}_1 + \mathbf{X}_2\hat{\boldsymbol\beta}_2 + \mathbf{e}\)</span> وطبّق <span class="math inline">\((\mathbf{X}_1^\top\mathbf{X}_1)^{-1}\mathbf{X}_1^\top\)</span>؛ يتلاشى الحد الأخير لأن <span class="math inline">\(\mathbf{X}_1^\top\mathbf{e} = \mathbf{0}\)</span> (النظرية 2.3.3 من <a href="/ar/courses/regression/module-2/least-squares-matrix-form/">الدرس 2.3</a>). ولمتنبئين اثنين تكون هذه هي النظرية 2.1.1 من <a href="/ar/courses/regression/module-2/from-one-to-many-predictors/">الدرس 2.1</a>.</li>
+<li>طبّق المصفوفة نفسها على <span class="math inline">\(\mathbf{y} = \mathbf{X}_1\boldsymbol\beta_1 + \mathbf{X}_2\boldsymbol\beta_2 + \boldsymbol\varepsilon\)</span> وخذ التوقعات.</li>
+<li><span class="math inline">\(\operatorname{Cov}(\tilde{\boldsymbol\beta}_1) = \sigma^2(\mathbf{X}_1^\top\mathbf{X}_1)^{-1}\)</span>. وبحسب النظرية 2.5.1 مع تبديل دوري الكتلتين، <span class="esa-long-math"><span class="math inline">\(\hat{\boldsymbol\beta}_1 = (\mathbf{X}_1^\top\mathbf{M}_2\mathbf{X}_1)^{-1}\mathbf{X}_1^\top\mathbf{M}_2\mathbf{y}\)</span>،</span> إذن <span class="esa-long-math"><span class="math inline">\(\operatorname{Cov}(\hat{\boldsymbol\beta}_1) = \sigma^2(\mathbf{X}_1^\top\mathbf{M}_2\mathbf{X}_1)^{-1}\)</span>.</span> وبما أن <span class="esa-long-math"><span class="math inline">\(\mathbf{X}_1^\top\mathbf{X}_1 - \mathbf{X}_1^\top\mathbf{M}_2\mathbf{X}_1 = \mathbf{X}_1^\top\mathbf{H}_2\mathbf{X}_1 \succeq \mathbf{0}\)</span>،</span> وأن <span class="math inline">\(\mathbf{A} \succeq \mathbf{B} \succ \mathbf{0}\)</span> يستلزم <span class="math inline">\(\mathbf{B}^{-1} \succeq \mathbf{A}^{-1}\)</span>، تنتج النتيجة.</li>
+</ol>
+</details>
+<p>مع متنبئ محذوف واحد <span class="math inline">\(x_k\)</span> معامله <span class="math inline">\(\beta_k\)</span> يكون التحيز في <span class="math inline">\(\tilde\beta_j\)</span> هو <span class="math inline">\(\hat\delta_j\beta_k\)</span>، حيث <span class="math inline">\(\hat\delta_j\)</span> هو معامل <span class="math inline">\(x_j\)</span> عند انحدار <span class="math inline">\(x_k\)</span> على المتنبئات المُدرجة. و<strong>إشارته</strong> هي إشارة <span class="math inline">\(\hat\delta_j\beta_k\)</span>: فإذا كان المتنبئ المحذوف يزيد <span class="math inline">\(y\)</span> (<span class="math inline">\(\beta_k &gt; 0\)</span>) وكان مرتبطًا إيجابيًا بـ <span class="math inline">\(x_j\)</span> مع أخذ المتنبئات الأخرى في الحسبان (<span class="math inline">\(\hat\delta_j &gt; 0\)</span>)، بالغ النموذج القصير في <span class="math inline">\(\beta_j\)</span>؛ وهكذا.</p>
+<p>يشكل الجزآن (ب) و(ج) معًا <strong>مفاضلة بين التحيز والتباين</strong>: فترك متنبئ ذي صلة ومترابط يجعل التقديرات متحيزة لكنه يقلل تشتتها. ويعود إليها الدرس 2.11 والوحدة 4. ولاحظ أيضًا ما <strong>لا</strong> يقوله الجزء (ب): فإضافة كل متغير متاح لا تجعل المعامل سببيًا. فالمتغير الذي يتأثر هو نفسه بـ <span class="math inline">\(x_j\)</span> (متغير وسيط)، أو الذي يكون نتيجة مشتركة لـ <span class="math inline">\(x_j\)</span> و<span class="math inline">\(y\)</span>، يغيّر معنى <span class="math inline">\(\beta_j\)</span> عند إدراجه. وتحديد المتغيرات التي تنتمي إلى النموذج سؤال عن الموضوع المدروس، لا عن البيانات وحدها.</p>
+<h3 data-number="4.4" id="precision-and-the-variance-inflation-factor"><span class="header-section-number">4.4</span> الدقة وعامل تضخم التباين</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.5.3 (تباين معامل واحد) — تستخدم <span dir="ltr" style="white-space:nowrap">A0–A3</span></strong>
+</p>
+<p>للمتنبئ <span class="math inline">\(x_j\)</span> (<span class="math inline">\(j \ge 1\)</span>) في نموذج له حد ثابت، <span class="math display">\[
+\operatorname{Var}(\hat\beta_j) = \frac{\sigma^2}{\mathbf{x}_j^\top\mathbf{M}_{-j}\mathbf{x}_j} = \frac{\sigma^2}{(1 - R_j^2)\,S_{jj}} = \mathrm{VIF}_j\cdot\frac{\sigma^2}{S_{jj}},
+\]</span> حيث <span class="math inline">\(S_{jj} = \sum_i(x_{ij} - \bar x_j)^2\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>بحسب النظرية 2.5.1 مع <span class="math inline">\(\mathbf{X}_2 = \mathbf{x}_j\)</span> يكون <span class="math inline">\(\hat\beta_j = \mathbf{r}_j^\top\mathbf{y}/(\mathbf{r}_j^\top\mathbf{r}_j)\)</span> حيث <span class="math inline">\(\mathbf{r}_j = \mathbf{M}_{-j}\mathbf{x}_j\)</span> (باستخدام <span class="math inline">\(\mathbf{r}_j^\top\mathbf{M}_{-j}\mathbf{y} = \mathbf{r}_j^\top\mathbf{y}\)</span>). إذن <span class="esa-long-math"><span class="math inline">\(\operatorname{Var}(\hat\beta_j) = \sigma^2\mathbf{r}_j^\top\mathbf{r}_j/(\mathbf{r}_j^\top\mathbf{r}_j)^2 = \sigma^2/(\mathbf{r}_j^\top\mathbf{r}_j)\)</span>.</span> و<span class="math inline">\(\mathbf{r}_j^\top\mathbf{r}_j\)</span> هو مجموع مربعات بواقي انحدار <span class="math inline">\(x_j\)</span> على المتنبئات الأخرى (مع حد ثابت)، وهو يساوي <span class="math inline">\((1 - R_j^2)\)</span> مضروبًا في مجموع مربعاته الكلي <span class="math inline">\(S_{jj}\)</span>.</p>
+</details>
+<p>العامل <span class="math inline">\(\sigma^2/S_{jj}\)</span> هو تباين الميل في انحدار بسيط على <span class="math inline">\(x_j\)</span> (بقيمة <span class="math inline">\(\sigma^2\)</span> نفسها). ويقول عامل تضخم التباين كم مرة يكبر التباين لأن <span class="math inline">\(x_j\)</span> مترابط مع المتنبئات الأخرى. و<span class="math inline">\(\mathrm{VIF}_j = 1\)</span> عندما يكون <span class="math inline">\(x_j\)</span> غير مترابط معها؛ و<span class="math inline">\(\mathrm{VIF}_j \to \infty\)</span> عندما <span class="math inline">\(R_j^2 \to 1\)</span>. ويدرس الدرس 3.6 قيم عامل التضخم الكبيرة (التعددية الخطية)، وتدرس الوحدة 5 المقدِّرات المصممة لها.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> مثال محلول</h2>
+<p>نستخدم السيارات الـ 392 التي سُجلت قوة محركها، وثلاثة متنبئات: الوزن (1000 رطل)، وسنة الطراز، والقوة (100 حصان). ويُضاف بلد المنشأ في الدرس 2.9.</p>
+<h3 data-number="5.1" id="three-predictors"><span class="header-section-number">5.1</span> ثلاثة متنبئات</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">المتنبئ</th>
+<th scope="col">ميل الانحدار البسيط</th>
+<th scope="col">الميل في النموذج الكامل (الخطأ المعياري)</th>
+<th scope="col">عامل تضخم التباين</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الوزن (لكل 1000 رطل)</td>
+<td><span dir="ltr" style="white-space:nowrap">−7.647</span></td>
+<td><span dir="ltr" style="white-space:nowrap">−6.448 (0.409)</span></td>
+<td>4.01</td>
+</tr>
+<tr class="even">
+<td>سنة الطراز (لكل سنة)</td>
+<td>1.230</td>
+<td><span dir="ltr" style="white-space:nowrap">0.749 (0.052)</span></td>
+<td>1.22</td>
+</tr>
+<tr class="odd">
+<td>القوة (لكل 100 حصان)</td>
+<td><span dir="ltr" style="white-space:nowrap">−15.784</span></td>
+<td><span dir="ltr" style="white-space:nowrap">−0.500 (0.944)</span></td>
+<td>4.39</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="math inline">\(R^2 = 0.808\)</span>، و<span class="math inline">\(\hat\sigma = 3.430\)</span>. الوزن والقوة شديدا الارتباط (<span class="math inline">\(r = 0.865\)</span>)؛ وكلاهما متوسط الارتباط بسنة الطراز (<span class="math inline">\(-0.309\)</span> و<span class="math inline">\(-0.416\)</span>). وبين السيارات المتساوية في الوزن وسنة الطراز لا تكاد القوة ترتبط بكفاءة الوقود: فالميل <span class="math inline">\(-0.50\)</span> وخطؤه المعياري يقارب ضعفه. ويعكس الميل الكبير للقوة في الانحدار البسيط في معظمه أن السيارات القوية ثقيلة وقديمة.</p>
+<h3 data-number="5.2" id="frischwaughlovell-and-added-variable-plots"><span class="header-section-number">5.2</span> نظرية فريش–وو–لوفل ومخططات المتغير المضاف</h3>
+<p>يعطي انحدار mpg على (الحد الثابت، السنة، القوة)، وانحدار الوزن على (الحد الثابت، السنة، القوة)، ثم انحدار البواقي الأولى على الثانية، الميل <span class="math inline">\(-6.4477\)</span>، وهو مطابق لمعامل النموذج الكامل؛ وتتفق البواقي مع بواقي النموذج الكامل في حدود <span class="math inline">\(10^{-11}\)</span>. وتعرض مخططات المتغير المضاف المعاملين في صورة مخططي انتشار.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;)
+auto &lt;- na.omit(auto)                                   # 392 cars with horsepower
+auto$w &lt;- auto$weight / 1000; auto$hp &lt;- auto$horsepower / 100
+fit &lt;- lm(mpg ~ w + model_year + hp, data = auto)
+summary(fit)$coefficients
+
+# Frisch-Waugh-Lovell for weight
+ry &lt;- residuals(lm(mpg ~ model_year + hp, data = auto))
+rw &lt;- residuals(lm(w ~ model_year + hp, data = auto))
+c(fwl_slope = sum(rw * ry) / sum(rw^2), full_coef = unname(coef(fit)[&quot;w&quot;]))
+max(abs((ry - coef(fit)[&quot;w&quot;] * rw) - residuals(fit)))
+
+rh  &lt;- residuals(lm(hp ~ w + model_year, data = auto))
+ryh &lt;- residuals(lm(mpg ~ w + model_year, data = auto))
+op &lt;- par(mfrow = c(1, 2))
+plot(rw, ry, pch = 16, col = rgb(0, 0, 0, 0.35),
+     xlab = &quot;weight | others&quot;, ylab = &quot;mpg | others&quot;, main = &quot;Weight&quot;)
+abline(0, coef(fit)[&quot;w&quot;], lwd = 2)
+plot(rh, ryh, pch = 16, col = rgb(0, 0, 0, 0.35),
+     xlab = &quot;horsepower | others&quot;, ylab = &quot;mpg | others&quot;, main = &quot;Horsepower&quot;)
+abline(0, coef(fit)[&quot;hp&quot;], lwd = 2)
+par(op)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;).dropna().reset_index(drop=True)
+y = auto[&quot;mpg&quot;].to_numpy()
+w = auto[&quot;weight&quot;].to_numpy() / 1000
+yr = auto[&quot;model_year&quot;].to_numpy().astype(float)
+hp = auto[&quot;horsepower&quot;].to_numpy() / 100
+n = len(y)
+
+def ls(v, *xs):
+    &quot;&quot;&quot;Least squares of v on an intercept and xs: returns (coefficients, residuals).&quot;&quot;&quot;
+    X = np.column_stack([np.ones(len(v)), *xs])
+    b = np.linalg.lstsq(X, v, rcond=None)[0]
+    return b, v - X @ b
+
+b, e = ls(y, w, yr, hp)
+print(&quot;full model:&quot;, b.round(4))
+_, ry = ls(y, yr, hp); _, rw = ls(w, yr, hp)              # Frisch-Waugh-Lovell for weight
+print(&quot;FWL slope:&quot;, round((rw @ ry) / (rw @ rw), 4), &quot; full coefficient:&quot;, round(b[1], 4))
+print(&quot;max |residual difference|:&quot;, f&quot;{np.abs((ry - b[1] * rw) - e).max():.1e}&quot;)
+
+_, ryh = ls(y, w, yr); _, rh = ls(hp, w, yr)
+fig, axes = plt.subplots(1, 2, figsize=(8, 3.6))
+for ax, rx, ryy, slope, title, lab in ((axes[0], rw, ry, b[1], &quot;Weight&quot;, &quot;weight | others&quot;),
+                                       (axes[1], rh, ryh, b[3], &quot;Horsepower&quot;, &quot;horsepower | others&quot;)):
+    ax.scatter(rx, ryy, s=10, alpha=0.35, color=&quot;black&quot;)
+    g = np.linspace(rx.min(), rx.max(), 2)
+    ax.plot(g, slope * g, linewidth=2)
+    ax.set_title(title); ax.set_xlabel(lab); ax.set_ylabel(&quot;mpg | others&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>full model: [-13.7194  -6.4477   0.7487  -0.5   ]
+FWL slope: -6.4477  full coefficient: -6.4477
+max |residual difference|: 5.2e-13</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-2-5-fig1.png" alt="مخططات المتغير المضاف للنموذج ⁦mpg ~ weight + model year + horsepower⁩ (392 سيارة). إلى اليسار: الوزن، والميل ⁦−6.45⁩. وإلى اليمين: القوة، والميل ⁦−0.50⁩. كل خط هو خط المربعات الصغرى المار بنقطة الأصل، وميله هو معامل النموذج الكامل." loading="lazy" width="900" height="399">
+<figcaption>
+مخططات المتغير المضاف للنموذج <span dir="ltr">mpg ~ weight + model year + horsepower</span> (392 سيارة). إلى اليسار: الوزن، والميل <span dir="ltr" style="white-space:nowrap">−6.45</span>. وإلى اليمين: القوة، والميل <span dir="ltr" style="white-space:nowrap">−0.50</span>. كل خط هو خط المربعات الصغرى المار بنقطة الأصل، وميله هو معامل النموذج الكامل.
+</figcaption>
+</figure>
+</details>
+</div>
+<p>يُظهر مخطط الوزن ميلًا سالبًا واضحًا. أما مخطط القوة فشبه أفقي وانتشاره الأفقي ضيق: فمتى عُرف الوزن وسنة الطراز قلّ تغير القوة (ولها <span class="math inline">\(R_j^2 = 0.772\)</span>)، فلا تحتوي البيانات إلا على معلومات قليلة عن دورها المنفصل.</p>
+<h3 data-number="5.3" id="omitting-model-year"><span class="header-section-number">5.3</span> حذف سنة الطراز</h3>
+<p>يؤدي حذف سنة الطراز (النموذج القصير <span dir="ltr">mpg ~ weight + horsepower</span> في <a href="/ar/courses/regression/module-2/from-one-to-many-predictors/">الدرس 2.1</a>، التمرين ج.2) إلى تغيير ميل القوة من <span class="math inline">\(-0.500\)</span> إلى <span class="math inline">\(-4.730\)</span> وميل الوزن من <span class="math inline">\(-6.448\)</span> إلى <span class="math inline">\(-5.794\)</span>. ويعطي انحدار سنة الطراز على (الحد الثابت، الوزن، القوة) <span class="math inline">\(\hat{\boldsymbol\Delta} = (79.283, 0.873, -5.650)\)</span>: فعند وزن معيّن تكون السيارات الأقوى أقدم، بمقدار 5.65 سنة لكل 100 حصان. وتعيد النظرية 2.5.2 (أ) معاملات النموذج القصير تمامًا: <span class="math display">\[
+-0.500 + (-5.650)(0.749) = -4.730, \qquad -6.448 + (0.873)(0.749) = -5.794 .
+\]</span> فالنموذج القصير ينسب إلى القوة ما تحقق من تقدم في كفاءة الوقود في سنوات الطراز المتأخرة، التي كانت فيها السيارات عند وزن معيّن أقل قوة.</p>
+<h3 data-number="5.4" id="precision-the-variance-inflation-factors"><span class="header-section-number">5.4</span> الدقة: عوامل تضخم التباين</h3>
+<p>تعيد النظرية 2.5.3 كل خطأ معياري من <span class="math inline">\(\hat\sigma\)</span> و<span class="math inline">\(S_{jj}\)</span> و<span class="math inline">\(R_j^2\)</span>. فللوزن، <span class="esa-long-math"><span class="math inline">\(\hat\sigma/\sqrt{(1 - 0.7506)\times282.10} = 0.4089\)</span>،</span> وهي القيمة الواردة في الجدول. وفي نموذج الوزن + السنة في الدرس 2.1 كان الخطأ المعياري لميل الوزن <span class="math inline">\(0.215\)</span> (وللسيارات الـ 392: <span class="math inline">\(0.2146\)</span>)؛ وإضافة القوة تكاد تضاعفه، لأن عامل تضخم التباين للوزن يرتفع من <span class="math inline">\(1.11\)</span> إلى <span class="math inline">\(4.01\)</span>، و<span class="math inline">\(\sqrt{4.01/1.11} \approx 1.9\)</span>.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto and fit from Section 5.2 (run that code first).
+short &lt;- lm(mpg ~ w + hp, data = auto)
+Delta &lt;- coef(lm(model_year ~ w + hp, data = auto))
+b &lt;- coef(fit)
+rbind(short_model = coef(short),
+      identity = b[c(&quot;(Intercept)&quot;, &quot;w&quot;, &quot;hp&quot;)] + Delta * b[&quot;model_year&quot;])
+
+vif &lt;- sapply(c(&quot;w&quot;, &quot;model_year&quot;, &quot;hp&quot;), function(v) {
+  others &lt;- setdiff(c(&quot;w&quot;, &quot;model_year&quot;, &quot;hp&quot;), v)
+  Rj2 &lt;- summary(lm(reformulate(others, v), data = auto))$r.squared
+  1 / (1 - Rj2)
+})
+Sjj &lt;- sapply(auto[c(&quot;w&quot;, &quot;model_year&quot;, &quot;hp&quot;)], function(x) sum((x - mean(x))^2))
+cbind(VIF = vif, se_formula = sigma(fit) * sqrt(vif / Sjj),
+      se_lm = summary(fit)$coefficients[-1, 2])</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses np, y, w, yr, hp, n, ls, b and e from Section 5.2 (run that code first).
+b_short, _ = ls(y, w, hp)
+Delta, _ = ls(yr, w, hp)
+print(&quot;short model:     &quot;, b_short.round(4))
+print(&quot;identity:        &quot;, (b[[0, 1, 3]] + Delta * b[2]).round(4))
+print(&quot;Delta:           &quot;, Delta.round(4))
+
+X = np.column_stack([np.ones(n), w, yr, hp])
+sigma_hat = np.sqrt(e @ e / (n - 4))
+se_lm = sigma_hat * np.sqrt(np.diag(np.linalg.inv(X.T @ X)))
+preds = {&quot;weight&quot;: w, &quot;year&quot;: yr, &quot;horsepower&quot;: hp}
+for j, (name, xj) in enumerate(preds.items(), start=1):
+    others = [v for k, v in preds.items() if k != name]
+    _, r = ls(xj, *others)
+    Rj2 = 1 - (r @ r) / np.sum((xj - xj.mean())**2)
+    Sjj = np.sum((xj - xj.mean())**2)
+    print(f&quot;{name:10s} VIF = {1 / (1 - Rj2):.3f}  se formula = {sigma_hat / np.sqrt((1 - Rj2) * Sjj):.4f}&quot;
+          f&quot;  se = {se_lm[j]:.4f}&quot;)</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>short model:      [45.6402 -5.7942 -4.7303]
+identity:         [45.6402 -5.7942 -4.7303]
+Delta:            [79.283   0.873  -5.6502]
+weight     VIF = 4.009  se formula = 0.4089  se = 0.4089
+year       VIF = 1.225  se formula = 0.0521  se = 0.0521
+horsepower VIF = 4.386  se formula = 0.9439  se = 0.9439</code></pre>
+</details>
+</div>
+<h3 data-number="5.5" id="simulation-bias-against-variance"><span class="header-section-number">5.5</span> محاكاة: التحيز مقابل التباين</h3>
+<p>ثبّت قيم المتنبئات المشاهدة للسيارات الـ 392، واجعل معاملات النموذج الكامل <span class="esa-long-math"><span class="math inline">\(\boldsymbol\beta = (-13.7, -6.45, 0.749, -0.50)^\top\)</span></span> و<span class="math inline">\(\sigma = 3.43\)</span>، وحاكِ 10,000 مجموعة بيانات. ولائم في كل مرة النموذج الكامل والنموذج القصير من دون سنة الطراز. وتتنبأ النظرية 2.5.2 (ب) بأن متوسطي النموذج القصير هما <span class="esa-long-math"><span class="math inline">\(-6.45 + 0.873 \times 0.749 = -5.796\)</span></span> للوزن و<span class="esa-long-math"><span class="math inline">\(-0.50 + (-5.650)(0.749) = -4.732\)</span></span> للقوة. النتائج (Python، البذرة 2026):</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">المعامل</th>
+<th scope="col">النموذج الكامل: المتوسط (الانحراف المعياري)</th>
+<th scope="col">النموذج القصير: المتوسط (الانحراف المعياري)</th>
+<th scope="col">جذر متوسط مربع الخطأ، الكامل / القصير</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الوزن (<span class="math inline">\(\beta = -6.45\)</span>)</td>
+<td><span dir="ltr" style="white-space:nowrap">−6.448 (0.407)</span></td>
+<td><span dir="ltr" style="white-space:nowrap">−5.794 (0.405)</span></td>
+<td>0.41 / 0.77</td>
+</tr>
+<tr class="even">
+<td>القوة (<span class="math inline">\(\beta = -0.50\)</span>)</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.506 (0.942)</span></td>
+<td><span dir="ltr" style="white-space:nowrap">−4.738 (0.895)</span></td>
+<td>0.94 / 4.33</td>
+</tr>
+</tbody>
+</table></div>
+<p>النموذج الكامل غير متحيز؛ وتقديرات النموذج القصير متمركزة حيث تتنبأ النظرية 2.5.2 (ب). والنموذج القصير أقل تشتتًا بقليل، كما يضمن الجزء (ج)، لكن تحيزه هنا هو الغالب ومتوسط مربع خطئه أكبر بكثير. ونظريًا، لا يخفض حذف متنبئ واحد <span class="math inline">\(x_k\)</span> متوسط مربع خطأ الميول الأخرى إلا إذا كان <span class="math inline">\(|\beta_k|\)</span> أصغر من الانحراف المعياري لـ <span class="math inline">\(\hat\beta_k\)</span> في النموذج الكامل (<a href="/courses/regression/module-3/multicollinearity/" hreflang="en">الدرس 3.6، بالإنجليزية</a>). ولا يكفي أن يكون الارتباط صغيرًا: فعندئذ لا يكون التحيز كبيرًا ولا المكسب في التباين كبيرًا. وهنا معامل سنة الطراز 0.749 وانحرافه المعياري نحو 0.052، فلا يمكن أن يكون حذفها مفيدًا.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Self-contained: reads the 392 predictor rows and needs nothing from earlier sections.
+cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+X  &lt;- cbind(1, auto$weight / 1000, auto$model_year, auto$horsepower / 100)
+X1 &lt;- X[, c(1, 2, 4)]                                   # short model: no model year
+n &lt;- nrow(X); beta &lt;- c(-13.7, -6.45, 0.749, -0.50); sigma &lt;- 3.43; R &lt;- 10000
+A_full  &lt;- solve(crossprod(X), t(X))
+A_short &lt;- solve(crossprod(X1), t(X1))
+Delta &lt;- drop(A_short %*% X[, 3])
+set.seed(2026)
+Y &lt;- matrix(drop(X %*% beta), R, n, byrow = TRUE) + matrix(rnorm(R * n, 0, sigma), R, n)
+B_full &lt;- Y %*% t(A_full); B_short &lt;- Y %*% t(A_short)
+rmse &lt;- function(est, truth) sqrt(mean((est - truth)^2))
+data.frame(
+  coef = c(&quot;weight&quot;, &quot;horsepower&quot;),
+  truth = beta[c(2, 4)],
+  predicted_short = beta[c(2, 4)] + Delta[2:3] * beta[3],
+  full_mean = colMeans(B_full[, c(2, 4)]), full_sd = apply(B_full[, c(2, 4)], 2, sd),
+  short_mean = colMeans(B_short[, 2:3]), short_sd = apply(B_short[, 2:3], 2, sd),
+  rmse_full = c(rmse(B_full[, 2], beta[2]), rmse(B_full[, 4], beta[4])),
+  rmse_short = c(rmse(B_short[, 2], beta[2]), rmse(B_short[, 3], beta[4])))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Self-contained: reads the 392 predictor rows and needs nothing from earlier sections.
+import numpy as np
+import pandas as pd
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;).dropna()
+X = np.column_stack([np.ones(len(auto)), auto[&quot;weight&quot;] / 1000, auto[&quot;model_year&quot;],
+                     auto[&quot;horsepower&quot;] / 100])
+X1 = X[:, [0, 1, 3]]                                    # short model: no model year
+n = len(X); beta = np.array([-13.7, -6.45, 0.749, -0.50]); sigma, R = 3.43, 10_000
+A_full = np.linalg.solve(X.T @ X, X.T)
+A_short = np.linalg.solve(X1.T @ X1, X1.T)
+Delta = A_short @ X[:, 2]
+rng = np.random.default_rng(2026)
+Y = X @ beta + sigma * rng.standard_normal((R, n))
+B_full, B_short = Y @ A_full.T, Y @ A_short.T
+rmse = lambda est, truth: np.sqrt(np.mean((est - truth)**2))
+print(pd.DataFrame({
+    &quot;truth&quot;: beta[[1, 3]],
+    &quot;predicted_short&quot;: beta[[1, 3]] + Delta[1:] * beta[2],
+    &quot;full_mean&quot;: B_full[:, [1, 3]].mean(axis=0), &quot;full_sd&quot;: B_full[:, [1, 3]].std(axis=0, ddof=1),
+    &quot;short_mean&quot;: B_short[:, 1:].mean(axis=0), &quot;short_sd&quot;: B_short[:, 1:].std(axis=0, ddof=1),
+    &quot;rmse_full&quot;: [rmse(B_full[:, 1], beta[1]), rmse(B_full[:, 3], beta[3])],
+    &quot;rmse_short&quot;: [rmse(B_short[:, 1], beta[1]), rmse(B_short[:, 2], beta[3])]},
+    index=[&quot;weight&quot;, &quot;horsepower&quot;]).round(4).to_string())</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>            truth  predicted_short  full_mean  full_sd  short_mean  short_sd  rmse_full  rmse_short
+weight      -6.45          -5.7962    -6.4475   0.4070     -5.7937    0.4046     0.4069      0.7710
+horsepower  -0.50          -4.7320    -0.5060   0.9417     -4.7377    0.8949     0.9416      4.3312</code></pre>
+</details>
+</div>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«المعامل غير الدال يعني أن المتغير لا علاقة له بـ <span class="math inline">\(y\)</span>.»</strong> القوة وحدها شديدة الارتباط بـ mpg؛ ومعاملها صغير <em>بعد أخذ</em> الوزن وسنة الطراز في الحسبان، وغير دقيق بسبب عامل تضخم تباين قدره 4.4.</li>
+<li><strong>«يُظهر رسم <span class="math inline">\(y\)</span> مقابل <span class="math inline">\(x_j\)</span> معامل <span class="math inline">\(x_j\)</span>.»</strong> هو يُظهر العلاقة الهامشية. ومخطط المتغير المضاف هو الذي يُظهر العلاقة الجزئية.</li>
+<li><strong>«إدراج متغيرات أكثر يقلل التحيز دائمًا.»</strong> فقط للمتغيرات التي تُربك العلاقة. وإدراج متغير وسيط أو نتيجة من نتائج <span class="math inline">\(y\)</span> يغيّر معنى المعامل.</li>
+<li><strong>«حذف متغير يجعل المعاملات الأخرى متحيزة دائمًا.»</strong> ليس إذا كان غير مترابط مع المتنبئات المُدرجة (في العيّنة) أو كان معامله صفرًا.</li>
+<li><strong>«عامل تضخم التباين الكبير يعني أن النموذج خاطئ.»</strong> هو يعني أن الآثار المنفصلة يصعب تقديرها من هذه البيانات. وقد تبقى التنبؤات داخل منطقة البيانات دقيقة.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li>فريش–وو–لوفل: <span class="math inline">\(\hat\beta_j\)</span> هو ميل بواقي <span class="math inline">\(y\)</span> على بواقي <span class="math inline">\(x_j\)</span> بعد إزالة المتنبئات الأخرى من كليهما.</li>
+<li>يعرض مخطط المتغير المضاف ذلك الانحدار؛ وميله <span class="math inline">\(\hat\beta_j\)</span> وبواقيه هي بواقي النموذج.</li>
+<li>يغيّر حذف <span class="math inline">\(\mathbf{X}_2\)</span> المعاملات بمقدار <span class="math inline">\(\hat{\boldsymbol\Delta}\hat{\boldsymbol\beta}_2\)</span> تمامًا؛ وفي التوقع يكون التحيز <span class="math inline">\(\hat{\boldsymbol\Delta}\boldsymbol\beta_2\)</span>.</li>
+<li><span class="math inline">\(\operatorname{Var}(\hat\beta_j) = \mathrm{VIF}_j\,\sigma^2/S_{jj}\)</span>: يضخّم الارتباط بالمتنبئات الأخرى التباين.</li>
+<li>اختيار المتنبئات مفاضلة بين التحيز والتباين، والموضوع المدروس هو الذي يحدد المتغيرات التي ينبغي تثبيتها.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a.-conceptual"><span class="header-section-number">8.1</span> أ. مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). في مخطط المتغير المضاف للقوة في القسم 5.2، ماذا تقيس قيم المحور الأفقي؟ ولماذا يكون الانتشار الأفقي أضيق بكثير من انتشار القوة نفسها؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>هي بواقي انحدار القوة على الوزن وسنة الطراز: أي بكم تزيد قوة السيارة (أو تنقص) عن المتوقع بحسب وزنها وسنتها. وبما أن الوزن والسنة يفسران <span class="math inline">\(R_j^2 = 77\%\)</span> من تغير القوة، فليس للبواقي إلا <span class="math inline">\(23\%\)</span> من تباينها، أي أقل من نصف انحرافها المعياري (<span class="math inline">\(\sqrt{0.228} = 0.48\)</span>).</p>
+</details>
+<p><strong>أ.2</strong> (★★). يلائم باحث انحدار ضغط الدم على تناول الملح ويتساءل هل يضيف وزن الجسم، وهو مرتبط بكليهما. باستخدام النظرية 2.5.2، صف ما سيحدث لمعامل الملح إذا كان (أ) وزن الجسم يؤثر في ضغط الدم ومرتبطًا إيجابيًا بتناول الملح مع أخذ المتنبئات الأخرى في الحسبان؛ (ب) وزن الجسم غير مرتبط بتناول الملح. وأي سؤال عن الموضوع المدروس ينبغي أن يحدد إدراجه؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<ol type="a">
+<li>من دون وزن الجسم يمتص معامل الملح <span class="math inline">\(\hat\delta\beta_{\text{weight}} &gt; 0\)</span>؛ وإضافة وزن الجسم تخفضه. (ب) يبقى كما هو (وقد ينخفض خطؤه المعياري، لأن <span class="math inline">\(\hat\sigma\)</span> ينخفض). والسؤال الحاسم سببي: فإذا كان تناول الملح يؤثر في وزن الجسم (الوزن متغير وسيط)، أزال التعديل بحسب الوزن جزءًا من أثر الملح ولم يقدّر إلا الجزء «المباشر»؛ وإذا كان الوزن سببًا مشتركًا لكليهما وجب إدراجه.</li>
+</ol>
+</details>
+<h3 data-number="8.2" id="b.-mathematical"><span class="header-section-number">8.2</span> ب. رياضية</h3>
+<p><strong>ب.1</strong> (★★). استخدم النظرية 2.5.1 لتبيّن أنه عندما <span class="math inline">\(\mathbf{X}_1 = \mathbf{1}\)</span> (الحد الثابت فقط) يساوي <span class="math inline">\(\hat{\boldsymbol\beta}_2\)</span> متجه الميول الناتج من انحدار <span class="math inline">\(y\)</span> المتمركز على المتنبئات المتمركزة من دون حد ثابت.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>عندما <span class="math inline">\(\mathbf{X}_1 = \mathbf{1}\)</span> يكون <span class="math inline">\(\mathbf{H}_1 = \tfrac1n\mathbf{J}\)</span> و<span class="math inline">\(\mathbf{M}_1 = \mathbf{C}\)</span>، وهي مصفوفة التمركز من <a href="/ar/courses/regression/module-2/matrix-formulation/">الدرس 2.2</a>. إذن <span class="math inline">\(\mathbf{M}_1\mathbf{y}\)</span> و<span class="math inline">\(\mathbf{M}_1\mathbf{X}_2\)</span> هما الاستجابة والمتنبئات المتمركزة، وتعطي النظرية 2.5.1 <span class="math inline">\(\hat{\boldsymbol\beta}_2 = (\mathbf{X}_2^\top\mathbf{C}\mathbf{X}_2)^{-1}\mathbf{X}_2^\top\mathbf{C}\mathbf{y}\)</span>، أي انحدار <span class="math inline">\(y\)</span> المتمركز على المتنبئات المتمركزة من دون حد ثابت. و<span class="math inline">\(\mathbf{X}_2^\top\mathbf{C}\mathbf{X}_2\)</span> هي مصفوفة حواصل الضرب المتقاطعة المتمركزة المستخدمة في الدرس 2.4، التمرين ب.2.</p>
+</details>
+<p><strong>ب.2</strong> (★★). بيّن أن <span class="math inline">\(\mathbf{x}_j^\top\mathbf{M}_{-j}\mathbf{x}_j = (1 - R_j^2)S_{jj}\)</span> عندما تحتوي <span class="math inline">\(\mathbf{X}_{-j}\)</span> على الحد الثابت، واستنتج أن <span class="math inline">\(\mathrm{VIF}_j \ge 1\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(\mathbf{M}_{-j}\mathbf{x}_j\)</span> هو متجه بواقي انحدار <span class="math inline">\(x_j\)</span> على <span class="math inline">\(\mathbf{X}_{-j}\)</span>؛ ومربع طوله هو SSE لذلك الانحدار. ومع حد ثابت، <span class="esa-long-math"><span class="math inline">\(\mathrm{SSE} = (1 - R_j^2)\,\mathrm{SST} = (1 - R_j^2)S_{jj}\)</span></span> (النظرية 2.3.3 ب). وبما أن <span class="math inline">\(0 \le R_j^2 &lt; 1\)</span> تحت A0، فإن <span class="math inline">\(\mathrm{VIF}_j = 1/(1 - R_j^2) \ge 1\)</span>، وتتحقق المساواة إذا وفقط إذا كان <span class="math inline">\(x_j\)</span> غير مترابط مع كل تركيبة خطية من المتنبئات الأخرى، أي <span class="math inline">\(R_j^2 = 0\)</span>.</p>
+</details>
+<p><strong>ب.3</strong> (★★). في النموذج <span class="math inline">\(y = \beta_0 + \beta_1x_1 + \beta_2x_2 + \varepsilon\)</span>، عبّر عن <span class="math inline">\(\mathrm{VIF}_1\)</span> بدلالة ارتباط العيّنة <span class="math inline">\(r_{12}\)</span>، وبيّن أن <span class="math inline">\(\operatorname{Var}(\hat\beta_1) = \sigma^2/[(1 - r_{12}^2)S_{11}]\)</span>. واحسب عامل تضخم التباين لنموذج الوزن + السنة في الدرس 2.1.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>مع متنبئ آخر واحد يكون <span class="math inline">\(R_1^2 = r_{12}^2\)</span>، إذن <span class="math inline">\(\mathrm{VIF}_1 = 1/(1 - r_{12}^2)\)</span>، وينتج التباين من النظرية 2.5.3. وللوزن وسنة الطراز (398 سيارة) <span class="math inline">\(r = -0.3066\)</span>، إذن <span class="esa-long-math"><span class="math inline">\(\mathrm{VIF} = 1/(1 - 0.0940) = 1.104\)</span>؛</span> وللسيارات الـ 392، <span class="math inline">\(r = -0.309\)</span> و<span class="math inline">\(\mathrm{VIF} = 1.11\)</span>، وهي القيمة المستخدمة في القسم 5.4.</p>
+</details>
+<h3 data-number="8.3" id="c.-computational"><span class="header-section-number">8.3</span> ج. حسابية</h3>
+<p><strong>ج.1</strong> (★). ارسم مخطط المتغير المضاف لسنة الطراز في النموذج ذي المتنبئات الثلاثة وتحقق من أن الميل المار بنقطة الأصل هو <span class="math inline">\(0.749\)</span>. قارن انتشاره الأفقي بانتشار مخططي الوزن والقوة، واربط المقارنة بعوامل تضخم التباين.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>الميل <span class="math inline">\(0.7487\)</span>. ولسنة الطراز أصغر عامل تضخم تباين (1.22): فالوزن والقوة لا يفسران إلا <span class="math inline">\(18\%\)</span> من تغيرها، ولذلك يحتفظ مخطط المتغير المضاف لها بمعظم الانتشار الأصلي (الانحراف المعياري للبواقي نحو <span class="math inline">\(0.90\)</span> من الانحراف المعياري لسنة الطراز)، ويُقدَّر معاملها بدقة (الخطأ المعياري <span class="math inline">\(0.052\)</span>).</p>
+</details>
+<p><strong>ج.2</strong> (★★). أضف الإزاحة (100 بوصة مكعبة) وعدد الأسطوانات إلى النموذج ذي المتنبئات الثلاثة. احسب عوامل تضخم التباين الخمسة وقارن الخطأ المعياري لمعامل الوزن بالقسم 5.1.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>عوامل تضخم التباين: الوزن 8.23، وسنة الطراز 1.24، والقوة 5.63، والإزاحة 19.4، والأسطوانات 10.6. ويصبح معامل الوزن <span class="math inline">\(-6.525\)</span> بخطأ معياري <span class="math inline">\(0.587\)</span> (مقابل <span class="math inline">\(0.409\)</span> مع ثلاثة متنبئات)، بينما لا يكاد <span class="math inline">\(R^2\)</span> يتغير. فالإزاحة والأسطوانات لا تكادان تحملان معلومات تزيد على الوزن والقوة. وهذه هي مشكلة التعددية الخطية في الدرس 3.6، ولذلك يُبقي المثال المستمر هذين المتغيرين خارج النموذج حتى ذلك الحين.</p>
+</details>
+<p><strong>ج.3</strong> (★★). كرر محاكاة القسم 5.5، لكن ضع مكان سنة الطراز متغيرًا له المتوسط والانحراف المعياري نفسهما و<strong>غير مترابط</strong> مع الوزن والقوة في العيّنة (مثلًا بواقي سنة الطراز على الوزن والقوة بعد إزاحتها وتغيير مقياسها). تنبأ بتحيز النموذج القصير ثم تحقق منه.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>إذا كان المتغير الجديد <span class="math inline">\(z\)</span> متعامدًا مع أعمدة الميول في <span class="math inline">\(\mathbf{X}_1\)</span> (وبواقي سنة الطراز على <span class="math inline">\(\mathbf{X}_1\)</span> كذلك؛ أما الإزاحة بثابت فلا تؤثر إلا في الحد الثابت)، كانت عناصر الميول في <span class="math inline">\(\hat{\boldsymbol\Delta}\)</span> أصفارًا، وتنبأت النظرية 2.5.2 <strong>بعدم وجود تحيز</strong> في ميلي الوزن والقوة. بل إن الجزء (أ) يقول أكثر من ذلك: فميول النموذج القصير عندئذ <em>مطابقة</em> لميول النموذج الكامل في كل مجموعة بيانات، فلها التباين نفسه أيضًا (يتحقق الجزء (ج) بالمساواة). ولا ينزاح إلا الحد الثابت، بمقدار <span class="math inline">\(\hat\Delta_0\beta_z\)</span>.</p>
+<pre class="python"><code>import numpy as np, pandas as pd
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;).dropna()
+X1 = np.column_stack([np.ones(len(auto)), auto[&quot;weight&quot;] / 1000, auto[&quot;horsepower&quot;] / 100])
+yr = auto[&quot;model_year&quot;].to_numpy().astype(float)
+r = yr - X1 @ np.linalg.lstsq(X1, yr, rcond=None)[0]          # orthogonal to X1
+z = yr.mean() + yr.std() * r / r.std()                        # same mean and SD as model year
+X = np.column_stack([X1[:, 0], X1[:, 1], z, X1[:, 2]])
+n = len(X); beta = np.array([-13.7, -6.45, 0.749, -0.50]); sigma, R = 3.43, 10_000
+A_full = np.linalg.solve(X.T @ X, X.T); A_short = np.linalg.solve(X1.T @ X1, X1.T)
+print(&quot;Delta (slopes should be 0):&quot;, (A_short @ z).round(6))
+rng = np.random.default_rng(2026)
+Y = X @ beta + sigma * rng.standard_normal((R, n))
+Bf, Bs = Y @ A_full.T, Y @ A_short.T
+print(&quot;full  slopes mean:&quot;, Bf[:, [1, 3]].mean(axis=0).round(4), &quot; sd:&quot;, Bf[:, [1, 3]].std(axis=0, ddof=1).round(4))
+print(&quot;short slopes mean:&quot;, Bs[:, 1:].mean(axis=0).round(4), &quot; sd:&quot;, Bs[:, 1:].std(axis=0, ddof=1).round(4))</code></pre>
+<p>المخرجات: <span class="math inline">\(\hat{\boldsymbol\Delta} = (75.98, 0, 0)\)</span>؛ ومتوسطات ميول النموذجين الكامل والقصير كليهما <span class="math inline">\((-6.4475, -0.5057)\)</span> بانحرافين معياريين <span class="math inline">\((0.4046, 0.8949)\)</span>، وهي متطابقة في كل تكرار. قارن ذلك بالقسم 5.5، حيث كان المتغير المحذوف مترابطًا مع المتنبئات.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Frisch, R., &amp; Waugh, F. V. (1933). Partial time regressions as compared with individual trends. <em>Econometrica</em>, 1(4), 387–401.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Lovell, M. C. (1963). Seasonal adjustment of economic time series and multiple regression analysis. <em>Journal of the American Statistical Association</em>, 58(304), 993–1010.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Weisberg, S. (2014). <em>Applied Linear Regression</em> (4th ed.). Wiley. — Chapter 3, Multiple Regression (added-variable plots); Chapter 4, Interpretation of Main Effects.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 3 (multiple regression) and Chapter 9, Multicollinearity (variance inflation factors).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Seber, G. A. F., &amp; Lee, A. J. (2003). <em>Linear Regression Analysis</em> (2nd ed.). Wiley. — Chapter 3 (least squares with partitioned designs) and Chapter 9, Departures from Underlying Assumptions (underfitting and overfitting).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/ols-estimator-properties/">→ الدرس 2.4: خصائص مقدِّر المربعات الصغرى العادية</a> <a class="btn" href="/ar/courses/regression/module-2/inference-coefficients/">التالي: الدرس 2.6 ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Formulas run from left to right in the Arabic text, also when they scroll. */
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+  /* The parts are cited as (أ), (ب), (ج) in the text. */
+  @counter-style esa-abjad{system:fixed;symbols:"أ" "ب" "ج" "د" "هـ" "و" "ز" "ح";suffix:". "}
+  .esa-course-lesson ol[type="a"]{list-style-type:esa-abjad}
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  /* Long formulas inside a sentence: on phones they get their own line and scroll sideways; on wide screens nothing changes. */
+  @media (max-width:760px){.esa-course-lesson .esa-long-math{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;margin:.35rem 0;padding:.1rem 0}}
+</style>
