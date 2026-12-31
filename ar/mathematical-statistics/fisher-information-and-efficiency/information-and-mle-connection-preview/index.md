@@ -163,7 +163,7 @@ math: true
     <div class="card">
       <h3>المعلومات تتحكم في الدقة</h3>
       <p style="margin:0;">
-        معلومات أكثر تعني توزيعًا طبيعيًا تقريبيًا أضيق.
+        معلومات أكثر تعني توزيعًا نهائيًا أضيق. ولا يجعل ذلك التقريب الطبيعي أدق. ففي 100 محاولة برنولي تكون المعلومات لكل محاولة عند <span dir="ltr" style="white-space:nowrap">p = 0.01</span> أكثر بكثير منها عند <span dir="ltr" style="white-space:nowrap">p = 0.5</span> ‏(101 مقابل 4). ومع ذلك تشمل الفترة <span dir="ltr" style="white-space:nowrap">p̂ ± 1.96 SE</span> قيمة p في 63.3% فقط من العيّنات، مقابل 94.3% عند <span dir="ltr" style="white-space:nowrap">p = 0.5</span>.
       </p>
     </div>
 

@@ -1,0 +1,668 @@
+---
+layout: default
+title: "كثيرات الحدود وتوصيف النموذج — مقرر الانحدار، الدرس 2.11"
+description: "درس بمستوى جامعي في انحدار كثيرات الحدود وتوصيف النموذج: الميول والدرجة والاستقراء الخارجي والمتغيرات المحذوفة وغير المهمة واختبار RESET، مع R وPython."
+permalink: /ar/courses/regression/module-2/polynomial-terms-model-specification/
+lang: ar
+sidebar: false
+math: true
+learning_resource: true
+translation_pair: course-polynomial-terms-model-specification
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span> <span class="badge">تحليل الانحدار</span> <span class="badge">الوحدة 2 · الانحدار المتعدد</span> <span class="badge">الدرس 2.11</span>
+    </div>
+    <h1>الدرس 2.11 — كثيرات الحدود وتوصيف النموذج</h1>
+    <p><a href="/courses/regression/module-2/polynomial-terms-model-specification/" lang="en" dir="ltr">English version</a></p>
+    <p><a href="/ar/courses/regression/module-2/polynomial-terms-model-specification/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية</a></p>
+    {% include lab-noscript.html %}
+    <p class="lead">كيف تُلائم العلاقات المنحنية وتُقرأ، وماذا يفعل بالنتائج الاختيار الخاطئ للمتغيرات أو لصورتها.</p>
+    <p class="muted-mini">المستوى: متوسط · مدة الدراسة: 55 دقيقة مع التمارين · المتطلبات: الدروس 2.5 و2.7 و2.10 · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span> ومحاكاة</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/">دروس الوحدة 2</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-2-11.py">نص Python البرمجي</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-2-11.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example">مثال محلول</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تلائم حدودًا من كثيرة حدود، وتذكر الميل عند قيمة مختارة بدلًا من المعاملات المنفردة؛</li>
+<li>تختار الدرجة، وتشرح ما يفعله الاختيار بالتنبؤات خارج البيانات؛</li>
+<li>تقارن كثيرة الحدود بتحويل للمتنبئ؛</li>
+<li>تحسب ما يحدث عندما يُحذف متغير مهم أو يُضاف متغير غير مهم؛</li>
+<li>تستخدم اختبار RESET، وتسمّي الأخطاء التي لا يستطيع كشفها.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>للخط المستقيم للأميال للغالون على القوة <span class="math inline">\(R^2 = 0.61\)</span> وإحصاءة <span class="math inline">\(t\)</span> قيمتها <span dir="ltr" style="white-space:nowrap">−24</span>. وهو مع ذلك المنحنى الخاطئ: فهو منخفض أكثر مما ينبغي للمحركات الضعيفة والقوية، ومرتفع أكثر مما ينبغي بينهما. ويصلح حد تربيعي، مع <span class="math inline">\(t = 10.1\)</span>، معظم ذلك. لكن النموذج التربيعي نفسه يتنبأ بعد ذلك بأن السيارات تصبح أكثر توفيرًا فوق 189 حصانًا، مع أن 17 سيارة فقط من أصل 392 بهذه القوة.</p>
+<p>التوصيف هو اختيار أعمدة <span class="math inline">\(\mathbf{X}\)</span>: أي المتغيرات، وبأي صورة. وقد افترضت جميع نتائج الدروس من 2.3 إلى 2.10 أن هذا الاختيار صحيح. ويسأل هذا الدرس عما يحدث إذا لم يكن كذلك.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(x\)</span></td>
+<td>القوة بوحدة 100 حصان</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(k\)</span></td>
+<td>درجة كثيرة الحدود</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{Z},\ \boldsymbol\gamma\)</span></td>
+<td>الأعمدة المحذوفة من النموذج ومعاملاتها</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\tilde{\boldsymbol\beta}\)</span></td>
+<td>التقدير من النموذج القصير، دون <span class="math inline">\(\mathbf{Z}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{M}\)</span></td>
+<td>المصفوفة المولِّدة للبواقي للمصفوفة <span class="math inline">\(\mathbf{X}\)</span>: <span class="math inline">\(\mathbf{M}\mathbf{y} = \mathbf{e}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(r\)</span></td>
+<td>ارتباط <span class="math inline">\(x\)</span> و<span class="math inline">\(z\)</span> في العيّنة</td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>الافتراضات المستخدمة في هذا الدرس</strong>
+</p>
+<p>تحتاج الاختبارات والفترات إلى <span dir="ltr" style="white-space:nowrap">A0–A4</span>. ويدرس القسم 4.4 إخفاق A1: عندما لا يساوي متوسط <span class="math inline">\(\mathbf{y}\)</span> القيمة <span class="math inline">\(\mathbf{X}\boldsymbol\beta\)</span> لأي <span class="math inline">\(\boldsymbol\beta\)</span>.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<h3 data-number="4.1" id="polynomial-terms"><span class="header-section-number">4.1</span> حدود كثيرة الحدود</h3>
+<p>النموذج <span class="math display">\[y = \beta_0 + \beta_1 x + \beta_2 x^2 + \varepsilon\]</span> منحنٍ في <span class="math inline">\(x\)</span> لكنه <strong>خطي في المعاملات</strong>. فهو انحدار متعدد عموداه <span class="math inline">\(x\)</span> و<span class="math inline">\(x^2\)</span>، ولا نحتاج إلى شيء جديد لملاءمته. والذي يتغير هو التفسير فقط: لا يمكن تثبيت <span class="math inline">\(x^2\)</span> بينما يتحرك <span class="math inline">\(x\)</span>.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.11.1 (ميل النموذج التربيعي)</strong>
+</p>
+<p>ميل المتوسط عند <span class="math inline">\(x\)</span> هو <span class="math inline">\(\beta_1 + 2\beta_2 x\)</span>. ولتقديره التباين المقدَّر <span class="math display">\[v_{11} + 4x\,v_{12} + 4x^2 v_{22},\]</span> حيث <span class="math inline">\(v_{jl}\)</span> هو التغاير المقدَّر بين <span class="math inline">\(\hat\beta_j\)</span> و<span class="math inline">\(\hat\beta_l\)</span>. ويغيّر المتوسط اتجاهه عند <span class="math inline">\(x = -\beta_1/(2\beta_2)\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>اشتق المتوسط. الميل المقدَّر هو التركيبة الخطية التي فيها <span class="math inline">\(\mathbf{a} = (0, 1, 2x)^\top\)</span>، وتباينها <span class="math display">\[\mathbf{a}^\top\widehat{\operatorname{Var}}(\hat{\boldsymbol\beta})\,\mathbf{a}.\]</span> والميل صفر عند نقطة تغيّر الاتجاه.</p>
+</details>
+<p>إذن <span class="math inline">\(\beta_1\)</span> هو الميل <strong>عند <span class="math inline">\(x = 0\)</span></strong>، كما في الدرس 2.10. وإذا مُركز <span class="math inline">\(x\)</span> عند <span class="math inline">\(a\)</span> أصبح المعامل الخطي <span class="math inline">\(\beta_1 + 2\beta_2 a\)</span>، وهو الميل عند <span class="math inline">\(a\)</span>. أما المعامل التربيعي والقيم الملائَمة وSSE فتبقى كما هي. فالتمركز يقلل ارتباط الأعمدة ويجعل المخرجات أسهل قراءة، لكنه لا يحسّن الملاءمة.</p>
+<p>وينطبق مبدأ التسلسل الهرمي أيضًا: النموذج الذي فيه <span class="math inline">\(x^2\)</span> يُبقي على <span class="math inline">\(x\)</span>. فمن دونه تُجبر نقطة تغيّر الاتجاه على أن تقع عند <span class="math inline">\(x = 0\)</span>.</p>
+<h3 data-number="4.2" id="choosing-the-degree"><span class="header-section-number">4.2</span> اختيار الدرجة</h3>
+<p>كل قوة إضافية تخفض SSE، ولذلك لا يستطيع SSE أن يختار. وهناك ثلاث وسائل شائعة: اختبار الحد الأعلى، وAIC، وخطأ التنبؤ لبيانات جديدة. استخدم المعرفة بالموضوع أولًا، وفضّل الدرجات المنخفضة. وهناك حقيقتان أهم من اختيار المعيار:</p>
+<ul>
+<li>تنحني كثيرة الحدود ذات الدرجة العالية حيث يتعين عليها أن تتبع نقاطًا قليلة، <strong>وخارج البيانات تبتعد عنها بسرعة</strong>.</li>
+<li>الاختبارات التي تُجرى بعد النظر إلى عدة درجات ليست اختبارات عند المستوى المعلن. فقيم <span class="math inline">\(p\)</span> تصف البحث ولا تثبت الدرجة.</li>
+</ul>
+<p>إذا دعت الحاجة إلى مرونة أكبر فالشرائح (splines) أداة أفضل في العادة من القوى العالية.</p>
+<h3 data-number="4.3" id="transforming-the-predictor"><span class="header-section-number">4.3</span> تحويل المتنبئ</h3>
+<p>يعطي لوغاريتم <span class="math inline">\(x\)</span> أو جذره التربيعي منحنى أيضًا، بمعامل أقل من النموذج التربيعي ودون نقطة تغيّر اتجاه. وفي النموذج <span class="math inline">\(y = \beta_0 + \beta_1\log x + \varepsilon\)</span> ترافق زيادة <span class="math inline">\(x\)</span> بنسبة 1% تغيرًا في المتوسط مقداره نحو <span class="math inline">\(\beta_1/100\)</span>.</p>
+<p>النموذجان اللذان فيهما <span class="math inline">\(x^2\)</span> و<span class="math inline">\(\log x\)</span> غير متداخلين، ولذلك لا يقارنهما اختبار <span class="math inline">\(F\)</span> الجزئي. ويقارنهما AIC ما دامت <strong>الاستجابة هي نفسها</strong>. وهو لا يقارن نموذجًا لـ <span class="math inline">\(y\)</span> بنموذج لـ <span class="math inline">\(\log y\)</span>؛ ويبيّن الدرس 2.12 مخرجًا من ذلك.</p>
+<h3 data-number="4.4" id="leaving-out-and-adding-variables"><span class="header-section-number">4.4</span> حذف المتغيرات وإضافتها</h3>
+<p>أعطى الدرس 2.5 التحيز الناتج عن متغير محذوف واحد. والقول العام يشمل أيضًا <span class="math inline">\(\hat\sigma^2\)</span>.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.11.2 (الأعمدة المحذوفة)</strong>
+</p>
+<p>ليكن <span class="math display">\[\mathbf{y} = \mathbf{X}\boldsymbol\beta + \mathbf{Z}\boldsymbol\gamma + \boldsymbol\varepsilon\]</span> مع A0 وA2 وA3 لهذا النموذج، وأجرِ انحدار <span class="math inline">\(\mathbf{y}\)</span> على <span class="math inline">\(\mathbf{X}\)</span> فقط. عندئذ <span class="math display">\[E(\tilde{\boldsymbol\beta}) = \boldsymbol\beta + (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{Z}\boldsymbol\gamma,\]</span> <span class="math display">\[E(\hat\sigma^2) = \sigma^2 + \frac{\boldsymbol\gamma^\top\mathbf{Z}^\top\mathbf{M}\mathbf{Z}\boldsymbol\gamma}{n - p - 1}.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>للسطر الأول عوّض بالمتوسط الحقيقي في صيغة <span class="math inline">\(\tilde{\boldsymbol\beta}\)</span>. وللسطر الثاني <span class="math display">\[\mathbf{e} = \mathbf{M}\mathbf{y} = \mathbf{M}(\mathbf{Z}\boldsymbol\gamma + \boldsymbol\varepsilon),\]</span> لأن <span class="math inline">\(\mathbf{M}\mathbf{X} = \mathbf{0}\)</span>.</p>
+<p>ومن ثم <span class="math display">\[E(\mathbf{e}^\top\mathbf{e}) = \boldsymbol\gamma^\top\mathbf{Z}^\top\mathbf{M}\mathbf{Z}\boldsymbol\gamma + \sigma^2\operatorname{tr}\mathbf{M},\]</span> و<span class="math inline">\(\operatorname{tr}\mathbf{M} = n - p - 1\)</span>.</p>
+</details>
+<p>و<span class="math inline">\(x^2\)</span> المفقود عمود محذوف أيضًا. ولهذا يمكن أن تؤدي الصورة الخاطئة لمتنبئ واحد إلى تحيز معاملات المتنبئات الأخرى.</p>
+<p>أما العمود غير الضروري فلا يضر بالمتوسط: إذا كان <span class="math inline">\(\boldsymbol\gamma = \mathbf{0}\)</span> فالنموذج الطويل ما زال صحيحًا وغير متحيز. لكنه يكلّف دقة، بالعامل VIF من الدرس 2.5. وبين الخطأين مفاضلة.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.11.3 (متى يفيد الحذف)</strong>
+</p>
+<p>ليكن في النموذج الحقيقي حد ثابت و<span class="math inline">\(x\)</span> ومتغير آخر واحد <span class="math inline">\(z\)</span> مرتبط بـ <span class="math inline">\(x\)</span> في العيّنة (<span class="math inline">\(0 &lt; |r| &lt; 1\)</span>). يكون لتقدير معامل <span class="math inline">\(x\)</span> <strong>دون</strong> <span class="math inline">\(z\)</span> متوسط مربع خطأ أصغر إذا وفقط إذا <span class="math display">\[|\gamma| &lt; \operatorname{SE}(\hat\gamma),\]</span> حيث <span class="math inline">\(\operatorname{SE}(\hat\gamma)\)</span> هو الخطأ المعياري الحقيقي لـ <span class="math inline">\(\hat\gamma\)</span> في النموذج الطويل.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>اكتب <span class="math inline">\(S_{xx}\)</span> و<span class="math inline">\(S_{zz}\)</span> لمجموعي المربعات الممركزين. تباين التقدير القصير <span class="math inline">\(\sigma^2/S_{xx}\)</span> وتحيزه <span class="math inline">\(\gamma r\sqrt{S_{zz}/S_{xx}}\)</span>. والتقدير الطويل غير متحيز وتباينه <span class="math display">\[\frac{\sigma^2}{(1 - r^2)S_{xx}}.\]</span></p>
+<p>يختلف التباينان بمقدار <span class="math inline">\(r^2\)</span> مضروبًا في هذه القيمة. ويزيد الفرق على مربع التحيز إذا وفقط إذا <span class="math display">\[\gamma^2 &lt; \frac{\sigma^2}{(1 - r^2)S_{zz}} = \operatorname{Var}(\hat\gamma).\]</span></p>
+</details>
+<p>ليست النظرية رخصة لحذف المتغيرات التي لها <span class="math inline">\(|t| &lt; 1\)</span>. فالقاعدة تتعلق بـ <span class="math inline">\(\gamma\)</span> المجهول، لا بتقديره، وتبقى فترات النموذج القصير خاطئة حتى عندما يكون متوسط مربع خطئه أصغر. وإذا كان <span class="math inline">\(z\)</span> متغيرًا مُربِكًا معروفًا فأبقِه.</p>
+<h3 data-number="4.5" id="the-reset-test"><span class="header-section-number">4.5</span> اختبار RESET</h3>
+<p>اقترح رامزي <span dir="ltr" style="white-space:nowrap">Ramsey (1969)</span> فحصًا عامًا. أضف قوى القيم الملائَمة إلى النموذج، وهي عادة <span class="math inline">\(\hat y^2\)</span> و<span class="math inline">\(\hat y^3\)</span>، واختبرها باختبار <span class="math inline">\(F\)</span> الجزئي. وإذا تحقق A1 فليس لهذه الأعمدة ما تفسره.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.11.4 (اختبار RESET دقيق مع <span dir="ltr" style="white-space:nowrap">A0–A4</span>)</strong>
+</p>
+<p>إذا كان النموذج صحيحًا فإن إحصاءة RESET مع <span class="math inline">\(q\)</span> من القوى المضافة تتبع تمامًا توزيع <span class="math inline">\(F\)</span> بدرجتي حرية <span class="math inline">\(q\)</span> و<span class="math inline">\(n - p - 1 - q\)</span>، مع أن الأعمدة المضافة عشوائية.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>مع <span dir="ltr" style="white-space:nowrap">A0–A4</span> يكون <span class="math inline">\(\hat{\mathbf{y}}\)</span> و<span class="math inline">\(\mathbf{e}\)</span> مستقلين (الدرس 2.4). والأعمدة المضافة دوال في <span class="math inline">\(\hat{\mathbf{y}}\)</span> فقط.</p>
+<p>ولذلك تكون الأعمدة ثابتة بشرط <span class="math inline">\(\hat{\mathbf{y}}\)</span>، بينما يحتفظ <span class="math inline">\(\mathbf{e}\)</span> بتوزيعه. ولا تتوقف إحصاءة <span class="math inline">\(F\)</span> الجزئية على <span class="math inline">\(\mathbf{y}\)</span> إلا من خلال <span class="math inline">\(\mathbf{e}\)</span> وهذه الأعمدة، ولذلك توزيعها الشرطي هو <span class="math inline">\(F\)</span>. وهو نفسه لكل قيمة من <span class="math inline">\(\hat{\mathbf{y}}\)</span>، فهو أيضًا التوزيع غير الشرطي.</p>
+</details>
+<p>يكشف RESET الانحناء على طول القيم الملائَمة. ولا يترك متغير محذوف <span class="math inline">\(z\)</span> ذو أثر خطي منحنى كهذا إلا إذا كان متوسط <span class="math inline">\(z\)</span> بشرط المتنبئات منحنيًا هو نفسه. فإذا كان ذلك المتوسط خطيًا في المتنبئات بقي متوسط <span class="math inline">\(y\)</span> خطيًا، <strong>ولا</strong> يستجيب RESET مهما كبر التحيز. وفي محاكاة مع <span class="math inline">\(n = 100\)</span> و<span class="math inline">\(y = 1 + x + z + \varepsilon\)</span> وحذف <span class="math inline">\(z\)</span> (<span class="math inline">\(x\)</span> وحدّا الخطأ جميعها طبيعية معيارية) رفض الاختبار في 5% من العيّنات عندما كان متوسط <span class="math inline">\(z\)</span> هو <span class="math inline">\(x\)</span>، وفي جميعها عندما كان <span class="math inline">\(x^2\)</span>. وتقول قيمة <span class="math inline">\(p\)</span> الصغيرة إن هناك خطأ، ولا تقول ما هو. وعندما يكون <span class="math inline">\(n\)</span> كبيرًا يكشف الاختبار أيضًا انحرافات أصغر من أن تكون مهمة.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> مثال محلول</h2>
+<h3 data-number="5.1" id="which-degree"><span class="header-section-number">5.1</span> أي درجة؟</h3>
+<p>الأميال للغالون على قوى القوة، 392 سيارة:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">النموذج</th>
+<th scope="col"><span dir="ltr" style="white-space:nowrap">SSE</span></th>
+<th scope="col"><span dir="ltr" style="white-space:nowrap">AIC</span></th>
+<th scope="col"><span class="math inline">\(p\)</span> للحد الأعلى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الدرجة 1</td>
+<td>9385.9</td>
+<td>2363.3</td>
+<td><span dir="ltr" style="white-space:nowrap">< 0.0001</span></td>
+</tr>
+<tr class="even">
+<td>الدرجة 2</td>
+<td>7442.0</td>
+<td>2274.4</td>
+<td><span dir="ltr" style="white-space:nowrap">< 0.0001</span></td>
+</tr>
+<tr class="odd">
+<td>الدرجة 3</td>
+<td>7426.4</td>
+<td>2275.5</td>
+<td>0.367</td>
+</tr>
+<tr class="even">
+<td>الدرجة 4</td>
+<td>7399.5</td>
+<td>2276.1</td>
+<td>0.236</td>
+</tr>
+<tr class="odd">
+<td>الدرجة 5</td>
+<td>7223.4</td>
+<td>2268.7</td>
+<td>0.002</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\log x\)</span></td>
+<td>7899.9</td>
+<td>2295.8</td>
+<td><span dir="ltr" style="white-space:nowrap">< 0.0001</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>إذا صعدنا من الدرجة 1 وتوقفنا عند أول حد غير دال اخترنا الدرجة 2. وبحسب AIC بين هذه النماذج نختار الدرجة 5. والمنحنيان متقاربان حيث توجد سيارات كثيرة، ومتباعدان عند الطرفين. واللوغاريتم أفضل كثيرًا من الخط المستقيم، لكنه ليس بجودة النموذج التربيعي.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto$x &lt;- auto$horsepower / 100
+fits &lt;- lapply(1:5, function(k) lm(mpg ~ poly(x, k), data = auto))
+t(sapply(fits, function(f) c(SSE = deviance(f), AIC = AIC(f), tail(summary(f)$coefficients, 1)[3:4])))
+logx &lt;- lm(mpg ~ log(x), data = auto)
+c(SSE = deviance(logx), AIC = AIC(logx))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+x = auto[&quot;horsepower&quot;].to_numpy() / 100; y = auto[&quot;mpg&quot;].to_numpy()
+
+def ols(columns, y):
+    X = np.column_stack([np.ones(len(y))] + list(columns.values()))
+    C = np.linalg.inv(X.T @ X); b = C @ X.T @ y; e = y - X @ b
+    n, k = X.shape; m = n - k; s2 = e @ e / m; se = np.sqrt(s2 * np.diag(C))
+    table = pd.DataFrame({&quot;estimate&quot;: b, &quot;SE&quot;: se, &quot;t&quot;: b / se, &quot;p&quot;: 2 * stats.t.sf(abs(b / se), m)},
+                         index=[&quot;(intercept)&quot;] + list(columns))
+    aic = n * np.log(e @ e / n) + n * (1 + np.log(2 * np.pi)) + 2 * (k + 1)
+    return {&quot;table&quot;: table.round(4), &quot;X&quot;: X, &quot;b&quot;: b, &quot;C&quot;: C, &quot;cov&quot;: s2 * C, &quot;e&quot;: e,
+            &quot;sse&quot;: e @ e, &quot;m&quot;: m, &quot;s&quot;: np.sqrt(s2), &quot;fit&quot;: X @ b, &quot;aic&quot;: aic}
+
+def reset(columns, y):                       # add powers of the fitted values, partial F-test
+    small = ols(columns, y); f = (small[&quot;fit&quot;] - small[&quot;fit&quot;].mean()) / small[&quot;fit&quot;].std()
+    big = ols({**columns, &quot;fit^2&quot;: f**2, &quot;fit^3&quot;: f**3}, y)
+    F = (small[&quot;sse&quot;] - big[&quot;sse&quot;]) / 2 / (big[&quot;sse&quot;] / big[&quot;m&quot;])
+    return f&quot;F = {F:.2f} on 2 and {big[&#x27;m&#x27;]} df, p = {stats.f.sf(F, 2, big[&#x27;m&#x27;]):.2g}&quot;
+
+for k in range(1, 6):
+    fit = ols({f&quot;x^{j}&quot;: x**j for j in range(1, k + 1)}, y); top = fit[&quot;table&quot;].iloc[-1]
+    print(f&quot;degree {k}: SSE {fit[&#x27;sse&#x27;]:.1f}, AIC {fit[&#x27;aic&#x27;]:.1f}, highest term t = {top[&#x27;t&#x27;]:.2f}, p = {top[&#x27;p&#x27;]:.4f}&quot;)
+logx = ols({&quot;log x&quot;: np.log(x)}, y)
+print(f&quot;log(x):   SSE {logx[&#x27;sse&#x27;]:.1f}, AIC {logx[&#x27;aic&#x27;]:.1f}&quot;)
+
+import matplotlib.pyplot as plt
+grid = np.linspace(0.40, 2.60, 200); inside = (grid &gt;= x.min()) &amp; (grid &lt;= x.max())
+fig, ax = plt.subplots(figsize=(6.8, 3.8))
+ax.scatter(100 * x, y, s=10, alpha=0.3, color=&quot;#475569&quot;)
+for k, colour, line in [(1, &quot;#1d4ed8&quot;, &quot;--&quot;), (2, &quot;#c2410c&quot;, &quot;-&quot;), (5, &quot;#0d9488&quot;, &quot;:&quot;)]:
+    curve = np.polynomial.Polynomial.fit(x, y, k)(grid)
+    ax.plot(100 * grid, curve, line, color=colour, linewidth=1)
+    ax.plot(100 * grid[inside], curve[inside], line, color=colour, linewidth=2.5, label=f&quot;degree {k}&quot;)
+ax.set_ylim(0, 50); ax.set_xlabel(&quot;horsepower&quot;); ax.set_ylabel(&quot;mpg&quot;); ax.legend(frameon=False)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>degree 1: SSE 9385.9, AIC 2363.3, highest term t = -24.49, p = 0.0000
+degree 2: SSE 7442.0, AIC 2274.4, highest term t = 10.08, p = 0.0000
+degree 3: SSE 7426.4, AIC 2275.5, highest term t = -0.90, p = 0.3673
+degree 4: SSE 7399.5, AIC 2276.1, highest term t = -1.19, p = 0.2362
+degree 5: SSE 7223.4, AIC 2268.7, highest term t = 3.07, p = 0.0023
+log(x):   SSE 7899.9, AIC 2295.8</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-2-11-fig1.png" alt="الأميال للغالون مقابل القوة مع كثيرات حدود من الدرجات 1 و2 و5. تغطي الخطوط السميكة المدى المشاهد. وخارجه يرتفع منحنى الدرجة 5 ارتفاعًا حادًا، وينزل الخط المستقيم تحت الصفر، ويتجه المنحنى التربيعي إلى أعلى." loading="lazy" width="900" height="503">
+<figcaption>
+الأميال للغالون مقابل القوة مع كثيرات حدود من الدرجات 1 و2 و5. تغطي الخطوط السميكة المدى المشاهد. وخارجه يرتفع منحنى الدرجة 5 ارتفاعًا حادًا، وينزل الخط المستقيم تحت الصفر، ويتجه المنحنى التربيعي إلى أعلى.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.2" id="slope-and-turning-point"><span class="header-section-number">5.2</span> الميل ونقطة تغيّر الاتجاه</h3>
+<p>معامل <span class="math inline">\(x\)</span> وقيمته <span dir="ltr" style="white-space:nowrap">−46.6</span> هو الميل عند 0 حصان ولا فائدة مباشرة منه. أما الميل عند قيم واقعية، لكل 100 حصان، فهو:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">القوة</th>
+<th scope="col">الميل</th>
+<th scope="col">فترة 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>70</td>
+<td><span dir="ltr" style="white-space:nowrap">−29.4</span></td>
+<td>من <span dir="ltr" style="white-space:nowrap">−32.3</span> إلى <span dir="ltr" style="white-space:nowrap">−26.5</span></td>
+</tr>
+<tr class="even">
+<td>100</td>
+<td><span dir="ltr" style="white-space:nowrap">−22.0</span></td>
+<td>من <span dir="ltr" style="white-space:nowrap">−23.7</span> إلى <span dir="ltr" style="white-space:nowrap">−20.4</span></td>
+</tr>
+<tr class="odd">
+<td>150</td>
+<td><span dir="ltr" style="white-space:nowrap">−9.7</span></td>
+<td>من <span dir="ltr" style="white-space:nowrap">−11.3</span> إلى <span dir="ltr" style="white-space:nowrap">−8.1</span></td>
+</tr>
+<tr class="even">
+<td>200</td>
+<td>2.6</td>
+<td>من <span dir="ltr" style="white-space:nowrap">−1.2</span> إلى 6.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>يغيّر المنحنى الملائَم اتجاهه عند 189.4 حصانًا. و17 سيارة فقط من أصل 392 أقوى من ذلك، والفترة عند 200 حصان تشمل الصفر. فالبيانات تبيّن أن المنحنى يصبح مستويًا. ولا تبيّن أنه يرتفع: <strong>الارتفاع خاصية للقطع المكافئ</strong>.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto from Section 5.1 (run that code first).
+quad &lt;- lm(mpg ~ x + I(x^2), data = auto)
+b &lt;- coef(quad); V &lt;- vcov(quad); h &lt;- c(0.7, 1, 1.5, 2)
+slope &lt;- b[2] + 2 * b[3] * h
+se &lt;- sqrt(V[2, 2] + 4 * h * V[2, 3] + 4 * h^2 * V[3, 3])
+q &lt;- qt(0.975, df.residual(quad))
+round(data.frame(hp = 100 * h, slope, se, lower = slope - q * se, upper = slope + q * se), 2)
+turn &lt;- unname(-b[2] / (2 * b[3]))
+c(turning_point = 100 * turn, cars_above = sum(auto$x &gt; turn))
+coef(lm(mpg ~ I(x - mean(x)) + I((x - mean(x))^2), data = auto))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses auto, ols, stats, x, y, np and pd from Section 5.1 (run that code first).
+quad = ols({&quot;x&quot;: x, &quot;x^2&quot;: x**2}, y)
+print(quad[&quot;table&quot;].to_string())
+b, V, q = quad[&quot;b&quot;], quad[&quot;cov&quot;], stats.t.ppf(0.975, quad[&quot;m&quot;])
+h = np.array([0.7, 1.0, 1.5, 2.0])
+slope = b[1] + 2 * b[2] * h
+se = np.sqrt(V[1, 1] + 4 * h * V[1, 2] + 4 * h**2 * V[2, 2])
+print(pd.DataFrame({&quot;hp&quot;: 100 * h, &quot;slope&quot;: slope, &quot;SE&quot;: se, &quot;lower&quot;: slope - q * se,
+                    &quot;upper&quot;: slope + q * se}).round(2).to_string(index=False))
+turn = -b[1] / (2 * b[2])
+print(f&quot;turning point {100 * turn:.1f} hp; cars above it: {np.sum(x &gt; turn)} of {len(x)}&quot;)
+c = x - x.mean()
+cen = ols({&quot;c&quot;: c, &quot;c^2&quot;: c**2}, y)
+print(f&quot;centred at {100 * x.mean():.1f} hp: linear {cen[&#x27;b&#x27;][1]:.2f}, quadratic {cen[&#x27;b&#x27;][2]:.2f}, SSE {cen[&#x27;sse&#x27;]:.1f}&quot;)
+print(f&quot;correlation of the two columns: raw {np.corrcoef(x, x**2)[0, 1]:.3f}, centred {np.corrcoef(c, c**2)[0, 1]:.3f}&quot;)</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>             estimate      SE        t    p
+(intercept)   56.9001  1.8004  31.6037  0.0
+x            -46.6190  3.1125 -14.9782  0.0
+x^2           12.3054  1.2208  10.0801  0.0
+   hp  slope   SE  lower  upper
+ 70.0 -29.39 1.47 -32.28 -26.51
+100.0 -22.01 0.84 -23.67 -20.35
+150.0  -9.70 0.83 -11.34  -8.06
+200.0   2.60 1.91  -1.16   6.36
+turning point 189.4 hp; cars above it: 17 of 392
+centred at 104.5 hp: linear -20.91, quadratic 12.31, SSE 7442.0
+correlation of the two columns: raw 0.983, centred 0.663</code></pre>
+</details>
+</div>
+<h3 data-number="5.3" id="checking-the-form"><span class="header-section-number">5.3</span> فحص الصورة</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">النموذج</th>
+<th scope="col"><span class="math inline">\(F\)</span></th>
+<th scope="col"><span class="math inline">\(p\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>mpg على <span class="math inline">\(x\)</span></td>
+<td>51.2</td>
+<td><span dir="ltr" style="white-space:nowrap">< 0.0001</span></td>
+</tr>
+<tr class="even">
+<td>mpg على <span class="math inline">\(x,\ x^2\)</span></td>
+<td>4.2</td>
+<td>0.016</td>
+</tr>
+<tr class="odd">
+<td>mpg على <span class="math inline">\(\log x\)</span></td>
+<td>15.1</td>
+<td><span dir="ltr" style="white-space:nowrap">< 0.0001</span></td>
+</tr>
+<tr class="even">
+<td>الغالونات لكل 100 ميل على <span class="math inline">\(x\)</span></td>
+<td>17.7</td>
+<td><span dir="ltr" style="white-space:nowrap">< 0.0001</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>يخفق الخط المستقيم بوضوح. وما زال النموذج التربيعي يُظهر بعض النقص في الملاءمة. ولا ينجح أي من النماذج الأربعة ذات المتغير الواحد. ومن الأسباب المحتملة أن القوة ليست الشيء الوحيد المهم؛ ويضيف الدرس 2.12 المتنبئات الأخرى.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto from Section 5.1 (run that code first).
+reset &lt;- function(model) {                   # powers of the standardized fitted values
+  d &lt;- transform(auto, f = as.vector(scale(fitted(model))))
+  anova(model, lm(update(formula(model), . ~ . + I(f^2) + I(f^3)), data = d))[2, c(&quot;F&quot;, &quot;Pr(&gt;F)&quot;)]
+}
+rbind(line = reset(lm(mpg ~ x, data = auto)), quadratic = reset(lm(mpg ~ x + I(x^2), data = auto)),
+      log_x = reset(lm(mpg ~ log(x), data = auto)), gallons = reset(lm(I(100 / mpg) ~ x, data = auto)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses reset, auto, x, y and np from Section 5.1 (run that code first).
+gp100 = 100 / y                              # gallons per 100 miles
+print(&quot;mpg on x:            &quot;, reset({&quot;x&quot;: x}, y))
+print(&quot;mpg on x, x^2:       &quot;, reset({&quot;x&quot;: x, &quot;x^2&quot;: x**2}, y))
+print(&quot;mpg on log x:        &quot;, reset({&quot;log x&quot;: np.log(x)}, y))
+print(&quot;gallons/100 mi on x: &quot;, reset({&quot;x&quot;: x}, gp100))</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>mpg on x:             F = 51.19 on 2 and 388 df, p = 1.9e-20
+mpg on x, x^2:        F = 4.19 on 2 and 387 df, p = 0.016
+mpg on log x:         F = 15.10 on 2 and 388 df, p = 4.8e-07
+gallons/100 mi on x:  F = 17.74 on 2 and 388 df, p = 4.2e-08</code></pre>
+</details>
+</div>
+<h3 data-number="5.4" id="omitting-or-including-a-simulation"><span class="header-section-number">5.4</span> الحذف أو الإدخال: محاكاة</h3>
+<p>الحقيقة هي <span class="math inline">\(y = x + \gamma z + \varepsilon\)</span> مع <span class="math inline">\(n = 50\)</span> و<span class="math inline">\(\sigma = 1\)</span> و<span class="math inline">\(r = 0.7\)</span>. والخطأ المعياري الحقيقي لـ <span class="math inline">\(\hat\gamma\)</span> هو 0.198.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col"><span class="math inline">\(\gamma\)</span></th>
+<th scope="col">النموذج</th>
+<th scope="col">المتوسط</th>
+<th scope="col">الانحراف المعياري</th>
+<th scope="col"><span dir="ltr" style="white-space:nowrap">RMSE</span></th>
+<th scope="col">التغطية</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1</td>
+<td><span class="math inline">\(x\)</span> فقط</td>
+<td>1.071</td>
+<td>0.142</td>
+<td>0.158</td>
+<td>92.2%</td>
+</tr>
+<tr class="even">
+<td>0.1</td>
+<td><span class="math inline">\(x\)</span> و<span class="math inline">\(z\)</span></td>
+<td>1.001</td>
+<td>0.198</td>
+<td>0.198</td>
+<td>95.1%</td>
+</tr>
+<tr class="odd">
+<td>0.5</td>
+<td><span class="math inline">\(x\)</span> فقط</td>
+<td>1.351</td>
+<td>0.142</td>
+<td>0.378</td>
+<td>36.4%</td>
+</tr>
+<tr class="even">
+<td>0.5</td>
+<td><span class="math inline">\(x\)</span> و<span class="math inline">\(z\)</span></td>
+<td>1.001</td>
+<td>0.198</td>
+<td>0.198</td>
+<td>95.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>في الحالة <span class="math inline">\(\gamma = 0.1\)</span> يكون خطأ النموذج القصير أصغر، كما تقول النظرية 2.11.3، لكن فتراته تخطئ مستواها منذ الآن. وفي الحالة <span class="math inline">\(\gamma = 0.5\)</span> يعطي تقديرًا دقيقًا للعدد الخاطئ.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Self-contained: y = x + g z + error; the slope of x with and without z.
+n &lt;- 50; R &lt;- 10000; r &lt;- 0.7
+set.seed(2026)
+std &lt;- function(v) (v - mean(v)) / sqrt(mean((v - mean(v))^2))
+x &lt;- std(rnorm(n)); v &lt;- std(resid(lm(rnorm(n) ~ x)))
+z &lt;- r * x + sqrt(1 - r^2) * v               # correlation exactly 0.7
+E &lt;- matrix(rnorm(n * R), n, R)
+check &lt;- function(X, g) {
+  C &lt;- solve(crossprod(X)); Y &lt;- x + g * z + E; b &lt;- C %*% crossprod(X, Y); m &lt;- n - ncol(X)
+  se &lt;- sqrt(colSums((Y - X %*% b)^2) / m * C[2, 2])
+  c(mean = mean(b[2, ]), SD = sd(b[2, ]), RMSE = sqrt(mean((b[2, ] - 1)^2)),
+    coverage = mean(abs(b[2, ] - 1) &lt; qt(0.975, m) * se))
+}
+for (g in c(0.1, 0.5)) print(round(rbind(x_only = check(cbind(1, x), g), x_and_z = check(cbind(1, x, z), g)), 3))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Self-contained: y = x + g z + error; the slope of x with and without z.
+import numpy as np
+from scipy import stats
+
+n, R, r = 50, 100_000, 0.7
+rng = np.random.default_rng(2026)
+u, v = rng.standard_normal((2, n)); u -= u.mean(); v -= v.mean()
+u /= np.sqrt(np.mean(u**2)); v -= np.mean(u * v) * u; v /= np.sqrt(np.mean(v**2))
+x, z = u, r * u + np.sqrt(1 - r**2) * v      # mean 0, variance 1, correlation exactly 0.7
+E = rng.standard_normal((R, n))
+for g in (0.1, 0.5):
+    Y = x + g * z + E
+    for name, X in {&quot;x only&quot;: np.column_stack([np.ones(n), x]), &quot;x and z&quot;: np.column_stack([np.ones(n), x, z])}.items():
+        C = np.linalg.inv(X.T @ X); b = Y @ X @ C; m = n - X.shape[1]
+        s2 = ((Y - b @ X.T)**2).sum(axis=1) / m
+        cover = np.mean(abs(b[:, 1] - 1) &lt; stats.t.ppf(0.975, m) * np.sqrt(s2 * C[1, 1]))
+        print(f&quot;g = {g}, {name:7s}: mean {b[:, 1].mean():.3f}, SD {b[:, 1].std():.3f}, &quot;
+              f&quot;RMSE {np.sqrt(np.mean((b[:, 1] - 1)**2)):.3f}, coverage {cover:.3f}&quot;)</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>g = 0.1, x only : mean 1.071, SD 0.142, RMSE 0.158, coverage 0.922
+g = 0.1, x and z: mean 1.001, SD 0.198, RMSE 0.198, coverage 0.951
+g = 0.5, x only : mean 1.351, SD 0.142, RMSE 0.378, coverage 0.364
+g = 0.5, x and z: mean 1.001, SD 0.198, RMSE 0.198, coverage 0.951</code></pre>
+</details>
+</div>
+<h3 data-number="5.5" id="try-it"><span class="header-section-number">5.5</span> جرّب بنفسك</h3>
+<div class="concept-box" id="esa-poly-lab" data-locale="ar" aria-labelledby="esa-poly-title" style="min-width:0;overflow-wrap:anywhere">
+<p class="esa-box-title" id="esa-poly-title"><strong>مستكشف تفاعلي: الدرجة والاستقراء الخارجي</strong></p>
+<p>الأميال للغالون على قوى القوة، 392 سيارة. اختر الدرجة والقوة التي يُقرأ المنحنى عندها.</p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+<label style="flex:1 1 130px">الدرجة (من 1 إلى 8)<input id="esa-poly-degree" type="number" min="1" max="8" step="1" value="2" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">القوة بالحصان (من 30 إلى 300)<input id="esa-poly-hp" type="number" min="30" max="300" step="any" value="100" style="display:block;width:100%;max-width:150px"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-poly-edge">260 حصانًا</button>
+<button type="button" class="btn btn-outline" id="esa-poly-five">الدرجة 5</button>
+<button type="button" class="btn btn-outline" id="esa-poly-reset">إعادة الضبط</button>
+</div>
+<p id="esa-poly-status" role="status" aria-live="polite"></p>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="النتائج لهذه الدرجة وهذه القوة">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>النتائج لهذا الاختيار</caption>
+<thead><tr><th scope="col">الكمية</th><th scope="col">القيمة</th></tr></thead>
+<tbody id="esa-poly-table"></tbody>
+</table>
+</div>
+<figure style="margin:0;max-width:460px"><svg id="esa-poly-chart" viewBox="0 0 360 208" role="img" aria-label="كثيرة الحدود الملائَمة للأميال للغالون مقابل القوة" style="width:100%;height:auto"></svg>
+<figcaption>الأميال للغالون مقابل القوة. الأجزاء المتقطعة من المنحنى تقع خارج البيانات. الأزرق: القوة المختارة. البيانات: Auto MPG، <span dir="ltr" style="white-space:nowrap">Quinlan (1993), CC BY 4.0</span>.</figcaption>
+</figure>
+</div>
+<script src="/js/polynomial-degree-lab.js" defer></script>
+<p>قارن الدرجة 2 بالدرجة 5 عند 260 حصانًا. المتوسطان الملائَمان هما 18.9 و58.0 ميلًا للغالون، مع أن النموذجين يصفان السيارات المشاهدة بالجودة نفسها تقريبًا.</p>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«الانحدار الذي فيه <span class="math inline">\(x^2\)</span> ليس نموذجًا خطيًا.»</strong> — هو خطي في المعاملات، وهذا ما تحتاج إليه المربعات الصغرى.</li>
+<li><strong>«معامل <span class="math inline">\(x\)</span> هو أثر <span class="math inline">\(x\)</span>.»</strong> — عندما يكون <span class="math inline">\(x^2\)</span> في النموذج فهو الميل عند <span class="math inline">\(x = 0\)</span>.</li>
+<li><strong>«الحد التربيعي دال، إذن هناك قيمة مثلى.»</strong> — يبيّن <span class="math inline">\(\beta_2\)</span> الدال وجود انحناء. أما نقطة تغيّر الاتجاه فتحتاج إلى بيانات على جانبيها.</li>
+<li><strong>«<span class="math inline">\(R^2\)</span> مرتفع، إذن الصورة صحيحة.»</strong> — للخط المستقيم <span class="math inline">\(R^2 = 0.61\)</span>، وهو يخفق في اختبار RESET مع <span class="math inline">\(F = 51\)</span>.</li>
+<li><strong>«RESET غير دال، إذن لا ينقص أي متغير.»</strong> — لا يستجيب الاختبار لمتغير محذوف ذي أثر خطي إذا كان متوسط ذلك المتغير خطيًا في المتنبئات.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li>حدود كثيرة الحدود أعمدة عادية. اذكر الميول عند قيم مختارة، مع فتراتها.</li>
+<li>يغيّر التمركز المعامل الخطي، لا المنحنى.</li>
+<li>أبقِ الدرجة منخفضة، وأبقِ القوى الأدنى، ولا تستقرئ خارج البيانات.</li>
+<li>حذف عمود مهم يجعل المعاملات الأخرى متحيزة ويرفع <span class="math inline">\(\hat\sigma^2\)</span>؛ وإضافة عمود غير مهم تكلّف دقة.</li>
+<li>لا يقلل الحذف متوسط مربع الخطأ إلا إذا كان الأثر المحذوف أصغر من خطئه المعياري، وتفقد الفترات عندئذ شيئًا من تغطيتها مع ذلك.</li>
+<li>يفحص RESET صورة المتوسط. ولا يغني عن المعرفة بالموضوع فيما يخص المتغيرات الناقصة.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> أ. تمارين مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). في نموذج للمحصول معاملا السماد <span class="math inline">\(x\)</span> هما 8 لـ <span class="math inline">\(x\)</span> و<span dir="ltr" style="white-space:nowrap">−0.5</span> لـ <span class="math inline">\(x^2\)</span>. أوجد الميل عند <span class="math inline">\(x = 2\)</span> ونقطة تغيّر الاتجاه. ومتى تستحق هذه النقطة أن تُذكر؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>الميل عند 2 هو <span class="math inline">\(8 - 2\cdot0.5\cdot2 = 6\)</span>. ونقطة تغيّر الاتجاه هي <span class="math inline">\(8/(2\cdot0.5) = 8\)</span>. وهي تستحق الذكر إذا وُجدت مشاهدات كافية على جانبي 8، مع فترة تبيّن مقدار عدم اليقين فيها.</p>
+</details>
+<p><strong>أ.2</strong> (★★). يحذف زميل <span class="math inline">\(x\)</span> لأن قيمة <span class="math inline">\(p\)</span> له هي 0.6 ويُبقي <span class="math inline">\(x^2\)</span>. ماذا يفترض ذلك؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>يفترض أن الميل صفر تمامًا عند <span class="math inline">\(x = 0\)</span>. فقيمة <span class="math inline">\(p\)</span> لـ <span class="math inline">\(x\)</span> بوجود <span class="math inline">\(x^2\)</span> تختبر هذا ولا شيء غيره، وهي تتغير عندما تُنقل نقطة الصفر لـ <span class="math inline">\(x\)</span>. وما لم يكن لـ <span class="math inline">\(x = 0\)</span> معنى خاص ينبغي أن يبقى الحدان.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> ب. تمارين رياضية</h3>
+<p><strong>ب.1</strong> (★★). بيّن أن تمركز <span class="math inline">\(x\)</span> عند <span class="math inline">\(a\)</span> يغيّر <span class="math inline">\(\beta_1\)</span> إلى <span class="math inline">\(\beta_1 + 2\beta_2 a\)</span> ولا يغيّر <span class="math inline">\(\beta_2\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>عوّض بـ <span class="math inline">\(x = x^* + a\)</span>. يصبح المتوسط <span class="math display">\[(\beta_0 + \beta_1 a + \beta_2 a^2) + (\beta_1 + 2\beta_2 a)\,x^* + \beta_2 x^{*2}.\]</span> وبأعداد القسم 5.2: <span class="math display">\[-46.619 + 2\cdot12.305\cdot1.0447 = -20.91,\]</span> وهو المعامل الممركز في المخرجات.</p>
+</details>
+<p><strong>ب.2</strong> (★★). للمتغيرات في محاكاة القسم 5.4 المتوسط 0 والتباين 1 (المقام <span class="math inline">\(n\)</span>). احسب تحيز التقدير القصير والخطأ المعياري الحقيقي لـ <span class="math inline">\(\hat\gamma\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>هنا <span class="math inline">\(S_{xx} = S_{zz} = 50\)</span>، ولذلك التحيز هو <span class="math inline">\(\gamma r = 0.7\gamma\)</span>: أي 0.07 و0.35. والخطأ المعياري هو <span class="math display">\[\frac{1}{\sqrt{50\,(1 - 0.49)}} = 0.198.\]</span> فقيمة التعادل لـ <span class="math inline">\(|\gamma|\)</span> هي إذن 0.198، وتقع بين حالتي الجدول.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> ج. تمارين تطبيقية</h3>
+<p><strong>ج.1</strong> (★★). اختبر الدرجات 3 و4 و5 معًا مقابل الدرجة 2 باستخدام قيم SSE في القسم 5.1. ودرجات حرية النموذج الكامل 386.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math display">\[F = \frac{(7442.0 - 7223.4)/3}{7223.4/386} = \frac{72.87}{18.71} = 3.89,\]</span> مع <span class="math inline">\(p = 0.009\)</span>. فالحدود العليا معًا تحسّن الملاءمة فعلًا، مع أن الحدين 3 و4 غير دالين عند دخولهما. وهذا ضعف في التوقف عند أول حد غير دال.</p>
+</details>
+<p><strong>ج.2</strong> (★★). استخدم النموذج التربيعي لحساب الميل عند 120 حصانًا، لكل 100 حصان.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math display">\[-46.619 + 2\cdot12.305\cdot1.2 = -17.09.\]</span> بين السيارات القريبة من 120 حصانًا ترافق زيادة 10 أحصنة نحو 1.7 ميل أقل للغالون.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 8, Regression Models for Quantitative and Qualitative Predictors.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 7, Polynomial Regression Models.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Ramsey, J. B. (1969). Tests for specification errors in classical linear least-squares regression analysis. <em>Journal of the Royal Statistical Society, Series B</em>, 31(2), 350–371.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/interaction-terms/">→ الدرس 2.10: حدود التفاعل</a> <a class="btn" href="/ar/courses/regression/module-2/case-study/">الدرس 2.12: دراسة حالة ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+</style>

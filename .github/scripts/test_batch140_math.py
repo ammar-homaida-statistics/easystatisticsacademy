@@ -107,7 +107,7 @@ class Glossary(unittest.TestCase):
         for p in ("","/ar"):
             t=page(p+"/glossary/")
             for i in ("confidence-level","false-discovery-rate","prediction-interval","heteroscedasticity","consistency","sufficiency","asymptotic","delta-method","method-of-moments","shrinkage"):self.assertEqual(t.count('<div id="%s">'%i),1,i)
-        for u in ("/glossary/","/ar/glossary/","/foundations/","/ar/foundations/","/ar/"):self.assertIn("127",text(page(u)),u);self.assertNotRegex(text(page(u)),r"\b82 (terms|statistical|مصطلح)")
+        for u in ("/glossary/","/ar/glossary/","/foundations/","/ar/foundations/","/ar/"):self.assertIn("139",text(page(u)),u);self.assertNotRegex(text(page(u)),r"\b82 (terms|statistical|مصطلح)")
 
 class RightToLeft(unittest.TestCase):
     """In right-to-left text "1/n" is shown as "n/1", "−5" as "5−" and "mean(x)" with moved brackets, unless the expression is in an LTR element."""

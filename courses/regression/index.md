@@ -111,7 +111,8 @@ structured_data: course
     <div class="card">
       <h3>Module 5: Advanced Methods</h3>
       <p>Ridge, Liu, and Liu-type estimators, lasso, elastic net, and principal component regression.</p>
-      <p class="muted-mini">Status: In preparation</p>
+      <p class="muted-mini">Status: In progress · 1 lesson available</p>
+      <a class="card-foot" href="/courses/regression/module-5/">Open Module 5 →</a>
     </div>
 
   </div>

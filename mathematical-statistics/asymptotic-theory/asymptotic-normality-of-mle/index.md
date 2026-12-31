@@ -201,7 +201,7 @@ The variance depends on Fisher information.
   <p>
     <strong>Step 5.</strong> Slutsky’s theorem combines the two. The limit is normal with variance I₁/I₁² = 1/I₁.
     This is a sketch: a full proof must also show that the MLE is consistent and that the remainder of the expansion vanishes.
-    The regularity conditions are used for exactly these two points.
+    The regularity conditions are needed for both points. They are also used in the steps above: they give the score its mean 0 and its variance I₁ in step 3, and the limit I₁ of the averaged curvature in step 4.
   </p>
 
   <p class="muted-mini">

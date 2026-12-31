@@ -195,7 +195,7 @@ translation_pair: information-and-mle-connection-preview
     <div class="card">
       <h3>Information controls precision</h3>
       <p style="margin:0;">
-        Larger information → tighter normal approximation.
+        Larger information → a narrower limiting distribution. This does not make the normal approximation more accurate. In 100 Bernoulli trials, p = 0.01 has far more information per trial than p = 0.5 (101 against 4). Yet the interval p̂ ± 1.96 SE covers p in only 63.3% of samples, against 94.3% for p = 0.5.
       </p>
     </div>
 

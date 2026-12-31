@@ -88,7 +88,7 @@ structured_data: course
     <div class="card">
       <h3>الوحدة 2: الانحدار المتعدد</h3>
       <p>الصياغة المصفوفية، وخصائص مقدِّر المربعات الصغرى العادية، واختبارات الفرضيات، وتحليل التباين، والمتنبئات الفئوية.</p>
-      <p class="muted-mini">الحالة: مكتملة بالإنجليزية (12 درسًا) · بالعربية 9 دروس (2.1 إلى 2.9)</p>
+      <p class="muted-mini">الحالة: مكتملة · 12 درسًا متاحة من أصل 12</p>
       <a class="card-foot" href="/ar/courses/regression/module-2/">افتح الوحدة 2 ←</a>
     </div>
 
@@ -109,7 +109,8 @@ structured_data: course
     <div class="card">
       <h3>الوحدة 5: طرق متقدمة</h3>
       <p>مقدِّرات ريدج وليو ونوع ليو، ولاسو، والشبكة المرنة، وانحدار المركبات الرئيسة.</p>
-      <p class="muted-mini">الحالة: قيد الإعداد</p>
+      <p class="muted-mini">الحالة: قيد الإعداد · درس واحد متاح بالإنجليزية</p>
+      <a class="card-foot" href="/courses/regression/module-5/" hreflang="en">افتح الوحدة 5 (بالإنجليزية) ←</a>
     </div>
 
   </div>

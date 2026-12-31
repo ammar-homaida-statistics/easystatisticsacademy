@@ -61,7 +61,7 @@ translation_pair: efficiency-and-comparing-estimators
       </div>
 
       <p class="muted-mini">
-        Smaller variance (or MSE) implies greater precision.
+        Smaller variance means greater precision. A smaller MSE means a smaller average squared error, bias included.
       </p>
     </div>
   </div>

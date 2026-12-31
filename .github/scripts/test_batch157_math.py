@@ -80,7 +80,7 @@ class ArabicLessons(unittest.TestCase):
     def both(self):
         for l in LESSONS:yield l,raw(M2[1:]+l+"/index.html"),raw("ar"+M2+l+"/index.html")
     def test_pairs_and_links(self):
-        rows=pairs(ROOT);home=page("/ar/");hub=page("/ar"+M2);self.assertIn(("regression-module-2-hub",M2,"/ar"+M2),rows);self.assertEqual(hub.count("(بالإنجليزية)"),3);self.assertEqual(hub.count('hreflang="en"'),3);self.assertEqual(re.findall(r"<h3>(2\.\d+) ",hub),re.findall(r"<h3>(2\.\d+) ",page(M2)))
+        rows=pairs(ROOT);home=page("/ar/");hub=page("/ar"+M2);self.assertIn(("regression-module-2-hub",M2,"/ar"+M2),rows);self.assertEqual(hub.count("(بالإنجليزية)"),0);self.assertEqual(hub.count('hreflang="en"'),0);self.assertEqual(re.findall(r"<h3>(2\.\d+) ",hub),re.findall(r"<h3>(2\.\d+) ",page(M2)))
         self.assertIn('href="/ar%s"'%M2,page("/ar/courses/regression/"));self.assertIn('href="/ar%sfrom-one-to-many-predictors/">التالي'%M2,raw("ar/courses/regression/module-1/case-study/index.html"));self.assertIn('href="/ar%s" lang="ar"'%M2,page(M2))
         for l,e,a in self.both():
             u=M2+l+"/";self.assertIn(("course-"+l,u,"/ar"+u),rows);self.assertEqual((front(e,"translation_pair"),front(a,"translation_pair")),("course-"+l,)*2);self.assertEqual((front(a,"lang"),front(a,"permalink")),("ar","/ar"+u));self.assertTrue(70<=len(front(a,"description"))<=200)
@@ -147,7 +147,7 @@ class Related(unittest.TestCase):
             if l.startswith("  - "):cls.map[k].append(l[4:])
             else:k=l.rstrip(":");assert k not in cls.map,k;cls.map[k]=[]
     def test_every_lesson_has_two_links_to_other_sections(self):
-        en={r[1] for r in pairs(ROOT)};want={u for u in en if re.fullmatch(r"/(probability|inference)/[^/]+/[^/]+/",u) and not u.endswith("/summary/")};self.assertEqual(set(self.map),want);self.assertEqual(len(want),130)
+        en={r[1] for r in pairs(ROOT)};want={u for u in en if re.fullmatch(r"/(probability|inference|modeling|mathematical-statistics)/[^/]+/[^/]+/",u) and not u.endswith("/summary/")};self.assertEqual(set(self.map),want);self.assertEqual(len(want),223)
         for k,v in self.map.items():
             self.assertEqual(len(set(v)),2,k);s=page(k)
             for x in v:self.assertIn(x,en,k);self.assertNotEqual(x.split("/")[1],k.split("/")[1]);self.assertEqual(x.strip("/").count("/"),2);self.assertNotIn('href="%s"'%x,s,"the lesson already links to it")

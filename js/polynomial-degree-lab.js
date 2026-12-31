@@ -3,7 +3,7 @@
    Orthogonal polynomials by the three-term recurrence: p(k+1) = (x - a_k) p(k) - b_k p(k-1). Coefficients are c_k = <p_k,y>/<p_k,p_k>,
    so SSE falls by c_k^2 <p_k,p_k>, the t statistic of the highest term is c_k sqrt(<p_k,p_k>)/s, and the variance of the fitted
    mean at x is s^2 times the sum of p_k(x)^2/<p_k,p_k>. AIC = n log(SSE/n) + n(1 + log 2 pi) + 2(degree + 2), as in R.
-   Pure math is exposed on window.esaPoly before any DOM work. */
+   Pure math is exposed on window.esaPoly before any DOM work. Arabic labels with data-locale="ar" (batch #160). */
 (function(){
 "use strict";
 const DATA="46:26,26|48:43.1,43.4,44.3|49:29|52:29,31,32.8,44|53:33,33|54:23|58:36,39.1|60:24.5,27,35.1,36.1,38.1|61:32|62:29.8,37.7|63:30.5,34.7,38|64:39|65:29.9,31,31.8,32,34.1,34.4,37,37.2,40.8,46.6|66:36.1|67:26,30,30,31,31,32,32.3,33.8,36.4,38,38,44.6|68:29.5,30,31,31.5,34.1,37|69:26,35,37.3|70:26,29,29,30,32,32.1,33.5,34,34.2,34.5,36,39.4|71:25,27.2,29.5,31.5,31.9|72:15,15,21,22,26.5,32.4|74:31.6,33,36|75:24,24,25,26,26,28,28,29,30.9,31.3,32.2,32.4,33.7,36|76:22,30,30.7,41.5|77:25.4|78:18,23,26,29,30.5,34.3|79:26,28|80:25,26,27.4,28,28.1,30,35.7|81:24,25|82:31|83:23,27,29,33.5|84:26.6,27.2,29,30,32,36|85:17.6,19,19.8,20.2,20.8,21,23.8,31,38|86:21,22,23,27,28|87:21,25|88:18,18,19,19,20,20.2,22.3,23,24.5,25.1,26.4,27,27,27,27,28,34,35,36|89:25.5|90:18,19,19.1,19.4,20,20.2,21,22.5,23.9,24,24.3,26,27,27,28,28,28,28.4,29.8,33.5|91:20|92:24,25,25.8,26,28,37|93:26|94:22|95:17.5,18,19,20,20.5,21.1,22,23,23,24,24,25,25,27.5|96:24,25.5,32|97:18,18,19,22,23,23.9,24,24,27.2|98:18.5,22|100:15,16,16,17,18,18,18,19,19,19,19,20,20,20.5,22,23.7,32.9|102:20|103:20.3|105:16,16,18,18,18,19.2,20.5,20.6,22,23.2,26.6,27.9|107:21|108:19|110:15,16,17,17,17.5,18,18.5,18.6,19.9,20,20.6,21,21.5,21.5,22.4,23.5,24,25|112:18,19,22|113:26|115:21.5,21.6,25,26.8,28.8|116:25.4|120:15.5,16.5,18.1,24.2|122:20|125:17,19.2,23|129:13,17.6|130:13,13,15,17,18|132:32.7|133:16.2|135:18.2|137:14|138:16.5|139:18.1,20.2|140:13,14,16,17,17.5,17.5,19.4|142:15.5|145:13,13,15,15,15.5,17.5,19.2|148:14|149:16|150:11,13,13,13,13,14,14,14,14,14,14,15,15,15,15,15,16,16,16,17,18,18.5|152:14.5|153:14,14|155:13,16.9|158:13|160:12,14|165:13,14,15,17.7|167:12|170:13,13,15,15.5,16|175:13,13,13,14,14|180:11,12,12,16,16.5|190:13,15,15.5|193:9|198:12,15|200:10|208:11|210:11|215:10,13,14|220:14|225:12,14,14|230:16";
@@ -49,11 +49,11 @@ const root=document.getElementById("esa-poly-lab");
 if(!root)return;
 const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg",F={degree:$("esa-poly-degree"),hp:$("esa-poly-hp")};
 const status=$("esa-poly-status"),body=$("esa-poly-table"),svg=$("esa-poly-chart");
-const num=e=>e.value.trim()===""?NaN:Number(e.value),fix=(v,d)=>v.toFixed(d).replace("-","−");
+const num=e=>e.value.trim()===""?NaN:Number(e.value),fix=(v,d)=>v.toFixed(d).replace("-","−"),AR=root.dataset.locale==="ar";
 function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;return e;}
 function draw(f,hp,r){
  const W=360,L=30,R=12,T=12,B=186,X=v=>L+(v-30)/270*(W-L-R),Y=v=>B-Math.max(-5,Math.min(55,v))/50*(B-T);
- svg.appendChild(el("title",{},"Miles per gallon against horsepower with the fitted curve"));
+ svg.appendChild(el("title",{},AR?"الأميال للغالون مقابل القوة مع المنحنى الملائَم":"Miles per gallon against horsepower with the fitted curve"));
  const clip=el("clipPath",{id:"esa-poly-clip"});clip.appendChild(el("rect",{x:L,y:T,width:W-L-R,height:B-T}));svg.appendChild(clip);
  const g=el("g",{"clip-path":"url(#esa-poly-clip)"});svg.appendChild(g);
  for(const v of [0,10,20,30,40,50]){svg.appendChild(el("line",{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:"currentColor","stroke-opacity":v?".12":".7"}));svg.appendChild(el("text",{x:L-5,y:Y(v)+4,"text-anchor":"end","font-size":11,fill:"currentColor"},v));}
@@ -67,11 +67,14 @@ function draw(f,hp,r){
 function render(){
  body.replaceChildren();svg.replaceChildren();
  const d=num(F.degree),hp=num(F.hp),r=analyze(d,hp);
- if(!r){status.textContent="Enter a degree from 1 to 8 and a horsepower from 30 to 300.";return;}
+ if(!r){status.textContent=AR?"أدخل درجة من 1 إلى 8 وقوة من 30 إلى 300 حصان.":"Enter a degree from 1 to 8 and a horsepower from 30 to 300.";return;}
  const rows=[["SSE",r.sse.toFixed(1)],["AIC",r.aic.toFixed(1)],["Highest term: t",fix(r.t,2)],["Highest term: p",r.p<0.001?"< 0.001":r.p.toFixed(3)],["Fitted mean mpg",fix(r.y,1)],["95% interval",fix(r.lower,1)+" to "+fix(r.upper,1)],["Slope per 100 hp",fix(r.slope,1)]];
- for(const [a,b] of rows){const tr=document.createElement("tr"),th=document.createElement("th"),td=document.createElement("td");th.scope="row";th.textContent=a;td.textContent=b;tr.append(th,td);body.appendChild(tr);}
+ if(AR)["SSE","AIC","الحد الأعلى: t","الحد الأعلى: p","متوسط الأميال للغالون الملائَم","فترة 95%","الميل لكل 100 حصان"].forEach((v,i)=>{rows[i][0]=v;});
+ if(AR)rows[5][1]="["+fix(r.lower,1)+", "+fix(r.upper,1)+"]";
+ for(const [a,b] of rows){const tr=document.createElement("tr"),th=document.createElement("th"),td=document.createElement("td");th.scope="row";th.textContent=a;td.textContent=b;if(AR)td.dir="ltr";tr.append(th,td);body.appendChild(tr);}
  draw(fit(d),hp,r);
- status.textContent="Degree "+d+" at "+hp+" hp. "+(r.inside?"This value lies inside the data (46 to 230 hp).":"This value lies outside the data (46 to 230 hp): the result is an extrapolation, and the interval assumes that the polynomial still holds there.");
+ if(AR)status.textContent="الدرجة "+d+" عند "+hp+" حصان. "+(r.inside?"تقع هذه القيمة داخل البيانات (من 46 إلى 230 حصانًا).":"تقع هذه القيمة خارج البيانات (من 46 إلى 230 حصانًا): فالنتيجة استقراء خارجي، وتفترض الفترة أن كثيرة الحدود ما زالت صحيحة هناك.");
+ else status.textContent="Degree "+d+" at "+hp+" hp. "+(r.inside?"This value lies inside the data (46 to 230 hp).":"This value lies outside the data (46 to 230 hp): the result is an extrapolation, and the interval assumes that the polynomial still holds there.");
 }
 for(const k in F)F[k].addEventListener("input",render);
 const load=v=>{for(const k in v)F[k].value=String(v[k]);render();};

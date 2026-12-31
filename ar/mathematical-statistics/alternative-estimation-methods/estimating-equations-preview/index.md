@@ -151,7 +151,7 @@ math: true
   </div>
   <div class="card">
     <div class="esa-math-ltr" dir="ltr">\[
-    A = \mathbb{E}\!\left[-\frac{\partial\psi}{\partial\theta}\right]
+    A = -\frac{d}{d\theta}\,\mathbb{E}[\psi(X,\theta)]
     \]</div>
   </div>
   <div class="card">
@@ -161,6 +161,9 @@ math: true
   </div>
   <p>
     وكلاهما محسوب عند θ₀. وإذا كانت ψ درجة نموذج صحيح، فإن <span dir="ltr" style="white-space:nowrap">A = B = I₁(θ₀)</span>، ويُختزل التباين إلى <span dir="ltr" style="white-space:nowrap">1/I₁(θ₀)</span>.
+  </p>
+  <p>
+    <strong>خذ التوقع أولًا ثم المشتقة.</strong> إذا كانت ψ ملساء فالترتيب غير مهم. أما في حالة الوسيط فهو مهم: ψ إشارة، ولذلك مشتقتها هي نفسها 0 حيثما وُجدت، وهذا يعطي <span dir="ltr" style="white-space:nowrap">A = 0</span>. لكن التوقع أملس: فهو <span dir="ltr" style="white-space:nowrap">1 − 2F(θ)</span>، حيث F دالة التوزيع التراكمي للبيانات. وبالكثافة f نحصل على <span dir="ltr" style="white-space:nowrap">A = 2f(θ₀)</span> و<span dir="ltr" style="white-space:nowrap">B = 1</span>، فيكون التباين <span dir="ltr" style="white-space:nowrap">1/(4f(θ₀)²)</span>. وللبيانات الطبيعية مع <span dir="ltr" style="white-space:nowrap">σ = 1</span> يساوي 1.571، مقابل 1 للمتوسط.
   </p>
   <div class="card">
     <strong>مثال.</strong> متوسط الأعداد 0 و1 و2 و5 و12 هو 4. وتعطي معادلة الدرجة لنموذج بواسون <span dir="ltr" style="white-space:nowrap">θ̂ = 4</span>، والخطأ المعياري لبواسون هو <span dir="ltr" style="white-space:nowrap">√(4/5) = 0.894</span>. وتباين البيانات بالقاسم n هو 18.8 وليس 4، ولذلك يكون الخطأ المعياري بصيغة الشطيرة <span dir="ltr" style="white-space:nowrap">√(18.8/5) = 1.939</span>. التقدير هو نفسه، أما الخطأ المعياري المبني على النموذج فأصغر مما ينبغي.

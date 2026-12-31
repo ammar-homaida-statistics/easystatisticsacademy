@@ -1,0 +1,648 @@
+---
+layout: default
+title: "حدود التفاعل — مقرر الانحدار، الدرس 2.10"
+description: "درس بمستوى جامعي في التفاعلات في الانحدار: ميول مختلفة للمجموعات، وميول شرطية مع فتراتها، والتمركز، ومبدأ التسلسل الهرمي، مع R وPython."
+permalink: /ar/courses/regression/module-2/interaction-terms/
+lang: ar
+sidebar: false
+math: true
+learning_resource: true
+translation_pair: course-interaction-terms
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span> <span class="badge">تحليل الانحدار</span> <span class="badge">الوحدة 2 · الانحدار المتعدد</span> <span class="badge">الدرس 2.10</span>
+    </div>
+    <h1>الدرس 2.10 — حدود التفاعل</h1>
+    <p><a href="/courses/regression/module-2/interaction-terms/" lang="en" dir="ltr">English version</a></p>
+    <p><a href="/ar/courses/regression/module-2/interaction-terms/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية</a></p>
+    {% include lab-noscript.html %}
+    <p class="lead">ماذا يفعل حاصل ضرب متنبئين بالنموذج، ولماذا يتغير معنى المعاملات المنفردة، ولماذا يجب أن تبقى الآثار الرئيسية.</p>
+    <p class="muted-mini">المستوى: متوسط · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: الدرس 2.9 · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span> ومحاكاة</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/">دروس الوحدة 2</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-2-10.py">نص Python البرمجي</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-2-10.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example">مثال محلول</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تلائم نموذجًا تختلف فيه الميول بين المجموعات وتفسره؛</li>
+<li>تحسب ميل متنبئ عند قيمة مختارة لمتنبئ آخر، مع فترة ثقة؛</li>
+<li>تشرح معنى معاملي المتنبئين المنفردين عندما يكون حاصل ضربهما في النموذج؛</li>
+<li>تذكر ما الذي يغيّره التمركز وما الذي لا يغيّره؛</li>
+<li>تبرر مبدأ التسلسل الهرمي.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>في <a href="/ar/courses/regression/module-2/categorical-predictors/">الدرس 2.9</a> كانت خطوط المناطق الثلاث متوازية. اسمح لكل منطقة بميل خاص بها، فيقفز معامل اليابان من 2.3 إلى 11.1 ميلًا للغالون، مع <span class="math inline">\(p = 0.002\)</span>. وانقل نقطة الصفر للوزن إلى متوسطه، فيصبح المعامل نفسه <span dir="ltr" style="white-space:nowrap">−0.4</span> مع <span class="math inline">\(p = 0.75\)</span>. والبيانات والنموذج والخطوط الملائَمة هي نفسها تمامًا.</p>
+<p>لا خطأ في البرنامج. فعندما يكون في النموذج حاصل ضرب يجيب معامل المتنبئ المنفرد عن سؤال أضيق من السؤال السابق.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(x,\ z\)</span></td>
+<td>متنبئان؛ و<span class="math inline">\(xz\)</span> حاصل ضربهما، وهو حد التفاعل</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(d_j\)</span></td>
+<td>المتغير المؤشر للمجموعة <span class="math inline">\(j\)</span>، والمجموعة 1 هي المرجع</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\theta(z)\)</span></td>
+<td>ميل <span class="math inline">\(x\)</span> عند القيمة <span class="math inline">\(z\)</span> (الميل الشرطي)</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(v_{jl}\)</span></td>
+<td>التغاير المقدَّر بين <span class="math inline">\(\hat\beta_j\)</span> و<span class="math inline">\(\hat\beta_l\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(m\)</span></td>
+<td>درجات حرية البواقي</td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>الافتراضات المستخدمة في هذا الدرس</strong>
+</p>
+<p>النموذج خطي في معاملاته، ولذلك تنطبق جميع نتائج الدروس من 2.3 إلى 2.8 مع <span class="math inline">\(xz\)</span> بوصفه عمودًا إضافيًا في <span class="math inline">\(\mathbf{X}\)</span>. تحتاج التقديرات إلى A0، والتباينات إلى <span dir="ltr" style="white-space:nowrap">A0–A3</span>، والاختبارات والفترات إلى <span dir="ltr" style="white-space:nowrap">A0–A4</span>.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<h3 data-number="4.1" id="different-slopes-for-different-groups"><span class="header-section-number">4.1</span> ميول مختلفة لمجموعات مختلفة</h3>
+<p>لمجموعتين متغيرهما المؤشر <span class="math inline">\(d\)</span>، أضف حاصل الضرب <span class="math inline">\(xd\)</span>: <span class="math display">\[y = \beta_0 + \beta_1 x + \beta_2 d + \beta_3\,xd + \varepsilon.\]</span></p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">المجموعة</th>
+<th scope="col">الحد الثابت</th>
+<th scope="col">الميل</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>المرجعية، <span class="math inline">\(d = 0\)</span></td>
+<td><span class="math inline">\(\beta_0\)</span></td>
+<td><span class="math inline">\(\beta_1\)</span></td>
+</tr>
+<tr class="even">
+<td>الأخرى، <span class="math inline">\(d = 1\)</span></td>
+<td><span class="math inline">\(\beta_0 + \beta_2\)</span></td>
+<td><span class="math inline">\(\beta_1 + \beta_3\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>إذن <span class="math inline">\(\beta_3\)</span> هو <strong>الفرق بين الميلين</strong>، و<span class="math inline">\(\beta_2\)</span> هو الفرق بين الخطين عند <span class="math inline">\(x = 0\)</span>. والعامل الذي عدد مستوياته <span class="math inline">\(k\)</span> يحتاج إلى <span class="math inline">\(k - 1\)</span> من حواصل الضرب.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.10.1 (خط لكل مجموعة)</strong>
+</p>
+<p>في النموذج الذي يحتوي على جميع المتغيرات المؤشرة وجميع حواصل ضربها في <span class="math inline">\(x\)</span>: (أ) الخط الملائَم لكل مجموعة يساوي خط الانحدار البسيط لتلك المجموعة وحدها؛ (ب) SSE هو مجموع قيم SSE المنفصلة، وعددها <span class="math inline">\(k\)</span>، بدرجات حرية <span class="math inline">\(n - 2k\)</span>؛ (ج) مع <span dir="ltr" style="white-space:nowrap">A0–A4</span> تُختبر الفرضية «جميع الميول متساوية» باختبار <span class="math inline">\(F\)</span> الجزئي بدرجتي حرية <span class="math inline">\(k - 1\)</span> و<span class="math inline">\(n - 2k\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>يعطي النموذج كل مجموعة حدها الثابت وميلها دون أي قيد. وSSE مجموع على المجموعات، ولا يحتوي كل حد إلا على معاملَي مجموعته، ولذلك يُصغَّر كل حد على حدة. وهذا يعطي (أ) و(ب). أما (ج) فالنموذج المختزل ذو الخطوط المتوازية متداخل في النموذج الكامل، وعدد معاملاته أقل بمقدار <span class="math inline">\(k - 1\)</span>؛ طبّق النتيجة 2.7.3.</p>
+</details>
+<p>ومع ذلك يختلف النموذج المشترك عن انحدارات منفصلة. فهو يستخدم تقديرًا واحدًا لـ <span class="math inline">\(\sigma^2\)</span> من جميع المجموعات، وهذا كفء إذا كانت التباينات متساوية، وهو يجعل مقارنة الميول ممكنة.</p>
+<h3 data-number="4.2" id="two-numerical-predictors"><span class="header-section-number">4.2</span> متنبئان عدديان</h3>
+<p>في النموذج <span class="math display">\[y = \beta_0 + \beta_1 x + \beta_2 z + \beta_3\,xz + \varepsilon,\]</span> يتوقف ميل <span class="math inline">\(x\)</span> على <span class="math inline">\(z\)</span>.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.10.2 (الميل الشرطي)</strong>
+</p>
+<p>ميل <span class="math inline">\(x\)</span> عند قيمة ثابتة <span class="math inline">\(z\)</span> هو <span class="math inline">\(\theta(z) = \beta_1 + \beta_3 z\)</span>. ولتقديره <span class="math inline">\(\hat\theta(z) = \hat\beta_1 + \hat\beta_3 z\)</span> التباين المقدَّر <span class="math display">\[v_{11} + 2z\,v_{13} + z^2 v_{33},\]</span> ومع <span dir="ltr" style="white-space:nowrap">A0–A4</span> تكون <span class="math inline">\(\hat\theta(z) \pm t_{m,\,1-\alpha/2}\,\widehat{\mathrm{SE}}\)</span> فترة ثقة دقيقة لـ <span class="math inline">\(\theta(z)\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>اشتق متوسط <span class="math inline">\(y\)</span> بالنسبة إلى <span class="math inline">\(x\)</span> مع تثبيت <span class="math inline">\(z\)</span>. والتقدير هو التركيبة الخطية <span class="math inline">\(\mathbf{a}^\top\hat{\boldsymbol\beta}\)</span> حيث <span class="math inline">\(\mathbf{a} = (0, 1, 0, z)^\top\)</span>. وتباينها <span class="math inline">\(\mathbf{a}^\top\widehat{\operatorname{Var}}(\hat{\boldsymbol\beta})\mathbf{a}\)</span>، والفترة هي فترة الدرس 2.6.</p>
+</details>
+<p>لذلك نتيجتان. الأولى أن <span class="math inline">\(\beta_1\)</span> هو ميل <span class="math inline">\(x\)</span> <strong>عند <span class="math inline">\(z = 0\)</span></strong>، وليس ميلًا متوسطًا أو إجماليًا. والثانية أن الفترة صالحة لقيمة واحدة من <span class="math inline">\(z\)</span> اختيرت مسبقًا. أما النطاق الذي ينبغي أن يصح لجميع قيم <span class="math inline">\(z\)</span> معًا فيجب أن يكون أعرض. وبالتماثل يكون ميل <span class="math inline">\(z\)</span> عند <span class="math inline">\(x\)</span> هو <span class="math inline">\(\beta_2 + \beta_3 x\)</span>: فالتفاعل عدد واحد يُنظر إليه من جهتين.</p>
+<h3 data-number="4.3" id="centring"><span class="header-section-number">4.3</span> التمركز</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.10.3 (التمركز)</strong>
+</p>
+<p>ضع <span class="math inline">\(x^* = x - a\)</span> مكان <span class="math inline">\(x\)</span> و<span class="math inline">\(z^* = z - b\)</span> مكان <span class="math inline">\(z\)</span>، وفي حاصل الضرب أيضًا. لا تتغير القيم الملائَمة ولا SSE، و <span class="math display">\[\beta_3^* = \beta_3,\]</span> <span class="math display">\[\beta_1^* = \beta_1 + \beta_3 b, \quad \beta_2^* = \beta_2 + \beta_3 a.\]</span> ولا يتغير تقدير التفاعل ولا خطؤه المعياري ولا اختبار <span class="math inline">\(t\)</span> الخاص به.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>عوّض بـ <span class="math inline">\(x = x^* + a\)</span> و<span class="math inline">\(z = z^* + b\)</span> في النموذج وانشر الأقواس. معامل <span class="math inline">\(x^*z^*\)</span> هو <span class="math inline">\(\beta_3\)</span>، ومعامل <span class="math inline">\(x^*\)</span> هو <span class="math inline">\(\beta_1 + \beta_3 b\)</span>، ومعامل <span class="math inline">\(z^*\)</span> هو <span class="math inline">\(\beta_2 + \beta_3 a\)</span>. وهذا تغيير غير شاذ للأعمدة، ولذلك تنطبق النظرية 2.9.3.</p>
+</details>
+<p>فالتمركز يجعل <span class="math inline">\(\beta_1^*\)</span> ميل <span class="math inline">\(x\)</span> عند <span class="math inline">\(z = b\)</span>، وهي قيمة موجودة في البيانات. وهذه فائدته: <strong>معاملات سهلة القراءة</strong>. وكثيرًا ما يُنصح به لمعالجة التعددية الخطية أيضًا. وهو يقلل فعلًا الارتباط بين <span class="math inline">\(x\)</span> وحاصل الضرب، لكن للميل عند أي قيمة معطاة من <span class="math inline">\(z\)</span> التقدير نفسه والخطأ المعياري نفسه تمامًا قبل التمركز وبعده.</p>
+<h3 data-number="4.4" id="the-hierarchy-principle"><span class="header-section-number">4.4</span> مبدأ التسلسل الهرمي</h3>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>التسلسل الهرمي (الهامشية)</strong>
+</p>
+<p>النموذج الذي يحتوي على حاصل الضرب <span class="math inline">\(xz\)</span> ينبغي أن يحتوي أيضًا على <span class="math inline">\(x\)</span> و<span class="math inline">\(z\)</span>، سواء أكان معاملاهما دالين أم لا.</p>
+</div>
+<p>افترض أن <span class="math inline">\(z\)</span> حُذف وبقي <span class="math inline">\(xz\)</span>. عندئذ يزعم النموذج أنه لا أثر لـ <span class="math inline">\(z\)</span> عند <span class="math inline">\(x = 0\)</span>. وإذا كانت نقطة الصفر لـ <span class="math inline">\(x\)</span> اعتباطية، كما في درجة الحرارة المئوية أو السنة التقويمية، فالزعم اعتباطي كذلك. وإزاحة <span class="math inline">\(x\)</span> تحوّل <span class="math inline">\(xz\)</span> إلى <span class="math inline">\(xz - az\)</span> وتعيد الحد الذي حُذف. <strong>فتتوقف الملاءمة عندئذ على وحدة القياس</strong>، ويخلط اختبار <span class="math inline">\(\beta_3\)</span> التفاعل بالأثر الرئيسي المفقود. وقد نبّه نيلدر <span dir="ltr" style="white-space:nowrap">Nelder (1977)</span> إلى هذه القاعدة باسم الهامشية. ويحتاج الاستثناء إلى صفر يُعرف أنه بلا أثر، مثل جرعة مقدارها 0.</p>
+<h3 data-number="4.5" id="interaction-depends-on-the-scale"><span class="header-section-number">4.5</span> يتوقف التفاعل على المقياس</h3>
+<p>إذا كانت الآثار تُضرب بعضها في بعض، <span class="math inline">\(E(y) = c\,g(x)\,h(z)\)</span>، فهناك تفاعل في حالة <span class="math inline">\(y\)</span> ولا تفاعل في حالة <span class="math inline">\(\log E(y)\)</span>. فالقول «لا يوجد تفاعل» يتعلق بمقياس، لا بالطبيعة. وفي بيانات Auto MPG تكون للتفاعل بين الوزن والقوة القيمة <span class="math inline">\(t = 8.05\)</span> مع mpg، والقيمة <span class="math inline">\(t = 4.63\)</span> مع <span class="math inline">\(\log(\text{mpg})\)</span>.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> مثال محلول</h2>
+<h3 data-number="5.1" id="weight-and-region"><span class="header-section-number">5.1</span> الوزن والمنطقة</h3>
+<p>المجموعة المرجعية هي الولايات المتحدة، والوزن بآلاف الأرطال.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">المعامل</th>
+<th scope="col">التقدير</th>
+<th scope="col">الخطأ المعياري</th>
+<th scope="col">قيمة <span class="math inline">\(p\)</span></th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الحد الثابت</td>
+<td>43.15</td>
+<td>1.19</td>
+<td><span dir="ltr" style="white-space:nowrap">&lt; 0.0001</span></td>
+<td>الولايات المتحدة عند الوزن 0</td>
+</tr>
+<tr class="even">
+<td>الوزن</td>
+<td><span dir="ltr" style="white-space:nowrap">−6.85</span></td>
+<td>0.34</td>
+<td><span dir="ltr" style="white-space:nowrap">&lt; 0.0001</span></td>
+<td>ميل الولايات المتحدة</td>
+</tr>
+<tr class="odd">
+<td>أوروبا</td>
+<td>1.12</td>
+<td>2.88</td>
+<td>0.696</td>
+<td>أوروبا − الولايات المتحدة عند الوزن 0</td>
+</tr>
+<tr class="even">
+<td>اليابان</td>
+<td>11.11</td>
+<td>3.57</td>
+<td>0.002</td>
+<td>اليابان − الولايات المتحدة عند الوزن 0</td>
+</tr>
+<tr class="odd">
+<td>الوزن × أوروبا</td>
+<td>0.004</td>
+<td>1.11</td>
+<td>0.997</td>
+<td>ميل أوروبا − ميل الولايات المتحدة</td>
+</tr>
+<tr class="even">
+<td>الوزن × اليابان</td>
+<td><span dir="ltr" style="white-space:nowrap">−3.87</span></td>
+<td>1.54</td>
+<td>0.013</td>
+<td>ميل اليابان − ميل الولايات المتحدة</td>
+</tr>
+</tbody>
+</table></div>
+<p>يعطي اختبار تساوي الميول <span class="math inline">\(F = 3.16\)</span> بدرجتي حرية 2 و386، و<span class="math inline">\(p = 0.044\)</span>. وهذا دليل متوسط القوة على اختلاف الميول. ولا توجد سيارة وزنها 0، ولذلك لا يصف العدد 11.11 شيئًا موجودًا. ويتقاطع خطا اليابان والولايات المتحدة عند 2875 رطلًا؛ وتحت هذا الوزن تكون القيمة الملائَمة للسيارات اليابانية أعلى.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto &lt;- transform(auto, w = weight / 1000, hp = horsepower / 100,
+                  region = factor(origin, levels = 1:3, labels = c(&quot;USA&quot;, &quot;Europe&quot;, &quot;Japan&quot;)))
+parallel &lt;- lm(mpg ~ w + region, data = auto)
+full &lt;- lm(mpg ~ w * region, data = auto)     # w + region + w:region
+summary(full)$coefficients
+anova(parallel, full)                         # are the slopes equal?
+anova(lm(mpg ~ w, data = auto), full)         # is one line enough?
+sapply(split(auto, auto$region), function(d) coef(lm(mpg ~ w, data = d)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+auto[&quot;w&quot;], auto[&quot;hp&quot;] = auto[&quot;weight&quot;] / 1000, auto[&quot;horsepower&quot;] / 100
+auto[&quot;region&quot;] = auto[&quot;origin&quot;].map({1: &quot;USA&quot;, 2: &quot;Europe&quot;, 3: &quot;Japan&quot;})
+y = auto[&quot;mpg&quot;].to_numpy()
+
+def ols(columns, y=y):
+    X = np.column_stack([np.ones(len(y))] + list(columns.values()))
+    C = np.linalg.inv(X.T @ X); b = C @ X.T @ y; e = y - X @ b
+    m = len(y) - X.shape[1]; s2 = e @ e / m; se = np.sqrt(s2 * np.diag(C))
+    table = pd.DataFrame({&quot;estimate&quot;: b, &quot;SE&quot;: se, &quot;t&quot;: b / se, &quot;p&quot;: 2 * stats.t.sf(abs(b / se), m)},
+                         index=[&quot;(intercept)&quot;] + list(columns))
+    return {&quot;table&quot;: table.round(4), &quot;b&quot;: b, &quot;cov&quot;: s2 * C, &quot;sse&quot;: e @ e, &quot;m&quot;: m, &quot;fit&quot;: X @ b}
+
+def partial_f(reduced, full):
+    q = reduced[&quot;m&quot;] - full[&quot;m&quot;]; F = (reduced[&quot;sse&quot;] - full[&quot;sse&quot;]) / q / (full[&quot;sse&quot;] / full[&quot;m&quot;])
+    return f&quot;F = {F:.2f} on {q} and {full[&#x27;m&#x27;]} df, p = {stats.f.sf(F, q, full[&#x27;m&#x27;]):.2g}&quot;
+
+D = {g: (auto[&quot;region&quot;] == g).astype(float) for g in [&quot;Europe&quot;, &quot;Japan&quot;]}
+w = auto[&quot;w&quot;]
+parallel = ols({&quot;w&quot;: w, **D})
+full = ols({&quot;w&quot;: w, **D, &quot;w:Europe&quot;: w * D[&quot;Europe&quot;], &quot;w:Japan&quot;: w * D[&quot;Japan&quot;]})
+print(full[&quot;table&quot;].to_string())
+print(&quot;equal slopes:&quot;, partial_f(parallel, full))
+print(&quot;one line:    &quot;, partial_f(ols({&quot;w&quot;: w}), full))
+for g, d in auto.groupby(&quot;region&quot;):
+    slope, intercept = np.polyfit(d[&quot;w&quot;], d[&quot;mpg&quot;], 1)
+    print(f&quot;{g:6s} alone: intercept {intercept:.4f}, slope {slope:.4f}&quot;)
+
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(figsize=(6.8, 3.8))
+style = {&quot;USA&quot;: (&quot;#1d4ed8&quot;, &quot;o&quot;, &quot;-&quot;), &quot;Europe&quot;: (&quot;#0d9488&quot;, &quot;s&quot;, &quot;--&quot;), &quot;Japan&quot;: (&quot;#c2410c&quot;, &quot;^&quot;, &quot;:&quot;)}
+for g, (colour, marker, line) in style.items():
+    d = auto[auto[&quot;region&quot;] == g]; x = np.array([d[&quot;w&quot;].min(), d[&quot;w&quot;].max()])
+    ax.scatter(d[&quot;w&quot;], d[&quot;mpg&quot;], s=12, alpha=0.35, color=colour, marker=marker)
+    ax.plot(x, np.polyval(np.polyfit(d[&quot;w&quot;], d[&quot;mpg&quot;], 1), x), line, color=colour, linewidth=2.5, label=g)
+ax.set_xlabel(&quot;weight (1000 lb)&quot;); ax.set_ylabel(&quot;mpg&quot;); ax.legend(frameon=False)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>             estimate      SE        t       p
+(intercept)   43.1485  1.1861  36.3781  0.0000
+w             -6.8540  0.3423 -20.0205  0.0000
+Europe         1.1247  2.8780   0.3908  0.6962
+Japan         11.1117  3.5743   3.1088  0.0020
+w:Europe       0.0036  1.1106   0.0032  0.9974
+w:Japan       -3.8651  1.5411  -2.5080  0.0126
+equal slopes: F = 3.16 on 2 and 386 df, p = 0.044
+one line:     F = 4.68 on 4 and 386 df, p = 0.0011
+Europe alone: intercept 44.2732, slope -6.8504
+Japan  alone: intercept 54.2602, slope -10.7191
+USA    alone: intercept 43.1485, slope -6.8540</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-2-10-fig1.png" alt="الأميال للغالون مقابل الوزن مع خط ملائَم منفصل لكل منطقة. خطا الولايات المتحدة وأوروبا متوازيان تقريبًا. وخط اليابان أشد انحدارًا ولا يغطي إلا السيارات الخفيفة." loading="lazy" width="900" height="503">
+<figcaption>
+الأميال للغالون مقابل الوزن مع خط ملائَم منفصل لكل منطقة. خطا الولايات المتحدة وأوروبا متوازيان تقريبًا. وخط اليابان أشد انحدارًا ولا يغطي إلا السيارات الخفيفة.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.2" id="weight-and-horsepower"><span class="header-section-number">5.2</span> الوزن والقوة</h3>
+<p>المتنبئان الآن عدديان (القوة بوحدة 100 حصان). معامل حاصل الضرب 5.36، و<span class="math inline">\(t = 8.05\)</span>. ومعامل الوزن <span dir="ltr" style="white-space:nowrap">−10.77</span> هو الميل عند 0 حصان ولا فائدة مباشرة منه. أما الميل عند قيم واقعية فهو:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">القوة</th>
+<th scope="col">ميل الوزن</th>
+<th scope="col">فترة 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>70</td>
+<td><span dir="ltr" style="white-space:nowrap">−7.02</span></td>
+<td>من <span dir="ltr" style="white-space:nowrap">−7.99</span> إلى <span dir="ltr" style="white-space:nowrap">−6.06</span></td>
+</tr>
+<tr class="even">
+<td>100</td>
+<td><span dir="ltr" style="white-space:nowrap">−5.42</span></td>
+<td>من <span dir="ltr" style="white-space:nowrap">−6.34</span> إلى <span dir="ltr" style="white-space:nowrap">−4.50</span></td>
+</tr>
+<tr class="odd">
+<td>150</td>
+<td><span dir="ltr" style="white-space:nowrap">−2.74</span></td>
+<td>من <span dir="ltr" style="white-space:nowrap">−3.92</span> إلى <span dir="ltr" style="white-space:nowrap">−1.56</span></td>
+</tr>
+<tr class="even">
+<td>200</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.06</span></td>
+<td>من <span dir="ltr" style="white-space:nowrap">−1.73</span> إلى 1.61</td>
+</tr>
+</tbody>
+</table></div>
+<p>بين السيارات التي قوتها 70 حصانًا ترافق زيادة 1000 رطل نحو 7 أميال أقل للغالون. وبين السيارات التي قوتها 200 حصان لا تظهر علاقة كهذه. ويُقدَّر الميل بأكبر دقة قرب 93 حصانًا، حيث توجد سيارات كثيرة. وعند 200 حصان تكون السيارات كلها تقريبًا ثقيلة، ولذلك يستند السطر الأخير إلى بيانات قليلة.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto from Section 5.1 (run that code first).
+fit &lt;- lm(mpg ~ w * hp, data = auto)
+b &lt;- coef(fit); V &lt;- vcov(fit); h &lt;- c(0.7, 1, 1.5, 2)
+slope &lt;- b[&quot;w&quot;] + b[&quot;w:hp&quot;] * h
+se &lt;- sqrt(V[&quot;w&quot;, &quot;w&quot;] + 2 * h * V[&quot;w&quot;, &quot;w:hp&quot;] + h^2 * V[&quot;w:hp&quot;, &quot;w:hp&quot;])
+q &lt;- qt(0.975, df.residual(fit))
+round(data.frame(hp = 100 * h, slope, se, lower = slope - q * se, upper = slope + q * se), 2)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses auto, ols, stats, np and pd from Section 5.1 (run that code first).
+w, hp = auto[&quot;w&quot;], auto[&quot;hp&quot;]
+fit = ols({&quot;w&quot;: w, &quot;hp&quot;: hp, &quot;w:hp&quot;: w * hp})
+print(fit[&quot;table&quot;].to_string())
+b, V, q = fit[&quot;b&quot;], fit[&quot;cov&quot;], stats.t.ppf(0.975, fit[&quot;m&quot;])
+h = np.array([0.7, 1.0, 1.5, 2.0])
+slope = b[1] + b[3] * h
+se = np.sqrt(V[1, 1] + 2 * h * V[1, 3] + h**2 * V[3, 3])
+print(pd.DataFrame({&quot;hp&quot;: 100 * h, &quot;slope&quot;: slope, &quot;SE&quot;: se, &quot;lower&quot;: slope - q * se,
+                    &quot;upper&quot;: slope + q * se}).round(2).to_string(index=False))</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>             estimate      SE        t    p
+(intercept)   63.5579  2.3429  27.1273  0.0
+w            -10.7724  0.7738 -13.9213  0.0
+hp           -25.0838  2.7279  -9.1952  0.0
+w:hp           5.3554  0.6649   8.0542  0.0
+   hp  slope   SE  lower  upper
+ 70.0  -7.02 0.49  -7.99  -6.06
+100.0  -5.42 0.47  -6.34  -4.50
+150.0  -2.74 0.60  -3.92  -1.56
+200.0  -0.06 0.85  -1.73   1.61</code></pre>
+</details>
+</div>
+<h3 data-number="5.3" id="centring-and-a-model-that-breaks-the-rule"><span class="header-section-number">5.3</span> التمركز، ونموذج يخالف القاعدة</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">المعامل</th>
+<th scope="col">الأصلي</th>
+<th scope="col"><span class="math inline">\(t\)</span></th>
+<th scope="col">الممركز</th>
+<th scope="col"><span class="math inline">\(t\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الوزن</td>
+<td><span dir="ltr" style="white-space:nowrap">−10.77</span></td>
+<td><span dir="ltr" style="white-space:nowrap">−13.92</span></td>
+<td><span dir="ltr" style="white-space:nowrap">−5.18</span></td>
+<td><span dir="ltr" style="white-space:nowrap">−10.97</span></td>
+</tr>
+<tr class="even">
+<td>القوة</td>
+<td><span dir="ltr" style="white-space:nowrap">−25.08</span></td>
+<td><span dir="ltr" style="white-space:nowrap">−9.20</span></td>
+<td><span dir="ltr" style="white-space:nowrap">−9.14</span></td>
+<td><span dir="ltr" style="white-space:nowrap">−7.85</span></td>
+</tr>
+<tr class="odd">
+<td>الوزن × القوة</td>
+<td>5.355</td>
+<td>8.05</td>
+<td>5.355</td>
+<td>8.05</td>
+</tr>
+</tbody>
+</table></div>
+<p>التفاعل والقيم الملائَمة هي نفسها. أما المعاملان المنفردان فهما الآن ميلان عند متوسط المتنبئ الآخر.</p>
+<p>والآن احذف القوة وأبقِ حاصل الضرب. مع الوزن الأصلي تكون قيمة SSE‏ 7297.8، ومع الوزن الممركز 6943.7. فليس لهذا النموذج ملاءمة محددة تمامًا إلى أن يقرر أحد أين يكون الوزن صفرًا.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto and fit from Sections 5.1 and 5.2 (run that code first).
+centred &lt;- lm(mpg ~ I(w - mean(w)) * I(hp - mean(hp)), data = auto)
+summary(centred)$coefficients
+max(abs(fitted(fit) - fitted(centred)))
+sse &lt;- function(shift) deviance(lm(mpg ~ I(w - shift) + I((w - shift) * hp), data = auto))   # hp left out
+c(shift_0 = sse(0), shift_mean = sse(mean(auto$w)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses auto, ols, fit, w and hp from Sections 5.1 and 5.2 (run that code first).
+cw, ch = w - w.mean(), hp - hp.mean()
+centred = ols({&quot;cw&quot;: cw, &quot;ch&quot;: ch, &quot;cw:ch&quot;: cw * ch})
+print(centred[&quot;table&quot;].to_string())
+print(f&quot;means: weight {w.mean():.3f}, hp {hp.mean():.3f}; largest change of a fitted value {abs(fit[&#x27;fit&#x27;] - centred[&#x27;fit&#x27;]).max():.1e}&quot;)
+print(f&quot;correlation of w and product: raw {np.corrcoef(w, w * hp)[0, 1]:.2f}, centred {np.corrcoef(cw, cw * ch)[0, 1]:.2f}&quot;)
+for name, x in {&quot;raw weight&quot;: w, &quot;centred weight&quot;: cw}.items():
+    print(f&quot;main effect of hp left out, {name}: SSE = {ols({&#x27;x&#x27;: x, &#x27;x:hp&#x27;: x * hp})[&#x27;sse&#x27;]:.1f}&quot;)</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>             estimate      SE        t    p
+(intercept)   21.9360  0.2730  80.3467  0.0
+cw            -5.1777  0.4718 -10.9741  0.0
+ch            -9.1377  1.1640  -7.8502  0.0
+cw:ch          5.3554  0.6649   8.0542  0.0
+means: weight 2.978, hp 1.045; largest change of a fitted value 4.7e-12
+correlation of w and product: raw 0.93, centred 0.46
+main effect of hp left out, raw weight: SSE = 7297.8
+main effect of hp left out, centred weight: SSE = 6943.7</code></pre>
+</details>
+</div>
+<h3 data-number="5.4" id="an-interaction-that-does-not-exist"><span class="header-section-number">5.4</span> تفاعل لا وجود له</h3>
+<p>لمجموعتين خطان متوازيان تمامًا، والمسافة بينهما وحدة واحدة. فلا يوجد تفاعل. ويُجرى الاختبار مع الأثر الرئيسي للمجموعة ودونه:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">النموذج</th>
+<th scope="col">التفاعل «دال»</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(x,\ d,\ xd\)</span></td>
+<td>5.1%</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(x,\ xd\)</span> فقط</td>
+<td>95.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>دون الأثر الرئيسي يضطر حاصل الضرب إلى وصف الفرق بين المجموعتين، فيجد الاختبار تفاعلًا في كل مرة تقريبًا.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Self-contained: two parallel lines; how often does the test find an interaction?
+n &lt;- 60; R &lt;- 10000; d &lt;- rep(0:1, each = n / 2); x &lt;- rep(seq(2, 5, length.out = n / 2), 2)
+set.seed(2026)
+Y &lt;- 2 * x + 1.0 * d + matrix(rnorm(n * R), n, R)
+reject &lt;- function(X) {                       # last column of X: the product x * d
+  C &lt;- solve(crossprod(X)); b &lt;- C %*% crossprod(X, Y); m &lt;- n - ncol(X); j &lt;- ncol(X)
+  s2 &lt;- colSums((Y - X %*% b)^2) / m
+  mean(abs(b[j, ] / sqrt(s2 * C[j, j])) &gt; qt(0.975, m))
+}
+c(with_main_effect = reject(cbind(1, x, d, x * d)), without = reject(cbind(1, x, x * d)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Self-contained: two parallel lines; how often does the test find an interaction?
+import numpy as np
+from scipy import stats
+
+n, R = 60, 100_000; d = np.repeat([0.0, 1.0], n // 2); x = np.tile(np.linspace(2, 5, n // 2), 2)
+rng = np.random.default_rng(2026)
+Y = 2 * x + 1.0 * d + rng.standard_normal((R, n))
+def reject(*columns):                          # last column: the product x * d
+    X = np.column_stack([np.ones(n), *columns]); C = np.linalg.inv(X.T @ X); m = n - X.shape[1]
+    b = Y @ X @ C; s2 = ((Y - b @ X.T)**2).sum(axis=1) / m
+    return np.mean(abs(b[:, -1] / np.sqrt(s2 * C[-1, -1])) &gt; stats.t.ppf(0.975, m))
+print(f&quot;x, d, x*d:       {reject(x, d, x * d):.4f}&quot;)
+print(f&quot;x, x*d only:     {reject(x, x * d):.4f}&quot;)</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>x, d, x*d:       0.0508
+x, x*d only:     0.9554</code></pre>
+</details>
+</div>
+<h3 data-number="5.5" id="try-it"><span class="header-section-number">5.5</span> جرّب بنفسك</h3>
+<div class="concept-box" id="esa-refc-lab" data-locale="ar" aria-labelledby="esa-refc-title" style="min-width:0;overflow-wrap:anywhere">
+<p class="esa-box-title" id="esa-refc-title"><strong>مستكشف تفاعلي: المجموعة المرجعية والمركز</strong></p>
+<p>نموذج القسم 5.1: خط لكل منطقة. اختر المجموعة المرجعية، والوزن الذي يُعامل بوصفه صفرًا (المركز، بآلاف الأرطال).</p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+<label style="flex:1 1 130px">المجموعة المرجعية<select id="esa-refc-ref" style="display:block;width:100%;max-width:200px"><option value="USA">الولايات المتحدة</option><option value="Europe">أوروبا</option><option value="Japan">اليابان</option></select></label>
+<label style="flex:1 1 130px">مركز الوزن<input id="esa-refc-center" type="number" min="0" max="6" step="any" value="0" style="display:block;width:100%;max-width:150px"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-refc-mean">متوسط الوزن، 2.978</button>
+<button type="button" class="btn btn-outline" id="esa-refc-light">سيارات خفيفة، 2.2</button>
+<button type="button" class="btn btn-outline" id="esa-refc-reset">إعادة الضبط</button>
+</div>
+<p id="esa-refc-status" role="status" aria-live="polite"></p>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="المعاملات للمرجع والمركز المختارين">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>المعاملات لهذا الاختيار</caption>
+<thead><tr><th scope="col">المعامل</th><th scope="col">التقدير</th><th scope="col">الخطأ المعياري</th><th scope="col">القيمة p</th></tr></thead>
+<tbody id="esa-refc-table"></tbody>
+</table>
+</div>
+<figure style="margin:0;max-width:460px"><svg id="esa-refc-chart" viewBox="0 0 360 200" role="img" aria-label="ثلاثة خطوط ملائَمة والمركز المختار" style="width:100%;height:auto"></svg>
+<figcaption>الأميال للغالون مقابل الوزن. أزرق متصل: الولايات المتحدة. أخضر متقطع: أوروبا. برتقالي منقّط: اليابان. الأجزاء الرفيعة تقع خارج البيانات. الخط العمودي: المركز.</figcaption>
+</figure>
+</div>
+<script src="/js/reference-centering-lab.js" defer></script>
+
+<p>مع المرجع «الولايات المتحدة» والمركز 0 تختلف اليابان بمقدار 11.11 مع <span class="math inline">\(p = 0.002\)</span>. ومع المركز 2.978 يكون الفرق <span dir="ltr" style="white-space:nowrap">−0.40</span> مع <span class="math inline">\(p = 0.754\)</span>. أما فروق الميول والخطوط فتبقى كما هي.</p>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«معامل <span class="math inline">\(x\)</span> هو أثره الإجمالي.»</strong> — عندما يكون <span class="math inline">\(xz\)</span> في النموذج فهو ميل <span class="math inline">\(x\)</span> عند <span class="math inline">\(z = 0\)</span>.</li>
+<li><strong>«الأثر الرئيسي غير دال، فأستطيع حذفه وإبقاء التفاعل.»</strong> — يتوقف اختباره على نقطة الصفر للمتنبئ الآخر. وتبيّن المحاكاة الضرر.</li>
+<li><strong>«يعالج التمركز التعددية الخطية ويجعل كشف التفاعل أسهل.»</strong> — لا يتغير اختبار <span class="math inline">\(t\)</span> للتفاعل على الإطلاق.</li>
+<li><strong>«الميل دال في مجموعة وغير دال في الأخرى، إذن يختلف الميلان.»</strong> — اختبر الفرق نفسه بحد حاصل الضرب.</li>
+<li><strong>«التفاعل غير دال، إذن الخطوط متوازية.»</strong> — تُقدَّر التفاعلات بدقة أقل من الآثار الرئيسية. انظر إلى فترة الفرق بين الميلين.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li>يسمح حد حاصل الضرب بأن يتوقف ميل متنبئ على متنبئ آخر.</li>
+<li>مع المتغيرات المؤشرة وحواصل ضربها تحصل كل مجموعة على خط المربعات الصغرى الخاص بها، مع <span class="math inline">\(\hat\sigma^2\)</span> مشترك.</li>
+<li>اذكر الميول الشرطية <span class="math inline">\(\hat\beta_1 + \hat\beta_3 z\)</span> عند قيم ذات معنى من <span class="math inline">\(z\)</span>، مع فتراتها.</li>
+<li>يغيّر التمركز معنى المعاملات المنفردة، لا التفاعل ولا الملاءمة.</li>
+<li>أبقِ في النموذج الأثرين الرئيسيين لكل حاصل ضرب.</li>
+<li>يتوقف وجود التفاعل على مقياس الاستجابة.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> أ. تمارين مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). في نموذج للراتب تظهر الخبرة <span class="math inline">\(x\)</span> (بالسنوات) والمتغير المؤشر لدورة تدريبية <span class="math inline">\(d\)</span>. المعاملات (بالآلاف) هي 1.2 لـ <span class="math inline">\(x\)</span> و3.0 لـ <span class="math inline">\(d\)</span> و<span dir="ltr" style="white-space:nowrap">−0.1</span> لـ <span class="math inline">\(xd\)</span>. ماذا يعني العدد 3.0؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>هو الفرق بين من حضروا الدورة ومن لم يحضروها <strong>عندما تكون سنوات الخبرة صفرًا</strong>. وبعد 10 سنوات يصبح الفرق <span class="math inline">\(3.0 - 0.1\cdot10 = 2.0\)</span>، ويبلغ الصفر بعد 30 سنة.</p>
+</details>
+<p><strong>أ.2</strong> (★★). تذكر ورقة أن علاجًا ينجح لدى النساء (<span class="math inline">\(p = 0.03\)</span>) ولا ينجح لدى الرجال (<span class="math inline">\(p = 0.20\)</span>)، وتستنتج أنه يعمل بصورة مختلفة. ما الذي ينقص؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>ينقص اختبار الفرق بين الأثرين، أي اختبار حاصل ضرب العلاج في الجنس. فقد تنتج قيمتا <span class="math inline">\(p\)</span> على جانبي 0.05 عن أثرين متساويين تقريبًا.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> ب. تمارين رياضية</h3>
+<p><strong>ب.1</strong> (★★). بيّن أن أصغر خطأ معياري لـ <span class="math inline">\(\hat\theta(z)\)</span> يكون عند <span class="math inline">\(z = -v_{13}/v_{33}\)</span>، وأنه عند هذه النقطة غير مترابط مع <span class="math inline">\(\hat\beta_3\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>التباين <span class="math inline">\(v_{11} + 2zv_{13} + z^2v_{33}\)</span> قطع مكافئ في <span class="math inline">\(z\)</span> مع <span class="math inline">\(v_{33} &gt; 0\)</span>؛ ومشتقته <span class="math inline">\(2v_{13} + 2zv_{33}\)</span> تساوي صفرًا عند النقطة المعطاة. والتغاير المقدَّر بين <span class="math inline">\(\hat\beta_1 + z\hat\beta_3\)</span> و<span class="math inline">\(\hat\beta_3\)</span> هو <span class="math inline">\(v_{13} + zv_{33}\)</span>، وهو صفر عند النقطة نفسها.</p>
+</details>
+<p><strong>ب.2</strong> (★). لمجموعتين، أوجد قيمة <span class="math inline">\(x\)</span> التي يتقاطع عندها الخطان الملائَمان. وطبّق ذلك على اليابان والولايات المتحدة.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>الفرق بين الخطين هو <span class="math inline">\(\hat\beta_2 + \hat\beta_3 x\)</span>، وهو صفر عند <span class="math inline">\(x = -\hat\beta_2/\hat\beta_3\)</span>. ولليابان والولايات المتحدة يكون ذلك <span class="math inline">\(11.1117/3.8651 = 2.875\)</span>، أي 2875 رطلًا. ولا معنى للنقطة إلا إذا وقعت داخل بيانات المجموعتين، كما هي الحال هنا.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> ج. تمارين تطبيقية</h3>
+<p><strong>ج.1</strong> (★★). استخدم المعاملات الأصلية في القسم 5.2 لحساب ميل الوزن عند 120 حصانًا. ثم احسب الميل عند 150 حصانًا من المعاملات الممركزة.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>عند 120 حصانًا: <span class="math display">\[-10.7724 + 5.3554\cdot1.2 = -4.35.\]</span> ومن الملاءمة الممركزة، بمتوسط 1.0447: <span class="math display">\[-5.1777 + 5.3554\,(1.5 - 1.0447) = -2.74,\]</span> وهو نفسه كما في الجدول.</p>
+</details>
+<p><strong>ج.2</strong> (★★). للنموذج ذي الخطوط المتوازية <span class="math inline">\(\mathrm{SSE} = 7097.10\)</span>، وللنموذج ذي الميول الثلاثة <span class="math inline">\(6982.76\)</span> بدرجات حرية 386. تحقق من اختبار تساوي الميول.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math display">\[F = \frac{(7097.10 - 6982.76)/2}{6982.76/386} = \frac{57.17}{18.09} = 3.16.\]</span></p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 8, Regression Models for Quantitative and Qualitative Predictors.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 8, Indicator Variables.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Nelder, J. A. (1977). A reformulation of linear models. <em>Journal of the Royal Statistical Society, Series A</em>, 140(1), 48–77.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Brambor, T., Clark, W. R., &amp; Golder, M. (2006). Understanding interaction models: improving empirical analyses. <em>Political Analysis</em>, 14(1), 63–82.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/categorical-predictors/">→ الدرس 2.9: المتنبئات الفئوية</a> <a class="btn" href="/ar/courses/regression/module-2/polynomial-terms-model-specification/">التالي: الدرس 2.11 ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+</style>

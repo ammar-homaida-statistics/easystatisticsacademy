@@ -1,4 +1,4 @@
-# Links from a lesson to two lessons in other sections (batch 157). Keys and values are English addresses;
+# Links from a lesson to two lessons in other sections (batches 157 and 160). Keys and values are English addresses;
 # _includes/related-lessons.html shows them on the English page and, translated, on the Arabic page.
 /probability/basics/conditional-language-traps/:
   - /applied-statistics/common-mistakes/misinterpreting-p-values/
@@ -11,7 +11,7 @@
   - /inference/foundations/independence-and-random-sampling/
 /probability/basics/modeling-randomness-mini-cases/:
   - /modeling/foundations/what-is-a-model/
-  - /mathematical-statistics/statistical-models/what-is-a-statistical-model/
+  - /mathematical-statistics/statistical-models/examples-of-parametric-models/
 /probability/basics/outcomes-sample-spaces-events/:
   - /descriptive/data-variables/units-observations-and-variables/
   - /mathematical-statistics/statistical-models/what-is-a-statistical-model/
@@ -390,3 +390,283 @@
 /inference/power-sample-size/what-is-statistical-power/:
   - /applied-statistics/common-mistakes/misinterpreting-non-significant-results/
   - /probability/conditional/what-is-conditional-probability/
+# Modeling and Mathematical Statistics (batch 160).
+/modeling/assumptions/homoscedasticity/:
+  - /inference/assumptions-robustness/heteroscedasticity-variance-issues/
+  - /inference/classical-tests/two-sample-t-test-independent/
+/modeling/assumptions/independence/:
+  - /inference/assumptions-robustness/independence-and-dependence/
+  - /mathematical-statistics/statistical-models/iid-and-modeling-assumptions/
+/modeling/assumptions/linearity/:
+  - /descriptive/visualization/scatterplots/
+  - /applied-statistics/assumptions/checking/
+/modeling/assumptions/normality/:
+  - /inference/assumptions-robustness/checking-normality-what-and-why/
+  - /probability/lln-clt/central-limit-theorem/
+/modeling/assumptions/outliers/:
+  - /inference/assumptions-robustness/outliers-and-influence/
+  - /descriptive/shape/tails-outliers-and-extremes/
+/modeling/assumptions/robustness/:
+  - /inference/assumptions-robustness/bootstrap-as-robust-tool/
+  - /mathematical-statistics/alternative-estimation-methods/robustness-preview/
+/modeling/assumptions/violations/:
+  - /applied-statistics/assumptions/violations/
+  - /inference/assumptions-robustness/sensitivity-analysis-and-specification/
+/modeling/assumptions/why-assumptions/:
+  - /applied-statistics/assumptions/why-assumptions-matter/
+  - /inference/assumptions-robustness/model-assumptions-vs-design-assumptions/
+/modeling/diagnostics/cooks-distance/:
+  - /inference/assumptions-robustness/outliers-and-influence/
+  - /descriptive/reporting/outliers-and-exclusions/
+/modeling/diagnostics/diagnostic-workflow/:
+  - /applied-statistics/assumptions/checking/
+  - /inference/assumptions-robustness/reporting-assumptions-and-limitations/
+/modeling/diagnostics/heteroscedasticity/:
+  - /inference/assumptions-robustness/heteroscedasticity-variance-issues/
+  - /descriptive/spread/variance/
+/modeling/diagnostics/influence/:
+  - /inference/assumptions-robustness/outliers-and-influence/
+  - /inference/assumptions-robustness/sensitivity-analysis-and-specification/
+/modeling/diagnostics/leverage/:
+  - /descriptive/shape/z-scores/
+  - /descriptive/visualization/scatterplots/
+/modeling/diagnostics/nonlinearity/:
+  - /descriptive/visualization/scatterplots/
+  - /probability/expectation-variance/correlation/
+/modeling/diagnostics/outliers/:
+  - /descriptive/reporting/outliers-and-exclusions/
+  - /descriptive/visualization/boxplots/
+/modeling/diagnostics/residual-plots/:
+  - /descriptive/visualization/scatterplots/
+  - /applied-statistics/assumptions/checking/
+/modeling/diagnostics/residuals/:
+  - /descriptive/shape/standardization-when-and-when-not/
+  - /applied-statistics/assumptions/checking/
+/modeling/extensions/bridge-to-machine-learning/:
+  - /machine-learning/split-and-leakage/how-to-split-data/
+  - /machine-learning/model-comparison/baselines/
+/modeling/extensions/comparing-linear-and-logistic/:
+  - /applied-statistics/method-selection/variable-types/
+  - /probability/distributions/bernoulli-distribution/
+/modeling/extensions/glm/:
+  - /mathematical-statistics/statistical-models/examples-of-parametric-models/
+  - /probability/distributions/poisson-distribution/
+/modeling/extensions/interpreting-logistic-coefficients/:
+  - /applied-statistics/effect-sizes/what-is-effect-size/
+  - /descriptive/tabular-summaries/contingency-tables/
+/modeling/extensions/link-functions/:
+  - /mathematical-statistics/maximum-likelihood-estimation/invariance-property-of-mle/
+  - /probability/distributions/poisson-distribution/
+/modeling/extensions/logistic-regression/:
+  - /mathematical-statistics/maximum-likelihood-estimation/definition-of-mle/
+  - /machine-learning/evaluation-metrics/roc-auc-and-thresholds/
+/modeling/extensions/odds/:
+  - /probability/basics/what-is-probability/
+  - /probability/conditional/bayes-theorem/
+/modeling/extensions/probability-vs-logit/:
+  - /probability/distributions/bernoulli-distribution/
+  - /machine-learning/evaluation-metrics/confusion-matrix/
+/modeling/extensions/why-extensions/:
+  - /applied-statistics/method-selection/variable-types/
+  - /descriptive/data-variables/categorical-vs-numerical/
+/modeling/foundations/parameters/:
+  - /mathematical-statistics/statistical-models/parameter-space-and-identifiability/
+  - /inference/foundations/populations-parameters-target/
+/modeling/foundations/prediction-vs-explanation/:
+  - /applied-statistics/study-design/design-and-conclusions/
+  - /machine-learning/split-and-leakage/how-to-split-data/
+/modeling/foundations/signal-noise/:
+  - /descriptive/spread/what-is-variability/
+  - /inference/foundations/what-is-statistical-inference/
+/modeling/foundations/variables/:
+  - /descriptive/data-variables/measurement-scales/
+  - /applied-statistics/method-selection/variable-types/
+/modeling/foundations/what-is-a-model/:
+  - /mathematical-statistics/statistical-models/what-is-a-statistical-model/
+  - /probability/basics/modeling-randomness-mini-cases/
+/modeling/model-fit-comparison/adjusted-r-squared/:
+  - /machine-learning/model-comparison/fair-comparison/
+  - /descriptive/spread/variance/
+/modeling/model-fit-comparison/aic-bic/:
+  - /mathematical-statistics/likelihood-and-log-likelihood/likelihood-and-log-likelihood/
+  - /machine-learning/cross-validation/k-fold-cross-validation/
+/modeling/model-fit-comparison/model-comparison/:
+  - /machine-learning/model-comparison/paired-comparison/
+  - /machine-learning/model-comparison/fair-comparison/
+/modeling/model-fit-comparison/model-selection-thinking/:
+  - /machine-learning/cross-validation/nested-cross-validation/
+  - /applied-statistics/common-mistakes/multiple-comparisons-problem/
+/modeling/model-fit-comparison/overfitting/:
+  - /machine-learning/cross-validation/k-fold-cross-validation/
+  - /machine-learning/split-and-leakage/types-of-data-leakage/
+/modeling/model-fit-comparison/r-squared/:
+  - /machine-learning/evaluation-metrics/mae-and-rmse/
+  - /machine-learning/model-comparison/baselines/
+/modeling/model-fit-comparison/train-vs-test/:
+  - /machine-learning/split-and-leakage/how-to-split-data/
+  - /machine-learning/split-and-leakage/preprocessing-inside-the-split/
+/modeling/model-fit-comparison/underfitting/:
+  - /mathematical-statistics/estimator-properties/bias-variance-and-mse/
+  - /machine-learning/cross-validation/k-fold-cross-validation/
+/modeling/model-fit-comparison/what-is-model-fit/:
+  - /machine-learning/evaluation-metrics/mae-and-rmse/
+  - /machine-learning/model-comparison/baselines/
+/modeling/multiple-regression/adjusted-effects/:
+  - /descriptive/reporting/comparing-groups-responsibly/
+  - /applied-statistics/study-design/bias-confounding/
+/modeling/multiple-regression/coefficients/:
+  - /applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/
+  - /applied-statistics/effect-sizes/direction-and-strength/
+/modeling/multiple-regression/confounding/:
+  - /applied-statistics/study-design/bias-confounding/
+  - /descriptive/reporting/association-not-causation/
+/modeling/multiple-regression/dummy-variables/:
+  - /descriptive/data-variables/nominal-vs-ordinal/
+  - /inference/classical-tests/one-way-anova-f-test/
+/modeling/multiple-regression/interactions/:
+  - /descriptive/reporting/comparing-groups-responsibly/
+  - /applied-statistics/effect-sizes/common-interpretation-mistakes/
+/modeling/multiple-regression/model-building/:
+  - /applied-statistics/common-mistakes/multiple-comparisons-problem/
+  - /machine-learning/cross-validation/nested-cross-validation/
+/modeling/multiple-regression/model-structure/:
+  - /mathematical-statistics/statistical-models/what-is-a-statistical-model/
+  - /probability/expectation-variance/linearity-of-expectation/
+/modeling/multiple-regression/multicollinearity/:
+  - /mathematical-statistics/alternative-estimation-methods/shrinkage-intuition-preview/
+  - /probability/expectation-variance/correlation/
+/modeling/multiple-regression/why-multiple/:
+  - /applied-statistics/study-design/bias-confounding/
+  - /applied-statistics/study-design/experimental-vs-observational/
+/modeling/simple-linear-regression/correlation-vs-regression/:
+  - /probability/expectation-variance/correlation/
+  - /applied-statistics/method-selection/comparisons-vs-relationships/
+/modeling/simple-linear-regression/intercept/:
+  - /descriptive/data-variables/measurement-scales/
+  - /inference/foundations/point-vs-interval-estimation/
+/modeling/simple-linear-regression/least-squares/:
+  - /descriptive/center/arithmetic-mean/
+  - /mathematical-statistics/maximum-likelihood-estimation/mle-examples-bernoulli-poisson-normal/
+/modeling/simple-linear-regression/prediction/:
+  - /machine-learning/evaluation-metrics/mae-and-rmse/
+  - /inference/confidence-intervals/what-is-a-confidence-interval/
+/modeling/simple-linear-regression/r-squared/:
+  - /probability/expectation-variance/correlation/
+  - /descriptive/spread/variance/
+/modeling/simple-linear-regression/regression-equation/:
+  - /descriptive/visualization/scatterplots/
+  - /probability/random-variables/expectation/
+/modeling/simple-linear-regression/residuals/:
+  - /descriptive/spread/standard-deviation/
+  - /descriptive/visualization/histograms/
+/modeling/simple-linear-regression/slope/:
+  - /applied-statistics/effect-sizes/direction-and-strength/
+  - /probability/expectation-variance/covariance/
+/modeling/simple-linear-regression/what-is-regression/:
+  - /descriptive/visualization/scatterplots/
+  - /applied-statistics/method-selection/research-questions/
+/mathematical-statistics/alternative-estimation-methods/bayesian-point-estimation-preview/:
+  - /probability/conditional/bayes-theorem/
+  - /probability/distributions/beta-distribution/
+/mathematical-statistics/alternative-estimation-methods/estimating-equations-preview/:
+  - /inference/assumptions-robustness/heteroscedasticity-variance-issues/
+  - /descriptive/center/median/
+/mathematical-statistics/alternative-estimation-methods/method-of-moments/:
+  - /probability/random-variables/expectation/
+  - /probability/distributions/gamma-distribution/
+/mathematical-statistics/alternative-estimation-methods/robustness-preview/:
+  - /descriptive/center/trimmed-mean/
+  - /inference/assumptions-robustness/robust-alternatives-nonparametric/
+/mathematical-statistics/alternative-estimation-methods/shrinkage-intuition-preview/:
+  - /modeling/multiple-regression/multicollinearity/
+  - /inference/foundations/bias-and-variance-intuition/
+/mathematical-statistics/asymptotic-theory/asymptotic-normality-of-mle/:
+  - /probability/lln-clt/central-limit-theorem/
+  - /inference/confidence-intervals/interval-blueprint-estimate-plus-minus/
+/mathematical-statistics/asymptotic-theory/consistency-of-mle-idea/:
+  - /probability/lln-clt/law-of-large-numbers/
+  - /inference/foundations/what-makes-good-estimator/
+/mathematical-statistics/asymptotic-theory/delta-method/:
+  - /probability/random-variables/variance-and-standard-deviation/
+  - /modeling/extensions/interpreting-logistic-coefficients/
+/mathematical-statistics/asymptotic-theory/modes-of-convergence-review/:
+  - /probability/lln-clt/law-of-large-numbers/
+  - /probability/lln-clt/central-limit-theorem/
+/mathematical-statistics/asymptotic-theory/slutsky-theorem-and-continuous-mapping/:
+  - /probability/sampling-distributions/t-distribution-and-t-test/
+  - /inference/classical-tests/one-sample-t-test-for-mean/
+/mathematical-statistics/estimator-properties/bias-variance-and-mse/:
+  - /inference/foundations/bias-and-variance-intuition/
+  - /modeling/model-fit-comparison/underfitting/
+/mathematical-statistics/estimator-properties/consistency-basic-idea/:
+  - /probability/lln-clt/law-of-large-numbers/
+  - /inference/foundations/estimators-vs-estimates/
+/mathematical-statistics/estimator-properties/efficiency-and-comparing-estimators/:
+  - /inference/foundations/what-makes-good-estimator/
+  - /descriptive/center/mean-vs-median/
+/mathematical-statistics/estimator-properties/sufficiency-preview/:
+  - /probability/conditional/what-is-conditional-probability/
+  - /probability/distributions/binomial-distribution/
+/mathematical-statistics/estimator-properties/unbiasedness-and-bias-correction/:
+  - /descriptive/spread/variance/
+  - /inference/foundations/sampling-bias-vs-statistical-bias/
+/mathematical-statistics/fisher-information-and-efficiency/cramer-rao-lower-bound/:
+  - /probability/expectation-variance/covariance/
+  - /inference/foundations/what-makes-good-estimator/
+/mathematical-statistics/fisher-information-and-efficiency/efficiency-and-achieving-the-bound/:
+  - /probability/sampling-distributions/chi-square-and-variance/
+  - /inference/foundations/what-makes-good-estimator/
+/mathematical-statistics/fisher-information-and-efficiency/fisher-information-definition/:
+  - /inference/foundations/standard-error-unit-of-uncertainty/
+  - /probability/distributions/bernoulli-distribution/
+/mathematical-statistics/fisher-information-and-efficiency/information-additivity-and-iid/:
+  - /inference/assumptions-robustness/independence-and-dependence/
+  - /inference/confidence-intervals/width-and-precision-what-controls/
+/mathematical-statistics/fisher-information-and-efficiency/information-and-mle-connection-preview/:
+  - /inference/confidence-intervals/ci-for-proportion/
+  - /probability/lln-clt/normal-approximation/
+/mathematical-statistics/likelihood-and-log-likelihood/likelihood-and-log-likelihood/:
+  - /modeling/model-fit-comparison/aic-bic/
+  - /probability/conditional/multiplication-rule/
+/mathematical-statistics/likelihood-and-log-likelihood/observed-vs-expected-information/:
+  - /inference/foundations/standard-error-unit-of-uncertainty/
+  - /modeling/extensions/logistic-regression/
+/mathematical-statistics/likelihood-and-log-likelihood/probability-vs-likelihood/:
+  - /probability/distributions/binomial-distribution/
+  - /probability/conditional/bayes-theorem/
+/mathematical-statistics/likelihood-and-log-likelihood/regularity-conditions-preview/:
+  - /probability/distributions/uniform-distribution/
+  - /applied-statistics/assumptions/what-are-assumptions/
+/mathematical-statistics/likelihood-and-log-likelihood/score-function/:
+  - /modeling/extensions/logistic-regression/
+  - /probability/random-variables/variance-and-standard-deviation/
+/mathematical-statistics/maximum-likelihood-estimation/definition-of-mle/:
+  - /modeling/extensions/logistic-regression/
+  - /inference/foundations/estimators-vs-estimates/
+/mathematical-statistics/maximum-likelihood-estimation/existence-and-uniqueness/:
+  - /modeling/extensions/logistic-regression/
+  - /probability/distributions/uniform-distribution/
+/mathematical-statistics/maximum-likelihood-estimation/finding-mle-by-optimization/:
+  - /modeling/extensions/logistic-regression/
+  - /modeling/simple-linear-regression/least-squares/
+/mathematical-statistics/maximum-likelihood-estimation/invariance-property-of-mle/:
+  - /modeling/extensions/probability-vs-logit/
+  - /probability/random-variables/variance-and-standard-deviation/
+/mathematical-statistics/maximum-likelihood-estimation/mle-examples-bernoulli-poisson-normal/:
+  - /probability/distributions/poisson-distribution/
+  - /probability/distributions/exponential-distribution/
+/mathematical-statistics/statistical-models/examples-of-parametric-models/:
+  - /probability/distributions/exponential-distribution/
+  - /modeling/extensions/glm/
+/mathematical-statistics/statistical-models/iid-and-modeling-assumptions/:
+  - /inference/foundations/independence-and-random-sampling/
+  - /modeling/assumptions/independence/
+/mathematical-statistics/statistical-models/likelihood-preview-why-models-matter/:
+  - /modeling/model-fit-comparison/aic-bic/
+  - /modeling/foundations/what-is-a-model/
+/mathematical-statistics/statistical-models/parameter-space-and-identifiability/:
+  - /modeling/multiple-regression/multicollinearity/
+  - /inference/foundations/populations-parameters-target/
+/mathematical-statistics/statistical-models/what-is-a-statistical-model/:
+  - /modeling/foundations/what-is-a-model/
+  - /probability/basics/modeling-randomness-mini-cases/

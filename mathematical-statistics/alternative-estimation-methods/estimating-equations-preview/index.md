@@ -182,7 +182,7 @@ translation_pair: estimating-equations-preview
   </div>
   <div class="card">
     \[
-    A = \mathbb{E}\!\left[-\frac{\partial\psi}{\partial\theta}\right]
+    A = -\frac{d}{d\theta}\,\mathbb{E}[\psi(X,\theta)]
     \]
   </div>
   <div class="card">
@@ -192,6 +192,9 @@ translation_pair: estimating-equations-preview
   </div>
   <p>
     both evaluated at θ₀. If ψ is the score of a correct model, then A = B = I₁(θ₀), and the variance reduces to 1/I₁(θ₀).
+  </p>
+  <p>
+    <strong>Take the expectation first, then the derivative.</strong> For a smooth ψ the order does not matter. For the median it does: ψ is a sign, so its own derivative is 0 wherever it exists, and this would give A = 0. The expectation is smooth: it is 1 − 2F(θ), where F is the distribution function of the data. With the density f this gives A = 2f(θ₀) and B = 1, so the variance is 1/(4f(θ₀)²). For normal data with σ = 1 it is 1.571, against 1 for the mean.
   </p>
   <div class="card">
     <strong>Example.</strong> The counts 0, 1, 2, 5 and 12 have mean 4. The Poisson score equation gives θ̂ = 4, and the Poisson standard error is √(4/5) = 0.894. The variance of the data with divisor n is 18.8, not 4, so the sandwich standard error is √(18.8/5) = 1.939. The estimate is the same; the model-based standard error is too small.
