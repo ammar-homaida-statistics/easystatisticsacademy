@@ -61,7 +61,7 @@ math: true
     </p>
 
     <p>
-  Because of this variability, we cannot rely on a single sample.
+  Because of this variability, one sample does not give the exact population value.
   Instead, we use probability to understand how sample results behave.
 </p>
   </div>
@@ -353,7 +353,7 @@ for _ in range(5):
   <li>Why results are uncertain</li>
   <li>Why estimates are not exact</li>
   <li>Why we need probability</li>
-  <li>Why we cannot trust a single sample result</li>
+  <li>Why a sample result needs a standard error or an interval. One random sample is enough to estimate both</li>
 </ul>
 
     <p>

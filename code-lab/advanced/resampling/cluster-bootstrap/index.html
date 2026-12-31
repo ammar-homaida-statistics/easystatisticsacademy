@@ -1,0 +1,235 @@
+---
+layout: default
+title: "Resample Classes, Not Students — Code Lab, Exercise 11.3"
+description: "Advanced R and Python exercise: bootstrap clustered data by drawing whole classes, avoid the filter that drops repeated classes, and compare standard errors."
+permalink: /code-lab/advanced/resampling/cluster-bootstrap/
+sidebar: false
+learning_resource: true
+translation_pair: codelab-cluster-bootstrap
+---
+{% include code-lab-styles.html %}
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Code Lab</span>
+      <span class="badge">Advanced</span>
+      <span class="badge">Group 11 · Resampling</span>
+      <span class="badge">Exercise 11.3</span>
+    </div>
+    <h1>Exercise 11.3 — Resample Classes, Not Students</h1>
+    <p><a href="/ar/code-lab/advanced/resampling/cluster-bootstrap/" lang="ar" dir="rtl">اقرأ بالعربية: التمرين 11.3: أعد معاينة الصفوف الدراسية لا الطلاب</a></p>
+    <p class="lead">Students of one class are alike. A bootstrap that draws single students ignores this, and the obvious way to draw whole classes contains a silent error.</p>
+    <p class="muted-mini">Difficulty: <span class="clab-stars" aria-label="3 of 3">★★★</span> · Time: 40 min · Prerequisites: Exercises 3.1 and 11.1</p>
+    <ul class="clab-chips" aria-label="Languages and skills">
+      <li class="clab-chip-r">R</li>
+      <li class="clab-chip-py">Python · NumPy, pandas</li>
+      <li>bootstrap</li>
+      <li>clustered data</li>
+      <li>filtering</li>
+    </ul>
+    <noscript><p class="muted-mini">Without JavaScript the R and Python versions appear one below the other.</p></noscript>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/code-lab/advanced/">Advanced exercises</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol>
+  <li><a href="#goal">Goal</a></li>
+  <li><a href="#predict">Predict first</a></li>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#task">Your task</a></li>
+  <li><a href="#hints">Hints</a></li>
+  <li><a href="#solution">Solution</a></li>
+  <li><a href="#check">Check yourself</a></li>
+  <li><a href="#why">Why it matters</a></li>
+  <li><a href="#further">Going further</a></li>
+  <li><a href="#references">References</a></li>
+</ol></details></nav>
+
+<section>
+<div class="content-narrow clab">
+{% raw %}
+
+<h2 id="goal">1 Goal</h2>
+<p>By the end of this exercise you will be able to:</p>
+<ol>
+  <li>draw whole clusters with replacement and keep the repeated ones;</li>
+  <li>check both bootstrap standard errors against exact values;</li>
+  <li>explain which units should be drawn.</li>
+</ol>
+
+<h2 id="predict">2 Predict first</h2>
+<div class="clab-box clab-box--predict">
+  <p class="clab-box-title">There are three classes of four students. The bootstrap has drawn the classes 1, 1 and 3. How many rows does the program select, and what should the number be?</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>d &lt;- data.frame(class = rep(1:3, each = 4), score = c(51:54, 61:64, 71:74))
+picked &lt;- c(1, 1, 3)
+s &lt;- d[d$class %in% picked, ]
+c(nrow(s), mean(s$score))</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import pandas as pd
+
+d = pd.DataFrame({"class": [1] * 4 + [2] * 4 + [3] * 4,
+                  "score": [51, 52, 53, 54, 61, 62, 63, 64, 71, 72, 73, 74]})
+picked = [1, 1, 3]
+s = d[d["class"].isin(picked)]
+print(len(s), float(s["score"].mean()))</code></pre>
+    </div>
+  </div>
+  <details class="clab-answer">
+    <summary>Show the answer</summary>
+    <p>It selects 8 rows instead of 12. <code>%in%</code> and <code>isin()</code> ask only whether a class was drawn, not how often. The second copy of class 1 is lost, and the mean is 62.5 instead of 59.2.</p>
+    <p><strong>R:</strong></p>
+<pre class="clab-output"><code>[1]  8.0 62.5</code></pre>
+    <p><strong>Python:</strong></p>
+<pre class="clab-output"><code>8 62.5</code></pre>
+  </details>
+</div>
+
+<h2 id="idea">3 The idea</h2>
+<p>The bootstrap must repeat <strong>how the data were collected</strong>. If classes were sampled, draw classes with replacement, as many as there are, and take all students of each drawn class. A class drawn twice counts twice.</p>
+<p>The mean of the class means is the overall mean when all classes have the same size. So both standard errors have exact values: √(Σ(x − x̄)²)/n over the students, and the same formula over the class means.</p>
+<p>To keep repeated classes, collect the row numbers of each class first, then join the lists of the drawn classes.</p>
+
+<h2 id="task">4 Your task</h2>
+<div class="clab-box clab-box--task">
+  <p class="clab-box-title">Compare two bootstraps</p>
+  <p>The data have 12 classes of 4 students. Write <code>boot_rows()</code>, which draws 48 students, and <code>boot_classes()</code>, which draws 12 classes. Compute both standard errors of the mean from 5000 samples each, and compare them with the exact values.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R — starter code</p>
+<pre class="r"><code>centre &lt;- c(52, 55, 57, 60, 61, 63, 65, 66, 68, 71, 73, 77)
+d &lt;- data.frame(class = rep(1:12, each = 4), score = rep(centre, each = 4) + c(-6, -2, 2, 6))
+# Your code: boot_rows &lt;- function(d) { ... }
+# Your code: boot_classes &lt;- function(d) { ... }</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python — starter code</p>
+<pre class="python"><code>centre = np.array([52, 55, 57, 60, 61, 63, 65, 66, 68, 71, 73, 77])
+d = pd.DataFrame({"class": np.repeat(np.arange(1, 13), 4),
+                  "score": np.repeat(centre, 4) + np.tile([-6, -2, 2, 6], 12)})
+# Your code: def boot_rows(d, rng): ...
+# Your code: def boot_classes(d, rng): ...</code></pre>
+    </div>
+  </div>
+</div>
+
+<h2 id="hints">5 Hints</h2>
+<details class="clab-hint">
+  <summary>Hint 1</summary>
+  <p>R: <code>split(seq_len(nrow(d)), d$class)</code> gives the row numbers of each class. Python: loop over <code>d.groupby("class")</code>.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 2</summary>
+  <p>A list can be indexed with repeated positions: <code>rows[c(1, 1, 3)]</code> has three parts.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 3</summary>
+  <p>Check the size: every sample of classes must have 48 values here.</p>
+</details>
+
+<h2 id="solution">6 Solution</h2>
+<details class="clab-solution">
+  <summary>Show the solution</summary>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>centre &lt;- c(52, 55, 57, 60, 61, 63, 65, 66, 68, 71, 73, 77)
+d &lt;- data.frame(class = rep(1:12, each = 4), score = rep(centre, each = 4) + c(-6, -2, 2, 6))
+
+boot_rows &lt;- function(d) mean(d$score[sample(nrow(d), replace = TRUE)])
+boot_classes &lt;- function(d) {
+  rows &lt;- split(seq_len(nrow(d)), d$class)
+  picked &lt;- sample(length(rows), replace = TRUE)
+  mean(d$score[unlist(rows[picked])])
+}
+
+set.seed(11)
+se_rows &lt;- sd(replicate(5000, boot_rows(d)))
+se_classes &lt;- sd(replicate(5000, boot_classes(d)))
+root &lt;- function(x) sqrt(sum((x - mean(x))^2)) / length(x)
+round(c(se_rows, root(d$score)), 2)
+round(c(se_classes, root(centre)), 2)
+round(root(centre) / root(d$score), 2)</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[1] 1.20 1.22
+[1] 2.09 2.07
+[1] 1.7</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+
+centre = np.array([52, 55, 57, 60, 61, 63, 65, 66, 68, 71, 73, 77])
+d = pd.DataFrame({"class": np.repeat(np.arange(1, 13), 4),
+                  "score": np.repeat(centre, 4) + np.tile([-6, -2, 2, 6], 12)})
+
+def boot_rows(d, rng):
+    return d["score"].to_numpy()[rng.integers(len(d), size=len(d))].mean()
+
+def boot_classes(d, rng):
+    groups = [g.to_numpy() for _, g in d.groupby("class")["score"]]
+    picked = rng.integers(len(groups), size=len(groups))
+    return np.concatenate([groups[k] for k in picked]).mean()
+
+rng = np.random.default_rng(11)
+se_rows = np.std([boot_rows(d, rng) for _ in range(5000)], ddof=1)
+se_classes = np.std([boot_classes(d, rng) for _ in range(5000)], ddof=1)
+root = lambda x: float(np.sqrt(((x - x.mean()) ** 2).sum()) / len(x))
+print(round(float(se_rows), 2), round(root(d["score"]), 2))
+print(round(float(se_classes), 2), round(root(centre), 2))
+print(round(root(centre) / root(d["score"]), 2))</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>1.23 1.22
+2.07 2.07
+1.7</code></pre>
+    </div>
+  </div>
+  <p>Drawing students gives a standard error of about 1.2, drawing classes about 2.1: 1.7 times as large. The students are the same, but the 48 scores carry less information than 48 independent ones. With the filter from the prediction, the class bootstrap gives about 1.6 instead of 2.1, which looks better and is wrong.</p>
+</details>
+
+<h2 id="check">7 Check yourself</h2>
+<div class="clab-box clab-box--check">
+  <p class="clab-box-title">Your answer is correct if</p>
+  <ul>
+  <li>the exact values are 1.22 (students) and 2.07 (classes);</li>
+  <li>your bootstrap values are within 0.1 of them;</li>
+  <li>every sample of classes has 48 scores.</li>
+  </ul>
+</div>
+
+<h2 id="why">8 Why it matters</h2>
+<div class="clab-box clab-box--ai">
+  <p class="clab-box-title">Draw the units that were sampled</p>
+  <p>Repeated measurements of a patient, pupils of a school and visits to a shop are clusters. Drawing single rows makes the uncertainty too small. Few clusters stay a problem: with 12 classes even the class bootstrap is about 4% too small, because it divides by 12 and not by 11, and intervals built from it are somewhat too short.</p>
+</div>
+
+<h2 id="further">9 Going further</h2>
+<ul>
+  <li><strong>Both:</strong> give the classes different sizes. Why does the number of rows now change from sample to sample?</li>
+  <li><strong>Both:</strong> set all class centres to 64. Which bootstrap is larger now, and why?</li>
+  <li><strong>Both:</strong> the lesson <a href="/inference/assumptions-robustness/independence-and-dependence/">Independence and Dependence</a> explains why clustered data need another analysis.</li>
+</ul>
+
+<h2 id="references">10 References</h2>
+<ul>
+  <li>Cameron AC, Gelbach JB, Miller DL (2008). Bootstrap-based improvements for inference with clustered errors. <em>The Review of Economics and Statistics</em> 90(3), 414–427.</li>
+  <li>Efron B, Tibshirani RJ (1993). <em>An Introduction to the Bootstrap</em>. Chapman &amp; Hall. Chapter 8.</li>
+</ul>
+
+{% endraw %}
+  <div class="lesson-nav">
+    <a class="btn btn-outline" href="/code-lab/advanced/resampling/permutation-test/">← Exercise 11.2: A P-Value Is Never Zero</a>
+    <a class="btn" href="/code-lab/advanced/">Advanced exercises →</a>
+  </div>
+</div>
+</section>
+
+<script src="/js/code-lab.js" defer></script>

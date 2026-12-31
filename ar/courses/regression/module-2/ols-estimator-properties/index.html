@@ -1,0 +1,649 @@
+---
+layout: default
+title: "خصائص مقدِّر المربعات الصغرى العادية — مقرر الانحدار، الدرس 2.4"
+description: "درس بمستوى جامعي في مقدِّر المربعات الصغرى بالمصفوفات: عدم التحيز، ومصفوفة التغاير، ونظرية غاوس–ماركوف، وتقدير σ²، ونظرية التوزيع، مع محاكاة في R وPython."
+permalink: /ar/courses/regression/module-2/ols-estimator-properties/
+lang: ar
+sidebar: false
+learning_resource: true
+translation_pair: course-ols-estimator-properties
+math: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span> <span class="badge">تحليل الانحدار</span> <span class="badge">الوحدة 2 · الانحدار المتعدد</span> <span class="badge">الدرس 2.4</span>
+    </div>
+    <h1>الدرس 2.4 — خصائص مقدِّر المربعات الصغرى العادية</h1>
+    <p><a href="/courses/regression/module-2/ols-estimator-properties/" lang="en" dir="ltr">English version</a></p>
+    <p class="lead">عدم التحيز، ومصفوفة التغاير، ونظرية غاوس–ماركوف، ونظرية التوزيع الكاملة التي يقوم عليها كل اختبار t، مع ربط كل نتيجة بالافتراضات التي تحتاج إليها.</p>
+    <p class="muted-mini">المستوى: متوسط–متقدم · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: الدرسان 2.2 و2.3 · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span> ومحاكاة</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/">دروس الوحدة 2</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-2-4.py">نص Python البرمجي</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-2-4.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example">مثال محلول</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تبرهن أن <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> غير متحيز وتشتق <span class="math inline">\(\operatorname{Cov}(\hat{\boldsymbol\beta}) = \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}\)</span>، مع تسمية الافتراضات التي تستخدمها كل نتيجة؛</li>
+<li>تذكر نظرية غاوس–ماركوف بصيغة المصفوفات وتبرهنها؛</li>
+<li>تبرهن أن <span class="math inline">\(\hat\sigma^2 = \mathrm{SSE}/(n - p - 1)\)</span> غير متحيز، باستخدام أثر المصفوفة؛</li>
+<li>تبرهن تحت الأخطاء الطبيعية أن <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> طبيعي متعدد المتغيرات، وأن <span class="math inline">\(\mathrm{SSE}/\sigma^2 \sim \chi^2_{n-p-1}\)</span>، وأن <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> وSSE مستقلان، وتستنتج توزيع <span class="math inline">\(t\)</span> المستخدم في الاستدلال؛</li>
+<li>تحسب مصفوفة التغاير المقدَّرة لـ <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> والأخطاء المعيارية للتركيبات الخطية <span class="math inline">\(\mathbf{a}^\top\hat{\boldsymbol\beta}\)</span> وتفسرها.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>اشتق <a href="/ar/courses/regression/module-1/ols-properties/">الدرس 1.4</a> خصائص الميل والحد الثابت بالجبر العددي، واستخدم <a href="/ar/courses/regression/module-1/inference/">الدرس 1.7</a> حقيقة أن SSE مستقل عن التقديرات من دون أن يبرهنها لكل حالة. وبأدوات <a href="/ar/courses/regression/module-2/matrix-formulation/">الدرس 2.2</a> ومصفوفة القبعة من <a href="/ar/courses/regression/module-2/least-squares-matrix-form/">الدرس 2.3</a> لا تحتاج كل نتيجة من هذه النتائج إلا إلى بضعة أسطر، لأي عدد من المتنبئات، ويمكن إكمال البرهان الناقص. هذا الدرس هو اللب النظري للوحدة 2: فكل اختبار وكل فترة في الدروس من 2.6 إلى 2.8 يستند إليه.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{A} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\)</span></td>
+<td>المصفوفة التي تحقق <span class="math inline">\(\hat{\boldsymbol\beta} = \mathbf{A}\mathbf{y}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{M} = \mathbf{I}_n - \mathbf{H}\)</span></td>
+<td>مصفوفة تكوين البواقي: <span class="math inline">\(\mathbf{e} = \mathbf{M}\mathbf{y} = \mathbf{M}\boldsymbol\varepsilon\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\hat\sigma^2 = \mathrm{MS_{Res}} = \mathrm{SSE}/(n-p-1)\)</span></td>
+<td>المقدِّر غير المتحيز لـ <span class="math inline">\(\sigma^2\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\widehat{\operatorname{Cov}}(\hat{\boldsymbol\beta}) = \hat\sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}\)</span></td>
+<td>مصفوفة التغاير المقدَّرة</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\operatorname{se}(\hat\beta_j) = \hat\sigma\sqrt{c_{jj}}\)</span></td>
+<td>الخطأ المعياري؛ و<span class="math inline">\(c_{jj}\)</span> هو العنصر القطري رقم <span class="math inline">\(j\)</span> في <span class="math inline">\((\mathbf{X}^\top\mathbf{X})^{-1}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{B} \succeq \mathbf{0}\)</span></td>
+<td><span class="math inline">\(\mathbf{B}\)</span> موجبة شبه التحديد</td>
+</tr>
+</tbody>
+</table></div>
+<p>تبدأ الفهارس من الصفر، <span class="math inline">\(j = 0, 1, \dots, p\)</span>، لتطابق <span class="math inline">\(\boldsymbol\beta = (\beta_0, \dots, \beta_p)^\top\)</span>.</p>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>الافتراضات المستخدمة في هذا الدرس</strong>
+</p>
+<p>النموذج هو <span class="math inline">\(\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\varepsilon\)</span> (<a href="/ar/courses/regression/module-2/matrix-formulation/">الدرس 2.2</a>)، مع</p>
+<ul>
+<li><strong>A0 (الرتبة الكاملة).</strong> <span class="math inline">\(\mathbf{X}\)</span> ثابتة و<span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p + 1\)</span>.</li>
+<li><strong>A1 (دالة متوسط صحيحة).</strong> <span class="math inline">\(E(\boldsymbol\varepsilon) = \mathbf{0}\)</span>.</li>
+<li><strong><span dir="ltr" style="white-space:nowrap">A2–A3</span> (تباين ثابت، وأخطاء غير مترابطة).</strong> <span class="math inline">\(\operatorname{Cov}(\boldsymbol\varepsilon) = \sigma^2\mathbf{I}_n\)</span>.</li>
+<li><strong>A4 (الطبيعية).</strong> <span class="math inline">\(\boldsymbol\varepsilon \sim N_n(\mathbf{0}, \sigma^2\mathbf{I}_n)\)</span>.</li>
+</ul>
+<p>تذكر كل نظرية أدناه الافتراضات التي تستخدمها. معنى كل افتراض: <a href="/ar/courses/regression/module-1/what-is-regression/#assumptions-and-what-they-are-used-for">الدرس 1.1، الافتراضات</a>.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<h3 data-number="4.1" id="the-estimator-as-a-linear-function-of-the-errors"><span class="header-section-number">4.1</span> المقدِّر دالةً خطية في الأخطاء</h3>
+<p>تحت A0 يكون <span class="math inline">\(\hat{\boldsymbol\beta} = \mathbf{A}\mathbf{y}\)</span> حيث <span class="math inline">\(\mathbf{A} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\)</span>، و<span class="math inline">\(\mathbf{A}\mathbf{X} = \mathbf{I}_{p+1}\)</span>. وبتعويض <span class="math inline">\(\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\varepsilon\)</span>: <span class="math display">\[
+\hat{\boldsymbol\beta} = \boldsymbol\beta + \mathbf{A}\boldsymbol\varepsilon,
+\qquad
+\mathbf{e} = \mathbf{M}\boldsymbol\varepsilon
+\quad (\text{Theorem 2.3.3c, Lesson 2.3}).
+\]</span> وكل خاصية أدناه تنتج من هذين التمثيلين الخطيين ومن قواعد المتجهات العشوائية في <a href="/ar/courses/regression/module-2/matrix-formulation/">الدرس 2.2</a> (النظريات من 2.2.1 إلى 2.2.3).</p>
+<h3 data-number="4.2" id="mean-and-covariance"><span class="header-section-number">4.2</span> المتوسط والتغاير</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.4.1 (عدم التحيز) — تستخدم A0 وA1</strong>
+</p>
+<p><span class="math inline">\(E(\hat{\boldsymbol\beta}) = \boldsymbol\beta\)</span>، و<span class="math inline">\(E(\mathbf{a}^\top\hat{\boldsymbol\beta}) = \mathbf{a}^\top\boldsymbol\beta\)</span> لكل متجه ثابت <span class="math inline">\(\mathbf{a}\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p><span class="math inline">\(E(\hat{\boldsymbol\beta}) = \boldsymbol\beta + \mathbf{A}E(\boldsymbol\varepsilon) = \boldsymbol\beta\)</span> بحسب A1؛ والقول الثاني هو خطية التوقع.</p>
+</details>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.4.2 (مصفوفات التغاير) — تستخدم <span dir="ltr" style="white-space:nowrap">A0–A3</span></strong>
+</p>
+<ol type="a">
+<li><span class="math inline">\(\operatorname{Cov}(\hat{\boldsymbol\beta}) = \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}\)</span>؛ وبوجه خاص <span class="math inline">\(\operatorname{Var}(\hat\beta_j) = \sigma^2c_{jj}\)</span> و<span class="esa-long-math"><span class="math inline">\(\operatorname{Var}(\mathbf{a}^\top\hat{\boldsymbol\beta}) = \sigma^2\mathbf{a}^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{a}\)</span>.</span></li>
+<li><span class="math inline">\(\operatorname{Cov}(\hat{\mathbf{y}}) = \sigma^2\mathbf{H}\)</span> و<span class="math inline">\(\operatorname{Cov}(\mathbf{e}) = \sigma^2(\mathbf{I}_n - \mathbf{H})\)</span>؛ إذن <span class="math inline">\(\operatorname{Var}(e_i) = \sigma^2(1 - h_{ii})\)</span>.</li>
+<li><span class="math inline">\(\operatorname{Cov}(\hat{\boldsymbol\beta}, \mathbf{e}) = \mathbf{0}\)</span>.</li>
+</ol>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<ol type="a">
+<li>بحسب النظرية 2.2.1، <span class="esa-long-math"><span class="math inline">\(\operatorname{Cov}(\mathbf{A}\boldsymbol\varepsilon) = \mathbf{A}(\sigma^2\mathbf{I})\mathbf{A}^\top = \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1} = \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}\)</span>.</span></li>
+<li><span class="math inline">\(\hat{\mathbf{y}} = \mathbf{H}\mathbf{y}\)</span> و<span class="math inline">\(\mathbf{e} = \mathbf{M}\boldsymbol\varepsilon\)</span>، و<span class="math inline">\(\mathbf{H}\)</span> و<span class="math inline">\(\mathbf{M}\)</span> متناظرتان ومتساويتا القوى: <span class="math inline">\(\sigma^2\mathbf{H}\mathbf{H}^\top = \sigma^2\mathbf{H}\)</span> و<span class="math inline">\(\sigma^2\mathbf{M}\mathbf{M}^\top = \sigma^2\mathbf{M}\)</span>.</li>
+<li><span class="esa-long-math"><span class="math inline">\(\operatorname{Cov}(\mathbf{A}\boldsymbol\varepsilon, \mathbf{M}\boldsymbol\varepsilon) = \sigma^2\mathbf{A}\mathbf{M}^\top = \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top(\mathbf{I} - \mathbf{H}) = \mathbf{0}\)</span>،</span> لأن <span class="esa-long-math"><span class="math inline">\(\mathbf{X}^\top(\mathbf{I} - \mathbf{H}) = [(\mathbf{I} - \mathbf{H})\mathbf{X}]^\top = \mathbf{0}\)</span>.</span></li>
+</ol>
+</details>
+<p>للجزء (ب) نتيجة عملية: حتى عندما يكون تباين الأخطاء ثابتًا، فإن <strong>تباين البواقي ليس ثابتًا</strong>. فللمشاهدات ذات الرفع الكبير بواقٍ أصغر تباينًا، لأن الملاءمة تنجذب نحوها. وتصحح الوحدة 3 ذلك بالبواقي المعيارية وبالبواقي المعيارية الخارجية. وعندما <span class="math inline">\(p = 1\)</span> يعيد الجزء (أ) <a href="/ar/courses/regression/module-1/ols-properties/">النظرية 1.4.2 من الدرس 1.4</a> عبر <span class="math inline">\((\mathbf{X}^\top\mathbf{X})^{-1}\)</span> من <a href="/ar/courses/regression/module-2/least-squares-matrix-form/">الدرس 2.3</a>.</p>
+<h3 data-number="4.3" id="the-gaussmarkov-theorem"><span class="header-section-number">4.3</span> نظرية غاوس–ماركوف</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.4.3 (غاوس–ماركوف) — تستخدم <span dir="ltr" style="white-space:nowrap">A0–A3</span></strong>
+</p>
+<p>ليكن <span class="math inline">\(\tilde{\boldsymbol\beta} = \mathbf{C}\mathbf{y}\)</span> أي مقدِّر خطي غير متحيز لـ <span class="math inline">\(\boldsymbol\beta\)</span> لكل قيمة من قيم <span class="math inline">\(\boldsymbol\beta\)</span>. عندئذ <span class="math display">\[
+\operatorname{Cov}(\tilde{\boldsymbol\beta}) - \operatorname{Cov}(\hat{\boldsymbol\beta}) \succeq \mathbf{0}.
+\]</span> ومن ثم، لكل متجه ثابت <span class="math inline">\(\mathbf{a}\)</span>، <span class="math inline">\(\operatorname{Var}(\mathbf{a}^\top\tilde{\boldsymbol\beta}) \ge \operatorname{Var}(\mathbf{a}^\top\hat{\boldsymbol\beta})\)</span>: أي إن <span class="math inline">\(\mathbf{a}^\top\hat{\boldsymbol\beta}\)</span> هو <strong>أفضل مقدِّر خطي غير متحيز <span dir="ltr" style="white-space:nowrap">(BLUE)</span></strong> لـ <span class="math inline">\(\mathbf{a}^\top\boldsymbol\beta\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>اكتب <span class="math inline">\(\mathbf{C} = \mathbf{A} + \mathbf{D}\)</span>. يتطلب عدم التحيز لكل <span class="math inline">\(\boldsymbol\beta\)</span> أن يكون <span class="math inline">\(E(\mathbf{C}\mathbf{y}) = \mathbf{C}\mathbf{X}\boldsymbol\beta = \boldsymbol\beta\)</span> لجميع قيم <span class="math inline">\(\boldsymbol\beta\)</span>، أي <span class="math inline">\(\mathbf{C}\mathbf{X} = \mathbf{I}\)</span>. وبما أن <span class="math inline">\(\mathbf{A}\mathbf{X} = \mathbf{I}\)</span> فهذا يعني <span class="math inline">\(\mathbf{D}\mathbf{X} = \mathbf{0}\)</span>. عندئذ <span class="math display">\[
+\operatorname{Cov}(\tilde{\boldsymbol\beta}) = \sigma^2(\mathbf{A} + \mathbf{D})(\mathbf{A} + \mathbf{D})^\top
+= \sigma^2\bigl(\mathbf{A}\mathbf{A}^\top + \mathbf{A}\mathbf{D}^\top + \mathbf{D}\mathbf{A}^\top + \mathbf{D}\mathbf{D}^\top\bigr).
+\]</span> وهنا <span class="math inline">\(\mathbf{A}\mathbf{A}^\top = (\mathbf{X}^\top\mathbf{X})^{-1}\)</span> و<span class="math inline">\(\mathbf{D}\mathbf{A}^\top = \mathbf{D}\mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1} = \mathbf{0}\)</span> (وكذلك منقولها <span class="math inline">\(\mathbf{A}\mathbf{D}^\top = \mathbf{0}\)</span>). إذن <span class="esa-long-math"><span class="math inline">\(\operatorname{Cov}(\tilde{\boldsymbol\beta}) - \operatorname{Cov}(\hat{\boldsymbol\beta}) = \sigma^2\mathbf{D}\mathbf{D}^\top\)</span>،</span> وهي موجبة شبه التحديد لأن <span class="math inline">\(\mathbf{a}^\top\mathbf{D}\mathbf{D}^\top\mathbf{a} = \lVert\mathbf{D}^\top\mathbf{a}\rVert^2 \ge 0\)</span>. وبتطبيق ذلك مع <span class="math inline">\(\mathbf{a}\)</span> نحصل على القول العددي. ولا تتحقق المساواة لجميع <span class="math inline">\(\mathbf{a}\)</span> إلا إذا كان <span class="math inline">\(\mathbf{D} = \mathbf{0}\)</span>.</p>
+</details>
+<p>للنظرية حدّان مهمّان لاحقًا. فهي لا تقارن إلا المقدِّرات <strong>الخطية غير المتحيزة</strong>: وقد يكون لمقدِّر متحيز، مثل انحدار ريدج في الوحدة 5، متوسط مربع خطأ أصغر. وهي تحتاج إلى <span dir="ltr" style="white-space:nowrap">A2–A3</span>: فمع تباينات غير متساوية أو أخطاء مترابطة تكون المربعات الصغرى المعمَّمة أفضل (الوحدة 3).</p>
+<h3 data-number="4.4" id="estimating-sigma2"><span class="header-section-number">4.4</span> تقدير <span class="math inline">\(\sigma^2\)</span></h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.4.4 (المقدِّر غير المتحيز لـ <span class="math inline">\(\sigma^2\)</span>) — تستخدم <span dir="ltr" style="white-space:nowrap">A0–A3</span></strong>
+</p>
+<p><span class="math inline">\(E(\mathrm{SSE}) = (n - p - 1)\sigma^2\)</span>، إذن <span class="math inline">\(\hat\sigma^2 = \mathrm{SSE}/(n - p - 1)\)</span> غير متحيز لـ <span class="math inline">\(\sigma^2\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p><span class="esa-long-math"><span class="math inline">\(\mathrm{SSE} = \mathbf{e}^\top\mathbf{e} = \boldsymbol\varepsilon^\top\mathbf{M}^\top\mathbf{M}\boldsymbol\varepsilon = \boldsymbol\varepsilon^\top\mathbf{M}\boldsymbol\varepsilon\)</span>.</span> وبحسب <a href="/ar/courses/regression/module-2/matrix-formulation/">النظرية 2.2.2 من الدرس 2.2</a> بمتوسط <span class="math inline">\(\mathbf{0}\)</span> وتغاير <span class="math inline">\(\sigma^2\mathbf{I}\)</span> يكون <span class="esa-long-math"><span class="math inline">\(E(\boldsymbol\varepsilon^\top\mathbf{M}\boldsymbol\varepsilon) = \operatorname{tr}(\mathbf{M}\sigma^2\mathbf{I}) = \sigma^2\operatorname{tr}(\mathbf{I} - \mathbf{H}) = \sigma^2(n - p - 1)\)</span></span> (النظرية 2.3.2 ج). ولا تُستخدم الطبيعية.</p>
+</details>
+<p>المقسوم عليه <span class="math inline">\(n - p - 1\)</span> هو درجات حرية البواقي: يقع متجه البواقي في المتمم المتعامد لـ <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span>، وبعده <span class="math inline">\((n - p - 1)\)</span>. وعندما <span class="math inline">\(p = 1\)</span> يصبح <span class="math inline">\(n - 2\)</span> كما في <a href="/ar/courses/regression/module-1/ols-properties/">الدرس 1.4</a>.</p>
+<h3 data-number="4.5" id="distribution-theory-under-normal-errors"><span class="header-section-number">4.5</span> نظرية التوزيع تحت الأخطاء الطبيعية</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.4.5 (توزيعات المعاينة) — تستخدم <span dir="ltr" style="white-space:nowrap">A0–A4</span></strong>
+</p>
+<ol type="a">
+<li><span class="math inline">\(\hat{\boldsymbol\beta} \sim N_{p+1}\bigl(\boldsymbol\beta, \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}\bigr)\)</span>.</li>
+<li><span class="math inline">\(\mathrm{SSE}/\sigma^2 \sim \chi^2_{n-p-1}\)</span>.</li>
+<li><span class="math inline">\(\hat{\boldsymbol\beta}\)</span> وSSE مستقلان.</li>
+<li>لكل متجه ثابت <span class="math inline">\(\mathbf{a} \ne \mathbf{0}\)</span>، <span class="math display">\[
+T = \frac{\mathbf{a}^\top\hat{\boldsymbol\beta} - \mathbf{a}^\top\boldsymbol\beta}{\hat\sigma\sqrt{\mathbf{a}^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{a}}} \sim t_{n-p-1};
+\qquad \text{in particular}\quad \frac{\hat\beta_j - \beta_j}{\operatorname{se}(\hat\beta_j)} \sim t_{n-p-1}.
+\]</span></li>
+</ol>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<ol type="a">
+<li><p><span class="math inline">\(\hat{\boldsymbol\beta} = \boldsymbol\beta + \mathbf{A}\boldsymbol\varepsilon\)</span> تحويل خطي لمتجه طبيعي؛ وتعطي النظرية 2.2.3 (أ) من <a href="/ar/courses/regression/module-2/matrix-formulation/">الدرس 2.2</a> والنظرية 2.4.2 (أ) النتيجة.</p></li>
+<li><p><span class="math inline">\(\mathbf{M}\)</span> متناظرة ومتساوية القوى ورتبتها <span class="math inline">\(m = n - p - 1\)</span>، إذن قيمها الذاتية <span class="math inline">\(m\)</span> من الآحاد و<span class="math inline">\(p + 1\)</span> من الأصفار، و<span class="math inline">\(\mathbf{M} = \mathbf{P}\mathbf{P}^\top\)</span> حيث تضم <span class="math inline">\(\mathbf{P}\)</span> (وبعدها <span class="math inline">\(n\times m\)</span>) المتجهات الذاتية المتعامدة المعيارية للقيمة الذاتية 1، إذن <span class="math inline">\(\mathbf{P}^\top\mathbf{P} = \mathbf{I}_m\)</span>. عندئذ <span class="math inline">\(\mathrm{SSE} = \boldsymbol\varepsilon^\top\mathbf{P}\mathbf{P}^\top\boldsymbol\varepsilon = \lVert\mathbf{z}\rVert^2\)</span> حيث <span class="esa-long-math"><span class="math inline">\(\mathbf{z} = \mathbf{P}^\top\boldsymbol\varepsilon \sim N_m(\mathbf{0}, \sigma^2\mathbf{P}^\top\mathbf{P}) = N_m(\mathbf{0}, \sigma^2\mathbf{I}_m)\)</span>.</span> وعناصر <span class="math inline">\(\mathbf{z}/\sigma\)</span>، وعددها <span class="math inline">\(m\)</span>، مستقلة وتتبع <span class="math inline">\(N(0,1)\)</span>، إذن <span class="esa-long-math"><span class="math inline">\(\mathrm{SSE}/\sigma^2 = \sum_{k=1}^m (z_k/\sigma)^2 \sim \chi^2_m\)</span>.</span></p></li>
+<li><p><span class="math inline">\(\hat{\boldsymbol\beta} - \boldsymbol\beta = \mathbf{A}\boldsymbol\varepsilon\)</span> و<span class="math inline">\(\mathbf{e} = \mathbf{M}\boldsymbol\varepsilon\)</span> تحويلان خطيان للمتجه الطبيعي نفسه، فهما طبيعيان معًا، وتغايرهما المتبادل <span class="math inline">\(\sigma^2\mathbf{A}\mathbf{M} = \mathbf{0}\)</span> (النظرية 2.4.2 ج). وبحسب النظرية 2.2.3 (ج) هما مستقلان. و<span class="math inline">\(\mathrm{SSE} = \mathbf{e}^\top\mathbf{e}\)</span> دالة في <span class="math inline">\(\mathbf{e}\)</span> وحده، فهو مستقل عن <span class="math inline">\(\hat{\boldsymbol\beta}\)</span>.</p></li>
+<li><p><span class="esa-long-math"><span class="math inline">\(Z = (\mathbf{a}^\top\hat{\boldsymbol\beta} - \mathbf{a}^\top\boldsymbol\beta)/\bigl(\sigma\sqrt{\mathbf{a}^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{a}}\bigr) \sim N(0, 1)\)</span></span> بحسب (أ)، وهو مستقل عن <span class="math inline">\(W = \mathrm{SSE}/\sigma^2 \sim \chi^2_m\)</span> بحسب (ب) و(ج). عندئذ <span class="math inline">\(T = Z/\sqrt{W/m}\)</span> لأن <span class="math inline">\(\hat\sigma/\sigma = \sqrt{W/m}\)</span>؛ وبحسب التعريف <span class="math inline">\(T \sim t_m\)</span>.</p></li>
+</ol>
+</details>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>إكمال الوحدة 1</strong>
+</p>
+<p>عندما <span class="math inline">\(p = 1\)</span> تكون النظرية 2.4.5 هي <a href="/ar/courses/regression/module-1/inference/">النظرية 1.7.1 من الدرس 1.7</a>، ولها الآن برهان كامل لتوزيع <span class="math inline">\(\chi^2\)</span> ولاستقلال SSE عن التقديرات. وتصلح الحجة نفسها لأي <span class="math inline">\(p\)</span>، ولذلك لا يحتاج الاستدلال في الدروس من 2.6 إلى 2.8 إلى نظرية توزيع جديدة.</p>
+</div>
+<p><strong>أي الأجزاء يحتاج إلى الطبيعية؟</strong> تحتاج إليها الأجزاء من (أ) إلى (د) كي تكون دقيقة تمامًا. أما المتوسطات والتغايرات (النظريات من 2.4.1 إلى 2.4.4) فلا تحتاج إليها، وعندما تكون <span class="math inline">\(n\)</span> كبيرة تجعل نظرية النهاية المركزية <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> طبيعيًا تقريبًا تحت <span dir="ltr" style="white-space:nowrap">A1–A3</span> مع شروط خفيفة على <span class="math inline">\(\mathbf{X}\)</span>، فتبقى فترات <span class="math inline">\(t\)</span> صالحة تقريبًا. والجزء (ب) مختلف: إذ يعتمد <strong>تباين</strong> SSE على ذيول توزيع الأخطاء. فللأخطاء المستقلة ذات التباين <span class="math inline">\(\sigma^2\)</span> والتفرطح <span class="math inline">\(\kappa = E(\varepsilon_i^4)/\sigma^4\)</span> يكون <span class="math display">\[
+\operatorname{Var}(\mathrm{SSE}/\sigma^2) = 2(n - p - 1) + (\kappa - 3)\sum_{i=1}^n (1 - h_{ii})^2
+\]</span> (وهي نتيجة معروفة عن الصيغ التربيعية؛ <span dir="ltr" style="white-space:nowrap">Seber and Lee, 2003</span>، الفصل 1)، ولا يساوي ذلك تباين <span class="math inline">\(\chi^2\)</span>، وهو <span class="math inline">\(2(n-p-1)\)</span>، إلا عندما <span class="math inline">\(\kappa = 3\)</span>. لذلك <strong>ليست</strong> فترات <span class="math inline">\(\sigma^2\)</span> حصينة ضد عدم الطبيعية، حتى عندما تكون <span class="math inline">\(n\)</span> كبيرة. وتبيّن المحاكاة في القسم 5.3 الأثرين.</p>
+<h3 data-number="4.6" id="maximum-likelihood"><span class="header-section-number">4.6</span> الإمكان الأعظم</h3>
+<p>تحت A4 يكون لوغاريتم الإمكان <span class="esa-long-math"><span class="math inline">\(\ell(\boldsymbol\beta, \sigma^2) = -\tfrac n2\log(2\pi\sigma^2) - S(\boldsymbol\beta)/(2\sigma^2)\)</span>.</span> ولأي <span class="math inline">\(\sigma^2\)</span> يبلغ قيمته العظمى بالنسبة إلى <span class="math inline">\(\boldsymbol\beta\)</span> بتصغير <span class="math inline">\(S(\boldsymbol\beta)\)</span>، إذن مقدِّر الإمكان الأعظم لـ <span class="math inline">\(\boldsymbol\beta\)</span> هو <span class="math inline">\(\hat{\boldsymbol\beta}\)</span>. ثم يعطي التعظيم بالنسبة إلى <span class="math inline">\(\sigma^2\)</span> المقدِّر <span class="math inline">\(\tilde\sigma^2 = \mathrm{SSE}/n\)</span>، وهو متحيز: <span class="math inline">\(E(\tilde\sigma^2) = (n - p - 1)\sigma^2/n\)</span> (التمرين ب.3). ويهم التحيز عندما لا تكون <span class="math inline">\(p\)</span> صغيرة نسبةً إلى <span class="math inline">\(n\)</span>.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> مثال محلول</h2>
+<p>النموذج هو انحدار mpg على الوزن (1000 رطل) وسنة الطراز لجميع السيارات <span class="math inline">\(n = 398\)</span> (<span class="math inline">\(p = 2\)</span>، ودرجات حرية البواقي <span class="math inline">\(= 395\)</span>).</p>
+<h3 data-number="5.1" id="the-estimated-covariance-matrix"><span class="header-section-number">5.1</span> مصفوفة التغاير المقدَّرة</h3>
+<p><span class="math inline">\(\mathrm{SSE} = 4659.84\)</span>، إذن <span class="math inline">\(\hat\sigma^2 = 4659.84/395 = 11.797\)</span> و<span class="math inline">\(\hat\sigma = 3.435\)</span>. ومصفوفة التغاير المقدَّرة <span class="math inline">\(\hat\sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}\)</span> هي</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col"></th>
+<th scope="col">الحد الثابت</th>
+<th scope="col">الوزن</th>
+<th scope="col">سنة الطراز</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الحد الثابت</td>
+<td>15.7425</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.37992</span></td>
+<td><span dir="ltr" style="white-space:nowrap">−0.191874</span></td>
+</tr>
+<tr class="even">
+<td>الوزن</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.37992</span></td>
+<td>0.045734</td>
+<td>0.003211</td>
+</tr>
+<tr class="odd">
+<td>سنة الطراز</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.191874</span></td>
+<td>0.003211</td>
+<td>0.002399</td>
+</tr>
+</tbody>
+</table></div>
+<p>تعطي الجذور التربيعية لعناصر قطرها الأخطاء المعيارية المذكورة في <a href="/ar/courses/regression/module-2/from-one-to-many-predictors/">الدرس 2.1</a>: <span class="math inline">\(3.968\)</span> و<span class="math inline">\(0.2139\)</span> و<span class="math inline">\(0.04898\)</span>. ولا تقل العناصر خارج القطر استخدامًا. فالارتباط المقدَّر بين <span class="math inline">\(\hat\beta_{\text{weight}}\)</span> و<span class="math inline">\(\hat\beta_{\text{year}}\)</span> هو <span class="math inline">\(+0.307\)</span>، وهو سالب الارتباط بين الوزن وسنة الطراز تمامًا (<span class="math inline">\(-0.307\)</span>؛ ويبرهن التمرين ب.2 ذلك عندما <span class="math inline">\(p = 2\)</span>). ويرتبط تقدير الحد الثابت بميل السنة ارتباطًا قدره <span class="math inline">\(-0.987\)</span>، لأن سنة الطراز مسجلة بعيدًا عن الصفر <span dir="ltr" style="white-space:nowrap">(70–82)</span>: فالحد الثابت استقراء خارجي إلى سنة 1900 مرتبط بالميل.</p>
+<h3 data-number="5.2" id="standard-errors-of-linear-combinations"><span class="header-section-number">5.2</span> الأخطاء المعيارية للتركيبات الخطية</h3>
+<p>كميتان قد يسأل عنهما قارئ الدرس 2.1:</p>
+<ul>
+<li><strong>متوسط كفاءة الوقود لسيارات وزنها 3000 رطل من عام 1976</strong>، <span class="math inline">\(\mathbf{a} = (1, 3, 76)^\top\)</span>: التقدير <span class="math inline">\(\mathbf{a}^\top\hat{\boldsymbol\beta} = 23.310\)</span>، والخطأ المعياري <span class="math inline">\(\hat\sigma\sqrt{\mathbf{a}^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{a}} = 0.172\)</span>. وهذا هو تمامًا الحد الثابت بعد التمركز وخطؤه المعياري في الدرس 2.1: فالتمركز لا يغيّر إلا التركيبة الخطية التي يسميها البرنامج «الحد الثابت». وهو أيضًا <span class="math inline">\(\hat\sigma\sqrt{h_{00}}\)</span> حيث <span class="math inline">\(h_{00} = 0.0025\)</span> من <a href="/ar/courses/regression/module-2/least-squares-matrix-form/">الدرس 2.3</a>.</li>
+<li><strong>عشر سنوات طراز من التقدم عند وزن ثابت</strong>، <span class="math inline">\(\mathbf{a} = (0, 0, 10)^\top\)</span>: التقدير <span class="math inline">\(7.57\)</span> ميل لكل غالون، والخطأ المعياري <span class="math inline">\(0.490\)</span>؛ ومع <span class="math inline">\(t_{395;\,0.975} = 1.966\)</span> تكون فترة الثقة 95% هي <span class="math inline">\((6.60, 8.53)\)</span> ميل لكل غالون.</li>
+</ul>
+<p>لا يحتاج أي منهما إلى ملاءمة جديدة: فمصفوفة تغاير واحدة تجيب عن كل سؤال حول التركيبات الخطية.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;)
+auto$w &lt;- auto$weight / 1000
+fit &lt;- lm(mpg ~ w + model_year, data = auto)
+X &lt;- model.matrix(fit)
+n &lt;- nrow(X); df_res &lt;- df.residual(fit)               # 395
+SSE &lt;- sum(residuals(fit)^2); s2 &lt;- SSE / df_res
+c(SSE = SSE, sigma2_hat = s2, sigma_hat = sqrt(s2))
+V &lt;- s2 * solve(crossprod(X))                          # same as vcov(fit)
+V; max(abs(V - vcov(fit)))
+sqrt(diag(V))                                          # standard errors
+cov2cor(V)                                             # correlations of the estimates
+cor(auto$w, auto$model_year)
+
+lin_comb &lt;- function(a, level = 0.95) {
+  est &lt;- sum(a * coef(fit)); se &lt;- sqrt(drop(t(a) %*% V %*% a))
+  q &lt;- qt(1 - (1 - level) / 2, df_res)
+  c(estimate = est, se = se, lower = est - q * se, upper = est + q * se)
+}
+rbind(mean_3000lb_1976 = lin_comb(c(1, 3, 76)),
+      ten_years = lin_comb(c(0, 0, 10)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;)
+y = auto[&quot;mpg&quot;].to_numpy()
+X = np.column_stack([np.ones(len(y)), auto[&quot;weight&quot;] / 1000, auto[&quot;model_year&quot;]])
+n, k = X.shape; df_res = n - k                          # 395
+XtX_inv = np.linalg.inv(X.T @ X)
+b = XtX_inv @ X.T @ y
+e = y - X @ b
+SSE = e @ e; s2 = SSE / df_res
+print(f&quot;SSE = {SSE:.2f}, sigma2_hat = {s2:.4f}, sigma_hat = {np.sqrt(s2):.4f}&quot;)
+V = s2 * XtX_inv
+print(&quot;estimated Cov(beta_hat):\n&quot;, V.round(6))
+se = np.sqrt(np.diag(V)); print(&quot;standard errors:&quot;, se.round(5))
+print(&quot;correlations of the estimates:\n&quot;, (V / np.outer(se, se)).round(4))
+print(&quot;corr(weight, year):&quot;, round(np.corrcoef(X[:, 1], X[:, 2])[0, 1], 4))
+
+def lin_comb(a, level=0.95):
+    a = np.asarray(a, dtype=float)
+    est = a @ b; s = np.sqrt(a @ V @ a); q = stats.t.ppf(1 - (1 - level) / 2, df_res)
+    return np.round([est, s, est - q * s, est + q * s], 4)
+print(&quot;mean at 3000 lb, 1976 (est, se, lower, upper):&quot;, lin_comb([1, 3, 76]))
+print(&quot;ten model years at fixed weight:             &quot;, lin_comb([0, 0, 10]))</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>SSE = 4659.84, sigma2_hat = 11.7971, sigma_hat = 3.4347
+estimated Cov(beta_hat):
+ [[ 1.5742482e+01 -3.7992000e-01 -1.9187400e-01]
+ [-3.7992000e-01  4.5734000e-02  3.2110000e-03]
+ [-1.9187400e-01  3.2110000e-03  2.3990000e-03]]
+standard errors: [3.96768 0.21386 0.04898]
+correlations of the estimates:
+ [[ 1.     -0.4477 -0.9874]
+ [-0.4477  1.      0.3066]
+ [-0.9874  0.3066  1.    ]]
+corr(weight, year): -0.3066
+mean at 3000 lb, 1976 (est, se, lower, upper): [23.3099  0.1723 22.9712 23.6486]
+ten model years at fixed weight:              [7.5657 0.4898 6.6028 8.5286]</code></pre>
+</details>
+</div>
+<h3 data-number="5.3" id="simulation-which-properties-need-normality"><span class="header-section-number">5.3</span> محاكاة: أي الخصائص يحتاج إلى الطبيعية؟</h3>
+<p>ثبّت الأزواج المشاهدة (الوزن، السنة) وعددها 398، واجعل <span class="math inline">\(\boldsymbol\beta = (-14.2, -6.66, 0.757)^\top\)</span> و<span class="math inline">\(\sigma = 3.43\)</span>، وولّد 10,000 مجموعة بيانات مرتين: بأخطاء طبيعية، وبأخطاء ملتوية (توزيع أسي متمركز مضبوط على <span class="math inline">\(\sigma\)</span> نفسها، وتفرطحه <span class="math inline">\(\kappa = 9\)</span>). النتائج (Python، البذرة 2026):</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">الكمية</th>
+<th scope="col">أخطاء طبيعية</th>
+<th scope="col">أخطاء ملتوية</th>
+<th scope="col">النظرية</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>متوسط <span class="math inline">\(\hat\beta_{\text{weight}}\)</span></td>
+<td><span dir="ltr" style="white-space:nowrap">−6.662</span></td>
+<td><span dir="ltr" style="white-space:nowrap">−6.660</span></td>
+<td><span dir="ltr" style="white-space:nowrap">−6.66</span> (النظرية 2.4.1)</td>
+</tr>
+<tr class="even">
+<td>الانحراف المعياري لـ <span class="math inline">\(\hat\beta_{\text{weight}}\)</span></td>
+<td>0.2135</td>
+<td>0.2155</td>
+<td>0.2136 (النظرية 2.4.2)</td>
+</tr>
+<tr class="odd">
+<td>متوسط <span class="math inline">\(\hat\sigma^2\)</span></td>
+<td>11.766</td>
+<td>11.761</td>
+<td>11.765 (النظرية 2.4.4)</td>
+</tr>
+<tr class="even">
+<td>متوسط <span class="math inline">\(\mathrm{SSE}/\sigma^2\)</span></td>
+<td>395.0</td>
+<td>394.9</td>
+<td>395</td>
+</tr>
+<tr class="odd">
+<td>تباين <span class="math inline">\(\mathrm{SSE}/\sigma^2\)</span></td>
+<td>781.7</td>
+<td>3144.4</td>
+<td>790 إذا كانت طبيعية؛ و3142.2 إذا كان <span class="math inline">\(\kappa = 9\)</span></td>
+</tr>
+<tr class="even">
+<td>الارتباط بين <span class="math inline">\(\hat\beta_{\text{weight}}\)</span> وSSE</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.001</span></td>
+<td>0.014</td>
+<td>0 إذا كانت طبيعية (النظرية 2.4.5 ج)</td>
+</tr>
+<tr class="odd">
+<td>تغطية فترة <span class="math inline">\(t\)</span> بمستوى 95% لـ <span class="math inline">\(\beta_{\text{weight}}\)</span></td>
+<td>0.950</td>
+<td>0.947</td>
+<td>0.95 (النظرية 2.4.5 د)</td>
+</tr>
+</tbody>
+</table></div>
+<p>يتحقق عدم التحيز وصيغة التغاير وعدم تحيز <span class="math inline">\(\hat\sigma^2\)</span> تحت توزيعي الأخطاء كليهما، كما تقول النظرية: فهي لا تحتاج إلى الطبيعية. ومع <span class="math inline">\(n = 398\)</span> تحافظ فترة <span class="math inline">\(t\)</span> للميل أيضًا على تغطيتها تحت الأخطاء الملتوية. لكن تباين SSE يبلغ أربعة أمثال قيمته في <span class="math inline">\(\chi^2_{395}\)</span>، كما تتنبأ صيغة التفرطح: ففترة <span class="math inline">\(\sigma^2\)</span> المبنية على <span class="math inline">\(\chi^2\)</span> ستكون أضيق بكثير مما ينبغي. ويستخدم R مولّد أعداد عشوائية مختلفًا، فتختلف قيمه المحاكاة قليلًا مع بقائها متفقة مع النظرية.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Self-contained: reads the 398 (weight, year) pairs and needs nothing from earlier sections.
+cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;)
+X &lt;- cbind(1, auto$weight / 1000, auto$model_year)
+n &lt;- nrow(X); m &lt;- n - ncol(X)
+XtX_inv &lt;- solve(crossprod(X)); A &lt;- XtX_inv %*% t(X)
+beta &lt;- c(-14.2, -6.66, 0.757); sigma &lt;- 3.43; R &lt;- 10000
+set.seed(2026)
+
+simulate &lt;- function(E) {                               # E: R x n matrix of errors
+  Y &lt;- matrix(drop(X %*% beta), R, n, byrow = TRUE) + E
+  B &lt;- Y %*% t(A)                                       # R x 3 estimates
+  S &lt;- rowSums((Y - B %*% t(X))^2)                      # SSE
+  q &lt;- qt(0.975, m); se_w &lt;- sqrt(S / m * XtX_inv[2, 2])
+  list(B = B, S = S,
+       summary = c(mean_bw = mean(B[, 2]), sd_bw = sd(B[, 2]), mean_s2 = mean(S / m),
+                   mean_Q = mean(S / sigma^2), var_Q = var(S / sigma^2),
+                   cor_bw_SSE = cor(B[, 2], S),
+                   coverage = mean(abs(B[, 2] - beta[2]) &lt;= q * se_w)))
+}
+norm &lt;- simulate(matrix(rnorm(R * n, 0, sigma), R, n))
+skew &lt;- simulate(matrix(sigma * (rexp(R * n) - 1), R, n))
+h &lt;- rowSums((X %*% XtX_inv) * X)
+round(cbind(normal = norm$summary, skewed = skew$summary,
+            theory = c(beta[2], sigma * sqrt(XtX_inv[2, 2]), sigma^2, m, 2 * m, 0, 0.95)), 4)
+c(var_Q_theory_kappa9 = 2 * m + 6 * sum((1 - h)^2))
+
+op &lt;- par(mfrow = c(1, 2))
+hist(norm$S / sigma^2, breaks = 50, freq = FALSE, main = &quot;Normal errors&quot;, xlab = &quot;SSE / sigma^2&quot;,
+     xlim = c(200, 600), ylim = c(0, 0.015))   # same scale in both panels
+curve(dchisq(x, m), add = TRUE, lwd = 2)
+hist(skew$S / sigma^2, breaks = 50, freq = FALSE, main = &quot;Skewed errors&quot;, xlab = &quot;SSE / sigma^2&quot;,
+     xlim = c(200, 600), ylim = c(0, 0.015))   # same scale in both panels
+curve(dchisq(x, m), add = TRUE, lwd = 2)
+par(op)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Self-contained: reads the 398 (weight, year) pairs and needs nothing from earlier sections.
+import numpy as np
+import pandas as pd
+from scipy import stats
+import matplotlib.pyplot as plt
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;)
+X = np.column_stack([np.ones(len(auto)), auto[&quot;weight&quot;] / 1000, auto[&quot;model_year&quot;]])
+n, k = X.shape; m = n - k
+XtX_inv = np.linalg.inv(X.T @ X); A = XtX_inv @ X.T
+beta, sigma, R = np.array([-14.2, -6.66, 0.757]), 3.43, 10_000
+rng = np.random.default_rng(2026)
+
+def simulate(E):                                        # E: R x n matrix of errors
+    Y = X @ beta + E
+    B = Y @ A.T                                         # R x 3 estimates
+    S = ((Y - B @ X.T)**2).sum(axis=1)                  # SSE
+    q = stats.t.ppf(0.975, m); se_w = np.sqrt(S / m * XtX_inv[1, 1])
+    summary = dict(mean_bw=B[:, 1].mean(), sd_bw=B[:, 1].std(ddof=1), mean_s2=(S / m).mean(),
+                   mean_Q=(S / sigma**2).mean(), var_Q=(S / sigma**2).var(ddof=1),
+                   cor_bw_SSE=np.corrcoef(B[:, 1], S)[0, 1],
+                   coverage=np.mean(np.abs(B[:, 1] - beta[1]) &lt;= q * se_w))
+    return S, summary
+
+S_norm, norm = simulate(sigma * rng.standard_normal((R, n)))
+S_skew, skew = simulate(sigma * (rng.exponential(1.0, (R, n)) - 1.0))
+h = np.einsum(&quot;ij,jk,ik-&gt;i&quot;, X, XtX_inv, X)
+theory = dict(mean_bw=beta[1], sd_bw=sigma * np.sqrt(XtX_inv[1, 1]), mean_s2=sigma**2,
+              mean_Q=m, var_Q=2 * m, cor_bw_SSE=0.0, coverage=0.95)
+print(pd.DataFrame({&quot;normal&quot;: norm, &quot;skewed&quot;: skew, &quot;theory&quot;: theory}).round(4))
+print(&quot;Var(SSE/sigma^2) predicted for kappa = 9:&quot;, round(2 * m + 6 * np.sum((1 - h)**2), 1))
+
+grid = np.linspace(200, 600, 400)
+fig, axes = plt.subplots(1, 2, figsize=(8, 3.4), sharey=True)
+for ax, S, title in zip(axes, (S_norm, S_skew), (&quot;Normal errors&quot;, &quot;Skewed errors&quot;)):
+    ax.hist(S / sigma**2, bins=50, density=True, color=&quot;lightgray&quot;, edgecolor=&quot;white&quot;)
+    ax.plot(grid, stats.chi2.pdf(grid, m), linewidth=2)
+    ax.set_title(title); ax.set_xlabel(&quot;SSE / sigma^2&quot;); ax.set_xlim(200, 600)
+axes[0].set_ylabel(&quot;Density&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>              normal     skewed    theory
+mean_bw      -6.6624    -6.6596   -6.6600
+sd_bw         0.2135     0.2155    0.2136
+mean_s2      11.7656    11.7613   11.7649
+mean_Q      395.0234   394.8799  395.0000
+var_Q       781.7082  3144.3588  790.0000
+cor_bw_SSE   -0.0007     0.0141    0.0000
+coverage      0.9501     0.9473    0.9500
+Var(SSE/sigma^2) predicted for kappa = 9: 3142.2</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-2-4-fig1.png" alt="SSE/σ² في 10,000 مجموعة بيانات محاكاة بتصميم Auto MPG. إلى اليسار: أخطاء طبيعية مع كثافة χ² بعدد درجات حرية 395. وإلى اليمين: أخطاء ملتوية لها التباين نفسه: يبقى المتوسط 395، لكن التشتت أوسع بنحو الضعف." loading="lazy" width="900" height="376">
+<figcaption>
+SSE/σ² في 10,000 مجموعة بيانات محاكاة بتصميم Auto MPG. إلى اليسار: أخطاء طبيعية مع كثافة χ² بعدد درجات حرية 395. وإلى اليمين: أخطاء ملتوية لها التباين نفسه: يبقى المتوسط 395، لكن التشتت أوسع بنحو الضعف.
+</figcaption>
+</figure>
+</details>
+</div>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«لا تكون المربعات الصغرى العادية غير متحيزة إلا إذا كانت الأخطاء طبيعية.»</strong> لا يحتاج عدم التحيز إلا إلى A0 وA1 (النظرية 2.4.1).</li>
+<li><strong>«تقول نظرية غاوس–ماركوف إن المربعات الصغرى العادية أفضل مقدِّر.»</strong> هي الأفضل بين المقدِّرات <em>الخطية غير المتحيزة</em> تحت <span dir="ltr" style="white-space:nowrap">A0–A3</span>. وقد يكون للمقدِّرات المتحيزة (الوحدة 5) متوسط مربع خطأ أصغر.</li>
+<li><strong>«تباين البواقي هو تباين الأخطاء نفسه.»</strong> <span class="math inline">\(\operatorname{Var}(e_i) = \sigma^2(1 - h_{ii})\)</span>: أصغر، وغير متساوٍ بين المشاهدات.</li>
+<li><strong>«مع عيّنة كبيرة تكون كل إجراءات النظرية الطبيعية حصينة.»</strong> تصبح فترات المعاملات صالحة تقريبًا؛ أما فترات <span class="math inline">\(\sigma^2\)</span> واختباراته فلا، لأن تباين SSE يعتمد على التفرطح.</li>
+<li><strong>«تقديرات المعاملات مستقلة إذا ذُكرت الأخطاء المعيارية منفصلة.»</strong> التقديرات مترابطة عبر <span class="math inline">\((\mathbf{X}^\top\mathbf{X})^{-1}\)</span>؛ وتحتاج الأخطاء المعيارية للمجاميع أو الفروق إلى التغايرات.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li><span class="math inline">\(\hat{\boldsymbol\beta} = \boldsymbol\beta + (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\boldsymbol\varepsilon\)</span> و<span class="math inline">\(\mathbf{e} = (\mathbf{I} - \mathbf{H})\boldsymbol\varepsilon\)</span> أصل كل النتائج.</li>
+<li><span dir="ltr" style="white-space:nowrap">A0–A1</span>: عدم التحيز. <span dir="ltr" style="white-space:nowrap">A0–A3</span>: <span class="math inline">\(\operatorname{Cov}(\hat{\boldsymbol\beta}) = \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}\)</span>، ونظرية غاوس–ماركوف، و<span class="math inline">\(E(\mathrm{SSE}) = (n - p - 1)\sigma^2\)</span>.</li>
+<li><span dir="ltr" style="white-space:nowrap">A0–A4</span>: <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> طبيعي، و<span class="math inline">\(\mathrm{SSE}/\sigma^2 \sim \chi^2_{n-p-1}\)</span>، وهما مستقلان، ولإحصاءات <span class="math inline">\(t\)</span> درجات حرية <span class="math inline">\(n - p - 1\)</span>.</li>
+<li>تعطي مصفوفة التغاير المقدَّرة الأخطاء المعيارية لأي تركيبة خطية <span class="math inline">\(\mathbf{a}^\top\hat{\boldsymbol\beta}\)</span>.</li>
+<li>الاستدلال على المعاملات حصين تقريبًا ضد عدم الطبيعية في العيّنات الكبيرة؛ أما الاستدلال على <span class="math inline">\(\sigma^2\)</span> فليس كذلك.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a.-conceptual"><span class="header-section-number">8.1</span> أ. مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). أي الافتراضات من A0 إلى A4 يحتاج إليه كل قول؟ (أ) <span class="math inline">\(E(\hat{\boldsymbol\beta}) = \boldsymbol\beta\)</span>؛ (ب) <span class="math inline">\(\operatorname{Cov}(\hat{\boldsymbol\beta}) = \sigma^2(\mathbf{X}^\top\mathbf{X})^{-1}\)</span>؛ (ج) <span class="math inline">\(\mathbf{a}^\top\hat{\boldsymbol\beta}\)</span> أفضل مقدِّر خطي غير متحيز؛ (د) <span class="math inline">\(E(\hat\sigma^2) = \sigma^2\)</span>؛ (هـ) <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> وSSE مستقلان؛ (و) يمكن حساب <span class="math inline">\(\hat{\boldsymbol\beta}\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<ol type="a">
+<li>A0 وA1. (ب) <span dir="ltr" style="white-space:nowrap">A0–A3</span>. (ج) <span dir="ltr" style="white-space:nowrap">A0–A3</span>. (د) <span dir="ltr" style="white-space:nowrap">A0–A3</span>. (هـ) <span dir="ltr" style="white-space:nowrap">A0–A4</span> (لا يحتاج عدم الارتباط، <span class="math inline">\(\operatorname{Cov}(\hat{\boldsymbol\beta}, \mathbf{e}) = \mathbf{0}\)</span>، إلا إلى <span dir="ltr" style="white-space:nowrap">A0–A3</span>؛ أما الاستقلال فيحتاج إلى الطبيعية المشتركة). (و) A0 فقط.</li>
+</ol>
+</details>
+<p><strong>أ.2</strong> (★). يذكر تقرير <span class="math inline">\(\hat\beta_{\text{weight}} = -6.664\)</span> (الخطأ المعياري 0.214) و<span class="math inline">\(\hat\beta_{\text{year}} = 0.757\)</span> (الخطأ المعياري 0.049)، ويحسب الخطأ المعياري لـ <span class="math inline">\(\hat\beta_{\text{weight}} + \hat\beta_{\text{year}}\)</span> بالصيغة <span class="math inline">\(\sqrt{0.214^2 + 0.049^2}\)</span>. ما الخطأ في ذلك، وما القيمة الصحيحة؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>تتجاهل الصيغة التغاير. والصحيح <span class="esa-long-math"><span class="math inline">\(\operatorname{Var} = 0.045734 + 0.002399 + 2(0.003211) = 0.054555\)</span>،</span> إذن الخطأ المعياري <span class="math inline">\(= 0.2336\)</span>، مقابل <span class="math inline">\(0.2194\)</span> من الصيغة الخاطئة. (وكون هذا المجموع كمية ذات معنى مسألة أخرى: فهو يجمع أثرين مقيسين بوحدات مختلفة.)</p>
+</details>
+<h3 data-number="8.2" id="b.-mathematical"><span class="header-section-number">8.2</span> ب. رياضية</h3>
+<p><strong>ب.1</strong> (★★). بيّن أن <span class="math inline">\(\operatorname{Var}(e_i) = \sigma^2(1 - h_{ii})\)</span> و<span class="math inline">\(\operatorname{Cov}(e_i, e_k) = -\sigma^2h_{ik}\)</span> عندما <span class="math inline">\(i \ne k\)</span>. واشرح لماذا تكون البواقي مترابطة حتى عندما لا تكون الأخطاء مترابطة.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>اقرأ عناصر <span class="math inline">\(\operatorname{Cov}(\mathbf{e}) = \sigma^2(\mathbf{I} - \mathbf{H})\)</span> (النظرية 2.4.2 ب). والبواقي مترابطة لأنها تحقق <span class="math inline">\(p + 1\)</span> من القيود الخطية، <span class="math inline">\(\mathbf{X}^\top\mathbf{e} = \mathbf{0}\)</span>: فهي تقع في فضاء جزئي بعده <span class="math inline">\((n - p - 1)\)</span>، فلا يمكن أن تتغير باستقلال في جميع الاتجاهات، وعددها <span class="math inline">\(n\)</span>.</p>
+</details>
+<p><strong>ب.2</strong> (★★). ليكن <span class="math inline">\(p = 2\)</span> مع حد ثابت. بيّن أن الارتباط بين <span class="math inline">\(\hat\beta_1\)</span> و<span class="math inline">\(\hat\beta_2\)</span> هو <span class="math inline">\(-r_{12}\)</span>، حيث <span class="math inline">\(r_{12}\)</span> هو ارتباط العيّنة بين <span class="math inline">\(x_1\)</span> و<span class="math inline">\(x_2\)</span>. <em>إرشاد:</em> كتلة الميول في <span class="math inline">\((\mathbf{X}^\top\mathbf{X})^{-1}\)</span> هي معكوس مصفوفة حواصل الضرب المتقاطعة المتمركزة <span class="math inline">\(\begin{pmatrix} S_{11} &amp; S_{12}\\ S_{12} &amp; S_{22}\end{pmatrix}\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>يعطي معكوس المصفوفة ذات البعد <span class="math inline">\(2\times2\)</span> كتلةَ الميول <span class="math inline">\(\frac{1}{S_{11}S_{22} - S_{12}^2}\begin{pmatrix} S_{22} &amp; -S_{12}\\ -S_{12} &amp; S_{11}\end{pmatrix}\)</span>. وبالضرب في <span class="math inline">\(\sigma^2\)</span> نحصل على مصفوفة تغاير <span class="math inline">\((\hat\beta_1, \hat\beta_2)\)</span>؛ والارتباط هو <span class="math inline">\(-S_{12}/\sqrt{S_{11}S_{22}} = -r_{12}\)</span>. (وينتج الإرشاد من إيجاد معكوس <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> بالصيغة المجزأة، أو من التمرين ب.3 في الدرس 2.3 بأعمدة متمركزة عند متوسطاتها، وهو ما يترك الميول وتغايرها دون تغيير ويجعل الحد الثابت غير مترابط معها.) وفي المثال المحلول <span class="math inline">\(r_{12} = -0.307\)</span>، والارتباط المقدَّر بين الميلين هو <span class="math inline">\(+0.307\)</span>.</p>
+</details>
+<p><strong>ب.3</strong> (★★). تحت <span dir="ltr" style="white-space:nowrap">A0–A4</span> بيّن أن مقدِّر الإمكان الأعظم لـ <span class="math inline">\(\sigma^2\)</span> هو <span class="math inline">\(\tilde\sigma^2 = \mathrm{SSE}/n\)</span> وأن تحيزه <span class="math inline">\(-(p+1)\sigma^2/n\)</span>. واحسب <span class="math inline">\(\tilde\sigma^2\)</span> للمثال المحلول وقارنه بـ <span class="math inline">\(\hat\sigma^2\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>عند <span class="math inline">\(\boldsymbol\beta = \hat{\boldsymbol\beta}\)</span> تعطي <span class="esa-long-math"><span class="math inline">\(\partial\ell/\partial\sigma^2 = -n/(2\sigma^2) + \mathrm{SSE}/(2\sigma^4) = 0\)</span></span> المقدِّر <span class="math inline">\(\tilde\sigma^2 = \mathrm{SSE}/n\)</span>، والمشتقة الثانية هناك سالبة. و<span class="math inline">\(E(\tilde\sigma^2) = (n - p - 1)\sigma^2/n\)</span>، إذن التحيز <span class="math inline">\(-(p+1)\sigma^2/n\)</span>. وهنا <span class="esa-long-math"><span class="math inline">\(\tilde\sigma^2 = 4659.84/398 = 11.708\)</span></span> مقابل <span class="math inline">\(\hat\sigma^2 = 11.797\)</span>؛ ومع <span class="math inline">\(p + 1 = 3\)</span> و<span class="math inline">\(n = 398\)</span> يقل الفرق عن 1%.</p>
+</details>
+<p><strong>ب.4</strong> (★★★). يستخدم انحدار ريدج (الوحدة 5) المقدِّر <span class="math inline">\(\tilde{\boldsymbol\beta}_k = (\mathbf{X}^\top\mathbf{X} + k\mathbf{I})^{-1}\mathbf{X}^\top\mathbf{y}\)</span> حيث <span class="math inline">\(k &gt; 0\)</span>. بيّن أنه خطي في <span class="math inline">\(\mathbf{y}\)</span> لكنه متحيز، فلا تقول النظرية 2.4.3 شيئًا عنه. واحسب تحيزه.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>هو <span class="math inline">\(\mathbf{C}\mathbf{y}\)</span> حيث <span class="math inline">\(\mathbf{C} = (\mathbf{X}^\top\mathbf{X} + k\mathbf{I})^{-1}\mathbf{X}^\top\)</span>. عندئذ <span class="esa-long-math"><span class="math inline">\(\mathbf{C}\mathbf{X} = (\mathbf{X}^\top\mathbf{X} + k\mathbf{I})^{-1}\mathbf{X}^\top\mathbf{X} \ne \mathbf{I}\)</span></span> عندما <span class="math inline">\(k &gt; 0\)</span>، إذن <span class="math inline">\(E(\tilde{\boldsymbol\beta}_k) = \mathbf{C}\mathbf{X}\boldsymbol\beta \ne \boldsymbol\beta\)</span> على وجه العموم. وباستخدام <span class="math inline">\(\mathbf{C}\mathbf{X} = \mathbf{I} - k(\mathbf{X}^\top\mathbf{X} + k\mathbf{I})^{-1}\)</span> يكون التحيز <span class="math inline">\(-k(\mathbf{X}^\top\mathbf{X} + k\mathbf{I})^{-1}\boldsymbol\beta\)</span>. ولا تقارن نظرية غاوس–ماركوف إلا المقدِّرات الخطية غير المتحيزة، فهي لا تستبعد أن يكون لريدج متوسط مربع خطأ أصغر؛ وتبيّن الوحدة 5 متى يحدث ذلك.</p>
+</details>
+<h3 data-number="8.3" id="c.-computational"><span class="header-section-number">8.3</span> ج. حسابية</h3>
+<p><strong>ج.1</strong> (★). للسيارات الـ 392 التي سُجلت قوة محركها، لائم mpg على الوزن (1000 رطل) والقوة (100 حصان). احسب <span class="math inline">\(\hat\sigma^2\)</span> والأخطاء المعيارية والارتباط بين تقديري الميلين. واربط الارتباط بالتمرين ب.2.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(\hat\sigma^2 = 17.979\)</span>؛ والأخطاء المعيارية <span class="math inline">\(0.793\)</span> (الحد الثابت) و<span class="math inline">\(0.502\)</span> (الوزن) و<span class="math inline">\(1.109\)</span> (القوة). والارتباط بين تقديري الميلين <span class="math inline">\(-0.865\)</span>، وهو سالب <span class="esa-long-math"><span class="math inline">\(r(\text{weight}, \text{horsepower}) = 0.865\)</span>.</span> فالمتنبئات شديدة الارتباط تعطي تقديرات ميول شديدة الارتباط (سالبة الارتباط هنا): السيارة الأثقل في البيانات أقوى محركًا في العادة، فلا تستطيع البيانات فصل الأثرين بسهولة. وهذه هي الآلية وراء الأخطاء المعيارية الكبيرة التي يدرسها الدرس 3.6.</p>
+</details>
+<p><strong>ج.2</strong> (★★). أعد ملاءمة نموذج الوزن + السنة مع تمركز المتنبئين عند <strong>متوسطيهما</strong> (2.970 ألف رطل، و1976.01). قارن مصفوفة ارتباط التقديرات بمثيلتها في الملاءمة من دون تمركز. أي الارتباطات يتغير، ولماذا؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>من دون تمركز: الارتباط (الحد الثابت، ميل الوزن) <span class="math inline">\(= -0.448\)</span>، والارتباط (الحد الثابت، ميل السنة) <span class="math inline">\(= -0.987\)</span>، والارتباط (ميل الوزن، ميل السنة) <span class="math inline">\(= 0.307\)</span>. وبعد التمركز عند المتوسطات يصبح الحد الثابت <span class="math inline">\(23.515\)</span> (الخطأ المعياري <span class="math inline">\(0.172\)</span>) و<strong>غير مترابط</strong> مع الميلين كليهما؛ ويبقى الارتباط بين الميلين <span class="math inline">\(0.307\)</span> ولا يتغير خطآهما المعياريان. فالتمركز عند المتوسطات يجعل عمود الحد الثابت متعامدًا مع العمودين الآخرين، فتصبح <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> قطرية الكتل؛ ولا تتأثر الميول ولا تغايرها (الدرس 2.3، التمرين ب.3).</p>
+</details>
+<p><strong>ج.3</strong> (★★★). كرر محاكاة القسم 5.3 بأخطاء <strong>منتظمة</strong> على <span class="math inline">\((-\sqrt3\,\sigma, \sqrt3\,\sigma)\)</span>، انحرافها المعياري <span class="math inline">\(\sigma = 3.43\)</span> وتفرطحها <span class="math inline">\(\kappa = 1.8\)</span> (ذيول أخف من الطبيعي). وقبل المحاكاة استخدم صيغة التفرطح في القسم 4.5 للتنبؤ بتباين <span class="math inline">\(\mathrm{SSE}/\sigma^2\)</span>؛ ثم تحقق من التنبؤ بعدد 50,000 مجموعة بيانات، وتحقق من تغطية فترة <span class="math inline">\(t\)</span> بمستوى 95% لـ <span class="math inline">\(\beta_{\text{weight}}\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل (Python)
+</summary>
+<pre class="python"><code>import numpy as np, pandas as pd
+from scipy import stats
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;)
+X = np.column_stack([np.ones(len(auto)), auto[&quot;weight&quot;] / 1000, auto[&quot;model_year&quot;]])
+n, k = X.shape; m = n - k
+XtX_inv = np.linalg.inv(X.T @ X); A = XtX_inv @ X.T
+h = np.einsum(&quot;ij,jk,ik-&gt;i&quot;, X, XtX_inv, X)
+beta, sigma, R = np.array([-14.2, -6.66, 0.757]), 3.43, 50_000
+print(&quot;predicted Var(SSE/sigma^2):&quot;, round(2 * m + (1.8 - 3) * np.sum((1 - h)**2), 1))
+rng = np.random.default_rng(2026)
+E = rng.uniform(-np.sqrt(3) * sigma, np.sqrt(3) * sigma, (R, n))   # sd sigma, kappa = 1.8
+Y = X @ beta + E; B = Y @ A.T; S = ((Y - B @ X.T)**2).sum(axis=1)
+se_w = np.sqrt(S / m * XtX_inv[1, 1]); q = stats.t.ppf(0.975, m)
+print(&quot;mean SSE/sigma^2:&quot;, round((S / sigma**2).mean(), 1), &quot; var:&quot;, round((S / sigma**2).var(ddof=1), 1))
+print(&quot;coverage:&quot;, np.mean(np.abs(B[:, 1] - beta[1]) &lt;= q * se_w))
+Qs = S / sigma**2; v = Qs.var(ddof=1)
+print(&quot;Monte Carlo se of the variance:&quot;, round(np.sqrt(np.mean((Qs - Qs.mean())**4) - v**2) / np.sqrt(R), 1))</code></pre>
+<p>التنبؤ: <span class="esa-long-math"><span class="math inline">\(2(395) + (1.8 - 3)(392.03) = 319.6\)</span>،</span> وهو <strong>أدنى</strong> بكثير من قيمة <span class="math inline">\(\chi^2_{395}\)</span> البالغة 790. المحاكاة (البذرة 2026): متوسط <span class="math inline">\(\mathrm{SSE}/\sigma^2\)</span> يساوي 395.0، والتباين 323.5 بخطأ مونت كارلو معياري 2.0، أي ضمن خطأين معياريين من التنبؤ؛ وتغطية فترة <span class="math inline">\(t\)</span> هي 0.951. فمع أخطاء خفيفة الذيول تكون فترة <span class="math inline">\(\sigma^2\)</span> المبنية على <span class="math inline">\(\chi^2\)</span> <strong>أوسع</strong> مما ينبغي (متحفظة)؛ ومع أخطاء ثقيلة الذيول تكون أضيق مما ينبغي. وهي خاطئة في الحالين، بينما فترة الميل سليمة.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Seber, G. A. F., &amp; Lee, A. J. (2003). <em>Linear Regression Analysis</em> (2nd ed.). Wiley. — Chapter 1 (moments of quadratic forms), Chapter 2 (multivariate normal; distribution of quadratic forms), Chapter 3 (properties of least-squares estimates; Gauss–Markov; distribution theory).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 3, Multiple Linear Regression (properties of the least-squares estimators; estimation of σ²).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 6, Multiple Regression I.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Rao, C. R. (1973). <em>Linear Statistical Inference and Its Applications</em> (2nd ed.). Wiley. — Chapter 4, The Theory of Least Squares and Analysis of Variance.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/least-squares-matrix-form/">→ الدرس 2.3: المربعات الصغرى بصيغة المصفوفات</a> <a class="btn" href="/ar/courses/regression/module-2/interpreting-coefficients-multiple/">التالي: الدرس 2.5 ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Formulas run from left to right in the Arabic text, also when they scroll. */
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+  /* The parts are cited as (أ), (ب), (ج) in the text. */
+  @counter-style esa-abjad{system:fixed;symbols:"أ" "ب" "ج" "د" "هـ" "و" "ز" "ح";suffix:". "}
+  .esa-course-lesson ol[type="a"]{list-style-type:esa-abjad}
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  /* Long formulas inside a sentence: on phones they get their own line and scroll sideways; on wide screens nothing changes. */
+  @media (max-width:760px){.esa-course-lesson .esa-long-math{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;margin:.35rem 0;padding:.1rem 0}}
+</style>

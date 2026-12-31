@@ -413,7 +413,7 @@ b_1=\frac{m_3}{s^{3}}=g_1\left(\frac{n-1}{n}\right)^{3/2}
 \]
 
     <p>
-      which is 0.687 for n = 10, 0.512 for n = 20 and 0.337 for n = 50. A coefficient of 0.8 from 10 observations is therefore weak evidence of skewness. As a rough guide, a value of G₁ more than about twice its standard error suggests real skewness. For the example data above, G₁ = 1.705 is 2.5 times its standard error of 0.687.
+      which is 0.687 for n = 10, 0.512 for n = 20 and 0.337 for n = 50. A coefficient of 0.8 from 10 observations is therefore weak evidence of skewness. As a rough guide, a value of G₁ more than about twice its standard error is unusual for normal data (about 5% of samples). It does not prove skewness, because this standard error assumes a normal population. For a symmetric population with heavy tails (t with 5 degrees of freedom), it happened in 31% of simulated samples with n = 50 and in 47% with n = 200. For the example data above, G₁ = 1.705 is 2.5 times its standard error of 0.687.
     </p>
 
     <p>

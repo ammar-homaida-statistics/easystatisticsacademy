@@ -333,6 +333,10 @@ translation_pair: empirical-rule
       In approximately normal data, values beyond three standard deviations are therefore extremely unusual. In heavy-tailed or strongly skewed data they are more common, so a value beyond ±3 SD is a reason to look closer, not proof of an error.
     </p>
 
+    <p>
+      The sample size matters too. Each single value is unlikely to lie beyond ±3 SD, but a large sample has many chances. In normal data, at least one value beyond ±3 SD appears in 24% of samples with n = 100 and in 93% of samples with n = 1000.
+    </p>
+
     <h2>Why Three Standard Deviations Are Important</h2>
 
     <p>

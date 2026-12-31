@@ -1,0 +1,614 @@
+---
+layout: default
+title: "الاستدلال على المعاملات والتركيبات الخطية — مقرر الانحدار، الدرس 2.6"
+description: "درس بمستوى جامعي في الاستدلال في الانحدار المتعدد: اختبارات t وفترات الثقة والتنبؤ، والمناطق المشتركة، وبونفيروني وشيفيه، مع R وPython."
+permalink: /ar/courses/regression/module-2/inference-coefficients/
+lang: ar
+sidebar: false
+learning_resource: true
+translation_pair: course-inference-coefficients
+math: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span> <span class="badge">تحليل الانحدار</span> <span class="badge">الوحدة 2 · الانحدار المتعدد</span> <span class="badge">الدرس 2.6</span>
+    </div>
+    <h1>الدرس 2.6 — الاستدلال على المعاملات والتركيبات الخطية</h1>
+    <p><a href="/courses/regression/module-2/inference-coefficients/" lang="en" dir="ltr">English version</a></p>
+    <p class="lead">اختبارات وفترات للمعاملات ولتركيباتها، وفترات للمتوسط ولمشاهدة جديدة، وما الذي يتغير عندما نقول عدة أقوال في وقت واحد.</p>
+    <p class="muted-mini">المستوى: متوسط · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: الدرسان 2.4 و2.5 · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span> ومحاكاة</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/">دروس الوحدة 2</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-2-6.py">نص Python البرمجي</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-2-6.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example">مثال محلول</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تبني اختبارات <span class="math inline">\(t\)</span> وفترات الثقة لمعامل واحد <span class="math inline">\(\beta_j\)</span> ولأي تركيبة خطية <span class="math inline">\(\mathbf{a}^\top\boldsymbol\beta\)</span> وتفسرها؛</li>
+<li>تحسب فترة ثقة لمتوسط الاستجابة وفترة تنبؤ لمشاهدة جديدة عند <span class="math inline">\(\mathbf{x}_0\)</span>، وتشرح لماذا تكون الثانية أوسع؛</li>
+<li>تشتق منطقة الثقة المشتركة المبنية على <span class="math inline">\(F\)</span> لعدة تركيبات خطية وترسمها لمعاملين؛</li>
+<li>تشرح لماذا لا تعطي فترات 95% المنفصلة تغطية مشتركة قدرها 95%، وتستخدم فترات بونفيروني وشيفيه؛</li>
+<li>تتعرف على الحالة التي تستبعد فيها البيانات توليفة من قيم المعلمات معًا مع أن كل قيمة معقولة وحدها.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>وجد <a href="/ar/courses/regression/module-2/interpreting-coefficients-multiple/">الدرس 2.5</a> أن ميل القوة، بعد أخذ الوزن وسنة الطراز في الحسبان، هو <span class="math inline">\(-0.50\)</span> بخطأ معياري <span class="math inline">\(0.94\)</span>. فهل يمكن تمييز هذا الميل من الصفر؟ وما كفاءة الوقود المتوقعة من سيارة بعينها، وكم قد تبتعد سيارة واحدة عن هذا التوقع؟ وعندما نذكر فترات لعدة معاملات في وقت واحد، ما احتمال أن تكون <strong>جميعها</strong> صحيحة؟ تستخدم هذه الأسئلة نظرية التوزيع في <a href="/ar/courses/regression/module-2/ols-estimator-properties/">الدرس 2.4</a>؛ ويحولها هذا الدرس إلى إجراءات. وهي تعمم <a href="/ar/courses/regression/module-1/inference/">الدرس 1.7</a> و<a href="/ar/courses/regression/module-1/confidence-and-prediction-intervals/">الدرس 1.8</a> على أي عدد من المتنبئات.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(m = n - p - 1\)</span></td>
+<td>درجات حرية البواقي</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(t_{m;\,q}\)</span>، <span class="math inline">\(F_{q_1,q_2;\,q}\)</span></td>
+<td>مئينات الرتبة <span class="math inline">\(q\)</span> للتوزيعين <span class="math inline">\(t_m\)</span> و<span class="math inline">\(F_{q_1,q_2}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(c_{jj}\)</span></td>
+<td>العنصر القطري رقم <span class="math inline">\(j\)</span> في <span class="math inline">\((\mathbf{X}^\top\mathbf{X})^{-1}\)</span>؛ <span class="math inline">\(\operatorname{se}(\hat\beta_j) = \hat\sigma\sqrt{c_{jj}}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{x}_0\)</span>، <span class="math inline">\(h_{00} = \mathbf{x}_0^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{x}_0\)</span></td>
+<td>متجه متنبئات جديد (أول عناصره 1) ورفعه</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mu_0 = \mathbf{x}_0^\top\boldsymbol\beta\)</span>، <span class="math inline">\(y_0\)</span></td>
+<td>متوسط الاستجابة عند <span class="math inline">\(\mathbf{x}_0\)</span>، ومشاهدة جديدة هناك</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{L}\)</span> (<span class="math inline">\(q\times(p+1)\)</span>، ورتبتها <span class="math inline">\(q\)</span>)</td>
+<td>مصفوفة من <span class="math inline">\(q\)</span> من التركيبات الخطية <span class="math inline">\(\mathbf{L}\boldsymbol\beta\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>الافتراضات المستخدمة في هذا الدرس</strong>
+</p>
+<p>النموذج هو <span class="math inline">\(\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\varepsilon\)</span> (<a href="/ar/courses/regression/module-2/matrix-formulation/">الدرس 2.2</a>)، مع</p>
+<ul>
+<li><strong>A0 (الرتبة الكاملة).</strong> <span class="math inline">\(\mathbf{X}\)</span> ثابتة و<span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p + 1\)</span>.</li>
+<li><strong>A1 (دالة متوسط صحيحة).</strong> <span class="math inline">\(E(\boldsymbol\varepsilon) = \mathbf{0}\)</span>.</li>
+<li><strong><span dir="ltr" style="white-space:nowrap">A2–A3</span> (تباين ثابت، وأخطاء غير مترابطة).</strong> <span class="math inline">\(\operatorname{Cov}(\boldsymbol\varepsilon) = \sigma^2\mathbf{I}_n\)</span>.</li>
+<li><strong>A4 (الطبيعية).</strong> <span class="math inline">\(\boldsymbol\varepsilon \sim N_n(\mathbf{0}, \sigma^2\mathbf{I}_n)\)</span>.</li>
+</ul>
+<p><strong>تستخدم جميع النتائج الدقيقة في هذا الدرس <span dir="ltr" style="white-space:nowrap">A0–A4</span>.</strong> وعندما تكون <span class="math inline">\(n\)</span> كبيرة تبقى فترات المعاملات ومتوسطات الاستجابة صالحة تقريبًا من دون A4 (<a href="/ar/courses/regression/module-2/ols-estimator-properties/">الدرس 2.4</a>، القسم 5.3)؛ أما فترات التنبؤ فلا، لأنها تعتمد على توزيع خطأ جديد واحد. معنى كل افتراض: <a href="/ar/courses/regression/module-1/what-is-regression/#assumptions-and-what-they-are-used-for">الدرس 1.1، الافتراضات</a>.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<h3 data-number="4.1" id="one-coefficient-or-one-linear-combination"><span class="header-section-number">4.1</span> معامل واحد أو تركيبة خطية واحدة</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.6.1 (إجراءات <span class="math inline">\(t\)</span>) — تستخدم <span dir="ltr" style="white-space:nowrap">A0–A4</span></strong>
+</p>
+<p>لمتجه ثابت <span class="math inline">\(\mathbf{a} \ne \mathbf{0}\)</span> تكون فترة الثقة بمستوى <span class="math inline">\(100(1-\alpha)\%\)</span> لـ <span class="math inline">\(\mathbf{a}^\top\boldsymbol\beta\)</span> هي <span class="math display">\[
+\mathbf{a}^\top\hat{\boldsymbol\beta} \pm t_{m;\,1-\alpha/2}\;\hat\sigma\sqrt{\mathbf{a}^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{a}},
+\]</span> ويرفض اختبار <span class="math inline">\(H_0\colon \mathbf{a}^\top\boldsymbol\beta = c\)</span> الفرضية عند المستوى <span class="math inline">\(\alpha\)</span> عندما <span class="math inline">\(|T| &gt; t_{m;\,1-\alpha/2}\)</span>، حيث <span class="esa-long-math"><span class="math inline">\(T = (\mathbf{a}^\top\hat{\boldsymbol\beta} - c)/\bigl(\hat\sigma\sqrt{\mathbf{a}^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{a}}\bigr)\)</span>.</span> وعندما يكون <span class="math inline">\(\mathbf{a}\)</span> متجه الوحدة رقم <span class="math inline">\(j\)</span>: <span class="math inline">\(\hat\beta_j \pm t_{m;\,1-\alpha/2}\operatorname{se}(\hat\beta_j)\)</span>.</p>
+</div>
+<p>البرهان سطر واحد: تحت <span class="math inline">\(H_0\)</span> يكون <span class="math inline">\(T \sim t_m\)</span> بحسب <a href="/ar/courses/regression/module-2/ols-estimator-properties/">النظرية 2.4.5 (د) من الدرس 2.4</a>، والفترة هي مجموعة قيم <span class="math inline">\(c\)</span> التي لا تُرفض.</p>
+<p>ماذا يختبر <span class="math inline">\(H_0\colon\beta_j = 0\)</span>؟ بحسب نظرية فريش–وو–لوفل في الدرس 2.5 يسأل الاختبار هل يرتبط <span class="math inline">\(x_j\)</span> خطيًا بـ <span class="math inline">\(y\)</span> <strong>بعد إزالة المتنبئات الأخرى من كليهما</strong>: أي هل يضيف <span class="math inline">\(x_j\)</span> شيئًا إلى نموذج يحتويها أصلًا. وعدم دلالة <span class="math inline">\(\beta_j\)</span> لا يعني أن <span class="math inline">\(x_j\)</span> لا علاقة له بـ <span class="math inline">\(y\)</span>، وتتغير إجابته عندما تتغير مجموعة المتنبئات الأخرى.</p>
+<h3 data-number="4.2" id="mean-response-and-prediction"><span class="header-section-number">4.2</span> متوسط الاستجابة والتنبؤ</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.6.2 (الفترات عند نقطة جديدة) — تستخدم <span dir="ltr" style="white-space:nowrap">A0–A4</span></strong>
+</p>
+<p>ليكن <span class="math inline">\(\hat y_0 = \mathbf{x}_0^\top\hat{\boldsymbol\beta}\)</span>. (أ) فترة الثقة بمستوى <span class="math inline">\(100(1-\alpha)\%\)</span> لمتوسط الاستجابة <span class="math inline">\(\mu_0 = \mathbf{x}_0^\top\boldsymbol\beta\)</span> هي <span class="math inline">\(\hat y_0 \pm t_{m;\,1-\alpha/2}\,\hat\sigma\sqrt{h_{00}}\)</span>. (ب) إذا كان لمشاهدة جديدة <span class="math inline">\(y_0 = \mu_0 + \varepsilon_0\)</span> خطأ <span class="math inline">\(\varepsilon_0 \sim N(0, \sigma^2)\)</span> مستقل عن <span class="math inline">\(\boldsymbol\varepsilon\)</span>، ففترة التنبؤ بمستوى <span class="math inline">\(100(1-\alpha)\%\)</span> لـ <span class="math inline">\(y_0\)</span> هي <span class="math inline">\(\hat y_0 \pm t_{m;\,1-\alpha/2}\,\hat\sigma\sqrt{1 + h_{00}}\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<ol type="a">
+<li>هي النظرية 2.6.1 مع <span class="math inline">\(\mathbf{a} = \mathbf{x}_0\)</span>. (ب) خطأ التنبؤ <span class="esa-long-math"><span class="math inline">\(y_0 - \hat y_0 = \varepsilon_0 - \mathbf{x}_0^\top(\hat{\boldsymbol\beta} - \boldsymbol\beta)\)</span></span> طبيعي متوسطه 0 وتباينه <span class="math inline">\(\sigma^2 + \sigma^2h_{00}\)</span>، لأن جزأيه مستقلان. وهو لا يعتمد على <span class="math inline">\(\boldsymbol\varepsilon\)</span> إلا عبر <span class="math inline">\(\hat{\boldsymbol\beta}\)</span>، و<span class="math inline">\(\varepsilon_0\)</span> مستقل عن <span class="math inline">\(\boldsymbol\varepsilon\)</span>، فهو مستقل عن SSE (النظرية 2.4.5 ج). إذن <span class="esa-long-math"><span class="math inline">\((y_0 - \hat y_0)/(\hat\sigma\sqrt{1 + h_{00}}) \sim t_m\)</span>.</span></li>
+</ol>
+</details>
+<p>تجيب الفترتان عن سؤالين مختلفين. ففترة الثقة هي لـ <strong>متوسط</strong> كفاءة الوقود لجميع السيارات التي قيم متنبئاتها <span class="math inline">\(\mathbf{x}_0\)</span>؛ ويتقلص عرضها إلى الصفر عندما <span class="math inline">\(n \to \infty\)</span>. وفترة التنبؤ هي لسيارة <strong>واحدة</strong>؛ ولا ينزل عرضها عن نحو <span class="math inline">\(2t\sigma\)</span>، لأن السيارة الواحدة تتغير حول المتوسط بمقدار <span class="math inline">\(\sigma\)</span>. وتتسع الفترتان مع الرفع <span class="math inline">\(h_{00}\)</span>: فبعيدًا عن البيانات يكون المتوسط نفسه غير معروف جيدًا. وعندما <span class="math inline">\(p = 1\)</span> يكون <span class="math inline">\(h_{00} = 1/n + (x_0 - \bar x)^2/S_{xx}\)</span>، وتجمع النظرية 2.6.2 بين النظريتين 1.8.1 و1.8.2 من <a href="/ar/courses/regression/module-1/confidence-and-prediction-intervals/">الدرس 1.8</a>.</p>
+<h3 data-number="4.3" id="several-linear-combinations-at-once"><span class="header-section-number">4.3</span> عدة تركيبات خطية معًا</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.6.3 (منطقة الثقة المشتركة) — تستخدم <span dir="ltr" style="white-space:nowrap">A0–A4</span></strong>
+</p>
+<p>لتكن <span class="math inline">\(\mathbf{L}\)</span> مصفوفة ثابتة بعدها <span class="math inline">\(q\times(p+1)\)</span> ورتبتها <span class="math inline">\(q\)</span>، وليكن <span class="math inline">\(\mathbf{W} = \mathbf{L}(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{L}^\top\)</span>. عندئذ <span class="math display">\[
+F = \frac{(\mathbf{L}\hat{\boldsymbol\beta} - \mathbf{L}\boldsymbol\beta)^\top\mathbf{W}^{-1}(\mathbf{L}\hat{\boldsymbol\beta} - \mathbf{L}\boldsymbol\beta)}{q\,\hat\sigma^2} \sim F_{q,\,m},
+\]</span> و<span class="esa-long-math"><span class="math inline">\(\{\boldsymbol\theta\in\mathbb{R}^q : (\mathbf{L}\hat{\boldsymbol\beta} - \boldsymbol\theta)^\top\mathbf{W}^{-1}(\mathbf{L}\hat{\boldsymbol\beta} - \boldsymbol\theta) \le q\,\hat\sigma^2F_{q,m;\,1-\alpha}\}\)</span></span> منطقة ثقة بمستوى <span class="math inline">\(100(1-\alpha)\%\)</span> لـ <span class="math inline">\(\mathbf{L}\boldsymbol\beta\)</span>: وهي مجسم ناقصي مركزه <span class="math inline">\(\mathbf{L}\hat{\boldsymbol\beta}\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p><span class="esa-long-math"><span class="math inline">\(\mathbf{Z} = \mathbf{L}\hat{\boldsymbol\beta} - \mathbf{L}\boldsymbol\beta \sim N_q(\mathbf{0}, \sigma^2\mathbf{W})\)</span>،</span> و<span class="math inline">\(\mathbf{W}\)</span> موجبة التحديد لأن صفوف <span class="math inline">\(\mathbf{L}\)</span> مستقلة خطيًا. ولتكن <span class="math inline">\(\mathbf{W}^{-1/2}\)</span> معكوس الجذر التربيعي المتناظر. عندئذ <span class="math inline">\(\mathbf{W}^{-1/2}\mathbf{Z}/\sigma \sim N_q(\mathbf{0}, \mathbf{I}_q)\)</span>، إذن <span class="math inline">\(\mathbf{Z}^\top\mathbf{W}^{-1}\mathbf{Z}/\sigma^2\)</span>، وهو مجموع مربعات عناصره، يتبع <span class="math inline">\(\chi^2_q\)</span>. وهو دالة في <span class="math inline">\(\hat{\boldsymbol\beta}\)</span>، فهو مستقل عن <span class="math inline">\(\mathrm{SSE}/\sigma^2 \sim \chi^2_m\)</span> (النظرية 2.4.5 ب، ج). ونسبة الأول إلى الثاني، بعد قسمة كل منهما على درجات حريته، تتبع <span class="math inline">\(F_{q,m}\)</span>؛ ويُختصر <span class="math inline">\(\sigma^2\)</span> وتبقى الإحصاءة أعلاه. والمنطقة هي مجموعة قيم <span class="math inline">\(\boldsymbol\theta\)</span> التي تحقق <span class="math inline">\(F \le F_{q,m;\,1-\alpha}\)</span>.</p>
+</details>
+<p>عندما <span class="math inline">\(q = 1\)</span> يكون <span class="math inline">\(F = T^2\)</span> وتكون المنطقة هي فترة <span class="math inline">\(t\)</span>. وعندما <span class="math inline">\(q = 2\)</span> تكون المنطقة قطعًا ناقصًا يتحدد شكله بـ <span class="math inline">\(\mathbf{W}\)</span>: فإذا كان التقديران شديدي الارتباط كان القطع الناقص طويلًا وضيقًا ومائلًا، ويصفه المستطيل الذي تكوّنه الفترتان المنفصلتان وصفًا سيئًا. ويستخدم الدرس 2.7 الإحصاءة نفسها، مع تحديد <span class="math inline">\(\boldsymbol\theta\)</span> بفرضية، بوصفها اختبار <span class="math inline">\(F\)</span> العام.</p>
+<h3 data-number="4.4" id="simultaneous-intervals-bonferroni-and-scheffé"><span class="header-section-number">4.4</span> الفترات الآنية: بونفيروني وشيفيه</h3>
+<p>إذا كانت تغطية كل فترة من <span class="math inline">\(q\)</span> من الفترات المنفصلة <span class="math inline">\(1 - \alpha\)</span>، فإن احتمال أن تغطي <strong>جميعها</strong> يكون عمومًا أقل من <span class="math inline">\(1 - \alpha\)</span>. وثمة علاجان معروفان يحافظان على صورة الفترة المريحة:</p>
+<ul>
+<li><strong>بونفيروني:</strong> استخدم <span class="math inline">\(t_{m;\,1-\alpha/(2q)}\)</span> بدلًا من <span class="math inline">\(t_{m;\,1-\alpha/2}\)</span> لكل من الفترات، وعددها <span class="math inline">\(q\)</span>. وبحسب متباينة بول، <span class="esa-long-math"><span class="math inline">\(P(\text{some interval misses}) \le q\cdot\alpha/q = \alpha\)</span>،</span> إذن لا تقل التغطية المشتركة عن <span class="math inline">\(1 - \alpha\)</span>، مهما كانت الارتباطات (التمرين ب.3).</li>
+<li><strong>شيفيه:</strong> استخدم المضاعف <span class="math inline">\(\sqrt{q\,F_{q,m;\,1-\alpha}}\)</span>. وتصح الفترات الناتجة <strong>لجميع</strong> التركيبات الخطية <span class="math inline">\(\boldsymbol\theta^\top\mathbf{L}\boldsymbol\beta\)</span> معًا باحتمال <span class="math inline">\(1 - \alpha\)</span> تمامًا، لأنها إسقاطات المجسم الناقصي في النظرية 2.6.3. ونطاق ووركينغ–هوتلينغ في الدرس 1.8 هو الحالة <span class="math inline">\(p = 1\)</span> و<span class="math inline">\(q = 2\)</span>.</li>
+</ul>
+<p>بونفيروني أفضل لعدد قليل من الفترات المحددة مسبقًا؛ وشيفيه أفضل عندما تهمنا تركيبات كثيرة، قد تُختار بعد النظر في البيانات.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> مثال محلول</h2>
+<p>نواصل مع السيارات الـ 392 ونموذج الدرس 2.5، وهو انحدار mpg على الوزن (1000 رطل) وسنة الطراز والقوة (100 حصان): <span class="math inline">\(m = 388\)</span>، و<span class="math inline">\(\hat\sigma = 3.430\)</span>، و<span class="math inline">\(t_{388;\,0.975} = 1.966\)</span>.</p>
+<h3 data-number="5.1" id="tests-and-intervals-for-single-coefficients"><span class="header-section-number">5.1</span> اختبارات وفترات للمعاملات المفردة</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">المعامل</th>
+<th scope="col">التقدير</th>
+<th scope="col">الخطأ المعياري</th>
+<th scope="col"><span class="math inline">\(t\)</span></th>
+<th scope="col">القيمة الاحتمالية <span class="math inline">\(p\)</span></th>
+<th scope="col">فترة الثقة 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الحد الثابت</td>
+<td><span dir="ltr" style="white-space:nowrap">−13.719</span></td>
+<td>4.182</td>
+<td><span dir="ltr" style="white-space:nowrap">−3.28</span></td>
+<td>0.0011</td>
+<td><span dir="ltr" style="white-space:nowrap">(−21.94, −5.50)</span></td>
+</tr>
+<tr class="even">
+<td>الوزن</td>
+<td><span dir="ltr" style="white-space:nowrap">−6.448</span></td>
+<td>0.409</td>
+<td><span dir="ltr" style="white-space:nowrap">−15.77</span></td>
+<td><span class="math inline">\(&lt;10^{-40}\)</span></td>
+<td><span dir="ltr" style="white-space:nowrap">(−7.252, −5.644)</span></td>
+</tr>
+<tr class="odd">
+<td>سنة الطراز</td>
+<td>0.749</td>
+<td>0.052</td>
+<td>14.37</td>
+<td><span class="math inline">\(&lt;10^{-37}\)</span></td>
+<td><span dir="ltr" style="white-space:nowrap">(0.646, 0.851)</span></td>
+</tr>
+<tr class="even">
+<td>القوة</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.500</span></td>
+<td>0.944</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.53</span></td>
+<td>0.597</td>
+<td><span dir="ltr" style="white-space:nowrap">(−2.356, 1.356)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>بين السيارات المتساوية في الوزن وسنة الطراز تتوافق البيانات مع عدم وجود ارتباط بين القوة وكفاءة الوقود، لكنها تتوافق أيضًا مع فروق تصل إلى نحو 2.4 ميل لكل غالون نقصانًا أو 1.4 زيادةً لكل 100 حصان: فالفترة واسعة، لا ضيقة حول الصفر. ولا يقول الاختبار شيئًا عن القوة وحدها، وهي شديدة الارتباط بـ mpg (الدرس 2.5).</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto$w &lt;- auto$weight / 1000; auto$hp &lt;- auto$horsepower / 100
+fit &lt;- lm(mpg ~ w + model_year + hp, data = auto)
+m &lt;- df.residual(fit); c(df = m, sigma_hat = sigma(fit), t_crit = qt(0.975, m))
+cbind(summary(fit)$coefficients, confint(fit))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;).dropna().reset_index(drop=True)
+y = auto[&quot;mpg&quot;].to_numpy()
+X = np.column_stack([np.ones(len(y)), auto[&quot;weight&quot;] / 1000, auto[&quot;model_year&quot;],
+                     auto[&quot;horsepower&quot;] / 100])
+n, k = X.shape; m = n - k
+XtX_inv = np.linalg.inv(X.T @ X)
+b = XtX_inv @ X.T @ y
+e = y - X @ b
+s = np.sqrt(e @ e / m)
+se = s * np.sqrt(np.diag(XtX_inv))
+q = stats.t.ppf(0.975, m)
+t = b / se
+print(f&quot;df = {m}, sigma_hat = {s:.4f}, t_crit = {q:.4f}&quot;)
+print(pd.DataFrame({&quot;estimate&quot;: b, &quot;se&quot;: se, &quot;t&quot;: t, &quot;p&quot;: 2 * stats.t.sf(np.abs(t), m),
+                    &quot;lower&quot;: b - q * se, &quot;upper&quot;: b + q * se},
+                   index=[&quot;intercept&quot;, &quot;weight&quot;, &quot;year&quot;, &quot;horsepower&quot;]).round(4).to_string())</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>df = 388, sigma_hat = 3.4303, t_crit = 1.9661
+            estimate      se        t       p    lower   upper
+intercept   -13.7194  4.1818  -3.2808  0.0011 -21.9411 -5.4976
+weight       -6.4477  0.4089 -15.7675  0.0000  -7.2517 -5.6438
+year          0.7487  0.0521  14.3650  0.0000   0.6462  0.8512
+horsepower   -0.5000  0.9439  -0.5297  0.5966  -2.3558  1.3558</code></pre>
+</details>
+</div>
+<h3 data-number="5.2" id="mean-response-and-prediction-for-three-cars"><span class="header-section-number">5.2</span> متوسط الاستجابة والتنبؤ لثلاث سيارات</h3>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">السيارة</th>
+<th scope="col"><span class="math inline">\(h_{00}\)</span></th>
+<th scope="col"><span class="math inline">\(\hat y_0\)</span></th>
+<th scope="col">فترة الثقة 95% للمتوسط</th>
+<th scope="col">فترة التنبؤ 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3000 رطل، 1976، 100 حصان</td>
+<td>0.0028</td>
+<td>23.34</td>
+<td><span dir="ltr" style="white-space:nowrap">(22.99, 23.69)</span></td>
+<td><span dir="ltr" style="white-space:nowrap">(16.59, 30.09)</span></td>
+</tr>
+<tr class="even">
+<td>2200 رطل، 1980، 70 حصانًا</td>
+<td>0.0066</td>
+<td>31.64</td>
+<td><span dir="ltr" style="white-space:nowrap">(31.10, 32.19)</span></td>
+<td><span dir="ltr" style="white-space:nowrap">(24.88, 38.41)</span></td>
+</tr>
+<tr class="odd">
+<td>2000 رطل، 1982، 200 حصان</td>
+<td>0.1631</td>
+<td>33.78</td>
+<td><span dir="ltr" style="white-space:nowrap">(31.06, 36.50)</span></td>
+<td><span dir="ltr" style="white-space:nowrap">(26.51, 41.05)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>للسيارات النموذجية يُقدَّر المتوسط في حدود نحو <span class="math inline">\(\pm0.35\)</span> ميل لكل غالون، لكن السيارة الواحدة قد تبتعد عنه بنحو <span class="math inline">\(\pm6.8\)</span> ميل لكل غالون. والسيارة الثالثة افتراضية: فلا توجد في البيانات سيارة خفيفة تقترب قوتها من 200 حصان، ورفعها <span class="math inline">\(0.163\)</span> يزيد على أكبر رفع مشاهد (<span class="math inline">\(0.095\)</span>). وفترة ثقتها أوسع بنحو ثمانية أمثال من فترة السيارة الأولى، بل إن هذا العرض نفسه يفترض أن النموذج الخطي يصح بعيدًا خارج البيانات: وهذا استقراء خارجي خفي (<a href="/ar/courses/regression/module-2/least-squares-matrix-form/">الدرس 2.3</a>).</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto and fit from Section 5.1 (run that code first).
+new &lt;- data.frame(w = c(3.0, 2.2, 2.0), model_year = c(76, 80, 82), hp = c(1.0, 0.7, 2.0))
+X0 &lt;- model.matrix(~ w + model_year + hp, data = new)
+h00 &lt;- rowSums((X0 %*% solve(crossprod(model.matrix(fit)))) * X0)
+cbind(h00 = round(h00, 4),
+      predict(fit, new, interval = &quot;confidence&quot;),
+      predict(fit, new, interval = &quot;prediction&quot;)[, -1])
+max(hatvalues(fit))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses np, X, XtX_inv, b, s, q and pd from Section 5.1 (run that code first).
+X0 = np.array([[1, 3.0, 76, 1.0], [1, 2.2, 80, 0.7], [1, 2.0, 82, 2.0]])
+fit0 = X0 @ b
+h00 = np.einsum(&quot;ij,jk,ik-&gt;i&quot;, X0, XtX_inv, X0)
+print(pd.DataFrame({&quot;h00&quot;: h00, &quot;fit&quot;: fit0,
+                    &quot;ci_lower&quot;: fit0 - q * s * np.sqrt(h00), &quot;ci_upper&quot;: fit0 + q * s * np.sqrt(h00),
+                    &quot;pi_lower&quot;: fit0 - q * s * np.sqrt(1 + h00), &quot;pi_upper&quot;: fit0 + q * s * np.sqrt(1 + h00)},
+                   index=[&quot;3000 lb, 1976, 100 hp&quot;, &quot;2200 lb, 1980, 70 hp&quot;,
+                          &quot;2000 lb, 1982, 200 hp&quot;]).round(4).to_string())
+print(&quot;largest observed leverage:&quot;, np.einsum(&quot;ij,jk,ik-&gt;i&quot;, X, XtX_inv, X).max().round(4))</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>                          h00     fit  ci_lower  ci_upper  pi_lower  pi_upper
+3000 lb, 1976, 100 hp  0.0028  23.339   22.9845   23.6935   16.5853   30.0927
+2200 lb, 1980, 70 hp   0.0066  31.642   31.0961   32.1879   24.8756   38.4084
+2000 lb, 1982, 200 hp  0.1631  33.779   31.0552   36.5029   26.5054   41.0526
+largest observed leverage: 0.0951</code></pre>
+</details>
+</div>
+<h3 data-number="5.3" id="a-joint-confidence-region-for-two-slopes"><span class="header-section-number">5.3</span> منطقة ثقة مشتركة لميلين</h3>
+<p>الارتباط بين تقديري ميلي الوزن والقوة هو <span class="math inline">\(-0.851\)</span> (الدرس 2.4: المتنبئات شديدة الارتباط تعطي تقديرات شديدة الارتباط). ومع <span class="math inline">\(q = 2\)</span> يكون <span class="math inline">\(F_{2,388;\,0.95} = 3.019\)</span>، وتعطي النظرية 2.6.3 قطعًا ناقصًا طويلًا وضيقًا ومائلًا.</p>
+<ul>
+<li>النقطة <span class="math inline">\((\beta_{\text{weight}}, \beta_{\text{hp}}) = (-5.7, 1.3)\)</span> تقع <strong>داخل فترتي 95% المنفصلتين كلتيهما</strong>، ومع ذلك قيمة <span class="math inline">\(F\)</span> لها <span class="math inline">\(23.4\)</span>: فهي بعيدة خارج المنطقة المشتركة. كل قيمة معقولة وحدها، أما التوليفة فلا، لأن البيانات تقول إن ميل وزن أقل سلبية يجب أن يصاحبه ميل قوة أكثر سلبية.</li>
+<li>النقطة <span class="math inline">\((-7.4, 1.6)\)</span> تقع <strong>خارج الفترتين المنفصلتين كلتيهما</strong>، لكن قيمة <span class="math inline">\(F\)</span> لها <span class="math inline">\(2.82 &lt; 3.019\)</span>: فهي داخل المنطقة المشتركة.</li>
+</ul>
+<p>فترتا بونفيروني للميلين (<span class="math inline">\(t_{388;\,0.9875} = 2.250\)</span>) هما <span class="math inline">\((-7.368, -5.528)\)</span> للوزن و<span class="math inline">\((-2.624, 1.624)\)</span> للقوة: أوسع بقليل من الفترتين المنفصلتين، وما زالتا تكوّنان مستطيلًا.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto and fit from Section 5.1 (run that code first).
+b &lt;- coef(fit); V &lt;- vcov(fit); m &lt;- df.residual(fit)
+idx &lt;- c(&quot;w&quot;, &quot;hp&quot;); bS &lt;- b[idx]; VS &lt;- V[idx, idx]
+cov2cor(VS)
+Fq &lt;- qf(0.95, 2, m)
+Fstat &lt;- function(theta) drop(t(bS - theta) %*% solve(VS) %*% (bS - theta)) / 2
+c(F_A = Fstat(c(-5.7, 1.3)), F_B = Fstat(c(-7.4, 1.6)), F_crit = Fq)
+
+ang &lt;- seq(0, 2 * pi, length.out = 400)
+ell &lt;- t(bS + t(chol(VS)) %*% rbind(cos(ang), sin(ang)) * sqrt(2 * Fq))
+ci &lt;- confint(fit)[idx, ]
+bonf &lt;- cbind(bS - qt(1 - 0.05 / 4, m) * sqrt(diag(VS)), bS + qt(1 - 0.05 / 4, m) * sqrt(diag(VS)))
+plot(ell, type = &quot;l&quot;, lwd = 2, xlab = &quot;weight slope (mpg per 1000 lb)&quot;,
+     ylab = &quot;horsepower slope (mpg per 100 hp)&quot;, xlim = c(-7.8, -5.2), ylim = c(-3.2, 2.2))
+rect(ci[1, 1], ci[2, 1], ci[1, 2], ci[2, 2], lty = 2)
+rect(bonf[1, 1], bonf[2, 1], bonf[1, 2], bonf[2, 2], lty = 3)
+points(bS[1], bS[2], pch = 19)
+points(c(-5.7, -7.4), c(1.3, 1.6), pch = 4, cex = 1.5, lwd = 2, col = &quot;red&quot;)
+text(c(-5.7, -7.4), c(1.3, 1.6), c(&quot;A&quot;, &quot;B&quot;), pos = 3, col = &quot;red&quot;)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses np, stats, b, se, s, XtX_inv, m and q from Section 5.1 (run that code first).
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
+
+idx = [1, 3]                                            # weight, horsepower
+bS = b[idx]; VS = s**2 * XtX_inv[np.ix_(idx, idx)]
+print(&quot;correlation of the two estimates:&quot;, round(VS[0, 1] / np.sqrt(VS[0, 0] * VS[1, 1]), 4))
+Fq = stats.f.ppf(0.95, 2, m)
+Fstat = lambda th: (bS - th) @ np.linalg.solve(VS, bS - th) / 2
+print(f&quot;F(A) = {Fstat(np.array([-5.7, 1.3])):.2f}, F(B) = {Fstat(np.array([-7.4, 1.6])):.2f}, &quot;
+      f&quot;F_crit = {Fq:.3f}&quot;)
+
+ang = np.linspace(0, 2 * np.pi, 400)
+ell = bS[:, None] + np.linalg.cholesky(VS) @ np.vstack([np.cos(ang), np.sin(ang)]) * np.sqrt(2 * Fq)
+qb = stats.t.ppf(1 - 0.05 / 4, m)
+print(&quot;Bonferroni intervals:&quot;, np.c_[bS - qb * se[idx], bS + qb * se[idx]].round(4))
+fig, ax = plt.subplots(figsize=(6, 4.2))
+ax.plot(ell[0], ell[1], linewidth=2, color=&quot;black&quot;)
+for mult, style in ((q, &quot;--&quot;), (qb, &quot;:&quot;)):
+    lo = bS - mult * se[idx]
+    ax.add_patch(Rectangle(lo, *(2 * mult * se[idx]), fill=False, linestyle=style))
+ax.plot(*bS, &quot;ko&quot;)
+for (x0, y0), lab in (((-5.7, 1.3), &quot;A&quot;), ((-7.4, 1.6), &quot;B&quot;)):
+    ax.plot(x0, y0, &quot;x&quot;, color=&quot;red&quot;, markersize=9, markeredgewidth=2)
+    ax.annotate(lab, (x0, y0), textcoords=&quot;offset points&quot;, xytext=(0, 7), ha=&quot;center&quot;, color=&quot;red&quot;)
+ax.set_xlim(-7.8, -5.2); ax.set_ylim(-3.2, 2.2)
+ax.set_xlabel(&quot;weight slope (mpg per 1000 lb)&quot;); ax.set_ylabel(&quot;horsepower slope (mpg per 100 hp)&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>correlation of the two estimates: -0.851
+F(A) = 23.41, F(B) = 2.82, F_crit = 3.019
+Bonferroni intervals: [[-7.3679 -5.5276]
+ [-2.6239  1.6239]]</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-2-6-fig1.png" alt="ميلا الوزن والقوة: القطع الناقص للثقة المشتركة 95% (خط متصل)، ومستطيل فترتي 95% المنفصلتين (خط متقطع)، ومستطيل بونفيروني (خط منقط). النقطة A ⁦(−5.7, 1.3)⁩ داخل الفترتين المنفصلتين لكنها خارج القطع الناقص؛ والنقطة B ⁦(−7.4, 1.6)⁩ خارج الفترتين لكنها داخل القطع الناقص." loading="lazy" width="900" height="626">
+<figcaption>
+ميلا الوزن والقوة: القطع الناقص للثقة المشتركة 95% (خط متصل)، ومستطيل فترتي 95% المنفصلتين (خط متقطع)، ومستطيل بونفيروني (خط منقط). النقطة A <span dir="ltr" style="white-space:nowrap">(−5.7, 1.3)</span> داخل الفترتين المنفصلتين لكنها خارج القطع الناقص؛ والنقطة B <span dir="ltr" style="white-space:nowrap">(−7.4, 1.6)</span> خارج الفترتين لكنها داخل القطع الناقص.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.4" id="simulation-individual-bonferroni-and-joint-coverage"><span class="header-section-number">5.4</span> محاكاة: التغطية الفردية وتغطية بونفيروني والتغطية المشتركة</h3>
+<p>ثبّت صفوف المتنبئات الـ 392، واجعل <span class="esa-long-math"><span class="math inline">\(\boldsymbol\beta = (-13.7, -6.45, 0.749, -0.50)^\top\)</span></span> و<span class="math inline">\(\sigma = 3.43\)</span>، وحاكِ 10,000 مجموعة بيانات. النتائج (Python، البذرة 2026):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الإجراء لـ (الوزن، القوة)</th>
+<th scope="col">يغطي الميلين كليهما</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>فترتا <span class="math inline">\(t\)</span> منفصلتان بمستوى 95%</td>
+<td>0.927</td>
+</tr>
+<tr class="even">
+<td>فترتا بونفيروني (<span class="math inline">\(\alpha/2\)</span> لكل منهما)</td>
+<td>0.962</td>
+</tr>
+<tr class="odd">
+<td>القطع الناقص المشترك 95% (النظرية 2.6.3)</td>
+<td>0.949</td>
+</tr>
+</tbody>
+</table></div>
+<p>تغطي كل فترة منفصلة ميلها في نحو 95% من الحالات (0.952 و0.950)، لكنهما لا تغطيان معًا إلا في 92.7%. وتضمن طريقة بونفيروني 95% على الأقل وتعطي هنا 96.2%: فهي متحفظة. وتغطية القطع الناقص دقيقة. ومع <span class="math inline">\(q\)</span> من الفترات المستقلة تكون التغطية المشتركة <span class="math inline">\(0.95^q\)</span>؛ ويغيّرها الارتباط بين التقديرات، وهو يرفعها هنا فوق <span class="math inline">\(0.9025\)</span>.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Self-contained: reads the 392 predictor rows and needs nothing from earlier sections.
+cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+X &lt;- cbind(1, auto$weight / 1000, auto$model_year, auto$horsepower / 100)
+n &lt;- nrow(X); m &lt;- n - ncol(X)
+beta &lt;- c(-13.7, -6.45, 0.749, -0.50); sigma &lt;- 3.43; R &lt;- 10000
+XtX_inv &lt;- solve(crossprod(X)); A &lt;- XtX_inv %*% t(X)
+set.seed(2026)
+Y &lt;- matrix(drop(X %*% beta), R, n, byrow = TRUE) + matrix(rnorm(R * n, 0, sigma), R, n)
+B &lt;- Y %*% t(A); s2 &lt;- rowSums((Y - B %*% t(X))^2) / m
+idx &lt;- c(2, 4); W_inv &lt;- solve(XtX_inv[idx, idx])
+D &lt;- sweep(B[, idx], 2, beta[idx])                     # estimation errors
+se1 &lt;- sqrt(s2 * XtX_inv[2, 2]); se2 &lt;- sqrt(s2 * XtX_inv[4, 4])
+qi &lt;- qt(0.975, m); qb &lt;- qt(1 - 0.05 / 4, m); Fq &lt;- qf(0.95, 2, m)
+c1 &lt;- abs(D[, 1]) &lt;= qi * se1; c2 &lt;- abs(D[, 2]) &lt;= qi * se2
+Fs &lt;- rowSums((D %*% W_inv) * D) / (2 * s2)
+c(weight_alone = mean(c1), hp_alone = mean(c2), both_separate = mean(c1 &amp; c2),
+  both_bonferroni = mean(abs(D[, 1]) &lt;= qb * se1 &amp; abs(D[, 2]) &lt;= qb * se2),
+  ellipse = mean(Fs &lt;= Fq))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Self-contained: reads the 392 predictor rows and needs nothing from earlier sections.
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;).dropna()
+X = np.column_stack([np.ones(len(auto)), auto[&quot;weight&quot;] / 1000, auto[&quot;model_year&quot;],
+                     auto[&quot;horsepower&quot;] / 100])
+n, k = X.shape; m = n - k
+beta, sigma, R = np.array([-13.7, -6.45, 0.749, -0.50]), 3.43, 10_000
+XtX_inv = np.linalg.inv(X.T @ X); A = XtX_inv @ X.T
+rng = np.random.default_rng(2026)
+Y = X @ beta + sigma * rng.standard_normal((R, n))
+B = Y @ A.T; s2 = ((Y - B @ X.T)**2).sum(axis=1) / m
+idx = [1, 3]; W_inv = np.linalg.inv(XtX_inv[np.ix_(idx, idx)])
+D = B[:, idx] - beta[idx]                                # estimation errors
+se1, se2 = np.sqrt(s2 * XtX_inv[1, 1]), np.sqrt(s2 * XtX_inv[3, 3])
+qi, qb, Fq = stats.t.ppf(0.975, m), stats.t.ppf(1 - 0.05 / 4, m), stats.f.ppf(0.95, 2, m)
+c1, c2 = np.abs(D[:, 0]) &lt;= qi * se1, np.abs(D[:, 1]) &lt;= qi * se2
+Fs = np.einsum(&quot;ij,jk,ik-&gt;i&quot;, D, W_inv, D) / (2 * s2)
+print({&quot;weight_alone&quot;: c1.mean(), &quot;hp_alone&quot;: c2.mean(), &quot;both_separate&quot;: (c1 &amp; c2).mean(),
+       &quot;both_bonferroni&quot;: ((np.abs(D[:, 0]) &lt;= qb * se1) &amp; (np.abs(D[:, 1]) &lt;= qb * se2)).mean(),
+       &quot;ellipse&quot;: (Fs &lt;= Fq).mean()})</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>{&#39;weight_alone&#39;: np.float64(0.9523), &#39;hp_alone&#39;: np.float64(0.9504), &#39;both_separate&#39;: np.float64(0.9269), &#39;both_bonferroni&#39;: np.float64(0.9619), &#39;ellipse&#39;: np.float64(0.9492)}</code></pre>
+</details>
+</div>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«تبيّن <span class="math inline">\(p = 0.60\)</span> للقوة أنها لا تؤثر في كفاءة الوقود.»</strong> هي تبيّن أن البيانات، بعد أخذ الوزن وسنة الطراز في الحسبان، لا تستطيع تمييز ميل القوة من الصفر؛ وتحتوي الفترة <span class="math inline">\((-2.4, 1.4)\)</span> أيضًا على آثار ليست صغيرة.</li>
+<li><strong>«إذا وقعت كل من قيمتين في فترة 95% الخاصة بها فالزوج معقول.»</strong> ليس عندما يكون التقديران مترابطين: فالنقطة A مستبعدة عند النظر في القيمتين معًا (القسم 5.3).</li>
+<li><strong>«تحتوي فترة التنبؤ 95% على 95% من المشاهدات المستقبلية عند كل <span class="math inline">\(\mathbf{x}_0\)</span>.»</strong> نسبة 95% متوسط على عيّنات متكررة، وهي تحتاج إلى النموذج، ومنه ثبات التباين وطبيعية الأخطاء. وقد تحتوي الفترة المحسوبة الواحدة على نسبة أكبر أو أصغر. فمع 20 حالة ومتنبئ واحد و<span class="math inline">\(\mathbf{x}_0\)</span> عند متوسطه تقع نسبة المشاهدات المستقبلية داخل الفترة بين 87% و99% في تسع عيّنات من كل عشر؛ ومع 392 حالة بين 94% و96%. وفي بيانات Auto MPG وجد الدرس 1.8 تغطية تتغير مع الوزن.</li>
+<li><strong>«عشر فترات بمستوى 95% مستواها المشترك 95%.»</strong> قد تنخفض تغطيتها المشتركة إلى 50%؛ فاستخدم بونفيروني أو شيفيه عند ذكر أقوال مشتركة.</li>
+<li><strong>«فترة الثقة الضيقة للمتوسط تعني تنبؤات دقيقة.»</strong> قد يكون المتوسط معروفًا بدقة بينما تظل السيارات المفردة تتغير بمقدار <span class="math inline">\(\pm2\sigma\)</span>.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li><span class="esa-long-math"><span class="math inline">\(\mathbf{a}^\top\hat{\boldsymbol\beta} \pm t_{m;\,1-\alpha/2}\hat\sigma\sqrt{\mathbf{a}^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{a}}\)</span></span> يشمل أي تركيبة خطية واحدة، ومنها المعامل (<span class="math inline">\(\mathbf{a}\)</span> متجه وحدة) ومتوسط الاستجابة (<span class="math inline">\(\mathbf{a} = \mathbf{x}_0\)</span>).</li>
+<li>تضيف فترات التنبؤ <span class="math inline">\(1\)</span> تحت الجذر: <span class="math inline">\(\hat\sigma\sqrt{1 + h_{00}}\)</span>.</li>
+<li>يسأل اختبار <span class="math inline">\(\beta_j = 0\)</span> هل يضيف <span class="math inline">\(x_j\)</span> شيئًا إلى المتنبئات الأخرى، لا هل يهم وحده.</li>
+<li>تستخدم الأقوال المشتركة عن <span class="math inline">\(q\)</span> من التركيبات المجسم الناقصي لـ <span class="math inline">\(F_{q,m}\)</span>؛ وللفترات المنفصلة تغطية مشتركة أدنى، ويصف مستطيلها التقديرات المترابطة وصفًا خاطئًا.</li>
+<li>بونفيروني (<span class="math inline">\(\alpha/q\)</span> لكل فترة) بسيطة ومتحفظة؛ وتشمل طريقة شيفيه جميع التركيبات معًا.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a.-conceptual"><span class="header-section-number">8.1</span> أ. مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). لميل القوة <span class="math inline">\(p = 0.597\)</span> في النموذج ذي المتنبئات الثلاثة، لكن <span class="math inline">\(p \approx 7\times10^{-81}\)</span> في الانحدار البسيط لـ mpg على القوة. اشرح كل نتيجة في جملة أو جملتين باستخدام الدرس 2.5.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>تنوب القوة وحدها عن الوزن والعمر أيضًا، وهما شديدا الارتباط بكفاءة الوقود؛ فيلتقط ميلها (<span class="math inline">\(-15.8\)</span> لكل 100 حصان) كل ذلك. وبعد أخذ الوزن وسنة الطراز في الحسبان يكون الارتباط الباقي (الجزئي) صغيرًا، ويُقدَّر من التغير المستقل القليل الذي بقي للقوة (<span class="math inline">\(R_j^2 = 0.77\)</span>، وعامل تضخم التباين 4.4)، فهو صغير وغير دقيق معًا.</p>
+</details>
+<p><strong>أ.2</strong> (★★). اشرح بالكلمات لماذا تُستبعد النقطة A <span class="math inline">\((-5.7, 1.3)\)</span> في القسم 5.3 عند النظر في الإحداثيين معًا مع أن كل إحداثي داخل فترة 95% الخاصة به. أي سمة في البيانات تسبب ذلك؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>التقديران شديدا الارتباط السالب (<span class="math inline">\(-0.85\)</span>)، لأن الوزن والقوة شديدا الارتباط الموجب: فالبيانات تحدد تركيبة من الميلين أفضل بكثير من تحديد كل ميل وحده. وتأخذ النقطة A ميل الوزن قريبًا من حده الأعلى <strong>و</strong>ميل القوة قريبًا من حده الأعلى؛ ولا تسمح البيانات بأحدهما إلا إذا تحرك الآخر في الاتجاه المعاكس. لذلك تبعد النقطة A كثيرًا عن القطع الناقص على امتداد محوره القصير.</p>
+</details>
+<h3 data-number="8.2" id="b.-mathematical"><span class="header-section-number">8.2</span> ب. رياضية</h3>
+<p><strong>ب.1</strong> (★★). بيّن أن عرض فترة التنبؤ في النظرية 2.6.2 (ب) لا يقل عن <span class="math inline">\(\sqrt{1 + 1/n}\)</span> من عرض فترة تعرف <span class="math inline">\(\boldsymbol\beta\)</span> (وتستخدم <span class="math inline">\(\hat\sigma\)</span>)، وأن <span class="math inline">\(h_{00} \ge 1/n\)</span> عندما يكون للنموذج حد ثابت. <em>إرشاد:</em> اكتب <span class="math inline">\(\mathbf{x}_0\)</span> بالصيغة المتمركزة.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>لو كان <span class="math inline">\(\boldsymbol\beta\)</span> معروفًا لكانت الفترة <span class="math inline">\(\mu_0 \pm t\hat\sigma\)</span>؛ وفي فترة التنبؤ <span class="math inline">\(\hat\sigma\sqrt{1 + h_{00}}\)</span>، إذن نسبة العرضين <span class="math inline">\(\sqrt{1 + h_{00}}\)</span>. ومع حد ثابت أعد كتابة النموذج بمتنبئات متمركزة (الدرس 2.3، التمرين ب.3؛ وهذا لا يغيّر <span class="math inline">\(h_{00}\)</span>). عندئذ تكون <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> قطرية الكتل وعنصرها الأول <span class="math inline">\(n\)</span>، إذن <span class="esa-long-math"><span class="math inline">\(h_{00} = 1/n + (\mathbf{x}_0^* - \bar{\mathbf{x}})^\top\mathbf{S}^{-1}(\mathbf{x}_0^* - \bar{\mathbf{x}}) \ge 1/n\)</span>،</span> حيث يضم <span class="math inline">\(\mathbf{x}_0^*\)</span> قيم المتنبئات، و<span class="math inline">\(\bar{\mathbf{x}}\)</span> متوسطاتها، و<span class="math inline">\(\mathbf{S}\)</span> مصفوفة حواصل الضرب المتقاطعة المتمركزة (موجبة التحديد).</p>
+</details>
+<p><strong>ب.2</strong> (★★). بيّن أنه عندما <span class="math inline">\(q = 1\)</span> تؤول منطقة النظرية 2.6.3 إلى فترة النظرية 2.6.1. <em>إرشاد:</em> <span class="math inline">\(F_{1,m;\,1-\alpha} = t_{m;\,1-\alpha/2}^2\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>عندما <span class="math inline">\(\mathbf{L} = \mathbf{a}^\top\)</span> يكون <span class="math inline">\(\mathbf{W} = \mathbf{a}^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{a}\)</span> عددًا مفردًا وتكون المنطقة <span class="esa-long-math"><span class="math inline">\((\mathbf{a}^\top\hat{\boldsymbol\beta} - \theta)^2 \le \hat\sigma^2\mathbf{W}F_{1,m;\,1-\alpha}\)</span>.</span> وبما أن المتغير الذي يتبع <span class="math inline">\(F_{1,m}\)</span> هو مربع متغير يتبع <span class="math inline">\(t_m\)</span>، وأن توزيع <span class="math inline">\(t\)</span> متماثل، فإن <span class="math inline">\(F_{1,m;\,1-\alpha} = t_{m;\,1-\alpha/2}^2\)</span>. وبأخذ الجذور التربيعية نحصل على <span class="math inline">\(|\mathbf{a}^\top\hat{\boldsymbol\beta} - \theta| \le t_{m;\,1-\alpha/2}\hat\sigma\sqrt{\mathbf{W}}\)</span>.</p>
+</details>
+<p><strong>ب.3</strong> (★★). برهن أن <span class="math inline">\(q\)</span> من فترات بونفيروني، تغطية كل منها <span class="math inline">\(1 - \alpha/q\)</span>، تغطي معًا باحتمال لا يقل عن <span class="math inline">\(1 - \alpha\)</span>. ومتى يكاد هذا الحد يتحقق بالمساواة؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>ليكن <span class="math inline">\(A_k\)</span> حدث أن الفترة رقم <span class="math inline">\(k\)</span> لا تغطي. عندئذ <span class="esa-long-math"><span class="math inline">\(P(\text{all cover}) = 1 - P(\cup_k A_k) \ge 1 - \sum_k P(A_k) = 1 - q\cdot\alpha/q = 1 - \alpha\)</span></span> (متباينة بول). ويكاد الحد يتحقق بالمساواة عندما يندر أن تتداخل أحداث عدم التغطية، وهذا ما يحدث للتقديرات المستقلة مع <span class="math inline">\(\alpha\)</span> صغيرة (عندئذ <span class="esa-long-math"><span class="math inline">\(P(\cup A_k) = 1 - (1 - \alpha/q)^q \approx \alpha\)</span>)؛</span> أما مع التقديرات شديدة الارتباط فتتداخل هذه الأحداث وتصبح طريقة بونفيروني أكثر تحفظًا.</p>
+</details>
+<h3 data-number="8.3" id="c.-computational"><span class="header-section-number">8.3</span> ج. حسابية</h3>
+<p><strong>ج.1</strong> (★). لسيارة وزنها 2200 رطل من عام 1980 قوتها 70 حصانًا، اذكر فترة الثقة 95% للمتوسط وفترة التنبؤ 95%، واشرح الفرق في العرض.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(\hat y_0 = 31.64\)</span>، و<span class="math inline">\(h_{00} = 0.0066\)</span>. المتوسط: <span class="math inline">\((31.10, 32.19)\)</span>؛ والتنبؤ: <span class="math inline">\((24.88, 38.41)\)</span>. وفترة التنبؤ أوسع بنحو <span class="math inline">\(\sqrt{1 + h_{00}}/\sqrt{h_{00}} \approx 12\)</span> مرة، لأنها تضيف تغير السيارة الواحدة حول المتوسط (<span class="math inline">\(\hat\sigma = 3.43\)</span>) إلى عدم اليقين في المتوسط المقدَّر.</p>
+</details>
+<p><strong>ج.2</strong> (★). احسب فترات بونفيروني 95% للميول الثلاثة (<span class="math inline">\(q = 3\)</span>) وقارنها بالفترات المنفصلة.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(t_{388;\,1 - 0.05/6} = 2.404\)</span> (مقابل <span class="math inline">\(1.966\)</span>). الوزن <span class="math inline">\((-7.431, -5.465)\)</span>؛ وسنة الطراز <span class="math inline">\((0.623, 0.874)\)</span>؛ والقوة <span class="math inline">\((-2.770, 1.770)\)</span>. وكل فترة أوسع بنحو 22% (<span class="math inline">\(2.404/1.966 = 1.22\)</span>)؛ وفي المقابل تصح الأقوال الثلاثة معًا باحتمال لا يقل عن 95%.</p>
+</details>
+<p><strong>ج.3</strong> (★★). اختبر <span class="math inline">\(H_0\colon(\beta_{\text{weight}}, \beta_{\text{hp}}) = (-6.0, 1.2)\)</span> بالنظرية 2.6.3. ثم تحقق هل تقع كل قيمة في فترة 95% المنفصلة الخاصة بها. ووفّق بين الإجابتين.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(F = 14.14\)</span> بدرجتي حرية <span class="math inline">\((2, 388)\)</span>، و<span class="math inline">\(p = 1.2\times10^{-6}\)</span>: مرفوضة. ومع ذلك <span class="math inline">\(-6.0 \in (-7.252, -5.644)\)</span> و<span class="math inline">\(1.2 \in (-2.356, 1.356)\)</span>. وكما في النقطة A، يجمع الزوج بين ميل وزن أعلى من تقديره وميل قوة أعلى من تقديره، وهو الاتجاه الذي يجعله الارتباط السالب بين التقديرين غير معقول. الفترات المنفصلة تجيب عن أسئلة منفصلة؛ والاختبار المشترك يجيب عن السؤال المشترك.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Seber, G. A. F., &amp; Lee, A. J. (2003). <em>Linear Regression Analysis</em> (2nd ed.). Wiley. — Chapter 5, Confidence Intervals and Regions (Bonferroni, Scheffé, confidence ellipsoids, prediction intervals).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 3, Multiple Linear Regression (tests on individual coefficients, confidence intervals, simultaneous confidence intervals, prediction of new observations).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 4, Simultaneous Inferences and Other Topics in Regression Analysis, and Chapter 6, Multiple Regression I.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Scheffé, H. (1959). <em>The Analysis of Variance</em>. Wiley.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/interpreting-coefficients-multiple/">→ الدرس 2.5: تفسير المعاملات في الانحدار المتعدد</a> <a class="btn" href="/courses/regression/module-2/hypothesis-tests-model-comparison/" hreflang="en">التالي: الدرس 2.7 (بالإنجليزية) ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Formulas run from left to right in the Arabic text, also when they scroll. */
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+  /* The parts are cited as (أ), (ب), (ج) in the text. */
+  @counter-style esa-abjad{system:fixed;symbols:"أ" "ب" "ج" "د" "هـ" "و" "ز" "ح";suffix:". "}
+  .esa-course-lesson ol[type="a"]{list-style-type:esa-abjad}
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  /* Long formulas inside a sentence: on phones they get their own line and scroll sideways; on wide screens nothing changes. */
+  @media (max-width:760px){.esa-course-lesson .esa-long-math{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;margin:.35rem 0;padding:.1rem 0}}
+</style>

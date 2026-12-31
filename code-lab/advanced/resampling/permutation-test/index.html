@@ -1,0 +1,255 @@
+---
+layout: default
+title: "A P-Value Is Never Zero — Code Lab, Exercise 11.2"
+description: "Advanced R and Python exercise: write an exact and a random permutation test, avoid a p-value of zero, and find a rounding error that changes the result."
+permalink: /code-lab/advanced/resampling/permutation-test/
+sidebar: false
+learning_resource: true
+translation_pair: codelab-permutation-test
+---
+{% include code-lab-styles.html %}
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Code Lab</span>
+      <span class="badge">Advanced</span>
+      <span class="badge">Group 11 · Resampling</span>
+      <span class="badge">Exercise 11.2</span>
+    </div>
+    <h1>Exercise 11.2 — A P-Value Is Never Zero</h1>
+    <p><a href="/ar/code-lab/advanced/resampling/permutation-test/" lang="ar" dir="rtl">اقرأ بالعربية: التمرين 11.2: القيمة الاحتمالية ليست صفرًا أبدًا</a></p>
+    <p class="lead">A permutation test needs only a few lines. Two details decide whether its p-value is correct: how you count, and how you compare decimal numbers.</p>
+    <p class="muted-mini">Difficulty: <span class="clab-stars" aria-label="3 of 3">★★★</span> · Time: 40 min · Prerequisites: Exercises 4.3, 8.1 and 11.1</p>
+    <ul class="clab-chips" aria-label="Languages and skills">
+      <li class="clab-chip-r">R</li>
+      <li class="clab-chip-py">Python · NumPy</li>
+      <li>permutation test</li>
+      <li>p-value</li>
+      <li>floating point</li>
+    </ul>
+    <noscript><p class="muted-mini">Without JavaScript the R and Python versions appear one below the other.</p></noscript>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/code-lab/advanced/">Advanced exercises</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol>
+  <li><a href="#goal">Goal</a></li>
+  <li><a href="#predict">Predict first</a></li>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#task">Your task</a></li>
+  <li><a href="#hints">Hints</a></li>
+  <li><a href="#solution">Solution</a></li>
+  <li><a href="#check">Check yourself</a></li>
+  <li><a href="#why">Why it matters</a></li>
+  <li><a href="#further">Going further</a></li>
+  <li><a href="#references">References</a></li>
+</ol></details></nav>
+
+<section>
+<div class="content-narrow clab">
+{% raw %}
+
+<h2 id="goal">1 Goal</h2>
+<p>By the end of this exercise you will be able to:</p>
+<ol>
+  <li>list all splits of two small groups and compute an exact p-value;</li>
+  <li>estimate the same p-value from random splits without getting zero;</li>
+  <li>compare floating-point results with a tolerance.</li>
+</ol>
+
+<h2 id="predict">2 Predict first</h2>
+<div class="clab-box clab-box--predict">
+  <p class="clab-box-title">Every value of the first group is larger than every value of the second. The program shuffles the twelve values 200 times. What does it print, and can this be the p-value?</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>a &lt;- c(31, 33, 34, 36, 38, 41)
+b &lt;- c(20, 22, 23, 25, 26, 28)
+observed &lt;- mean(a) - mean(b)
+pool &lt;- c(a, b)
+set.seed(11)
+null &lt;- replicate(200, {
+  s &lt;- sample(pool)
+  mean(s[1:6]) - mean(s[7:12])
+})
+mean(abs(null) &gt;= abs(observed))</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+
+a = np.array([31, 33, 34, 36, 38, 41])
+b = np.array([20, 22, 23, 25, 26, 28])
+observed = a.mean() - b.mean()
+pool = np.concatenate([a, b])
+rng = np.random.default_rng(11)
+null = []
+for _ in range(200):
+    s = rng.permutation(pool)
+    null.append(s[:6].mean() - s[6:].mean())
+print(float(np.mean(np.abs(null) &gt;= abs(observed))))</code></pre>
+    </div>
+  </div>
+  <details class="clab-answer">
+    <summary>Show the answer</summary>
+    <p>Here none of the 200 shuffles is as extreme as the data, so the share is 0. But the p-value cannot be 0: the split that was observed is itself one of the 924 possible splits, and its mirror image is another. The exact p-value is 2/924 = 0.0022.</p>
+    <p><strong>R:</strong></p>
+<pre class="clab-output"><code>[1] 0</code></pre>
+    <p><strong>Python:</strong></p>
+<pre class="clab-output"><code>0.0</code></pre>
+  </details>
+</div>
+
+<h2 id="idea">3 The idea</h2>
+<p>If the group labels do not matter, every split of the pooled values into two groups of these sizes is equally likely. The p-value is the <strong>share of all splits</strong> whose difference is at least as large as the observed one.</p>
+<p>With small groups you can list all splits. With larger groups you draw B random ones and <strong>count the observed split as well</strong>: p = (count + 1)/(B + 1). This value is never 0.</p>
+<p>Many splits tie with the observed difference. In decimal numbers two equal differences can differ in the last digit, here 0.48 and 0.4800000000000002. Then <code>&gt;=</code> loses ties. Subtract a tiny <strong>tolerance</strong> from the observed value.</p>
+
+<h2 id="task">4 Your task</h2>
+<div class="clab-box clab-box--task">
+  <p class="clab-box-title">Write an exact and a random test</p>
+  <p>For the two groups below, write <code>perm_exact()</code>, which uses all 252 splits, and <code>perm_random()</code>, which uses 9999 random splits. Compare absolute differences of the means. Then test: multiplying all values by 10 must not change the exact p-value.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R — starter code</p>
+<pre class="r"><code>a &lt;- c(1.1, 1.5, 1.7, 1.8, 2.1)
+b &lt;- c(0.9, 1.0, 1.2, 1.3, 1.4)
+# Your code: perm_exact &lt;- function(a, b) { ... }
+# Your code: perm_random &lt;- function(a, b, B = 9999) { ... }</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python — starter code</p>
+<pre class="python"><code>a = np.array([1.1, 1.5, 1.7, 1.8, 2.1])
+b = np.array([0.9, 1.0, 1.2, 1.3, 1.4])
+# Your code: def perm_exact(a, b): ...
+# Your code: def perm_random(a, b, rng, B=9999): ...</code></pre>
+    </div>
+  </div>
+</div>
+
+<h2 id="hints">5 Hints</h2>
+<details class="clab-hint">
+  <summary>Hint 1</summary>
+  <p>R: <code>combn(10, 5)</code> lists the positions of the first group. Python: <code>itertools.combinations(range(10), 5)</code>.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 2</summary>
+  <p>Write one small function that takes positions and returns the absolute difference. Use it for the observed split too.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 3</summary>
+  <p>If the test with the factor 10 fails, print how many splits are counted: 10 or 12?</p>
+</details>
+
+<h2 id="solution">6 Solution</h2>
+<details class="clab-solution">
+  <summary>Show the solution</summary>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>perm_exact &lt;- function(a, b) {
+  pool &lt;- c(a, b)
+  n &lt;- length(a)
+  gap &lt;- function(i) abs(mean(pool[i]) - mean(pool[-i]))
+  null &lt;- combn(length(pool), n, gap)
+  c(p = mean(null &gt;= gap(seq_len(n)) - 1e-9), splits = length(null))
+}
+perm_random &lt;- function(a, b, B = 9999) {
+  pool &lt;- c(a, b)
+  n &lt;- length(a)
+  gap &lt;- function(i) abs(mean(pool[i]) - mean(pool[-i]))
+  null &lt;- replicate(B, gap(sample(length(pool), n)))
+  (sum(null &gt;= gap(seq_len(n)) - 1e-9) + 1) / (B + 1)
+}
+
+a &lt;- c(1.1, 1.5, 1.7, 1.8, 2.1)
+b &lt;- c(0.9, 1.0, 1.2, 1.3, 1.4)
+r &lt;- perm_exact(a, b)
+r[["splits"]]
+round(r[["p"]], 4)
+all.equal(r[["p"]], perm_exact(10 * a, 10 * b)[["p"]])
+set.seed(11)
+round(perm_random(a, b), 3)</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[1] 252
+[1] 0.0476
+[1] TRUE
+[1] 0.047</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>from itertools import combinations
+import numpy as np
+
+def gap(pool, i):
+    inside = np.zeros(len(pool), dtype=bool)
+    inside[list(i)] = True
+    return abs(pool[inside].mean() - pool[~inside].mean())
+
+def perm_exact(a, b):
+    pool, n = np.concatenate([a, b]), len(a)
+    null = np.array([gap(pool, i) for i in combinations(range(len(pool)), n)])
+    return float(np.mean(null &gt;= gap(pool, range(n)) - 1e-9)), len(null)
+
+def perm_random(a, b, rng, B=9999):
+    pool, n = np.concatenate([a, b]), len(a)
+    null = np.array([gap(pool, rng.permutation(len(pool))[:n]) for _ in range(B)])
+    return (np.sum(null &gt;= gap(pool, range(n)) - 1e-9) + 1) / (B + 1)
+
+a = np.array([1.1, 1.5, 1.7, 1.8, 2.1])
+b = np.array([0.9, 1.0, 1.2, 1.3, 1.4])
+p, splits = perm_exact(a, b)
+print(splits)
+print(round(p, 4))
+print(p == perm_exact(10 * a, 10 * b)[0])
+print(round(float(perm_random(a, b, np.random.default_rng(11))), 3))</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>252
+0.0476
+True
+0.049</code></pre>
+    </div>
+  </div>
+  <p>Twelve of the 252 splits are at least as extreme as the data, so p = 12/252 = 0.0476. Without the tolerance both programs count only 10 and give 0.0397, and the test with the factor 10 fails. The random version comes close to the exact value; it differs a little between R and Python.</p>
+</details>
+
+<h2 id="check">7 Check yourself</h2>
+<div class="clab-box clab-box--check">
+  <p class="clab-box-title">Your answer is correct if</p>
+  <ul>
+  <li>the exact p-value is 0.0476;</li>
+  <li>multiplying by 10 changes nothing;</li>
+  <li>the random p-value lies between 0.041 and 0.054, and it can never be 0.</li>
+  </ul>
+</div>
+
+<h2 id="why">8 Why it matters</h2>
+<div class="clab-box clab-box--ai">
+  <p class="clab-box-title">What the test assumes</p>
+  <p>A report with p = 0 is wrong, and in a study with thousands of tests such zeros survive every correction for multiple testing. The test also has an assumption: under the null hypothesis the values must be exchangeable between the groups. If the groups can differ in spread, a small p-value does not have to mean that the means differ.</p>
+</div>
+
+<h2 id="further">9 Going further</h2>
+<ul>
+  <li><strong>Both:</strong> compute a one-sided p-value. Why is it exactly half of the two-sided one here?</li>
+  <li><strong>Python:</strong> compare your result with <code>scipy.stats.permutation_test()</code>. How does its documentation describe ties?</li>
+  <li><strong>Both:</strong> how many splits are there for two groups of 20? Why is a random version needed?</li>
+</ul>
+
+<h2 id="references">10 References</h2>
+<ul>
+  <li>Phipson B, Smyth GK (2010). Permutation p-values should never be zero: calculating exact p-values when permutations are randomly drawn. <em>Statistical Applications in Genetics and Molecular Biology</em> 9(1), Article 39.</li>
+</ul>
+
+{% endraw %}
+  <div class="lesson-nav">
+    <a class="btn btn-outline" href="/code-lab/advanced/resampling/bootstrap-interval/">← Exercise 11.1: Resample with Replacement</a>
+    <a class="btn" href="/code-lab/advanced/resampling/cluster-bootstrap/">Exercise 11.3: Resample Classes, Not Students →</a>
+  </div>
+</div>
+</section>
+
+<script src="/js/code-lab.js" defer></script>

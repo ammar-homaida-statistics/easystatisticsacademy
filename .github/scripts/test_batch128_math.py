@@ -37,8 +37,8 @@ def rows(t,label):
 
 class Foundations(unittest.TestCase):
     def test_poll(self):
-        a,b=1293669,972897;t=text(page(MYTHS));self.assertEqual(round(100*a/(a+b)),57);self.assertEqual("%.2f"%(196*math.sqrt(.25/(a+b))),"0.07")
-        for s in ("1,293,669","972,897","57%","0.07 percentage points","1.29","16,608","not sufficient evidence of causation"):self.assertIn(s,t)
+        a,b=1293669,972897;t=text(page(MYTHS));self.assertEqual(round(100*a/(a+b)),57);self.assertEqual("%.2f"%(196*math.sqrt(a*b)/(a+b)**1.5),"0.06")
+        for s in ("1,293,669","972,897","57%","0.06 percentage points","1.29","16,608","not sufficient evidence of causation"):self.assertIn(s,t)
         self.assertNotIn("is not evidence of causation",t)
     def test_anscombe(self):
         x=[10,8,13,9,11,14,6,4,12,7,5];x4=[8]*7+[19]+[8]*3

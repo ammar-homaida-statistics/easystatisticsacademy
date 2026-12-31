@@ -395,6 +395,10 @@ x=\mu\quad\Longrightarrow\quad z=\frac{\mu-\mu}{\sigma}=0,\qquad \sigma>0
       This comparison would be difficult using raw scores alone.
     </p>
 
+    <p>
+      A z-score compares a value with its own group. A higher z-score is not always a higher rank, because the rank also depends on the shape. In a normal distribution, z = 1.8 is above 96.4% of the values. In an exponential distribution, which is strongly right-skewed, z = 2.1 is above only 95.5%.
+    </p>
+
     <h2>Z-Scores and Outliers</h2>
 
     <p>
@@ -414,7 +418,7 @@ x=\mu\quad\Longrightarrow\quad z=\frac{\mu-\mu}{\sigma}=0,\qquad \sigma>0
     </ul>
 
     <p>
-      These are guidelines rather than strict rules, and they have three important limits.
+      These are guidelines rather than strict rules, and they have four important limits.
     </p>
 
     <ul class="bullets">
@@ -424,6 +428,8 @@ x=\mu\quad\Longrightarrow\quad z=\frac{\mu-\mu}{\sigma}=0,\qquad \sigma>0
       <li><strong>Small samples cap the z-score.</strong> When z-scores use the sample mean and sample standard deviation, no observation can have |z| larger than \((n-1)/\sqrt{n}\) (Shiffler, 1988). For n = 10 the cap is 2.85, so the |z| &gt; 3 rule can never flag anything in 10 or fewer observations. The cap first exceeds 3 at n = 11.</li>
 
       <li><strong>An outlier inflates the standard deviation and hides itself.</strong> In the data 10, 11, 12, 13, 14, 15, 100, the value 100 is clearly an outlier, yet its z-score is only 2.26 (mean 25, standard deviation 33.1). This is called <em>masking</em>.</li>
+
+      <li><strong>Large samples contain extreme values.</strong> In normal data, at least one value lies more than 3 population standard deviations from the population mean in 24% of samples with n = 100, and in 93% of samples with n = 1000.</li>
 
     </ul>
 
@@ -493,7 +499,7 @@ x=\mu\quad\Longrightarrow\quad z=\frac{\mu-\mu}{\sigma}=0,\qquad \sigma>0
     </ul>
 
     <p>
-      They provide a universal way to compare observations.
+      They provide a common scale. How useful the comparison is depends on the groups and on the shapes of their distributions.
     </p>
 
     <h2>Shape Still Matters</h2>

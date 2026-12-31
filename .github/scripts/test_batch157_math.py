@@ -80,7 +80,7 @@ class ArabicLessons(unittest.TestCase):
     def both(self):
         for l in LESSONS:yield l,raw(M2[1:]+l+"/index.html"),raw("ar"+M2+l+"/index.html")
     def test_pairs_and_links(self):
-        rows=pairs(ROOT);home=page("/ar/");hub=page("/ar"+M2);self.assertIn(("regression-module-2-hub",M2,"/ar"+M2),rows);self.assertEqual(hub.count("(بالإنجليزية)"),9);self.assertEqual(hub.count('hreflang="en"'),9);self.assertEqual(re.findall(r"<h3>(2\.\d+) ",hub),re.findall(r"<h3>(2\.\d+) ",page(M2)))
+        rows=pairs(ROOT);home=page("/ar/");hub=page("/ar"+M2);self.assertIn(("regression-module-2-hub",M2,"/ar"+M2),rows);self.assertEqual(hub.count("(بالإنجليزية)"),6);self.assertEqual(hub.count('hreflang="en"'),6);self.assertEqual(re.findall(r"<h3>(2\.\d+) ",hub),re.findall(r"<h3>(2\.\d+) ",page(M2)))
         self.assertIn('href="/ar%s"'%M2,page("/ar/courses/regression/"));self.assertIn('href="/ar%sfrom-one-to-many-predictors/">التالي'%M2,raw("ar/courses/regression/module-1/case-study/index.html"));self.assertIn('href="/ar%s" lang="ar"'%M2,page(M2))
         for l,e,a in self.both():
             u=M2+l+"/";self.assertIn(("course-"+l,u,"/ar"+u),rows);self.assertEqual((front(e,"translation_pair"),front(a,"translation_pair")),("course-"+l,)*2);self.assertEqual((front(a,"lang"),front(a,"permalink")),("ar","/ar"+u));self.assertTrue(70<=len(front(a,"description"))<=200)

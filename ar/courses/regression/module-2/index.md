@@ -28,7 +28,7 @@ paths_styles: true
 <section class="section" id="module-2-lessons">
   <div class="section-head">
     <h2>الدروس</h2>
-    <p>المتطلبات: الوحدة 1 وأساسيات الجبر الخطي. والمثال المستمر هو بيانات Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span>. الدروس من 2.1 إلى 2.3 متاحة بالعربية والإنجليزية، وبقية الدروس بالإنجليزية حتى الآن.</p>
+    <p>المتطلبات: الوحدة 1 وأساسيات الجبر الخطي. والمثال المستمر هو بيانات Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span>. الدروس من 2.1 إلى 2.6 متاحة بالعربية والإنجليزية، وبقية الدروس بالإنجليزية حتى الآن.</p>
   </div>
 
   <div class="grid grid-3">
@@ -57,22 +57,22 @@ paths_styles: true
     <div class="card">
       <h3>2.4 خصائص مقدِّر المربعات الصغرى العادية</h3>
       <p>عدم التحيز، ومصفوفة التغاير، ونظرية غاوس–ماركوف، وتقدير σ²، ونظرية التوزيع الكاملة تحت الطبيعية.</p>
-      <p class="muted-mini">الحالة: متاح بالإنجليزية</p>
-      <a class="card-foot" href="/courses/regression/module-2/ols-estimator-properties/" hreflang="en">افتح الدرس (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: متاح</p>
+      <a class="card-foot" href="/ar/courses/regression/module-2/ols-estimator-properties/">افتح الدرس ←</a>
     </div>
 
     <div class="card">
       <h3>2.5 تفسير المعاملات في الانحدار المتعدد</h3>
       <p>نظرية فريش–وو–لوفل، ومخططات المتغير المضاف، وتحيز المتغير المحذوف، وتضخم التباين.</p>
-      <p class="muted-mini">الحالة: متاح بالإنجليزية</p>
-      <a class="card-foot" href="/courses/regression/module-2/interpreting-coefficients-multiple/" hreflang="en">افتح الدرس (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: متاح</p>
+      <a class="card-foot" href="/ar/courses/regression/module-2/interpreting-coefficients-multiple/">افتح الدرس ←</a>
     </div>
 
     <div class="card">
       <h3>2.6 الاستدلال على المعاملات والتركيبات الخطية</h3>
       <p>إجراءات t، وفترات المتوسط والتنبؤ، ومناطق الثقة المشتركة، وبونفيروني وشيفيه.</p>
-      <p class="muted-mini">الحالة: متاح بالإنجليزية</p>
-      <a class="card-foot" href="/courses/regression/module-2/inference-coefficients/" hreflang="en">افتح الدرس (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: متاح</p>
+      <a class="card-foot" href="/ar/courses/regression/module-2/inference-coefficients/">افتح الدرس ←</a>
     </div>
 
     <div class="card">

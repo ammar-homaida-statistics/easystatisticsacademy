@@ -408,3 +408,56 @@ translation_pair: method-selection-hub
   </div>
 
 </section>
+
+<section class="section" id="self-check" aria-labelledby="esa-ms-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-ms-check" data-self-check>
+    <h2 id="esa-ms-check-heading">اختبر فهمك: اختيار الطريقة الإحصائية</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح، وعلى رابط الدرس لمراجعته. لا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="a" data-lesson="/ar/applied-statistics/method-selection/research-questions/" data-title="أسئلة البحث">
+      <legend>1. تتصفح مجموعة بيانات فتلاحظ أن الزبائن ينفقون أكثر يوم الثلاثاء. وتختبر ذلك على البيانات نفسها فتحصل على <span dir="ltr" style="white-space:nowrap">p = 0.01</span>. كيف ينبغي أن تعرض النتيجة؟</legend>
+      <label><input type="radio" name="esa-ms-check-1" value="a" data-why="البيانات هي التي أوحت بالسؤال، فلا يمكنها أن تؤكده أيضًا. أما البيانات الجديدة فيمكنها ذلك."> <span>بوصفها نتيجة استكشافية تحتاج إلى بيانات جديدة.</span></label>
+      <label><input type="radio" name="esa-ms-check-1" value="b" data-why="تفترض القيمة الاحتمالية أن السؤال حُدد قبل رؤية البيانات."> <span>بوصفها نتيجة مؤكدة، لأن p أقل من 0.05.</span></label>
+      <label><input type="radio" name="esa-ms-check-1" value="c" data-why="حتى المقارنة المخطط لها بين الأيام تُظهر ارتباطًا لا سببًا."> <span>بوصفها دليلًا على أن يوم الثلاثاء يسبب إنفاقًا أعلى.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/applied-statistics/method-selection/variable-types/" data-title="أنواع المتغيرات">
+      <legend>2. رُمّزت وسيلة النقل هكذا: 1 = حافلة، و2 = سيارة، و3 = دراجة. أي ملخص له معنى؟</legend>
+      <label><input type="radio" name="esa-ms-check-2" value="a" data-why="الرموز مجرد أسماء. ولو اختيرت رموز أخرى لاختلف المتوسط للأشخاص أنفسهم."> <span>متوسط الرموز، 1.8.</span></label>
+      <label><input type="radio" name="esa-ms-check-2" value="b" data-why="يحتاج الوسيط إلى ترتيب. والسيارة ليست «بين» الحافلة والدراجة."> <span>وسيط الرموز، 2.</span></label>
+      <label><input type="radio" name="esa-ms-check-2" value="c" data-why="في المتغير الاسمي يمكنك عدّ الفئات ومقارنة نسبها."> <span>النسبة المئوية للأشخاص لكل وسيلة نقل.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/applied-statistics/method-selection/comparisons-vs-relationships/" data-title="المقارنات مقابل العلاقات">
+      <legend>3. متوسط درجات المجموعة 0 هو 70، ومتوسط درجات المجموعة 1 هو 74. تلائم انحدارًا خطيًا للدرجة على المجموعة (0 أو 1). ما قيمة الميل؟</legend>
+      <label><input type="radio" name="esa-ms-check-3" value="a" data-why="هذا هو الحد الثابت: متوسط المجموعة ذات الرمز 0."> <span>70</span></label>
+      <label><input type="radio" name="esa-ms-check-3" value="b" data-why="الميل هو الفرق بين المتوسطين. واختبار t له يطابق اختبار t بتباينين متساويين."> <span>4</span></label>
+      <label><input type="radio" name="esa-ms-check-3" value="c" data-why="هذا هو الحد الثابت زائد الميل: متوسط المجموعة ذات الرمز 1."> <span>74</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/applied-statistics/method-selection/common-tests/" data-title="الاختبارات الشائعة">
+      <legend>4. يقارن تحليل التباين متوسطات زمن الانتظار في أربع عيادات ويعطي <span dir="ltr" style="white-space:nowrap">p = 0.01</span>. ماذا يعني ذلك؟</legend>
+      <label><input type="radio" name="esa-ms-check-4" value="a" data-why="قد تكفي عيادة واحدة مختلفة لتعطي قيمة احتمالية صغيرة."> <span>كل عيادة تختلف عن كل عيادة أخرى.</span></label>
+      <label><input type="radio" name="esa-ms-check-4" value="b" data-why="لا يحدد تحليل التباين أي المتوسطات تختلف. وهذا يحتاج إلى مقارنات مع تصحيح."> <span>العيادة ذات المتوسط الأطول تختلف عن الثلاث الأخرى.</span></label>
+      <label><input type="radio" name="esa-ms-check-4" value="c" data-why="الفرضية الصفرية هي تساوي المتوسطات الأربعة. والخطوة التالية هي المقارنة بين العيادات."> <span>البيانات تعارض تساوي المتوسطات الأربعة.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/applied-statistics/method-selection/decision-framework/" data-title="إطار اتخاذ القرار">
+      <legend>5. تتلقى عشر مدارس برنامجًا جديدًا ولا تتلقاه عشر أخرى. ويُختبر في كل مدرسة 50 تلميذًا. ما الذي يجب أن يراعيه التحليل؟</legend>
+      <label><input type="radio" name="esa-ms-check-5" value="a" data-why="أُعطي البرنامج للمدارس، فتأتي المعلومات أساسًا من 20 مدرسة لا من 1000 تلميذ."> <span>تلاميذ المدرسة الواحدة ليسوا مستقلين.</span></label>
+      <label><input type="radio" name="esa-ms-check-5" value="b" data-why="زيادة عدد التلاميذ في كل مدرسة لا تعالج الاعتماد بينهم."> <span>لا شيء خاص، لأن 1000 تلميذ عدد كبير.</span></label>
+      <label><input type="radio" name="esa-ms-check-5" value="c" data-why="يضم الزوج عنصرين ينتميان معًا. أما هذه فعناقيد في كل منها 50 تلميذًا."> <span>التلاميذ مزدوجون، فيلزم اختبار t للعينات المزدوجة.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/applied-statistics/method-selection/decision-framework/" data-title="إطار اتخاذ القرار">
+      <legend>6. يجيب الأشخاص أنفسهم، وعددهم 80، عن سؤال بنعم أو لا قبل حملة وبعدها. أي اختبار مناسب؟</legend>
+      <label><input type="radio" name="esa-ms-check-6" value="a" data-why="سيعامل إجابتي الشخص الواحد كأنهما إجابتا شخصين لا علاقة بينهما."> <span>اختبار كاي تربيع للاستقلال على 160 إجابة.</span></label>
+      <label><input type="radio" name="esa-ms-check-6" value="b" data-why="النتيجة ثنائية والإجابات مزدوجة. ويستعمل الاختبار الأشخاص الذين غيّروا إجاباتهم."> <span>اختبار ماكنمار.</span></label>
+      <label><input type="radio" name="esa-ms-check-6" value="c" data-why="يحتاج إلى مجموعتين مستقلتين ونتيجة عددية."> <span>اختبار t لعينتين مستقلتين.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">ابدأ من جديد</button>
+    <noscript><p class="esa-noscript" role="note">يحتاج التصحيح إلى JavaScript. الإجابات الصحيحة: 1: الخيار الأول؛ 2: الخيار الثالث؛ 3: الخيار الثاني؛ 4: الخيار الثالث؛ 5: الخيار الأول؛ 6: الخيار الثاني.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>

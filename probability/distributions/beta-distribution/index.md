@@ -125,7 +125,7 @@ translation_pair: beta-distribution
     </div>
 
     <p>
-      These values can never be less than 0 or greater than 1.
+      Written as proportions, these values can never be less than 0 or greater than 1.
     </p>
 
     <p>
@@ -504,6 +504,14 @@ translation_pair: beta-distribution
     </p>
 
     <p>
+      Suppose p has the distribution Beta(α, β) before the data. After s successes and f failures in independent trials with the same p, its distribution is Beta(α + s, β + f).
+    </p>
+
+    <p>
+      Example: start with Beta(2, 2) and observe 8 successes and 2 failures. The result is Beta(10, 4), with mean 10/14 = 0.714. The observed proportion is 0.8. The starting distribution pulls the estimate toward 0.5.
+    </p>
+
+    <p>
       This mathematical convenience makes them a standard Bayesian tool.
     </p>
 
@@ -588,7 +596,11 @@ translation_pair: beta-distribution
     </p>
 
     <p>
-      Many natural measurements can take any real value.
+      Values of exactly 0 or 1 have probability zero in this model. Data that contain them, such as a day without any sale in a list of conversion rates, need a different or an extended model.
+    </p>
+
+    <p>
+      Many measurements are not limited to the interval from 0 to 1.
     </p>
 
     <div class="example-box">
@@ -612,7 +624,7 @@ translation_pair: beta-distribution
     </div>
 
     <p>
-      Such quantities are often modeled using the most famous probability distribution of all:
+      Such quantities are often modeled, at least approximately, using the most famous probability distribution of all:
       the normal distribution.
     </p>
 

@@ -110,8 +110,8 @@ translation_pair: missing-data
 
     <p><strong>2. Missing at Random (MAR)</strong></p>
     <ul class="bullets">
-      <li>Missingness depends on observed data</li>
-      <li>Example: younger people skip income questions more often</li>
+      <li>Missingness may depend on observed data. Among people with the same observed data, it does not depend on the missing value</li>
+      <li>Example: younger people skip income questions more often, but at each age the answer does not depend on the income itself</li>
     </ul>
 
     <p><strong>3. Missing Not at Random (MNAR)</strong></p>

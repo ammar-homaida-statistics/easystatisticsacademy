@@ -490,6 +490,59 @@ translation_pair: effect-sizes-interpretation-hub
 
 </section>
 
+<section class="section" id="self-check" aria-labelledby="esa-es-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-es-check" data-self-check>
+    <h2 id="esa-es-check-heading">Check Your Understanding: Effect Sizes</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="b" data-lesson="/applied-statistics/effect-sizes/what-is-effect-size/" data-title="What Is an Effect Size?">
+      <legend>1. Two groups have the means 52 and 46. The standard deviation is 12 in both. What is Cohen’s d?</legend>
+      <label><input type="radio" name="esa-es-check-1" value="a" data-why="This is the raw effect in the original units."> <span>6</span></label>
+      <label><input type="radio" name="esa-es-check-1" value="b" data-why="(52 − 46)/12 = 0.5: the means are half a standard deviation apart."> <span>0.5</span></label>
+      <label><input type="radio" name="esa-es-check-1" value="c" data-why="This is 12/6, the ratio the wrong way round."> <span>2</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/applied-statistics/effect-sizes/statistical-vs-practical-significance/" data-title="Statistical vs Practical Significance">
+      <legend>2. A new method raises scores by 1 point (SD 10, 5000 students per group, p &lt; 0.001). What do we know?</legend>
+      <label><input type="radio" name="esa-es-check-2" value="a" data-why="The p-value is small because the sample is large. The effect is d = 0.1."> <span>The effect is large, because p is very small.</span></label>
+      <label><input type="radio" name="esa-es-check-2" value="b" data-why="With 10,000 students a difference of one point is far outside the usual chance variation."> <span>The effect is so small that it must be chance.</span></label>
+      <label><input type="radio" name="esa-es-check-2" value="c" data-why="Evidence and importance are different things. Costs and benefits decide the second one."> <span>There is strong evidence for a small effect. Whether one point is worth it is another question.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/applied-statistics/effect-sizes/direction-and-strength/" data-title="Direction and Strength of Effects">
+      <legend>3. The risk ratio of A compared with B is 1.25. What is the risk ratio of B compared with A?</legend>
+      <label><input type="radio" name="esa-es-check-3" value="a" data-why="1/1.25 = 0.80. Swapping the groups gives the reciprocal."> <span>0.80</span></label>
+      <label><input type="radio" name="esa-es-check-3" value="b" data-why="25% higher in one direction is not 25% lower in the other, because the base changes."> <span>0.75</span></label>
+      <label><input type="radio" name="esa-es-check-3" value="c" data-why="A difference changes its sign. A ratio of two risks is never negative."> <span>−1.25</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/applied-statistics/effect-sizes/confidence-intervals-in-interpretation/" data-title="Confidence Intervals in Interpretation">
+      <legend>4. Differences below 2 points do not matter. A study finds a 95% interval from 0.5 to 6.0 points. What is the right conclusion?</legend>
+      <label><input type="radio" name="esa-es-check-4" value="a" data-why="Values between 0.5 and 2 are also compatible with the data, and they would not matter."> <span>The effect is important.</span></label>
+      <label><input type="radio" name="esa-es-check-4" value="b" data-why="The interval does not contain 0."> <span>There is no effect.</span></label>
+      <label><input type="radio" name="esa-es-check-4" value="c" data-why="The interval lies above 0 and contains values on both sides of 2."> <span>There is a difference, but it is open whether it is large enough.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/applied-statistics/effect-sizes/confidence-intervals-in-interpretation/" data-title="Confidence Intervals in Interpretation">
+      <legend>5. Before the study you decided that differences below 3 points do not matter. The 90% interval is −1.2 to 2.1. What can you say?</legend>
+      <label><input type="radio" name="esa-es-check-5" value="a" data-why="The interval says more than the test against 0. It excludes large differences."> <span>Nothing, because the difference is not significant.</span></label>
+      <label><input type="radio" name="esa-es-check-5" value="b" data-why="The whole 90% interval lies between −3 and 3. This is the rule of two one-sided tests."> <span>Important differences are ruled out at the 5% level.</span></label>
+      <label><input type="radio" name="esa-es-check-5" value="c" data-why="A difference of one or two points is still possible. It would only be unimportant."> <span>The two groups are exactly equal.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/applied-statistics/effect-sizes/common-interpretation-mistakes/" data-title="Common Interpretation Mistakes">
+      <legend>6. Study A finds an effect of 12 (standard error 5, p = 0.016). Study B finds 6 (standard error 5, p = 0.23). Does the treatment work better in A?</legend>
+      <label><input type="radio" name="esa-es-check-6" value="a" data-why="Two results are compared by testing their difference. Its standard error is √(5² + 5²) = 7.1."> <span>The data do not show that. The difference is 6 with standard error 7.1, p = 0.40.</span></label>
+      <label><input type="radio" name="esa-es-check-6" value="b" data-why="One result can lie just below 0.05 and the other above it although the effects hardly differ."> <span>Yes, because only A is significant.</span></label>
+      <label><input type="radio" name="esa-es-check-6" value="c" data-why="Both estimates are uncertain. Differences of this size arise easily by chance."> <span>Yes, because 12 is twice as large as 6.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: second option; 2: third option; 3: first option; 4: third option; 5: second option; 6: first option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- CONTINUE READING SCRIPT -->
 
 <script>

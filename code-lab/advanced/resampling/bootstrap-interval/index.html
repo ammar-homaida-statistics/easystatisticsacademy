@@ -1,0 +1,227 @@
+---
+layout: default
+title: "Resample with Replacement — Code Lab, Exercise 11.1"
+description: "Advanced R and Python exercise: write a bootstrap percentile interval, check its standard error against an exact value, and see what happens without replacement."
+permalink: /code-lab/advanced/resampling/bootstrap-interval/
+sidebar: false
+learning_resource: true
+translation_pair: codelab-bootstrap-interval
+---
+{% include code-lab-styles.html %}
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Code Lab</span>
+      <span class="badge">Advanced</span>
+      <span class="badge">Group 11 · Resampling</span>
+      <span class="badge">Exercise 11.1</span>
+    </div>
+    <h1>Exercise 11.1 — Resample with Replacement</h1>
+    <p><a href="/ar/code-lab/advanced/resampling/bootstrap-interval/" lang="ar" dir="rtl">اقرأ بالعربية: التمرين 11.1: أعد المعاينة مع الإرجاع</a></p>
+    <p class="lead">The bootstrap needs one argument that is easy to forget. Without it the program runs, and every uncertainty is zero.</p>
+    <p class="muted-mini">Difficulty: <span class="clab-stars" aria-label="2 of 3">★★☆</span> · Time: 35 min · Prerequisites: Exercises 7.1 and 7.3</p>
+    <ul class="clab-chips" aria-label="Languages and skills">
+      <li class="clab-chip-r">R</li>
+      <li class="clab-chip-py">Python · NumPy, SciPy</li>
+      <li>bootstrap</li>
+      <li>standard error</li>
+      <li>percentile interval</li>
+    </ul>
+    <noscript><p class="muted-mini">Without JavaScript the R and Python versions appear one below the other.</p></noscript>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/code-lab/advanced/">Advanced exercises</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol>
+  <li><a href="#goal">Goal</a></li>
+  <li><a href="#predict">Predict first</a></li>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#task">Your task</a></li>
+  <li><a href="#hints">Hints</a></li>
+  <li><a href="#solution">Solution</a></li>
+  <li><a href="#check">Check yourself</a></li>
+  <li><a href="#why">Why it matters</a></li>
+  <li><a href="#further">Going further</a></li>
+  <li><a href="#references">References</a></li>
+</ol></details></nav>
+
+<section>
+<div class="content-narrow clab">
+{% raw %}
+
+<h2 id="goal">1 Goal</h2>
+<p>By the end of this exercise you will be able to:</p>
+<ol>
+  <li>draw bootstrap samples of the same size, with replacement;</li>
+  <li>check a bootstrap standard error against an exact value;</li>
+  <li>compute a percentile interval and name its weak point.</li>
+</ol>
+
+<h2 id="predict">2 Predict first</h2>
+<div class="clab-box clab-box--predict">
+  <p class="clab-box-title">Twelve waiting times in minutes. The program draws 2000 samples and prints the standard deviation of their means. What does it print?</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>x &lt;- c(3, 4, 4, 5, 6, 7, 8, 9, 12, 15, 21, 38)
+set.seed(11)
+means &lt;- replicate(2000, mean(sample(x)))
+round(sd(means), 6)</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+
+x = np.array([3, 4, 4, 5, 6, 7, 8, 9, 12, 15, 21, 38])
+rng = np.random.default_rng(11)
+means = [rng.permutation(x).mean() for _ in range(2000)]
+print(round(float(np.std(means, ddof=1)), 6))</code></pre>
+    </div>
+  </div>
+  <details class="clab-answer">
+    <summary>Show the answer</summary>
+    <p>Each sample contains all twelve values in another order, so every mean is 11. Nothing varies. <code>sample(x)</code> in R and <code>permutation(x)</code> in NumPy draw without replacement.</p>
+    <p><strong>R:</strong></p>
+<pre class="clab-output"><code>[1] 0</code></pre>
+    <p><strong>Python:</strong></p>
+<pre class="clab-output"><code>0.0</code></pre>
+  </details>
+</div>
+
+<h2 id="idea">3 The idea</h2>
+<p>The bootstrap uses the sample as a stand-in for the population. It draws new samples of the <strong>same size n</strong> from it, <strong>with replacement</strong>, and looks at how much the statistic varies.</p>
+<p>For the mean, the answer is known without any simulation. One draw from the data has the variance Σ(x − x̄)²/n, so the bootstrap standard error of the mean tends to √(Σ(x − x̄)²)/n. This is the usual s/√n times √((n − 1)/n). Use it to test your function before you trust it for a statistic without a formula, such as the median.</p>
+<p>The <strong>percentile interval</strong> takes the 2.5% and 97.5% quantiles of the bootstrap values.</p>
+
+<h2 id="task">4 Your task</h2>
+<div class="clab-box clab-box--task">
+  <p class="clab-box-title">Write boot_ci()</p>
+  <p>Write <code>boot_ci(x, stat)</code> that returns the bootstrap standard error and the 95% percentile interval from 10,000 samples. Test the standard error of the mean against the exact value (the gap must be below 3%). Then compare the interval for the mean with the t interval, and compute an interval for the median.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R — starter code</p>
+<pre class="r"><code>x &lt;- c(3, 4, 4, 5, 6, 7, 8, 9, 12, 15, 21, 38)
+# Your code: boot_ci &lt;- function(x, stat, B = 10000, level = 0.95) { ... }</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python — starter code</p>
+<pre class="python"><code>x = np.array([3, 4, 4, 5, 6, 7, 8, 9, 12, 15, 21, 38])
+# Your code: def boot_ci(x, stat, rng, B=10000, level=0.95): ...</code></pre>
+    </div>
+  </div>
+</div>
+
+<h2 id="hints">5 Hints</h2>
+<details class="clab-hint">
+  <summary>Hint 1</summary>
+  <p>Which argument makes <code>sample()</code> in R or <code>rng.choice()</code> in NumPy draw with replacement?</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 2</summary>
+  <p>Pass the function itself: <code>stat(…)</code> can be <code>mean</code> or <code>median</code>.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 3</summary>
+  <p>With level 0.95 each tail has 0.025. Use <code>quantile()</code> or <code>np.quantile()</code>.</p>
+</details>
+
+<h2 id="solution">6 Solution</h2>
+<details class="clab-solution">
+  <summary>Show the solution</summary>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>boot_ci &lt;- function(x, stat, B = 10000, level = 0.95) {
+  values &lt;- replicate(B, stat(sample(x, replace = TRUE)))
+  tail &lt;- (1 - level) / 2
+  list(se = sd(values), ci = quantile(values, c(tail, 1 - tail), names = FALSE))
+}
+
+x &lt;- c(3, 4, 4, 5, 6, 7, 8, 9, 12, 15, 21, 38)
+n &lt;- length(x)
+set.seed(11)
+b &lt;- boot_ci(x, mean)
+exact &lt;- sqrt(sum((x - mean(x))^2)) / n
+round(c(b$se, exact), 3)
+abs(b$se / exact - 1) &lt; 0.03
+round(b$ci, 1)
+round(t.test(x)$conf.int[1:2], 1)
+round(boot_ci(x, median)$ci, 1)</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[1] 2.746 2.761
+[1] TRUE
+[1]  6.4 17.0
+[1]  4.7 17.3
+[1]  4.5 13.5</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+from scipy import stats
+
+def boot_ci(x, stat, rng, B=10000, level=0.95):
+    x = np.asarray(x)
+    values = np.array([stat(rng.choice(x, size=len(x), replace=True)) for _ in range(B)])
+    tail = (1 - level) / 2
+    return values.std(ddof=1), np.quantile(values, [tail, 1 - tail])
+
+x = np.array([3, 4, 4, 5, 6, 7, 8, 9, 12, 15, 21, 38])
+n = len(x)
+rng = np.random.default_rng(11)
+se, ci = boot_ci(x, np.mean, rng)
+exact = np.sqrt(((x - x.mean()) ** 2).sum()) / n
+print(round(float(se), 3), round(float(exact), 3))
+print(bool(abs(se / exact - 1) &lt; 0.03))
+print(ci.round(1))
+print(np.round(stats.t.interval(0.95, n - 1, x.mean(), stats.sem(x)), 1))
+print(boot_ci(x, np.median, rng)[1].round(1))</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>2.77 2.761
+True
+[ 6.4 17.2]
+[ 4.7 17.3]
+[ 4.5 13.5]</code></pre>
+    </div>
+  </div>
+  <p>The exact value is 2.761, and both programs come close to it. The percentile interval for the mean (about 6.4 to 17) is shorter than the t interval (4.7 to 17.3). Shorter is not better here: with 12 values the percentile interval covers the mean less often than 95%.</p>
+</details>
+
+<h2 id="check">7 Check yourself</h2>
+<div class="clab-box clab-box--check">
+  <p class="clab-box-title">Your answer is correct if</p>
+  <ul>
+  <li>the standard error for the mean is between 2.68 and 2.84;</li>
+  <li>the interval for the median is 4.5 to 13.5, or very close to it;</li>
+  <li>without replacement the standard error becomes 0.</li>
+  </ul>
+</div>
+
+<h2 id="why">8 Why it matters</h2>
+<div class="clab-box clab-box--ai">
+  <p class="clab-box-title">More resamples do not add data</p>
+  <p>Ten times more bootstrap samples make the program repeatable to more digits. They do not repair a small or a biased sample. The lesson <a href="/applied-statistics/reporting/transparency-and-reproducibility/">Transparency and Reproducibility</a> shows the coverage for n = 12: about 91% for normal data and 87% for exponential data.</p>
+</div>
+
+<h2 id="further">9 Going further</h2>
+<ul>
+  <li><strong>Both:</strong> use <code>max</code> as the statistic. Why does no bootstrap value exceed 38, and what does this mean for the interval?</li>
+  <li><strong>R:</strong> compare your result with <code>boot::boot()</code> and <code>boot::boot.ci()</code>. <strong>Python:</strong> compare it with <code>scipy.stats.bootstrap()</code>.</li>
+</ul>
+
+<h2 id="references">10 References</h2>
+<ul>
+  <li>Efron B, Tibshirani RJ (1993). <em>An Introduction to the Bootstrap</em>. Chapman &amp; Hall. Chapters 6 and 13.</li>
+</ul>
+
+{% endraw %}
+  <div class="lesson-nav">
+    <a class="btn btn-outline" href="/code-lab/intermediate/debugging/minimal-example/">← Exercise 10.3: From 1000 Rows to 2: A Minimal Example</a>
+    <a class="btn" href="/code-lab/advanced/resampling/permutation-test/">Exercise 11.2: A P-Value Is Never Zero →</a>
+  </div>
+</div>
+</section>
+
+<script src="/js/code-lab.js" defer></script>

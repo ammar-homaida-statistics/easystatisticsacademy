@@ -207,7 +207,7 @@ translation_pair: fnd-datasets-as-structures
     <h2>Common Mistakes</h2>
 
     <ul class="bullets">
-      <li>Mixing multiple observational units in one table ❌</li>
+      <li>Using rows for different observational units in one table ❌</li>
       <li>Repeating the same information in different formats ❌</li>
       <li>Poorly labeled columns ❌</li>
     </ul>
@@ -217,8 +217,16 @@ translation_pair: fnd-datasets-as-structures
     </p>
 
     <ul class="bullets">
-      <li>Having both student-level and class-level data in the same row</li>
+      <li>A table in which some rows are students and other rows are whole classes</li>
     </ul>
+
+    <p>
+      A class-level column in a table of students is not a mistake. For example, the class size can be repeated for every student of the class. Data with several levels are often stored this way.
+    </p>
+
+    <p>
+      The mistake comes later, if the analysis treats the repeated values as independent information. In a simulation with 20 classes of 25 students, a teaching method without any effect was given to half of the classes, and students of the same class were similar (intraclass correlation 0.2). A t-test on the 500 students gave p &lt; 0.05 in about 42% of the studies. A t-test on the 20 class means gave it in about 5%.
+    </p>
   </div>
 
   <!-- NUMERICAL EXAMPLE -->

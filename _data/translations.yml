@@ -1478,3 +1478,24 @@
 - id: probability-case-study
   en: /probability/case-study/
   ar: /ar/probability/case-study/
+- id: course-ols-estimator-properties
+  en: /courses/regression/module-2/ols-estimator-properties/
+  ar: /ar/courses/regression/module-2/ols-estimator-properties/
+- id: course-interpreting-coefficients-multiple
+  en: /courses/regression/module-2/interpreting-coefficients-multiple/
+  ar: /ar/courses/regression/module-2/interpreting-coefficients-multiple/
+- id: course-inference-coefficients
+  en: /courses/regression/module-2/inference-coefficients/
+  ar: /ar/courses/regression/module-2/inference-coefficients/
+- id: code-lab-advanced-section
+  en: /code-lab/advanced/
+  ar: /ar/code-lab/advanced/
+- id: codelab-bootstrap-interval
+  en: /code-lab/advanced/resampling/bootstrap-interval/
+  ar: /ar/code-lab/advanced/resampling/bootstrap-interval/
+- id: codelab-permutation-test
+  en: /code-lab/advanced/resampling/permutation-test/
+  ar: /ar/code-lab/advanced/resampling/permutation-test/
+- id: codelab-cluster-bootstrap
+  en: /code-lab/advanced/resampling/cluster-bootstrap/
+  ar: /ar/code-lab/advanced/resampling/cluster-bootstrap/

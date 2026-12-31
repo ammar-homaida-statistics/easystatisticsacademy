@@ -53,11 +53,12 @@ translation_pair: code-lab-section
       <a class="card-foot" href="/code-lab/intermediate/">Open Intermediate →</a>
     </div>
 
-    <div class="card card-muted">
+    <div class="card">
       <span class="clab-level-badge">Level 3</span>
       <h3>Advanced</h3>
-      <p>Performance, reproducible workflows, building small packages, and working with data in SQL.</p>
-      <p class="muted-mini">Status: Planned</p>
+      <p>Bootstrap and permutation tests written from scratch. Planned: performance, reproducible workflows, small packages, and data in SQL.</p>
+      <p class="muted-mini">Status: Available · 3 exercises</p>
+      <a class="card-foot" href="/code-lab/advanced/">Open Advanced →</a>
     </div>
 
   </div>
@@ -99,7 +100,7 @@ translation_pair: code-lab-section
   <div class="grid grid-3">
     <div class="card">
       <h3>What you need</h3>
-      <p>R (4.3 or later) and/or Python (3.11 or later) with NumPy and pandas. Exercise 7.2 also uses SciPy. RStudio, Positron, VS Code or Jupyter all work.</p>
+      <p>R (4.3 or later) and/or Python (3.11 or later) with NumPy and pandas. Exercises 7.2 and 11.1 also use SciPy. RStudio, Positron, VS Code or Jupyter all work.</p>
     </div>
     <div class="card card-muted">
       <h3>Want a step-by-step guide?</h3>

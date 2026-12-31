@@ -507,6 +507,59 @@ translation_pair: study-design-hub
 
 </section>
 
+<section class="section" id="self-check" aria-labelledby="esa-sd-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-sd-check" data-self-check>
+    <h2 id="esa-sd-check-heading">Check Your Understanding: Study Design</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="b" data-lesson="/applied-statistics/study-design/experimental-vs-observational/" data-title="Experimental vs Observational Studies">
+      <legend>1. What does random assignment to two groups achieve?</legend>
+      <label><input type="radio" name="esa-sd-check-1" value="a" data-why="This is the task of random sampling, which decides who enters the study."> <span>The participants represent the whole population.</span></label>
+      <label><input type="radio" name="esa-sd-check-1" value="b" data-why="Chance alone decides who gets the treatment, so no earlier variable can influence it."> <span>The groups are comparable on average, also in variables that nobody measured.</span></label>
+      <label><input type="radio" name="esa-sd-check-1" value="c" data-why="In a single study the groups still differ by chance, above all when they are small."> <span>The groups are identical in every study.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/applied-statistics/study-design/common-designs/" data-title="Common Study Designs">
+      <legend>2. A case-control study includes 100 patients with a disease and 100 people without it. 50 of the patients and 25 of the others were exposed. What can you estimate?</legend>
+      <label><input type="radio" name="esa-sd-check-2" value="a" data-why="(50/50) / (25/75) = 3. It does not depend on how many controls were chosen."> <span>The odds ratio, which is 3.</span></label>
+      <label><input type="radio" name="esa-sd-check-2" value="b" data-why="This share changes with the number of controls, which the researcher decides."> <span>The risk of the disease among exposed people, 50/75 = 67%.</span></label>
+      <label><input type="radio" name="esa-sd-check-2" value="c" data-why="The study was built with equal numbers of ill and healthy people."> <span>The share of ill people in the population, 50%.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/applied-statistics/study-design/sampling-representativeness/" data-title="Sampling and Representativeness">
+      <legend>3. A website collects 50,000 voluntary answers. An institute asks a random sample of 500 people, and nearly all of them answer. Which result describes the population better?</legend>
+      <label><input type="radio" name="esa-sd-check-3" value="a" data-why="The margin of error covers chance only. It says nothing about who chose to answer."> <span>The website, because its margin of error is ten times smaller.</span></label>
+      <label><input type="radio" name="esa-sd-check-3" value="b" data-why="The number of answers is not the deciding point. The selection is."> <span>Both are equally good, because both ask many people.</span></label>
+      <label><input type="radio" name="esa-sd-check-3" value="c" data-why="Volunteers can differ from other people, and a larger number of volunteers does not remove this bias."> <span>Probably the institute, because chance decided who was asked.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/applied-statistics/study-design/bias-confounding/" data-title="Bias and Confounding">
+      <legend>4. Coffee drinkers have lung cancer more often. Smokers drink more coffee, and smoking causes lung cancer. What role does smoking play here?</legend>
+      <label><input type="radio" name="esa-sd-check-4" value="a" data-why="A mediator would be caused by the coffee and pass its effect on."> <span>It is a mediator between coffee and cancer.</span></label>
+      <label><input type="radio" name="esa-sd-check-4" value="b" data-why="It influences the amount of coffee and the risk of cancer, so it can create the association without any effect of coffee."> <span>It is a confounder.</span></label>
+      <label><input type="radio" name="esa-sd-check-4" value="c" data-why="A collider is a common effect. Smoking is a common cause here."> <span>It is a collider.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/applied-statistics/study-design/bias-confounding/" data-title="Bias and Confounding">
+      <legend>5. A scale reads 2 kg too much for everyone. The study grows from 100 to 10,000 people. What happens to the error of the mean?</legend>
+      <label><input type="radio" name="esa-sd-check-5" value="a" data-why="Every single reading has the same shift, so the mean has it as well."> <span>The error of 2 kg falls to 0.02 kg.</span></label>
+      <label><input type="radio" name="esa-sd-check-5" value="b" data-why="This is true for the random error only."> <span>Both the random error and the 2 kg become ten times smaller.</span></label>
+      <label><input type="radio" name="esa-sd-check-5" value="c" data-why="The standard error falls with √n, here by √100 = 10. A bias of the instrument does not depend on n."> <span>The random error becomes ten times smaller, and the 2 kg stay.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/applied-statistics/study-design/design-and-conclusions/" data-title="Design and Conclusions">
+      <legend>6. Volunteers are randomly assigned to a treatment or a placebo. The treatment group does better (p = 0.002). Which conclusion is justified?</legend>
+      <label><input type="radio" name="esa-sd-check-6" value="a" data-why="Random assignment supports the causal claim. Without random sampling, the step to other people is an assumption."> <span>The treatment had an effect in these volunteers. Other people need an extra argument.</span></label>
+      <label><input type="radio" name="esa-sd-check-6" value="b" data-why="The causal claim rests on the assignment, not on the sampling."> <span>Only an association, because the volunteers are not a random sample.</span></label>
+      <label><input type="radio" name="esa-sd-check-6" value="c" data-why="Volunteers can react differently from other people."> <span>The effect has the same size in the whole population.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <p class="esa-check-score" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-outline esa-check-reset">Start again</button>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: second option; 2: first option; 3: third option; 4: second option; 5: third option; 6: first option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
 <!-- CONTINUE READING SCRIPT -->
 
 <script>
