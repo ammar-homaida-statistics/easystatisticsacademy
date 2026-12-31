@@ -43,7 +43,7 @@ learning_resource: true
 <li>avoid invalid tests and intervals after ridge regression.</li>
 </ol>
 <h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> Motivation</h2>
-<p>With similar predictors and few cases, least squares is unbiased but imprecise (Lesson 3.6). In a sample of 25 cars below, the coefficient of cylinders is negative: more cylinders, less fuel. Its standard error is twice as large as the estimate. The data do not really say this. They cannot separate the four measures of size.</p>
+<p>With similar predictors and few cases, least squares is unbiased but imprecise (Lesson 3.6). In a sample of 25 cars below, the coefficient of cylinders is negative: more cylinders, less fuel. Its standard error is twice as large as the estimate. The data do not really say this. They cannot separate the four related predictors weight, horsepower, displacement and cylinders.</p>
 <p>Lesson 4.3 showed that a little bias can pay if it saves enough variance. There we left predictors out. Ridge regression keeps all of them and pulls the coefficients towards 0, most strongly where the data say least.</p>
 <p>A short introduction with two predictors is in <a href="/modeling/multiple-regression/multicollinearity/">Multicollinearity</a>. The general idea is in <a href="/mathematical-statistics/alternative-estimation-methods/shrinkage-intuition-preview/">Shrinkage Intuition</a>.</p>
 <h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> Notation for this lesson</h2>
@@ -385,7 +385,7 @@ Left: the ridge trace. Right: prediction error. Dotted vertical line: k from the
 </div>
 <p>The right panel shows how forgiving the choice is. Every <span class="math inline">\(k\)</span> between about 0.05 and 0.4 is good. Beyond 1 the bias takes over, and at 10 the error is about twice that of least squares.</p>
 <h3 data-number="5.4" id="sixteen-samples"><span class="header-section-number">5.4</span> Sixteen samples of the same kind</h3>
-<p>One sample can be lucky. The file contains 16 samples of this kind: start with car 1, 2, …, 16 and take every 16th car. For each we choose <span class="math inline">\(k\)</span>, fit the rule and test it on all other cars.</p>
+<p>One sample can be lucky. The file contains 16 samples of this kind: start with car 1, 2, …, 16 and take every 16th car. Each has 24 or 25 cars. For each we choose <span class="math inline">\(k\)</span>, fit the rule and test it on all other cars.</p>
 <div class="esa-code-tabs">
 <details class="esa-code">
 <summary>
@@ -427,7 +427,7 @@ leave-one-out: better than least squares in 12, worse in 2 of 16 samples</code><
 </div>
 <ul>
 <li>With the formula, ridge regression is better in all 16 samples. With leave-one-out it is better in 12 and worse in 2. In the other 2 it chose <span class="math inline">\(k = 0\)</span>, which is least squares.</li>
-<li>One of these two is the sample with the largest error, 0.940. The formula would have reduced it to 0.800. With 25 cases the leave-one-out curve is itself imprecise.</li>
+<li>One of these two is the sample with the largest error, 0.940. The formula would have reduced it to 0.800. With so few cases the leave-one-out curve is itself imprecise.</li>
 <li>The 16 results are not independent, because each sample is tested on the cars of the others. They describe this file. They do not prove that the formula is the better method in general.</li>
 </ul>
 <h3 data-number="5.5" id="packages"><span class="header-section-number">5.5</span> The same estimate from a package</h3>
@@ -514,7 +514,7 @@ this lesson: [ 0.817   2.0604  0.2057 -0.0123  0.0815 -0.1111]</code></pre>
 <li>Ridge regression adds <span class="math inline">\(k\)</span> to the diagonal of the correlation matrix. This is least squares with a price on the length of the coefficient vector.</li>
 <li>It multiplies the estimate in each direction by <span class="math inline">\(\lambda_j/(\lambda_j + k)\)</span>, so weak directions are shrunk most.</li>
 <li>A fixed <span class="math inline">\(k\)</span> up to <span class="math inline">\(2\sigma^2/a\)</span> is better than least squares in every direction. The limit is unknown, and an estimated <span class="math inline">\(k\)</span> has no such guarantee.</li>
-<li>In 16 samples of 25 cars the average prediction error fell from 0.716 to 0.661 (formula) and 0.674 (leave-one-out).</li>
+<li>In 16 samples of 24 or 25 cars the average prediction error fell from 0.716 to 0.661 (formula) and 0.674 (leave-one-out).</li>
 <li>Scale the predictors, do not penalize the intercept, report <span class="math inline">\(k\)</span> with its scaling, and do not use the usual tests.</li>
 </ul>
 <h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> Exercises</h2>
