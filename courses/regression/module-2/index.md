@@ -6,7 +6,7 @@ permalink: /courses/regression/module-2/
 sidebar: false
 paths_styles: true
 learning_resource: true
-resource_type: Unit overview
+translation_pair: regression-module-2-hub
 ---
 
 <div class="esa-paths">
@@ -14,6 +14,7 @@ resource_type: Unit overview
 <section class="esa-paths-hero" aria-labelledby="esa-module2-title">
   <p class="esa-paths-eyebrow">Regression Analysis: From Foundations to Mastery · Module 2</p>
   <h1 id="esa-module2-title">Module 2: Multiple Regression</h1>
+    <p><a style="color:#fff" href="/ar/courses/regression/module-2/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية</a></p>
   <p class="esa-paths-lead">
     Regression with several predictors: the matrix formulation, least squares as a projection,
     properties and distribution theory of the OLS estimator, inference, model comparison,

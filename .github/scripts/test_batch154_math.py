@@ -73,7 +73,7 @@ class ArabicCourse(unittest.TestCase):
             left=[x for x in no_english(a) if x!="Auto MPG"];self.assertEqual(left,[],u);t=re.sub(r"<pre.*?</pre>","",a,flags=re.S);self.assertNotIn("<code>",t);self.assertNotRegex(re.sub(r"<code.*?</code>|<span class=\"math.*?</span>|<style.*?</style>","",t,flags=re.S),r"\[\[|\]\]|\{\d+\}|عبار(?:ة|ات) عن")
             self.assertFalse(re.findall(r'(?:aria-label|alt)="[^"\u0600-\u06ff]*"',a));self.assertNotRegex(a,"[\U0001F1E6-\U0001F1FF]")
     def test_links(self):
-        known={"/ar"+u for u in PAGES}|{"/ar/modeling/",*("/ar"+M1+s+"/" for s in ("ols-properties","interpreting-coefficients","goodness-of-fit","inference","confidence-and-prediction-intervals","case-study"))}
+        known={"/ar"+u for u in PAGES}|{"/ar/modeling/",*("/ar"+M1+s+"/" for s in ("ols-properties","interpreting-coefficients","goodness-of-fit","inference","confidence-and-prediction-intervals","case-study"))}|{"/ar/courses/regression/module-2/"}
         for u,_,_,a in self.both():
             for attrs,h in re.findall(r'<a ((?:[^>]*?)href="(/[^"#]+)[^>]*)>',a):
                 if h.startswith("/ar/"):self.assertIn(h,known,u)
@@ -106,7 +106,7 @@ class Lesson43(unittest.TestCase):
         for f in ("courses/regression/module-4/index.md","courses/regression/module-4/cross-validation/index.html","index.html"):self.assertIn('href="%s"'%u,raw(f),f)
         self.assertEqual((t.count("{% include lab-noscript.html %}"),t.count('src="/js/degree-tradeoff-lab.js"')),(1,1));ids=re.findall(r'\bid="([^"]+)"',t);self.assertEqual(len(ids),len(set(ids)))
         self.assertEqual(re.findall(r'href="#([^"]+)"',t),re.findall(r'<h2 [^>]*id="([^"]+)"',t));self.assertTrue((ROOT/"images/courses/regression/lesson-4-3-fig1.png").is_file());self.assertNotRegex(re.sub(r"<pre.*?</pre>","",t,flags=re.S),r"\$")
-        self.assertIn("3 lessons available",raw("courses/regression/index.md"))
+        self.assertIn("4 of 4 lessons available",raw("courses/regression/index.md"))
     def table(self):
         o=html.unescape(re.findall(r'<pre class="esa-output"><code>(.*?)</code></pre>',raw(LESSON),re.S)[0]);return [list(map(float,l.split())) for l in o.splitlines() if re.match(r"\d +\d",l)]
     def test_printed_table_follows_the_theorem(self):

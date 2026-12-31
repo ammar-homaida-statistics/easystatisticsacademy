@@ -1,0 +1,392 @@
+# Links from a lesson to two lessons in other sections (batch 157). Keys and values are English addresses;
+# _includes/related-lessons.html shows them on the English page and, translated, on the Arabic page.
+/probability/basics/conditional-language-traps/:
+  - /applied-statistics/common-mistakes/misinterpreting-p-values/
+  - /inference/hypothesis-testing/p-value-meaning/
+/probability/basics/equally-likely-and-counting-intuition/:
+  - /inference/classical-tests/fisher-exact-vs-chi-square/
+  - /descriptive/tabular-summaries/relative-frequency-and-percent/
+/probability/basics/independence-vs-disjointness/:
+  - /inference/classical-tests/chi-square-independence-test/
+  - /inference/foundations/independence-and-random-sampling/
+/probability/basics/modeling-randomness-mini-cases/:
+  - /modeling/foundations/what-is-a-model/
+  - /mathematical-statistics/statistical-models/what-is-a-statistical-model/
+/probability/basics/outcomes-sample-spaces-events/:
+  - /descriptive/data-variables/units-observations-and-variables/
+  - /mathematical-statistics/statistical-models/what-is-a-statistical-model/
+/probability/basics/probability-axioms-and-basic-rules/:
+  - /descriptive/tabular-summaries/relative-frequency-and-percent/
+  - /inference/foundations/what-is-statistical-inference/
+/probability/basics/union-intersection-and-venn-thinking/:
+  - /descriptive/tabular-summaries/contingency-tables/
+  - /inference/interpretation-reporting/multiple-testing-and-false-positives/
+/probability/basics/what-is-probability/:
+  - /inference/foundations/what-is-statistical-inference/
+  - /mathematical-statistics/likelihood-and-log-likelihood/probability-vs-likelihood/
+/probability/conditional/base-rate-neglect-and-fallacies/:
+  - /machine-learning/evaluation-metrics/confusion-matrix/
+  - /applied-statistics/common-mistakes/misinterpreting-p-values/
+/probability/conditional/bayes-theorem/:
+  - /mathematical-statistics/alternative-estimation-methods/bayesian-point-estimation-preview/
+  - /machine-learning/evaluation-metrics/confusion-matrix/
+/probability/conditional/law-of-total-probability/:
+  - /applied-statistics/study-design/bias-confounding/
+  - /descriptive/reporting/comparing-groups-responsibly/
+/probability/conditional/multiplication-rule/:
+  - /inference/interpretation-reporting/multiple-testing-and-false-positives/
+  - /mathematical-statistics/likelihood-and-log-likelihood/likelihood-and-log-likelihood/
+/probability/conditional/tree-diagrams/:
+  - /machine-learning/evaluation-metrics/confusion-matrix/
+  - /descriptive/tabular-summaries/contingency-tables/
+/probability/conditional/what-is-conditional-probability/:
+  - /descriptive/tabular-summaries/choosing-the-right-percentage/
+  - /inference/hypothesis-testing/type1-type2-errors/
+/probability/distributions/bernoulli-distribution/:
+  - /modeling/extensions/logistic-regression/
+  - /inference/confidence-intervals/ci-for-proportion/
+/probability/distributions/beta-distribution/:
+  - /mathematical-statistics/alternative-estimation-methods/bayesian-point-estimation-preview/
+  - /mathematical-statistics/alternative-estimation-methods/method-of-moments/
+/probability/distributions/binomial-distribution/:
+  - /inference/classical-tests/exact-binomial-vs-z-test/
+  - /inference/confidence-intervals/ci-for-proportion/
+/probability/distributions/exponential-distribution/:
+  - /mathematical-statistics/maximum-likelihood-estimation/definition-of-mle/
+  - /descriptive/shape/symmetry-and-skewness/
+/probability/distributions/gamma-distribution/:
+  - /mathematical-statistics/alternative-estimation-methods/method-of-moments/
+  - /modeling/extensions/glm/
+/probability/distributions/geometric-distribution/:
+  - /mathematical-statistics/statistical-models/examples-of-parametric-models/
+  - /mathematical-statistics/likelihood-and-log-likelihood/likelihood-and-log-likelihood/
+/probability/distributions/hypergeometric-distribution/:
+  - /inference/classical-tests/fisher-exact-vs-chi-square/
+  - /inference/foundations/independence-and-random-sampling/
+/probability/distributions/lognormal-distribution/:
+  - /descriptive/shape/skewness-and-center-choice/
+  - /descriptive/center/mean-vs-median/
+/probability/distributions/negative-binomial-distribution/:
+  - /modeling/extensions/glm/
+  - /mathematical-statistics/statistical-models/examples-of-parametric-models/
+/probability/distributions/normal-distribution/:
+  - /descriptive/shape/normal-distribution-concept/
+  - /inference/assumptions-robustness/checking-normality-what-and-why/
+/probability/distributions/poisson-distribution/:
+  - /modeling/extensions/glm/
+  - /mathematical-statistics/maximum-likelihood-estimation/mle-examples-bernoulli-poisson-normal/
+/probability/distributions/uniform-distribution/:
+  - /mathematical-statistics/maximum-likelihood-estimation/existence-and-uniqueness/
+  - /descriptive/visualization/histograms/
+/probability/expectation-variance/applications-mini-cases/:
+  - /descriptive/spread/reporting-spread-properly/
+  - /applied-statistics/practice/decisions-under-uncertainty/
+/probability/expectation-variance/correlation/:
+  - /descriptive/visualization/scatterplots/
+  - /modeling/simple-linear-regression/correlation-vs-regression/
+/probability/expectation-variance/covariance/:
+  - /modeling/simple-linear-regression/slope/
+  - /descriptive/visualization/scatterplots/
+/probability/expectation-variance/indicator-random-variables/:
+  - /modeling/multiple-regression/dummy-variables/
+  - /inference/confidence-intervals/ci-for-proportion/
+/probability/expectation-variance/linearity-of-expectation/:
+  - /mathematical-statistics/estimator-properties/unbiasedness-and-bias-correction/
+  - /descriptive/center/arithmetic-mean/
+/probability/expectation-variance/variance-rules-and-sums/:
+  - /inference/foundations/standard-error-unit-of-uncertainty/
+  - /inference/confidence-intervals/ci-for-difference-of-means-independent/
+/probability/lln-clt/central-limit-theorem/:
+  - /inference/confidence-intervals/conditions-normality-clt-independence/
+  - /mathematical-statistics/asymptotic-theory/slutsky-theorem-and-continuous-mapping/
+/probability/lln-clt/convergence-intuition/:
+  - /mathematical-statistics/asymptotic-theory/consistency-of-mle-idea/
+  - /mathematical-statistics/estimator-properties/consistency-basic-idea/
+/probability/lln-clt/inference-bridge/:
+  - /inference/foundations/what-is-statistical-inference/
+  - /inference/foundations/sampling-bias-vs-statistical-bias/
+/probability/lln-clt/law-of-large-numbers/:
+  - /mathematical-statistics/estimator-properties/consistency-basic-idea/
+  - /applied-statistics/study-design/sampling-representativeness/
+/probability/lln-clt/normal-approximation/:
+  - /inference/classical-tests/one-proportion-z-test/
+  - /inference/classical-tests/exact-binomial-vs-z-test/
+/probability/lln-clt/weak-vs-strong-lln/:
+  - /mathematical-statistics/asymptotic-theory/modes-of-convergence-review/
+  - /mathematical-statistics/asymptotic-theory/consistency-of-mle-idea/
+/probability/random-variables/continuous-random-variables/:
+  - /descriptive/visualization/density-curves/
+  - /descriptive/data-variables/discrete-vs-continuous/
+/probability/random-variables/cumulative-distribution-function/:
+  - /descriptive/tabular-summaries/cumulative-frequency/
+  - /descriptive/spread/interquartile-range/
+/probability/random-variables/discrete-random-variables/:
+  - /descriptive/data-variables/discrete-vs-continuous/
+  - /descriptive/visualization/bar-charts/
+/probability/random-variables/expectation/:
+  - /descriptive/center/arithmetic-mean/
+  - /applied-statistics/practice/from-results-to-decisions/
+/probability/random-variables/variance-and-standard-deviation/:
+  - /descriptive/spread/variance/
+  - /descriptive/spread/standard-deviation/
+/probability/random-variables/what-is-a-random-variable/:
+  - /descriptive/data-variables/units-observations-and-variables/
+  - /inference/foundations/statistics-as-random-variables/
+/probability/sampling-distributions/chi-square-and-variance/:
+  - /inference/classical-tests/chi-square-goodness-of-fit/
+  - /descriptive/spread/variance/
+/probability/sampling-distributions/f-distribution-and-anova-preview/:
+  - /inference/classical-tests/post-hoc-tests-and-multiple-comparisons-preview/
+  - /modeling/foundations/signal-noise/
+/probability/sampling-distributions/standard-error-and-estimators/:
+  - /inference/foundations/standard-error-unit-of-uncertainty/
+  - /mathematical-statistics/estimator-properties/bias-variance-and-mse/
+/probability/sampling-distributions/t-distribution-and-t-test/:
+  - /inference/classical-tests/one-sample-t-test-for-mean/
+  - /inference/confidence-intervals/ci-for-mean-sigma-unknown-t/
+/probability/sampling-distributions/what-is-a-sampling-distribution/:
+  - /inference/foundations/sampling-distributions-bridge/
+  - /inference/foundations/statistics-as-random-variables/
+/probability/sampling-distributions/z-statistic-and-ci/:
+  - /descriptive/shape/z-scores/
+  - /inference/confidence-intervals/ci-for-mean-sigma-known-z/
+/inference/assumptions-robustness/assumptions-vs-robustness-mindset/:
+  - /applied-statistics/assumptions/why-assumptions-matter/
+  - /modeling/assumptions/robustness/
+/inference/assumptions-robustness/bootstrap-as-robust-tool/:
+  - /descriptive/center/trimmed-mean/
+  - /mathematical-statistics/alternative-estimation-methods/robustness-preview/
+/inference/assumptions-robustness/checking-normality-what-and-why/:
+  - /modeling/assumptions/normality/
+  - /descriptive/shape/tails-outliers-and-extremes/
+/inference/assumptions-robustness/heteroscedasticity-variance-issues/:
+  - /modeling/diagnostics/heteroscedasticity/
+  - /modeling/assumptions/homoscedasticity/
+/inference/assumptions-robustness/independence-and-dependence/:
+  - /modeling/assumptions/independence/
+  - /probability/basics/independence-vs-disjointness/
+/inference/assumptions-robustness/model-assumptions-vs-design-assumptions/:
+  - /applied-statistics/study-design/design-and-conclusions/
+  - /mathematical-statistics/statistical-models/iid-and-modeling-assumptions/
+/inference/assumptions-robustness/outliers-and-influence/:
+  - /modeling/diagnostics/influence/
+  - /descriptive/reporting/outliers-and-exclusions/
+/inference/assumptions-robustness/reporting-assumptions-and-limitations/:
+  - /applied-statistics/practice/understanding-limitations/
+  - /applied-statistics/reporting/transparency-and-reproducibility/
+/inference/assumptions-robustness/robust-alternatives-nonparametric/:
+  - /descriptive/center/center-for-ordinal-data/
+  - /mathematical-statistics/alternative-estimation-methods/robustness-preview/
+/inference/assumptions-robustness/sensitivity-analysis-and-specification/:
+  - /modeling/multiple-regression/model-building/
+  - /descriptive/reporting/outliers-and-exclusions/
+/inference/classical-tests/chi-square-goodness-of-fit/:
+  - /probability/sampling-distributions/chi-square-and-variance/
+  - /descriptive/tabular-summaries/frequency-tables/
+/inference/classical-tests/chi-square-homogeneity-test/:
+  - /descriptive/tabular-summaries/choosing-the-right-percentage/
+  - /probability/sampling-distributions/chi-square-and-variance/
+/inference/classical-tests/chi-square-independence-test/:
+  - /descriptive/tabular-summaries/contingency-tables/
+  - /probability/basics/independence-vs-disjointness/
+/inference/classical-tests/cohens-kappa/:
+  - /descriptive/tabular-summaries/contingency-tables/
+  - /machine-learning/evaluation-metrics/confusion-matrix/
+/inference/classical-tests/decision-framework-and-assumptions/:
+  - /applied-statistics/method-selection/decision-framework/
+  - /applied-statistics/common-mistakes/choosing-the-wrong-statistical-test/
+/inference/classical-tests/exact-binomial-vs-z-test/:
+  - /probability/distributions/binomial-distribution/
+  - /probability/lln-clt/normal-approximation/
+/inference/classical-tests/fisher-exact-vs-chi-square/:
+  - /probability/distributions/hypergeometric-distribution/
+  - /descriptive/tabular-summaries/contingency-tables/
+/inference/classical-tests/mcnemar-test/:
+  - /machine-learning/model-comparison/paired-comparison/
+  - /descriptive/tabular-summaries/contingency-tables/
+/inference/classical-tests/one-proportion-z-test/:
+  - /probability/lln-clt/normal-approximation/
+  - /probability/distributions/binomial-distribution/
+/inference/classical-tests/one-sample-t-test-for-mean/:
+  - /probability/sampling-distributions/t-distribution-and-t-test/
+  - /descriptive/center/arithmetic-mean/
+/inference/classical-tests/one-sample-z-test-for-mean/:
+  - /probability/sampling-distributions/z-statistic-and-ci/
+  - /probability/distributions/normal-distribution/
+/inference/classical-tests/one-way-anova-f-test/:
+  - /probability/sampling-distributions/f-distribution-and-anova-preview/
+  - /modeling/multiple-regression/dummy-variables/
+/inference/classical-tests/paired-t-test/:
+  - /machine-learning/model-comparison/paired-comparison/
+  - /applied-statistics/study-design/common-designs/
+/inference/classical-tests/post-hoc-tests-and-multiple-comparisons-preview/:
+  - /applied-statistics/common-mistakes/multiple-comparisons-problem/
+  - /machine-learning/model-comparison/fair-comparison/
+/inference/classical-tests/two-proportion-z-test/:
+  - /modeling/extensions/odds/
+  - /descriptive/tabular-summaries/choosing-the-right-percentage/
+/inference/classical-tests/two-sample-t-test-independent/:
+  - /modeling/multiple-regression/dummy-variables/
+  - /applied-statistics/effect-sizes/what-is-effect-size/
+/inference/classical-tests/welch-pooled-monte-carlo/:
+  - /applied-statistics/assumptions/violations/
+  - /modeling/assumptions/homoscedasticity/
+/inference/confidence-intervals/ci-for-difference-of-means-independent/:
+  - /probability/expectation-variance/variance-rules-and-sums/
+  - /applied-statistics/effect-sizes/confidence-intervals-in-interpretation/
+/inference/confidence-intervals/ci-for-difference-of-proportions/:
+  - /descriptive/tabular-summaries/choosing-the-right-percentage/
+  - /modeling/extensions/odds/
+/inference/confidence-intervals/ci-for-mean-sigma-known-z/:
+  - /probability/sampling-distributions/z-statistic-and-ci/
+  - /descriptive/shape/standardization-when-and-when-not/
+/inference/confidence-intervals/ci-for-mean-sigma-unknown-t/:
+  - /probability/sampling-distributions/t-distribution-and-t-test/
+  - /applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/
+/inference/confidence-intervals/ci-for-paired-mean-difference/:
+  - /applied-statistics/study-design/experimental-vs-observational/
+  - /probability/expectation-variance/covariance/
+/inference/confidence-intervals/ci-for-proportion/:
+  - /probability/distributions/binomial-distribution/
+  - /machine-learning/split-and-leakage/how-to-split-data/
+/inference/confidence-intervals/common-mistakes-and-interpretation/:
+  - /applied-statistics/effect-sizes/confidence-intervals-in-interpretation/
+  - /applied-statistics/common-mistakes/overinterpretation-of-results/
+/inference/confidence-intervals/conditions-normality-clt-independence/:
+  - /probability/lln-clt/central-limit-theorem/
+  - /applied-statistics/assumptions/checking/
+/inference/confidence-intervals/critical-values-z-and-t/:
+  - /probability/random-variables/cumulative-distribution-function/
+  - /probability/sampling-distributions/t-distribution-and-t-test/
+/inference/confidence-intervals/interval-blueprint-estimate-plus-minus/:
+  - /probability/sampling-distributions/standard-error-and-estimators/
+  - /applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/
+/inference/confidence-intervals/what-is-a-confidence-interval/:
+  - /probability/sampling-distributions/what-is-a-sampling-distribution/
+  - /applied-statistics/effect-sizes/confidence-intervals-in-interpretation/
+/inference/confidence-intervals/width-and-precision-what-controls/:
+  - /applied-statistics/study-design/sampling-representativeness/
+  - /mathematical-statistics/fisher-information-and-efficiency/fisher-information-definition/
+/inference/foundations/bias-and-variance-intuition/:
+  - /mathematical-statistics/estimator-properties/bias-variance-and-mse/
+  - /modeling/model-fit-comparison/underfitting/
+/inference/foundations/confidence-vs-significance-preview/:
+  - /applied-statistics/effect-sizes/statistical-vs-practical-significance/
+  - /applied-statistics/common-mistakes/misinterpreting-non-significant-results/
+/inference/foundations/estimators-vs-estimates/:
+  - /probability/random-variables/what-is-a-random-variable/
+  - /mathematical-statistics/estimator-properties/unbiasedness-and-bias-correction/
+/inference/foundations/independence-and-random-sampling/:
+  - /probability/basics/independence-vs-disjointness/
+  - /applied-statistics/study-design/sampling-representativeness/
+/inference/foundations/inference-pipeline-estimator-se-ci-test/:
+  - /probability/lln-clt/inference-bridge/
+  - /applied-statistics/method-selection/research-questions/
+/inference/foundations/point-vs-interval-estimation/:
+  - /mathematical-statistics/maximum-likelihood-estimation/definition-of-mle/
+  - /applied-statistics/effect-sizes/confidence-intervals-in-interpretation/
+/inference/foundations/populations-parameters-target/:
+  - /modeling/foundations/parameters/
+  - /applied-statistics/study-design/sampling-representativeness/
+/inference/foundations/practical-inference-what-can-we-claim/:
+  - /applied-statistics/study-design/design-and-conclusions/
+  - /applied-statistics/practice/understanding-limitations/
+/inference/foundations/sampling-bias-vs-statistical-bias/:
+  - /applied-statistics/study-design/bias-confounding/
+  - /mathematical-statistics/estimator-properties/unbiasedness-and-bias-correction/
+/inference/foundations/sampling-distributions-bridge/:
+  - /probability/sampling-distributions/what-is-a-sampling-distribution/
+  - /probability/lln-clt/central-limit-theorem/
+/inference/foundations/sd-vs-se-common-confusion/:
+  - /descriptive/spread/standard-deviation/
+  - /applied-statistics/reporting/presenting-results-in-figures/
+/inference/foundations/standard-error-unit-of-uncertainty/:
+  - /probability/sampling-distributions/standard-error-and-estimators/
+  - /descriptive/spread/standard-deviation/
+/inference/foundations/statistics-as-random-variables/:
+  - /probability/random-variables/what-is-a-random-variable/
+  - /probability/sampling-distributions/what-is-a-sampling-distribution/
+/inference/foundations/what-is-statistical-inference/:
+  - /probability/basics/what-is-probability/
+  - /modeling/foundations/prediction-vs-explanation/
+/inference/foundations/what-makes-good-estimator/:
+  - /mathematical-statistics/estimator-properties/efficiency-and-comparing-estimators/
+  - /mathematical-statistics/estimator-properties/consistency-basic-idea/
+/inference/hypothesis-testing/ci-and-test-connection/:
+  - /applied-statistics/effect-sizes/confidence-intervals-in-interpretation/
+  - /applied-statistics/reporting/writing-statistical-statements/
+/inference/hypothesis-testing/null-and-alternative/:
+  - /applied-statistics/method-selection/research-questions/
+  - /applied-statistics/common-mistakes/misinterpreting-non-significant-results/
+/inference/hypothesis-testing/one-sided-vs-two-sided/:
+  - /applied-statistics/method-selection/research-questions/
+  - /applied-statistics/reporting/transparency-and-reproducibility/
+/inference/hypothesis-testing/p-value-meaning/:
+  - /applied-statistics/common-mistakes/misinterpreting-p-values/
+  - /probability/conditional/what-is-conditional-probability/
+/inference/hypothesis-testing/power-and-effect-size/:
+  - /applied-statistics/effect-sizes/what-is-effect-size/
+  - /applied-statistics/common-mistakes/misinterpreting-non-significant-results/
+/inference/hypothesis-testing/practical-significance/:
+  - /applied-statistics/practice/practical-vs-statistical-significance/
+  - /applied-statistics/practice/from-results-to-decisions/
+/inference/hypothesis-testing/significance-level-alpha/:
+  - /applied-statistics/common-mistakes/multiple-comparisons-problem/
+  - /applied-statistics/practice/decisions-under-uncertainty/
+/inference/hypothesis-testing/test-statistic-standardization/:
+  - /descriptive/shape/z-scores/
+  - /probability/sampling-distributions/z-statistic-and-ci/
+/inference/hypothesis-testing/type1-type2-errors/:
+  - /machine-learning/evaluation-metrics/confusion-matrix/
+  - /applied-statistics/practice/decisions-under-uncertainty/
+/inference/hypothesis-testing/what-is-a-hypothesis-test/:
+  - /applied-statistics/method-selection/common-tests/
+  - /applied-statistics/common-mistakes/misinterpreting-p-values/
+/inference/interpretation-reporting/interpreting-confidence-intervals/:
+  - /applied-statistics/effect-sizes/confidence-intervals-in-interpretation/
+  - /descriptive/visualization/misleading-graphs/
+/inference/interpretation-reporting/interpreting-effect-sizes/:
+  - /applied-statistics/effect-sizes/common-interpretation-mistakes/
+  - /applied-statistics/effect-sizes/direction-and-strength/
+/inference/interpretation-reporting/multiple-testing-and-false-positives/:
+  - /applied-statistics/common-mistakes/multiple-comparisons-problem/
+  - /machine-learning/model-comparison/fair-comparison/
+/inference/interpretation-reporting/p-values-what-they-mean/:
+  - /applied-statistics/common-mistakes/misinterpreting-p-values/
+  - /probability/conditional/base-rate-neglect-and-fallacies/
+/inference/interpretation-reporting/reporting-results-clear-language/:
+  - /applied-statistics/reporting/writing-statistical-statements/
+  - /descriptive/reporting/how-to-write-a-summary-paragraph/
+/inference/interpretation-reporting/reproducibility-and-analysis-checklist/:
+  - /applied-statistics/reporting/transparency-and-reproducibility/
+  - /descriptive/reporting/complete-description-checklist/
+/inference/interpretation-reporting/statistical-vs-practical-significance/:
+  - /applied-statistics/practice/practical-vs-statistical-significance/
+  - /applied-statistics/effect-sizes/statistical-vs-practical-significance/
+/inference/interpretation-reporting/tables-figures-and-visual-communication/:
+  - /applied-statistics/reporting/presenting-results-in-figures/
+  - /descriptive/reporting/reporting-tables-properly/
+/inference/power-sample-size/effect-size-and-practical-importance/:
+  - /applied-statistics/effect-sizes/what-is-effect-size/
+  - /applied-statistics/practice/context-and-domain-knowledge/
+/inference/power-sample-size/power-curve-and-tradeoffs/:
+  - /applied-statistics/practice/decisions-under-uncertainty/
+  - /machine-learning/evaluation-metrics/roc-auc-and-thresholds/
+/inference/power-sample-size/precision-vs-detectability/:
+  - /mathematical-statistics/fisher-information-and-efficiency/information-additivity-and-iid/
+  - /applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/
+/inference/power-sample-size/sample-size-for-mean/:
+  - /applied-statistics/study-design/common-designs/
+  - /descriptive/spread/standard-deviation/
+/inference/power-sample-size/sample-size-for-proportion/:
+  - /probability/distributions/binomial-distribution/
+  - /machine-learning/split-and-leakage/how-to-split-data/
+/inference/power-sample-size/software-and-power-analysis/:
+  - /applied-statistics/study-design/common-designs/
+  - /applied-statistics/reporting/transparency-and-reproducibility/
+/inference/power-sample-size/underpowered-studies/:
+  - /applied-statistics/common-mistakes/misinterpreting-non-significant-results/
+  - /applied-statistics/effect-sizes/common-interpretation-mistakes/
+/inference/power-sample-size/what-is-statistical-power/:
+  - /applied-statistics/common-mistakes/misinterpreting-non-significant-results/
+  - /probability/conditional/what-is-conditional-probability/

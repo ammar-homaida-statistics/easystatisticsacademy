@@ -13,6 +13,7 @@ lang: ar
 <p><a href="/ar/descriptive/"><strong>قسم الإحصاء الوصفي — صفحة القسم بسبع وحدات</strong></a></p>
 <p><a href="/ar/probability/"><strong>قسم الاحتمالات — صفحة القسم بسبع وحدات</strong></a></p>
 <p><a href="/ar/probability/summary/">الاحتمالات — ملخص قصير للطباعة</a></p>
+<p><a href="/ar/probability/case-study/">دراسة حالة — الوفيات بركلات الخيل ونموذج بواسون في R وPython</a></p>
 <p><a href="/ar/inference/"><strong>قسم الاستدلال الإحصائي — صفحة القسم بسبع وحدات</strong></a></p>
 <p><a href="/ar/modeling/"><strong>قسم النمذجة الإحصائية — صفحة القسم بسبع وحدات</strong></a></p>
 <p><a href="/ar/mathematical-statistics/"><strong>قسم الإحصاء الرياضي — صفحة القسم بسبع وحدات</strong></a></p>
@@ -106,6 +107,10 @@ lang: ar
 <p><a href="/ar/courses/regression/module-1/inference/">مقرر الانحدار، الدرس 1.7 — الاستدلال على معلمات الانحدار</a></p>
 <p><a href="/ar/courses/regression/module-1/confidence-and-prediction-intervals/">مقرر الانحدار، الدرس 1.8 — فترات الثقة لمتوسط الاستجابة وفترات التنبؤ</a></p>
 <p><a href="/ar/courses/regression/module-1/case-study/">مقرر الانحدار، الدرس 1.9 — دراسة حالة: تحليل كامل بالانحدار البسيط</a></p>
+<p><a href="/ar/courses/regression/module-2/">مقرر الانحدار، الوحدة 2 — الانحدار المتعدد</a></p>
+<p><a href="/ar/courses/regression/module-2/from-one-to-many-predictors/">مقرر الانحدار، الدرس 2.1 — من متنبئ واحد إلى متنبئات كثيرة</a></p>
+<p><a href="/ar/courses/regression/module-2/matrix-formulation/">مقرر الانحدار، الدرس 2.2 — الصياغة بالمصفوفات</a></p>
+<p><a href="/ar/courses/regression/module-2/least-squares-matrix-form/">مقرر الانحدار، الدرس 2.3 — المربعات الصغرى بصيغة المصفوفات</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/">وحدة الانحدار الخطي البسيط — صفحة الوحدة بتسعة دروس عربية</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/what-is-regression/">ما الانحدار؟ — درس عربي يفتتح الانحدار الخطي البسيط</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/regression-equation/">معادلة الانحدار الخطي البسيط — درس عربي في مكوناتها ومعانيها</a></p>

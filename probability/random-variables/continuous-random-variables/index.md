@@ -100,7 +100,11 @@ math: true
     <h2>What Is a Continuous Random Variable?</h2>
 
     <p>
-      A continuous random variable can take any value within an interval or collection of intervals.
+      A random variable is continuous if no single value has a positive probability. In practice its probabilities come from a density, and its values fill an interval or a collection of intervals.
+    </p>
+
+    <p>
+      An interval of possible values is not enough. A waiting time that is exactly 0 with probability 0.3 can also take every positive value, but it is not continuous. The next lesson returns to this example.
     </p>
 
     <p>
@@ -112,7 +116,7 @@ math: true
       <strong>Key idea:</strong>
 
       <p>
-        Continuous random variables represent measurements and can take infinitely many possible values.
+        A continuous random variable spreads its probability over intervals. No single value has a positive probability.
       </p>
 
     </div>
@@ -183,7 +187,7 @@ math: true
     </p>
 
     <p>
-      This infinite divisibility is a defining characteristic of continuous variables.
+      This alone does not define a continuous variable. Between two fractions there is always another fraction, and yet all fractions can be written as an infinite list. What counts is how the probability is spread: over intervals, with none left on a single value.
     </p>
 
     <h2>Discrete Versus Continuous</h2>

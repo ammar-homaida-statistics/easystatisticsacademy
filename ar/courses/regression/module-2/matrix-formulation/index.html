@@ -1,0 +1,546 @@
+---
+layout: default
+title: "الصياغة بالمصفوفات — مقرر الانحدار، الدرس 2.2"
+description: "درس بمستوى جامعي في النموذج الخطي بالمصفوفات: مصفوفة التصميم، والرتبة، والأثر، والمتجهات العشوائية، والصيغ التربيعية، والتوزيع الطبيعي متعدد المتغيرات، مع R وPython."
+permalink: /ar/courses/regression/module-2/matrix-formulation/
+lang: ar
+sidebar: false
+learning_resource: true
+translation_pair: course-matrix-formulation
+math: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span> <span class="badge">تحليل الانحدار</span> <span class="badge">الوحدة 2 · الانحدار المتعدد</span> <span class="badge">الدرس 2.2</span>
+    </div>
+    <h1>الدرس 2.2 — الصياغة بالمصفوفات</h1>
+    <p><a href="/courses/regression/module-2/matrix-formulation/" lang="en" dir="ltr">English version</a></p>
+    <p class="lead">النموذج <span dir="ltr" style="white-space:nowrap">y = Xβ + ε</span> وأدوات المصفوفات التي تجعل الانحدار المتعدد ميسورًا لأي عدد من المتنبئات.</p>
+    <p class="muted-mini">المستوى: متوسط · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: الدرس 2.1؛ وأساسيات الجبر الخطي · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/">دروس الوحدة 2</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-2-2.py">نص Python البرمجي</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-2-2.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example">مثال محلول</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تكتب نموذج الانحدار المتعدد بالصيغة <span class="math inline">\(\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\varepsilon\)</span> وتبني مصفوفة التصميم لنموذج معطى؛</li>
+<li>تذكر افتراضات النموذج بصيغة المصفوفات، ومنها شرط الرتبة الكاملة؛</li>
+<li>تستخدم أدوات المصفوفات اللازمة في الوحدة 2: الرتبة، وأثر المصفوفة، والمصفوفات المتناظرة ومتساوية القوى وموجبة التحديد، ومشتقات الصيغ الخطية والتربيعية؛</li>
+<li>تحسب متوسطات التحويلات الخطية للمتجهات العشوائية ومصفوفات تغايرها، وتوقع الصيغة التربيعية؛</li>
+<li>تذكر تعريف التوزيع الطبيعي متعدد المتغيرات وخاصية التحويل الخطي له.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>مع <span class="math inline">\(p\)</span> من المتنبئات تصبح صيغ الوحدة 1 المكتوبة بالأعداد مرهقة: فقد احتاج التمرين ب.2 من الدرس 2.1 إلى صفحة من الجبر لمتنبئين <strong>اثنين</strong>. أما بترميز المصفوفات فيأخذ النموذج والمقدِّر وخصائصه الشكل نفسه لأي <span class="math inline">\(p\)</span>، وتظهر كل نتيجة من الوحدة 1 من جديد بوصفها حالة خاصة. ويجمع هذا الدرس الرموز والأدوات؛ ويستخدمها الدرس 2.3 لاشتقاق مقدِّر المربعات الصغرى، والدرس 2.4 لاشتقاق توزيعه.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{y}\)</span> (<span class="math inline">\(n\times1\)</span>)</td>
+<td>متجه الاستجابات</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{X}\)</span> (<span class="math inline">\(n\times(p+1)\)</span>)</td>
+<td>مصفوفة التصميم؛ وعمودها الأول <span class="math inline">\(\mathbf{1}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\boldsymbol\beta\)</span> (<span class="math inline">\((p+1)\times1\)</span>), <span class="math inline">\(\boldsymbol\varepsilon\)</span> (<span class="math inline">\(n\times1\)</span>)</td>
+<td>متجه المعاملات، ومتجه الأخطاء</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{x}_i^\top\)</span></td>
+<td>الصف رقم <span class="math inline">\(i\)</span> من <span class="math inline">\(\mathbf{X}\)</span>: <span class="math inline">\((1, x_{i1}, \dots, x_{ip})\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{I}_n\)</span>, <span class="math inline">\(\mathbf{1}_n\)</span>, <span class="math inline">\(\mathbf{J}_n = \mathbf{1}_n\mathbf{1}_n^\top\)</span></td>
+<td>مصفوفة الوحدة، ومتجه الآحاد، ومصفوفة الآحاد</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\operatorname{tr}(\mathbf{A})\)</span>, <span class="math inline">\(\operatorname{rank}(\mathbf{A})\)</span></td>
+<td>أثر المصفوفة، ورتبتها</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(E(\mathbf{y}) = \boldsymbol\mu\)</span>, <span class="math inline">\(\operatorname{Cov}(\mathbf{y}) = \boldsymbol\Sigma\)</span></td>
+<td>متجه المتوسطات، ومصفوفة التغاير</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(N_n(\boldsymbol\mu, \boldsymbol\Sigma)\)</span></td>
+<td>التوزيع الطبيعي متعدد المتغيرات بعدد <span class="math inline">\(n\)</span> من المتغيرات</td>
+</tr>
+</tbody>
+</table></div>
+<p>الحروف الصغيرة الغامقة متجهات أعمدة، والحروف الكبيرة الغامقة مصفوفات، ويرمز <span class="math inline">\(^\top\)</span> إلى المنقول (معيار الرموز في المقرر).</p>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<h3 data-number="4.1" id="the-model-in-matrix-form"><span class="header-section-number">4.1</span> النموذج بصيغة المصفوفات</h3>
+<p>بترتيب المعادلات التي عددها <span class="math inline">\(n\)</span>، <span class="esa-long-math"><span class="math inline">\(y_i = \beta_0 + \beta_1x_{i1} + \dots + \beta_px_{ip} + \varepsilon_i\)</span>،</span> بعضها فوق بعض نحصل على <span class="math display">\[
+\underbrace{\begin{pmatrix} y_1\\ y_2\\ \vdots\\ y_n \end{pmatrix}}_{\mathbf{y}}
+=
+\underbrace{\begin{pmatrix}
+1 &amp; x_{11} &amp; \cdots &amp; x_{1p}\\
+1 &amp; x_{21} &amp; \cdots &amp; x_{2p}\\
+\vdots &amp; \vdots &amp; &amp; \vdots\\
+1 &amp; x_{n1} &amp; \cdots &amp; x_{np}
+\end{pmatrix}}_{\mathbf{X}}
+\underbrace{\begin{pmatrix} \beta_0\\ \beta_1\\ \vdots\\ \beta_p \end{pmatrix}}_{\boldsymbol\beta}
++
+\underbrace{\begin{pmatrix} \varepsilon_1\\ \varepsilon_2\\ \vdots\\ \varepsilon_n \end{pmatrix}}_{\boldsymbol\varepsilon},
+\qquad
+\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\varepsilon .
+\]</span> كل عمود من <span class="math inline">\(\mathbf{X}\)</span> متغير انحدار واحد (الثابت، ثم <span class="math inline">\(x_1,\dots,x_p\)</span>)؛ وكل صف وحدة واحدة. والانحدار البسيط هو الحالة <span class="math inline">\(p = 1\)</span>، حيث <span class="math inline">\(\mathbf{X} = [\mathbf{1}, \mathbf{x}]\)</span>.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>الافتراضات بصيغة المصفوفات</strong>
+</p>
+<ul>
+<li><strong>A0 (الرتبة الكاملة).</strong> <span class="math inline">\(\mathbf{X}\)</span> ثابتة (غير عشوائية) وفيها <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p + 1\)</span>؛ ويتطلب ذلك <span class="math inline">\(n \ge p + 1\)</span>.</li>
+<li><strong>A1 (متوسط صحيح).</strong> <span class="math inline">\(E(\boldsymbol\varepsilon) = \mathbf{0}\)</span>، أي <span class="math inline">\(E(\mathbf{y}) = \mathbf{X}\boldsymbol\beta\)</span>.</li>
+<li><strong><span dir="ltr" style="white-space:nowrap">A2–A3</span> (تباين ثابت، وأخطاء غير مترابطة).</strong> <span class="math inline">\(\operatorname{Cov}(\boldsymbol\varepsilon) = \sigma^2\mathbf{I}_n\)</span>.</li>
+<li><strong>A4 (الطبيعية، للاستدلال الدقيق).</strong> <span class="math inline">\(\boldsymbol\varepsilon \sim N_n(\mathbf{0}, \sigma^2\mathbf{I}_n)\)</span>، وهذا يكافئ <span class="math inline">\(\mathbf{y} \sim N_n(\mathbf{X}\boldsymbol\beta, \sigma^2\mathbf{I}_n)\)</span>.</li>
+</ul>
+</div>
+<p>يمثل <span dir="ltr" style="white-space:nowrap">A2–A3</span> قولًا واحدًا: فالعناصر القطرية في <span class="math inline">\(\sigma^2\mathbf{I}_n\)</span> تقول <span class="math inline">\(\operatorname{Var}(\varepsilon_i) = \sigma^2\)</span>، والأصفار خارج القطر تقول <span class="math inline">\(\operatorname{Cov}(\varepsilon_i, \varepsilon_k) = 0\)</span>. أما A0 فجديد: وهو يختل عندما يكون أحد أعمدة <span class="math inline">\(\mathbf{X}\)</span> تركيبة خطية من الأعمدة الأخرى (الدرس 2.1، التمرين ب.2)، وعندئذ لا يمكن فصل المعاملات.</p>
+<h3 data-number="4.2" id="matrix-toolkit"><span class="header-section-number">4.2</span> أدوات المصفوفات</h3>
+<p>تُستخدم الحقائق الآتية في الوحدة 2 كلها. ونحذف البراهين التي تنتمي إلى الجبر الخطي المعتاد؛ انظر <span dir="ltr">Seber and Lee (2003, Appendix A)</span> أو <span dir="ltr" style="white-space:nowrap">Searle (1982)</span>.</p>
+<p><strong>المنقول والمعكوس.</strong> <span class="math inline">\((\mathbf{AB})^\top = \mathbf{B}^\top\mathbf{A}^\top\)</span>؛ و<span class="math inline">\((\mathbf{AB})^{-1} = \mathbf{B}^{-1}\mathbf{A}^{-1}\)</span> للمصفوفات المربعة القابلة للعكس؛ و<span class="math inline">\((\mathbf{A}^{-1})^\top = (\mathbf{A}^\top)^{-1}\)</span>، إذن معكوس المصفوفة المتناظرة متناظر.</p>
+<p><strong>الرتبة.</strong> <span class="math inline">\(\operatorname{rank}(\mathbf{A})\)</span> هي عدد الأعمدة المستقلة خطيًا (وهو نفسه عدد الصفوف المستقلة خطيًا). و<span class="math inline">\(\operatorname{rank}(\mathbf{A}^\top\mathbf{A}) = \operatorname{rank}(\mathbf{A})\)</span>.</p>
+<p><strong>أثر المصفوفة.</strong> <span class="math inline">\(\operatorname{tr}(\mathbf{A}) = \sum_i a_{ii}\)</span> للمصفوفة المربعة <span class="math inline">\(\mathbf{A}\)</span>. وهو خطي و<strong>دوري</strong>: <span class="math inline">\(\operatorname{tr}(\mathbf{AB}) = \operatorname{tr}(\mathbf{BA})\)</span> كلما كان حاصلا الضرب معرَّفين. ويساوي مجموع القيم الذاتية. والعدد المفرد يساوي أثر نفسه، وهذه هي الحيلة الأساسية في النظرية 2.2.2.</p>
+<p><strong>المصفوفات المتناظرة</strong> (<span class="math inline">\(\mathbf{A} = \mathbf{A}^\top\)</span>) لها قيم ذاتية حقيقية وتحليل ذاتي متعامد <span class="math inline">\(\mathbf{A} = \mathbf{Q}\boldsymbol\Lambda\mathbf{Q}^\top\)</span>، حيث <span class="math inline">\(\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}\)</span>.</p>
+<p><strong>المصفوفات متساوية القوى</strong> (<span class="math inline">\(\mathbf{A}^2 = \mathbf{A}\)</span>). إذا كانت <span class="math inline">\(\mathbf{A}\)</span> متناظرة ومتساوية القوى فقيمها الذاتية 0 أو 1، و<span class="math inline">\(\operatorname{rank}(\mathbf{A}) = \operatorname{tr}(\mathbf{A})\)</span> (التمرين ب.3). مثال: <strong>مصفوفة التمركز</strong> <span class="math inline">\(\mathbf{C} = \mathbf{I}_n - \tfrac1n\mathbf{J}_n\)</span>، وفيها <span class="math inline">\(\mathbf{C}\mathbf{y} = \mathbf{y} - \bar y\mathbf{1}\)</span> و<span class="math inline">\(\mathbf{y}^\top\mathbf{C}\mathbf{y} = S_{yy}\)</span>.</p>
+<p><strong>المصفوفات موجبة (شبه) التحديد.</strong> المصفوفة المتناظرة <span class="math inline">\(\mathbf{A}\)</span> موجبة شبه التحديد إذا كان <span class="math inline">\(\mathbf{a}^\top\mathbf{A}\mathbf{a} \ge 0\)</span> لكل <span class="math inline">\(\mathbf{a}\)</span>، وموجبة التحديد إذا كان <span class="math inline">\(\mathbf{a}^\top\mathbf{A}\mathbf{a} &gt; 0\)</span> لكل <span class="math inline">\(\mathbf{a} \ne \mathbf{0}\)</span>. والمصفوفة موجبة التحديد قيمها الذاتية موجبة وهي قابلة للعكس.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>التمهيدية 2.2.1 (<span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span>)</strong>
+</p>
+<p><span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> متناظرة وموجبة شبه التحديد. وهي موجبة التحديد، ومن ثم قابلة للعكس، إذا وفقط إذا كان <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p + 1\)</span> (الافتراض A0).</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>التناظر: <span class="math inline">\((\mathbf{X}^\top\mathbf{X})^\top = \mathbf{X}^\top\mathbf{X}\)</span>. ولأي <span class="math inline">\(\mathbf{a}\)</span>، <span class="esa-long-math"><span class="math inline">\(\mathbf{a}^\top\mathbf{X}^\top\mathbf{X}\mathbf{a} = (\mathbf{X}\mathbf{a})^\top(\mathbf{X}\mathbf{a}) = \lVert\mathbf{X}\mathbf{a}\rVert^2 \ge 0\)</span>،</span> وتتحقق المساواة إذا وفقط إذا كان <span class="math inline">\(\mathbf{X}\mathbf{a} = \mathbf{0}\)</span>. ويوجد <span class="math inline">\(\mathbf{a}\)</span> غير صفري يحقق <span class="math inline">\(\mathbf{X}\mathbf{a} = \mathbf{0}\)</span> إذا وفقط إذا كانت أعمدة <span class="math inline">\(\mathbf{X}\)</span> مرتبطة خطيًا، أي إذا وفقط إذا كان <span class="math inline">\(\operatorname{rank}(\mathbf{X}) &lt; p + 1\)</span>.</p>
+</details>
+<p><strong>مشتقات الصيغ الخطية والتربيعية.</strong> لمتغير متجهي <span class="math inline">\(\mathbf{b}\)</span>، نعرّف <span class="math inline">\(\partial f/\partial\mathbf{b}\)</span> بأنه متجه العمود المكوَّن من المشتقات الجزئية. عندئذ <span class="math display">\[
+\frac{\partial\,(\mathbf{a}^\top\mathbf{b})}{\partial\mathbf{b}} = \mathbf{a},
+\qquad
+\frac{\partial\,(\mathbf{b}^\top\mathbf{A}\mathbf{b})}{\partial\mathbf{b}} = (\mathbf{A} + \mathbf{A}^\top)\mathbf{b} = 2\mathbf{A}\mathbf{b}\ \text{ if } \mathbf{A} \text{ is symmetric.}
+\]</span> وتنتج الصيغتان بكتابة كل منهما على شكل مجموع والاشتقاق بالنسبة إلى إحداثي واحد <span class="math inline">\(b_k\)</span> (التمرين ب.1).</p>
+<h3 data-number="4.3" id="random-vectors"><span class="header-section-number">4.3</span> المتجهات العشوائية</h3>
+<p>للمتجه العشوائي <span class="math inline">\(\mathbf{y} = (y_1,\dots,y_n)^\top\)</span>، <strong>متجه المتوسطات</strong> هو <span class="math inline">\(\boldsymbol\mu = E(\mathbf{y})\)</span> وعناصره <span class="math inline">\(E(y_i)\)</span>، و<strong>مصفوفة التغاير</strong> هي <span class="math display">\[
+\boldsymbol\Sigma = \operatorname{Cov}(\mathbf{y}) = E\bigl[(\mathbf{y} - \boldsymbol\mu)(\mathbf{y} - \boldsymbol\mu)^\top\bigr],
+\qquad \Sigma_{ik} = \operatorname{Cov}(y_i, y_k).
+\]</span> و<span class="math inline">\(\boldsymbol\Sigma\)</span> متناظرة وموجبة شبه التحديد، لأن <span class="math inline">\(\mathbf{a}^\top\boldsymbol\Sigma\mathbf{a} = \operatorname{Var}(\mathbf{a}^\top\mathbf{y}) \ge 0\)</span>.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.2.1 (التحويلات الخطية)</strong>
+</p>
+<p>لمصفوفة ثابتة <span class="math inline">\(\mathbf{A}\)</span> من البعد <span class="math inline">\(m\times n\)</span> ومتجه ثابت <span class="math inline">\(\mathbf{c}\)</span> من البعد <span class="math inline">\(m\times1\)</span>، <span class="math display">\[
+E(\mathbf{A}\mathbf{y} + \mathbf{c}) = \mathbf{A}\boldsymbol\mu + \mathbf{c},
+\qquad
+\operatorname{Cov}(\mathbf{A}\mathbf{y} + \mathbf{c}) = \mathbf{A}\boldsymbol\Sigma\mathbf{A}^\top .
+\]</span> وبصورة أعم، <span class="math inline">\(\operatorname{Cov}(\mathbf{A}\mathbf{y}, \mathbf{B}\mathbf{y}) = \mathbf{A}\boldsymbol\Sigma\mathbf{B}^\top\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>نتيجة المتوسط هي خطية التوقع مطبَّقة على كل عنصر <span class="math inline">\(\sum_k a_{ik}y_k + c_i\)</span>. وللتغاير، <span class="esa-long-math"><span class="math inline">\(\mathbf{A}\mathbf{y} + \mathbf{c} - (\mathbf{A}\boldsymbol\mu + \mathbf{c}) = \mathbf{A}(\mathbf{y} - \boldsymbol\mu)\)</span>،</span> إذن <span class="esa-long-math"><span class="math inline">\(\operatorname{Cov}(\mathbf{A}\mathbf{y} + \mathbf{c}) = E[\mathbf{A}(\mathbf{y}-\boldsymbol\mu)(\mathbf{y}-\boldsymbol\mu)^\top\mathbf{A}^\top] = \mathbf{A}\,E[(\mathbf{y}-\boldsymbol\mu)(\mathbf{y}-\boldsymbol\mu)^\top]\,\mathbf{A}^\top = \mathbf{A}\boldsymbol\Sigma\mathbf{A}^\top\)</span>،</span> لأن <span class="math inline">\(\mathbf{A}\)</span> ثابتة. وينتج التغاير المتبادل بالطريقة نفسها من <span class="math inline">\(E[\mathbf{A}(\mathbf{y}-\boldsymbol\mu)(\mathbf{y}-\boldsymbol\mu)^\top\mathbf{B}^\top]\)</span>.</p>
+</details>
+<p>مثلًا، إذا كان <span class="math inline">\(\operatorname{Cov}(\mathbf{y}) = \sigma^2\mathbf{I}_n\)</span> و<span class="math inline">\(\mathbf{a} = \tfrac1n\mathbf{1}\)</span> كان <span class="math inline">\(\operatorname{Var}(\bar y) = \sigma^2\mathbf{a}^\top\mathbf{a} = \sigma^2/n\)</span>. وفي الدرس 2.4 تعطي القاعدة نفسها، مع <span class="math inline">\(\mathbf{A} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\)</span>، المصفوفة <span class="math inline">\(\operatorname{Cov}(\hat{\boldsymbol\beta})\)</span> في سطر واحد.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.2.2 (توقع الصيغة التربيعية)</strong>
+</p>
+<p>لمصفوفة متناظرة ثابتة <span class="math inline">\(\mathbf{A}\)</span> من البعد <span class="math inline">\(n\times n\)</span> وأي متجه عشوائي <span class="math inline">\(\mathbf{y}\)</span> متوسطه <span class="math inline">\(\boldsymbol\mu\)</span> وتغايره <span class="math inline">\(\boldsymbol\Sigma\)</span>، <span class="math display">\[
+E(\mathbf{y}^\top\mathbf{A}\mathbf{y}) = \operatorname{tr}(\mathbf{A}\boldsymbol\Sigma) + \boldsymbol\mu^\top\mathbf{A}\boldsymbol\mu .
+\]</span> ولا حاجة إلى الطبيعية.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>اكتب <span class="math inline">\(\mathbf{y} = \boldsymbol\mu + \mathbf{z}\)</span> حيث <span class="math inline">\(E(\mathbf{z}) = \mathbf{0}\)</span> و<span class="math inline">\(E(\mathbf{z}\mathbf{z}^\top) = \boldsymbol\Sigma\)</span>. عندئذ <span class="esa-long-math"><span class="math inline">\(\mathbf{y}^\top\mathbf{A}\mathbf{y} = \boldsymbol\mu^\top\mathbf{A}\boldsymbol\mu + 2\boldsymbol\mu^\top\mathbf{A}\mathbf{z} + \mathbf{z}^\top\mathbf{A}\mathbf{z}\)</span>،</span> وتوقع الحد الأوسط 0. والحد الأخير عدد مفرد، فهو يساوي أثر نفسه: <span class="esa-long-math"><span class="math inline">\(E(\mathbf{z}^\top\mathbf{A}\mathbf{z}) = E[\operatorname{tr}(\mathbf{z}^\top\mathbf{A}\mathbf{z})] = E[\operatorname{tr}(\mathbf{A}\mathbf{z}\mathbf{z}^\top)] = \operatorname{tr}(\mathbf{A}\,E(\mathbf{z}\mathbf{z}^\top)) = \operatorname{tr}(\mathbf{A}\boldsymbol\Sigma)\)</span>،</span> باستخدام الخاصية الدورية وخطية الأثر والتوقع.</p>
+</details>
+<p><strong>مثال.</strong> مع <span class="math inline">\(\mathbf{A} = \mathbf{C}\)</span> (التمركز) و<span class="math inline">\(\boldsymbol\Sigma = \sigma^2\mathbf{I}_n\)</span>: <span class="esa-long-math"><span class="math inline">\(E(S_{yy}) = \sigma^2\operatorname{tr}(\mathbf{C}) + \boldsymbol\mu^\top\mathbf{C}\boldsymbol\mu = (n-1)\sigma^2 + \sum_i(\mu_i - \bar\mu)^2\)</span>.</span> إذا تساوت المتوسطات كلها انعدم الحد الثاني وكان <span class="math inline">\(S_{yy}/(n-1)\)</span> غير متحيز لـ <span class="math inline">\(\sigma^2\)</span>؛ أما إذا اختلفت المتوسطات فلا. وفي الانحدار تختلف المتوسطات (<span class="math inline">\(\mu_i = \mathbf{x}_i^\top\boldsymbol\beta\)</span>)، ولهذا يستخدم <span class="math inline">\(\hat\sigma^2\)</span> البواقي بدلًا من ذلك، ويبيّن الدرس 2.4 أن <span class="math inline">\(E(\mathrm{SSE}) = (n-p-1)\sigma^2\)</span> بالنظرية نفسها.</p>
+<h3 data-number="4.4" id="the-multivariate-normal-distribution"><span class="header-section-number">4.4</span> التوزيع الطبيعي متعدد المتغيرات</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>تعريف</strong>
+</p>
+<p>للمتجه <span class="math inline">\(\mathbf{y}\)</span> توزيع طبيعي متعدد المتغيرات بعدد <span class="math inline">\(n\)</span> من المتغيرات، <span class="math inline">\(\mathbf{y} \sim N_n(\boldsymbol\mu, \boldsymbol\Sigma)\)</span>، إذا كان لكل تركيبة خطية <span class="math inline">\(\mathbf{a}^\top\mathbf{y}\)</span> توزيع طبيعي (أحادي المتغير)؛ وعندئذ <span class="math inline">\(E(\mathbf{y}) = \boldsymbol\mu\)</span> و<span class="math inline">\(\operatorname{Cov}(\mathbf{y}) = \boldsymbol\Sigma\)</span>. وإذا كانت <span class="math inline">\(\boldsymbol\Sigma\)</span> موجبة التحديد كانت كثافة <span class="math inline">\(\mathbf{y}\)</span> هي <span class="math display">\[
+f(\mathbf{y}) = (2\pi)^{-n/2}\,|\boldsymbol\Sigma|^{-1/2}\exp\!\Bigl\{-\tfrac12(\mathbf{y}-\boldsymbol\mu)^\top\boldsymbol\Sigma^{-1}(\mathbf{y}-\boldsymbol\mu)\Bigr\}.
+\]</span></p>
+</div>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.2.3 (خصائص التوزيع الطبيعي متعدد المتغيرات)</strong>
+</p>
+<p>ليكن <span class="math inline">\(\mathbf{y} \sim N_n(\boldsymbol\mu, \boldsymbol\Sigma)\)</span>.</p>
+<ol type="a">
+<li>لأي <span class="math inline">\(\mathbf{A}\)</span> (<span class="math inline">\(m\times n\)</span>) و<span class="math inline">\(\mathbf{c}\)</span> ثابتتين: <span class="esa-long-math"><span class="math inline">\(\mathbf{A}\mathbf{y} + \mathbf{c} \sim N_m(\mathbf{A}\boldsymbol\mu + \mathbf{c}, \mathbf{A}\boldsymbol\Sigma\mathbf{A}^\top)\)</span>.</span></li>
+<li>كل متجه جزئي من <span class="math inline">\(\mathbf{y}\)</span> طبيعي متعدد المتغيرات (خذ <span class="math inline">\(\mathbf{A}\)</span> بحيث تختار عناصره).</li>
+<li>إذا جُزّئ <span class="math inline">\(\mathbf{y}\)</span> إلى متجهين جزئيين <span class="math inline">\(\mathbf{y}_1, \mathbf{y}_2\)</span>، فإن <span class="math inline">\(\mathbf{y}_1\)</span> و<span class="math inline">\(\mathbf{y}_2\)</span> <strong>مستقلان إذا وفقط إذا</strong> كان <span class="math inline">\(\operatorname{Cov}(\mathbf{y}_1, \mathbf{y}_2) = \mathbf{0}\)</span>. وعليه، يكون <span class="math inline">\(\mathbf{A}\mathbf{y}\)</span> و<span class="math inline">\(\mathbf{B}\mathbf{y}\)</span> مستقلين إذا وفقط إذا كان <span class="math inline">\(\mathbf{A}\boldsymbol\Sigma\mathbf{B}^\top = \mathbf{0}\)</span>.</li>
+</ol>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<ol type="a">
+<li>أي تركيبة خطية من <span class="math inline">\(\mathbf{A}\mathbf{y} + \mathbf{c}\)</span> هي <span class="esa-long-math"><span class="math inline">\(\mathbf{b}^\top\mathbf{A}\mathbf{y} + \mathbf{b}^\top\mathbf{c} = (\mathbf{A}^\top\mathbf{b})^\top\mathbf{y} + \text{const}\)</span>،</span> أي تركيبة خطية من <span class="math inline">\(\mathbf{y}\)</span> مضافًا إليها ثابت، فهي طبيعية؛ ويأتي المتوسط والتغاير من النظرية 2.2.1. والفقرة <span dir="ltr" style="white-space:nowrap">(b)</span> هي الفقرة <span dir="ltr" style="white-space:nowrap">(a)</span> مع مصفوفة اختيار.</li>
+<li>عندما تكون <span class="math inline">\(\boldsymbol\Sigma\)</span> موجبة التحديد: إذا كان التغاير المتبادل صفرًا كانت <span class="math inline">\(\boldsymbol\Sigma\)</span> قطرية بالكتل، فتكون <span class="math inline">\(\boldsymbol\Sigma^{-1}\)</span> قطرية بالكتل أيضًا، و<span class="math inline">\(|\boldsymbol\Sigma| = |\boldsymbol\Sigma_{11}||\boldsymbol\Sigma_{22}|\)</span>، وتنقسم الصيغة التربيعية في الأس إلى حد في <span class="math inline">\(\mathbf{y}_1\)</span> وحد في <span class="math inline">\(\mathbf{y}_2\)</span>؛ فتتحلل الكثافة إلى حاصل ضرب. والعكس صحيح لأي توزيع تبايناته منتهية. (وتنتج الحالة المنفردة بالدوال المميزة؛ انظر <span dir="ltr">Seber and Lee, 2003, Chapter 2</span>.) وللقول الأخير، طبّق النتيجة على المتجه الطبيعي المشترك <span class="math inline">\(\bigl(\begin{smallmatrix}\mathbf{A}\\ \mathbf{B}\end{smallmatrix}\bigr)\mathbf{y}\)</span> الذي كتلة تغايره المتبادل <span class="math inline">\(\mathbf{A}\boldsymbol\Sigma\mathbf{B}^\top\)</span>.</li>
+</ol>
+</details>
+<p>الفقرة <span dir="ltr" style="white-space:nowrap">(c)</span> خاصة بالتوزيع الطبيعي: ففي الحالة العامة لا يلزم أن تكون المتغيرات العشوائية غير المترابطة مستقلة. وهي الأداة التي ستبيّن في الدرس 2.4 أن <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> وSSE مستقلان، وبذلك تكتمل الحجة المؤجلة من الوحدة 1.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> مثال محلول</h2>
+<h3 data-number="5.1" id="the-design-matrix-for-mpg-on-weight-and-model-year"><span class="header-section-number">5.1</span> مصفوفة التصميم لانحدار mpg على الوزن وسنة الطراز</h3>
+<p>لنموذج الدرس 2.1، <span class="math inline">\(p = 2\)</span> و<span class="math inline">\(n = 398\)</span>، والصفوف الأولى من <span class="math inline">\(\mathbf{X}\)</span> (الوزن بوحدة 1000 رطل، وسنة الطراز كما هي مسجلة) هي</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">السيارة</th>
+<th scope="col"><span class="math inline">\(y_i\)</span> (ميل لكل غالون)</th>
+<th scope="col">الثابت</th>
+<th scope="col">الوزن</th>
+<th scope="col">سنة الطراز</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span dir="ltr">chevrolet chevelle malibu</span></td>
+<td>18</td>
+<td>1</td>
+<td>3.504</td>
+<td>70</td>
+</tr>
+<tr class="even">
+<td><span dir="ltr" style="white-space:nowrap">buick skylark 320</span></td>
+<td>15</td>
+<td>1</td>
+<td>3.693</td>
+<td>70</td>
+</tr>
+<tr class="odd">
+<td><span dir="ltr" style="white-space:nowrap">plymouth satellite</span></td>
+<td>18</td>
+<td>1</td>
+<td>3.436</td>
+<td>70</td>
+</tr>
+</tbody>
+</table></div>
+<p>عناصر <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> و<span class="math inline">\(\mathbf{X}^\top\mathbf{y}\)</span> هي مجاميع مربعات الأعمدة وحواصل ضربها المتبادل: <span class="math display">\[
+\mathbf{X}^\top\mathbf{X} =
+\begin{pmatrix}
+n &amp; \sum x_{i1} &amp; \sum x_{i2}\\
+\sum x_{i1} &amp; \sum x_{i1}^2 &amp; \sum x_{i1}x_{i2}\\
+\sum x_{i2} &amp; \sum x_{i1}x_{i2} &amp; \sum x_{i2}^2
+\end{pmatrix}
+=
+\begin{pmatrix}
+398 &amp; 1182.229 &amp; 30252\\
+1182.229 &amp; 3796.427 &amp; 89480.187\\
+30252 &amp; 89480.187 &amp; 2304884
+\end{pmatrix},
+\qquad
+\mathbf{X}^\top\mathbf{y} =
+\begin{pmatrix} 9358.8\\ 25614.041\\ 718009.1 \end{pmatrix}.
+\]</span> و<span class="math inline">\(\operatorname{rank}(\mathbf{X}) = 3\)</span>، والقيم الذاتية لـ <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> هي <span class="math inline">\(0.749\)</span> و<span class="math inline">\(322.3\)</span> و<span class="math inline">\(2{,}308{,}755\)</span>: وكلها موجبة، إذن <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> موجبة التحديد (التمهيدية 2.2.1). ويعيد حل النظام الخطي <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\,\mathbf{b} = \mathbf{X}^\top\mathbf{y}\)</span> تقديرات الدرس 2.1 نفسها، <span class="math inline">\((-14.198, -6.664, 0.757)\)</span>؛ ويبيّن الدرس 2.3 لماذا يعرّف هذا النظام مقدِّر المربعات الصغرى.</p>
+<p><strong>تنبيه عددي.</strong> نسبة أكبر قيمة ذاتية إلى أصغرها (<em>عدد الشرط</em> لـ <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span>) نحو <span class="math inline">\(3.1\times10^6\)</span>. والسبب ليس مشكلة إحصائية بل مقياس الأعمدة: فقيم سنة الطراز القريبة من 76 تكاد تتناسب مع العمود الثابت. وبعد التمركز (الوزن عند 3000 رطل، والسنة عند 1976) يصبح عدد الشرط <span class="math inline">\(21.3\)</span>، بينما تبقى القيم الملائَمة والميول كما هي. ولهذا تتجنب برامج كثيرة <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> وتستخدم تحليل QR للمصفوفة <span class="math inline">\(\mathbf{X}\)</span> (الدرس 2.3). وتحل برامج أخرى، مثل <span dir="ltr" style="white-space:nowrap">PROC REG</span> في SAS، المعادلات الطبيعية فعلًا، وهذا دقيق بما يكفي عندما تكون مقاييس الأعمدة معقولة ولا تكون التعددية الخطية شديدة. ويعود الدرس 3.6 إلى سوء الاشتراط الذي <strong>له</strong> سبب إحصائي.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;)
+auto$w &lt;- auto$weight / 1000
+
+X &lt;- model.matrix(~ w + model_year, data = auto)   # the design matrix
+y &lt;- auto$mpg
+head(X, 3)
+XtX &lt;- crossprod(X)                                # t(X) %*% X
+Xty &lt;- crossprod(X, y)
+XtX; Xty
+qr(X)$rank
+ev &lt;- eigen(XtX, symmetric = TRUE)$values
+ev; max(ev) / min(ev)                              # condition number
+solve(XtX, Xty)                                    # same estimates as Lesson 2.1
+
+Xc &lt;- model.matrix(~ I(w - 3) + I(model_year - 76), data = auto)
+evc &lt;- eigen(crossprod(Xc), symmetric = TRUE)$values
+max(evc) / min(evc)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;)
+y = auto[&quot;mpg&quot;].to_numpy()
+w = auto[&quot;weight&quot;].to_numpy() / 1000
+yr = auto[&quot;model_year&quot;].to_numpy().astype(float)
+
+X = np.column_stack([np.ones(len(y)), w, yr])       # the design matrix
+print(X[:3])
+XtX, Xty = X.T @ X, X.T @ y
+print(XtX.round(3)); print(Xty.round(3))
+print(&quot;rank:&quot;, np.linalg.matrix_rank(X))
+ev = np.linalg.eigvalsh(XtX)                        # ascending order
+print(&quot;eigenvalues:&quot;, ev.round(3), &quot; condition number:&quot;, f&quot;{ev[-1] / ev[0]:.4g}&quot;)
+print(&quot;solution:&quot;, np.linalg.solve(XtX, Xty).round(4))
+
+Xc = np.column_stack([np.ones(len(y)), w - 3, yr - 76])
+evc = np.linalg.eigvalsh(Xc.T @ Xc)
+print(&quot;condition number after centring:&quot;, round(evc[-1] / evc[0], 2))</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>[[ 1.     3.504 70.   ]
+ [ 1.     3.693 70.   ]
+ [ 1.     3.436 70.   ]]
+[[3.9800000e+02 1.1822290e+03 3.0252000e+04]
+ [1.1822290e+03 3.7964270e+03 8.9480187e+04]
+ [3.0252000e+04 8.9480187e+04 2.3048840e+06]]
+[  9358.8    25614.041 718009.1  ]
+rank: 3
+eigenvalues: [7.49000000e-01 3.22323000e+02 2.30875535e+06]  condition number: 3.083e+06
+solution: [-14.198   -6.6639   0.7566]
+condition number after centring: 21.31</code></pre>
+</details>
+</div>
+<h3 data-number="5.2" id="when-the-full-rank-condition-fails"><span class="header-section-number">5.2</span> عندما يختل شرط الرتبة الكاملة</h3>
+<p>مصفوفتا تصميم تخالفان A0:</p>
+<ul>
+<li><strong>المتغير نفسه بوحدتين.</strong> الأعمدة (الثابت، والوزن بالرطل، والوزن بالكيلوغرام): عمود الكيلوغرام يساوي <span class="math inline">\(0.45359237\times\)</span> عمود الرطل، إذن <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = 2 &lt; 3\)</span>.</li>
+<li><strong>فخ المتغيرات الصورية.</strong> الأعمدة (الثابت، أمريكية، أوروبية، يابانية) مع متغيرات مؤشرة للمناشئ الثلاثة: مجموع المؤشرات الثلاثة هو العمود الثابت، إذن <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = 3 &lt; 4\)</span> ولـ <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> قيمة ذاتية صفرية. ويحل الدرس 2.9 ذلك بحذف مؤشر واحد.</li>
+</ul>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto from Section 5.1 (run that code first).
+X_units &lt;- cbind(1, auto$weight, auto$weight * 0.45359237)
+qr(X_units)$rank
+X_trap &lt;- cbind(1, sapply(1:3, function(k) as.numeric(auto$origin == k)))
+qr(X_trap)$rank
+round(eigen(crossprod(X_trap), symmetric = TRUE)$values, 6)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses np, y and auto from Section 5.1 (run that code first).
+X_units = np.column_stack([np.ones(len(y)), auto[&quot;weight&quot;], auto[&quot;weight&quot;] * 0.45359237])
+print(&quot;rank with lb and kg:&quot;, np.linalg.matrix_rank(X_units))
+X_trap = np.column_stack([np.ones(len(y))] + [(auto[&quot;origin&quot;] == k).astype(float) for k in (1, 2, 3)])
+print(&quot;rank with all three origin indicators:&quot;, np.linalg.matrix_rank(X_trap))
+print(&quot;eigenvalues:&quot;, np.linalg.eigvalsh(X_trap.T @ X_trap).round(6))</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>rank with lb and kg: 2
+rank with all three origin indicators: 3
+eigenvalues: [ -0.        73.904771 124.766717 597.328512]</code></pre>
+</details>
+</div>
+<h3 data-number="5.3" id="checking-theorems-2.2.1-and-2.2.2-by-simulation"><span class="header-section-number">5.3</span> التحقق من النظريتين 2.2.1 و2.2.2 بالمحاكاة</h3>
+<p>ليكن <span class="math inline">\(n = 5\)</span> و<span class="math inline">\(\boldsymbol\mu = (1,2,3,4,5)^\top\)</span> و<span class="math inline">\(\mathbf{y} \sim N_5(\boldsymbol\mu, 4\mathbf{I}_5)\)</span>. تتوقع النظرية 2.2.2 مع مصفوفة التمركز أن <span class="math display">\[
+E(S_{yy}) = (n-1)\sigma^2 + \sum_i(\mu_i - \bar\mu)^2 = 4 \times 4 + 10 = 26,
+\]</span> إذن متوسط <span class="math inline">\(S_{yy}/(n-1)\)</span> هو <span class="math inline">\(6.5\)</span> لا <span class="math inline">\(\sigma^2 = 4\)</span>، لأن المتوسطات مختلفة. ومع <span class="math inline">\(\mathbf{A}\)</span> التي تكوّن متوسطي أول عنصرين وآخر ثلاثة عناصر، تتوقع النظرية 2.2.1 أن <span class="math inline">\(E(\mathbf{A}\mathbf{y}) = (1.5, 4)^\top\)</span> و<span class="esa-long-math"><span class="math inline">\(\operatorname{Cov}(\mathbf{A}\mathbf{y}) = 4\mathbf{A}\mathbf{A}^\top = \operatorname{diag}(2, 1.333)\)</span>.</span> وفي 100,000 متجه مولَّد بالمحاكاة (<span dir="ltr" style="white-space:nowrap">Python</span>، البذرة 2026) كان متوسط <span class="math inline">\(S_{yy}\)</span> هو <span class="math inline">\(25.91\)</span> (الخطأ المعياري لمونت كارلو <span class="math inline">\(0.05\)</span>، فهو ضمن خطأين معياريين من 26)، ومتوسط <span class="math inline">\(\mathbf{A}\mathbf{y}\)</span> هو <span class="math inline">\((1.508, 3.995)\)</span>، وعناصر مصفوفة تغايره في العيّنة هي <span class="math inline">\((1.999, 1.332)\)</span> على القطر و<span class="math inline">\(-0.007\)</span> خارجه. وتستخدم R مولِّد أعداد عشوائية مختلفًا، فتختلف قيم محاكاتها قليلًا.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Self-contained: needs nothing from earlier sections.
+set.seed(2026)
+n &lt;- 5; mu &lt;- 1:5; sigma &lt;- 2; R &lt;- 1e5
+C &lt;- diag(n) - matrix(1, n, n) / n
+Y &lt;- matrix(rnorm(R * n, sd = sigma), R, n) + matrix(mu, R, n, byrow = TRUE)
+q &lt;- rowSums((Y %*% C) * Y)                         # y&#39; C y for every row
+c(sim_mean = mean(q), mc_se = sd(q) / sqrt(R),
+  theory = (n - 1) * sigma^2 + drop(t(mu) %*% C %*% mu))
+
+A &lt;- rbind(c(1, 1, 0, 0, 0) / 2, c(0, 0, 1, 1, 1) / 3)
+Z &lt;- Y %*% t(A)
+colMeans(Z); drop(A %*% mu)
+cov(Z); sigma^2 * A %*% t(A)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Self-contained: needs nothing from earlier sections.
+import numpy as np
+
+rng = np.random.default_rng(2026)
+n, mu, sigma, R = 5, np.arange(1.0, 6.0), 2.0, 100_000
+C = np.eye(n) - np.ones((n, n)) / n
+Y = mu + sigma * rng.standard_normal((R, n))
+q = np.einsum(&quot;ij,jk,ik-&gt;i&quot;, Y, C, Y)               # y&#39; C y for every row
+print(f&quot;simulated mean {q.mean():.3f} (MC se {q.std() / np.sqrt(R):.3f}); &quot;
+      f&quot;theory {(n - 1) * sigma**2 + mu @ C @ mu:.1f}&quot;)
+
+A = np.array([[1, 1, 0, 0, 0], [0, 0, 1, 1, 1]]) / np.array([[2], [3]])
+Z = Y @ A.T
+print(&quot;mean of Ay:&quot;, Z.mean(axis=0).round(3), &quot; theory:&quot;, A @ mu)
+print(&quot;cov of Ay:\n&quot;, np.cov(Z.T).round(3), &quot;\ntheory:\n&quot;, (sigma**2 * A @ A.T).round(3))</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>simulated mean 25.913 (MC se 0.054); theory 26.0
+mean of Ay: [1.508 3.995]  theory: [1.5 4. ]
+cov of Ay:
+ [[ 1.999 -0.007]
+ [-0.007  1.332]] 
+theory:
+ [[2.    0.   ]
+ [0.    1.333]]</code></pre>
+</details>
+</div>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«<span class="math inline">\(\operatorname{Cov}(\boldsymbol\varepsilon) = \sigma^2\mathbf{I}\)</span> تعني أن الأخطاء مستقلة.»</strong> بل تعني أنها غير مترابطة ومتساوية التباينات، وهذا أضعف. فإذا كانت الأخطاء طبيعية معًا نتج الاستقلال (النظرية <span dir="ltr" style="white-space:nowrap">2.2.3(c)</span>). وإلا فهو افتراض إضافي.</li>
+<li><strong>«المتغيرات العشوائية غير المترابطة مستقلة.»</strong> ليس في الحالة العامة. (المتغيران <span class="math inline">\(Z\)</span> و<span class="math inline">\(Z^2 - 1\)</span> مع <span class="math inline">\(Z \sim N(0,1)\)</span> غير مترابطين لكنهما غير مستقلين.) والقول صحيح للمتغيرات الطبيعية معًا. وهو صحيح أيضًا في بعض الحالات الأخرى، مثل متغيرين لا يأخذان إلا القيمتين 0 و1.</li>
+<li><strong>«<span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> قابلة للعكس كلما كان <span class="math inline">\(n &gt; p + 1\)</span>.»</strong> العدد الكافي من المشاهدات شرط لازم لا كافٍ: إذ يجب أن تكون الأعمدة مستقلة خطيًا أيضًا.</li>
+<li><strong>«<span class="math inline">\((\mathbf{AB})^\top = \mathbf{A}^\top\mathbf{B}^\top\)</span>.»</strong> ينعكس الترتيب: <span class="math inline">\((\mathbf{AB})^\top = \mathbf{B}^\top\mathbf{A}^\top\)</span>.</li>
+<li><strong>«عدد الشرط الضخم لـ <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> يعني دائمًا تعددية خطية.»</strong> قد يكون سببه مقياس الأعمدة أو موقعها؛ ويزيل التمركز وتغيير المقياس هذا الجزء (المثال المحلول).</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li>النموذج هو <span class="math inline">\(\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\varepsilon\)</span> مع <span class="math inline">\(E(\boldsymbol\varepsilon) = \mathbf{0}\)</span> و<span class="math inline">\(\operatorname{Cov}(\boldsymbol\varepsilon) = \sigma^2\mathbf{I}_n\)</span> و<span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p + 1\)</span>.</li>
+<li>تكون <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> موجبة التحديد بالضبط عندما تكون لـ <span class="math inline">\(\mathbf{X}\)</span> رتبة أعمدة كاملة.</li>
+<li><span class="math inline">\(E(\mathbf{A}\mathbf{y} + \mathbf{c}) = \mathbf{A}\boldsymbol\mu + \mathbf{c}\)</span> و<span class="math inline">\(\operatorname{Cov}(\mathbf{A}\mathbf{y} + \mathbf{c}) = \mathbf{A}\boldsymbol\Sigma\mathbf{A}^\top\)</span>.</li>
+<li><span class="esa-long-math"><span class="math inline">\(E(\mathbf{y}^\top\mathbf{A}\mathbf{y}) = \operatorname{tr}(\mathbf{A}\boldsymbol\Sigma) + \boldsymbol\mu^\top\mathbf{A}\boldsymbol\mu\)</span>،</span> من دون الطبيعية.</li>
+<li>التحويلات الخطية للمتجهات الطبيعية متعددة المتغيرات طبيعية، وللمتجهات الطبيعية معًا يعني التغاير الصفري الاستقلال.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a.-conceptual"><span class="header-section-number">8.1</span> أ. مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). اكتب مصفوفة التصميم (أول ثلاثة صفوف وأبعادها) لنموذج Auto MPG الذي يكون فيه انحدار mpg على الوزن (1000 رطل) ومربع الوزن وقوة المحرك (100 حصان)، ملائَمًا للسيارات الـ 392 التي سُجلت قوتها. هل هذا نموذج <em>خطي</em>؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(\mathbf{X}\)</span> من البعد <span class="math inline">\(392\times4\)</span> وصفوفها <span class="math inline">\((1, x_{i1}, x_{i1}^2, x_{i2})\)</span>؛ فالسيارة الأولى مثلًا (3504 أرطال، 130 حصانًا) تعطي <span class="math inline">\((1, 3.504, 12.278, 1.30)\)</span>. والنموذج خطي في المعاملات، فهو نموذج خطي، مع أن <span class="math inline">\(E(y)\)</span> دالة تربيعية في الوزن.</p>
+</details>
+<p><strong>أ.2</strong> (★). قرّر هل لكل تصميم رتبة أعمدة كاملة، واشرح: <span dir="ltr" style="white-space:nowrap">(a)</span> الثابت، والوزن بالرطل، والوزن بوحدة 1000 رطل؛ <span dir="ltr" style="white-space:nowrap">(b)</span> الثابت والوزن وقوة المحرك مع <span class="math inline">\(n = 3\)</span> مشاهدات؛ <span dir="ltr" style="white-space:nowrap">(c)</span> الثابت ومؤشران للمنشأ الأوروبي والياباني.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<ol type="a">
+<li>لا: العمود الثالث هو الثاني مقسومًا على 1000. <span dir="ltr" style="white-space:nowrap">(b)</span> ربما: مع <span class="math inline">\(n = 3\)</span> و<span class="math inline">\(p + 1 = 3\)</span> أعمدة تكون الرتبة الكاملة ممكنة إذا كانت الصفوف الثلاثة مستقلة خطيًا، لكن الملاءمة تكون عندئذ تامة، <span dir="ltr" style="white-space:nowrap">SSE = 0</span>، ويبقى <span class="math inline">\(n - p - 1 = 0\)</span> من درجات الحرية لتقدير <span class="math inline">\(\sigma^2\)</span>. <span dir="ltr" style="white-space:nowrap">(c)</span> نعم، ما دام كل منشأ موجودًا في البيانات: السيارات الأمريكية هي المجموعة المرجعية (الدرس 2.9).</li>
+</ol>
+</details>
+<h3 data-number="8.2" id="b.-mathematical"><span class="header-section-number">8.2</span> ب. رياضية</h3>
+<p><strong>ب.1</strong> (★★). برهن أن <span class="math inline">\(\partial(\mathbf{b}^\top\mathbf{A}\mathbf{b})/\partial\mathbf{b} = (\mathbf{A} + \mathbf{A}^\top)\mathbf{b}\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(\mathbf{b}^\top\mathbf{A}\mathbf{b} = \sum_i\sum_j b_i a_{ij} b_j\)</span>. وبالاشتقاق بالنسبة إلى <span class="math inline">\(b_k\)</span> تعطي الحدود التي فيها <span class="math inline">\(i = k\)</span> المجموع <span class="math inline">\(\sum_j a_{kj}b_j\)</span>، وتعطي الحدود التي فيها <span class="math inline">\(j = k\)</span> المجموع <span class="math inline">\(\sum_i b_i a_{ik}\)</span>. إذن المشتقة الجزئية رقم <span class="math inline">\(k\)</span> هي <span class="math inline">\((\mathbf{A}\mathbf{b})_k + (\mathbf{A}^\top\mathbf{b})_k\)</span>، والتدرج هو <span class="math inline">\((\mathbf{A} + \mathbf{A}^\top)\mathbf{b}\)</span>، ويساوي <span class="math inline">\(2\mathbf{A}\mathbf{b}\)</span> إذا كانت <span class="math inline">\(\mathbf{A}\)</span> متناظرة.</p>
+</details>
+<p><strong>ب.2</strong> (★★). بيّن أن مصفوفة التمركز <span class="math inline">\(\mathbf{C} = \mathbf{I}_n - \tfrac1n\mathbf{J}_n\)</span> متناظرة ومتساوية القوى، وأن <span class="math inline">\(\operatorname{tr}(\mathbf{C}) = n - 1\)</span>، وأن <span class="math inline">\(\mathbf{y}^\top\mathbf{C}\mathbf{y} = \sum_i(y_i - \bar y)^2\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>التناظر واضح. <span class="math inline">\(\mathbf{J}_n^2 = \mathbf{1}(\mathbf{1}^\top\mathbf{1})\mathbf{1}^\top = n\mathbf{J}_n\)</span>، إذن <span class="math inline">\(\mathbf{C}^2 = \mathbf{I} - \tfrac2n\mathbf{J} + \tfrac1{n^2}n\mathbf{J} = \mathbf{C}\)</span>. و<span class="math inline">\(\operatorname{tr}(\mathbf{C}) = n - \tfrac1n\cdot n = n - 1\)</span>. وأخيرًا <span class="math inline">\(\mathbf{C}\mathbf{y} = \mathbf{y} - \bar y\mathbf{1}\)</span>، و<span class="esa-long-math"><span class="math inline">\(\mathbf{y}^\top\mathbf{C}\mathbf{y} = \mathbf{y}^\top\mathbf{C}^\top\mathbf{C}\mathbf{y} = \lVert\mathbf{C}\mathbf{y}\rVert^2 = \sum_i(y_i - \bar y)^2\)</span>.</span></p>
+</details>
+<p><strong>ب.3</strong> (★★). لتكن <span class="math inline">\(\mathbf{A}\)</span> متناظرة ومتساوية القوى. بيّن أن قيمها الذاتية 0 أو 1، وأن <span class="math inline">\(\operatorname{rank}(\mathbf{A}) = \operatorname{tr}(\mathbf{A})\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>إذا كان <span class="math inline">\(\mathbf{A}\mathbf{v} = \lambda\mathbf{v}\)</span> مع <span class="math inline">\(\mathbf{v} \ne \mathbf{0}\)</span>، فإن <span class="math inline">\(\lambda\mathbf{v} = \mathbf{A}\mathbf{v} = \mathbf{A}^2\mathbf{v} = \lambda^2\mathbf{v}\)</span>، إذن <span class="math inline">\(\lambda^2 = \lambda\)</span> و<span class="math inline">\(\lambda \in \{0, 1\}\)</span>. اكتب <span class="math inline">\(\mathbf{A} = \mathbf{Q}\boldsymbol\Lambda\mathbf{Q}^\top\)</span> مع <span class="math inline">\(\mathbf{Q}\)</span> متعامدة: <span class="math inline">\(\operatorname{rank}(\mathbf{A}) = \operatorname{rank}(\boldsymbol\Lambda)\)</span> = عدد القيم الذاتية المساوية لـ 1 = <span class="math inline">\(\sum_i\lambda_i = \operatorname{tr}(\mathbf{A})\)</span>.</p>
+</details>
+<p><strong>ب.4</strong> (★★). ليكن <span class="math inline">\(\mathbf{y} \sim N_n(\mu\mathbf{1}, \sigma^2\mathbf{I}_n)\)</span>. بيّن باستخدام النظرية <span dir="ltr" style="white-space:nowrap">2.2.3(c)</span> أن <span class="math inline">\(\bar y\)</span> ومتجه الانحرافات <span class="math inline">\(\mathbf{C}\mathbf{y}\)</span> مستقلان. ولماذا يستلزم ذلك أن <span class="math inline">\(\bar y\)</span> وتباين العيّنة <span class="math inline">\(s^2\)</span> مستقلان؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(\bar y = \mathbf{a}^\top\mathbf{y}\)</span> مع <span class="math inline">\(\mathbf{a} = \tfrac1n\mathbf{1}\)</span>، و<span class="esa-long-math"><span class="math inline">\(\operatorname{Cov}(\mathbf{a}^\top\mathbf{y}, \mathbf{C}\mathbf{y}) = \sigma^2\mathbf{a}^\top\mathbf{C}^\top = \tfrac{\sigma^2}{n}(\mathbf{C}\mathbf{1})^\top = \mathbf{0}^\top\)</span>،</span> لأن <span class="math inline">\(\mathbf{C}\mathbf{1} = \mathbf{0}\)</span>. وكلاهما تحويل خطي للمتجه الطبيعي نفسه، فهما طبيعيان معًا ومن ثم مستقلان. و<span class="math inline">\(s^2 = (\mathbf{C}\mathbf{y})^\top(\mathbf{C}\mathbf{y})/(n-1)\)</span> دالة في <span class="math inline">\(\mathbf{C}\mathbf{y}\)</span> وحده، فهو مستقل عن <span class="math inline">\(\bar y\)</span>. ويستخدم الدرس 2.4 الحجة نفسها مع <span class="math inline">\(\mathbf{I} - \mathbf{H}\)</span> مكان <span class="math inline">\(\mathbf{C}\)</span>.</p>
+</details>
+<h3 data-number="8.3" id="c.-computational"><span class="header-section-number">8.3</span> ج. حسابية</h3>
+<p><strong>ج.1</strong> (★). للسيارات الـ 392 التي سُجلت قوة محركها، ابنِ <span class="math inline">\(\mathbf{X}\)</span> لانحدار mpg على الوزن (1000 رطل) والقوة (100 حصان)، واحسب <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> وقيمها الذاتية وعدد شرطها. حُل <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\mathbf{b} = \mathbf{X}^\top\mathbf{y}\)</span> وقارن بالدرس 2.1، التمرين ج.2.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="esa-long-math"><span class="math inline">\(\mathbf{X}^\top\mathbf{X} = \begin{pmatrix} 392 &amp; 1167.213 &amp; 409.52\\ 1167.213 &amp; 3757.575 &amp; 1329.899\\ 409.52 &amp; 1329.899 &amp; 485.752 \end{pmatrix}\)</span>،</span> والقيم الذاتية <span class="math inline">\(12.06\)</span> و<span class="math inline">\(29.20\)</span> و<span class="math inline">\(4594.1\)</span>، وعدد الشرط <span class="math inline">\(380.9\)</span>. والحل هو <span class="math inline">\((45.640, -5.794, -4.730)\)</span>، كما في الدرس 2.1، التمرين ج.2. وعدد الشرط أكبر منه في تصميم الوزن + السنة المتمركز (21.3)؛ ويعود جزء منه إلى الأعمدة غير المتمركزة، وجزء إلى الارتباط <span class="math inline">\(r = 0.865\)</span> بين الوزن والقوة (قارن بتمركز العمودين).</p>
+</details>
+<p><strong>ج.2</strong> (★★). أعد محاكاة المثال المحلول مع تساوي المتوسطات كلها، <span class="math inline">\(\boldsymbol\mu = 3\cdot\mathbf{1}_5\)</span>. ماذا تتوقع النظرية 2.2.2 لـ <span class="math inline">\(E(S_{yy})\)</span>، وماذا تلاحظ؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>مع تساوي المتوسطات <span class="math inline">\(\boldsymbol\mu^\top\mathbf{C}\boldsymbol\mu = 0\)</span>، إذن <span class="math inline">\(E(S_{yy}) = (n-1)\sigma^2 = 16\)</span> و<span class="math inline">\(s^2 = S_{yy}/4\)</span> غير متحيز لـ <span class="math inline">\(\sigma^2 = 4\)</span>. وبالبذرة 2026 في <span dir="ltr" style="white-space:nowrap">Python</span>: متوسط <span class="math inline">\(S_{yy} = 16.02\)</span> (الخطأ المعياري لمونت كارلو 0.04)، ومتوسط <span class="math inline">\(s^2 = 4.005\)</span>.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Seber, G. A. F., &amp; Lee, A. J. (2003). <em>Linear Regression Analysis</em> (2nd ed.). Wiley. — Chapter 1 (vectors of random variables), Chapter 2 (multivariate normal distribution), Appendix A (matrix theory).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Searle, S. R. (1982). <em>Matrix Algebra Useful for Statistics</em>. Wiley.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 3, Multiple Linear Regression (matrix formulation).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 5, Matrix Approach to Simple Linear Regression Analysis.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/from-one-to-many-predictors/">→ الدرس 2.1: من متنبئ واحد إلى متنبئات كثيرة</a> <a class="btn" href="/ar/courses/regression/module-2/least-squares-matrix-form/">التالي: الدرس 2.3 ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Formulas run from left to right in the Arabic text, also when they scroll. */
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  /* Long formulas inside a sentence: on phones they get their own line and scroll sideways; on wide screens nothing changes. */
+  @media (max-width:760px){.esa-course-lesson .esa-long-math{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;margin:.35rem 0;padding:.1rem 0}}
+</style>

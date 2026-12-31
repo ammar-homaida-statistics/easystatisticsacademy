@@ -1,0 +1,486 @@
+---
+layout: default
+title: "من متنبئ واحد إلى متنبئات كثيرة — مقرر الانحدار، الدرس 2.1"
+description: "درس بمستوى جامعي في الانحدار المتعدد: الميول الجزئية والهامشية، وتثبيت المتنبئات الأخرى، ومتطابقة دقيقة لتغيّر الميل، والاستقراء الخارجي الخفي، مع R وPython."
+permalink: /ar/courses/regression/module-2/from-one-to-many-predictors/
+lang: ar
+sidebar: false
+learning_resource: true
+translation_pair: course-from-one-to-many-predictors
+math: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span> <span class="badge">تحليل الانحدار</span> <span class="badge">الوحدة 2 · الانحدار المتعدد</span> <span class="badge">الدرس 2.1</span>
+    </div>
+    <h1>الدرس 2.1 — من متنبئ واحد إلى متنبئات كثيرة</h1>
+    <p><a href="/courses/regression/module-2/from-one-to-many-predictors/" lang="en" dir="ltr">English version</a></p>
+    <p class="lead">ماذا يتغير عندما يدخل متنبئ ثانٍ إلى النموذج؟ الميول الجزئية، ومتطابقة دقيقة تبيّن كيف يتغير الميل، وخطر الاستقراء الخارجي الخفي.</p>
+    <p class="muted-mini">المستوى: متوسط · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: الوحدة 1 · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/">دروس الوحدة 2</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-2-1.py">نص Python البرمجي</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-2-1.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example">مثال محلول</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تكتب نموذج الانحدار الخطي المتعدد وتذكر معنى كل معامل بوصفه ارتباطًا <strong>جزئيًا</strong>؛</li>
+<li>تشرح لماذا يتغير ميل متنبئ عند إضافة متنبئ آخر، ومتى لا يتغير؛</li>
+<li>تبرهن وتستخدم المتطابقة التي تجزّئ ميل الانحدار البسيط إلى ميل جزئي وجزء غير مباشر؛</li>
+<li>تفسّر معاملات نموذج ملائَم بمتنبئين تفسيرًا صحيحًا، ومنها الحد الثابت بعد التمركز؛</li>
+<li>تتعرّف على <strong>الاستقراء الخارجي الخفي</strong>: تركيبة من قيم المتنبئات تقع خارج البيانات مع أن كل قيمة داخل مداها.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>انتهى الدرس 1.9 بقائمة من الأمور التي لا يستطيع متنبئ واحد أن يؤديها. وقد صار أحدها ملحًّا. ففي بيانات Auto MPG تميل السيارات الأثقل إلى أن تكون <strong>أقدم</strong> (الارتباط بين الوزن وسنة الطراز: <span class="math inline">\(-0.307\)</span>)، والسيارات الأحدث أكثر اقتصادًا في الوقود عند أي وزن، ويعود ذلك جزئيًا إلى معايير اقتصاد الوقود التي أُدخلت في سبعينيات القرن العشرين. ولذلك يخلط الميل البسيط <span class="math inline">\(-7.68\)</span> ميل لكل غالون لكل 1000 رطل بين أمرين: ارتباط الوزن باقتصاد الوقود، وارتباط سنة الطراز باقتصاد الوقود الذي «يرافق» الوزن. والانحدار المتعدد يفصل بينهما. فعند إضافة سنة الطراز يصبح ميل الوزن <span class="math inline">\(-6.66\)</span> ميل لكل غالون لكل 1000 رطل، ويرتفع <span class="math inline">\(R^2\)</span> من <span class="math inline">\(0.692\)</span> إلى <span class="math inline">\(0.808\)</span>. ويشرح هذا الدرس بدقة ما يعنيه العدد الجديد، وأين ذهب الفرق البالغ نحو <span class="math inline">\(1.01\)</span> ميل لكل غالون.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(p\)</span></td>
+<td>عدد المتنبئات؛ وللنموذج <span class="math inline">\(p + 1\)</span> من المعاملات</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(x_{ij}\)</span></td>
+<td>قيمة المتنبئ <span class="math inline">\(j\)</span> للوحدة <span class="math inline">\(i\)</span> (<span class="math inline">\(i = 1,\dots,n\)</span>؛ <span class="math inline">\(j = 1,\dots,p\)</span>)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\beta_j\)</span>, <span class="math inline">\(\hat\beta_j\)</span></td>
+<td>معامل الانحدار الجزئي للمتنبئ <span class="math inline">\(x_j\)</span> وتقديره بالمربعات الصغرى</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\tilde\beta_1\)</span></td>
+<td>ميل الانحدار <strong>البسيط</strong> لـ <span class="math inline">\(y\)</span> على <span class="math inline">\(x_1\)</span> وحده (الميل الهامشي)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\hat\delta\)</span></td>
+<td>ميل الانحدار البسيط لـ <span class="math inline">\(x_2\)</span> على <span class="math inline">\(x_1\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(S_{jk} = \sum_i (x_{ij}-\bar x_j)(x_{ik}-\bar x_k)\)</span></td>
+<td>مجاميع الضرب المتبادل المتمركزة؛ ومثلها <span class="math inline">\(S_{jy}\)</span> مع <span class="math inline">\(y\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>تتبع الرموز كلها معيار الرموز في المقرر. ويبدأ ترميز المصفوفات في الدرس 2.2.</p>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>الافتراضات المستخدمة في هذا الدرس</strong>
+</p>
+<p>نموذج الانحدار الخطي المتعدد هو <span class="esa-long-math"><span class="math inline">\(y_i = \beta_0 + \beta_1 x_{i1} + \dots + \beta_p x_{ip} + \varepsilon_i\)</span>،</span> حيث <span class="math inline">\(i = 1, \dots, n\)</span>، ونعامل المتنبئات على أنها ثابتة، وافتراضات الأخطاء هي افتراضات الوحدة 1 نفسها:</p>
+<ul>
+<li><strong>A1 (دالة متوسط صحيحة).</strong> <span class="math inline">\(E(\varepsilon_i) = 0\)</span> لكل <span class="math inline">\(i\)</span>، أي <span class="esa-long-math"><span class="math inline">\(E(y_i) = \beta_0 + \beta_1 x_{i1} + \dots + \beta_p x_{ip}\)</span>.</span></li>
+<li><strong>A2 (تباين ثابت).</strong> <span class="math inline">\(\operatorname{Var}(\varepsilon_i) = \sigma^2\)</span> لكل <span class="math inline">\(i\)</span>.</li>
+<li><strong>A3 (أخطاء غير مترابطة).</strong> <span class="math inline">\(\operatorname{Cov}(\varepsilon_i, \varepsilon_j) = 0\)</span> عندما <span class="math inline">\(i \ne j\)</span>.</li>
+<li><strong>A4 (الطبيعية).</strong> الأخطاء طبيعية <em>معًا</em> (توزيعها المشترك طبيعي). ومع <span dir="ltr" style="white-space:nowrap">A1–A3</span> يجعلها هذا مستقلة، وكل منها <span class="math inline">\(\varepsilon_i \sim N(0, \sigma^2)\)</span>.</li>
+</ul>
+<p>الشرح الكامل: <a href="/ar/courses/regression/module-1/what-is-regression/#assumptions-and-what-they-are-used-for">الدرس 1.1، الافتراضات</a>. ويعيد <a href="/ar/courses/regression/module-2/matrix-formulation/">الدرس 2.2</a> صياغتها بالمصفوفات ويضيف شرط الرتبة الكاملة A0.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<h3 data-number="4.1" id="the-model"><span class="header-section-number">4.1</span> النموذج</h3>
+<p><strong>نموذج الانحدار الخطي المتعدد</strong> بعدد <span class="math inline">\(p\)</span> من المتنبئات هو <span class="math display">\[
+y_i = \beta_0 + \beta_1 x_{i1} + \beta_2 x_{i2} + \dots + \beta_p x_{ip} + \varepsilon_i, \qquad i = 1,\dots,n,
+\]</span> بافتراضات الأخطاء نفسها كما في الوحدة 1: <span class="math inline">\(E(\varepsilon_i) = 0\)</span>، و<span class="math inline">\(\operatorname{Var}(\varepsilon_i) = \sigma^2\)</span>، وأخطاء غير مترابطة، والطبيعية (للاستدلال الدقيق). ونعامل المتنبئات على أنها ثابتة. وتشير كلمة «خطي» إلى الخطية في <strong>المعاملات</strong>: فقد يكون <span class="math inline">\(x_{i2}\)</span> هو <span class="math inline">\(x_{i1}^2\)</span> أو <span class="math inline">\(\log x_{i1}\)</span> أو متغيرًا مؤشرًا (الدروس 2.9 إلى 2.11).</p>
+<p>دالة المتوسط <span class="esa-long-math"><span class="math inline">\(E(y \mid x_1,\dots,x_p) = \beta_0 + \sum_j \beta_j x_j\)</span></span> مستوٍ عندما <span class="math inline">\(p = 2\)</span>، ومستوٍ فائق في الحالة العامة. وتجعل تقديرات المربعات الصغرى <span class="math display">\[
+\mathrm{SSE}(b_0,\dots,b_p) = \sum_{i=1}^n \bigl(y_i - b_0 - b_1x_{i1} - \dots - b_px_{ip}\bigr)^2 ,
+\]</span> أصغر ما يمكن، و<span class="math inline">\(\hat\sigma^2 = \mathrm{SSE}/(n-p-1)\)</span>: إذ نفقد درجة حرية واحدة لكل معامل مقدَّر. و<span class="math inline">\(R^2 = 1 - \mathrm{SSE}/\mathrm{SST}\)</span> كما سبق. وتشتق الدروس 2.2 إلى 2.4 المقدِّر وخصائصه بصيغة المصفوفات؛ أما هنا فنركز على <strong>معنى المعاملات</strong>.</p>
+<h3 data-number="4.2" id="what-a-partial-coefficient-means"><span class="header-section-number">4.2</span> ما معنى المعامل الجزئي؟</h3>
+<p>لنأخذ <span class="math inline">\(j = 1\)</span> مثالًا: <span class="math display">\[
+\beta_1 = E(y \mid x_1 + 1, x_2, \dots, x_p) - E(y \mid x_1, x_2, \dots, x_p)
+\]</span> لكل قيمة ثابتة لـ <span class="math inline">\(x_2,\dots,x_p\)</span>. إذن يقارن <span class="math inline">\(\beta_1\)</span> متوسط الاستجابة لوحدات تختلف بمقدار وحدة واحدة في <span class="math inline">\(x_1\)</span> <strong>ولها القيم نفسها لجميع المتنبئات الأخرى في النموذج</strong>. وهذا ارتباط <em>جزئي</em> (ويسمى أيضًا <em>معدَّلًا</em> أو <em>شرطيًا</em>).</p>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>صيغة صحيحة لقول عن الميل الجزئي</strong>
+</p>
+<p>«بين [المجتمع/العيّنة]، وللوحدات التي لها القيم نفسها في [قائمة المتنبئات الأخرى]، يرتبط فرق قدره [وحدة واحدة، مع اسم الوحدة] في [<span class="math inline">\(x_j\)</span>] بفرق قدره [<span class="math inline">\(\hat\beta_j\)</span>، مع اسم الوحدة] في <strong>متوسط</strong> [y].»</p>
+</div>
+<p>تختبئ في هذه الجملة ثلاثة شروط.</p>
+<ul>
+<li><strong>تعتمد مجموعة المقارنة على النموذج.</strong> لا تشير عبارة «مع تثبيت الأخرى» إلا إلى المتنبئات <em>الموجودة في النموذج</em>. فمعامل الوزن في نموذج يضم سنة الطراز يجيب عن سؤال مختلف عن معامل الوزن وحده، أو مع قوة المحرك بالحصان. ولا يمثل أي منها «الأثر» الوحيد للوزن.</li>
+<li><strong>التثبيت إحصائي لا تجريبي.</strong> في البيانات الرصدية لم يثبّت أحد شيئًا؛ فالنموذج <em>يعدّل</em> بمقارنة وحدات تختلف في <span class="math inline">\(x_j\)</span> عند قيم معطاة للمتنبئات الأخرى، ويعتمد في ذلك على الصيغة الخطية. والمتغيرات التي ليست في النموذج غير مثبَّتة.</li>
+<li><strong>يجب أن تكون المقارنة ممكنة.</strong> إذا لم يمكن أن يتغير <span class="math inline">\(x_j\)</span> مع بقاء الأخرى ثابتة (مثل <span class="math inline">\(x\)</span> و<span class="math inline">\(x^2\)</span>، أو متغير وتفاعل يحتوي عليه)، فليس لـ <span class="math inline">\(\beta_j\)</span> وحده معنى «وحدة واحدة مع تثبيت الأخرى» (الدرسان 2.10 و2.11).</li>
+</ul>
+<p>الحد الثابت هو <span class="math inline">\(E(y \mid x_1 = \dots = x_p = 0)\)</span>. ولا يكون له معنى إلا إذا كانت النقطة التي تساوي فيها <strong>جميع</strong> المتنبئات صفرًا ذات معنى وقريبة من البيانات؛ أما تمركز كل متنبئ عند قيمة نموذجية فيجعل الحد الثابت متوسط الاستجابة المقدَّر لوحدة نموذجية.</p>
+<h3 data-number="4.3" id="marginal-versus-partial-slopes"><span class="header-section-number">4.3</span> الميول الهامشية مقابل الجزئية</h3>
+<p>يقدّر الانحدار البسيط لـ <span class="math inline">\(y\)</span> على <span class="math inline">\(x_1\)</span> ميل <span class="math inline">\(E(y \mid x_1)\)</span>، وفيه <strong>لا</strong> تكون المتنبئات الأخرى مثبَّتة: فهي تتغير مع <span class="math inline">\(x_1\)</span> كما تتغير في البيانات. وتربط بين الميلين متطابقة دقيقة.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.1.1 (الميل الهامشي = الميل الجزئي + الجزء غير المباشر)</strong>
+</p>
+<p>لتكن <span class="math inline">\((\hat\beta_0, \hat\beta_1, \hat\beta_2)\)</span> تقديرات المربعات الصغرى لـ <span class="math inline">\(y\)</span> على <span class="math inline">\(x_1\)</span> و<span class="math inline">\(x_2\)</span>، وليكن <span class="math inline">\(\tilde\beta_1 = S_{1y}/S_{11}\)</span> ميل الانحدار البسيط لـ <span class="math inline">\(y\)</span> على <span class="math inline">\(x_1\)</span>، وليكن <span class="math inline">\(\hat\delta = S_{12}/S_{11}\)</span> ميل الانحدار البسيط لـ <span class="math inline">\(x_2\)</span> على <span class="math inline">\(x_1\)</span>. عندئذ <span class="math display">\[
+\tilde\beta_1 = \hat\beta_1 + \hat\beta_2\,\hat\delta .
+\]</span> وعلى وجه الخصوص، <span class="math inline">\(\tilde\beta_1 = \hat\beta_1\)</span> إذا وفقط إذا كان <span class="math inline">\(\hat\beta_2 = 0\)</span> أو <span class="math inline">\(S_{12} = 0\)</span> (المتنبئان غير مترابطين في العيّنة).</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>اكتب <span class="esa-long-math"><span class="math inline">\(y_i = \hat\beta_0 + \hat\beta_1 x_{i1} + \hat\beta_2 x_{i2} + e_i\)</span>،</span> حيث <span class="math inline">\(e_i\)</span> بواقي الملاءمة بمتنبئين. وبمساواة المشتقتين الجزئيتين لـ SSE بالنسبة إلى <span class="math inline">\(b_0\)</span> و<span class="math inline">\(b_1\)</span> بالصفر نحصل على <span class="math inline">\(\sum_i e_i = 0\)</span> و<span class="math inline">\(\sum_i x_{i1} e_i = 0\)</span>، ومن ثم <span class="math inline">\(\sum_i (x_{i1} - \bar x_1)e_i = 0\)</span>.</p>
+<p>اضرب <span class="esa-long-math"><span class="math inline">\(y_i - \bar y = \hat\beta_1(x_{i1} - \bar x_1) + \hat\beta_2(x_{i2} - \bar x_2) + e_i\)</span></span> (الصيغة المتمركزة، باستخدام <span class="math inline">\(\bar e = 0\)</span>) في <span class="math inline">\(x_{i1} - \bar x_1\)</span> ثم اجمع: <span class="math display">\[
+S_{1y} = \hat\beta_1 S_{11} + \hat\beta_2 S_{12} + 0 .
+\]</span> وبالقسمة على <span class="math inline">\(S_{11}\)</span> نحصل على <span class="esa-long-math"><span class="math inline">\(\tilde\beta_1 = \hat\beta_1 + \hat\beta_2 S_{12}/S_{11} = \hat\beta_1 + \hat\beta_2\hat\delta\)</span>.</span> وبما أن <span class="math inline">\(S_{11} &gt; 0\)</span>، ينعدم الجزء غير المباشر إذا وفقط إذا كان <span class="math inline">\(\hat\beta_2 = 0\)</span> أو <span class="math inline">\(S_{12} = 0\)</span>.</p>
+</details>
+<p>المتطابقة جبرية: فهي صحيحة في كل مجموعة بيانات مهما كان النموذج الحقيقي. والجزء غير المباشر <span class="math inline">\(\hat\beta_2\hat\delta\)</span> هو ما يأتي إلى الميل الهامشي من <span class="math inline">\(x_2\)</span>: فالوحدات ذات <span class="math inline">\(x_1\)</span> الأكبر تميل إلى أن يكون <span class="math inline">\(x_2\)</span> فيها مختلفًا بمقدار <span class="math inline">\(\hat\delta\)</span> لكل وحدة، وكل وحدة من <span class="math inline">\(x_2\)</span> يرافقها <span class="math inline">\(\hat\beta_2\)</span> في متوسط الاستجابة. ويعطي الدرس 2.5 نسخة المجتمع، أي صيغة <strong>تحيز المتغير المحذوف</strong>، وتعميمها بالمصفوفات.</p>
+<p>هناك نتيجتان تستحقان الذكر الآن.</p>
+<ul>
+<li>قد يختلف الميل الهامشي عن الجزئي في المقدار، بل في <strong>الإشارة</strong> أيضًا (التمرين ب.3).</li>
+<li>إضافة متنبئ غير مترابط مع <span class="math inline">\(x_1\)</span> في العيّنة تترك <span class="math inline">\(\hat\beta_1\)</span> كما هو (لكنها قد تغيّر خطأه المعياري عبر <span class="math inline">\(\hat\sigma\)</span>).</li>
+</ul>
+<h3 data-number="4.4" id="hidden-extrapolation"><span class="header-section-number">4.4</span> الاستقراء الخارجي الخفي</h3>
+<p>مع متنبئ واحد يعني الاستقراء الخارجي الخروج عن مدى <span class="math inline">\(x\)</span> المشاهد. أما مع عدة متنبئات فتشغل البيانات <strong>منطقة</strong> من فضاء المتنبئات، وهي عادةً أصغر كثيرًا من الصندوق الذي تكوّنه المديات المنفصلة. وقد تقع نقطة داخل كل مدى على حدة وتبقى بعيدة عن البيانات. وعندها لا تستند التنبؤات والتفسيرات إلا إلى الصيغة الخطية. ويقدم الدرس 2.3 أداة رسمية (الرفع، <span class="math inline">\(h_{00} = \mathbf{x}_0^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{x}_0\)</span>)؛ أما الآن فارسم المتنبئات بعضها مقابل بعض.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> مثال محلول</h2>
+<h3 data-number="5.1" id="three-models-for-fuel-economy"><span class="header-section-number">5.1</span> ثلاثة نماذج لاقتصاد الوقود</h3>
+<p>نلائم mpg (الأميال لكل غالون) على الوزن (1000 رطل)، وعلى سنة الطراز (السنوات منذ 1900، كما هي مسجلة)، وعلى الاثنين معًا، لجميع السيارات وعددها <span class="math inline">\(n = 398\)</span>.</p>
+<div class="table-wrap"><table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">النموذج</th>
+<th scope="col"><span class="math inline">\(\hat\beta_0\)</span></th>
+<th scope="col">الوزن (لكل 1000 رطل)</th>
+<th scope="col">سنة الطراز (لكل سنة)</th>
+<th scope="col"><span class="math inline">\(R^2\)</span></th>
+<th scope="col"><span class="math inline">\(\hat\sigma\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الوزن وحده</td>
+<td>46.317</td>
+<td>−7.677 (0.257)</td>
+<td>—</td>
+<td>0.692</td>
+<td>4.345</td>
+</tr>
+<tr class="even">
+<td>السنة وحدها</td>
+<td>−69.556</td>
+<td>—</td>
+<td>1.224 (0.087)</td>
+<td>0.336</td>
+<td>6.379</td>
+</tr>
+<tr class="odd">
+<td>الوزن + السنة</td>
+<td>−14.198</td>
+<td>−6.664 (0.214)</td>
+<td>0.757 (0.049)</td>
+<td>0.808</td>
+<td>3.435</td>
+</tr>
+</tbody>
+</table></div>
+<p>الأخطاء المعيارية بين قوسين؛ ويأتي اشتقاقها في الدرس 2.4.</p>
+<p><strong>التفسير.</strong></p>
+<ul>
+<li><em>الوزن:</em> بين سيارات سنة الطراز نفسها، يرتبط فرق قدره 1000 رطل بفرق قدره <span class="math inline">\(-6.66\)</span> ميل لكل غالون في متوسط اقتصاد الوقود.</li>
+<li><em>سنة الطراز:</em> بين السيارات ذات الوزن نفسه، يكون اقتصاد الوقود في السيارات الأحدث بسنة طراز واحدة أعلى في المتوسط بمقدار <span class="math inline">\(0.76\)</span> ميل لكل غالون.</li>
+<li><em>الحد الثابت:</em> <span class="math inline">\(-14.2\)</span> ميل لكل غالون هي القيمة الملائَمة لسيارة بلا وزن صُنعت عام 1900، وهذا استقراء خارجي لا معنى له. وبعد تمركز الوزن عند 3000 رطل والسنة عند 1976 يصبح الحد الثابت <span class="math inline">\(23.31\)</span> ميل لكل غالون (الخطأ المعياري <span class="math inline">\(0.172\)</span>): وهو متوسط اقتصاد الوقود المقدَّر لسيارة وزنها 3000 رطل من عام 1976. ولا يتغير الميلان.</li>
+</ul>
+<h3 data-number="5.2" id="where-did-the-1.01-mpg-go"><span class="header-section-number">5.2</span> أين ذهب الفرق 1.01 ميل لكل غالون؟</h3>
+<p>يعطي انحدار سنة الطراز على الوزن <span class="math inline">\(\hat\delta = -1.339\)</span> سنة لكل 1000 رطل: فالسيارات الأثقل في البيانات أقدم في المتوسط. وتعطي النظرية 2.1.1 عندئذ <span class="math display">\[
+\underbrace{-7.677}_{\tilde\beta_1\ \text{(weight only)}} \;=\; \underbrace{-6.664}_{\hat\beta_1\ \text{(weight, year fixed)}} \;+\; \underbrace{0.757}_{\hat\beta_2} \times \underbrace{(-1.339)}_{\hat\delta} \;=\; -6.664 - 1.013 .
+\]</span> ويعكس نحو <span class="math inline">\(1.01\)</span> ميل لكل غالون من الميل البسيط (13%) أن السيارات الأثقل تميل إلى أن تكون أقدم، وأن السيارات الأقدم أقل اقتصادًا عند الوزن نفسه. والمتطابقة نفسها، بعد تبادل دوري المتنبئين، تفسر لماذا ينخفض ميل السنة من <span class="math inline">\(1.224\)</span> إلى <span class="math inline">\(0.757\)</span>: <span class="esa-long-math"><span class="math inline">\(1.224 = 0.757 + (-6.664)(-0.0702)\)</span>،</span> حيث <span class="math inline">\(-0.0702\)</span> ألف رطل لكل سنة هو ميل الوزن على السنة.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;)
+auto$w &lt;- auto$weight / 1000                                   # 1000 lb
+
+m_w  &lt;- lm(mpg ~ w, data = auto)
+m_yr &lt;- lm(mpg ~ model_year, data = auto)
+m_2  &lt;- lm(mpg ~ w + model_year, data = auto)
+summary(m_2)$coefficients
+c(R2_w = summary(m_w)$r.squared, R2_yr = summary(m_yr)$r.squared,
+  R2_both = summary(m_2)$r.squared, sigma_both = sigma(m_2))
+
+# Centred intercept: mean mpg of a 3000-lb car from 1976
+coef(lm(mpg ~ I(w - 3) + I(model_year - 76), data = auto))
+
+# Theorem 2.1.1
+delta &lt;- unname(coef(lm(model_year ~ w, data = auto))[2])
+b &lt;- unname(coef(m_2))
+c(simple_slope = unname(coef(m_w)[2]), partial = b[2], beta2_times_delta = b[3] * delta,
+  partial_plus_indirect = b[2] + b[3] * delta, delta = delta)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;)
+y = auto[&quot;mpg&quot;].to_numpy()
+w = auto[&quot;weight&quot;].to_numpy() / 1000                            # 1000 lb
+yr = auto[&quot;model_year&quot;].to_numpy().astype(float)
+
+def ls_fit(y, *xs):
+    &quot;&quot;&quot;Least squares with an intercept; the matrix formulas are derived in Lessons 2.3-2.4.&quot;&quot;&quot;
+    X = np.column_stack([np.ones(len(y)), *xs])
+    XtX_inv = np.linalg.inv(X.T @ X)
+    b = XtX_inv @ X.T @ y
+    e = y - X @ b
+    n, k = X.shape
+    s2 = e @ e / (n - k)
+    return dict(b=b, se=np.sqrt(s2 * np.diag(XtX_inv)), sigma=np.sqrt(s2),
+                R2=1 - e @ e / np.sum((y - y.mean())**2))
+
+for name, xs in {&quot;weight only&quot;: (w,), &quot;year only&quot;: (yr,), &quot;weight + year&quot;: (w, yr)}.items():
+    f = ls_fit(y, *xs)
+    print(f&quot;{name:14s} b = {np.round(f[&#39;b&#39;], 3)}  se = {np.round(f[&#39;se&#39;], 3)}  &quot;
+          f&quot;R2 = {f[&#39;R2&#39;]:.3f}  sigma = {f[&#39;sigma&#39;]:.3f}&quot;)
+
+fc = ls_fit(y, w - 3, yr - 76)
+print(f&quot;centred intercept = {fc[&#39;b&#39;][0]:.3f} (se {fc[&#39;se&#39;][0]:.3f})&quot;)
+
+# Theorem 2.1.1
+b = ls_fit(y, w, yr)[&quot;b&quot;]
+delta = ls_fit(yr, w)[&quot;b&quot;][1]
+print(f&quot;simple slope {ls_fit(y, w)[&#39;b&#39;][1]:.4f} = partial {b[1]:.4f} + &quot;
+      f&quot;{b[2]:.4f} x {delta:.4f} = {b[1] + b[2] * delta:.4f}&quot;)</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>weight only    b = [46.317 -7.677]  se = [0.795 0.257]  R2 = 0.692  sigma = 4.345
+year only      b = [-69.556   1.224]  se = [6.589 0.087]  R2 = 0.336  sigma = 6.379
+weight + year  b = [-14.198  -6.664   0.757]  se = [3.968 0.214 0.049]  R2 = 0.808  sigma = 3.435
+centred intercept = 23.310 (se 0.172)
+simple slope -7.6766 = partial -6.6639 + 0.7566 x -1.3386 = -7.6766</code></pre>
+</details>
+</div>
+<h3 data-number="5.3" id="seeing-holding-model-year-fixed"><span class="header-section-number">5.3</span> رؤية «تثبيت سنة الطراز»</h3>
+<p>مع متنبئين يمكن رسم المستوى الملائَم على شكل عائلة من <strong>المستقيمات المتوازية</strong> في مخطط (الوزن، mpg)، مستقيم لكل سنة طراز. وميل كل منها <span class="math inline">\(-6.66\)</span>؛ وتقع السنوات الأحدث أعلى بمقدار <span class="math inline">\(0.757\)</span> ميل لكل غالون لكل سنة.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto, b and m_w from Section 5.2 (run that code first).
+pal &lt;- colorRampPalette(c(&quot;#2c7bb6&quot;, &quot;#e6862a&quot;, &quot;#d7191c&quot;))(13)
+plot(auto$w, auto$mpg, pch = 16, col = adjustcolor(pal[auto$model_year - 69], 0.6),
+     xlab = &quot;Weight (1000 lb)&quot;, ylab = &quot;Fuel economy (mpg)&quot;)
+for (yy in c(70, 76, 82))
+  abline(a = b[1] + b[3] * yy, b = b[2], lwd = 2, col = pal[yy - 69])
+abline(m_w, lwd = 2, lty = 2)
+legend(&quot;topright&quot;, c(&quot;1970&quot;, &quot;1976&quot;, &quot;1982&quot;, &quot;weight only&quot;), lwd = 2,
+       lty = c(1, 1, 1, 2), col = c(pal[c(1, 7, 13)], &quot;black&quot;), bty = &quot;n&quot;)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses y, w, yr, b and ls_fit from Section 5.2 (run that code first).
+import matplotlib.pyplot as plt
+from matplotlib.colors import LinearSegmentedColormap
+
+cmap = LinearSegmentedColormap.from_list(&quot;years&quot;, [&quot;#2c7bb6&quot;, &quot;#e6862a&quot;, &quot;#d7191c&quot;])
+fig, ax = plt.subplots(figsize=(6.5, 4.2))
+sc = ax.scatter(w, y, c=yr, cmap=cmap, s=12, alpha=0.7)
+grid = np.linspace(w.min(), w.max(), 100)
+for yy in (70, 76, 82):
+    ax.plot(grid, b[0] + b[1] * grid + b[2] * yy, linewidth=2,
+            color=cmap((yy - 70) / 12), label=f&quot;19{yy}&quot;)
+s = ls_fit(y, w)[&quot;b&quot;]
+ax.plot(grid, s[0] + s[1] * grid, &quot;k--&quot;, linewidth=2, label=&quot;weight only&quot;)
+fig.colorbar(sc, ax=ax, label=&quot;Model year&quot;)
+ax.set_xlabel(&quot;Weight (1000 lb)&quot;); ax.set_ylabel(&quot;Fuel economy (mpg)&quot;)
+ax.legend(frameon=False)
+plt.tight_layout()
+plt.show()</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-2-1-fig1.png" alt="اقتصاد الوقود مقابل الوزن، والألوان بحسب سنة الطراز. الخطوط المتصلة: النموذج الملائَم بمتنبئين عند سنوات الطراز 1970 و1976 و1982 (الميل −6.66). الخط المتقطع: الانحدار البسيط على الوزن وحده (الميل −7.68)." loading="lazy" width="900" height="595">
+<figcaption>
+اقتصاد الوقود مقابل الوزن، والألوان بحسب سنة الطراز. الخطوط المتصلة: النموذج الملائَم بمتنبئين عند سنوات الطراز 1970 و1976 و1982 (الميل <span dir="ltr" style="white-space:nowrap">−6.66</span>). الخط المتقطع: الانحدار البسيط على الوزن وحده (الميل <span dir="ltr" style="white-space:nowrap">−7.68</span>).
+</figcaption>
+</figure>
+</details>
+</div>
+<p>لاحظ أن خط عام 1982 يمتد إلى 5000 رطل مع أنه لا توجد سيارة من عام 1982 يزيد وزنها على نحو 3000 رطل؛ وسنعود إلى ذلك أدناه. ويبيّن الشكل أيضًا ما <strong>يفترضه</strong> النموذج: ميل الوزن نفسه في كل سنة، وخطوطًا مستقيمة. وكلا الأمرين موضع شك، لأن البيانات ما زالت منحنية (الدرس 1.9). وتخفف التفاعلات (الدرس 2.10) والحدود كثيرة الحدود (الدرس 2.11) هذين الافتراضين.</p>
+<h3 data-number="5.4" id="hidden-extrapolation-1"><span class="header-section-number">5.4</span> الاستقراء الخارجي الخفي</h3>
+<p>المديان المنفصلان هما <span dir="ltr" style="white-space:nowrap">1613–5140</span> رطلًا للوزن و<span dir="ltr" style="white-space:nowrap">1970–1982</span> لسنة الطراز. وتقع سيارة وزنها 4500 رطل من عام 1982 داخل المديين، ويتنبأ لها النموذج بقيمة <span class="math inline">\(17.9\)</span> ميل لكل غالون. لكن أثقل سيارة من عام 1982 في البيانات تزن 3035 رطلًا، ولا تزن أكثر من 3500 رطل إلا سيارة واحدة من الأعوام <span dir="ltr" style="white-space:nowrap">1980–1982</span>: فقد اختفت السيارات الثقيلة من سنوات الطراز المتأخرة. فالتنبؤ استقراء خارجي في جزء خالٍ من مستوي (الوزن، السنة)، ولا يدعمه إلا افتراض أن المستوى الملائَم يمتد إلى هناك.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto and b from Section 5.2 (run that code first).
+sum(b * c(1, 4.5, 82))                                          # 4500-lb car, 1982
+max(auto$weight[auto$model_year == 82])
+sum(auto$model_year &gt;= 80 &amp; auto$weight &gt; 3500)
+plot(auto$model_year, auto$weight, xlab = &quot;Model year&quot;, ylab = &quot;Weight (lb)&quot;)
+points(82, 4500, pch = 4, cex = 2, lwd = 3, col = &quot;red&quot;)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses auto, w, yr and b from Section 5.2 (run that code first).
+print(f&quot;prediction for a 4500-lb 1982 car: {b @ [1, 4.5, 82]:.2f} mpg&quot;)
+print(&quot;heaviest 1982 car:&quot;, auto.loc[auto.model_year == 82, &quot;weight&quot;].max(), &quot;lb&quot;)
+print(&quot;cars from 1980-82 above 3500 lb:&quot;, int(((yr &gt;= 80) &amp; (w &gt; 3.5)).sum()))</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>prediction for a 4500-lb 1982 car: 17.85 mpg
+heaviest 1982 car: 3035.0 lb
+cars from 1980-82 above 3500 lb: 1</code></pre>
+</details>
+</div>
+<h3 data-number="5.5" id="interpretation-in-context"><span class="header-section-number">5.5</span> التفسير في السياق</h3>
+<blockquote>
+<p>بين السيارات الـ 398 في بيانات Auto MPG (سنوات الطراز <span dir="ltr" style="white-space:nowrap">1970–1982</span>)، تختلف سيارات سنة الطراز نفسها التي يختلف وزنها بمقدار 1000 رطل بنحو 6.7 ميل لكل غالون في المتوسط في اقتصاد الوقود؛ ومن دون التعديل لسنة الطراز يكون الفرق 7.7 ميل لكل غالون، لأن السيارات الأثقل في هذه البيانات تميل إلى أن تكون أقدم. ويفسر الوزن وسنة الطراز معًا 81% من تباين اقتصاد الوقود. وهذه ارتباطات معدَّلة في بيانات رصدية، وهي صالحة داخل منطقة الأوزان والسنوات المشاهدة فعلًا، وما زال النموذج يتجاهل الانحناء الذي رأيناه في الدرس 1.9.</p>
+</blockquote>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«معامل الوزن هو أثر الوزن في mpg.»</strong> بل هو الارتباط المعدَّل للمتنبئات الأخرى <em>الموجودة في النموذج</em>. والمتغيرات المتروكة خارجه غير مثبَّتة، والبيانات رصدية.</li>
+<li><strong>«إذا كان النموذج صحيحًا فلا ينبغي أن تغيّر إضافة متنبئ المعاملات الأخرى.»</strong> تتغير التقديرات كلما كان المتنبئ المضاف مرتبطًا بالمتنبئات الموجودة وكان معامله غير صفري (النظرية 2.1.1). والمعاملان يجيبان عن سؤالين مختلفين.</li>
+<li><strong>«الميل البسيط كان خطأ.»</strong> بل يصف <span class="math inline">\(E(y \mid x_1)\)</span> وصفًا صحيحًا، أي الفرق المتوسط بين سيارات تختلف في الوزن مهما كانت سنتها. والميل المناسب يعتمد على السؤال.</li>
+<li><strong>«إذا كانت قيمة كل متنبئ داخل مداها المشاهد فلا يوجد استقراء خارجي.»</strong> المنطقة المهمة هي المنطقة المشتركة (الاستقراء الخارجي الخفي).</li>
+<li><strong>«ارتفاع <span class="math inline">\(R^2\)</span> يبيّن أن المعاملات المعدَّلة سببية.»</strong> يقيس <span class="math inline">\(R^2\)</span> الملاءمة، لا صحة التفسير السببي.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li>في الانحدار المتعدد <span class="math inline">\(\beta_j\)</span> هو الفرق في متوسط الاستجابة لكل وحدة من <span class="math inline">\(x_j\)</span> <strong>بين وحدات لها القيم نفسها للمتنبئات الأخرى في النموذج</strong>.</li>
+<li>يختلف الميل الهامشي عن الجزئي بجزء غير مباشر: <span class="math inline">\(\tilde\beta_1 = \hat\beta_1 + \hat\beta_2\hat\delta\)</span>، بالضبط، في كل عيّنة.</li>
+<li>لا تترك إضافة متنبئ الميل كما هو إلا إذا كان المتنبئان غير مترابطين في العيّنة أو كان المعامل الجديد صفرًا.</li>
+<li>تمركز جميع المتنبئات يجعل الحد الثابت متوسط الاستجابة لوحدة نموذجية.</li>
+<li>افحص المنطقة المشتركة للمتنبئات قبل التنبؤ أو التفسير: فالاستقراء الخارجي الخفي لا يظهر في المديات المنفصلة.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a.-conceptual"><span class="header-section-number">8.1</span> أ. مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). للملاءمة <span class="esa-long-math"><span class="math inline">\(\widehat{\text{mpg}} = -14.20 - 6.66\,\text{weight (1000 lb)} + 0.757\,\text{model year}\)</span>،</span> بيّن هل كل قول صحيح، وصحّح غير الصحيح. <span dir="ltr" style="white-space:nowrap">(a)</span> «بين سيارات سنة الطراز نفسها، اقتصاد الوقود في السيارات الأثقل أقل في المتوسط، بنحو 6.7 ميل لكل غالون لكل 1000 رطل.» <span dir="ltr" style="white-space:nowrap">(b)</span> «إذا خفّضت شركة وزن سيارة بمقدار 1000 رطل فسيرتفع اقتصاد وقودها بمقدار 6.66 ميل لكل غالون.» <span dir="ltr" style="white-space:nowrap">(c)</span> «لأن ميل الوزن تغيّر من <span dir="ltr" style="white-space:nowrap">−7.68</span> إلى <span dir="ltr" style="white-space:nowrap">−6.66</span> عند إضافة سنة الطراز، كان الانحدار البسيط متحيزًا ولا ينبغي ذكره.» <span dir="ltr" style="white-space:nowrap">(d)</span> «يتنبأ النموذج بقيمة <span dir="ltr" style="white-space:nowrap">−14.20</span> ميل لكل غالون لسيارة بلا وزن.»</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<ol type="a">
+<li>صحيح. <span dir="ltr" style="white-space:nowrap">(b)</span> غير صحيح: هو قول سببي عن سيارة واحدة من بيانات رصدية؛ والصيغة الصحيحة هي <span dir="ltr" style="white-space:nowrap">(a)</span>. <span dir="ltr" style="white-space:nowrap">(c)</span> غير صحيح: يصف الميل البسيط الفرق المتوسط غير المعدَّل وصفًا صحيحًا؛ وهو يجيب عن سؤال مختلف. وكونه «متحيزًا» أو لا يعتمد على الكمية التي نريد تقديرها (الدرس 2.5). <span dir="ltr" style="white-space:nowrap">(d)</span> شكليًا فقط: القيمة الملائَمة عند الوزن 0 وسنة الطراز 0 (1900) استقراء خارجي لا معنى له؛ فالحد الثابت يحدد موضع المستوى فحسب.</li>
+</ol>
+</details>
+<p><strong>أ.2</strong> (★★). تجري دراسة انحدارًا للراتب السنوي على سنوات الخبرة والعمر لموظفين أعمارهم <span dir="ltr" style="white-space:nowrap">25–60</span> سنة. اشرح معنى معامل الخبرة. ولماذا قد يكون تقديره غير دقيق؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>هو الفرق في متوسط الراتب لكل سنة خبرة إضافية <strong>بين موظفين من العمر نفسه</strong>. والخبرة والعمر مرتبطان ارتباطًا قويًا، فيكون تغيّر الخبرة بين أصحاب العمر نفسه محدودًا (وهو يعكس مثلًا بداية مهنية متأخرة أو انقطاعًا عن العمل). فلا تحتوي البيانات إلا على معلومات قليلة عن هذه المقارنة، ويكون الخطأ المعياري كبيرًا. ويجعل الدرس 2.5 ذلك دقيقًا: يكبر <span class="math inline">\(\operatorname{Var}(\hat\beta_j)\)</span> بالعامل <span class="math inline">\(1/(1 - R_j^2)\)</span>، وهو عامل تضخم التباين.</p>
+</details>
+<h3 data-number="8.2" id="b.-mathematical"><span class="header-section-number">8.2</span> ب. رياضية</h3>
+<p><strong>ب.1</strong> (★★). بيّن أنه بعد تبادل دوري المتنبئين <span class="math inline">\(\tilde\beta_2 = \hat\beta_2 + \hat\beta_1\hat\gamma\)</span>، حيث <span class="math inline">\(\tilde\beta_2\)</span> ميل <span class="math inline">\(y\)</span> على <span class="math inline">\(x_2\)</span>، و<span class="math inline">\(\hat\gamma = S_{12}/S_{22}\)</span> ميل <span class="math inline">\(x_1\)</span> على <span class="math inline">\(x_2\)</span>. وتحقق عدديًا لسنة الطراز في المثال المحلول.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>تحقق البواقي <span class="math inline">\(\sum_i (x_{i2} - \bar x_2)e_i = 0\)</span> (المعادلة الطبيعية لـ <span class="math inline">\(b_2\)</span>). وبضرب الصيغة المتمركزة في <span class="math inline">\(x_{i2} - \bar x_2\)</span> والجمع نحصل على <span class="math inline">\(S_{2y} = \hat\beta_1 S_{12} + \hat\beta_2 S_{22}\)</span>؛ ثم اقسم على <span class="math inline">\(S_{22}\)</span>. عدديًا: <span class="math inline">\(\hat\gamma = -0.07021\)</span> ألف رطل لكل سنة، و<span class="esa-long-math"><span class="math inline">\(0.75657 + (-6.66388)(-0.07021) = 0.75657 + 0.46787 = 1.22444\)</span>،</span> وهو الميل البسيط على السنة.</p>
+</details>
+<p><strong>ب.2</strong> (★★). باستخدام المعادلتين <span class="math inline">\(S_{1y} = \hat\beta_1 S_{11} + \hat\beta_2 S_{12}\)</span> و<span class="math inline">\(S_{2y} = \hat\beta_1 S_{12} + \hat\beta_2 S_{22}\)</span>، أوجد <span class="math inline">\(\hat\beta_1\)</span> وبيّن أن <span class="math display">\[
+\hat\beta_1 = \frac{S_{22}S_{1y} - S_{12}S_{2y}}{S_{11}S_{22} - S_{12}^2} .
+\]</span> متى يكون المقام صفرًا، وما معنى ذلك؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>اضرب المعادلة الأولى في <span class="math inline">\(S_{22}\)</span> والثانية في <span class="math inline">\(S_{12}\)</span> ثم اطرح: <span class="esa-long-math"><span class="math inline">\(S_{22}S_{1y} - S_{12}S_{2y} = \hat\beta_1(S_{11}S_{22} - S_{12}^2)\)</span>.</span> والمقام يساوي <span class="math inline">\(S_{11}S_{22}(1 - r_{12}^2)\)</span>، وهو صفر إذا وفقط إذا كان <span class="math inline">\(|r_{12}| = 1\)</span> (أو كان أحد المتنبئين ثابتًا)، أي إن <span class="math inline">\(x_2\)</span> دالة خطية تامة في <span class="math inline">\(x_1\)</span>. وعندئذ لا يمكن فصل الميلين: إذ تعطي أزواج <span class="math inline">\((\hat\beta_1, \hat\beta_2)\)</span> لا نهائية العدد الملاءمة نفسها. وهذه هي التعددية الخطية التامة (شرط الرتبة الكاملة، الدرس 2.3)؛ أما الاقتراب منها فيجعل المقام صغيرًا والتقديرات غير مستقرة (الدرس 3.6).</p>
+</details>
+<p><strong>ب.3</strong> (★★). أنشئ مثالًا عدديًا صغيرًا (أو صف آلية) يكون فيه الميل البسيط لـ <span class="math inline">\(y\)</span> على <span class="math inline">\(x_1\)</span> موجبًا والميل الجزئي عند تثبيت <span class="math inline">\(x_2\)</span> سالبًا. واستخدم النظرية 2.1.1 لذكر الشرط على <span class="math inline">\(\hat\beta_2\)</span> و<span class="math inline">\(\hat\delta\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>يتطلب انعكاس الإشارة <span class="math inline">\(\hat\beta_1 &lt; 0 &lt; \tilde\beta_1 = \hat\beta_1 + \hat\beta_2\hat\delta\)</span>، أي <span class="math inline">\(\hat\beta_2\hat\delta &gt; |\hat\beta_1|\)</span>: يجب أن يرتبط <span class="math inline">\(x_2\)</span> بقوة بكل من <span class="math inline">\(y\)</span> و<span class="math inline">\(x_1\)</span>، بإشارتين تجعلان حاصل الضرب موجبًا وكبيرًا. مثال: <span class="math inline">\(x_1\)</span> = ساعات الدراسة، و<span class="math inline">\(x_2\)</span> = ضعف سابق في المادة، و<span class="math inline">\(y\)</span> = زمن إنهاء الامتحان. فالطلاب الأضعف يدرسون أكثر (<span class="math inline">\(\hat\delta &gt; 0\)</span>) ويحتاجون إلى وقت أطول (<span class="math inline">\(\hat\beta_2 &gt; 0\)</span>)؛ وبين الطلاب ذوي الضعف السابق نفسه ترتبط الدراسة الأكثر بزمن أقل (<span class="math inline">\(\hat\beta_1 &lt; 0\)</span>)، أما هامشيًا فقد يكون الارتباط موجبًا. نسخة عددية: <span class="math inline">\(x_1 = (1, 2, 3, 4)\)</span> و<span class="math inline">\(x_2 = (0, 1.2, 1.9, 3.1)\)</span> و<span class="math inline">\(y = 5 - x_1 + 3x_2\)</span> (بلا حد خطأ). تستعيد الملاءمة بمتنبئين <span class="math inline">\(\hat\beta_1 = -1\)</span> و<span class="math inline">\(\hat\beta_2 = 3\)</span> بالضبط؛ و<span class="math inline">\(\hat\delta = 1.0\)</span>، إذن <span class="esa-long-math"><span class="math inline">\(\tilde\beta_1 = -1 + 3 \times 1.0 = 2.0 &gt; 0\)</span>.</span> (يجب ألا يكون <span class="math inline">\(x_2\)</span> دالة خطية تامة في <span class="math inline">\(x_1\)</span>، وإلا تعذر فصل الميلين الجزئيين؛ التمرين ب.2.)</p>
+</details>
+<h3 data-number="8.3" id="c.-computational"><span class="header-section-number">8.3</span> ج. حسابية</h3>
+<p><strong>ج.1</strong> (★). لائم mpg على التسارع (الثواني اللازمة من 0 إلى 60 ميلًا في الساعة؛ والأكبر = الأبطأ) وحده، ثم مع الوزن. اذكر ميلي التسارع، واشرح التغيّر بالنظرية 2.1.1، وفسّر الميل المعدَّل.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>وحده: <span class="math inline">\(\tilde\beta = 1.191\)</span> ميل لكل غالون لكل ثانية (<span class="math inline">\(R^2 = 0.177\)</span>). مع الوزن: <span class="math inline">\(\hat\beta_{\text{acc}} = 0.251\)</span> (الخطأ المعياري 0.086، <span class="math inline">\(t = 2.91\)</span>)، و<span class="math inline">\(\hat\beta_{\text{w}} = -7.336\)</span>، و<span class="math inline">\(R^2 = 0.698\)</span>. وميل الوزن على التسارع <span class="math inline">\(-0.1282\)</span> ألف رطل لكل ثانية (السيارات الأبطأ أخف)، و<span class="esa-long-math"><span class="math inline">\(0.251 + (-7.336)(-0.1282) = 0.251 + 0.940 = 1.191\)</span>.</span> فمعظم الارتباط الهامشي يعود إلى الوزن: السيارات بطيئة التسارع خفيفة، والسيارات الخفيفة اقتصادية. وبين السيارات ذات الوزن نفسه لا يرافق ثانيةً إضافية من زمن التسارع إلا متوسط اقتصاد وقود أعلى بمقدار 0.25 ميل لكل غالون.</p>
+</details>
+<p><strong>ج.2</strong> (★★). للسيارات الـ 392 التي سُجلت قوة محركها، لائم mpg على الوزن (1000 رطل) والقوة (100 حصان)، كلًا على حدة ثم معًا. قارن الميول وقيم <span class="math inline">\(R^2\)</span>، وتحقق من النظرية 2.1.1 للقوة. وماذا توحي النتائج عن فصل دوري الوزن والقوة؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>الوزن وحده: <span class="math inline">\(-7.647\)</span> (<span class="math inline">\(R^2 = 0.693\)</span>). القوة وحدها: <span class="math inline">\(-15.784\)</span> لكل 100 حصان (<span class="math inline">\(R^2 = 0.606\)</span>). معًا: الوزن <span class="math inline">\(-5.794\)</span> (الخطأ المعياري 0.502)، والقوة <span class="math inline">\(-4.730\)</span> (الخطأ المعياري 1.109)، و<span class="math inline">\(R^2 = 0.706\)</span>. وميل الوزن على القوة <span class="math inline">\(1.9078\)</span> ألف رطل لكل 100 حصان، و<span class="esa-long-math"><span class="math inline">\(-4.730 + (-5.794)(1.9078) = -15.784\)</span>.</span> والوزن والقوة مرتبطان ارتباطًا قويًا (<span class="math inline">\(r = 0.865\)</span>)، ولذلك فمعظم الميل الهامشي للقوة غير مباشر، ولا تحسّن الملاءمة المشتركة <span class="math inline">\(R^2\)</span> إلا قليلًا مقارنةً بالوزن وحده، وللميلين المنفصلين أخطاء معيارية أكبر منها في نموذج الوزن + السنة. ويدرس الدرس 3.6 ما تفعله المتنبئات شديدة الارتباط بالتقديرات.</p>
+</details>
+<p><strong>ج.3</strong> (★). ارسم الوزن مقابل سنة الطراز وعلّم النقطة (4500 رطل، 1982). ثم تنبأ بقيمة mpg عند (2500 رطل، 1982) وقارنها بالتنبؤ عند (4500 رطل، 1982). أي التنبؤين تدعمه البيانات أكثر، ولماذا؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>التنبؤان: 31.2 ميل لكل غالون عند (2500 رطل، 1982) و17.9 ميل لكل غالون عند (4500 رطل، 1982). يقع الأول داخل سحابة سيارات عام 1982 (الأوزان <span dir="ltr" style="white-space:nowrap">1965–3035</span> رطلًا)؛ ويقع الثاني في منطقة بلا بيانات، مع أن 4500 رطل و1982 كلًا منهما داخل مداه. فالأول وحده تدعمه مشاهدات قريبة؛ أما الثاني فيعتمد كليًا على افتراض أن المستوى، بميل وزن مشترك لكل السنوات، يمتد إلى السيارات الحديثة الثقيلة.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Weisberg, S. (2014). <em>Applied Linear Regression</em> (4th ed.). Wiley. — Chapter 3, Multiple Regression.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 6, Multiple Regression I, and Chapter 7, Multiple Regression II.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 3, Multiple Linear Regression.</span></li>
+<li style="overflow-wrap:anywhere"><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-1/case-study/">→ الدرس 1.9: دراسة حالة</a> <a class="btn" href="/ar/courses/regression/module-2/matrix-formulation/">التالي: الدرس 2.2 ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Formulas run from left to right in the Arabic text, also when they scroll. */
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  /* Long formulas inside a sentence: on phones they get their own line and scroll sideways; on wide screens nothing changes. */
+  @media (max-width:760px){.esa-course-lesson .esa-long-math{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;margin:.35rem 0;padding:.1rem 0}}
+</style>

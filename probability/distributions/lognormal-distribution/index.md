@@ -396,6 +396,16 @@ math: true
       This transformation often simplifies statistical analysis.
     </p>
 
+    <div class="concept-box">
+
+      <strong>Take care on the way back:</strong>
+
+      <p>
+        If you average the logarithms and then apply the exponential function, you estimate the median e<sup>μ</sup>, not the mean. For σ = 0.5 the mean is 1.13 times the median, for σ = 1 it is 1.65 times the median. A budget needs the mean, because the total is the mean times the number of cases.
+      </p>
+
+    </div>
+
     <h2>Normal Versus Lognormal</h2>
 
     <div class="table-wrap">
@@ -546,6 +556,8 @@ math: true
         <li>The mean equals e<sup>μ + σ²/2</sup></li>
 
         <li>Log transformations often make skewed data approximately normal</li>
+
+        <li>The exponential of the mean logarithm estimates the median, not the mean</li>
 
         <li>Lognormal models are widely used in finance, economics, biology, and engineering</li>
 

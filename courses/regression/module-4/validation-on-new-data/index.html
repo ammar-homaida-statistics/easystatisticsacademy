@@ -1,0 +1,510 @@
+---
+layout: default
+title: "Validation on New Data — Regression Course, Lesson 4.4"
+description: "University-level lesson on validating a regression rule with new data: what is estimated, three sources of error, calibration, updating, a lab, R and Python."
+permalink: /courses/regression/module-4/validation-on-new-data/
+sidebar: false
+math: true
+learning_resource: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Course</span>
+      <span class="badge">Regression Analysis</span>
+      <span class="badge">Module 4 · Selection</span>
+      <span class="badge">Lesson 4.4</span>
+    </div>
+    <h1>Lesson 4.4 — Validation on New Data</h1>
+    {% include lab-noscript.html %}
+    <p class="lead">A rule that predicts well inside its own data can fail next year. How to test it on new cases, how to find out what is wrong, and how to repair it.</p>
+    <p class="muted-mini">Level: Intermediate · Study time: 50 min + exercises · Prerequisites: Lessons 2.3, 4.2 and 4.3 · Data: Auto MPG (UCI, CC BY 4.0)</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/courses/regression/module-4/">Module 4 lessons</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-4-4.py">Python script</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-4-4.R">R script</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol><li><a href="#learning-objectives">Learning objectives</a></li><li><a href="#motivation">Motivation</a></li><li><a href="#notation-for-this-lesson">Notation for this lesson</a></li><li><a href="#theory">Theory</a></li><li><a href="#worked-example">Worked example: the cars of 1979 to 1982</a></li><li><a href="#common-misconceptions">Common misconceptions</a></li><li><a href="#key-takeaways">Key takeaways</a></li><li><a href="#exercises">Exercises</a></li><li><a href="#references">References</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> Learning objectives</h2>
+<p>By the end of this lesson you will be able to:</p>
+<ol type="1">
+<li>say which error a validation on new data estimates, and how precise the estimate is;</li>
+<li>split the error on new data into noise, change of the population and estimation, and prove the formula;</li>
+<li>read the calibration line and the mean error, not only the RMSE;</li>
+<li>choose new data that match the way the rule will be used;</li>
+<li>update a rule with new data and test the update honestly.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> Motivation</h2>
+<p>Cross-validation (Lesson 4.2) hides a part of the data and predicts it from the rest. The hidden cases come from the same source as the others. But a rule is used <em>later</em> or <em>elsewhere</em>: for next year’s cars, for another hospital, for another country. Cross-validation cannot know what changes there.</p>
+<p>In this lesson we fit two rules to the cars of 1970 to 1978. By leave-one-out they are almost equally good. On the cars of 1979 to 1982 one of them has an error almost twice as large as the other. We ask what happened, how certain we are, and what to do.</p>
+<p>The simple version of the idea, one split into training and test data, is in the lesson <a href="/modeling/model-fit-comparison/train-vs-test/">Train vs Test</a>.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> Notation for this lesson</h2>
+<div class="table-wrap"><table>
+<caption>Symbols</caption>
+<thead>
+<tr class="header"><th scope="col">Symbol</th><th scope="col">Meaning</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><span class="math inline">\(\hat y(\mathbf{x})\)</span></td><td>prediction rule, fixed after the fit</td></tr>
+<tr class="even"><td><span class="math inline">\(m\)</span></td><td>number of new cases</td></tr>
+<tr class="odd"><td><span class="math inline">\(r_j = y_j - \hat y(\mathbf{x}_j)\)</span></td><td>error of the rule for new case <span class="math inline">\(j\)</span></td></tr>
+<tr class="even"><td><span class="math inline">\(\boldsymbol\beta,\ \sigma^2\)</span></td><td>coefficients and error variance in the population of the fit</td></tr>
+<tr class="odd"><td><span class="math inline">\(\boldsymbol\beta_*,\ \sigma_*^2\)</span></td><td>the same in the population of the new cases</td></tr>
+<tr class="even"><td><span class="math inline">\(\mathbf{S} = E(\mathbf{x}_0\mathbf{x}_0^\top)\)</span></td><td>mean products of the predictors of a new case, with the constant 1</td></tr>
+<tr class="odd"><td>RMSE</td><td>root of the mean of the <span class="math inline">\(r_j^2\)</span></td></tr>
+</tbody>
+</table></div>
+<p>The new cases play no part in the fit. This is the only rule that makes them “new”. If you look at them, change the model and look again, they are not new any more.</p>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> Theory</h2>
+<h3 data-number="4.1" id="what-is-estimated"><span class="header-section-number">4.1</span> What a validation estimates</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 4.4.1 (Mean squared error of a fixed rule)</strong>
+</p>
+<p>Let the rule be fixed, and let the <span class="math inline">\(m\)</span> new cases be independent draws from one population, independent of the data of the fit. Then the mean of the <span class="math inline">\(r_j^2\)</span> is unbiased for the expected squared error <span class="math inline">\(E(r^2)\)</span> of <em>this rule</em> in <em>this population</em>. Its variance is <span class="math inline">\(\operatorname{Var}(r^2)/m\)</span>. If <span class="math inline">\(r\)</span> is normal with mean <span class="math inline">\(b\)</span> and variance <span class="math inline">\(\tau^2\)</span>, then <span class="math display">\[\operatorname{Var}(r^2) = 2\tau^4 + 4b^2\tau^2.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>The <span class="math inline">\(r_j\)</span> are independent with one distribution, because the rule does not depend on the new cases. The mean and the variance of an average follow. For the normal case write <span class="math inline">\(r = b + \tau z\)</span> with <span class="math inline">\(z\)</span> standard normal. Then <span class="math inline">\(r^2 = b^2 + 2b\tau z + \tau^2 z^2\)</span>. The variances of <span class="math inline">\(z\)</span> and <span class="math inline">\(z^2\)</span> are 1 and 2, and their covariance is <span class="math inline">\(E(z^3) = 0\)</span>.</p>
+</details>
+<p>For normal errors without a mean error (<span class="math inline">\(b = 0\)</span>) the standard error of the RMSE is approximately <span class="math display">\[\operatorname{SE}(\text{RMSE}) \approx \frac{\text{RMSE}}{\sqrt{2m}}.\]</span> With 50 new cases this is 10% of the RMSE, with 200 cases 5%. Small validation samples cannot separate good rules from fairly good ones. Archer et al. (2021) give sample sizes for several measures at once.</p>
+<p>Compare this with cross-validation. It estimates the error for new cases from the <em>old</em> population. A validation estimates the error in the population that the new cases come from. If these are different, the two numbers answer different questions.</p>
+<h3 data-number="4.2" id="three-sources"><span class="header-section-number">4.2</span> Three sources of error</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 4.4.2 (Error in a changed population)</strong>
+</p>
+<p>The rule is a least-squares fit <span class="math inline">\(\hat y(\mathbf{x}) = \mathbf{x}^\top\hat{\boldsymbol\beta}\)</span> with full rank, <span class="math inline">\(E(\mathbf{y}) = \mathbf{X}\boldsymbol\beta\)</span> and <span class="math inline">\(\operatorname{Cov}(\mathbf{y}) = \sigma^2\mathbf{I}\)</span>. A new case is <span class="math inline">\(y_0 = \mathbf{x}_0^\top\boldsymbol\beta_* + \varepsilon_0\)</span>. It is independent of the old data, and given <span class="math inline">\(\mathbf{x}_0\)</span> the error <span class="math inline">\(\varepsilon_0\)</span> has mean 0 and variance <span class="math inline">\(\sigma_*^2\)</span>. Then <span class="math inline">\(E(r^2)\)</span>, over new samples of both kinds, is the sum of <strong>noise</strong> <span class="math inline">\(\sigma_*^2\)</span>, <strong>change</strong> <span class="math display">\[E\bigl[\{\mathbf{x}_0^\top(\boldsymbol\beta_* - \boldsymbol\beta)\}^2\bigr]\]</span> and <strong>estimation</strong> <span class="math display">\[\sigma^2\operatorname{tr}\bigl[(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{S}\bigr].\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>Write <span class="math display">\[r = \varepsilon_0 + \mathbf{x}_0^\top(\boldsymbol\beta_* - \boldsymbol\beta) - \mathbf{x}_0^\top(\hat{\boldsymbol\beta} - \boldsymbol\beta).\]</span> Given <span class="math inline">\(\mathbf{x}_0\)</span>, the first and the last term have mean 0 and are independent of each other, and the middle term is constant. So all cross terms vanish. The last term has the variance <span class="math inline">\(\sigma^2\mathbf{x}_0^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{x}_0\)</span>. This is a number, so it equals its trace, and its mean over <span class="math inline">\(\mathbf{x}_0\)</span> gives the third part.</p>
+</details>
+<ul>
+<li><strong>More old data reduce only the third part.</strong> They do not help against a change.</li>
+<li><strong>Other values of the predictors alone do no lasting harm, if the model is right.</strong> They enter only through the third part. This part is the average leverage of the new cases times σ² (Lesson 2.3).</li>
+<li><strong>If the model is only an approximation, new values of the predictors can also change β.</strong> The best straight line through a curve depends on where the cases lie. Then the second part is not 0, although the world is the same.</li>
+</ul>
+<h3 data-number="4.3" id="calibration"><span class="header-section-number">4.3</span> Calibration: where the error comes from</h3>
+<p>One number cannot tell a wrong level from a wrong slope or from plain noise. Regress the observed values of the new cases on their predictions. This gives the <strong>calibration line</strong>, with intercept <span class="math inline">\(a\)</span> and slope <span class="math inline">\(c\)</span>. For an ideal rule it is close to <span class="math inline">\(a = 0\)</span>, <span class="math inline">\(c = 1\)</span>.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>Theorem 4.4.3 (Parts of the validation error)</strong>
+</p>
+<p>Let <span class="math inline">\(\bar r\)</span> be the mean error, <span class="math inline">\(s_p^2\)</span> and <span class="math inline">\(s_y^2\)</span> the variances of predictions and observations (with divisor <span class="math inline">\(m\)</span>, <span class="math inline">\(s_p &gt; 0\)</span>), and <span class="math inline">\(\rho\)</span> their correlation in the validation sample. Then <span class="math display">\[\frac1m\sum_j r_j^2 = \bar r^2 + (1 - c)^2 s_p^2 + (1 - \rho^2)s_y^2.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+Derivation
+</summary>
+<p>The mean of the squares is <span class="math inline">\(\bar r^2\)</span> plus the variance of the <span class="math inline">\(r_j\)</span>. Write <span class="math inline">\(r_j = (y_j - c\hat y_j) + (c - 1)\hat y_j\)</span>. The first bracket is, up to a constant, the residual of the calibration line. It is uncorrelated with the predictions, and its variance is <span class="math inline">\((1 - \rho^2)s_y^2\)</span>. The variance of the second term is <span class="math inline">\((1 - c)^2 s_p^2\)</span>.</p>
+</details>
+<ul>
+<li><span class="math inline">\(\bar r^2\)</span>: the <strong>level</strong> is wrong. All predictions are too high or too low on average.</li>
+<li><span class="math inline">\((1 - c)^2 s_p^2\)</span>: the <strong>slope</strong> is wrong. With <span class="math inline">\(c &lt; 1\)</span> the predictions are too extreme. This is typical of a rule that was fitted to too few cases or chosen from too many candidates.</li>
+<li><span class="math inline">\((1 - \rho^2)s_y^2\)</span>: the scatter around the calibration line. No linear correction removes it.</li>
+</ul>
+<p>Be careful with <span class="math inline">\(R^2\)</span> on new data. It compares the error with the spread of the new responses. If the new cases are more alike than the old ones, <span class="math inline">\(R^2\)</span> falls although the errors are the same. For comparing data sets, use the RMSE in the units of the response.</p>
+<h3 data-number="4.4" id="which-data"><span class="header-section-number">4.4</span> Which new data?</h3>
+<div class="table-wrap"><table>
+<caption>What different checks imitate</caption>
+<thead>
+<tr class="header"><th scope="col">Check</th><th scope="col">New cases are</th><th scope="col">It cannot show</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>Random split</td><td>from the same source</td><td>changes of any kind; it also wastes data</td></tr>
+<tr class="even"><td>Cross-validation</td><td>from the same source</td><td>changes of any kind</td></tr>
+<tr class="odd"><td>Later period</td><td>from the same place, later</td><td>differences between places</td></tr>
+<tr class="even"><td>Other place</td><td>from another source</td><td>whether a third place is like the second</td></tr>
+</tbody>
+</table></div>
+<p>A random split is <strong>not</strong> a validation on a new population. For the same purpose, cross-validation or the bootstrap uses the data better (Steyerberg and Harrell, 2016). A split by time or by place asks a harder and more useful question. The best choice imitates the planned use: a rule for next year needs a later period.</p>
+<h3 data-number="4.5" id="updating"><span class="header-section-number">4.5</span> Updating a rule</h3>
+<p>If the validation shows a problem, there are three steps of increasing cost:</p>
+<ol type="1">
+<li><strong>Correct the level.</strong> Add the mean error to all predictions. This needs one new parameter.</li>
+<li><strong>Correct level and slope.</strong> Use the calibration line as the new prediction. This needs two.</li>
+<li><strong>Fit again</strong>, with the new data or with old and new data together.</li>
+</ol>
+<p>With few new cases the first step is often the best, because every estimated number adds variance (Lesson 4.3). In each case the updated rule is a <em>new rule</em>. The cases used for the update cannot also test it.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> Worked example: the cars of 1979 to 1982</h2>
+<h3 data-number="5.1" id="two-rules"><span class="header-section-number">5.1</span> Two rules from 1970 to 1978</h3>
+<p>The response is fuel consumption in gallons per 100 miles, as in Lessons 4.1 and 4.2. Low values are good. Both rules use weight (1000 lb) and horsepower (100 hp). The second also uses the model year. They are fitted to the 278 cars up to 1978.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto &lt;- transform(auto, gp100m = 100 / mpg, w = weight / 1000, hp = horsepower / 100, year = model_year - 76)
+old &lt;- subset(auto, model_year &lt;= 78); new &lt;- subset(auto, model_year &gt;= 79)
+
+rules &lt;- list(&quot;without year&quot; = lm(gp100m ~ w + hp, data = old),
+              &quot;with year&quot; = lm(gp100m ~ w + hp + year, data = old))
+for (name in names(rules)) {
+  fit &lt;- rules[[name]]
+  loo &lt;- sqrt(mean((resid(fit) / (1 - hatvalues(fit)))^2))
+  cat(sprintf(&quot;%s: coefficients %s, leave-one-out RMSE %.3f\n&quot;, name, paste(round(coef(fit), 3), collapse = &quot; &quot;), loo))
+}</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna()
+auto[&quot;gp100m&quot;] = 100 / auto[&quot;mpg&quot;]                        # gallons per 100 miles
+old, new = auto[auto[&quot;model_year&quot;] &lt;= 78], auto[auto[&quot;model_year&quot;] &gt;= 79]
+
+def design(d, year):                                      # weight and horsepower, with or without the year
+    X = [np.ones(len(d)), d[&quot;weight&quot;] / 1000, d[&quot;horsepower&quot;] / 100]
+    return np.column_stack(X + [d[&quot;model_year&quot;] - 76] if year else X)
+
+rules = {}
+for name, year in ((&quot;without year&quot;, False), (&quot;with year&quot;, True)):
+    X, y = design(old, year), old[&quot;gp100m&quot;].to_numpy()
+    b = np.linalg.lstsq(X, y, rcond=None)[0]
+    h = np.sum(X * np.linalg.solve(X.T @ X, X.T).T, axis=1)
+    loo = np.sqrt(np.mean(((y - X @ b) / (1 - h))**2))
+    rules[name] = b
+    print(f&quot;{name}: coefficients {np.round(b, 3)}, leave-one-out RMSE {loo:.3f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>without year: coefficients [0.327 1.185 1.134], leave-one-out RMSE 0.659
+with year: coefficients [ 0.215  1.31   0.712 -0.104], leave-one-out RMSE 0.610</code></pre>
+</details>
+</div>
+<p>The leave-one-out errors are 0.659 and 0.610. The year helps, but not much. Someone who prefers simple rules could well choose the first.</p>
+<h3 data-number="5.2" id="later-cars"><span class="header-section-number">5.2</span> The cars of 1979 to 1982</h3>
+<p>Now both rules predict the 114 later cars. They are not used for the fit.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>validate &lt;- function(y, p) {
+  r &lt;- y - p; line &lt;- unname(coef(lm(y ~ p)))
+  c(cars = length(y), RMSE = sqrt(mean(r^2)), &quot;mean error&quot; = mean(r),
+    &quot;SD of errors&quot; = sqrt(mean((r - mean(r))^2)), intercept = line[1], slope = line[2])
+}
+pred &lt;- lapply(rules, predict, newdata = new)
+print(round(sapply(pred, validate, y = new$gp100m), 3))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>def validate(y, p):
+    r = y - p
+    slope, intercept = np.polyfit(p, y, 1)
+    return {&quot;cars&quot;: len(y), &quot;RMSE&quot;: np.sqrt(np.mean(r**2)), &quot;mean error&quot;: r.mean(),
+            &quot;SD of errors&quot;: r.std(), &quot;intercept&quot;: intercept, &quot;slope&quot;: slope}
+
+y_new = new[&quot;gp100m&quot;].to_numpy()
+pred = {name: design(new, name == &quot;with year&quot;) @ b for name, b in rules.items()}
+print(pd.DataFrame({name: validate(y_new, p) for name, p in pred.items()}).round(3).to_string())</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>              without year  with year
+cars               114.000    114.000
+RMSE                 1.003      0.556
+mean error          -0.887     -0.274
+SD of errors         0.469      0.484
+intercept           -0.405      0.290
+slope                0.890      0.851</code></pre>
+</details>
+</div>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>old_par &lt;- par(mfrow = c(1, 2), mar = c(4, 4, 3, 1))
+for (name in names(pred)) {
+  plot(pred[[name]], new$gp100m, pch = 16, col = &quot;#0f766eb3&quot;, xlim = c(2, 7.3), ylim = c(2, 7.3),
+       xlab = &quot;predicted gallons per 100 miles&quot;, ylab = &quot;observed gallons per 100 miles&quot;, main = paste(&quot;Rule&quot;, name))
+  abline(0, 1, col = &quot;#334155&quot;, lwd = 1.6)
+  abline(lm(new$gp100m ~ pred[[name]]), col = &quot;#b45309&quot;, lty = 2, lwd = 2)
+}
+par(old_par)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>import matplotlib.pyplot as plt
+fig, axes = plt.subplots(1, 2, figsize=(10, 4.6), sharex=True, sharey=True)
+for ax, (name, p) in zip(axes, pred.items()):
+    ax.scatter(p, y_new, s=16, color=&quot;#0f766e&quot;, alpha=0.7)
+    line = np.array([2, 6.5])
+    ax.plot(line, line, color=&quot;#334155&quot;, linewidth=1.6, label=&quot;prediction = observation&quot;)
+    slope, intercept = np.polyfit(p, y_new, 1)
+    ax.plot(line, intercept + slope * line, color=&quot;#b45309&quot;, linestyle=&quot;--&quot;, linewidth=2, label=&quot;calibration line&quot;)
+    ax.set_title(f&quot;Rule {name}&quot;)
+    ax.set_xlabel(&quot;predicted gallons per 100 miles&quot;)
+axes[0].set_ylabel(&quot;observed gallons per 100 miles&quot;)
+axes[0].legend(loc=&quot;upper left&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-4-4-fig1.png" alt="Observed against predicted gallons per 100 miles for 114 cars of 1979 to 1982, one panel per rule. For the rule without year almost all points lie below the diagonal. For the rule with year they lie closer to it, but still more often below." loading="lazy" width="900" height="414">
+<figcaption>
+Solid: prediction equals observation. Dashed: calibration line. The rule without year (left) predicts too much for almost every car.
+</figcaption>
+</figure>
+</details>
+</div>
+<ul>
+<li><strong>Without year</strong> the RMSE rises from 0.659 to 1.003. The scatter of the errors is small (0.469). The problem is the level: the later cars need on average 0.89 gallons per 100 miles <em>less</em> than predicted. Check with Theorem 4.4.3: 0.887² + 0.469² = 1.007 = 1.003², up to rounding.</li>
+<li><strong>With year</strong> the RMSE is 0.556. This is even lower than the leave-one-out error of 0.610, and yet the rule has a problem: the mean error is −0.274. The later cars are lighter and vary less, and this hides the wrong level. <strong>The RMSE alone would have looked like a success.</strong></li>
+<li>Both calibration slopes are below 1 (0.890 and 0.851).</li>
+</ul>
+<p>Leave-one-out was not wrong. It answered another question: how well do the rules predict further cars of 1970 to 1978? Within those years a rule without the year describes the average year, and this is a fair compromise. The later years lie on one side of that average, so the errors all point in one direction.</p>
+<h3 data-number="5.3" id="how-certain"><span class="header-section-number">5.3</span> How certain is this?</h3>
+<p>The 114 cars are not 114 independent pieces of information, because cars of one maker resemble each other (Lesson 3.5). We therefore also calculate the standard error of the mean error by makers.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>maker &lt;- sub(&quot; .*&quot;, &quot;&quot;, new$car_name)
+same &lt;- c(vw = &quot;volkswagen&quot;, vokswagen = &quot;volkswagen&quot;, maxda = &quot;mazda&quot;, chevy = &quot;chevrolet&quot;, &quot;mercedes-benz&quot; = &quot;mercedes&quot;)
+maker &lt;- ifelse(maker %in% names(same), same[maker], maker)
+for (name in names(pred)) {
+  r &lt;- new$gp100m - pred[[name]]
+  m &lt;- length(r); g &lt;- length(unique(maker))
+  group &lt;- sqrt(g / (g - 1) * sum(tapply(r - mean(r), maker, sum)^2)) / m
+  rmse &lt;- sqrt(mean(r^2)); se &lt;- sd(r^2) / sqrt(m) / (2 * rmse)
+  cat(sprintf(&quot;%s: mean error %.3f, SE %.3f, SE by %d makers %.3f; RMSE %.3f, SE %.3f\n&quot;,
+              name, mean(r), sd(r) / sqrt(m), g, group, rmse, se))
+}
+print(round(cbind(sapply(pred, function(p) tapply(new$gp100m - p, new$model_year, mean)), cars = table(new$model_year)), 2))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>maker = new[&quot;car_name&quot;].str.split().str[0].replace(
+    {&quot;vw&quot;: &quot;volkswagen&quot;, &quot;vokswagen&quot;: &quot;volkswagen&quot;, &quot;maxda&quot;: &quot;mazda&quot;, &quot;chevy&quot;: &quot;chevrolet&quot;, &quot;mercedes-benz&quot;: &quot;mercedes&quot;})
+for name, p in pred.items():
+    r = y_new - p
+    m, g = len(r), maker.nunique()
+    simple = r.std(ddof=1) / np.sqrt(m)
+    group = np.sqrt(g / (g - 1) * np.sum(pd.Series(r - r.mean(), index=new.index).groupby(maker).sum()**2)) / m
+    rmse = np.sqrt(np.mean(r**2))
+    se = np.std(r**2, ddof=1) / np.sqrt(m) / (2 * rmse)
+    print(f&quot;{name}: mean error {r.mean():.3f}, SE {simple:.3f}, SE by {g} makers {group:.3f}; &quot;
+          f&quot;RMSE {rmse:.3f}, SE {se:.3f}&quot;)
+errors = pd.DataFrame({name: y_new - p for name, p in pred.items()}).groupby(new[&quot;model_year&quot;].to_numpy())
+print(errors.mean().assign(cars=errors.size()).round(2).to_string())</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>without year: mean error -0.887, SE 0.044, SE by 24 makers 0.061; RMSE 1.003, SE 0.046
+with year: mean error -0.274, SE 0.046, SE by 24 makers 0.065; RMSE 0.556, SE 0.044
+    without year  with year  cars
+79         -0.82      -0.35    29
+80         -1.01      -0.46    27
+81         -0.80      -0.15    28
+82         -0.93      -0.15    30</code></pre>
+</details>
+</div>
+<ul>
+<li>By makers the standard errors are about 40% larger: 0.061 and 0.065 instead of 0.044 and 0.046. Even so, the mean errors are 14.5 and 4.2 standard errors away from 0.</li>
+<li>Without year the mean error is large in each of the four years. With year it is −0.35 and −0.46 in 1979 and 1980, then −0.15. The change was not a steady trend, so a straight line in the year follows it only in part.</li>
+</ul>
+<p>These standard errors describe other cars of the same four years. They say nothing about 1983. For that we would need an assumption about the future, or new cars.</p>
+<h3 data-number="5.4" id="update"><span class="header-section-number">5.4</span> Update with 1979, test on 1980 to 1982</h3>
+<p>Suppose it is the end of 1979. We have 29 new cars and correct the level of each rule with their mean error. Then we test the corrected rules on the 85 cars of 1980 to 1982.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+R code
+</summary>
+<pre class="r"><code>first &lt;- new$model_year == 79
+for (name in names(pred)) {
+  r &lt;- new$gp100m - pred[[name]]
+  shift &lt;- mean(r[first]); before &lt;- r[!first]; after &lt;- before - shift
+  cat(sprintf(&quot;%s: shift %.3f; 1980 to 1982: RMSE %.3f before, %.3f after, mean error %.3f and %.3f\n&quot;,
+              name, shift, sqrt(mean(before^2)), sqrt(mean(after^2)), mean(before), mean(after)))
+}</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+Python code
+</summary>
+<pre class="python"><code>first = (new[&quot;model_year&quot;] == 79).to_numpy()
+for name, p in pred.items():
+    shift = np.mean(y_new[first] - p[first])
+    before, after = y_new[~first] - p[~first], y_new[~first] - p[~first] - shift
+    print(f&quot;{name}: shift {shift:.3f}; 1980 to 1982: RMSE {np.sqrt(np.mean(before**2)):.3f} before, &quot;
+          f&quot;{np.sqrt(np.mean(after**2)):.3f} after, mean error {before.mean():.3f} and {after.mean():.3f}&quot;)</code></pre>
+<p class="esa-output-label">
+Output
+</p>
+<pre class="esa-output"><code>without year: shift -0.815; 1980 to 1982: RMSE 1.024 before, 0.477 after, mean error -0.911 and -0.096
+with year: shift -0.348; 1980 to 1982: RMSE 0.547 before, 0.497 after, mean error -0.248 and 0.099</code></pre>
+</details>
+</div>
+<p>One number, estimated from 29 cars, brings the RMSE of the rule without year from 1.024 to 0.477. The other rule improves from 0.547 to 0.497. After the update the two rules are about equally good, as they were before 1979. The relation to weight and horsepower was still useful, only the level had moved.</p>
+<p>We calculated the correction from 1979 and the test from later cars. If we used all 114 cars for both, the mean error would be 0 by construction and would prove nothing.</p>
+<h3 data-number="5.5" id="validation-lab"><span class="header-section-number">5.5</span> Change the population yourself</h3>
+<div class="concept-box" id="esa-valid-lab" aria-labelledby="esa-valid-title" style="min-width:0;overflow-wrap:anywhere">
+<p class="esa-box-title" id="esa-valid-title"><strong>Interactive lab: a rule meets a new population</strong></p>
+<p>The old population has the line 2 + 2x and errors with standard deviation 1. The x values are evenly spaced between −1 and 1. In the new population x is normal with standard deviation 0.6, and you choose its mean and the changes of the line. The table shows the exact parts of Theorem 4.4.2.</p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+<label style="flex:1 1 130px">Old cases (10 to 400)<input id="esa-valid-n" type="number" min="10" max="400" step="1" value="50" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">New cases (10 to 1000)<input id="esa-valid-m" type="number" min="10" max="1000" step="1" value="50" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Mean of new x (−2 to 2)<input id="esa-valid-d" type="number" min="-2" max="2" step="any" value="0" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Change of intercept (−3 to 3)<input id="esa-valid-a" type="number" min="-3" max="3" step="any" value="0.5" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Change of slope (−3 to 3)<input id="esa-valid-c" type="number" min="-3" max="3" step="any" value="0" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">Random seed<input id="esa-valid-seed" type="number" min="1" max="2147483646" step="1" value="157" style="display:block;width:100%;max-width:150px"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-valid-new">New samples</button>
+<button type="button" class="btn btn-outline" id="esa-valid-reset">Reset</button>
+</div>
+<p id="esa-valid-status" role="status" aria-live="polite"></p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem">
+<figure style="margin:0;flex:1 1 260px;min-width:0;max-width:460px"><svg id="esa-valid-plot" viewBox="0 0 340 232" role="img" aria-label="Observed against predicted values" style="width:100%;height:auto"></svg>
+<figcaption>First validation sample (at most 300 points). Solid: prediction equals observation. Dashed orange: calibration line.</figcaption>
+</figure>
+<figure style="margin:0;flex:1 1 260px;min-width:0;max-width:460px"><svg id="esa-valid-bars" viewBox="0 0 340 228" role="img" aria-label="Histogram of the RMSE" style="width:100%;height:auto"></svg>
+<figcaption>RMSE in 2,000 pairs of a fit and a validation.</figcaption>
+</figure>
+</div>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Parts of the expected squared error">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>Expected squared error for a new case</caption>
+<thead><tr><th scope="col">Part</th><th scope="col">Value</th></tr></thead>
+<tbody id="esa-valid-table"></tbody>
+</table>
+</div>
+</div>
+<script src="/js/validation-lab.js" defer></script>
+<p>At the start the intercept has moved by 0.5. The expected squared error is 1.291: noise 1, change 0.250 and estimation 0.041. In 86.7% of the validations with 50 cases the mean error is clearly different from 0.</p>
+<ul>
+<li><strong>Only 10 new cases.</strong> The expected error is the same, but the RMSE of one validation can be anything from 0.72 to 1.53 (90% of cases), and the change is noticed in only 38.2%.</li>
+<li><strong>Another slope.</strong> Set the change of the intercept to 0 and the change of the slope to −1. The expected mean error is 0, but the change part is 0.360. Only the slope of the calibration line, 0.5 instead of 1, shows the problem.</li>
+<li><strong>Other x values, same line.</strong> Set both changes to 0 and the mean of x to 2. The change part is 0, but the estimation part grows from 0.041 to 0.271. This is extrapolation. With 10 old cases it is 1.170.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> Common misconceptions</h2>
+<div class="concept-box esa-callout-warning">
+<p class="esa-box-title">
+<strong>Misconceptions</strong>
+</p>
+<ul>
+<li><strong>“We split the data at random and validated the model on the second half, so it works elsewhere.”</strong> — Both halves come from one source. The split says nothing about other places or times.</li>
+<li><strong>“The error on new data is as low as in cross-validation, so all is well.”</strong> — The rule with year had a lower RMSE and still a clear mean error. Look at the calibration, too.</li>
+<li><strong>“The model has been validated.”</strong> — It has been checked in one population at one time. The next change can come tomorrow.</li>
+<li><strong>“A high error on new data proves that the model was overfitted.”</strong> — It can also come from a change of the population. Without year the rule had only three coefficients and 278 cars.</li>
+<li><strong>“The validation went badly, so we changed the model until it passed.”</strong> — Then the new data belong to the fit. A fresh test needs fresh data.</li>
+</ul>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> Key takeaways</h2>
+<ul>
+<li>A validation estimates the error of one fixed rule in one population. With 50 cases the RMSE has a standard error of about 10%.</li>
+<li>The error on new data is noise + change + estimation. More old data reduce only the last part.</li>
+<li>Report the RMSE, the mean error and the calibration line, with standard errors that respect groups.</li>
+<li>Choose new data that imitate the planned use: later, or elsewhere, not a random half.</li>
+<li>Often a correction of the level is enough. Test the updated rule on cases that were not used for the update.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> Exercises</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> A. Conceptual</h3>
+<p><strong>A.1</strong> (★). A clinic develops a rule with its patients of 2020 to 2023. It then checks the rule (a) by 10-fold cross-validation, (b) on its patients of 2024, (c) on patients of another clinic. Which question does each check answer?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>(a) How well the rule would predict further patients of the same clinic and the same years. (b) Whether it still works in this clinic one year later. (c) Whether it works in that other clinic. A third clinic may be different again.</p>
+</details>
+<p><strong>A.2</strong> (★★). A rule has a mean error of 0 and a calibration slope of 0.6 on new data. Describe the predictions for cases with very high and very low predicted values. Which kind of update helps?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The predictions are too extreme: too high for high predicted values and too low for low ones. The errors cancel on average. Correcting the level does nothing. The calibration line shrinks the predictions towards their mean, and this needs an estimate of the slope from enough new cases.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> B. Mathematical</h3>
+<p><strong>B.1</strong> (★★). No change of the population: <span class="math inline">\(\boldsymbol\beta_* = \boldsymbol\beta\)</span>, <span class="math inline">\(\sigma_*^2 = \sigma^2\)</span>, and the new cases have the same mean products as the old ones, <span class="math inline">\(\mathbf{S} = \mathbf{X}^\top\mathbf{X}/n\)</span>. Show that <span class="math inline">\(E(r^2) = \sigma^2(1 + k/n)\)</span> with <span class="math inline">\(k\)</span> coefficients.</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>The change part is 0. The estimation part is <span class="math display">\[\frac{\sigma^2}{n}\operatorname{tr}\bigl[(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{X}\bigr] = \frac{\sigma^2}{n}\operatorname{tr}(\mathbf{I}_k) = \frac{k\sigma^2}{n}.\]</span> This is the variance part of Theorem 4.3.2.</p>
+</details>
+<p><strong>B.2</strong> (★★). Derive the approximate standard error of the RMSE for normal errors with <span class="math inline">\(b = 0\)</span>. For which <span class="math inline">\(m\)</span> is it 3% of the RMSE?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>By Theorem 4.4.1 the mean square has the variance <span class="math inline">\(2\tau^4/m\)</span> around <span class="math inline">\(\tau^2\)</span>. The derivative of the square root at <span class="math inline">\(\tau^2\)</span> is <span class="math inline">\(1/(2\tau)\)</span>. The delta method gives the standard error <span class="math display">\[\frac{1}{2\tau}\cdot\tau^2\sqrt{\frac{2}{m}} = \frac{\tau}{\sqrt{2m}}.\]</span> Then <span class="math inline">\(1/\sqrt{2m} = 0.03\)</span> gives <span class="math inline">\(m = 555.6\)</span>, so 556 cases.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> C. Applied</h3>
+<p><strong>C.1</strong> (★★). Use Section 5.2. For the rule without year, which share of the mean squared error on the new cars comes from the level?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>0.887² = 0.787 of 1.003² = 1.006, so 78%. A correction of the level alone could therefore bring the RMSE down to about 0.47. The update in Section 5.4 reached 0.477 on other cars.</p>
+</details>
+<p><strong>C.2</strong> (★★). In the lab set the mean of new x to 0, the change of the intercept to 0 and the change of the slope to −1. In how many validations with 50 cases is the mean error clearly different from 0? Why is this not 0%, and what would you report?</p>
+<details class="esa-solution">
+<summary>
+Solution
+</summary>
+<p>In 12.9%. The expected mean error is 0, but each fitted rule has its own estimation error, and the limit of two standard errors is itself crossed by chance in about 5% of cases. The mean error is the wrong tool here. Report the calibration slope. It would be 0.5 if there were no estimation error.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> References</h2>
+<ul>
+<li>Archer, L., Snell, K. I. E., Ensor, J., Hudda, M. T., Collins, G. S., &amp; Riley, R. D. (2021). Minimum sample size for external validation of a clinical prediction model with a continuous outcome. <em>Statistics in Medicine</em>, 40(1), 133–146.</li>
+<li>Snee, R. D. (1977). Validation of regression models: Methods and examples. <em>Technometrics</em>, 19(4), 415–428.</li>
+<li>Steyerberg, E. W., &amp; Harrell, F. E. (2016). Prediction models need appropriate internal, internal–external, and external validation. <em>Journal of Clinical Epidemiology</em>, 69, 245–247.</li>
+<li>Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/courses/regression/module-4/bias-variance-tradeoff/">← Lesson 4.3: The Bias–Variance Tradeoff</a>
+      <a class="btn" href="/courses/regression/module-4/">Module 4 lessons →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+</style>

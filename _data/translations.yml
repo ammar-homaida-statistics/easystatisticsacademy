@@ -1463,3 +1463,18 @@
 - id: probability-summary
   en: /probability/summary/
   ar: /ar/probability/summary/
+- id: course-from-one-to-many-predictors
+  en: /courses/regression/module-2/from-one-to-many-predictors/
+  ar: /ar/courses/regression/module-2/from-one-to-many-predictors/
+- id: course-matrix-formulation
+  en: /courses/regression/module-2/matrix-formulation/
+  ar: /ar/courses/regression/module-2/matrix-formulation/
+- id: course-least-squares-matrix-form
+  en: /courses/regression/module-2/least-squares-matrix-form/
+  ar: /ar/courses/regression/module-2/least-squares-matrix-form/
+- id: regression-module-2-hub
+  en: /courses/regression/module-2/
+  ar: /ar/courses/regression/module-2/
+- id: probability-case-study
+  en: /probability/case-study/
+  ar: /ar/probability/case-study/

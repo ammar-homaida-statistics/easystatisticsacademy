@@ -88,8 +88,8 @@ structured_data: course
     <div class="card">
       <h3>الوحدة 2: الانحدار المتعدد</h3>
       <p>الصياغة المصفوفية، وخصائص مقدِّر المربعات الصغرى العادية، واختبارات الفرضيات، وتحليل التباين، والمتنبئات الفئوية.</p>
-      <p class="muted-mini">الحالة: مكتملة بالإنجليزية (12 درسًا)</p>
-      <a class="card-foot" href="/courses/regression/module-2/" hreflang="en">افتح الوحدة 2 (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: مكتملة بالإنجليزية (12 درسًا) · بالعربية 3 دروس (2.1 إلى 2.3)</p>
+      <a class="card-foot" href="/ar/courses/regression/module-2/">افتح الوحدة 2 ←</a>
     </div>
 
     <div class="card">
@@ -101,8 +101,8 @@ structured_data: course
 
     <div class="card">
       <h3>الوحدة 4: اختيار النموذج والتحقق منه</h3>
-      <p>معايير المعلومات، والتحقق المتقاطع، والمفاضلة بين التحيز والتباين.</p>
-      <p class="muted-mini">الحالة: قيد الإعداد · 3 دروس بالإنجليزية</p>
+      <p>معايير المعلومات، والتحقق المتقاطع، والمفاضلة بين التحيز والتباين، والتحقق على بيانات جديدة.</p>
+      <p class="muted-mini">الحالة: مكتملة بالإنجليزية (4 دروس)</p>
       <a class="card-foot" href="/courses/regression/module-4/" hreflang="en">افتح الوحدة 4 (بالإنجليزية) ←</a>
     </div>
 

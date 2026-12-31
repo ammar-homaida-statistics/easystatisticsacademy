@@ -40,6 +40,7 @@ translation_pair: probability-section
         <a class="btn" href="#blocks">Start Learning</a>
         <a class="btn btn-outline" href="/inference/">Next: Statistical Inference</a>
         <a class="btn btn-outline" href="/probability/summary/">Printable summary</a>
+        <a class="btn btn-outline" href="/probability/case-study/">Case study</a>
       </div>
 
       <!-- CALLOUT -->

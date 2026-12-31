@@ -35,6 +35,7 @@ translation_pair: probability-section
         <a class="btn" href="#blocks">ابدأ التعلّم</a>
         <a class="btn btn-outline" href="/ar/inference/">التالي: الاستدلال الإحصائي</a>
         <a class="btn btn-outline" href="/ar/probability/summary/">ملخص للطباعة</a>
+        <a class="btn btn-outline" href="/ar/probability/case-study/">دراسة حالة</a>
       </div>
 
       <div class="hero-highlight">
