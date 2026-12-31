@@ -1,0 +1,592 @@
+---
+layout: default
+title: "المربعات الصغرى بصيغة المصفوفات — مقرر الانحدار، الدرس 2.3"
+description: "درس بمستوى جامعي في المربعات الصغرى بالمصفوفات: المعادلات الطبيعية، والإسقاط، ومصفوفة القبعة، والرفع، ونقص الرتبة، وتحليل QR، مع R وPython."
+permalink: /ar/courses/regression/module-2/least-squares-matrix-form/
+lang: ar
+sidebar: false
+learning_resource: true
+translation_pair: course-least-squares-matrix-form
+math: true
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span> <span class="badge">تحليل الانحدار</span> <span class="badge">الوحدة 2 · الانحدار المتعدد</span> <span class="badge">الدرس 2.3</span>
+    </div>
+    <h1>الدرس 2.3 — المربعات الصغرى بصيغة المصفوفات</h1>
+    <p><a href="/courses/regression/module-2/least-squares-matrix-form/" lang="en" dir="ltr">English version</a></p>
+    <p class="lead">مقدِّر المربعات الصغرى لأي عدد من المتنبئات، وهندسته بوصفه إسقاطًا، ومصفوفة القبعة والرفع، وكيف تحسبه البرامج فعلًا.</p>
+    <p class="muted-mini">المستوى: متوسط · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: الدرسان 2.1 و2.2 · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/">دروس الوحدة 2</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-2-3.py">نص Python البرمجي</a>
+      <a class="btn btn-outline" href="/courses/regression/code/lesson-2-3.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example">مثال محلول</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تشتق المعادلات الطبيعية <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\hat{\boldsymbol\beta} = \mathbf{X}^\top\mathbf{y}\)</span> وتبرهن أن <span class="math inline">\(\hat{\boldsymbol\beta} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}\)</span> هو التقدير الوحيد بالمربعات الصغرى تحت الرتبة الكاملة؛</li>
+<li>تفسّر المربعات الصغرى بأنها الإسقاط المتعامد لـ <span class="math inline">\(\mathbf{y}\)</span> على فضاء أعمدة <span class="math inline">\(\mathbf{X}\)</span>؛</li>
+<li>تذكر خصائص مصفوفة القبعة <span class="math inline">\(\mathbf{H}\)</span> ومتجه البواقي وتبرهنها، ومنها <span class="math inline">\(\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}\)</span>؛</li>
+<li>تستعيد صيغ الانحدار البسيط من الوحدة 1 بوصفها الحالة <span class="math inline">\(p = 1\)</span>؛</li>
+<li>تشرح ما يحدث عندما يختل شرط الرتبة الكاملة، ولماذا تحسب البرامج <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> بتحليل QR لا بحساب معكوس <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span>.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>لاءم الدرس 2.1 متغير mpg على الوزن وسنة الطراز واكتفى بذكر التقديرات. وكتب الدرس 2.2 النموذج بالصيغة <span class="math inline">\(\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\varepsilon\)</span>. ويصل هذا الدرس بينهما: فهو يشتق المقدِّر لأي عدد من المتنبئات، ويبيّن أن له معنى هندسيًا بسيطًا، ويقدم <strong>مصفوفة القبعة</strong> التي تظهر من جديد في نظرية التوزيع في الدرس 2.4 وفي التشخيصات في الوحدة 3. ويعود أيضًا إلى السيارة التي تزن 4500 رطل من عام 1982 في الدرس 2.1 ويقيس مدى بعدها عن البيانات.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(S(\mathbf{b}) = (\mathbf{y} - \mathbf{X}\mathbf{b})^\top(\mathbf{y} - \mathbf{X}\mathbf{b})\)</span></td>
+<td>مجموع مربعات البواقي عند متجه مرشح <span class="math inline">\(\mathbf{b}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\hat{\boldsymbol\beta}\)</span>, <span class="math inline">\(\hat{\mathbf{y}} = \mathbf{X}\hat{\boldsymbol\beta}\)</span>, <span class="math inline">\(\mathbf{e} = \mathbf{y} - \hat{\mathbf{y}}\)</span></td>
+<td>تقدير المربعات الصغرى، والقيم الملائَمة، والبواقي</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{H} = \mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\)</span></td>
+<td>مصفوفة القبعة (الإسقاط)، <span class="math inline">\(n\times n\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(h_{ii}\)</span></td>
+<td>العنصر القطري رقم <span class="math inline">\(i\)</span> في <span class="math inline">\(\mathbf{H}\)</span>: <strong>رفع</strong> المشاهدة <span class="math inline">\(i\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span></td>
+<td>فضاء أعمدة <span class="math inline">\(\mathbf{X}\)</span>: جميع المتجهات <span class="math inline">\(\mathbf{X}\mathbf{b}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{X} = \mathbf{Q}\mathbf{R}\)</span></td>
+<td>تحليل QR: للمصفوفة <span class="math inline">\(\mathbf{Q}\)</span> (<span class="math inline">\(n\times(p+1)\)</span>) أعمدة متعامدة معيارية، و<span class="math inline">\(\mathbf{R}\)</span> مثلثية عليا</td>
+</tr>
+</tbody>
+</table></div>
+<p>الحروف الصغيرة الغامقة متجهات، والحروف الكبيرة الغامقة مصفوفات (معيار الرموز في المقرر).</p>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>الافتراضات المستخدمة في هذا الدرس</strong>
+</p>
+<p>النموذج هو <span class="math inline">\(\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\varepsilon\)</span> (<a href="/ar/courses/regression/module-2/matrix-formulation/">الدرس 2.2</a>)، مع</p>
+<ul>
+<li><strong>A0 (الرتبة الكاملة).</strong> <span class="math inline">\(\mathbf{X}\)</span> ثابتة وفيها <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = p + 1\)</span>.</li>
+<li><strong>A1 (دالة متوسط صحيحة).</strong> <span class="math inline">\(E(\boldsymbol\varepsilon) = \mathbf{0}\)</span>.</li>
+<li><strong><span dir="ltr" style="white-space:nowrap">A2–A3</span> (تباين ثابت، وأخطاء غير مترابطة).</strong> <span class="math inline">\(\operatorname{Cov}(\boldsymbol\varepsilon) = \sigma^2\mathbf{I}_n\)</span>.</li>
+<li><strong>A4 (الطبيعية).</strong> <span class="math inline">\(\boldsymbol\varepsilon \sim N_n(\mathbf{0}, \sigma^2\mathbf{I}_n)\)</span>.</li>
+</ul>
+<p><strong>لا يستخدم هذا الدرس إلا A0.</strong> فالمربعات الصغرى حساب على البيانات المشاهدة؛ ولا يلزم أي افتراض عن الأخطاء لتعريفها أو حسابها. وتدخل <span dir="ltr" style="white-space:nowrap">A1–A4</span> في الدرس 2.4. معنى كل افتراض: <a href="/ar/courses/regression/module-1/what-is-regression/#assumptions-and-what-they-are-used-for">الدرس 1.1، الافتراضات</a>.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<h3 data-number="4.1" id="the-least-squares-problem"><span class="header-section-number">4.1</span> مسألة المربعات الصغرى</h3>
+<p>تختار المربعات الصغرى <span class="math inline">\(\mathbf{b}\)</span> بحيث يكون أصغر ما يمكن <span class="math display">\[
+S(\mathbf{b}) = (\mathbf{y} - \mathbf{X}\mathbf{b})^\top(\mathbf{y} - \mathbf{X}\mathbf{b}) = \mathbf{y}^\top\mathbf{y} - 2\mathbf{b}^\top\mathbf{X}^\top\mathbf{y} + \mathbf{b}^\top\mathbf{X}^\top\mathbf{X}\mathbf{b},
+\]</span> وقد استخدمنا <span class="math inline">\(\mathbf{y}^\top\mathbf{X}\mathbf{b} = \mathbf{b}^\top\mathbf{X}^\top\mathbf{y}\)</span> (العدد المفرد يساوي منقوله). وبقواعد الاشتقاق في <a href="/ar/courses/regression/module-2/matrix-formulation/">الدرس 2.2</a>، <span class="math display">\[
+\frac{\partial S}{\partial\mathbf{b}} = -2\mathbf{X}^\top\mathbf{y} + 2\mathbf{X}^\top\mathbf{X}\mathbf{b} = \mathbf{0}
+\quad\Longleftrightarrow\quad
+\mathbf{X}^\top\mathbf{X}\,\mathbf{b} = \mathbf{X}^\top\mathbf{y} \qquad \text{(normal equations)}.
+\]</span></p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.3.1 (مقدِّر المربعات الصغرى) — تستخدم A0</strong>
+</p>
+<ol type="a">
+<li>للمعادلات الطبيعية حل واحد على الأقل دائمًا، وكل حل يجعل <span class="math inline">\(S(\mathbf{b})\)</span> أصغر ما يمكن.</li>
+<li>المتجه الملائَم <span class="math inline">\(\hat{\mathbf{y}} = \mathbf{X}\hat{\boldsymbol\beta}\)</span> هو نفسه لكل حل.</li>
+<li>تحت A0 يكون الحل وحيدًا: <span class="math display">\[
+\hat{\boldsymbol\beta} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}.
+\]</span></li>
+</ol>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p><em>الوجود.</em> يقع <span class="math inline">\(\mathbf{X}^\top\mathbf{y}\)</span> في فضاء أعمدة <span class="math inline">\(\mathbf{X}^\top\)</span>، وهو يساوي فضاء أعمدة <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> (لهما الرتبة نفسها، و<span class="math inline">\(\mathcal{C}(\mathbf{X}^\top\mathbf{X}) \subseteq \mathcal{C}(\mathbf{X}^\top)\)</span>). إذن النظام متسق.</p>
+<p><em>القيمة الصغرى (من دون تفاضل).</em> ليكن <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> حلًا للمعادلات الطبيعية. لأي <span class="math inline">\(\mathbf{b}\)</span>، <span class="esa-long-math"><span class="math inline">\(\mathbf{y} - \mathbf{X}\mathbf{b} = (\mathbf{y} - \mathbf{X}\hat{\boldsymbol\beta}) + \mathbf{X}(\hat{\boldsymbol\beta} - \mathbf{b})\)</span>.</span> وينعدم الحد المتقاطع لأن <span class="math inline">\((\hat{\boldsymbol\beta} - \mathbf{b})^\top\mathbf{X}^\top(\mathbf{y} - \mathbf{X}\hat{\boldsymbol\beta}) = 0\)</span> وفق المعادلات الطبيعية. إذن <span class="math display">\[
+S(\mathbf{b}) = S(\hat{\boldsymbol\beta}) + \lVert\mathbf{X}(\hat{\boldsymbol\beta} - \mathbf{b})\rVert^2 \ \ge\ S(\hat{\boldsymbol\beta}).
+\]</span></p>
+<p><em>وحدانية <span class="math inline">\(\hat{\mathbf{y}}\)</span>.</em> إذا كان <span class="math inline">\(\hat{\boldsymbol\beta}_1\)</span> و<span class="math inline">\(\hat{\boldsymbol\beta}_2\)</span> حلين للمعادلات الطبيعية بلغ كلاهما القيمة الصغرى، فتعطي المتطابقة أعلاه <span class="math inline">\(\lVert\mathbf{X}(\hat{\boldsymbol\beta}_1 - \hat{\boldsymbol\beta}_2)\rVert^2 = 0\)</span>، أي <span class="math inline">\(\mathbf{X}\hat{\boldsymbol\beta}_1 = \mathbf{X}\hat{\boldsymbol\beta}_2\)</span>.</p>
+<p><em>وحدانية <span class="math inline">\(\hat{\boldsymbol\beta}\)</span>.</em> تحت A0 تكون <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> قابلة للعكس (<a href="/ar/courses/regression/module-2/matrix-formulation/">التمهيدية 2.2.1، الدرس 2.2</a>)، فللمعادلات الطبيعية الحل الوحيد <span class="math inline">\((\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}\)</span>. وبصورة مكافئة، يفرض <span class="math inline">\(\mathbf{X}(\hat{\boldsymbol\beta}_1 - \hat{\boldsymbol\beta}_2) = \mathbf{0}\)</span> أن <span class="math inline">\(\hat{\boldsymbol\beta}_1 = \hat{\boldsymbol\beta}_2\)</span> عندما تكون أعمدة <span class="math inline">\(\mathbf{X}\)</span> مستقلة خطيًا.</p>
+</details>
+<p>مصفوفة المشتقات الثانية هي <span class="math inline">\(2\mathbf{X}^\top\mathbf{X}\)</span>، وهي موجبة التحديد تحت A0، وهذه طريقة التفاضل لرؤية أن النقطة الحرجة هي القيمة الصغرى الوحيدة. وحجة إكمال المربع أعلاه أقوى: فهي تعطي القيمة الصغرى الشاملة ومقدار الزيادة، <span class="math inline">\(\lVert\mathbf{X}(\hat{\boldsymbol\beta} - \mathbf{b})\rVert^2\)</span>، لأي <span class="math inline">\(\mathbf{b}\)</span> آخر.</p>
+<h3 data-number="4.2" id="geometry-least-squares-is-a-projection"><span class="header-section-number">4.2</span> الهندسة: المربعات الصغرى إسقاط</h3>
+<p>يقع كل متجه ملائَم ممكن <span class="math inline">\(\mathbf{X}\mathbf{b}\)</span> في فضاء الأعمدة <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span>، وهو فضاء جزئي بُعده <span class="math inline">\((p+1)\)</span> من <span class="math inline">\(\mathbb{R}^n\)</span>. وتختار المربعات الصغرى نقطة <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span> الأقرب إلى <span class="math inline">\(\mathbf{y}\)</span>. وتقول المعادلات الطبيعية <span class="math inline">\(\mathbf{X}^\top(\mathbf{y} - \hat{\mathbf{y}}) = \mathbf{0}\)</span>: أي إن متجه البواقي <strong>متعامد مع كل عمود من أعمدة <span class="math inline">\(\mathbf{X}\)</span></strong>. إذن <span class="math inline">\(\hat{\mathbf{y}}\)</span> هو الإسقاط المتعامد لـ <span class="math inline">\(\mathbf{y}\)</span> على <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span>، و<span class="math display">\[
+\hat{\mathbf{y}} = \mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y} = \mathbf{H}\mathbf{y},
+\qquad
+\mathbf{e} = (\mathbf{I}_n - \mathbf{H})\mathbf{y}.
+\]</span> والمصفوفة <span class="math inline">\(\mathbf{H}\)</span> «تضع القبعة على <span class="math inline">\(\mathbf{y}\)</span>». ويقيس عنصرها القطري <span class="math inline">\(h_{ii} = \partial\hat y_i/\partial y_i\)</span> مدى قوة جذب المشاهدة <span class="math inline">\(i\)</span> للملاءمة نحوها؛ ويسمى <strong>الرفع</strong>.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.3.2 (خصائص مصفوفة القبعة) — تستخدم A0</strong>
+</p>
+<ol type="a">
+<li><span class="math inline">\(\mathbf{H}\)</span> و<span class="math inline">\(\mathbf{I}_n - \mathbf{H}\)</span> متناظرتان ومتساويتا القوى، و<span class="math inline">\(\mathbf{H}(\mathbf{I}_n - \mathbf{H}) = \mathbf{0}\)</span>.</li>
+<li><span class="math inline">\(\mathbf{H}\mathbf{X} = \mathbf{X}\)</span> و<span class="math inline">\((\mathbf{I}_n - \mathbf{H})\mathbf{X} = \mathbf{0}\)</span>.</li>
+<li><span class="math inline">\(\operatorname{tr}(\mathbf{H}) = \operatorname{rank}(\mathbf{H}) = p + 1\)</span> و<span class="math inline">\(\operatorname{tr}(\mathbf{I}_n - \mathbf{H}) = n - p - 1\)</span>.</li>
+<li><span class="math inline">\(0 \le h_{ii} \le 1\)</span> لكل <span class="math inline">\(i\)</span>، و<span class="math inline">\(\sum_i h_{ii} = p + 1\)</span>، إذن متوسط الرفع هو <span class="math inline">\((p+1)/n\)</span>.</li>
+</ol>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<ol type="a">
+<li><span class="esa-long-math"><span class="math inline">\(\mathbf{H}^\top = \mathbf{X}[(\mathbf{X}^\top\mathbf{X})^{-1}]^\top\mathbf{X}^\top = \mathbf{H}\)</span></span> لأن معكوس المصفوفة المتناظرة متناظر؛ و<span class="esa-long-math"><span class="math inline">\(\mathbf{H}^2 = \mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top = \mathbf{H}\)</span>.</span> ثم <span class="esa-long-math"><span class="math inline">\((\mathbf{I} - \mathbf{H})^2 = \mathbf{I} - 2\mathbf{H} + \mathbf{H}^2 = \mathbf{I} - \mathbf{H}\)</span></span> و<span class="esa-long-math"><span class="math inline">\(\mathbf{H}(\mathbf{I} - \mathbf{H}) = \mathbf{H} - \mathbf{H}^2 = \mathbf{0}\)</span>.</span></li>
+<li><span class="esa-long-math"><span class="math inline">\(\mathbf{H}\mathbf{X} = \mathbf{X}(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{X} = \mathbf{X}\)</span>.</span></li>
+<li>بالخاصية الدورية لأثر المصفوفة، <span class="esa-long-math"><span class="math inline">\(\operatorname{tr}(\mathbf{H}) = \operatorname{tr}\bigl((\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{X}\bigr) = \operatorname{tr}(\mathbf{I}_{p+1}) = p + 1\)</span>؛</span> وللمصفوفة المتناظرة متساوية القوى تساوي الرتبة الأثر (<a href="/ar/courses/regression/module-2/matrix-formulation/">الدرس 2.2</a>، التمرين ب.3).</li>
+<li>من التناظر وتساوي القوى، <span class="esa-long-math"><span class="math inline">\(h_{ii} = (\mathbf{H}^2)_{ii} = \sum_j h_{ij}h_{ji} = \sum_j h_{ij}^2 = h_{ii}^2 + \sum_{j \ne i} h_{ij}^2 \ge h_{ii}^2\)</span>،</span> إذن <span class="math inline">\(h_{ii}^2 \le h_{ii}\)</span>، أي <span class="math inline">\(0 \le h_{ii} \le 1\)</span>. والمجموع هو أثر المصفوفة.</li>
+</ol>
+</details>
+<h3 data-number="4.3" id="residuals-and-the-decomposition-of-the-total-sum-of-squares"><span class="header-section-number">4.3</span> البواقي وتجزئة مجموع المربعات الكلي</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.3.3 (خصائص البواقي) — تستخدم A0</strong>
+</p>
+<ol type="a">
+<li><span class="math inline">\(\mathbf{X}^\top\mathbf{e} = \mathbf{0}\)</span> و<span class="math inline">\(\hat{\mathbf{y}}^\top\mathbf{e} = 0\)</span>.</li>
+<li>إذا احتوى النموذج على حد ثابت (عمود <span class="math inline">\(\mathbf{1}\)</span> في <span class="math inline">\(\mathbf{X}\)</span>)، فإن <span class="math inline">\(\sum_i e_i = 0\)</span>، ومتوسط القيم الملائَمة هو <span class="math inline">\(\bar y\)</span>، و<span class="math display">\[
+\underbrace{\sum_i (y_i - \bar y)^2}_{\mathrm{SST}} = \underbrace{\sum_i (\hat y_i - \bar y)^2}_{\mathrm{SSR}} + \underbrace{\sum_i e_i^2}_{\mathrm{SSE}} .
+\]</span></li>
+<li>إذا كان <span class="math inline">\(\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\varepsilon\)</span>، فإن <span class="math inline">\(\mathbf{e} = (\mathbf{I}_n - \mathbf{H})\boldsymbol\varepsilon\)</span>، مهما كانت قيمة <span class="math inline">\(\boldsymbol\beta\)</span>.</li>
+</ol>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<ol type="a">
+<li><span class="esa-long-math"><span class="math inline">\(\mathbf{X}^\top\mathbf{e} = \mathbf{X}^\top(\mathbf{I} - \mathbf{H})\mathbf{y} = [(\mathbf{I} - \mathbf{H})\mathbf{X}]^\top\mathbf{y} = \mathbf{0}\)</span></span> وفق النظرية <span dir="ltr" style="white-space:nowrap">2.3.2(b)</span>؛ ثم <span class="math inline">\(\hat{\mathbf{y}}^\top\mathbf{e} = \hat{\boldsymbol\beta}^\top\mathbf{X}^\top\mathbf{e} = 0\)</span>.</li>
+<li>صف <span class="math inline">\(\mathbf{X}^\top\mathbf{e} = \mathbf{0}\)</span> الذي يقابل العمود <span class="math inline">\(\mathbf{1}\)</span> هو <span class="math inline">\(\sum_i e_i = 0\)</span>؛ إذن <span class="math inline">\(\sum_i\hat y_i = \sum_i y_i\)</span>. اكتب <span class="math inline">\(\mathbf{y} - \bar y\mathbf{1} = (\hat{\mathbf{y}} - \bar y\mathbf{1}) + \mathbf{e}\)</span>؛ والحد المتقاطع هو <span class="esa-long-math"><span class="math inline">\((\hat{\mathbf{y}} - \bar y\mathbf{1})^\top\mathbf{e} = \hat{\mathbf{y}}^\top\mathbf{e} - \bar y\,\mathbf{1}^\top\mathbf{e} = 0\)</span>،</span> فتُجمع مربعات الأطوال.</li>
+<li><span class="esa-long-math"><span class="math inline">\(\mathbf{e} = (\mathbf{I} - \mathbf{H})(\mathbf{X}\boldsymbol\beta + \boldsymbol\varepsilon) = (\mathbf{I} - \mathbf{H})\boldsymbol\varepsilon\)</span></span> وفق النظرية <span dir="ltr" style="white-space:nowrap">2.3.2(b)</span>.</li>
+</ol>
+</details>
+<p>الفقرة <span dir="ltr" style="white-space:nowrap">(c)</span> هي نقطة انطلاق الدرس 2.4: فمع النظرية 2.2.2 من <a href="/ar/courses/regression/module-2/matrix-formulation/">الدرس 2.2</a> تعطي <span class="esa-long-math"><span class="math inline">\(E(\mathrm{SSE}) = \sigma^2\operatorname{tr}(\mathbf{I} - \mathbf{H}) = (n - p - 1)\sigma^2\)</span>.</span> ومن دون حد ثابت لا تصح الفقرة <span dir="ltr" style="white-space:nowrap">(b)</span> في الحالة العامة: فلا يلزم أن يكون مجموع البواقي صفرًا، ويفقد <span class="math inline">\(R^2\)</span> المحسوب بالصيغة <span class="math inline">\(1 - \mathrm{SSE}/\mathrm{SST}\)</span> معناه المعتاد.</p>
+<h3 data-number="4.4" id="simple-regression-as-the-case-p-1"><span class="header-section-number">4.4</span> الانحدار البسيط بوصفه الحالة <span class="math inline">\(p = 1\)</span></h3>
+<p>مع <span class="math inline">\(\mathbf{X} = [\mathbf{1}, \mathbf{x}]\)</span>، <span class="math display">\[
+\mathbf{X}^\top\mathbf{X} = \begin{pmatrix} n &amp; \sum x_i\\ \sum x_i &amp; \sum x_i^2 \end{pmatrix},
+\qquad
+(\mathbf{X}^\top\mathbf{X})^{-1} = \frac{1}{nS_{xx}}\begin{pmatrix} \sum x_i^2 &amp; -\sum x_i\\ -\sum x_i &amp; n \end{pmatrix},
+\]</span> لأن المحدِّد هو <span class="math inline">\(n\sum x_i^2 - (\sum x_i)^2 = nS_{xx}\)</span>. وبالضرب في <span class="math inline">\(\mathbf{X}^\top\mathbf{y} = (\sum y_i, \sum x_iy_i)^\top\)</span> نستعيد <span class="math inline">\(\hat\beta_1 = S_{xy}/S_{xx}\)</span> و<span class="math inline">\(\hat\beta_0 = \bar y - \hat\beta_1\bar x\)</span>، وهما صيغتا <a href="/ar/courses/regression/module-1/ordinary-least-squares/">الدرس 1.3</a> (التمرين ب.1). وشرط الرتبة الكاملة A0 هو <span class="math inline">\(S_{xx} &gt; 0\)</span>: أي ألا تتساوى قيم <span class="math inline">\(x_i\)</span> كلها.</p>
+<h3 data-number="4.5" id="when-the-full-rank-condition-fails"><span class="header-section-number">4.5</span> عندما يختل شرط الرتبة الكاملة</h3>
+<p>إذا كان أحد أعمدة <span class="math inline">\(\mathbf{X}\)</span> تركيبة خطية من الأعمدة الأخرى، ظلت النظرية 2.3.1 تعطي متجهًا ملائَمًا وحيدًا <span class="math inline">\(\hat{\mathbf{y}}\)</span> وبواقي وحيدة وقيمة SSE وحيدة، لكن متجهات معاملات لا نهائية العدد تنتجها. فمعاملات الأعمدة المرتبطة خطيًا غير <strong>قابلة للتحديد</strong> من البيانات. وتختلف استجابة البرامج: فالدالة <code dir="ltr">lm()</code> في R تكتشف الارتباط الخطي أثناء تحليل QR وتعطي <code dir="ltr">NA</code> للمعامل الزائد؛ والدالة <code dir="ltr">lstsq</code> في NumPy تعطي الحل ذا أصغر معيار إقليدي. ولا يمثل أي منهما «التقدير» الوحيد؛ والعلاج هو حذف العمود الزائد أو إعادة تعريفه (الدرس 2.9 للمتغيرات المؤشرة).</p>
+<h3 data-number="4.6" id="computing-hatboldsymbolbeta-in-practice"><span class="header-section-number">4.6</span> حساب <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> عمليًا</h3>
+<p>الصيغة <span class="math inline">\((\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}\)</span> للاشتقاق لا للحساب. فتكوين <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> يربّع عدد الشرط: <span class="math inline">\(\kappa(\mathbf{X}^\top\mathbf{X}) = \kappa(\mathbf{X})^2\)</span> (أعداد الشرط بالمعيار الثاني)، فقد يتضاعف تقريبًا عدد الأرقام المعنوية المفقودة. وتستخدم <code dir="ltr">lm()</code> في R وبرامج كثيرة أخرى <strong>تحليل QR</strong>، <span class="math inline">\(\mathbf{X} = \mathbf{Q}\mathbf{R}\)</span>، حيث <span class="math inline">\(\mathbf{Q}^\top\mathbf{Q} = \mathbf{I}_{p+1}\)</span> و<span class="math inline">\(\mathbf{R}\)</span> مثلثية عليا، وهي قابلة للعكس تحت A0. وبالتعويض في المعادلات الطبيعية نحصل على <span class="math inline">\(\mathbf{R}^\top\mathbf{R}\,\mathbf{b} = \mathbf{R}^\top\mathbf{Q}^\top\mathbf{y}\)</span>، أي <span class="math display">\[
+\mathbf{R}\,\hat{\boldsymbol\beta} = \mathbf{Q}^\top\mathbf{y}, \qquad \mathbf{H} = \mathbf{Q}\mathbf{Q}^\top, \qquad h_{ii} = \sum_k q_{ik}^2,
+\]</span> وهو نظام مثلثي يُحل بالتعويض الخلفي، من دون تكوين <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> أبدًا.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> مثال محلول</h2>
+<p>النموذج المستمر هو انحدار mpg على الوزن (1000 رطل) وسنة الطراز لجميع السيارات، <span class="math inline">\(n = 398\)</span>، إذن <span class="math inline">\(p = 2\)</span>.</p>
+<h3 data-number="5.1" id="three-ways-to-compute-hatboldsymbolbeta"><span class="header-section-number">5.1</span> ثلاث طرائق لحساب <span class="math inline">\(\hat{\boldsymbol\beta}\)</span></h3>
+<p>حل المعادلات الطبيعية، وحل <span class="math inline">\(\mathbf{R}\hat{\boldsymbol\beta} = \mathbf{Q}^\top\mathbf{y}\)</span>، واستدعاء <code dir="ltr">lm()</code> تعطي كلها <span class="math inline">\(\hat{\boldsymbol\beta} = (-14.198, -6.664, 0.757)^\top\)</span>، وهي قيم <a href="/ar/courses/regression/module-2/from-one-to-many-predictors/">الدرس 2.1</a>. والفرق بين الطريقتين الأوليين هنا أقل من <span class="math inline">\(10^{-11}\)</span>. وعددا الشرط هما <span class="math inline">\(\kappa(\mathbf{X}) \approx 1756\)</span> و<span class="esa-long-math"><span class="math inline">\(\kappa(\mathbf{X}^\top\mathbf{X}) \approx 3.08\times10^6 = 1756^2\)</span>:</span> لا ضرر منهما لهذا النموذج، لكن التمرين ج.3 يعرض تصميمًا تفشل فيه المعادلات الطبيعية.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;)
+auto$w &lt;- auto$weight / 1000
+X &lt;- model.matrix(~ w + model_year, data = auto)
+y &lt;- auto$mpg
+
+b_ne &lt;- solve(crossprod(X), crossprod(X, y))          # normal equations
+qx &lt;- qr(X)
+b_qr &lt;- qr.coef(qx, y)                                 # QR: solves R b = Q&#39;y
+fit &lt;- lm(mpg ~ w + model_year, data = auto)
+cbind(normal_eq = drop(b_ne), qr = b_qr, lm = coef(fit))
+max(abs(drop(b_ne) - b_qr))
+c(kappa_X = kappa(X, exact = TRUE), kappa_XtX = kappa(crossprod(X), exact = TRUE))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;)
+y = auto[&quot;mpg&quot;].to_numpy()
+w = auto[&quot;weight&quot;].to_numpy() / 1000
+yr = auto[&quot;model_year&quot;].to_numpy().astype(float)
+n = len(y)
+X = np.column_stack([np.ones(n), w, yr])
+
+b_ne = np.linalg.solve(X.T @ X, X.T @ y)              # normal equations
+Q, R = np.linalg.qr(X)                                 # reduced QR: Q is n x 3
+b_qr = np.linalg.solve(R, Q.T @ y)                     # R b = Q&#39;y (triangular)
+print(&quot;normal equations:&quot;, b_ne.round(6))
+print(&quot;QR:              &quot;, b_qr.round(6))
+print(&quot;max difference:  &quot;, f&quot;{np.abs(b_ne - b_qr).max():.1e}&quot;)
+print(f&quot;cond(X) = {np.linalg.cond(X):.1f}, cond(X&#39;X) = {np.linalg.cond(X.T @ X):.4g}&quot;)</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>normal equations: [-14.197982  -6.663882   0.756572]
+QR:               [-14.197982  -6.663882   0.756572]
+max difference:   8.1e-12
+cond(X) = 1755.9, cond(X&#39;X) = 3.083e+06</code></pre>
+</details>
+</div>
+<h3 data-number="5.2" id="the-hat-matrix-and-the-residuals"><span class="header-section-number">5.2</span> مصفوفة القبعة والبواقي</h3>
+<p>تؤكد النتائج العددية النظريتين 2.3.2 و2.3.3: <span class="math inline">\(\operatorname{tr}(\mathbf{H}) = 3\)</span>؛ و<span class="math inline">\(\sum e_i\)</span> وكل عنصر من <span class="math inline">\(\mathbf{X}^\top\mathbf{e}\)</span> صفر في حدود التقريب (أقل من <span class="math inline">\(2\times10^{-9}\)</span>)؛ و<span class="math display">\[
+\mathrm{SST} = 24252.58 = \mathrm{SSR} + \mathrm{SSE} = 19592.74 + 4659.84, \qquad R^2 = 0.8079 .
+\]</span> ومتوسط الرفع <span class="math inline">\(3/398 = 0.00754\)</span>. وتتراوح قيم الرفع بين <span class="math inline">\(0.00252\)</span> (سيارة قريبة من متوسط الوزن والسنة؛ ويبيّن التمرين ب.2 أن <span class="math inline">\(h_{ii} \ge 1/n = 0.00251\)</span>) و<span class="math inline">\(0.0199\)</span> لسيارة <span dir="ltr" style="white-space:nowrap">Pontiac Safari</span> العائلية من عام 1971، وهي أثقل سيارة في البيانات بوزن 5140 رطلًا.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">السيارة</th>
+<th scope="col">الوزن (رطل)</th>
+<th scope="col">سنة الطراز</th>
+<th scope="col">الرفع <span class="math inline">\(h_{ii}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span dir="ltr" style="white-space:nowrap">pontiac safari (sw)</span></td>
+<td>5140</td>
+<td>1971</td>
+<td>0.0199</td>
+</tr>
+<tr class="even">
+<td><span dir="ltr">volkswagen 1131 deluxe sedan</span></td>
+<td>1835</td>
+<td>1970</td>
+<td>0.0186</td>
+</tr>
+<tr class="odd">
+<td><span dir="ltr" style="white-space:nowrap">datsun 1200</span></td>
+<td>1613</td>
+<td>1971</td>
+<td>0.0185</td>
+</tr>
+<tr class="even">
+<td><span dir="ltr" style="white-space:nowrap">dodge monaco (sw)</span></td>
+<td>4955</td>
+<td>1971</td>
+<td>0.0175</td>
+</tr>
+<tr class="odd">
+<td><span dir="ltr" style="white-space:nowrap">chevrolet impala</span></td>
+<td>4997</td>
+<td>1973</td>
+<td>0.0170</td>
+</tr>
+</tbody>
+</table></div>
+<p>السيارات الخمس كلها سيارات مبكرة عند أحد طرفي الوزن: بعيدة عن مركز سحابة (الوزن، السنة).</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto, X, y and fit from Section 5.1 (run that code first).
+h &lt;- hatvalues(fit)                                    # diag(H), computed via QR
+e &lt;- residuals(fit)
+c(trace_H = sum(h), sum_e = sum(e), max_abs_Xte = max(abs(crossprod(X, e))))
+SST &lt;- sum((y - mean(y))^2); SSE &lt;- sum(e^2); SSR &lt;- sum((fitted(fit) - mean(y))^2)
+c(SST = SST, SSR = SSR, SSE = SSE, R2 = SSR / SST)
+c(mean_h = mean(h), min_h = min(h), max_h = max(h))
+top &lt;- order(h, decreasing = TRUE)[1:5]
+data.frame(auto[top, c(&quot;car_name&quot;, &quot;weight&quot;, &quot;model_year&quot;)], h = round(h[top], 4))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses np, auto, X, y, Q and b_qr from Section 5.1 (run that code first).
+h = (Q**2).sum(axis=1)                                 # diag(H) = row sums of Q^2
+e = y - X @ b_qr
+print(f&quot;trace(H) = {h.sum():.6f}, sum(e) = {e.sum():.1e}, max|X&#39;e| = {np.abs(X.T @ e).max():.1e}&quot;)
+SST = np.sum((y - y.mean())**2); SSE = e @ e; SSR = np.sum((X @ b_qr - y.mean())**2)
+print(f&quot;SST = {SST:.2f}, SSR = {SSR:.2f}, SSE = {SSE:.2f}, R2 = {SSR / SST:.4f}&quot;)
+print(f&quot;mean h = {h.mean():.5f}, min h = {h.min():.5f}, max h = {h.max():.4f}&quot;)
+top = np.argsort(h)[::-1][:5]
+print(auto.loc[top, [&quot;car_name&quot;, &quot;weight&quot;, &quot;model_year&quot;]].assign(h=h[top].round(4)))</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>trace(H) = 3.000000, sum(e) = 2.4e-11, max|X&#39;e| = 1.8e-09
+SST = 24252.58, SSR = 19592.74, SSE = 4659.84, R2 = 0.8079
+mean h = 0.00754, min h = 0.00252, max h = 0.0199
+                         car_name  weight  model_year       h
+44            pontiac safari (sw)  5140.0          71  0.0199
+19   volkswagen 1131 deluxe sedan  1835.0          70  0.0186
+54                    datsun 1200  1613.0          71  0.0185
+42              dodge monaco (sw)  4955.0          71  0.0175
+103              chevrolet impala  4997.0          73  0.0170</code></pre>
+</details>
+</div>
+<h3 data-number="5.3" id="leverage-and-hidden-extrapolation"><span class="header-section-number">5.3</span> الرفع والاستقراء الخارجي الخفي</h3>
+<p>تمتد فكرة الرفع إلى نقطة جديدة <span class="math inline">\(\mathbf{x}_0\)</span>: إذ يقيس <span class="math inline">\(h_{00} = \mathbf{x}_0^\top(\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{x}_0\)</span> مدى بعد <span class="math inline">\(\mathbf{x}_0\)</span> عن مركز البيانات، مع أخذ الارتباط بين المتنبئات في الحسبان (وفي حالة <span class="math inline">\(p = 1\)</span> هو <span class="math inline">\(h_0\)</span> من <a href="/ar/courses/regression/module-1/confidence-and-prediction-intervals/">الدرس 1.8</a>). وقد وجد الدرس 2.1 أن سيارة وزنها 4500 رطل من عام 1982 تقع داخل المديين المنفصلين لكن في جزء خالٍ من مستوي (الوزن، السنة). ويجعل رفعها ذلك دقيقًا:</p>
+<div class="table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">السيارة الجديدة</th>
+<th scope="col"><span class="math inline">\(h_{00}\)</span></th>
+<th scope="col">بالمقارنة مع البيانات</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3000 رطل، 1976</td>
+<td>0.0025</td>
+<td>قريب من أصغر رفع: مركز البيانات</td>
+</tr>
+<tr class="even">
+<td>2500 رطل، 1982</td>
+<td>0.0091</td>
+<td>نموذجي للسيارات المشاهدة</td>
+</tr>
+<tr class="odd">
+<td>4500 رطل، 1982</td>
+<td>0.0239</td>
+<td><strong>أكبر من رفع كل سيارة مشاهدة</strong> (الأكبر 0.0199)</td>
+</tr>
+</tbody>
+</table></div>
+<p>النقطة الجديدة التي يزيد رفعها على أكبر <span class="math inline">\(h_{ii}\)</span> في البيانات تقع خارج المنطقة التي تغطيها البيانات: وهذا فحص عملي للاستقراء الخارجي الخفي في أي عدد من الأبعاد. لكن الفحص يعمل في اتجاه واحد فقط. فلسيارة وزنها 4000 رطل من عام 1982 <span class="math inline">\(h_{00} = 0.0173\)</span>، وهو أقل من القيمة العظمى <span class="math inline">\(0.0199\)</span>، مع أن أثقل سيارة من عام 1982 في البيانات تزن 3035 رطلًا. فالرفع يقيس البعد عن المركز، لا وجود سيارات مشاهدة قريبة، فارسم المتنبئات أيضًا.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto, X and h from Sections 5.1-5.2 (run that code first).
+XtX_inv &lt;- solve(crossprod(X))
+new &lt;- rbind(c(1, 3.0, 76), c(1, 2.5, 82), c(1, 4.5, 82))
+h00 &lt;- rowSums((new %*% XtX_inv) * new)
+round(h00, 4)
+plot(auto$weight, auto$model_year + 1900, cex = 0.4 + 60 * h, pch = 1,
+     xlab = &quot;Weight (lb)&quot;, ylab = &quot;Model year&quot;, xlim = c(1500, 5200), ylim = c(1969.5, 1983.8))
+points(new[, 2] * 1000, new[, 3] + 1900, pch = 4, cex = 2, lwd = 3, col = &quot;red&quot;)
+text(new[, 2] * 1000, new[, 3] + 1900, sprintf(&quot;h00 = %.4f&quot;, h00), pos = 3, col = &quot;red&quot;)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses np, auto, X and h from Sections 5.1-5.2 (run that code first).
+import matplotlib.pyplot as plt
+
+XtX_inv = np.linalg.inv(X.T @ X)
+new = np.array([[1, 3.0, 76], [1, 2.5, 82], [1, 4.5, 82]])
+h00 = np.einsum(&quot;ij,jk,ik-&gt;i&quot;, new, XtX_inv, new)
+print(&quot;h00:&quot;, h00.round(4), &quot; max h in data:&quot;, h.max().round(4))
+
+fig, ax = plt.subplots(figsize=(6.5, 4.2))
+ax.scatter(auto[&quot;weight&quot;], auto[&quot;model_year&quot;] + 1900, s=5 + 2500 * h,
+           facecolors=&quot;none&quot;, edgecolors=&quot;gray&quot;, linewidths=0.8)
+ax.scatter(new[:, 1] * 1000, new[:, 2] + 1900, marker=&quot;x&quot;, s=90, linewidths=3, color=&quot;red&quot;)
+for (_, wt, yy), hh in zip(new, h00):
+    ax.annotate(f&quot;h00 = {hh:.4f}&quot;, (wt * 1000, yy + 1900), textcoords=&quot;offset points&quot;,
+                xytext=(0, 8), ha=&quot;center&quot;, color=&quot;red&quot;)
+ax.set_ylim(1969.5, 1983.8)
+ax.set_xlabel(&quot;Weight (lb)&quot;); ax.set_ylabel(&quot;Model year&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>h00: [0.0025 0.0091 0.0239]  max h in data: 0.0199</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-2-3-fig1.png" alt="سنة الطراز مقابل الوزن للسيارات الـ 398، وحجم النقطة متناسب مع الرفع. علامات التقاطع: ثلاث سيارات جديدة مع رفعها h00. ورفع سيارة 4500 رطل من عام 1982 أكبر من رفع أي سيارة مشاهدة." loading="lazy" width="900" height="577">
+<figcaption>
+سنة الطراز مقابل الوزن للسيارات الـ 398، وحجم النقطة متناسب مع الرفع. علامات التقاطع: ثلاث سيارات جديدة مع رفعها <span dir="ltr" style="white-space:nowrap">h00</span>. ورفع سيارة 4500 رطل من عام 1982 أكبر من رفع أي سيارة مشاهدة.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.4" id="when-the-full-rank-condition-fails-weight-in-pounds-and-kilograms"><span class="header-section-number">5.4</span> عندما يختل شرط الرتبة الكاملة: الوزن بالرطل وبالكيلوغرام</h3>
+<p>إضافة الوزن بالكيلوغرام إلى نموذج يحتوي الوزن بالرطل تجعل العمود الثالث <span class="math inline">\(0.45359237\)</span> مضروبًا في الثاني، إذن <span class="math inline">\(\operatorname{rank}(\mathbf{X}) = 2 &lt; 3\)</span>. والقيم الملائَمة مطابقة (حتى <span class="math inline">\(10^{-13}\)</span>) لقيم النموذج الذي فيه الوزن بالرطل وحده، كما تتوقع النظرية <span dir="ltr" style="white-space:nowrap">2.3.1(b)</span>. وتعطي <code dir="ltr">lm()</code> في R القيمة <code dir="ltr">NA</code> لمعامل الكيلوغرام. أما <code dir="ltr">lstsq</code> في NumPy فتعطي الحل ذا أصغر معيار، وهو يقسم الميل بين العمودين: <span class="math inline">\(-0.006367\)</span> لكل رطل و<span class="math inline">\(-0.002888\)</span> لكل كيلوغرام. وبالتحويل إلى الرطل، <span class="esa-long-math"><span class="math inline">\(-0.006367 + 0.45359237 \times (-0.002888) = -0.007677\)</span></span> ميل لكل غالون لكل رطل، وهو ميل النموذج بمتنبئ واحد؛ وهذه التركيبة وحدها قابلة للتحديد.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto and y from Section 5.1 (run that code first).
+auto$weight_kg &lt;- auto$weight * 0.45359237
+fit_both &lt;- lm(mpg ~ weight + weight_kg, data = auto)
+coef(fit_both)                                         # NA for the aliased column
+fit_lb &lt;- lm(mpg ~ weight, data = auto)
+max(abs(fitted(fit_both) - fitted(fit_lb)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses np, auto, y and n from Section 5.1 (run that code first).
+X_dep = np.column_stack([np.ones(n), auto[&quot;weight&quot;], auto[&quot;weight&quot;] * 0.45359237])
+b_mn, _, rank, _ = np.linalg.lstsq(X_dep, y, rcond=None)
+X_lb = np.column_stack([np.ones(n), auto[&quot;weight&quot;]])
+b_lb = np.linalg.lstsq(X_lb, y, rcond=None)[0]
+print(&quot;rank:&quot;, rank, &quot; minimum-norm solution:&quot;, b_mn)
+print(&quot;max |fitted difference|:&quot;, f&quot;{np.abs(X_dep @ b_mn - X_lb @ b_lb).max():.1e}&quot;)
+print(&quot;identified combination (per lb):&quot;, round(b_mn[1] + 0.45359237 * b_mn[2], 6),
+      &quot; one-predictor slope:&quot;, round(b_lb[1], 6))</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>rank: 2  minimum-norm solution: [ 4.63173644e+01 -6.36668904e-03 -2.88788153e-03]
+max |fitted difference|: 3.6e-14
+identified combination (per lb): -0.007677  one-predictor slope: -0.007677</code></pre>
+</details>
+</div>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«تحتاج المربعات الصغرى إلى أخطاء طبيعية التوزيع.»</strong> لا يحتاج حساب <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> إلا إلى A0. أما افتراضات الأخطاء فتهم <em>خصائص</em> <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> (الدرس 2.4).</li>
+<li><strong>«تحسب البرامج <span class="math inline">\((\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}\)</span>.»</strong> تستخدم برامج كثيرة، ومنها R، تحليل QR (أو ما يشبهه)، لأن تكوين <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> يربّع عدد الشرط.</li>
+<li><strong>«إذا كانت <span class="math inline">\(\mathbf{X}\)</span> ناقصة الرتبة فلا يمكن ملاءمة الانحدار.»</strong> القيم الملائَمة والبواقي وحيدة؛ وغير القابل للتحديد هو معاملات الأعمدة المرتبطة خطيًا فقط.</li>
+<li><strong>«مجموع البواقي صفر دائمًا.»</strong> فقط عندما يحتوي النموذج على حد ثابت (أو، بصورة أعم، عندما يقع <span class="math inline">\(\mathbf{1}\)</span> في <span class="math inline">\(\mathcal{C}(\mathbf{X})\)</span>).</li>
+<li><strong>«الرفع الكبير يعني مشاهدة سيئة.»</strong> يعتمد الرفع على <span class="math inline">\(\mathbf{X}\)</span> وحدها. وهو يقول إن المشاهدة <em>يمكن</em> أن تؤثر بقوة في الملاءمة؛ أما وقوع ذلك فعلًا فيعتمد على استجابتها (الوحدة 3).</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li>للمعادلات الطبيعية <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\hat{\boldsymbol\beta} = \mathbf{X}^\top\mathbf{y}\)</span> حل دائمًا؛ وتحت الرتبة الكاملة يكون وحيدًا، <span class="math inline">\(\hat{\boldsymbol\beta} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y}\)</span>.</li>
+<li>تُسقط المربعات الصغرى <span class="math inline">\(\mathbf{y}\)</span> إسقاطًا متعامدًا على فضاء أعمدة <span class="math inline">\(\mathbf{X}\)</span>: <span class="math inline">\(\hat{\mathbf{y}} = \mathbf{H}\mathbf{y}\)</span>، والبواقي متعامدة مع كل عمود من <span class="math inline">\(\mathbf{X}\)</span>.</li>
+<li><span class="math inline">\(\mathbf{H}\)</span> متناظرة ومتساوية القوى وأثرها <span class="math inline">\(p + 1\)</span>؛ وقيم الرفع <span class="math inline">\(h_{ii}\)</span> تقع في <span class="math inline">\([0, 1]\)</span> ومتوسطها <span class="math inline">\((p+1)/n\)</span>.</li>
+<li>مع حد ثابت يكون مجموع البواقي صفرًا و<span class="math inline">\(\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}\)</span>.</li>
+<li><span class="math inline">\(\mathbf{e} = (\mathbf{I} - \mathbf{H})\boldsymbol\varepsilon\)</span>: البواقي إسقاط للأخطاء، لا الأخطاء نفسها.</li>
+<li>النقطة الجديدة التي يزيد رفعها على أكبر <span class="math inline">\(h_{ii}\)</span> مشاهد تدل على استقراء خارجي خفي. والرفع الأصغر لا يستبعده.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a.-conceptual"><span class="header-section-number">8.1</span> أ. مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). اشرح باستخدام النظرية 2.3.3 لماذا يضمن وجود حد ثابت أن يكون مجموع البواقي صفرًا. اذكر سببًا قد يدعو إلى ملاءمة نموذج بلا حد ثابت، وما الذي نفقده.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>تنص المعادلات الطبيعية على <span class="math inline">\(\mathbf{X}^\top\mathbf{e} = \mathbf{0}\)</span>، معادلة لكل عمود. فإذا كان <span class="math inline">\(\mathbf{1}\)</span> عمودًا فمعادلته <span class="math inline">\(\mathbf{1}^\top\mathbf{e} = \sum e_i = 0\)</span>. وأحيانًا تبرر النظرية نموذجًا بلا حد ثابت (مثلًا: مُدخل صفري يجب أن يعطي مُخرجًا صفريًا). ومن دون الحد الثابت لا يلزم أن يكون <span class="math inline">\(\sum e_i\)</span> صفرًا، ولا تصح التجزئة <span class="math inline">\(\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}\)</span> مع <span class="math inline">\(\mathrm{SST}\)</span> حول <span class="math inline">\(\bar y\)</span>، ولا يعود <span class="math inline">\(R^2\)</span> المعتاد قابلًا للمقارنة بنماذج فيها حد ثابت؛ وتذكر البرامج عندئذ <span class="math inline">\(R^2\)</span> «غير متمركز» بدلًا منه.</p>
+</details>
+<p><strong>أ.2</strong> (★). في نموذج الرطل والكيلوغرام في القسم 5.4، أي مما يأتي تحدده البيانات تحديدًا وحيدًا: <span class="math inline">\(\hat{\boldsymbol\beta}\)</span>، <span class="math inline">\(\hat{\mathbf{y}}\)</span>، <span class="math inline">\(\mathbf{e}\)</span>، <span dir="ltr" style="white-space:nowrap">SSE</span>، <span class="math inline">\(R^2\)</span>، <span class="math inline">\(\hat\beta_{\text{lb}} + 0.45359237\,\hat\beta_{\text{kg}}\)</span>؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>الجميع ما عدا <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> نفسه. <span class="math inline">\(\hat{\mathbf{y}}\)</span> وحيد (النظرية <span dir="ltr" style="white-space:nowrap">2.3.1(b)</span>)، وكذلك <span class="math inline">\(\mathbf{e}\)</span> وSSE و<span class="math inline">\(R^2\)</span>. والتركيبة <span class="math inline">\(\hat\beta_{\text{lb}} + 0.45359237\,\hat\beta_{\text{kg}}\)</span> هي ميل القيم الملائَمة لكل رطل، وهو وحيد؛ أما المعاملان المنفصلان فلا.</p>
+</details>
+<h3 data-number="8.2" id="b.-mathematical"><span class="header-section-number">8.2</span> ب. رياضية</h3>
+<p><strong>ب.1</strong> (★★). في حالة <span class="math inline">\(p = 1\)</span>، استخدم <span class="math inline">\((\mathbf{X}^\top\mathbf{X})^{-1}\)</span> من القسم 4.4 لاشتقاق <span class="math inline">\(\hat\beta_0\)</span> و<span class="math inline">\(\hat\beta_1\)</span>، وبيّن أن الرفع هو <span class="math inline">\(h_{ii} = 1/n + (x_i - \bar x)^2/S_{xx}\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="esa-long-math"><span class="math inline">\(\hat\beta_1 = \bigl(-\sum x_i\sum y_i + n\sum x_iy_i\bigr)/(nS_{xx}) = \bigl(\sum x_iy_i - n\bar x\bar y\bigr)/S_{xx} = S_{xy}/S_{xx}\)</span>،</span> و<span class="esa-long-math"><span class="math inline">\(\hat\beta_0 = \bigl(\sum x_i^2\sum y_i - \sum x_i\sum x_iy_i\bigr)/(nS_{xx})\)</span>؛</span> وبتعويض <span class="math inline">\(\sum x_i^2 = S_{xx} + n\bar x^2\)</span> و<span class="math inline">\(\sum x_iy_i = S_{xy} + n\bar x\bar y\)</span> نحصل على <span class="math inline">\(\hat\beta_0 = \bar y - \hat\beta_1\bar x\)</span>. وللرفع، <span class="esa-long-math"><span class="math inline">\(h_{ii} = (1, x_i)(\mathbf{X}^\top\mathbf{X})^{-1}(1, x_i)^\top = \bigl(\sum x_j^2 - 2x_i\sum x_j + nx_i^2\bigr)/(nS_{xx})\)</span>.</span> والبسط هو <span class="esa-long-math"><span class="math inline">\(S_{xx} + n\bar x^2 - 2nx_i\bar x + nx_i^2 = S_{xx} + n(x_i - \bar x)^2\)</span>،</span> إذن <span class="math inline">\(h_{ii} = 1/n + (x_i - \bar x)^2/S_{xx}\)</span>.</p>
+</details>
+<p><strong>ب.2</strong> (★★). افترض أن <span class="math inline">\(\mathbf{X}\)</span> تحتوي على العمود <span class="math inline">\(\mathbf{1}\)</span>. بيّن أن <span class="math inline">\(h_{ii} \ge 1/n\)</span> لكل <span class="math inline">\(i\)</span>. <em>إرشاد:</em> بيّن أن <span class="math inline">\(\mathbf{H} - \tfrac1n\mathbf{J}_n\)</span> متناظرة ومتساوية القوى.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>بما أن <span class="math inline">\(\mathbf{1} \in \mathcal{C}(\mathbf{X})\)</span>، فإن <span class="math inline">\(\mathbf{H}\mathbf{1} = \mathbf{1}\)</span> (النظرية <span dir="ltr" style="white-space:nowrap">2.3.2(b)</span>)، إذن <span class="math inline">\(\mathbf{H}\mathbf{J} = \mathbf{H}\mathbf{1}\mathbf{1}^\top = \mathbf{J}\)</span>، وبالتناظر <span class="math inline">\(\mathbf{J}\mathbf{H} = \mathbf{J}\)</span>. ومع <span class="math inline">\(\mathbf{J}^2 = n\mathbf{J}\)</span>، <span class="esa-long-math"><span class="math inline">\((\mathbf{H} - \tfrac1n\mathbf{J})^2 = \mathbf{H} - \tfrac2n\mathbf{J} + \tfrac1{n^2}n\mathbf{J} = \mathbf{H} - \tfrac1n\mathbf{J}\)</span>.</span> وللمصفوفة المتناظرة متساوية القوى عناصر قطرية غير سالبة (الحجة نفسها كما في النظرية <span dir="ltr" style="white-space:nowrap">2.3.2(d)</span>)، إذن <span class="math inline">\(h_{ii} - 1/n \ge 0\)</span>. وفي المثال المحلول، أصغر رفع، <span class="math inline">\(0.00252\)</span>، أكبر بقليل من <span class="math inline">\(1/398 = 0.00251\)</span>.</p>
+</details>
+<p><strong>ب.3</strong> (★★). ليكن <span class="math inline">\(\tilde{\mathbf{X}} = \mathbf{X}\mathbf{A}\)</span> مع <span class="math inline">\(\mathbf{A}\)</span> مصفوفة غير منفردة من البعد <span class="math inline">\((p+1)\times(p+1)\)</span>. بيّن أن <span class="math inline">\(\tilde{\mathbf{H}} = \mathbf{H}\)</span>، فلا تتغير القيم الملائَمة والبواقي، وأن <span class="math inline">\(\tilde{\boldsymbol\beta} = \mathbf{A}^{-1}\hat{\boldsymbol\beta}\)</span>. واستخدم ذلك لتفسير الحد الثابت المتمركز في الدرس 2.1 (الوزن عند 3000 رطل، والسنة عند 1976): <span class="esa-long-math"><span class="math inline">\(23.310 = -14.198 + 3(-6.664) + 76(0.757)\)</span>.</span></p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="esa-long-math"><span class="math inline">\(\tilde{\mathbf{H}} = \mathbf{X}\mathbf{A}(\mathbf{A}^\top\mathbf{X}^\top\mathbf{X}\mathbf{A})^{-1}\mathbf{A}^\top\mathbf{X}^\top = \mathbf{X}\mathbf{A}\mathbf{A}^{-1}(\mathbf{X}^\top\mathbf{X})^{-1}(\mathbf{A}^\top)^{-1}\mathbf{A}^\top\mathbf{X}^\top = \mathbf{H}\)</span>.</span> (هندسيًا: <span class="math inline">\(\mathcal{C}(\mathbf{X}\mathbf{A}) = \mathcal{C}(\mathbf{X})\)</span>.) ثم يعطي <span class="math inline">\(\tilde{\mathbf{X}}\tilde{\boldsymbol\beta} = \mathbf{X}\hat{\boldsymbol\beta}\)</span> مع <span class="math inline">\(\tilde{\mathbf{X}} = \mathbf{X}\mathbf{A}\)</span> أن <span class="math inline">\(\tilde{\boldsymbol\beta} = \mathbf{A}^{-1}\hat{\boldsymbol\beta}\)</span> بالوحدانية. التمركز: الأعمدة <span class="math inline">\((1, w - 3, \text{year} - 76)\)</span> تساوي <span class="math inline">\(\mathbf{X}\mathbf{A}\)</span> مع <span class="math inline">\(\mathbf{A} = \begin{pmatrix}1 &amp; -3 &amp; -76\\ 0 &amp; 1 &amp; 0\\ 0 &amp; 0 &amp; 1\end{pmatrix}\)</span>، والصف الأول من معكوسها <span class="math inline">\((1, 3, 76)\)</span>. إذن الحد الثابت الجديد هو <span class="esa-long-math"><span class="math inline">\(\hat\beta_0 + 3\hat\beta_1 + 76\hat\beta_2 = -14.198 - 19.992 + 57.500 = 23.310\)</span>،</span> ولا يتغير الميلان.</p>
+</details>
+<h3 data-number="8.3" id="c.-computational"><span class="header-section-number">8.3</span> ج. حسابية</h3>
+<p><strong>ج.1</strong> (★). للسيارات الـ 392 التي سُجلت قوة محركها، لائم mpg على الوزن (1000 رطل) والقوة (100 حصان) بتحليل QR. تحقق من <span class="math inline">\(\mathbf{X}^\top\mathbf{e} = \mathbf{0}\)</span> و<span class="math inline">\(\operatorname{tr}(\mathbf{H}) = 3\)</span>، وأوجد السيارة ذات أكبر رفع، واحسب <span class="math inline">\(h_{00}\)</span> لسيارة افتراضية وزنها 2000 رطل وقوتها 200 حصان. هل تدعم البيانات التنبؤ لهذه السيارة؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="esa-long-math"><span class="math inline">\(\hat{\boldsymbol\beta} = (45.640, -5.794, -4.730)\)</span>؛</span> و<span class="math inline">\(\max|\mathbf{X}^\top\mathbf{e}| \approx 3\times10^{-11}\)</span>؛ و<span class="math inline">\(\operatorname{tr}(\mathbf{H}) = 3\)</span>. وأكبر رفع، <span class="math inline">\(0.0950\)</span>، هو لسيارة <span dir="ltr" style="white-space:nowrap">Buick Estate Wagon</span> (3086 رطلًا، 225 حصانًا)، وهي سيارة قوية على غير المعتاد لوزنها. وللسيارة الافتراضية <span class="math inline">\(h_{00} = 0.128\)</span>، وهو أكبر من كل رفع مشاهد: فلا توجد في البيانات سيارة وزنها أقل من 2500 رطل وقوتها أكثر من 113 حصانًا. والقيمة الملائَمة، 24.6 ميل لكل غالون، استقراء خارجي خفي ولا تدعمها البيانات.</p>
+</details>
+<p><strong>ج.2</strong> (★★). تحقق عدديًا من التمرين ب.3: لائم نموذج الوزن + السنة بالأعمدة الأصلية وبالأعمدة المتمركزة، وتأكد من تطابق القيم الملائَمة ومن أن المعاملات بعد التمركز تساوي <span class="math inline">\(\mathbf{A}^{-1}\hat{\boldsymbol\beta}\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>تعطي الملاءمة المتمركزة <span class="math inline">\((23.3099, -6.6639, 0.7566)\)</span>، وهي تساوي <span class="math inline">\(\mathbf{A}^{-1}\hat{\boldsymbol\beta}\)</span>، وأكبر فرق بين مجموعتي القيم الملائَمة نحو <span class="math inline">\(4\times10^{-14}\)</span>.</p>
+</details>
+<p><strong>ج.3</strong> (★★★). <em>المعادلات الطبيعية مقابل QR.</em> لائم mpg على كثير حدود في سنة الطراز، باستخدام القوى الخام <span class="math inline">\(1, t, t^2, \dots, t^d\)</span> للسنة المسجلة <span class="math inline">\(t\)</span> (<span dir="ltr" style="white-space:nowrap">70–82</span>)، عندما <span class="math inline">\(d = 4\)</span> وعندما <span class="math inline">\(d = 5\)</span>. احسب المعاملات <span dir="ltr" style="white-space:nowrap">(i)</span> بحل المعادلات الطبيعية و<span dir="ltr" style="white-space:nowrap">(ii)</span> بتحليل QR، وقارن قيم SSE. أي الجوابين خاطئ، وكيف تعرف ذلك من دون معرفة الحقيقة؟ (للحصول على قيمة مرجعية، أعد الملاءمة بالمتغير المعاد قياسه <span class="math inline">\(s = (t - 76)/6\)</span>.)</p>
+<details class="esa-solution">
+<summary>
+الحل (<span dir="ltr" style="white-space:nowrap">Python</span>)
+</summary>
+<pre class="python"><code>import numpy as np, pandas as pd
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#39;&quot;&#39;)
+y = auto[&quot;mpg&quot;].to_numpy(); t = auto[&quot;model_year&quot;].to_numpy().astype(float)
+for d in (4, 5):
+    P = np.column_stack([t**k for k in range(d + 1)])
+    b_ne = np.linalg.solve(P.T @ P, P.T @ y)
+    Q, R = np.linalg.qr(P); b_qr = np.linalg.solve(R, Q.T @ y)
+    S = np.column_stack([((t - 76) / 6)**k for k in range(d + 1)])
+    b_s = np.linalg.lstsq(S, y, rcond=None)[0]
+    sse = lambda M, b: np.sum((y - M @ b)**2)
+    print(d, f&quot;cond = {np.linalg.cond(P):.2g}&quot;, round(sse(P, b_ne), 3),
+          round(sse(P, b_qr), 3), round(sse(S, b_s), 3))</code></pre>
+<p>الناتج: عندما <span class="math inline">\(d = 4\)</span> (عدد الشرط <span class="math inline">\(9.3\times10^{12}\)</span>) تتفق قيم SSE الثلاث، 15170.405. وعندما <span class="math inline">\(d = 5\)</span> (عدد الشرط <span class="math inline">\(1.8\times10^{16}\)</span>) تعطي المعادلات الطبيعية <span class="math inline">\(= 15949.675\)</span> على حاسوبنا (تعتمد القيمة الخاطئة بالضبط على المكتبة العددية)، بينما يعطي QR والملاءمة بالمتغير المعاد قياسه <span class="math inline">\(15148.450\)</span>. فجواب المعادلات الطبيعية خاطئ، ويمكن رؤية ذلك من دون قيمة مرجعية: إذ يحتوي نموذج الدرجة 5 نموذج الدرجة 4، فلا يمكن أن تزيد أصغر قيمة SSE فيه على 15170.405. وقد دفع تربيع عدد الشرط الحساب إلى ما وراء دقة الأعداد المزدوجة (<span class="math inline">\(\approx 10^{16}\)</span>). والعلاج العملي هو إعادة قياس المتنبئ (هنا إلى <span class="math inline">\(s\)</span>)؛ وتذهب كثيرات الحدود المتعامدة أبعد من ذلك (الدرس 2.11). جرّب الشيء نفسه في R باستخدام <code dir="ltr">solve(crossprod(P), crossprod(P, y))</code> و<code dir="ltr">qr.coef(qr(P), y)</code> وقارن ما يحدث.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Seber, G. A. F., &amp; Lee, A. J. (2003). <em>Linear Regression Analysis</em> (2nd ed.). Wiley. — Chapter 3, Linear Regression: Estimation and Distribution Theory (least squares, projection matrices); Chapter 11, Computational Algorithms for Fitting a Regression.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 3, Multiple Linear Regression (least-squares estimation, the hat matrix, hidden extrapolation).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 5, Matrix Approach to Simple Linear Regression Analysis, and Chapter 6, Multiple Regression I.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Golub, G. H., &amp; Van Loan, C. F. (2013). <em>Matrix Computations</em> (4th ed.). Johns Hopkins University Press. — Chapter 5, Orthogonalization and Least Squares.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/matrix-formulation/">→ الدرس 2.2: الصياغة بالمصفوفات</a> <a class="btn" href="/courses/regression/module-2/ols-estimator-properties/" hreflang="en">التالي: الدرس 2.4 (بالإنجليزية) ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Formulas run from left to right in the Arabic text, also when they scroll. */
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  /* Long formulas inside a sentence: on phones they get their own line and scroll sideways; on wide screens nothing changes. */
+  @media (max-width:760px){.esa-course-lesson .esa-long-math{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;margin:.35rem 0;padding:.1rem 0}}
+</style>

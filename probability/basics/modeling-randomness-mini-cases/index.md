@@ -116,6 +116,8 @@ translation_pair: basics-modeling-randomness-mini-cases
 
       <li>Assign probabilities.</li>
 
+      <li>Compare the model with data, if there are any.</li>
+
       <li>Interpret results.</li>
 
     </ol>
@@ -408,6 +410,10 @@ translation_pair: basics-modeling-randomness-mini-cases
 
     <p>
       The goal is often usefulness rather than perfection.
+    </p>
+
+    <p>
+      But a model must be checked before we call it useful. A forecaster who says “70% chance of rain” is well calibrated if it rains on about 70% of the days with this forecast. A die model is checked with many rolls. The <a href="/probability/case-study/">case study on horse-kick deaths</a> compares a model with real data.
     </p>
 
     <h2>What We Learned in Block 1</h2>

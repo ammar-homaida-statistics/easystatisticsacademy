@@ -120,7 +120,7 @@ class Lesson36(unittest.TestCase):
     def test_structure_and_navigation(self):
         t=page(L36);balanced(self,t,L36);ids=re.findall(r'\bid="([^"]+)"',t);self.assertEqual(len(ids),len(set(ids)));[self.assertIn(a,ids) for a in re.findall(r'href="#([^"]+)"',t)];self.assertTrue(70<=len(front(t,"description"))<=200)
         self.assertNotIn("$",re.sub(r"<pre.*?</pre>","",t,flags=re.S));self.assertEqual(t.count("\\("),t.count("\\)"));self.assertEqual(t.count("\\["),t.count("\\]"))
-        self.assertIn('href="%s">Lesson 3.6'%L36,page("/courses/regression/module-3/correlated-errors/"));self.assertIn('href="%s"'%L36,page("/courses/regression/module-3/"));self.assertIn('href="%s"'%L36,(ROOT/"index.html").read_text(encoding="utf-8"));self.assertIn("Modules 1 to 3 complete",page("/courses/"))
+        self.assertIn('href="%s">Lesson 3.6'%L36,page("/courses/regression/module-3/correlated-errors/"));self.assertIn('href="%s"'%L36,page("/courses/regression/module-3/"));self.assertIn('href="%s"'%L36,(ROOT/"index.html").read_text(encoding="utf-8"));self.assertIn("Modules 1 to 4 complete",page("/courses/"))
         self.assertEqual(text(page("/courses/regression/module-2/interpreting-coefficients-multiple/")).count("Lesson 3.6"),3)
 
 class Summary(unittest.TestCase):

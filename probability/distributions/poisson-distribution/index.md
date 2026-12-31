@@ -180,7 +180,7 @@ translation_pair: poisson-distribution
 </div>
 
     <p>
-      where λ is the average event rate.
+      where λ is the expected number of events in the interval.
     </p>
 
     <h2>Possible Values</h2>
@@ -219,7 +219,7 @@ translation_pair: poisson-distribution
 
       <li>e is Euler's number</li>
 
-      <li>λ is the average rate</li>
+      <li>λ is the expected number of events in the interval</li>
 
       <li>k is a nonnegative integer counting events</li>
 
@@ -339,6 +339,14 @@ translation_pair: poisson-distribution
       </p>
 
     </div>
+
+    <p>
+      This gives a simple check of real counts. If the variance is clearly larger than the mean, the counts are <strong>overdispersed</strong>, and large counts are more common than the Poisson model says. For a mean of 4, the Poisson probability of 10 or more events is 0.8%. If the variance is 8 (negative binomial counts with the same mean), it is 4.6%.
+    </p>
+
+    <p>
+      Typical causes are a rate that differs between days, places or people, and events that come in clusters. The <a href="/probability/case-study/">case study on horse-kick deaths</a> shows how to check this step by step.
+    </p>
 
     <h2>Standard Deviation</h2>
 
@@ -607,7 +615,7 @@ translation_pair: poisson-distribution
 
         <li>The mean equals λ</li>
 
-        <li>The variance also equals λ</li>
+        <li>The variance also equals λ; a clearly larger variance in the data speaks against the model</li>
 
         <li>Poisson distributions are often used for rare-event modeling</li>
 

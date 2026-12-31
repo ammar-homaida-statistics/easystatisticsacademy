@@ -167,7 +167,7 @@ translation_pair: exponential-distribution
     <h2>The Rate Parameter</h2>
 
     <p>
-      The exponential distribution uses the same rate parameter:
+      The exponential distribution has one parameter, the event rate:
     </p>
 
     <div class="esa-exp-equation" role="region" tabindex="0" aria-label="Exponential distribution formula 1">
@@ -175,11 +175,11 @@ translation_pair: exponential-distribution
 </div>
 
     <p>
-      that appears in the Poisson distribution.
+      It is the rate of the Poisson process, which the Poisson lesson calls r.
     </p>
 
     <p>
-      λ represents the average number of events per unit time.
+      λ represents the average number of events per unit time. In the Poisson lesson the symbol λ has another meaning: the expected count for the whole period, rate × time.
     </p>
 
     <div class="example-box">
@@ -470,7 +470,7 @@ translation_pair: exponential-distribution
 
       <li>Customer arrival times</li>
 
-      <li>Machine lifetimes</li>
+      <li>Lifetimes of components with a constant failure rate</li>
 
       <li>Queueing systems</li>
 
@@ -485,6 +485,20 @@ translation_pair: exponential-distribution
     <p>
       It is one of the most widely used continuous distributions.
     </p>
+
+    <div class="concept-box">
+
+      <strong>Two checks before you use it:</strong>
+
+      <p>
+        Do not mix the two meanings of λ. With 2 events per minute, the probability of waiting more than 3 minutes is e<sup>−2 × 3</sup> = 0.0025. The expected count of 3 minutes is 6. Whoever uses 6 as the rate gets e<sup>−6 × 3</sup> = 0.000000015.
+      </p>
+
+      <p>
+        Machines that wear out are not memoryless. Suppose lifetimes have a mean of 10 years. Under the exponential model a machine that has survived 10 years survives 10 more with probability 0.37. In a model with wear (a Weibull distribution with shape 2 and the same mean) this probability is only 0.09.
+      </p>
+
+    </div>
 
     <h2>Why It Matters</h2>
 

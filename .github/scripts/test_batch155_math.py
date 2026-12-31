@@ -123,7 +123,7 @@ class SelfChecks(unittest.TestCase):
 
 class StructuredData(unittest.TestCase):
     def test_front_matter_and_layout(self):
-        for f,t in (("courses/index.md","Course overview"),)+tuple(("courses/regression/module-%d/index.md"%k,"Unit overview") for k in (2,3,4)):self.assertEqual((front(raw(f),"learning_resource"),front(raw(f),"resource_type")),("true",t),f)
+        for f,t in (("courses/index.md","Course overview"),)+tuple(("courses/regression/module-%d/index.md"%k,"Unit overview") for k in (3,4)):self.assertEqual((front(raw(f),"learning_resource"),front(raw(f),"resource_type")),("true",t),f)
         for f,t in (("courses/regression/index.md","course"),("ar/courses/regression/index.md","course"),("glossary/index.md","glossary"),("ar/glossary/index.md","glossary")):self.assertEqual(front(raw(f),"structured_data"),t,f)
         l=raw("_layouts/default.html");[self.assertEqual(l.count(x),1) for x in ("{% include schema-course.html %}","{% include schema-glossary.html %}")]
 

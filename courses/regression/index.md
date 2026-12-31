@@ -103,8 +103,8 @@ structured_data: course
 
     <div class="card">
       <h3>Module 4: Model Selection and Validation</h3>
-      <p>Information criteria, cross-validation, and the bias–variance tradeoff.</p>
-      <p class="muted-mini">Status: In progress · 3 lessons available</p>
+      <p>Information criteria, cross-validation, the bias–variance tradeoff, and validation on new data.</p>
+      <p class="muted-mini">Status: Complete · 4 of 4 lessons available</p>
       <a class="card-foot" href="/courses/regression/module-4/">Open Module 4 →</a>
     </div>
 

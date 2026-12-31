@@ -1,0 +1,30 @@
+{%- comment -%} Two lessons in other sections, from _data/related_lessons.yml. Titles come from the target pages; a leading lesson number is removed. {%- endcomment -%}
+{%- assign related_key = page.url -%}
+{%- if page.lang == "ar" -%}{%- assign related_key = page.url | remove_first: "/ar" -%}{%- endif -%}
+{%- assign related = site.data.related_lessons[related_key] -%}
+{%- if related %}
+<section class="esa-related">
+  <div class="content-narrow">
+    <nav class="concept-box" aria-labelledby="esa-related-title">
+      <p id="esa-related-title"><strong>{% if page.lang == "ar" %}دروس مرتبطة في أقسام أخرى{% else %}Related lessons in other sections{% endif %}</strong></p>
+      <ul>
+      {%- for target in related -%}
+        {%- assign address = target -%}
+        {%- if page.lang == "ar" -%}{%- assign address = target | prepend: "/ar" -%}{%- endif -%}
+        {%- assign lesson = site.pages | where: "url", address | first -%}
+        {%- assign parts = lesson.title | split: ". " -%}
+        {%- assign name = lesson.title -%}
+        {%- if parts.size > 1 and parts[0].size == 1 -%}{%- assign number = parts[0] | append: ". " -%}{%- assign name = lesson.title | remove_first: number -%}{%- endif -%}
+        {%- assign folder = target | split: "/" -%}
+        {%- if page.lang == "ar" -%}
+          {%- case folder[1] -%}{%- when "probability" -%}{%- assign place = "الاحتمالات" -%}{%- when "inference" -%}{%- assign place = "الاستدلال" -%}{%- when "descriptive" -%}{%- assign place = "الإحصاء الوصفي" -%}{%- when "modeling" -%}{%- assign place = "النمذجة" -%}{%- when "applied-statistics" -%}{%- assign place = "الإحصاء التطبيقي" -%}{%- when "mathematical-statistics" -%}{%- assign place = "الإحصاء الرياضي" -%}{%- else -%}{%- assign place = "تعلم الآلة" -%}{%- endcase -%}
+        {%- else -%}
+          {%- case folder[1] -%}{%- when "probability" -%}{%- assign place = "Probability" -%}{%- when "inference" -%}{%- assign place = "Inference" -%}{%- when "descriptive" -%}{%- assign place = "Descriptive Statistics" -%}{%- when "modeling" -%}{%- assign place = "Modeling" -%}{%- when "applied-statistics" -%}{%- assign place = "Applied Statistics" -%}{%- when "mathematical-statistics" -%}{%- assign place = "Mathematical Statistics" -%}{%- else -%}{%- assign place = "Machine Learning" -%}{%- endcase -%}
+        {%- endif %}
+        <li><a href="{{ address }}">{{ name | escape }}</a> <span class="muted-mini">({{ place }})</span></li>
+      {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+</section>
+{%- endif -%}

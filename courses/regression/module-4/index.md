@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Module 4: Model Selection and Validation — Regression Analysis Course"
-description: "Module 4 of the regression course: adjusted R², Mallows' Cp, AIC and BIC in Lesson 4.1, cross-validation in Lesson 4.2, and the bias–variance tradeoff in Lesson 4.3."
+description: "Module 4 of the regression course: adjusted R², Mallows' Cp, AIC and BIC in Lesson 4.1, cross-validation in 4.2, the bias–variance tradeoff in 4.3, and new data in 4.4."
 permalink: /courses/regression/module-4/
 sidebar: false
 paths_styles: true
@@ -54,9 +54,10 @@ resource_type: Unit overview
     </div>
 
     <div class="card">
-      <h3>Next lesson</h3>
-      <p>Validation on new data.</p>
-      <p class="muted-mini">Status: In preparation</p>
+      <h3>4.4 Validation on New Data</h3>
+      <p>What a validation estimates, noise, change and estimation, the calibration line, and updating a rule, with an interactive lab.</p>
+      <p class="muted-mini">Status: Available</p>
+      <a class="card-foot" href="/courses/regression/module-4/validation-on-new-data/">Open lesson →</a>
     </div>
 
   </div>
