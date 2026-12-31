@@ -87,6 +87,7 @@ translation_pair: assumptions-hub
 <p>يقدم الانحدار المتعدد التقديرات، لكن الافتراضات تحدد هل يمكن الوثوق بها. وتطوّر هذه الوحدة الإطار اللازم لتقييم صحة النموذج.</p>
 <div class="table-wrap">
 <table>
+<caption>مفاهيم هذه الوحدة وأهميتها لاحقًا</caption>
 <thead><tr><th scope="col">المفهوم</th><th scope="col">لماذا يهمّ لاحقًا؟</th></tr></thead>
 <tbody>
 <tr><td>الخطية</td><td>تضمن أن بنية النموذج مناسبة</td></tr>

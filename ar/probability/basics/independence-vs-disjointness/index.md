@@ -179,6 +179,7 @@ translation_pair: basics-independence-vs-disjointness
     <div class="table-wrap">
 
       <table>
+<caption>مقارنة الأحداث المستقلة والأحداث المتنافية</caption>
 
         <thead>
 

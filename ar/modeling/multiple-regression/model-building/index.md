@@ -156,6 +156,7 @@ math: true
 </div>
 <div class="table-wrap" tabindex="0" role="region" aria-label="احتمال أن يبدو أقوى متنبئ من k متنبئات غير مرتبطة دالًّا إحصائيًا">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>احتمال أن يبدو أقوى متنبئ من k متنبئات غير مرتبطة دالًّا إحصائيًا</caption>
 <thead><tr><th scope="col">عدد المرشحات k</th><th scope="col">للأقوى <span dir="ltr">p &lt; 0.05</span></th><th scope="col">فترته 95% تحوي 0</th></tr></thead>
 <tbody>
 <tr><th scope="row">1</th><td>5.0%</td><td>95.0%</td></tr>

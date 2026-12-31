@@ -487,6 +487,7 @@ translation_pair: negative-binomial-distribution
     <div class="table-wrap">
 
       <table>
+<caption>What the geometric and the negative binomial distribution model</caption>
 
         <thead>
 

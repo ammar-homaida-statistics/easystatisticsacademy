@@ -364,6 +364,7 @@ translation_pair: residual-plots
     <div class="table-wrap">
 
       <table>
+<caption>Patterns in residual plots and what they may mean</caption>
 
         <thead>
           <tr>

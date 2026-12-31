@@ -256,6 +256,7 @@ translation_pair: mr-multicollinearity
     <div class="table-wrap">
 
       <table>
+<caption>Effects of multicollinearity on prediction and interpretation</caption>
 
         <thead>
           <tr>

@@ -1,0 +1,645 @@
+---
+layout: default
+title: "ماذا يفعل كل افتراض؟ — مقرر الانحدار، الدرس 3.1"
+description: "درس بمستوى جامعي في افتراضات الانحدار: ماذا يفعل المتوسط الخاطئ والتباينات غير المتساوية والترابط التسلسلي والأخطاء الملتوية بالتقديرات والفترات، مع R وPython."
+permalink: /ar/courses/regression/module-3/assumptions-and-violations/
+lang: ar
+sidebar: false
+math: true
+learning_resource: true
+translation_pair: course-assumptions-and-violations
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span> <span class="badge">تحليل الانحدار</span> <span class="badge">الوحدة 3 · التشخيص</span> <span class="badge">الدرس 3.1</span>
+    </div>
+    <h1>الدرس 3.1 — ماذا يفعل كل افتراض؟</h1>
+    <p><a href="/courses/regression/module-3/assumptions-and-violations/" lang="en" dir="ltr">English version</a></p>
+    {% include lab-noscript.html %}
+    <p class="lead">أي نتيجة تعتمد على أي افتراض، وماذا تفعل مخالفته بالتقديرات والأخطاء المعيارية والتنبؤات.</p>
+    <p class="muted-mini">المستوى: متوسط · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: الدروس من 2.4 إلى 2.6 والدرس 2.12 · البيانات: محاكاة وبيانات Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-3/">دروس الوحدة 3</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-3-1.py">نص Python البرمجي</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-3-1.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example">مثال محلول</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تذكر أي نتيجة من نتائج الوحدة 2 تحتاج إلى أي افتراض؛</li>
+<li>تحسب التحيز والانحراف المعياري الحقيقي والخطأ المعياري الذي يُبلَّغ عنه عندما لا يتحقق افتراض؛</li>
+<li>تشرح لماذا تفيد العيّنة الكبيرة مع الأخطاء غير الطبيعية، ولا تفيد مع دالة متوسط خاطئة أو تباينات غير متساوية أو أخطاء مترابطة؛</li>
+<li>تفصل بين العواقب على الميل وعلى المتوسط وعلى التنبؤ بحالة جديدة؛</li>
+<li>تختار الافتراض الذي يجب فحصه أولًا لسؤال معيّن.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>تبدو عبارة «افحص الافتراضات» كأنها قائمة نضع عليها علامات. لكن الافتراضات ليست متساوية الأهمية، ولا تحمي النتائج نفسها. فمع 40 مشاهدة وأخطاء شديدة الترابط لا تغطي فترة 95% للميل القيمة الحقيقية إلا في 57% من العيّنات. ومع 40 مشاهدة وأخطاء أسية تظل تغطيها في 95%.</p>
+<p>يحسب هذا الدرس عواقب من هذا النوع. ثم يبني الدرس 3.2 الأدوات التي تكشف المخالفات في البيانات.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\boldsymbol\mu\)</span></td>
+<td>المتوسط الحقيقي لـ <span class="math inline">\(\mathbf{y}\)</span>؛ وتحت A1 يكون <span class="math inline">\(\boldsymbol\mu = \mathbf{X}\boldsymbol\beta\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\sigma^2\mathbf{V}\)</span></td>
+<td>مصفوفة التغاير الحقيقية للأخطاء، بمتوسط تباين <span class="math inline">\(\sigma^2\)</span>؛ وتحت A2–A3 يكون <span class="math inline">\(\mathbf{V} = \mathbf{I}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{C}\)</span></td>
+<td><span class="math inline">\((\mathbf{X}^\top\mathbf{X})^{-1}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{M}\)</span></td>
+<td>المصفوفة المولِّدة للبواقي: <span class="math inline">\(\mathbf{M}\mathbf{y} = \mathbf{e}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(h_{ii}\)</span></td>
+<td>رفع المشاهدة <span class="math inline">\(i\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>افتراضات المقرر</strong>
+</p>
+<p>A0: رتبة كاملة. A1: دالة متوسط صحيحة. A2: تباين خطأ ثابت. A3: أخطاء غير مترابطة. A4: أخطاء طبيعية. في هذا الدرس <span class="math inline">\(\mathbf{X}\)</span> ثابتة ويتحقق A0 دائمًا. أما الافتراضات الأخرى فنتخلى عنها واحدًا بعد آخر.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<h3 data-number="4.1" id="which-result-needs-which-assumption"><span class="header-section-number">4.1</span> أي نتيجة تحتاج إلى أي افتراض؟</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">النتيجة</th>
+<th scope="col">A1</th>
+<th scope="col">A2–A3</th>
+<th scope="col">A4</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>يمكن حساب تقدير المربعات الصغرى</td>
+<td>لا</td>
+<td>لا</td>
+<td>لا</td>
+</tr>
+<tr class="even">
+<td>التقديرات غير متحيزة</td>
+<td>نعم</td>
+<td>لا</td>
+<td>لا</td>
+</tr>
+<tr class="odd">
+<td>الأخطاء المعيارية المعتادة صحيحة</td>
+<td>نعم</td>
+<td>نعم</td>
+<td>لا</td>
+</tr>
+<tr class="even">
+<td>أفضل مقدِّر خطي غير متحيز (غاوس–ماركوف)</td>
+<td>نعم</td>
+<td>نعم</td>
+<td>لا</td>
+</tr>
+<tr class="odd">
+<td>اختبارات <span class="math inline">\(t\)</span> و<span class="math inline">\(F\)</span> مضبوطة</td>
+<td>نعم</td>
+<td>نعم</td>
+<td>نعم</td>
+</tr>
+<tr class="even">
+<td>اختبارات <span class="math inline">\(t\)</span> و<span class="math inline">\(F\)</span> صحيحة تقريبًا عندما تكون <span class="math inline">\(n\)</span> كبيرة</td>
+<td>نعم</td>
+<td>نعم</td>
+<td>لا</td>
+</tr>
+<tr class="odd">
+<td>فترة التنبؤ بحالة جديدة</td>
+<td>نعم</td>
+<td>نعم</td>
+<td>نعم</td>
+</tr>
+</tbody>
+</table></div>
+<p>الصف الأخير هو الوحيد الذي تبقى فيه الطبيعية ضرورية مهما كبرت <span class="math inline">\(n\)</span>. فللحالة الجديدة خطأ واحد خاص بها، ولا يوجد حساب متوسط يجعل هذا الخطأ طبيعيًا.</p>
+<h3 data-number="4.2" id="the-true-mean-and-variance"><span class="header-section-number">4.2</span> المتوسط والتباين الحقيقيان للتقديرات</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 3.1.1 (المربعات الصغرى تحت أي متوسط وأي تغاير)</strong>
+</p>
+<p>ليكن <span class="math inline">\(E(\mathbf{y}) = \boldsymbol\mu\)</span> و<span class="math inline">\(\operatorname{Cov}(\mathbf{y}) = \sigma^2\mathbf{V}\)</span>. عندئذ <span class="math display">\[E(\hat{\boldsymbol\beta}) = \mathbf{C}\mathbf{X}^\top\boldsymbol\mu,\]</span> <span class="math display">\[\operatorname{Cov}(\hat{\boldsymbol\beta}) = \sigma^2\,\mathbf{C}\mathbf{X}^\top\mathbf{V}\mathbf{X}\mathbf{C}.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p><span class="math inline">\(\hat{\boldsymbol\beta} = \mathbf{C}\mathbf{X}^\top\mathbf{y}\)</span> هو حاصل ضرب مصفوفة ثابتة في <span class="math inline">\(\mathbf{y}\)</span>. طبّق قاعدتي المتوسط والتغاير للتحويل الخطي (الدرس 2.2).</p>
+</details>
+<p>إذا تحقق A1 أعطى السطر الأول <span class="math inline">\(\boldsymbol\beta\)</span> أيًا كانت <span class="math inline">\(\mathbf{V}\)</span>. إذن <strong>لا تجعل التباينات غير المتساوية ولا الترابط التقديرات متحيزة</strong>. وإذا كان <span class="math inline">\(\mathbf{V} = \mathbf{I}\)</span> أعطى السطر الثاني الصيغة المألوفة <span class="math inline">\(\sigma^2\mathbf{C}\)</span>.</p>
+<h3 data-number="4.3" id="what-the-software-reports"><span class="header-section-number">4.3</span> ما الذي تعرضه البرامج؟</h3>
+<p>لا تعرف البرامج <span class="math inline">\(\mathbf{V}\)</span>، وهي تعرض <span class="math inline">\(\hat\sigma^2\mathbf{C}\)</span>. والسؤال هو: ما الذي يقدّره <span class="math inline">\(\hat\sigma^2\)</span>؟</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 3.1.2 (متوسط تباين البواقي)</strong>
+</p>
+<p>في الوضع نفسه <span class="math display">\[E(\hat\sigma^2) = \frac{\sigma^2\operatorname{tr}(\mathbf{M}\mathbf{V}) + \boldsymbol\mu^\top\mathbf{M}\boldsymbol\mu}{n - p - 1}.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>لمتجه عشوائي متوسطه <span class="math inline">\(\boldsymbol\mu\)</span> وتغايره <span class="math inline">\(\sigma^2\mathbf{V}\)</span> يكون <span class="math display">\[E(\mathbf{y}^\top\mathbf{M}\mathbf{y}) = \sigma^2\operatorname{tr}(\mathbf{M}\mathbf{V}) + \boldsymbol\mu^\top\mathbf{M}\boldsymbol\mu.\]</span> والطرف الأيسر هو متوسط SSE، لأن <span class="math inline">\(\mathbf{M}\)</span> متماثلة ومتساوية القوى. اقسم على درجات الحرية.</p>
+</details>
+<p>تبيّن النظريتان معًا ما الذي يختل:</p>
+<ul>
+<li><strong>متوسط خاطئ (A1).</strong> قد تكون التقديرات متحيزة، ويجعل الحد الثاني <span class="math inline">\(\hat\sigma^2\)</span> أكبر من اللازم. وزيادة البيانات تقلل الخطأ المعياري، لكنها لا تقلل التحيز.</li>
+<li><strong>تباينات غير متساوية (A2).</strong> لا تحيز. يحل عدد واحد <span class="math inline">\(\hat\sigma^2\)</span> محل تباينات كثيرة. ويكون الخطأ المعياري المعروض أصغر من اللازم إذا كان التباين كبيرًا حيث يكون الرفع كبيرًا، وأكبر من اللازم في الحالة المعاكسة.</li>
+<li><strong>أخطاء مترابطة (A3).</strong> لا تحيز. الترابط الموجب بين الجيران يزيد عادةً التباين الحقيقي، ويجعل <span class="math inline">\(\hat\sigma^2\)</span> أصغر في الوقت نفسه. ويعمل الأثران في الاتجاه الخاطئ نفسه.</li>
+</ul>
+<h3 data-number="4.4" id="when-normality-matters"><span class="header-section-number">4.4</span> متى تهم الطبيعية؟</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 3.1.3 (تقديرات طبيعية بلا أخطاء طبيعية)</strong>
+</p>
+<p>لتكن الأخطاء مستقلة ولها التوزيع نفسه بمتوسط 0 وتباين منتهٍ <span class="math inline">\(\sigma^2\)</span>، وليتحقق A1. إذا اقترب أكبر رفع من 0 عندما تكبر <span class="math inline">\(n\)</span>، فإن كل تركيبة خطية ثابتة <span class="math inline">\(\mathbf{a}^\top\hat{\boldsymbol\beta}\)</span>، بعد توحيدها معياريًا، تقترب من التوزيع الطبيعي المعياري.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>اكتب <span class="math display">\[\mathbf{a}^\top\hat{\boldsymbol\beta} - \mathbf{a}^\top\boldsymbol\beta = \sum_{i=1}^{n} w_i\varepsilon_i,\quad w_i = \mathbf{x}_i^\top\mathbf{C}\mathbf{a}.\]</span> وهنا <span class="math inline">\(\sum w_i^2 = \mathbf{a}^\top\mathbf{C}\mathbf{a}\)</span>.</p>
+<p>بحسب متباينة كوشي–شوارتز للمصفوفة <span class="math inline">\(\mathbf{C}\)</span> يكون <span class="math display">\[w_i^2 \le (\mathbf{x}_i^\top\mathbf{C}\mathbf{x}_i)(\mathbf{a}^\top\mathbf{C}\mathbf{a}) = h_{ii}\sum_j w_j^2.\]</span> فإذا اقترب <span class="math inline">\(\max h_{ii}\)</span> من 0 لم يهيمن أي خطأ منفرد على المجموع. وهذا هو شرط ليندبرغ للأخطاء المستقلة التي لها التوزيع نفسه، فتنطبق نظرية النهاية المركزية.</p>
+</details>
+<p>درس <span dir="ltr" style="white-space:nowrap">Huber (1973)</span> هذا الشرط. وهو يتعلق <strong>بالتصميم</strong> لا بحجم العيّنة وحده. فإذا احتفظت حالة واحدة برفع قريب من 1 ظل خطؤها ظاهرًا في التقديرات، مهما كثرت الحالات الأخرى.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> مثال محلول</h2>
+<h3 data-number="5.1" id="exact-consequences"><span class="header-section-number">5.1</span> العواقب المضبوطة</h3>
+<p>نأخذ انحدارًا بسيطًا بمتوسط <span class="math inline">\(1 + 2x\)</span>، و40 قيمة متساوية التباعد لـ <span class="math inline">\(x\)</span> من <span dir="ltr" style="white-space:nowrap">−1</span> إلى 1، ومتوسط تباين خطأ يساوي 1. ونخالف افتراضًا واحدًا في كل مرة:</p>
+<ul>
+<li><strong>انحناء:</strong> يحتوي المتوسط الحقيقي على حد إضافي <span class="math inline">\(1.6x^2\)</span>؛</li>
+<li><strong>تبعثر:</strong> الانحراف المعياري للخطأ متناسب مع <span class="math inline">\(1 + 0.72x\)</span>؛</li>
+<li><strong>تسلسل:</strong> للأخطاء التي تفصل بينها <span class="math inline">\(k\)</span> خطوات ارتباط <span class="math inline">\(0.72^k\)</span>.</li>
+</ul>
+<p>الهدفان هما الميل والمتوسط عند الطرف <span class="math inline">\(x_0 = 1\)</span>. وفي حالة الانحناء يكون الميل المستهدف 2، وهو متوسط الميل على المدى كله. وجميع الأعداد مضبوطة.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">المخالفة</th>
+<th scope="col">الميل: الانحراف الحقيقي</th>
+<th scope="col">الميل: المعروض</th>
+<th scope="col">المتوسط عند 1: الانحراف الحقيقي</th>
+<th scope="col">المتوسط عند 1: المعروض</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>لا شيء</td>
+<td>0.267</td>
+<td>0.267</td>
+<td>0.310</td>
+<td>0.310</td>
+</tr>
+<tr class="even">
+<td>انحناء</td>
+<td>0.267</td>
+<td>0.300</td>
+<td>0.310</td>
+<td>0.349</td>
+</tr>
+<tr class="odd">
+<td>تبعثر</td>
+<td>0.283</td>
+<td>0.267</td>
+<td>0.407</td>
+<td>0.310</td>
+</tr>
+<tr class="even">
+<td>تسلسل</td>
+<td>0.585</td>
+<td>0.235</td>
+<td>0.696</td>
+<td>0.274</td>
+</tr>
+</tbody>
+</table></div>
+<p>لا يعطي تحيزًا إلا الانحناء: 0 للميل، لكن <span dir="ltr" style="white-space:nowrap">−1.039</span> للمتوسط عند الطرف. وينجو الميل لأن قيم <span class="math inline">\(x\)</span> متماثلة حول 0. ومع تصميم آخر سيكون متحيزًا أيضًا.</p>
+<p>الترابط التسلسلي هو أسوأ حالة للأخطاء المعيارية. فالانحراف المعياري الحقيقي للميل يعادل نحو 2.5 مرة القيمة المعروضة.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>n &lt;- 40
+x &lt;- seq(-1, 1, length.out = n)
+X &lt;- cbind(1, x)
+C &lt;- solve(crossprod(X))
+M &lt;- diag(n) - X %*% C %*% t(X)
+a &lt;- c(1, 1)                                              # the mean at x0 = 1
+lag &lt;- abs(outer(1:n, 1:n, &quot;-&quot;))
+spread &lt;- 1 + 0.72 * x; spread &lt;- spread / sqrt(mean(spread^2))
+line &lt;- 1 + 2 * x
+cases &lt;- list(none   = list(mu = line, V = diag(n), target = 3),
+              curve  = list(mu = line + 1.6 * x^2, V = diag(n), target = 4.6),
+              spread = list(mu = line, V = diag(spread^2), target = 3),
+              serial = list(mu = line, V = 0.72^lag, target = 3))
+exact &lt;- sapply(cases, function(s) {
+  b &lt;- C %*% t(X) %*% s$mu
+  covb &lt;- C %*% t(X) %*% s$V %*% X %*% C                  # Theorem 3.1.1
+  s2 &lt;- (sum(diag(M %*% s$V)) + t(s$mu) %*% M %*% s$mu) / (n - 2)   # Theorem 3.1.2
+  c(slope_bias = b[2] - 2, slope_SD = sqrt(covb[2, 2]), slope_SE = sqrt(s2 * C[2, 2]),
+    mean_bias = sum(a * b) - s$target, mean_SD = sqrt(t(a) %*% covb %*% a), mean_SE = sqrt(s2 * t(a) %*% C %*% a))
+})
+abs(round(exact, 3))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+n = 40
+x = np.linspace(-1, 1, n)
+X = np.column_stack([np.ones(n), x])
+C = np.linalg.inv(X.T @ X)
+M = np.eye(n) - X @ C @ X.T
+a = np.array([1.0, 1.0])                                  # the mean at x0 = 1
+lag = np.abs(np.subtract.outer(np.arange(n), np.arange(n)))
+spread = 1 + 0.72 * x; spread = spread / np.sqrt(np.mean(spread**2))
+line = 1 + 2 * x
+cases = {&quot;none&quot;:   (line, np.eye(n), 3.0),                # mean of y, covariance of errors, true mean at x0
+         &quot;curve&quot;:  (line + 1.6 * x**2, np.eye(n), 4.6),
+         &quot;spread&quot;: (line, np.diag(spread**2), 3.0),
+         &quot;serial&quot;: (line, 0.72**lag, 3.0)}
+rows = {}
+for name, (mu, V, target) in cases.items():
+    b = C @ X.T @ mu
+    cov = C @ X.T @ V @ X @ C                             # Theorem 3.1.1
+    s2 = (np.trace(M @ V) + mu @ M @ mu) / (n - 2)        # Theorem 3.1.2
+    rows[name] = [b[1] - 2, np.sqrt(cov[1, 1]), np.sqrt(s2 * C[1, 1]),
+                  a @ b - target, np.sqrt(a @ cov @ a), np.sqrt(s2 * a @ C @ a)]
+print(pd.DataFrame(rows, index=[&quot;slope: bias&quot;, &quot;slope: true SD&quot;, &quot;slope: reported SE&quot;,
+                                &quot;mean at 1: bias&quot;, &quot;mean at 1: true SD&quot;, &quot;mean at 1: reported SE&quot;]).round(3).abs().to_string())</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>                         none  curve  spread  serial
+slope: bias             0.000  0.000   0.000   0.000
+slope: true SD          0.267  0.267   0.283   0.585
+slope: reported SE      0.267  0.300   0.267   0.235
+mean at 1: bias         0.000  1.039   0.000   0.000
+mean at 1: true SD      0.310  0.310   0.407   0.696
+mean at 1: reported SE  0.310  0.349   0.310   0.274</code></pre>
+</details>
+</div>
+<h3 data-number="5.2" id="coverage"><span class="header-section-number">5.2</span> التغطية</h3>
+<p>ماذا تعني هذه الأعداد لفترات 95%؟ نحاكي 100,000 عيّنة لكل حالة، ونضيف أخطاء أسية مزاحة إلى متوسط 0 بوصفها مخالفة لـ A4.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">التغطية بالنسبة المئوية</th>
+<th scope="col">لا شيء</th>
+<th scope="col">انحناء</th>
+<th scope="col">تبعثر</th>
+<th scope="col">تسلسل</th>
+<th scope="col">التواء</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الميل</td>
+<td>95.0</td>
+<td>97.2</td>
+<td>93.5</td>
+<td>57.1</td>
+<td>95.1</td>
+</tr>
+<tr class="even">
+<td>المتوسط عند 1</td>
+<td>95.0</td>
+<td>14.7</td>
+<td>86.4</td>
+<td>55.9</td>
+<td>94.6</td>
+</tr>
+<tr class="odd">
+<td>حالة جديدة عند 1</td>
+<td>95.0</td>
+<td>89.0</td>
+<td>79.0</td>
+<td>85.3</td>
+<td>94.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>قد تكون المخالفة نفسها غير ضارة لسؤال وخطيرة لسؤال آخر. فالتباينات غير المتساوية لا تكاد تمس الميل هنا، لكن فترة التنبؤ عند الطرف لا تغطي إلا 79% من الحالات الجديدة، لأن الأخطاء هناك أكبر من المتوسط.</p>
+<p>ليس للالتواء الشديد أثر يُذكر مع 40 حالة. وفي الحالة الجديدة يكون المجموع قريبًا من 95%، لكن الإخفاقات غير متوازنة: فالأخطاء مقطوعة من اليسار ولها ذيل طويل نحو اليمين.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>set.seed(2026)
+reps &lt;- 20000
+q &lt;- qt(0.975, n - 2); h &lt;- c(t(a) %*% C %*% a)
+coverage &lt;- function(name) {
+  s &lt;- if (name == &quot;skewed&quot;) cases$none else cases[[name]]
+  eps &lt;- if (name == &quot;skewed&quot;) matrix(rexp(reps * n) - 1, reps) else matrix(rnorm(reps * n), reps) %*% chol(s$V)
+  new &lt;- if (name == &quot;skewed&quot;) rexp(reps) - 1 else rnorm(reps)
+  y &lt;- sweep(eps, 2, s$mu, &quot;+&quot;)
+  b &lt;- y %*% X %*% C
+  s2 &lt;- rowSums((y - b %*% t(X))^2) / (n - 2)
+  fit &lt;- c(b %*% a); fresh &lt;- s$target + new * (if (name == &quot;spread&quot;) spread[n] else 1)
+  c(slope = mean(abs(b[, 2] - 2) &lt;= q * sqrt(s2 * C[2, 2])),
+    mean = mean(abs(fit - s$target) &lt;= q * sqrt(s2 * h)),
+    new_case = mean(abs(fit - fresh) &lt;= q * sqrt(s2 * (1 + h))))
+}
+round(100 * sapply(c(&quot;none&quot;, &quot;curve&quot;, &quot;spread&quot;, &quot;serial&quot;, &quot;skewed&quot;), coverage), 1)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>rng = np.random.default_rng(2026)
+reps = 100_000
+q = stats.t.ppf(0.975, n - 2)
+
+def coverage(name):
+    mu, V, target = cases.get(name, cases[&quot;none&quot;])
+    if name == &quot;skewed&quot;:
+        eps = rng.exponential(size=(reps, n)) - 1; new = rng.exponential(size=reps) - 1
+    else:
+        eps = rng.standard_normal((reps, n)) @ np.linalg.cholesky(V).T; new = rng.standard_normal(reps)
+    y = mu + eps
+    b = y @ X @ C
+    s2 = np.sum((y - b @ X.T)**2, axis=1) / (n - 2)
+    fit, h = b @ a, a @ C @ a
+    fresh = target + new * (spread[-1] if name == &quot;spread&quot; else 1)
+    return [np.mean(np.abs(b[:, 1] - 2) &lt;= q * np.sqrt(s2 * C[1, 1])),
+            np.mean(np.abs(fit - target) &lt;= q * np.sqrt(s2 * h)),
+            np.mean(np.abs(fit - fresh) &lt;= q * np.sqrt(s2 * (1 + h)))]
+
+table = {name: coverage(name) for name in [&quot;none&quot;, &quot;curve&quot;, &quot;spread&quot;, &quot;serial&quot;, &quot;skewed&quot;]}
+print((100 * pd.DataFrame(table, index=[&quot;slope&quot;, &quot;mean at 1&quot;, &quot;new case at 1&quot;])).round(1).to_string())
+
+import matplotlib.pyplot as plt
+draw = np.random.default_rng(31)
+fig, axes = plt.subplots(2, 2, figsize=(6.8, 5.0), sharex=True)
+for ax, (name, title) in zip(axes.flat, [(&quot;curve&quot;, &quot;curved mean (A1)&quot;), (&quot;spread&quot;, &quot;unequal variances (A2)&quot;),
+                                         (&quot;serial&quot;, &quot;serial correlation (A3)&quot;), (&quot;skewed&quot;, &quot;skewed errors (A4)&quot;)]):
+    mu, V, _ = cases.get(name, cases[&quot;none&quot;])
+    eps = draw.exponential(size=n) - 1 if name == &quot;skewed&quot; else np.linalg.cholesky(V) @ draw.standard_normal(n)
+    y = mu + (0.4 if name == &quot;curve&quot; else 1) * eps
+    b = C @ X.T @ y
+    ax.axhline(0, color=&quot;#475569&quot;, linewidth=1)
+    ax.plot(x, y - X @ b, &quot;o-&quot; if name == &quot;serial&quot; else &quot;o&quot;, color=&quot;#1d4ed8&quot;, markersize=4, linewidth=0.8)
+    ax.set_title(title, fontsize=10)
+for ax in axes[1]: ax.set_xlabel(&quot;x&quot;)
+for ax in axes[:, 0]: ax.set_ylabel(&quot;residual&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>               none  curve  spread  serial  skewed
+slope          95.0   97.2    93.5    57.1    95.1
+mean at 1      95.0   14.7    86.4    55.9    94.6
+new case at 1  95.0   89.0    79.0    85.3    94.5</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-3-1-fig1.png" alt="البواقي مقابل x لعيّنة واحدة من كل مخالفة. يعطي المتوسط المنحني شكل الحرف U، وتعطي التباينات غير المتساوية قِمعًا، ويعطي الترابط التسلسلي سلاسل طويلة على جانب واحد من الصفر، وتعطي الأخطاء الملتوية بضع بواقٍ موجبة كبيرة." loading="lazy" width="900" height="662">
+<figcaption>
+البواقي مقابل x لعيّنة واحدة من كل مخالفة. يعطي المتوسط المنحني شكل الحرف U، وتعطي التباينات غير المتساوية قِمعًا، ويعطي الترابط التسلسلي سلاسل طويلة على جانب واحد من الصفر، وتعطي الأخطاء الملتوية بضع بواقٍ موجبة كبيرة.
+</figcaption>
+</figure>
+</details>
+</div>
+<div class="concept-box" id="esa-viol-lab" data-locale="ar" aria-labelledby="esa-viol-title" style="min-width:0;overflow-wrap:anywhere">
+<p class="esa-box-title" id="esa-viol-title"><strong>مختبر تفاعلي: خالِف افتراضًا واحدًا</strong></p>
+<p>انحدار بسيط بقيم متساوية التباعد لـ <em>x</em> من <span dir="ltr" style="white-space:nowrap">−1</span> إلى 1، ومتوسط <span dir="ltr" style="white-space:nowrap">1 + 2<em>x</em></span>. التحيز والانحرافات المعيارية مضبوطة. وتأتي تغطية فترات 95% من 4000 عيّنة محاكاة.</p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+<label style="flex:1 1 200px">المخالفة<select id="esa-viol-kind" style="display:block;width:100%;max-width:260px"><option value="none">لا شيء</option><option value="curve">متوسط منحنٍ (A1)</option><option value="spread" selected>تباينات غير متساوية (A2)</option><option value="serial">ترابط تسلسلي (A3)</option><option value="skew">أخطاء ملتوية (A4)</option></select></label>
+<label style="flex:1 1 130px">الشدة (من 0 إلى 1)<input id="esa-viol-strength" type="number" dir="ltr" min="0" max="1" step="any" value="0.8" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">المشاهدات (من 10 إلى 200)<input id="esa-viol-n" type="number" dir="ltr" min="10" max="200" step="1" value="40" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">x₀ (من <span dir="ltr" style="white-space:nowrap">−1</span> إلى 1)<input id="esa-viol-x0" type="number" dir="ltr" min="-1" max="1" step="any" value="1" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">البذرة العشوائية<input id="esa-viol-seed" type="number" dir="ltr" min="1" max="2147483646" step="1" value="135" style="display:block;width:100%;max-width:150px"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-viol-new">عيّنات جديدة</button>
+<button type="button" class="btn btn-outline" id="esa-viol-reset">إعادة الضبط</button>
+</div>
+<p id="esa-viol-status" role="status" aria-live="polite"></p>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="عواقب المخالفة">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>عواقب المخالفة</caption>
+<thead><tr><th scope="col">الهدف</th><th scope="col">التحيز</th><th scope="col">الحقيقي</th><th scope="col">المعروض</th><th scope="col">التغطية</th></tr></thead>
+<tbody id="esa-viol-table" dir="ltr"></tbody>
+</table>
+</div>
+<figure style="margin:0;max-width:460px"><svg id="esa-viol-chart" dir="ltr" viewBox="0 0 360 134" role="img" aria-label="التغطية المحاكاة لفترات 95%" style="width:100%;height:auto"></svg>
+<figcaption>تغطية الفترات الثلاث. ويحدد الخط المتقطع 95%. في الجدول «الحقيقي» هو الانحراف المعياري الحقيقي، و«المعروض» متوسط الخطأ المعياري الذي تعرضه البرامج (من متوسط التباين المقدَّر). وفي الحالة الجديدة يعود كلاهما إلى خطأ التنبؤ.</figcaption>
+</figure>
+</div>
+<script src="/js/assumption-violation-lab.js" defer></script>
+<p>اختر المخالفة «ترابط تسلسلي» وارفع <em>n</em> من 40 إلى 200. تظل تغطية الميل أقل بكثير من 95%. ثم اختر «أخطاء ملتوية» بالشدة 1 وقارن <span dir="ltr" style="white-space:nowrap"><em>n</em> = 10</span> بـ <span dir="ltr" style="white-space:nowrap"><em>n</em> = 200</span>.</p>
+<h3 data-number="5.3" id="the-car-model"><span class="header-section-number">5.3</span> نموذج السيارات</h3>
+<p>نعود إلى النموذج النهائي في الدرس 2.12: الغالونات لكل 100 ميل على الوزن والقدرة الحصانية وسنة الطراز والمنطقة، لـ 392 سيارة. بأي النتائج يمكننا أن نثق؟</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الافتراض</th>
+<th scope="col">الدليل</th>
+<th scope="col">النتيجة العملية</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A1</td>
+<td>اختبار RESET: <span class="math inline">\(F = 1.29\)</span>، <span class="math inline">\(p = 0.28\)</span></td>
+<td>لا علامة على شكل خاطئ</td>
+</tr>
+<tr class="even">
+<td>A2</td>
+<td>بروش–بيغان 41.6 بدرجات حرية 5</td>
+<td>استخدم أخطاء HC3 المعيارية؛ ولا تناسب فترة تنبؤ واحدة جميع السيارات</td>
+</tr>
+<tr class="odd">
+<td>A3</td>
+<td>الارتباط 0.27 بين الجيران في الملف؛ و0.08 داخل الشركات المصنّعة</td>
+<td>الأخطاء المعيارية أصغر من اللازم قليلًا على الأرجح</td>
+</tr>
+<tr class="even">
+<td>A4</td>
+<td>الالتواء 0.86، وأكبر رفع 0.10</td>
+<td>أثر قليل في المعاملات، وبعض الأثر في فترات التنبؤ</td>
+</tr>
+</tbody>
+</table></div>
+<p>الملف مرتب بحسب سنة الطراز، وكثيرًا ما تتجاور سيارات الشركة نفسها. وتشترك هذه السيارات في المحركات والأجزاء، فيكون A3 موضع شك. ولا يعالج HC3 ذلك، فهو يسمح بتباينات غير متساوية لكنه يظل يفترض أخطاء غير مترابطة. ويأتي علاج الترابط لاحقًا في هذه الوحدة.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+model &lt;- lm(I(100 / mpg) ~ I(weight / 1000) + I(horsepower / 100) + I(model_year - 76) + factor(origin), data = auto)
+e &lt;- residuals(model); s &lt;- sqrt(mean(e^2))
+c(cars = length(e), max_leverage = max(hatvalues(model)), average = mean(hatvalues(model)))
+c(skewness = mean(e^3) / s^3, excess_kurtosis = mean(e^4) / s^4 - 3)
+cor(e[-1], e[-length(e)])
+maker &lt;- sub(&quot; .*&quot;, &quot;&quot;, auto$car_name)
+keep &lt;- maker %in% names(which(table(maker) &gt;= 5))
+g &lt;- factor(maker[keep]); tab &lt;- anova(lm(e[keep] ~ g)); m &lt;- table(g)
+m0 &lt;- (sum(m) - sum(m^2) / sum(m)) / (nlevels(g) - 1)
+c(makers = nlevels(g), cars = sum(m),
+  icc = (tab[1, 3] - tab[2, 3]) / (tab[1, 3] + (m0 - 1) * tab[2, 3]))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+Z = np.column_stack([np.ones(len(auto)), auto[&quot;weight&quot;] / 1000, auto[&quot;horsepower&quot;] / 100, auto[&quot;model_year&quot;] - 76,
+                     auto[&quot;origin&quot;] == 2, auto[&quot;origin&quot;] == 3]).astype(float)
+u = 100 / auto[&quot;mpg&quot;].to_numpy()
+D = np.linalg.inv(Z.T @ Z)
+e = u - Z @ (D @ Z.T @ u)
+lev = np.sum((Z @ D) * Z, axis=1)
+print(f&quot;cars {len(u)}, largest leverage {lev.max():.3f}, average leverage {lev.mean():.3f}&quot;)
+print(f&quot;skewness {stats.skew(e):.2f}, excess kurtosis {stats.kurtosis(e):.2f}&quot;)
+print(f&quot;correlation of neighbouring residuals in the file: {np.corrcoef(e[1:], e[:-1])[0, 1]:.2f}&quot;)
+maker = auto[&quot;car_name&quot;].str.split().str[0]
+sizes = maker.value_counts()
+keep = maker.isin(sizes[sizes &gt;= 5].index).to_numpy()
+g, r = maker[keep].to_numpy(), pd.Series(e[keep])
+N, k = len(g), len(set(g))
+means, m = r.groupby(g).mean(), r.groupby(g).size()
+msb = np.sum(m * (means - r.mean())**2) / (k - 1)
+msw = np.sum((r - means.loc[g].to_numpy())**2) / (N - k)
+m0 = (N - np.sum(m**2) / N) / (k - 1)
+print(f&quot;{k} makers with 5 or more cars, {N} cars: intraclass correlation {(msb - msw) / (msb + (m0 - 1) * msw):.2f}&quot;)</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>cars 392, largest leverage 0.101, average leverage 0.015
+skewness 0.86, excess kurtosis 2.78
+correlation of neighbouring residuals in the file: 0.27
+20 makers with 5 or more cars, 358 cars: intraclass correlation 0.08</code></pre>
+</details>
+</div>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«يجب أن تكون البيانات طبيعية.»</strong> — يتعلق A4 بالأخطاء، لا بـ <span class="math inline">\(y\)</span> ولا بالمتنبئات. وهو أقل الافتراضات أهمية للمعاملات عندما تكون <span class="math inline">\(n\)</span> كبيرة.</li>
+<li><strong>«التباينات غير المتساوية تجعل المعاملات متحيزة.»</strong> — لا تفعل ذلك. بل تجعل الأخطاء المعيارية المعتادة خاطئة والمربعات الصغرى أقل كفاءة.</li>
+<li><strong>«مع عيّنة كبيرة لا تهم الافتراضات.»</strong> — هذا صحيح لـ A4 إذا لم يبقَ أي رفع كبيرًا. أما دالة المتوسط الخاطئة والأخطاء المترابطة فلا تزول مع زيادة <span class="math inline">\(n\)</span>.</li>
+<li><strong>«تجعل المخالفة الفترات أقصر من اللازم دائمًا.»</strong> — جعل الانحناء فترة الميل أطول من اللازم، بتغطية 97%.</li>
+<li><strong>«الأخطاء المعيارية الحصينة تصلح كل شيء.»</strong> — لا يصلح HC3 إلا A2.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li>يحمي A1 التقديرات، ويحمي A2 وA3 الأخطاء المعيارية، ويحمي A4 الاختبارات المضبوطة في العيّنات الصغيرة والتنبؤ بالحالات الجديدة.</li>
+<li>تصح <span class="math inline">\(\operatorname{Cov}(\hat{\boldsymbol\beta}) = \sigma^2\,\mathbf{C}\mathbf{X}^\top\mathbf{V}\mathbf{X}\mathbf{C}\)</span> لكل تغاير للأخطاء. والصيغة المعتادة هي الحالة <span class="math inline">\(\mathbf{V} = \mathbf{I}\)</span>.</li>
+<li>الترابط التسلسلي الموجب خطير مرتين: يكبر الانحراف المعياري الحقيقي، ويصغر الخطأ المعياري المعروض.</li>
+<li>لا تؤثر الأخطاء غير الطبيعية كثيرًا في المعاملات إذا كانت جميع قيم الرفع صغيرة.</li>
+<li>اسأل أولًا عن الكمية التي تحتاج إليها: ميل أم متوسط أم حالة جديدة. ثم افحص الافتراض الذي يحميها.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> أ. تمارين مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). تعرض دراسة ميلًا من سلسلة زمنية أخطاؤها موجبة الترابط. التقدير 0.8 وخطؤه المعياري 0.2. ماذا يمكنك أن تقول عن التحيز، وماذا عن قيمة <span class="math inline">\(p\)</span>؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>لا يجعل الترابط الميل متحيزًا إذا كانت دالة المتوسط صحيحة. والخطأ المعياري المعروض أصغر من اللازم على الأرجح، فتكون قيمة <span class="math inline">\(p\)</span> أصغر من اللازم على الأرجح أيضًا. فالدليل أضعف مما يبدو.</p>
+</details>
+<p><strong>أ.2</strong> (★★). تباين الخطأ أكبر ما يكون في وسط مدى <span class="math inline">\(x\)</span> وصغير عند الطرفين. هل الخطأ المعياري المعتاد للميل أصغر من اللازم أم أكبر؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>أكبر من اللازم. يعطي الميل أكبر وزن للحالات البعيدة عن متوسط <span class="math inline">\(x\)</span>، وأخطاء هذه الحالات صغيرة هنا. فالتباين المتوسط <span class="math inline">\(\hat\sigma^2\)</span> يبالغ في التباين الذي يهم الميل.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> ب. تمارين رياضية</h3>
+<p><strong>ب.1</strong> (★★). بيّن أنه عند تساوي التباينات وتساوي الارتباط <span class="math inline">\(\rho\)</span> بين جميع أزواج الأخطاء، يكون الخطأ المعياري المعتاد للميل في الانحدار البسيط صحيحًا.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>هنا <span class="math inline">\(\mathbf{V} = (1 - \rho)\mathbf{I} + \rho\mathbf{1}\mathbf{1}^\top\)</span>. ومجموع أوزان الميل <span class="math inline">\(w_i = (x_i - \bar x)/S_{xx}\)</span> يساوي 0، فيسقط الجزء الثاني: <span class="math display">\[\operatorname{Var}(\hat\beta_1) = \sigma^2(1 - \rho)/S_{xx}.\]</span> ولأن <span class="math inline">\(\mathbf{M}\mathbf{1} = \mathbf{0}\)</span> تعطي النظرية 3.1.2 النتيجة <span class="math inline">\(E(\hat\sigma^2) = \sigma^2(1 - \rho)\)</span>. ويحتوي كلاهما على العامل نفسه. فالجزء المشترك من الأخطاء لا يحرّك إلا الحد الثابت.</p>
+</details>
+<p><strong>ب.2</strong> (★★). في تصميم فيه حد ثابت، لـ <span class="math inline">\(n - 1\)</span> من الحالات <span class="math inline">\(x = 0\)</span> ولحالة واحدة <span class="math inline">\(x = 1\)</span>. أوجد رفع الحالة الأخيرة. هل تنطبق النظرية 3.1.3؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>متوسط <span class="math inline">\(x\)</span> هو <span class="math inline">\(1/n\)</span> و<span class="math inline">\(S_{xx} = 1 - 1/n\)</span>. والرفع هو <span class="math display">\[\frac{1}{n} + \frac{(1 - 1/n)^2}{1 - 1/n} = 1.\]</span> وهو يساوي 1 لكل <span class="math inline">\(n\)</span>، فلا تنطبق النظرية. والميل هو الفرق بين مشاهدة واحدة ومتوسط، ويحتفظ بشكل خطأ منفرد.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> ج. تمارين تطبيقية</h3>
+<p><strong>ج.1</strong> (★★). استخدم جدول القسم 5.1. في حالة التسلسل، ما حجم التباين الحقيقي للميل مقارنةً بالمعروض؟ وكم مرة من البيانات تحتاج إليها لتعويض هذا العامل لو كانت الأخطاء مستقلة؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\((0.585/0.235)^2 = 6.2\)</span>. يتناقص التباين مثل <span class="math inline">\(1/n\)</span> مع الأخطاء المستقلة، فتدّعي النتيجة المعروضة دقةً تحتاج إلى نحو 6.2 مرة من الحالات المستقلة.</p>
+</details>
+<p><strong>ج.2</strong> (★★). في المختبر، اختر «تباينات غير متساوية» بالشدة 0.8 وانقل <span class="math inline">\(x_0\)</span> من 1 إلى <span dir="ltr" style="white-space:nowrap">−1</span>. ماذا يحدث لفترة التنبؤ، ولماذا؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>تتغير تغطيتها من نحو 80% إلى ما يقارب 100%. فعند <span class="math inline">\(x_0 = -1\)</span> تكون الأخطاء صغيرة، لكن الفترة تستخدم المتوسط <span class="math inline">\(\hat\sigma\)</span>. فهي أقصر من اللازم في أحد جانبي البيانات وأطول من اللازم في الجانب الآخر.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Huber, P. J. (1973). Robust regression: Asymptotics, conjectures and Monte Carlo. <em>The Annals of Statistics</em>, 1(5), 799–821.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/case-study/">→ الدرس 2.12: دراسة حالة</a> <a class="btn" href="/ar/courses/regression/module-3/residuals-leverage-hat-matrix/">الدرس 3.2: البواقي والرفع ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+</style>

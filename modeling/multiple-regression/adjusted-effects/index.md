@@ -198,6 +198,7 @@ translation_pair: mr-adjusted-effects
     <div class="table-wrap">
 
       <table>
+<caption>Meaning of a coefficient in simple and in multiple regression</caption>
 
         <thead>
           <tr>
@@ -297,6 +298,7 @@ translation_pair: mr-adjusted-effects
     <div class="table-wrap" tabindex="0" role="region" aria-label="Education, experience and salary of five employees">
 
       <table style="display:table;min-width:0;white-space:normal">
+<caption>Education, experience and salary of five employees</caption>
 
         <thead>
           <tr>

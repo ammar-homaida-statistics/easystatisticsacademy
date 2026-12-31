@@ -379,3 +379,55 @@ translation_pair: applied-reporting-hub
   </div>
 
 </section>
+
+<section class="section" id="self-check" aria-labelledby="esa-rep-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-rep-check" data-self-check>
+    <h2 id="esa-rep-check-heading">اختبر فهمك: إعداد تقارير النتائج</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح، وعلى رابط الدرس لمراجعته. لا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="c" data-lesson="/ar/applied-statistics/reporting/writing-statistical-statements/" data-title="كتابة العبارات الإحصائية">
+      <legend>1. يعرض البرنامج «<span dir="ltr" style="white-space:nowrap">p = 0.000</span>». ماذا تكتب في التقرير؟</legend>
+      <label><input type="radio" name="esa-rep-check-1" value="a" data-why="القيمة الاحتمالية ليست صفرًا. فالبرنامج يعرض ثلاث منازل عشرية فقط."> <span><span dir="ltr" style="white-space:nowrap">p = 0.000</span></span></label>
+      <label><input type="radio" name="esa-rep-check-1" value="b" data-why="تعني قيمة احتمالية تساوي صفرًا تمامًا أن النتيجة مستحيلة تحت الفرضية الصفرية."> <span><span dir="ltr" style="white-space:nowrap">p = 0</span></span></label>
+      <label><input type="radio" name="esa-rep-check-1" value="c" data-why="تعني القيمة المعروضة أن p أقل من 0.0005. والحد الأعلى يعبّر عن ذلك تعبيرًا صحيحًا."> <span><span dir="ltr" style="white-space:nowrap">p &lt; 0.001</span></span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/applied-statistics/reporting/presenting-results-in-tables/" data-title="عرض النتائج في الجداول">
+      <legend>2. تقارن دراسة عشوائية 20 خاصية عند البداية. ولإحداها <span dir="ltr" style="white-space:nowrap">p = 0.04</span>. ماذا يترتب على ذلك؟</legend>
+      <label><input type="radio" name="esa-rep-check-2" value="a" data-why="مع 20 اختبارًا مستقلًا عند مستوى 5% تُتوقع نتيجة دالّة واحدة في المتوسط."> <span>فرق كهذا متوقع بالصدفة. احكم على حجمه وعلى علاقته بالنتيجة.</span></label>
+      <label><input type="radio" name="esa-rep-check-2" value="b" data-why="لا يجعل التوزيع العشوائي المجموعتين متطابقتين. فتبقى فروق ناتجة عن الصدفة."> <span>فشل التوزيع العشوائي.</span></label>
+      <label><input type="radio" name="esa-rep-check-2" value="c" data-why="يحتاج إليها القراء ليحكموا على الفرق بأنفسهم."> <span>ينبغي حذف الخاصية من الجدول.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/applied-statistics/reporting/presenting-results-in-figures/" data-title="عرض النتائج في الأشكال">
+      <legend>3. متوسطان مستقلان هما 20 و24، ولكل منهما خطأ معياري 1.3. وتتداخل فترتاهما 95% (من 17.5 إلى 22.5 ومن 21.5 إلى 26.5). ماذا نعرف عن الفرق؟</legend>
+      <label><input type="radio" name="esa-rep-check-3" value="a" data-why="تداخل فترتين منفصلتين ليس اختبارًا للفرق."> <span>ليس دالًّا، لأن الفترتين تتداخلان.</span></label>
+      <label><input type="radio" name="esa-rep-check-3" value="b" data-why="الخطأ المعياري للفرق 1.84، إذن ⁦z = 4/1.84 = 2.18⁩ و⁦p = 0.03⁩."> <span>هو دالّ عند مستوى 5%.</span></label>
+      <label><input type="radio" name="esa-rep-check-3" value="c" data-why="يكفي المتوسطان والخطآن المعياريان لحساب الاختبار."> <span>لا شيء، لأن الشكل لا يعرض اختبارًا أبدًا.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/applied-statistics/reporting/reporting-effect-sizes-and-confidence-intervals/" data-title="عرض أحجام الأثر وفترات الثقة">
+      <legend>4. مع العلاج A يتعافى 40 مريضًا من 80، ومع العلاج B يتعافى 20 من 80. أي جملة صحيحة؟</legend>
+      <label><input type="radio" name="esa-rep-check-4" value="a" data-why="⁦50%/25% = 2⁩. والأرجحيتان 1 و⁦1/3⁩، فالنسبة بينهما 3."> <span>كان معدل التعافي مع A ضعف المعدل مع B، وكانت الأرجحية ثلاثة أمثالها.</span></label>
+      <label><input type="radio" name="esa-rep-check-4" value="b" data-why="تقرأ هذه الجملة نسبة الأرجحية كأنها نسبة احتمالين."> <span>كان احتمال تعافي مرضى A ثلاثة أمثال احتمال تعافي مرضى B.</span></label>
+      <label><input type="radio" name="esa-rep-check-4" value="c" data-why="الفرق 25 نقطة مئوية. أما نسبيًا فالمعدل أعلى بنسبة 100%."> <span>كان معدل التعافي مع A أعلى بنسبة 25%.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/applied-statistics/reporting/transparency-and-reproducibility/" data-title="الشفافية وقابلية إعادة الإنتاج">
+      <legend>5. يشغّل محلل آخر شيفرتك على بياناتك فيحصل على الأعداد نفسها. ماذا يبيّن ذلك؟</legend>
+      <label><input type="radio" name="esa-rep-check-5" value="a" data-why="يحتاج التكرار إلى دراسة جديدة ببيانات جديدة."> <span>النتيجة قابلة للتكرار.</span></label>
+      <label><input type="radio" name="esa-rep-check-5" value="b" data-why="يعطي التحليل الخاطئ الأعداد الخاطئة نفسها مرة أخرى."> <span>التحليل صحيح.</span></label>
+      <label><input type="radio" name="esa-rep-check-5" value="c" data-why="البيانات نفسها والشيفرة نفسها تعطيان الأعداد نفسها."> <span>التحليل قابل لإعادة الإنتاج.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/applied-statistics/reporting/writing-statistical-statements/" data-title="كتابة العبارات الإحصائية">
+      <legend>6. لمجموعة من 64 شخصًا انحراف معياري 12. وتكتب ورقة بحثية «المتوسط <span dir="ltr" style="white-space:nowrap">50 ± 1.5</span>» بلا شرح. ما العدد 1.5؟</legend>
+      <label><input type="radio" name="esa-rep-check-6" value="a" data-why="هو 12، ويصف مقدار اختلاف الأشخاص."> <span>الانحراف المعياري</span></label>
+      <label><input type="radio" name="esa-rep-check-6" value="b" data-why="⁦12/√64 = 1.5⁩. وكان على الورقة أن تذكر ذلك."> <span>الخطأ المعياري</span></label>
+      <label><input type="radio" name="esa-rep-check-6" value="c" data-why="يكون هذا نحو 3.0، أي ضعف الخطأ المعياري."> <span>نصف عرض الفترة 95%</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <noscript><p class="esa-noscript" role="note">يحتاج التصحيح إلى JavaScript. الإجابات الصحيحة: 1: الخيار الثالث؛ 2: الخيار الأول؛ 3: الخيار الثاني؛ 4: الخيار الأول؛ 5: الخيار الثالث؛ 6: الخيار الثاني.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+

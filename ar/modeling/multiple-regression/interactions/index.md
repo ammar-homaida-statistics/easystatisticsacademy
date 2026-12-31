@@ -31,6 +31,7 @@ math: true
 <p>ويصف معامل التفاعل كيف يتغير هذا الميل مع تغير X₂.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="معنى المعاملات بوجود حد التفاعل">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>معنى المعاملات في نموذج فيه تفاعل</caption>
 <thead><tr><th scope="col">المعامل</th><th scope="col">معناه حين يكون X₁X₂ في النموذج</th></tr></thead>
 <tbody>
 <tr><td>β₁ (X₁)</td><td>ميل X₁ حين <span dir="ltr" style="white-space:nowrap">X₂ = 0</span></td></tr>

@@ -218,6 +218,8 @@ jobs:
         run: python -m unittest discover -s .github/scripts -p 'test_batch159_math.py' -v
       - name: Verify Batch 160 corrections, Arabic Lessons 2.10 to 2.12, ridge regression lesson and lab, glossary terms and related lessons
         run: python -m unittest discover -s .github/scripts -p 'test_batch160_math.py' -v
+      - name: Verify Batch 161 corrections, Arabic Module 3 page and Lessons 3.1 to 3.3, reproducible workflows, self-checks and captions
+        run: python -m unittest discover -s .github/scripts -p 'test_batch161_math.py' -v
       - name: Verify homepage Courses and Code Lab showcase links, counts and markup
         run: python -m unittest discover -s .github/scripts -p 'test_home_showcase.py' -v
       - name: Inventory mathematical placeholders and reject new damage
@@ -536,6 +538,8 @@ jobs:
         run: python .github/scripts/test_batch159_browser.py --site _site
       - name: Check Batch 160 corrected lessons, Arabic lessons with their labs, ridge lab, glossary and related lessons
         run: python .github/scripts/test_batch160_browser.py --site _site
+      - name: Check Batch 161 corrected lessons, Arabic lessons with their lab, Code Lab group 12, self-checks and captions
+        run: python .github/scripts/test_batch161_browser.py --site _site
       - name: Check homepage Courses and Code Lab tabs, keyboard, no-JS fallback and widths
         run: python .github/scripts/test_home_showcase_browser.py --site _site
 

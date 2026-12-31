@@ -217,6 +217,7 @@ translation_pair: found-what-is-a-model
     <div class="table-wrap">
 
       <table>
+<caption>Purposes of models and their goals</caption>
 
         <thead>
           <tr>

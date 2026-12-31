@@ -119,6 +119,7 @@ translation_pair: ext-why-extensions
 <h2>11. أمثلة على توسيعات شائعة</h2>
 <div class="table-wrap">
 <table>
+<caption>النماذج الموسّعة واستخدامها الشائع</caption>
 <thead><tr><th scope="col">النموذج</th><th scope="col">الاستعمال الشائع</th></tr></thead>
 <tbody>
 <tr><td>الانحدار اللوجستي</td><td>النتائج الثنائية</td></tr>

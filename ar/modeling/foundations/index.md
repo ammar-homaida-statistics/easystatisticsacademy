@@ -69,6 +69,7 @@ translation_pair: modeling-foundations-hub
 <p>تقوم كل تقنية نمذجة على المفاهيم المقدَّمة هنا. وقبل تعلم معادلات الانحدار والتشخيص يلزم فهم ما تحاول النماذج تحقيقه وكيف تمثل العلاقات في البيانات.</p>
 <div class="table-wrap">
 <table>
+<caption>مفاهيم هذه الوحدة وأهميتها لاحقًا</caption>
 <thead><tr><th scope="col">المفهوم</th><th scope="col">لماذا يهمّ لاحقًا؟</th></tr></thead>
 <tbody>
 <tr><td>النماذج</td><td>توفر أساس الانحدار والتنبؤ</td></tr>

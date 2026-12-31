@@ -254,6 +254,7 @@ p=\tfrac12
     <div class="table-wrap">
 
       <table>
+<caption>Probabilities of the Bernoulli distribution</caption>
 
         <thead>
 

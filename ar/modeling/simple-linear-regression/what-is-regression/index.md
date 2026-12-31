@@ -53,6 +53,7 @@ translation_pair: slr-what-is-regression
 <p>تميز نماذج الانحدار بين نوعين رئيسين من المتغيرات.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="دور المتنبئ ودور متغير النتيجة">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>دورا المتغيرين</caption>
 <thead><tr><th scope="col">الدور</th><th scope="col">الوصف</th></tr></thead>
 <tbody>
 <tr><td>المتنبئ</td><td>يُستعمل لتفسير متغير آخر أو التنبؤ به</td></tr>
@@ -116,6 +117,7 @@ translation_pair: slr-what-is-regression
 <p>تتفاوت نماذج الانحدار في التعقيد.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="عدد المتنبئات في الانحدار البسيط والمتعدد">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>عدد المتنبئات في الانحدار البسيط وفي المتعدد</caption>
 <thead><tr><th scope="col">نوع النموذج</th><th scope="col">عدد المتنبئات</th></tr></thead>
 <tbody>
 <tr><td>الانحدار البسيط</td><td>متنبئ واحد</td></tr>

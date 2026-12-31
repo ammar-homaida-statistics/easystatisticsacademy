@@ -229,7 +229,7 @@ print(round(root(centre) / root(d["score"]), 2))</code></pre>
 {% endraw %}
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/ar/code-lab/advanced/resampling/permutation-test/">→ السابق: التمرين 11.2، القيمة الاحتمالية ليست صفرًا أبدًا</a>
-    <a class="btn" href="/ar/code-lab/advanced/">جميع تمارين المستوى المتقدم</a>
+    <a class="btn" href="/ar/code-lab/advanced/reproducibility/one-clean-run/">التالي: التمرين 12.1، من البيانات الخام إلى النتيجة في تشغيل واحد ←</a>
   </div>
 </div>
 </section>

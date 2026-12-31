@@ -198,6 +198,7 @@ translation_pair: diagnosing-outliers
     <div class="table-wrap">
 
       <table>
+<caption>Outliers and influential observations</caption>
 
         <thead>
           <tr>

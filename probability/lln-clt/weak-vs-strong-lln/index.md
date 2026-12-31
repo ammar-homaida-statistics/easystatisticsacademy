@@ -242,6 +242,7 @@ P\!\left(\lim_{n\to\infty}\bar X_n=\mu\right)=1
     <div class="table-wrap">
 
       <table>
+<caption>The weak and the strong law compared</caption>
 
         <thead>
 

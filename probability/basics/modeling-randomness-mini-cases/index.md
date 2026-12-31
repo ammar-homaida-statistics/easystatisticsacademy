@@ -426,6 +426,7 @@ translation_pair: basics-modeling-randomness-mini-cases
     <div class="table-wrap">
 
       <table>
+<caption>Main ideas of the lessons in this block</caption>
 
         <thead>
 

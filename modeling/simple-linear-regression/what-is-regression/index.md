@@ -165,6 +165,7 @@ localStorage.setItem(KEY, JSON.stringify({
     <div class="table-wrap">
 
       <table>
+<caption>Roles of the two variables</caption>
 
         <thead>
           <tr>
@@ -344,6 +345,7 @@ localStorage.setItem(KEY, JSON.stringify({
     <div class="table-wrap">
 
       <table>
+<caption>Number of predictors in simple and in multiple regression</caption>
 
         <thead>
           <tr>

@@ -157,6 +157,7 @@ translation_pair: diagnostic-workflow
 <h2>15. قائمة تحقق عملية</h2>
 <div class="table-wrap">
 <table>
+<caption>مجالات التشخيص وسؤال كل منها</caption>
 <thead><tr><th scope="col">مجال التشخيص</th><th scope="col">السؤال الرئيس</th></tr></thead>
 <tbody>
 <tr><td>ملاءمة النموذج</td><td>هل يفسر النموذج تباينًا ذا معنى؟</td></tr>

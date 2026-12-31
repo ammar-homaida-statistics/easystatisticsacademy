@@ -436,6 +436,7 @@ learning_resource: true
     <div class="table-wrap">
 
       <table>
+<caption>What the expectation, the variance and the standard deviation describe</caption>
 
         <thead>
 
@@ -505,6 +506,7 @@ learning_resource: true
     <div class="table-wrap">
 
       <table>
+<caption>Main ideas of the lessons in this block</caption>
 
         <thead>
 

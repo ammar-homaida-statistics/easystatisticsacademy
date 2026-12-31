@@ -346,6 +346,7 @@ translation_pair: diagnostics-residuals
     <div class="table-wrap">
 
       <table>
+<caption>Errors and residuals</caption>
 
         <thead>
           <tr>

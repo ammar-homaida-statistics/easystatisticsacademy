@@ -255,6 +255,7 @@ localStorage.setItem(KEY, JSON.stringify({
     <div class="table-wrap">
 
       <table>
+<caption>Sign and size of the slope</caption>
 
         <thead>
           <tr>

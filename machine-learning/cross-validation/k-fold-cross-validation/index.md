@@ -125,7 +125,8 @@ for degree in (1, 2, 3):
     </table>
   </div>
 
-  <p>The training error cannot tell the parabola from the cubic curve. Cross-validation can: the extra term makes the predictions worse, not better.</p>
+  <p>The training error cannot tell the parabola from the cubic curve. Cross-validation prefers the parabola: the cubic curve has the larger error in both versions.</p>
+  <p>Ten points are few, and the choice can be wrong. We simulated 200,000 data sets of this kind in which the parabola is the true curve. In 20% of them, 5-fold cross-validation still preferred the cubic curve. Read the result as evidence, not as proof.</p>
 
   <p>Download: <a href="/machine-learning/cross-validation/k-fold-cross-validation/cv.R" download>cv.R</a>, <a href="/machine-learning/cross-validation/k-fold-cross-validation/cv.py" download>cv.py</a>.</p>
 

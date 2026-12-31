@@ -53,6 +53,7 @@ translation_pair: ext-glm
 <p>وتحتاج النتائج المختلفة إلى توزيعات مختلفة.</p>
 <div class="table-wrap">
 <table>
+<caption>أنواع النتائج والتوزيعات الشائعة لها</caption>
 <thead><tr><th scope="col">نوع النتيجة</th><th scope="col">التوزيع الشائع</th></tr></thead>
 <tbody>
 <tr><td>متصلة</td><td>الطبيعي</td></tr>
@@ -195,6 +196,7 @@ g(\mu) = \eta
 <p>فبدل تعلم طرائق لا صلة بينها، يتعلم المحللون صورًا مختلفة من الإطار الأساسي نفسه.</p>
 <div class="table-wrap">
 <table>
+<caption>التوزيع ودالة الربط لثلاثة نماذج</caption>
 <thead><tr><th scope="col">النموذج</th><th scope="col">التوزيع</th><th scope="col">دالة الربط</th></tr></thead>
 <tbody>
 <tr><td>الانحدار الخطي</td><td>الطبيعي</td><td>المحايد</td></tr>
@@ -213,6 +215,7 @@ g(\mu) = \eta
 <p>يعتمد اختيار النموذج إلى حد كبير على متغير النتيجة.</p>
 <div class="table-wrap">
 <table>
+<caption>النتائج والنموذج الشائع لكل منها</caption>
 <thead><tr><th scope="col">النتيجة</th><th scope="col">النموذج الشائع</th></tr></thead>
 <tbody>
 <tr><td>قياس متصل</td><td>الانحدار الخطي</td></tr>

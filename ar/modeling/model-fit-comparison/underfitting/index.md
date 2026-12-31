@@ -82,6 +82,7 @@ translation_pair: underfitting
 
 <h2>10. نقص الملاءمة مقابل فرط الملاءمة</h2>
 <div class="table-wrap"><table>
+<caption>مقارنة نقص الملاءمة وفرط الملاءمة</caption>
 <thead><tr><th scope="col">الخاصية</th><th scope="col">نقص الملاءمة</th><th scope="col">فرط الملاءمة</th></tr></thead>
 <tbody>
 <tr><td>تعقيد النموذج</td><td>منخفض جدًا</td><td>مرتفع جدًا</td></tr>

@@ -239,6 +239,7 @@ translation_pair: ext-odds
     <div class="table-wrap">
 
       <table>
+<caption>Probabilities and the matching odds</caption>
 
         <thead>
           <tr>

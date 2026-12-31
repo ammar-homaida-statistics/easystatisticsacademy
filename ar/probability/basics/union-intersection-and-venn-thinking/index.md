@@ -358,6 +358,7 @@ translation_pair: basics-union-intersection-and-venn-thinking
     <div class="table-wrap">
 
       <table>
+<caption>رموز الجمع بين الأحداث</caption>
 
         <thead>
           <tr>

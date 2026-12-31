@@ -181,7 +181,11 @@ translation_pair: bias-and-confounding
     <h2>Measurement Bias</h2>
 
     <p>
-      Measurement bias occurs when variables are measured inaccurately or inconsistently.
+      Measurement bias occurs when the recorded values are wrong in a systematic way, for example always too low, or too high in one group only.
+    </p>
+
+    <p>
+      Measurements that scatter around the true value without a preferred direction have a random error, not a bias. Random error is not harmless, though. If half of the variance of a measured exposure is random error, a regression slope of 1 shrinks to 0.5 on average.
     </p>
 
     <p>
@@ -411,6 +415,10 @@ translation_pair: bias-and-confounding
 
     <p>
       These approaches help but may not eliminate all confounding.
+    </p>
+
+    <p>
+      Matching alone is not enough in a case-control study. The matched variable must also be used in the analysis, for example with matched sets or strata. In a calculated example the odds ratio is 3 within each stratum of a confounder. If the controls are matched to the cases on this confounder and the analysis ignores the matching, the odds ratio is 2.18.
     </p>
 
     <h2>Recognizing Potential Confounders</h2>

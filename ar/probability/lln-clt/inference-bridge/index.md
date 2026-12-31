@@ -46,6 +46,7 @@ translation_pair: lln-inference-bridge
     <div class="table-wrap">
 
       <table>
+<caption>اتجاه الاستدلال في الاحتمالات وفي الإحصاء</caption>
 
         <thead>
 
@@ -175,6 +176,7 @@ translation_pair: lln-inference-bridge
     <div class="table-wrap">
 
       <table>
+<caption>المعلمات وتقديراتها النقطية</caption>
 
         <thead>
 

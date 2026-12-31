@@ -29,6 +29,7 @@ translation_pair: ext-comparing-linear-and-logistic
 <p>يتعلق التمييز الأول بمتغير النتيجة.</p>
 <div class="table-wrap">
 <table>
+<caption>نوع النتيجة في الانحدار الخطي واللوجستي</caption>
 <thead><tr><th scope="col">النموذج</th><th scope="col">نوع النتيجة</th></tr></thead>
 <tbody>
 <tr><td>الانحدار الخطي</td><td>متصلة</td></tr>
@@ -73,6 +74,7 @@ translation_pair: ext-comparing-linear-and-logistic
 <h2>6. مقياس المخرجات</h2>
 <div class="table-wrap">
 <table>
+<caption>مخرجات الانحدار الخطي واللوجستي</caption>
 <thead><tr><th scope="col">السمة</th><th scope="col">الانحدار الخطي</th><th scope="col">الانحدار اللوجستي</th></tr></thead>
 <tbody>
 <tr><td>التنبؤ</td><td>قيمة عددية</td><td>احتمال</td></tr>
@@ -118,6 +120,7 @@ translation_pair: ext-comparing-linear-and-logistic
 <p>يختلف النموذجان أيضًا في كيفية تمثيل التغير.</p>
 <div class="table-wrap">
 <table>
+<caption>التوزيع المعتاد للنتيجة في النموذجين</caption>
 <thead><tr><th scope="col">النموذج</th><th scope="col">التوزيع المعتاد</th></tr></thead>
 <tbody>
 <tr><td>الانحدار الخطي</td><td>الطبيعي</td></tr>
@@ -131,6 +134,7 @@ translation_pair: ext-comparing-linear-and-logistic
 <p>يعتمد كلا النموذجين على افتراضات، لكنها تختلف بعض الاختلاف.</p>
 <div class="table-wrap">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>افتراضات الانحدار الخطي واللوجستي</caption>
 <thead><tr><th scope="col">الافتراض</th><th scope="col">الخطي</th><th scope="col">اللوجستي</th></tr></thead>
 <tbody>
 <tr><td>استقلال المشاهدات</td><td>نعم</td><td>نعم</td></tr>
@@ -148,6 +152,7 @@ translation_pair: ext-comparing-linear-and-logistic
 <p>ويُستعمل الانحدار اللوجستي عادةً للتنبؤ بالفئات أو المخاطر.</p>
 <div class="table-wrap">
 <table>
+<caption>أسئلة والنموذج المناسب لها</caption>
 <thead><tr><th scope="col">السؤال</th><th scope="col">النموذج المناسب</th></tr></thead>
 <tbody>
 <tr><td>كم سيكون سعر المنزل؟</td><td>الانحدار الخطي</td></tr>

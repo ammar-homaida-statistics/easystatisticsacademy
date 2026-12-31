@@ -52,6 +52,7 @@ translation_pair: slr-least-squares
 <p>مثال:</p>
 <div class="table-wrap">
 <table>
+<caption>بواقٍ ومربعاتها</caption>
 <thead><tr><th scope="col">البقية</th><th scope="col">مربع البقية</th></tr></thead>
 <tbody>
 <tr><td>2</td><td>4</td></tr>
@@ -160,6 +161,7 @@ aria-label="خمس نقاط بيانات وخط المربعات الصغرى و
 <p>قارن:</p>
 <div class="table-wrap">
 <table>
+<caption>مربع بقية صغيرة ومربع بقية كبيرة</caption>
 <thead><tr><th scope="col">البقية</th><th scope="col">القيمة المربعة</th></tr></thead>
 <tbody>
 <tr><td>2</td><td>4</td></tr>

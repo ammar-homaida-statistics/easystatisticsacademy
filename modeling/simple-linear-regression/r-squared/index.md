@@ -164,6 +164,7 @@ localStorage.setItem(KEY, JSON.stringify({
     <div class="table-wrap">
 
       <table>
+<caption>Meaning of values of R-squared</caption>
 
         <thead>
           <tr>
@@ -238,6 +239,7 @@ localStorage.setItem(KEY, JSON.stringify({
     <div class="table-wrap">
 
       <table>
+<caption>Explained and unexplained variation</caption>
 
         <thead>
           <tr>
@@ -495,6 +497,7 @@ localStorage.setItem(KEY, JSON.stringify({
 
     <div class="table-wrap" tabindex="0" role="region" aria-label="R-squared for three ranges of study hours">
       <table style="display:table;min-width:0;white-space:normal">
+        <caption>R-squared for three ranges of study hours</caption>
         <thead><tr><th scope="col">Study hours</th><th scope="col">Slope</th><th scope="col">Error SD</th><th scope="col">R²</th></tr></thead>
         <tbody>
           <tr><th scope="row">5 to 8</th><td>4</td><td>8</td><td>15.8%</td></tr>

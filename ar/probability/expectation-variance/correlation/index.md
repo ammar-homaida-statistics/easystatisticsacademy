@@ -188,6 +188,7 @@ translation_pair: ev-correlation
     <div class="table-wrap">
 
       <table>
+<caption>قراءة قيمة الارتباط</caption>
 
         <thead>
 

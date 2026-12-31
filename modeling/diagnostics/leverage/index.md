@@ -257,6 +257,7 @@ translation_pair: leverage
     <div class="table-wrap">
 
       <table>
+<caption>What residuals and leverage measure</caption>
 
         <thead>
           <tr>

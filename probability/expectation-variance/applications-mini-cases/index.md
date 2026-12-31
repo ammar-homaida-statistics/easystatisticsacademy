@@ -196,6 +196,7 @@ translation_pair: ev-applications
     <div class="table-wrap">
 
       <table>
+<caption>Mean and standard deviation of two classes</caption>
 
         <thead>
 
@@ -271,6 +272,7 @@ translation_pair: ev-applications
 
     <div class="table-wrap">
     <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+    <caption>Portfolio standard deviation for different correlations</caption>
     <thead><tr><th scope="col">Correlation ρ</th><th scope="col">Portfolio SD</th></tr></thead>
     <tbody>
     <tr><td>1</td><td>20.0%</td></tr>
@@ -437,6 +439,7 @@ translation_pair: ev-applications
     <div class="table-wrap">
 
       <table>
+<caption>Questions and the quantity that answers each</caption>
 
         <thead>
 
@@ -512,6 +515,7 @@ translation_pair: ev-applications
     <div class="table-wrap">
 
       <table>
+<caption>Main ideas of the lessons in this block</caption>
 
         <thead>
 

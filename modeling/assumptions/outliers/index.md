@@ -206,6 +206,7 @@ translation_pair: assumption-outliers
     <div class="table-wrap">
 
       <table>
+<caption>Outliers and influential observations</caption>
 
         <thead>
           <tr>

@@ -1,0 +1,275 @@
+---
+layout: default
+title: "Notice When a Result Has Changed — Code Lab, Exercise 12.3"
+description: "Advanced R and Python exercise: store a fingerprint of the data, the software version and the result, and let the program say what has changed since then."
+permalink: /code-lab/advanced/reproducibility/detect-changes/
+sidebar: false
+learning_resource: true
+translation_pair: codelab-detect-changes
+---
+{% include code-lab-styles.html %}
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Code Lab</span>
+      <span class="badge">Advanced</span>
+      <span class="badge">Group 12 · Reproducible Workflows</span>
+      <span class="badge">Exercise 12.3</span>
+    </div>
+    <h1>Exercise 12.3 — Notice When a Result Has Changed</h1>
+    <p><a href="/ar/code-lab/advanced/reproducibility/detect-changes/" lang="ar" dir="rtl">اقرأ بالعربية: التمرين 12.3: لاحظ متى تغيّرت النتيجة</a></p>
+    <p class="lead">After a year the same script gives another number. Did the data change, the software, or the code? A small record answers this in one line.</p>
+    <p class="muted-mini">Difficulty: <span class="clab-stars" aria-label="3 of 3">★★★</span> · Time: 40 min · Prerequisites: Exercises 4.3, 8.3 and 12.1</p>
+    <ul class="clab-chips" aria-label="Languages and skills">
+      <li class="clab-chip-r">R</li>
+      <li class="clab-chip-py">Python · NumPy</li>
+      <li>file fingerprint</li>
+      <li>tolerance</li>
+      <li>software version</li>
+    </ul>
+    <noscript><p class="muted-mini">Without JavaScript the R and Python versions appear one below the other.</p></noscript>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/code-lab/advanced/">Advanced exercises</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol>
+  <li><a href="#goal">Goal</a></li>
+  <li><a href="#predict">Predict first</a></li>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#task">Your task</a></li>
+  <li><a href="#hints">Hints</a></li>
+  <li><a href="#solution">Solution</a></li>
+  <li><a href="#check">Check yourself</a></li>
+  <li><a href="#why">Why it matters</a></li>
+  <li><a href="#further">Going further</a></li>
+  <li><a href="#references">References</a></li>
+</ol></details></nav>
+
+<section>
+<div class="content-narrow clab">
+{% raw %}
+
+<h2 id="goal">1 Goal</h2>
+<p>By the end of this exercise you will be able to:</p>
+<ol>
+  <li>identify the exact version of a data file by its fingerprint;</li>
+  <li>compare a new result with a stored one, with a tolerance;</li>
+  <li>tell a harmless rounding difference from a real change.</li>
+</ol>
+
+<h2 id="predict">2 Predict first</h2>
+<div class="clab-box clab-box--predict">
+  <p class="clab-box-title">One digit in a small data file changes from 6.2 to 6.3. A fingerprint of a file is a text of 32 characters. Are the two fingerprints equal, and in how many places do they differ?</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>x &lt;- c(4.1, 5.3, 6.2, 7.7, 8.4)
+f &lt;- tempfile(fileext = ".csv")
+write.csv(data.frame(x = x), f, row.names = FALSE)
+first &lt;- unname(tools::md5sum(f))
+x[3] &lt;- 6.3                            # one digit in one value
+write.csv(data.frame(x = x), f, row.names = FALSE)
+second &lt;- unname(tools::md5sum(f))
+first == second
+sum(strsplit(first, "")[[1]] != strsplit(second, "")[[1]])</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import hashlib
+
+def fingerprint(text):
+    return hashlib.md5(text.encode()).hexdigest()
+
+first = fingerprint("x\n4.1\n5.3\n6.2\n7.7\n8.4\n")
+second = fingerprint("x\n4.1\n5.3\n6.3\n7.7\n8.4\n")   # one digit
+print(first == second)
+print(sum(a != b for a, b in zip(first, second)))</code></pre>
+    </div>
+  </div>
+  <details class="clab-answer">
+    <summary>Show the answer</summary>
+    <p>They are different, and not only in one place: about 30 of the 32 characters change. A fingerprint shows <strong>that</strong> a file has changed, but not where or how much. The numbers differ between the languages because R writes the file with a quoted column name.</p>
+    <p><strong>R:</strong></p>
+<pre class="clab-output"><code>[1] FALSE
+[1] 29</code></pre>
+    <p><strong>Python:</strong></p>
+<pre class="clab-output"><code>False
+30</code></pre>
+  </details>
+</div>
+
+<h2 id="idea">3 The idea</h2>
+<p>Store three things with every result: the <strong>fingerprint</strong> of the data file, the <strong>version</strong> of the software, and the <strong>result</strong> with all its digits.</p>
+<p>Compare fingerprints exactly, but results with a <strong>tolerance</strong>. Another version of the software may add in another order and change the last digits. This is not a new result.</p>
+<p>Missing values need care: a comparison with a missing value is never “larger than the tolerance”. Ask whether all differences are <strong>small</strong>, not whether one is large.</p>
+
+<h2 id="task">4 Your task</h2>
+<div class="clab-box clab-box--task">
+  <p class="clab-box-title">Write a record and let the program compare</p>
+  <p>Write <code>record()</code>, which returns the fingerprint, the software version and the result of <code>analyse()</code>. Write <code>verify()</code>, which compares two records and returns one sentence: data changed, result changed, same result with other software, or nothing changed. Then test all four cases. For the third call, imitate a program that divides by n instead of n − 1 in the standard deviation.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R — starter code</p>
+<pre class="r"><code>f &lt;- tempfile(fileext = ".csv")
+writeLines(c("x", 4.1, 5.3, 6.2, 7.7, 8.4), f)
+analyse &lt;- function(f) {
+  x &lt;- read.csv(f)$x
+  c(mean = mean(x), sd = sd(x))
+}
+# Your code: record &lt;- function(f) { ... }
+# Your code: verify &lt;- function(old, new, tol = 1e-8) { ... }</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python — starter code</p>
+<pre class="python"><code>import tempfile
+from pathlib import Path
+import numpy as np
+
+f = Path(tempfile.mkdtemp()) / "data.csv"
+f.write_text("x\n4.1\n5.3\n6.2\n7.7\n8.4\n")
+
+def analyse(f):
+    x = np.loadtxt(f, skiprows=1)
+    return {"mean": float(x.mean()), "sd": float(x.std(ddof=1))}
+# Your code: def record(f): ...
+# Your code: def verify(old, new, tol=1e-8): ...</code></pre>
+    </div>
+  </div>
+</div>
+
+<h2 id="hints">5 Hints</h2>
+<details class="clab-hint">
+  <summary>Hint 1</summary>
+  <p>R: <code>tools::md5sum()</code>. Python: <code>hashlib.md5()</code> on the bytes of the file.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 2</summary>
+  <p>Check in this order: data, result, software. The first difference explains the later ones.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 3</summary>
+  <p>A relative tolerance suits large values, an absolute one values near 0. Use the larger of the two.</p>
+</details>
+
+<h2 id="solution">6 Solution</h2>
+<details class="clab-solution">
+  <summary>Show the solution</summary>
+  <p>The solution follows the starter code and uses its objects.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>record &lt;- function(f) list(
+  data = unname(tools::md5sum(f)),
+  software = R.version.string,
+  result = analyse(f))
+verify &lt;- function(old, new, tol = 1e-8) {
+  if (old$data != new$data) return("data changed")
+  close &lt;- abs(new$result - old$result) &lt;= tol * pmax(1, abs(old$result))
+  if (!isTRUE(all(close))) return("result changed")    # also for NA
+  if (old$software != new$software) return("same result, other software")
+  "nothing changed"
+}
+
+old &lt;- record(f)
+verify(old, record(f))
+
+new &lt;- record(f)                       # as if from another version of R
+new$software &lt;- "R version 9.9.9"
+new$result &lt;- new$result + 1e-13
+verify(old, new)
+
+new$result["sd"] &lt;- old$result["sd"] * sqrt(4 / 5)   # divisor n
+verify(old, new)
+
+writeLines(c("x", 4.1, 5.3, 6.3, 7.7, 8.4), f)
+verify(old, record(f))</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[1] "nothing changed"
+[1] "same result, other software"
+[1] "result changed"
+[1] "data changed"</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import hashlib
+import math
+
+def record(f):
+    return {"data": hashlib.md5(f.read_bytes()).hexdigest(),
+            "software": np.__version__,
+            "result": analyse(f)}
+
+def verify(old, new, tol=1e-8):
+    if old["data"] != new["data"]:
+        return "data changed"
+    for k, v in old["result"].items():
+        close = abs(new["result"][k] - v) &lt;= tol * max(1, abs(v))
+        if not close:                  # also true for a missing value
+            return "result changed"
+    if old["software"] != new["software"]:
+        return "same result, other software"
+    return "nothing changed"
+
+old = record(f)
+print(verify(old, record(f)))
+
+new = record(f)                        # as if from another version
+new["software"] = "9.9.9"
+new["result"]["mean"] += 1e-13
+print(verify(old, new))
+
+new["result"]["sd"] *= math.sqrt(4 / 5)              # divisor n
+print(verify(old, new))
+
+f.write_text("x\n4.1\n5.3\n6.3\n7.7\n8.4\n")
+print(verify(old, record(f)))</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>nothing changed
+same result, other software
+result changed
+data changed</code></pre>
+    </div>
+  </div>
+  <p>The second call changes the mean by 0.0000000000001, and the program calls the result the same. The third call changes the standard deviation by about 11%, and the program reports it. The last call finds the changed digit in the file before it compares any result.</p>
+</details>
+
+<h2 id="check">7 Check yourself</h2>
+<div class="clab-box clab-box--check">
+  <p class="clab-box-title">Your answer is correct if</p>
+  <ul>
+  <li>the four answers appear in the order: nothing changed; same result, other software; result changed; data changed;</li>
+  <li>a missing value in the new result is reported as a change.</li>
+  </ul>
+</div>
+
+<h2 id="why">8 Why it matters</h2>
+<div class="clab-box clab-box--ai">
+  <p class="clab-box-title">What a fingerprint does not show</p>
+  <p>A fingerprint proves that a file is the same as before, not that it is correct. MD5 is good enough to notice accidental changes. It is not safe against someone who wants to deceive you; for that purpose use SHA-256. Keep the record in the same folder as the result, and under version control if you use it.</p>
+</div>
+
+<h2 id="further">9 Going further</h2>
+<ul>
+  <li><strong>Both:</strong> set the mean of the new record to a missing value. Does your function notice it?</li>
+  <li><strong>Both:</strong> save the file with Windows line endings. The numbers are the same. What does the fingerprint say?</li>
+  <li><strong>R:</strong> <code>sessionInfo()</code> lists all package versions. <strong>Python:</strong> <code>importlib.metadata.version()</code> gives the version of one package. Add what your analysis needs.</li>
+</ul>
+
+<h2 id="references">10 References</h2>
+<ul>
+  <li>Sandve GK, Nekrutenko A, Taylor J, Hovig E (2013). Ten simple rules for reproducible computational research. <em>PLoS Computational Biology</em> 9(10), e1003285.</li>
+  <li>Wilson G, Bryan J, Cranston K, Kitzes J, Nederbragt L, Teal TK (2017). Good enough practices in scientific computing. <em>PLoS Computational Biology</em> 13(6), e1005510.</li>
+</ul>
+
+{% endraw %}
+  <div class="lesson-nav">
+    <a class="btn btn-outline" href="/code-lab/advanced/reproducibility/independent-random-streams/">← Exercise 12.2: One Seed Is Not Enough</a>
+    <a class="btn" href="/code-lab/advanced/">Advanced exercises →</a>
+  </div>
+</div>
+</section>
+
+<script src="/js/code-lab.js" defer></script>

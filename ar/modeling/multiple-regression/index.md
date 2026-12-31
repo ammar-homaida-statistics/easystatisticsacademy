@@ -93,6 +93,7 @@ translation_pair: multiple-regression-hub
 <p>يحوّل الانحدار المتعدد الانحدار من أداة وصفية بسيطة إلى إطار قادر على التعامل مع بيانات واقعية تشمل عدة متغيرات في الوقت نفسه.</p>
 <div class="table-wrap">
 <table>
+<caption>مفاهيم هذه الوحدة وأهميتها لاحقًا</caption>
 <thead><tr><th scope="col">المفهوم</th><th scope="col">لماذا يهمّ لاحقًا؟</th></tr></thead>
 <tbody>
 <tr><td>الآثار المعدَّلة</td><td>تقدم تفسيرًا ذا معنى للمعاملات</td></tr>

@@ -393,7 +393,7 @@ translation_pair: common-tests
 
       <li>Normal data within groups, or samples large enough for the means: t-tests and ANOVA</li>
 
-      <li>Equal variances: classical ANOVA and the pooled t-test, but not Welch’s t-test</li>
+      <li>Equal variances: classical ANOVA, the pooled t-test, and the usual standard errors of ordinary regression, but not Welch’s t-test</li>
 
       <li>A linear relationship: Pearson’s correlation and linear regression</li>
 

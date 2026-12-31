@@ -73,6 +73,7 @@ translation_pair: found-what-is-a-model
 <p>يمكن أن تخدم النماذج أغراضًا مختلفة.</p>
 <div class="table-wrap">
 <table>
+<caption>أغراض النماذج وأهدافها</caption>
 <thead><tr><th scope="col">الغرض</th><th scope="col">الهدف</th></tr></thead>
 <tbody>
 <tr><td>وصفي</td><td>تلخيص الأنماط في البيانات</td></tr>

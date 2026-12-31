@@ -304,6 +304,7 @@ translation_pair: found-variables
     <div class="table-wrap">
 
       <table>
+<caption>Roles of variables in a model</caption>
 
         <thead>
           <tr>

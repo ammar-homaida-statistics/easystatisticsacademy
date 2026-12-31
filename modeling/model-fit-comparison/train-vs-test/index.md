@@ -233,6 +233,7 @@ translation_pair: train-vs-test
     <div class="table-wrap">
 
       <table>
+<caption>Training and test performance in three scenarios</caption>
 
         <thead>
           <tr>

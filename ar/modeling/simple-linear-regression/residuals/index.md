@@ -124,6 +124,7 @@ translation_pair: slr-residuals
 <p>يبيّن مقدار البقية دقة التنبؤ بالمشاهدة.</p>
 <div class="table-wrap">
 <table>
+<caption>حجم البقية ومعناه</caption>
 <thead><tr><th scope="col">حجم البقية</th><th scope="col">التفسير</th></tr></thead>
 <tbody>
 <tr><td>صغير</td><td>التنبؤ قريب من المشاهدة</td></tr>
@@ -161,6 +162,7 @@ translation_pair: slr-residuals
 <p>لنفترض أن الانحراف المعياري للأخطاء 4، وأن صيغة النموذج صحيحة، وأن نموذجًا فيه p من المعاملات لُوئم على n من المشاهدات. يقارن الجدول الحجم المعتاد (الجذر التربيعي لمتوسط المربعات) للبواقي بحجم أخطاء التنبؤ بنتائج جديدة عند قيم x نفسها:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="الحجم المعتاد للبواقي ولأخطاء التنبؤ الجديدة">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>الحجم المعتاد للبواقي ولأخطاء التنبؤ الجديدة</caption>
 <thead><tr><th scope="col">n</th><th scope="col">p</th><th scope="col">البواقي</th><th scope="col">أخطاء جديدة</th></tr></thead>
 <tbody>
 <tr><td>10</td><td>2</td><td>3.58</td><td>4.38</td></tr>
@@ -182,6 +184,7 @@ translation_pair: slr-residuals
 <p>مع أن المصطلحين يُستعملان أحيانًا بالتبادل، فهما غير متطابقين.</p>
 <div class="table-wrap">
 <table>
+<caption>ما الذي يمكن مشاهدته: الخطأ أم البقية</caption>
 <thead><tr><th scope="col">الكمية</th><th scope="col">هل تُشاهَد؟</th></tr></thead>
 <tbody>
 <tr><td>الخطأ</td><td>لا يُشاهَد عادةً</td></tr>

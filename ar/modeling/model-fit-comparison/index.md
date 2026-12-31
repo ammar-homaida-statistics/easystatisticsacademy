@@ -92,6 +92,7 @@ translation_pair: model-fit-comparison-hub
 <h2>موقع هذه الوحدة في النمذجة</h2>
 <p>يحدد التشخيص المشكلات داخل النماذج. وتساعد ملاءمة النماذج ومقارنتها على تحديد النموذج الذي سيُستخدم في النهاية. وتشكّل هذه المفاهيم معًا أساس الاختيار المسؤول للنماذج.</p>
 <div class="table-wrap"><table>
+<caption>مفاهيم هذه الوحدة وأهميتها لاحقًا</caption>
 <thead><tr><th scope="col">المفهوم</th><th scope="col">أهميته لاحقًا</th></tr></thead>
 <tbody>
 <tr><td><span dir="ltr" style="white-space:nowrap">R²</span></td><td>يوفر مقياسًا أساسيًا للتباين المفسَّر</td></tr>

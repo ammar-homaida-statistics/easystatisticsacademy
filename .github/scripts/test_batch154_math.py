@@ -73,7 +73,7 @@ class ArabicCourse(unittest.TestCase):
             left=[x for x in no_english(a) if x!="Auto MPG"];self.assertEqual(left,[],u);t=re.sub(r"<pre.*?</pre>","",a,flags=re.S);self.assertNotIn("<code>",t);self.assertNotRegex(re.sub(r"<code.*?</code>|<span class=\"math.*?</span>|<style.*?</style>","",t,flags=re.S),r"\[\[|\]\]|\{\d+\}|عبار(?:ة|ات) عن")
             self.assertFalse(re.findall(r'(?:aria-label|alt)="[^"\u0600-\u06ff]*"',a));self.assertNotRegex(a,"[\U0001F1E6-\U0001F1FF]")
     def test_links(self):
-        known={"/ar"+u for u in PAGES}|{"/ar/modeling/",*("/ar"+M1+s+"/" for s in ("ols-properties","interpreting-coefficients","goodness-of-fit","inference","confidence-and-prediction-intervals","case-study"))}|{"/ar/courses/regression/module-2/"}
+        known={"/ar"+u for u in PAGES}|{"/ar/modeling/",*("/ar"+M1+s+"/" for s in ("ols-properties","interpreting-coefficients","goodness-of-fit","inference","confidence-and-prediction-intervals","case-study"))}|{"/ar/courses/regression/module-2/","/ar/courses/regression/module-3/"}
         for u,_,_,a in self.both():
             for attrs,h in re.findall(r'<a ((?:[^>]*?)href="(/[^"#]+)[^>]*)>',a):
                 if h.startswith("/ar/"):self.assertIn(h,known,u)

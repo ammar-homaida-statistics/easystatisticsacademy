@@ -157,6 +157,7 @@ translation_pair: sd-z-statistic-and-ci
     <div class="table-wrap">
 
       <table>
+<caption>Meaning of some z values</caption>
 
         <thead>
 
@@ -428,6 +429,7 @@ translation_pair: sd-z-statistic-and-ci
     <div class="table-wrap">
 
       <table>
+<caption>Multipliers for common confidence levels</caption>
 
         <thead>
 

@@ -168,6 +168,7 @@ translation_pair: ext-link-functions
 
     <div class="table-wrap" tabindex="0" role="region" aria-label="Log of the mean and mean of the logs for the counts 2 and 8">
       <table style="display:table;min-width:0;white-space:normal">
+        <caption>Log of the mean and mean of the logs for two counts</caption>
         <thead><tr><th scope="col">Step</th><th scope="col">Log link</th><th scope="col">Logged data</th></tr></thead>
         <tbody>
           <tr><th scope="row">Log scale</th><td>log(5) = 1.609</td><td>(0.693 + 2.079) / 2 = 1.386</td></tr>
@@ -240,6 +241,7 @@ translation_pair: ext-link-functions
     <div class="table-wrap">
 
       <table>
+<caption>Models and their usual link functions</caption>
 
         <thead>
           <tr>

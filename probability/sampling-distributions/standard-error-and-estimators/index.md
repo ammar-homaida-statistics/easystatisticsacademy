@@ -98,6 +98,7 @@ translation_pair: sd-standard-error-and-estimators
     <div class="table-wrap">
 
       <table>
+<caption>Population parameters and their estimators</caption>
 
         <thead>
 
@@ -343,6 +344,7 @@ translation_pair: sd-standard-error-and-estimators
     <div class="table-wrap">
 
       <table>
+<caption>Standard deviation and standard error compared</caption>
 
         <thead>
 
@@ -427,6 +429,7 @@ translation_pair: sd-standard-error-and-estimators
     <div class="table-wrap">
 
       <table>
+<caption>Sample size and the size of the standard error</caption>
 
         <thead>
 

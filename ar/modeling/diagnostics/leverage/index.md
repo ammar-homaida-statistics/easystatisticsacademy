@@ -79,6 +79,7 @@ translation_pair: leverage
 <h2>10. الرفع مقابل حجم البقية</h2>
 <div class="table-wrap">
 <table>
+<caption>ما تقيسه البقية وما يقيسه الرفع</caption>
 <thead><tr><th scope="col">السمة التشخيصية</th><th scope="col">ما الذي تقيسه؟</th></tr></thead>
 <tbody>
 <tr><td>البقية</td><td>مدى رداءة التنبؤ بالمشاهدة</td></tr>

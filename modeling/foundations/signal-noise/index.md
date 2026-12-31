@@ -251,6 +251,7 @@ translation_pair: found-signal-noise
     <div class="table-wrap">
 
       <table style="display:table;min-width:0;white-space:normal">
+<caption>Situations with a stronger or weaker signal</caption>
 
         <thead>
           <tr>

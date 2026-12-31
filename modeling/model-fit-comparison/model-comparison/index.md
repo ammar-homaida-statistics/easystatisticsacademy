@@ -316,6 +316,7 @@ translation_pair: model-comparison
     <div class="table-wrap">
 
       <table>
+<caption>Predictors and adjusted R-squared of three models</caption>
 
         <thead>
           <tr>
@@ -428,6 +429,7 @@ translation_pair: model-comparison
     <div class="table-wrap">
 
       <table>
+<caption>Goals and what usually has priority</caption>
 
         <thead>
           <tr>

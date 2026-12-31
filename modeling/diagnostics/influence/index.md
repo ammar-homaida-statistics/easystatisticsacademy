@@ -154,6 +154,7 @@ translation_pair: influence
     <div class="table-wrap">
 
       <table>
+<caption>The focus of outliers and of influence</caption>
 
         <thead>
           <tr>

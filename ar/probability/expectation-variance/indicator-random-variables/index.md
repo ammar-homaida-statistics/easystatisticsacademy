@@ -130,6 +130,7 @@ translation_pair: ev-indicators
     <div class="table-wrap">
 
       <table>
+<caption>قيم المتغير المؤشر واحتمالاتها</caption>
 
         <thead>
 

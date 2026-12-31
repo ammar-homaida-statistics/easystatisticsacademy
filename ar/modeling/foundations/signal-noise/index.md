@@ -84,6 +84,7 @@ translation_pair: found-signal-noise
 <p>وتحتوي مجموعات أخرى على إشارة ضعيفة.</p>
 <div class="table-wrap">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>حالات ذات إشارة أقوى أو أضعف</caption>
 <thead><tr><th scope="col">الحالة</th><th scope="col">قوة الإشارة</th></tr></thead>
 <tbody>
 <tr><td>التنبؤ بوزن البالغ من طوله</td><td>قوية نسبيًا</td></tr>

@@ -411,6 +411,7 @@ math: true
     <div class="table-wrap">
 
       <table>
+<caption>Normal and lognormal distribution compared</caption>
 
         <thead>
 

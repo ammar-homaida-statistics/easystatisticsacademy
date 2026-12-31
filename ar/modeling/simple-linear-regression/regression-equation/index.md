@@ -36,6 +36,7 @@ translation_pair: slr-regression-equation
 <p>لكل جزء من معادلة الانحدار معنى محدد.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="رموز معادلة الانحدار ومعانيها">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>رموز معادلة الانحدار</caption>
 <thead><tr><th scope="col">الرمز</th><th scope="col">المعنى</th></tr></thead>
 <tbody>
 <tr><td>y</td><td>متغير النتيجة (الاستجابة)</td></tr>

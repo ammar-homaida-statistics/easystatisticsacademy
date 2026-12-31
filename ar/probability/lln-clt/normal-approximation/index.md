@@ -249,6 +249,7 @@ translation_pair: lln-normal-approximation
 
     <div class="table-wrap">
     <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+    <caption>الأحداث والمساحة الطبيعية المقابلة</caption>
     <thead><tr><th scope="col">الحدث</th><th scope="col">المساحة تحت المنحنى الطبيعي</th></tr></thead>
     <tbody>
     <tr><td><span dir="ltr" style="white-space:nowrap">P(X ≤ 10)</span></td><td>أقل من 10.5</td></tr>

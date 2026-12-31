@@ -467,6 +467,7 @@ translation_pair: sd-chi-square-and-variance
     <div class="table-wrap">
 
       <table>
+<caption>التوزيعات المستخدمة في الاستدلال واستخدامها الرئيس</caption>
 
         <thead>
 

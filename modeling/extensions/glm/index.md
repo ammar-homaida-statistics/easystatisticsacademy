@@ -170,6 +170,7 @@ translation_pair: ext-glm
     <div class="table-wrap">
 
       <table>
+<caption>Outcome types and common distributions</caption>
 
         <thead>
           <tr>
@@ -412,6 +413,7 @@ translation_pair: ext-glm
     <div class="table-wrap">
 
       <table>
+<caption>Distribution and link function of three models</caption>
 
         <thead>
           <tr>
@@ -470,6 +472,7 @@ translation_pair: ext-glm
     <div class="table-wrap">
 
       <table>
+<caption>Outcomes and the common model for each</caption>
 
         <thead>
           <tr>

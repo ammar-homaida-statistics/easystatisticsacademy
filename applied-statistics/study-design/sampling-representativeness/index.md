@@ -194,6 +194,10 @@ translation_pair: sampling-representativeness
       The first sample is likely to be more representative because it captures a broader range of experiences.
     </p>
 
+    <p>
+      But the numbers per department matter too. Suppose three departments have 70%, 20% and 10% of all students, and 40%, 70% and 80% of their students are satisfied. In the whole university 50% are satisfied. A survey with the same number of students from each department gives 63% on average. Either sample in proportion to the size of the departments, or weight the results.
+    </p>
+
     <h2>Random Sampling</h2>
 
     <p>
@@ -442,7 +446,7 @@ translation_pair: sampling-representativeness
       <strong>Core message:</strong>
 
       <p>
-        Samples are used to learn about populations. Random selection protects against systematic differences between sample and population, and sample size controls the size of the chance differences.
+        Samples are used to learn about populations. Random selection keeps the choice of people free of a preferred direction, but it does not protect against nonresponse or an incomplete list of the population. Sample size controls the size of the chance differences only.
       </p>
 
     </div>

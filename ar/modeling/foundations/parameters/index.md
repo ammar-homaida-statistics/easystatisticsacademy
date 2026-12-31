@@ -43,6 +43,7 @@ translation_pair: found-parameters
 <p>المعلمات والإحصاءات مترابطة ترابطًا وثيقًا لكنها مختلفة جوهريًا.</p>
 <div class="table-wrap">
 <table>
+<caption>مقارنة المعلمات والإحصاءات</caption>
 <thead><tr><th scope="col">الكمية</th><th scope="col">تصف</th><th scope="col">هل هي معروفة؟</th></tr></thead>
 <tbody>
 <tr><td>المعلمة</td><td>المجتمع</td><td>مجهولة عادةً</td></tr>

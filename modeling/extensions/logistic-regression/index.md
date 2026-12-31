@@ -423,6 +423,7 @@ translation_pair: ext-logistic-regression
     <div class="table-wrap">
 
       <table>
+<caption>Predicted probabilities and possible classifications</caption>
 
         <thead>
           <tr>
@@ -501,6 +502,7 @@ translation_pair: ext-logistic-regression
 
     <div class="table-wrap" tabindex="0" role="region" aria-label="Log-likelihood of three curves for the ten students">
       <table style="display:table;min-width:0;white-space:normal">
+        <caption>Log-likelihood of three curves for the ten students</caption>
         <thead><tr><th scope="col">Curve</th><th scope="col">β₀</th><th scope="col">β₁</th><th scope="col">Log-likelihood</th></tr></thead>
         <tbody>
           <tr><th scope="row">p = 0.5 for all</th><td>0</td><td>0</td><td>−6.931</td></tr>
@@ -518,6 +520,7 @@ translation_pair: ext-logistic-regression
 
     <div class="table-wrap" tabindex="0" role="region" aria-label="Log-likelihood for steeper curves when the groups are separated">
       <table style="display:table;min-width:0;white-space:normal">
+        <caption>Log-likelihood for steeper curves when the groups are separated</caption>
         <thead><tr><th scope="col">Slope β₁</th><th scope="col">Log-likelihood</th></tr></thead>
         <tbody>
           <tr><th scope="row">1</th><td>−1.590</td></tr>

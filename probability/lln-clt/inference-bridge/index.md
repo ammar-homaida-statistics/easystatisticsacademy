@@ -87,6 +87,7 @@ translation_pair: lln-inference-bridge
     <div class="table-wrap">
 
       <table>
+<caption>The direction of reasoning in probability and in statistics</caption>
 
         <thead>
 
@@ -279,6 +280,7 @@ translation_pair: lln-inference-bridge
     <div class="table-wrap">
 
       <table>
+<caption>Parameters and their point estimates</caption>
 
         <thead>
 

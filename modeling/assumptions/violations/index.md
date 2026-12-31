@@ -132,6 +132,7 @@ translation_pair: assumption-violations
     <div class="table-wrap">
 
       <table>
+<caption>Violations and their common consequences</caption>
 
         <thead>
           <tr>

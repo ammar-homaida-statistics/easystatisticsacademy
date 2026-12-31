@@ -270,6 +270,7 @@ math: true
     <div class="table-wrap">
 
       <table>
+<caption>Capital and lowercase letters for random variables</caption>
 
         <thead>
 

@@ -389,6 +389,7 @@ translation_pair: lln-clt-hub
       <div class="table-wrap">
 
         <table>
+<caption>Concepts of this block and their main ideas</caption>
 
           <thead>
 

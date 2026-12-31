@@ -60,6 +60,7 @@ translation_pair: ext-odds
 <h2>7. الاحتمال والأرجحية جنبًا إلى جنب</h2>
 <div class="table-wrap">
 <table>
+<caption>الاحتمالات والأرجحية المقابلة لها</caption>
 <thead><tr><th scope="col">الاحتمال</th><th scope="col">الأرجحية</th></tr></thead>
 <tbody>
 <tr><td>0.10</td><td>0.11</td></tr>

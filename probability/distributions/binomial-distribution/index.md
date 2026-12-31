@@ -102,6 +102,7 @@ translation_pair: binomial-distribution
     <div class="table-wrap">
 
       <table>
+<caption>The four conditions of a binomial distribution</caption>
 
         <thead>
           <tr>
@@ -236,6 +237,7 @@ P(X=k)=\binom{n}{k}p^k(1-p)^{n-k},\quad k=0,\ldots,n
     <div class="table-wrap">
 
       <table>
+<caption>Parts of the binomial formula</caption>
 
         <thead>
           <tr>
@@ -575,6 +577,7 @@ P(X=2)=3(0.5)^3=0.375
     <div class="table-wrap">
 
       <table>
+<caption>What the Bernoulli and the binomial distribution model</caption>
 
         <thead>
           <tr>

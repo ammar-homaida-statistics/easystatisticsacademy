@@ -365,6 +365,7 @@ translation_pair: lln-normal-approximation
 
     <div class="table-wrap">
     <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+    <caption>Events and the matching normal area</caption>
     <thead><tr><th scope="col">Event</th><th scope="col">Normal area</th></tr></thead>
     <tbody>
     <tr><td>P(X ≤ 10)</td><td>below 10.5</td></tr>

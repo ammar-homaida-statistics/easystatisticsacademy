@@ -290,7 +290,7 @@ translation_pair: variable-types
     </ul>
 
     <p>
-      Arithmetic operations on these values are meaningful.
+      Differences between these values are meaningful. Ratios need a true zero as well: 20 kg is twice 10 kg, but 20 °C is not twice as warm as 10 °C.
     </p>
 
     <h2>Discrete Variables</h2>

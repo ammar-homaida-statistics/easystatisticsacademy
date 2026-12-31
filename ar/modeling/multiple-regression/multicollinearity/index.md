@@ -82,6 +82,7 @@ math: true
 <p>من الفروق المهمة أن التعددية الخطية تؤثر في التفسير أكثر من تأثيرها في التنبؤ.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="أثر التعددية الخطية في التنبؤ والمعاملات والتفسير">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>آثار التعددية الخطية في التنبؤ وفي التفسير</caption>
 <thead><tr><th scope="col">الجانب</th><th scope="col">أثر التعددية الخطية</th></tr></thead>
 <tbody>
 <tr><td>دقة التنبؤ</td><td>تأثر طفيف في الغالب</td></tr>

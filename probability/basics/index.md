@@ -392,6 +392,7 @@ translation_pair: basics-hub
       <div class="table-wrap">
 
         <table>
+<caption>Concepts of this block and why they matter later</caption>
 
           <thead>
 

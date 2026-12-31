@@ -421,6 +421,7 @@ translation_pair: mr-model-building
     <div class="table-wrap" tabindex="0" role="region" aria-label="Chance that the strongest of k unrelated predictors looks significant">
 
       <table style="display:table;min-width:0;white-space:normal">
+<caption>Chance that the strongest of k unrelated predictors looks significant</caption>
 
         <thead>
           <tr>

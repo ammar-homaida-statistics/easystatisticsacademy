@@ -93,6 +93,7 @@ translation_pair: simple-linear-regression-hub
 <p>الانحدار الخطي البسيط جسر بين مفاهيم النمذجة المجردة والنماذج الإحصائية العملية. وهو يقدّم المعاملات والقيم الملائَمة والبواقي والتنبؤ وتفسير النموذج.</p>
 <div class="table-wrap">
 <table>
+<caption>مفاهيم هذه الوحدة وأهميتها لاحقًا</caption>
 <thead><tr><th scope="col">المفهوم</th><th scope="col">لماذا يهمّ لاحقًا؟</th></tr></thead>
 <tbody>
 <tr><td>الميل</td><td>أساس تفسير معاملات الانحدار</td></tr>

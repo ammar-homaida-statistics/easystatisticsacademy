@@ -482,6 +482,58 @@ translation_pair: common-mistakes-hub
 
 </section>
 
+<section class="section" id="self-check" aria-labelledby="esa-cm-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-cm-check" data-self-check>
+    <h2 id="esa-cm-check-heading">Check Your Understanding: Common Mistakes</h2>
+    <p>Six questions about the lessons of this block. After each answer you get an explanation and a link to the lesson. Answers are not saved or transmitted.</p>
+    <fieldset data-answer="b" data-lesson="/applied-statistics/common-mistakes/choosing-the-wrong-statistical-test/" data-title="Choosing the Wrong Statistical Test">
+      <legend>1. 12 people take a test before and after a course. You want to compare the two means. Which test fits the design?</legend>
+      <label><input type="radio" name="esa-cm-check-1" value="a" data-why="It assumes two independent groups. Here the same people are measured twice."> <span>Welch’s two-sample t-test</span></label>
+      <label><input type="radio" name="esa-cm-check-1" value="b" data-why="It works with the 12 differences, so the differences between people drop out."> <span>The paired t-test</span></label>
+      <label><input type="radio" name="esa-cm-check-1" value="c" data-why="It is for counts in categories, not for the means of a measurement."> <span>The chi-square test</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/applied-statistics/common-mistakes/misinterpreting-p-values/" data-title="Misinterpreting P-values">
+      <legend>2. A team tests 1,000 ideas, and 200 of them are true. The test level is 5% and the power is 80%. Which share of the significant results is false?</legend>
+      <label><input type="radio" name="esa-cm-check-2" value="a" data-why="This is the share of significant results among the 800 false ideas."> <span>5%</span></label>
+      <label><input type="radio" name="esa-cm-check-2" value="b" data-why="This is the power: the share of true ideas that are found."> <span>80%</span></label>
+      <label><input type="radio" name="esa-cm-check-2" value="c" data-why="160 true effects are found, and 5% of 800 gives 40 false positives: 40/200 = 20%."> <span>20%</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/applied-statistics/common-mistakes/multiple-comparisons-problem/" data-title="Multiple Comparisons Problem">
+      <legend>3. Ten independent tests are run at the 5% level, and no effect exists. How likely is at least one significant result?</legend>
+      <label><input type="radio" name="esa-cm-check-3" value="a" data-why="1 − 0.95¹⁰ = 0.40."> <span>About 40%</span></label>
+      <label><input type="radio" name="esa-cm-check-3" value="b" data-why="This holds for a single test chosen in advance."> <span>5%</span></label>
+      <label><input type="radio" name="esa-cm-check-3" value="c" data-why="Adding the ten levels gives an upper limit, not the probability."> <span>Exactly 50%</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/applied-statistics/common-mistakes/misinterpreting-non-significant-results/" data-title="Misinterpreting Non-Significant Results">
+      <legend>4. Differences below 4 points do not matter. A study finds a difference of 2 points with a 95% interval from −3 to 7. What is the right conclusion?</legend>
+      <label><input type="radio" name="esa-cm-check-4" value="a" data-why="Not significant is not the same as zero. Values up to 7 are compatible with the data."> <span>There is no difference.</span></label>
+      <label><input type="radio" name="esa-cm-check-4" value="b" data-why="The interval contains values above 4, so an important difference is not excluded."> <span>There is no important difference.</span></label>
+      <label><input type="radio" name="esa-cm-check-4" value="c" data-why="The interval contains 0 and also values above 4."> <span>The study leaves open whether there is an important difference.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/applied-statistics/common-mistakes/misinterpreting-non-significant-results/" data-title="Misinterpreting Non-Significant Results">
+      <legend>5. No serious side effect occurred in 60 patients. About how high could the true risk still be (95% upper limit)?</legend>
+      <label><input type="radio" name="esa-cm-check-5" value="a" data-why="This is the estimate. It says nothing about its uncertainty."> <span>0%</span></label>
+      <label><input type="radio" name="esa-cm-check-5" value="b" data-why="The quick rule gives 3/60 = 5%. The exact limit is 4.9%."> <span>5%</span></label>
+      <label><input type="radio" name="esa-cm-check-5" value="c" data-why="With so high a risk, 60 patients without a case would be practically impossible."> <span>50%</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/applied-statistics/common-mistakes/overinterpretation-of-results/" data-title="Overinterpretation of Results">
+      <legend>6. Blood pressure has mean 130, and two measurements correlate 0.6. Patients are chosen because their first value was 150. Which mean do we expect at the second measurement without any treatment?</legend>
+      <label><input type="radio" name="esa-cm-check-6" value="a" data-why="130 + 0.6 × 20 = 142. The drop of 8 is regression to the mean."> <span>142</span></label>
+      <label><input type="radio" name="esa-cm-check-6" value="b" data-why="Part of the high first value was chance, and chance does not repeat itself."> <span>150</span></label>
+      <label><input type="radio" name="esa-cm-check-6" value="c" data-why="This would need a correlation of 0. Part of the first value was a real difference."> <span>130</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <noscript><p class="esa-noscript" role="note">The feedback needs JavaScript. Correct answers: 1: second option; 2: third option; 3: first option; 4: third option; 5: second option; 6: first option.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
+
 <!-- CONTINUE READING SCRIPT -->
 
 <script>

@@ -63,6 +63,7 @@ translation_pair: ext-probability-vs-logit
 <p>مقياس الاحتمال محدود الطرفين.</p>
 <div class="table-wrap">
 <table>
+<caption>معنى القيم على مقياس الاحتمال</caption>
 <thead><tr><th scope="col">الاحتمال</th><th scope="col">التفسير</th></tr></thead>
 <tbody>
 <tr><td>0.00</td><td>مستحيل</td></tr>
@@ -79,6 +80,7 @@ translation_pair: ext-probability-vs-logit
 <p>يزيل مقياس اللوجيت هذه القيود.</p>
 <div class="table-wrap">
 <table>
+<caption>الاحتمالات وقيم اللوجيت التقريبية لها</caption>
 <thead><tr><th scope="col">الاحتمال</th><th scope="col">اللوجيت التقريبي</th></tr></thead>
 <tbody>
 <tr><td>0.01</td><td><span dir="ltr" style="white-space:nowrap">-4.60</span></td></tr>

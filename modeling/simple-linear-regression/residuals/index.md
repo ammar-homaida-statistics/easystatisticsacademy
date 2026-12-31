@@ -347,6 +347,7 @@ localStorage.setItem(KEY, JSON.stringify({
     <div class="table-wrap">
 
       <table>
+<caption>Size of the residual and what it means</caption>
 
         <thead>
           <tr>
@@ -441,6 +442,7 @@ localStorage.setItem(KEY, JSON.stringify({
 
     <div class="table-wrap" tabindex="0" role="region" aria-label="Typical size of residuals and of new prediction errors">
       <table style="display:table;min-width:0;white-space:normal">
+        <caption>Typical size of residuals and of new prediction errors</caption>
         <thead><tr><th scope="col">n</th><th scope="col">p</th><th scope="col">Residuals</th><th scope="col">New errors</th></tr></thead>
         <tbody>
           <tr><td>10</td><td>2</td><td>3.58</td><td>4.38</td></tr>
@@ -486,6 +488,7 @@ localStorage.setItem(KEY, JSON.stringify({
     <div class="table-wrap">
 
       <table>
+<caption>Which of error and residual can be observed</caption>
 
         <thead>
           <tr>

@@ -411,6 +411,7 @@ translation_pair: ev-covariance
     <div class="table-wrap">
 
       <table>
+<caption>Meaning of the sign of the covariance</caption>
 
         <thead>
 

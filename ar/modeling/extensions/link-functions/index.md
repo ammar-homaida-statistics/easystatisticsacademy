@@ -55,6 +55,7 @@ translation_pair: ext-link-functions
 <p>خذ مجموعة واحدة فيها عددان، 2 و8:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="لوغاريتم المتوسط ومتوسط اللوغاريتمات للعددين 2 و8">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>لوغاريتم المتوسط ومتوسط اللوغاريتمات لعددين</caption>
 <thead><tr><th scope="col">الخطوة</th><th scope="col">الربط اللوغاريتمي</th><th scope="col">البيانات بعد أخذ اللوغاريتم</th></tr></thead>
 <tbody>
 <tr><th scope="row">المقياس اللوغاريتمي</th><td><span dir="ltr">log(5) = 1.609</span></td><td><span dir="ltr">(0.693 + 2.079) / 2 = 1.386</span></td></tr>
@@ -86,6 +87,7 @@ translation_pair: ext-link-functions
 <h2>8. دوال ربط شائعة</h2>
 <div class="table-wrap">
 <table>
+<caption>النماذج ودوال الربط المعتادة لها</caption>
 <thead><tr><th scope="col">النموذج</th><th scope="col">دالة الربط</th></tr></thead>
 <tbody>
 <tr><td>الانحدار الخطي</td><td>المحايد</td></tr>

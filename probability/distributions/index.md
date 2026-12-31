@@ -588,6 +588,7 @@ translation_pair: distributions-hub
       <div class="table-wrap">
 
         <table>
+<caption>Distribution families and their typical use</caption>
 
           <thead>
 

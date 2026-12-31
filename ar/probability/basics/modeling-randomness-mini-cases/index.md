@@ -266,6 +266,7 @@ translation_pair: basics-modeling-randomness-mini-cases
     <div class="table-wrap">
 
       <table>
+<caption>الأفكار الرئيسة لدروس هذه الوحدة</caption>
 
         <thead>
 

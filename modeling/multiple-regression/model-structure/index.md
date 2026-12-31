@@ -146,6 +146,7 @@ translation_pair: mr-model-structure
     <div class="table-wrap">
 
       <table>
+<caption>Symbols in the multiple regression model</caption>
 
         <thead>
           <tr>

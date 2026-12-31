@@ -136,6 +136,7 @@ translation_pair: exponential-distribution
     <div class="table-wrap">
 
       <table>
+<caption>What the Poisson and the exponential distribution model</caption>
 
         <thead>
 
@@ -436,6 +437,7 @@ translation_pair: exponential-distribution
     <div class="table-wrap">
 
       <table>
+<caption>Discrete and continuous waiting-time distributions</caption>
 
         <thead>
 

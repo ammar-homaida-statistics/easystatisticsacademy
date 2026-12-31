@@ -120,6 +120,7 @@ translation_pair: ext-comparing-linear-and-logistic
     <div class="table-wrap">
 
       <table>
+<caption>Outcome type for linear and logistic regression</caption>
 
         <thead>
           <tr>
@@ -227,6 +228,7 @@ translation_pair: ext-comparing-linear-and-logistic
     <div class="table-wrap">
 
       <table>
+<caption>Output of linear and logistic regression</caption>
 
         <thead>
           <tr>
@@ -348,6 +350,7 @@ translation_pair: ext-comparing-linear-and-logistic
     <div class="table-wrap">
 
       <table>
+<caption>Typical distribution of the outcome in the two models</caption>
 
         <thead>
           <tr>
@@ -387,6 +390,7 @@ translation_pair: ext-comparing-linear-and-logistic
     <div class="table-wrap">
 
       <table style="display:table;min-width:0;white-space:normal">
+<caption>Assumptions of linear and logistic regression</caption>
 
         <thead>
           <tr>
@@ -449,6 +453,7 @@ translation_pair: ext-comparing-linear-and-logistic
     <div class="table-wrap">
 
       <table>
+<caption>Questions and the suitable model</caption>
 
         <thead>
           <tr>

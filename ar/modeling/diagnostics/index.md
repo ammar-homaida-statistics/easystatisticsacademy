@@ -102,6 +102,7 @@ translation_pair: diagnostics-hub
 <p>تحدد افتراضات النموذج ما ينبغي أن يكون صحيحًا، ويوفر التشخيص الأدوات التي نتحقق بها من أن البيانات المشاهدة تدعم تلك الافتراضات.</p>
 <div class="table-wrap">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>مفاهيم هذه الوحدة وأهميتها لاحقًا</caption>
 <thead><tr><th scope="col">المفهوم</th><th scope="col">لماذا يهمّ لاحقًا؟</th></tr></thead>
 <tbody>
 <tr><td>تحليل البواقي</td><td>أساس فحص النموذج</td></tr>

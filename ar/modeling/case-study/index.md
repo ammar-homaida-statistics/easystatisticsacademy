@@ -203,6 +203,7 @@ mass_100g  2.18  1.48  3.21</code></pre>
 </div>
   <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="نسب الأرجحية مع فترات 95%">
     <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <caption>نسب الأرجحية مع فترات الثقة</caption>
       <thead><tr><th scope="col">زيادة خطوة واحدة</th><th scope="col">نسبة الأرجحية</th><th scope="col">فترة 95%</th></tr></thead>
       <tbody>
         <tr><th scope="row">طول المنقار، 1 مم</th><td>2.32</td><td>1.45 إلى 3.69</td></tr>
@@ -335,6 +336,7 @@ male         6    67
 </div>
   <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="الأداء على الطيور نفسها وعلى أعشاش جديدة">
     <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <caption>الأداء على الطيور نفسها وعلى أعشاش جديدة</caption>
       <thead><tr><th scope="col">الطيور</th><th scope="col">الدقة</th><th scope="col">AUC</th><th scope="col">مقياس براير</th></tr></thead>
       <tbody>
         <tr><th scope="row">التخمين</th><td>0.500</td><td>0.500</td><td>0.250</td></tr>

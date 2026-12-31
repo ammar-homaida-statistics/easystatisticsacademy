@@ -1,0 +1,267 @@
+---
+layout: default
+title: "From Raw Data to Result in One Run — Code Lab, Exercise 12.1"
+description: "Advanced R and Python exercise: write an analysis as functions that never change the raw data, count every exclusion and give the same result in every run."
+permalink: /code-lab/advanced/reproducibility/one-clean-run/
+sidebar: false
+learning_resource: true
+translation_pair: codelab-one-clean-run
+---
+{% include code-lab-styles.html %}
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Code Lab</span>
+      <span class="badge">Advanced</span>
+      <span class="badge">Group 12 · Reproducible Workflows</span>
+      <span class="badge">Exercise 12.1</span>
+    </div>
+    <h1>Exercise 12.1 — From Raw Data to Result in One Run</h1>
+    <p><a href="/ar/code-lab/advanced/reproducibility/one-clean-run/" lang="ar" dir="rtl">اقرأ بالعربية: التمرين 12.1: من البيانات الخام إلى النتيجة في تشغيل واحد</a></p>
+    <p class="lead">An analysis is reproducible only if one run, from the first line to the last, leads from the raw data to the result.</p>
+    <p class="muted-mini">Difficulty: <span class="clab-stars" aria-label="2 of 3">★★☆</span> · Time: 35 min · Prerequisites: Exercises 6.3, 8.1 and 10.2</p>
+    <ul class="clab-chips" aria-label="Languages and skills">
+      <li class="clab-chip-r">R</li>
+      <li class="clab-chip-py">Python · pandas</li>
+      <li>functions</li>
+      <li>data cleaning</li>
+      <li>reproducibility</li>
+    </ul>
+    <noscript><p class="muted-mini">Without JavaScript the R and Python versions appear one below the other.</p></noscript>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/code-lab/advanced/">Advanced exercises</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol>
+  <li><a href="#goal">Goal</a></li>
+  <li><a href="#predict">Predict first</a></li>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#task">Your task</a></li>
+  <li><a href="#hints">Hints</a></li>
+  <li><a href="#solution">Solution</a></li>
+  <li><a href="#check">Check yourself</a></li>
+  <li><a href="#why">Why it matters</a></li>
+  <li><a href="#further">Going further</a></li>
+  <li><a href="#references">References</a></li>
+</ol></details></nav>
+
+<section>
+<div class="content-narrow clab">
+{% raw %}
+
+<h2 id="goal">1 Goal</h2>
+<p>By the end of this exercise you will be able to:</p>
+<ol>
+  <li>write cleaning as a function that returns a new data set and leaves the raw one unchanged;</li>
+  <li>count every excluded row, with its reason;</li>
+  <li>test that a second run gives exactly the same result.</li>
+</ol>
+
+<h2 id="predict">2 Predict first</h2>
+<div class="clab-box clab-box--predict">
+  <p class="clab-box-title">In a notebook, the cell that converts Fahrenheit to Celsius was run twice by mistake. What are the values now?</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>temp &lt;- c(68, 77, 86)            # degrees Fahrenheit
+temp &lt;- (temp - 32) / 1.8        # the cell "convert to Celsius"
+temp &lt;- (temp - 32) / 1.8        # the same cell, run a second time
+round(temp, 1)</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+
+temp = np.array([68, 77, 86])    # degrees Fahrenheit
+temp = (temp - 32) / 1.8         # the cell "convert to Celsius"
+temp = (temp - 32) / 1.8         # the same cell, run a second time
+print(temp.round(1))</code></pre>
+    </div>
+  </div>
+  <details class="clab-answer">
+    <summary>Show the answer</summary>
+    <p>Three temperatures between 20 and 30 °C have become values below zero. No error message appears, and the saved notebook looks correct, because it shows the cell only once. A run from the first line to the last gives 20, 25 and 30.</p>
+    <p><strong>R:</strong></p>
+<pre class="clab-output"><code>[1] -6.7 -3.9 -1.1</code></pre>
+    <p><strong>Python:</strong></p>
+<pre class="clab-output"><code>[-6.7 -3.9 -1.1]</code></pre>
+  </details>
+</div>
+
+<h2 id="idea">3 The idea</h2>
+<p>Every step is a <strong>function</strong>: it takes data and returns data. The raw data are read once and never overwritten.</p>
+<p>A cleaning step should be safe to repeat. If the function changes a value, it also changes the information that caused the change. Here the unit becomes “C” together with the temperature, so a second conversion has nothing left to convert.</p>
+<p>A cleaning function also returns a <strong>log</strong>: how many rows came in, how many were excluded for which reason, and how many are used. The numbers must add up.</p>
+
+<h2 id="task">4 Your task</h2>
+<div class="clab-box clab-box--task">
+  <p class="clab-box-title">Clean, analyze, and prove that a second run changes nothing</p>
+  <p>The table contains reaction times (ms) at different room temperatures. One row was entered twice, −1 means “not recorded”, and one temperature is missing. Write <code>clean()</code>, which returns the usable rows in °C and a log, and <code>analyse()</code>, which returns the slope of time on temperature. Then test three things: the raw data are unchanged, a second run gives the same data, and cleaning the clean data changes nothing.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R — starter code</p>
+<pre class="r"><code>text &lt;- "id,unit,temp,time
+1,F,68,412
+2,C,21,398
+3,F,77,455
+4,C,19,-1
+5,F,70,430
+5,F,70,430
+6,C,25,470
+7,F,,441
+8,C,23,446"
+raw &lt;- read.csv(text = text)
+# Your code: clean &lt;- function(raw) { ... }
+# Your code: analyse &lt;- function(d) { ... }</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python — starter code</p>
+<pre class="python"><code>import io
+import pandas as pd
+
+text = """id,unit,temp,time
+1,F,68,412
+2,C,21,398
+3,F,77,455
+4,C,19,-1
+5,F,70,430
+5,F,70,430
+6,C,25,470
+7,F,,441
+8,C,23,446"""
+raw = pd.read_csv(io.StringIO(text))
+# Your code: def clean(raw): ...
+# Your code: def analyse(d): ...</code></pre>
+    </div>
+  </div>
+</div>
+
+<h2 id="hints">5 Hints</h2>
+<details class="clab-hint">
+  <summary>Hint 1</summary>
+  <p>Find the copies first, and count the other reasons only among the rows that remain. Then no row is counted twice.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 2</summary>
+  <p>Python: work on a <code>.copy()</code> of the selected rows. R copies automatically when you change a value.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 3</summary>
+  <p>R: <code>identical()</code> compares whole objects. Python: <code>DataFrame.equals()</code>.</p>
+</details>
+
+<h2 id="solution">6 Solution</h2>
+<details class="clab-solution">
+  <summary>Show the solution</summary>
+  <p>The solution follows the starter code and uses its objects.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>clean &lt;- function(raw) {
+  copy &lt;- duplicated(raw)
+  no_time &lt;- !copy &amp; raw$time == -1        # -1 is the code for missing
+  no_temp &lt;- !copy &amp; is.na(raw$temp)
+  d &lt;- raw[!copy &amp; !no_time &amp; !no_temp, ]
+  f &lt;- d$unit == "F"
+  d$temp[f] &lt;- (d$temp[f] - 32) / 1.8
+  d$unit[f] &lt;- "C"                         # the unit changes with the value
+  log &lt;- c(rows = nrow(raw), copies = sum(copy), no_time = sum(no_time),
+           no_temp = sum(no_temp), used = nrow(d))
+  list(data = d, log = log)
+}
+analyse &lt;- function(d) unname(coef(lm(time ~ temp, data = d))[2])
+
+before &lt;- raw
+step &lt;- clean(raw)
+step$log
+round(analyse(step$data), 2)
+identical(raw, before)                         # the raw data are untouched
+identical(clean(raw), step)                    # a second run changes nothing
+identical(clean(step$data)$data, step$data)    # nor does cleaning twice</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>   rows  copies no_time no_temp    used 
+      9       1       1       1       6 
+[1] 11.34
+[1] TRUE
+[1] TRUE
+[1] TRUE</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+
+def clean(raw):
+    copy = raw.duplicated()
+    no_time = ~copy &amp; (raw["time"] == -1)      # -1 is the code for missing
+    no_temp = ~copy &amp; raw["temp"].isna()
+    d = raw[~copy &amp; ~no_time &amp; ~no_temp].copy()
+    f = d["unit"] == "F"
+    d.loc[f, "temp"] = (d.loc[f, "temp"] - 32) / 1.8
+    d.loc[f, "unit"] = "C"              # the unit changes with the value
+    log = {"rows": len(raw), "copies": int(copy.sum()),
+           "no_time": int(no_time.sum()), "no_temp": int(no_temp.sum()),
+           "used": len(d)}
+    return d, log
+
+def analyse(d):
+    return float(np.polyfit(d["temp"], d["time"], 1)[0])
+
+before = raw.copy()
+d, log = clean(raw)
+print(log)
+print(round(analyse(d), 2))
+print(raw.equals(before))              # the raw data are untouched
+print(clean(raw)[0].equals(d))         # a second run changes nothing
+print(clean(d)[0].equals(d))           # nor does cleaning twice</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>{'rows': 9, 'copies': 1, 'no_time': 1, 'no_temp': 1, 'used': 6}
+11.34
+True
+True
+True</code></pre>
+    </div>
+  </div>
+  <p>Nine rows came in, three were excluded for three different reasons, and six are used: 9 = 1 + 1 + 1 + 6. The slope is 11.34 ms per degree. These data are invented, and six rows are far too few for a conclusion about people.</p>
+</details>
+
+<h2 id="check">7 Check yourself</h2>
+<div class="clab-box clab-box--check">
+  <p class="clab-box-title">Your answer is correct if</p>
+  <ul>
+  <li>the log shows 9 rows, 1 copy, 1 missing time, 1 missing temperature and 6 used rows;</li>
+  <li>the slope is 11.34;</li>
+  <li>all three tests are true.</li>
+  </ul>
+</div>
+
+<h2 id="why">8 Why it matters</h2>
+<div class="clab-box clab-box--ai">
+  <p class="clab-box-title">What to run before you send a result</p>
+  <p>Notebooks and interactive sessions keep old objects in memory. A result can depend on a line that no longer exists. Before you report a number, start a new session and run the whole script once. If the number changes, the earlier one had no source.</p>
+</div>
+
+<h2 id="further">9 Going further</h2>
+<ul>
+  <li><strong>Both:</strong> remove the line that changes the unit. Which of the three tests fails?</li>
+  <li><strong>R:</strong> run your script with <code>Rscript --vanilla</code>. Which objects from your session does it still need?</li>
+  <li><strong>Python:</strong> in a notebook, choose “Restart and run all”. Does every cell still work?</li>
+</ul>
+
+<h2 id="references">10 References</h2>
+<ul>
+  <li>Wilson G, Bryan J, Cranston K, Kitzes J, Nederbragt L, Teal TK (2017). Good enough practices in scientific computing. <em>PLoS Computational Biology</em> 13(6), e1005510.</li>
+  <li>Sandve GK, Nekrutenko A, Taylor J, Hovig E (2013). Ten simple rules for reproducible computational research. <em>PLoS Computational Biology</em> 9(10), e1003285.</li>
+</ul>
+
+{% endraw %}
+  <div class="lesson-nav">
+    <a class="btn btn-outline" href="/code-lab/advanced/resampling/cluster-bootstrap/">← Exercise 11.3: Resample Classes, Not Students</a>
+    <a class="btn" href="/code-lab/advanced/reproducibility/independent-random-streams/">Exercise 12.2: One Seed Is Not Enough →</a>
+  </div>
+</div>
+</section>
+
+<script src="/js/code-lab.js" defer></script>

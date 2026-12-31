@@ -34,6 +34,7 @@ translation_pair: assumption-violations
 <p>وبعضها يؤثر أساسًا في تقديرات عدم اليقين أو في الأداء التنبؤي.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="مخالفات الافتراضات وعواقبها الشائعة">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>المخالفات وعواقبها الشائعة</caption>
 <thead><tr><th scope="col">المخالفة</th><th scope="col">العاقبة الشائعة</th></tr></thead>
 <tbody>
 <tr><td>اللاخطية</td><td>علاقات وتنبؤات متحيزة</td></tr>

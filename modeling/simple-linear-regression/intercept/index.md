@@ -220,6 +220,7 @@ localStorage.setItem(KEY, JSON.stringify({
     <div class="table-wrap">
 
       <table>
+<caption>Roles of the intercept and the slope</caption>
 
         <thead>
           <tr>
