@@ -224,6 +224,7 @@ translation_pair: range
 
     <p>
       Consider two manufacturing processes.
+      The range is calculated from 20 parts in each process.
     </p>
 
     <div class="grid grid-2">
@@ -251,11 +252,13 @@ translation_pair: range
     </div>
 
     <p>
-      Process A produces much more consistent results.
+      Because the numbers of parts are equal, the ranges can be compared: process A produces much more consistent results.
     </p>
 
     <p>
       Process B exhibits greater variability.
+      With unequal numbers of parts the comparison would be unfair.
+      For normal data the range averages 2.33 standard deviations with 5 parts and 4.50 with 50 parts, although the process is the same.
     </p>
 
     <h2>The Range Uses Only Two Observations</h2>

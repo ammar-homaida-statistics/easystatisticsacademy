@@ -139,6 +139,7 @@ translation_pair: dv-discrete-vs-continuous
     <div class="table-wrap">
 
       <table>
+<caption>Examples of discrete variables</caption>
 
         <thead>
           <tr>
@@ -211,6 +212,7 @@ translation_pair: dv-discrete-vs-continuous
     <div class="table-wrap">
 
       <table>
+<caption>Examples of continuous variables</caption>
 
         <thead>
           <tr>
@@ -248,8 +250,8 @@ translation_pair: dv-discrete-vs-continuous
     </div>
 
     <p>
-      Between any two continuous values,
-      more possible values can exist.
+      In principle every value in an interval is possible, not only selected points.
+      That there is always another value between two values is not enough: fractions have this property too, and they can still be counted.
     </p>
 
     <h2>The Core Difference</h2>
@@ -257,6 +259,7 @@ translation_pair: dv-discrete-vs-continuous
     <div class="table-wrap">
 
       <table>
+<caption>Discrete and continuous data compared</caption>
 
         <thead>
           <tr>
@@ -419,6 +422,7 @@ while continuous variables are often visualized using distributions.
     <div class="table-wrap">
 
       <table>
+<caption>Types of the variables in a hospital study</caption>
 
         <thead>
           <tr>

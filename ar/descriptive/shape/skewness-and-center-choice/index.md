@@ -46,6 +46,7 @@ translation_pair: skewness-and-center-choice
 
 <h2>8. تصوّر العلاقة</h2>
 <div class="table-wrap"><table>
+<caption>الترتيب المعتاد للمتوسط والوسيط حسب الشكل</caption>
 <thead><tr><th scope="col">شكل التوزيع</th><th scope="col">النمط المعتاد</th></tr></thead>
 <tbody>
 <tr><td>متماثل</td><td>المتوسط الحسابي ≈ الوسيط</td></tr>
@@ -68,6 +69,7 @@ translation_pair: skewness-and-center-choice
 <h2>12. أيّ مقياس نعرض؟</h2>
 <p>لا توجد قاعدة عامة، لكن الممارسة الشائعة تشمل:</p>
 <div class="table-wrap"><table>
+<caption>مقياس المركز المفضل في كل حالة</caption>
 <thead><tr><th scope="col">الحالة</th><th scope="col">المقياس المفضّل</th></tr></thead>
 <tbody>
 <tr><td>بيانات متماثلة تقريبًا</td><td>المتوسط الحسابي</td></tr>

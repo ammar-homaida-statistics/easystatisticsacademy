@@ -39,6 +39,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>يبدأ التمثيل البياني بفهم البيانات.</p>
 <div class="table-wrap">
 <table>
+<caption>أنواع المتغيرات مع أمثلة</caption>
 <thead>
 <tr>
 <th scope="col">نوع المتغير</th>
@@ -66,6 +67,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>إذا كان المتغير فئويًا، فالهدف الأول هو المقارنة عادةً.</p>
 <div class="table-wrap">
 <table>
+<caption>رسوم المتغيرات الفئوية</caption>
 <thead>
 <tr>
 <th scope="col">الهدف</th>
@@ -89,6 +91,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>إذا كان المتغير عدديًا، فالهدف غالبًا فهم التوزيع.</p>
 <div class="table-wrap">
 <table>
+<caption>رسوم المتغيرات العددية</caption>
 <thead>
 <tr>
 <th scope="col">الهدف</th>
@@ -115,6 +118,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>إذا كنت تدرس متغيرين عدديين، فالهدف عادةً فهم الارتباط.</p>
 <div class="table-wrap">
 <table>
+<caption>رسم العلاقة بين متغيرين</caption>
 <thead>
 <tr>
 <th scope="col">السؤال</th>
@@ -134,6 +138,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>عندما يدخل الزمن، يصبح الحفاظ على الترتيب أساسيًا.</p>
 <div class="table-wrap">
 <table>
+<caption>رسم التغير عبر الزمن</caption>
 <thead>
 <tr>
 <th scope="col">السؤال</th>
@@ -269,6 +274,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>يوفّر SPSS خيارات كثيرة للرسم في قائمة <strong dir="ltr">Graphs</strong> وفي <strong dir="ltr">Chart Builder</strong>. ويتبع اختيار الرسم الصحيح المبادئ نفسها التي ناقشها هذا الدرس.</p>
 <div class="table-wrap">
 <table>
+<caption>رسوم SPSS لكل هدف</caption>
 <thead>
 <tr>
 <th scope="col">الهدف</th>

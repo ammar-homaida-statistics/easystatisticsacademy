@@ -51,6 +51,7 @@ translation_pair: dv-measurement-scales
 <li>نظام التشغيل</li>
 </ul>
 <div class="table-wrap"><table>
+<caption>خصائص المقياس الاسمي</caption>
 <thead>
 <tr>
 <th scope="col">الخاصية</th><th scope="col">المقياس الاسمي</th></tr>
@@ -79,6 +80,7 @@ translation_pair: dv-measurement-scales
 <li>مراكز المسابقات</li>
 </ul>
 <div class="table-wrap"><table>
+<caption>خصائص المقياس الرتبي</caption>
 <thead>
 <tr>
 <th scope="col">الخاصية</th><th scope="col">المقياس الرتبي</th></tr>
@@ -115,6 +117,7 @@ translation_pair: dv-measurement-scales
 </ul>
 <p>والسبب أن الصفر لا يمثّل انعدام الحرارة تمامًا.</p>
 <div class="table-wrap"><table>
+<caption>خصائص المقياس الفتري</caption>
 <thead>
 <tr>
 <th scope="col">الخاصية</th><th scope="col">المقياس الفتري</th></tr>
@@ -152,6 +155,7 @@ translation_pair: dv-measurement-scales
 <li>مدة 40 دقيقة ضعف مدة 20 دقيقة.</li>
 </ul>
 <div class="table-wrap"><table>
+<caption>خصائص المقياس النسبي</caption>
 <thead>
 <tr>
 <th scope="col">الخاصية</th><th scope="col">المقياس النسبي</th></tr>
@@ -172,6 +176,7 @@ translation_pair: dv-measurement-scales
 <h2>7. المقاييس يُبنى بعضها على بعض</h2>
 <p>يضيف كل مقياس من مقاييس القياس معلومات جديدة.</p>
 <div class="table-wrap"><table>
+<caption>ما يضيفه كل مقياس إلى المقياس السابق</caption>
 <thead>
 <tr>
 <th scope="col">كمّي (Scale)</th><th scope="col">ما يضيفه</th></tr>
@@ -218,6 +223,7 @@ translation_pair: dv-measurement-scales
 <h2>9. مثال من الواقع</h2>
 <p>تأمّل المتغيرات الآتية:</p>
 <div class="table-wrap"><table>
+<caption>مقاييس القياس لمتغيرات في المثال</caption>
 <thead>
 <tr>
 <th scope="col">المتغير</th><th scope="col">كمّي (Scale)</th></tr>

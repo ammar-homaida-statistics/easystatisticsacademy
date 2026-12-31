@@ -141,6 +141,7 @@ z=\frac{x-\mu}{\sigma},\qquad \sigma>0
     <div class="table-wrap">
 
       <table>
+<caption>Symbols in the z-score formula</caption>
 
         <thead>
           <tr>
@@ -296,6 +297,7 @@ x=\mu\quad\Longrightarrow\quad z=\frac{\mu-\mu}{\sigma}=0,\qquad \sigma>0
     <div class="table-wrap">
 
       <table>
+<caption>Percentage of normal data within each range of z-scores</caption>
 
         <thead>
 

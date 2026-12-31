@@ -142,6 +142,7 @@ translation_pair: ts-cumulative-frequency
     <div class="table-wrap">
 
       <table>
+<caption>Frequencies of the scores</caption>
 
         <thead>
           <tr>
@@ -194,6 +195,7 @@ while cumulative frequencies show how counts accumulate across values.
     <div class="table-wrap">
 
       <table>
+<caption>Frequencies and cumulative frequencies of the scores</caption>
 
         <thead>
           <tr>
@@ -280,6 +282,7 @@ Each cumulative frequency adds the next frequency to the running total.
     <div class="table-wrap">
 
       <table>
+<caption>Percentages and cumulative percentages of the scores</caption>
 
         <thead>
           <tr>
@@ -404,6 +407,7 @@ Each cumulative frequency adds the next frequency to the running total.
     <div class="table-wrap">
 
       <table>
+<caption>Cumulative percentage of customers by waiting time</caption>
 
         <thead>
           <tr>

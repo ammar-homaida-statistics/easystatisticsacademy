@@ -340,7 +340,8 @@ parcels: 1.87 (95% CI 1.36 to 2.38)</code></pre>
 
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/software/compare-several-groups/">← Guide 5: comparing several groups</a>
-    <a class="btn" href="/modeling/multiple-regression/">Lessons on multiple regression →</a>
+    <a class="btn btn-outline" href="/modeling/multiple-regression/">Lessons on multiple regression</a>
+    <a class="btn" href="/software/logistic-regression/">Guide 7: logistic regression →</a>
   </div>
 </div>
 </section>

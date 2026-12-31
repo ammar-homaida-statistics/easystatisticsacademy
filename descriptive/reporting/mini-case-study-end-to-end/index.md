@@ -364,6 +364,7 @@ translation_pair: rep-mini-case-study-end-to-end
     <div class="table-wrap">
 
       <table>
+<caption>Topics used in the case study</caption>
 
         <thead>
 

@@ -189,6 +189,7 @@ s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}},\qquad n\ge 2
     <div class="table-wrap">
 
       <table>
+<caption>Symbols for variance and standard deviation</caption>
 
         <thead>
           <tr>
@@ -409,6 +410,11 @@ s=\sqrt{\frac{\sum_{i=1}^{5}(10-10)^2}{5-1}}=0
       is one of the most common summaries in statistics.
     </p>
 
+    <p>
+      The sign ± is ambiguous, because it is also used for the standard error and for the margin of error.
+      Write "mean 72.4 (SD 8.1)" and the reader cannot confuse them.
+    </p>
+
     <h2>Mean and Standard Deviation as a Pair</h2>
 
     <p>
@@ -480,6 +486,7 @@ s=\sqrt{\frac{\sum_{i=1}^{5}(10-10)^2}{5-1}}=0
 
     <div class="table-wrap">
       <table>
+<caption>Share of normal data around the mean</caption>
         <thead>
           <tr><th scope="col">Interval around the population mean</th><th scope="col">Approximate percentage</th></tr>
         </thead>

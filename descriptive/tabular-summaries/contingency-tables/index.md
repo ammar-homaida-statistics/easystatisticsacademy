@@ -160,6 +160,7 @@ and cells contain frequencies for category combinations.
     <div class="table-wrap">
 
       <table>
+<caption>Smoking status by gender</caption>
 
         <thead>
 

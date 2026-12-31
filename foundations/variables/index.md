@@ -74,6 +74,7 @@ translation_pair: fnd-variables
     <h2>Variables in a Dataset</h2>
 
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+<caption>Height and score of each student</caption>
       <thead>
         <tr style="background:#f3f4f6;">
           <th scope="col" style="padding:10px; border:1px solid #ddd;">Student</th>
@@ -206,6 +207,7 @@ translation_pair: fnd-variables
     </p>
 
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+<caption>Age and income of each person</caption>
       <thead>
         <tr style="background:#f3f4f6;">
           <th scope="col" style="padding:10px; border:1px solid #ddd;">Person</th>

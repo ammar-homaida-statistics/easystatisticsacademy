@@ -83,7 +83,8 @@ s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}},\qquad n\ge 2
 </section><script src="/js/standard-deviation-lab.js" defer></script>
 
 <h2>الصلة بين التباين والانحراف المعياري</h2>
-<div class="table-wrap"><table><thead><tr><th scope="col">المقياس</th><th scope="col">الرمز</th></tr></thead><tbody>
+<div class="table-wrap"><table>
+<caption>رموز التباين والانحراف المعياري</caption><thead><tr><th scope="col">المقياس</th><th scope="col">الرمز</th></tr></thead><tbody>
 <tr><td>تباين العينة</td><td dir="ltr">s²</td></tr>
 <tr><td>الانحراف المعياري للعينة</td><td dir="ltr">s</td></tr>
 <tr><td>تباين المجتمع</td><td dir="ltr">σ²</td></tr>
@@ -120,6 +121,7 @@ s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}},\qquad n\ge 2
 <p>يُحسب الانحراف المعياري بالنسبة إلى المتوسط الحسابي؛ لذا تُعرض القيمتان معاً كثيراً
 لأن المتوسط يلخص المركز، والانحراف المعياري يلخص التشتت حوله.</p>
 <div class="example-box"><p>المتوسط الحسابي ± الانحراف المعياري</p></div>
+<p>لكن العلامة ± ملتبسة، لأنها تُستعمل أيضًا مع الخطأ المعياري ومع هامش الخطأ. فاكتب «المتوسط 72.4 (الانحراف المعياري 8.1)» حتى لا يخلط القارئ بينها.</p>
 <h2>عرض المتوسط والانحراف المعياري معاً</h2>
 <p>بالنسبة إلى توزيع عددي متماثل تقريباً، قد نعرض مثلاً:
 المتوسط الحسابي = <span dir="ltr">72.4</span>؛ والانحراف المعياري = <span dir="ltr">8.1</span>.
@@ -135,7 +137,8 @@ s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}},\qquad n\ge 2
 <h2>القاعدة التجريبية 68–95–99.7</h2>
 <p>في <strong>التوزيع الطبيعي</strong> المتماثل ذي الشكل الجرسي، تقع تقريباً النسب التالية
 من المشاهدات حول متوسط المجتمع:</p>
-<div class="table-wrap"><table><thead><tr><th scope="col">المجال حول المتوسط</th><th scope="col">النسبة التقريبية</th></tr></thead><tbody>
+<div class="table-wrap"><table>
+<caption>نسبة البيانات الطبيعية حول المتوسط</caption><thead><tr><th scope="col">المجال حول المتوسط</th><th scope="col">النسبة التقريبية</th></tr></thead><tbody>
 <tr><td>المتوسط ± انحراف معياري واحد</td><td>68%</td></tr>
 <tr><td>المتوسط ± انحرافين معياريين</td><td>95%</td></tr>
 <tr><td>المتوسط ± ثلاثة انحرافات معيارية</td><td>99.7%</td></tr>

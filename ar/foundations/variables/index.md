@@ -74,6 +74,7 @@ translation_pair: fnd-variables
     <h2>المتغيرات في مجموعة البيانات</h2>
 
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+<caption>طول كل طالب ودرجته</caption>
       <thead>
         <tr style="background:#f3f4f6;">
           <th scope="col" style="padding:10px; border:1px solid #ddd;">الطالب</th>
@@ -201,6 +202,7 @@ translation_pair: fnd-variables
     </p>
 
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+<caption>عمر كل شخص ودخله</caption>
       <thead>
         <tr style="background:#f3f4f6;">
           <th scope="col" style="padding:10px; border:1px solid #ddd;">الشخص</th>

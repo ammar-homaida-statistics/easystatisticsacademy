@@ -35,6 +35,7 @@ translation_pair: arithmetic-mean
 
 <h2>3. فهم الصيغة</h2>
 <div class="table-wrap"><table>
+<caption>رموز صيغة المتوسط الحسابي</caption>
 <thead><tr><th scope="col">الرمز</th><th scope="col">المعنى</th></tr></thead>
 <tbody>
 <tr><td dir="ltr">x₁, x₂, ..., xₙ</td><td>المشاهدات المفردة</td></tr>
@@ -137,6 +138,7 @@ translation_pair: arithmetic-mean
 <h2>13. متوسط المجتمع ومتوسط العيّنة</h2>
 <p>يعتمد الرمز المستخدم على ما إذا كنا ندرس عيّنة أو مجتمعًا كاملًا.</p>
 <div class="table-wrap"><table>
+<caption>رمزا متوسط العيّنة ومتوسط المجتمع</caption>
 <thead><tr><th scope="col">المقياس</th><th scope="col">الرمز</th></tr></thead>
 <tbody>
 <tr><td>متوسط العيّنة</td><td dir="ltr">x̄</td></tr>

@@ -67,6 +67,7 @@ translation_pair: fnd-datasets-as-structures
     <h2>مثال على مجموعة بيانات</h2>
 
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+<caption>بيانات طلاب بصف واحد لكل طالب</caption>
       <thead>
         <tr style="background:#f3f4f6;">
           <th scope="col" style="padding:10px; border:1px solid #ddd;">الطالب</th>
@@ -236,6 +237,7 @@ translation_pair: fnd-datasets-as-structures
     <p><strong>الشكل العريض:</strong></p>
 
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+<caption>الشكل العريض: عمود لكل امتحان</caption>
       <thead>
         <tr style="background:#f3f4f6;">
           <th scope="col" style="padding:10px; border:1px solid #ddd;">الطالب</th>
@@ -255,6 +257,7 @@ translation_pair: fnd-datasets-as-structures
     <p><strong>الشكل الطويل:</strong></p>
 
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+<caption>الشكل الطويل: صف لكل امتحان</caption>
       <thead>
         <tr style="background:#f3f4f6;">
           <th scope="col" style="padding:10px; border:1px solid #ddd;">الطالب</th>

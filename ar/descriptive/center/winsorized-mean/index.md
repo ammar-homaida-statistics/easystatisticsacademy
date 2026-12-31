@@ -67,6 +67,7 @@ translation_pair: winsorized-mean
 <img src="{{ 'descriptive/images/trimmed-vs-winsorized.png' | relative_url }}" width="1200" height="350" alt="مقارنة المتوسط المشذَّب والمتوسط المُونْسَر" style="margin-top:15px;max-width:100%;height:auto">
 <p>يحذف المتوسط المشذَّب المشاهدات، بينما يستبدلها المتوسط المُونْسَر مع إبقاء حجم العيّنة دون تغيير. والطريقتان متقاربتان لكنهما غير متطابقتين.</p>
 <div class="table-wrap"><table>
+<caption>مقارنة المتوسط المشذَّب والمتوسط المُونْسَر</caption>
 <thead><tr><th scope="col">المتوسط المشذَّب</th><th scope="col">المتوسط المُونْسَر</th></tr></thead>
 <tbody>
 <tr><td>يحذف المشاهدات المتطرفة</td><td>يستبدل المشاهدات المتطرفة</td></tr>
@@ -125,6 +126,7 @@ translation_pair: winsorized-mean
 <img src="{{ 'descriptive/images/mean-vs-winsorized.png' | relative_url }}" width="900" height="500" alt="مقارنة المتوسط الحسابي والمتوسط المُونْسَر" style="margin-top:15px;max-width:100%;height:auto">
 <p>استبدال المشاهدات المتطرفة يقلّل تأثيرها مع الاحتفاظ بكل نقاط البيانات.</p>
 <div class="table-wrap"><table>
+<caption>كيف يعامل كل متوسط القيم المتطرفة</caption>
 <thead><tr><th scope="col">المقياس</th><th scope="col">معالجة القيم المتطرفة</th></tr></thead>
 <tbody>
 <tr><td>المتوسط الحسابي</td><td>يستخدم كل المشاهدات دون تغيير</td></tr>

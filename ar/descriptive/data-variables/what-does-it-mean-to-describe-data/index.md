@@ -19,6 +19,7 @@ translation_pair: dv-what-does-it-mean-to-describe-data
 <h2>1. البيانات الخام صعبة الفهم عادةً</h2>
 <p>تخيّل درجات الامتحان الآتية:</p>
 <div class="table-wrap"><table>
+<caption>درجات امتحان بيانات خامًا</caption>
 <thead>
 <tr>
 <th scope="col">الدرجات</th></tr>
@@ -61,6 +62,7 @@ translation_pair: dv-what-does-it-mean-to-describe-data
 <p>والهدف الأساسي هو فهم <strong>توزيع</strong> البيانات: أين تتمركز القيم، وكيف تتشتت، وما شكلها وأنماطها.</p>
 <p>وبدل التحديق في عشرات القيم الخام أو آلافها، نستعمل ملخصات مثل:</p>
 <div class="table-wrap"><table>
+<caption>أسئلة عن البيانات والأدوات الشائعة</caption>
 <thead>
 <tr>
 <th scope="col">السؤال</th><th scope="col">الأداة الشائعة</th></tr>

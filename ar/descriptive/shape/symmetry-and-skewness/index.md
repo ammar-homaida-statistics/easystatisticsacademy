@@ -63,6 +63,7 @@ translation_pair: symmetry-and-skewness
 
 <h2>10. التوزيع المتماثل مقابل التوزيع الملتوي</h2>
 <div class="table-wrap"><table>
+<caption>مقارنة التوزيعات المتماثلة والملتوية</caption>
 <thead><tr><th scope="col">الخاصية</th><th scope="col">متماثل</th><th scope="col">ملتوٍ</th></tr></thead>
 <tbody>
 <tr><td>التوازن</td><td>متساوٍ تقريبًا</td><td>غير متساوٍ</td></tr>

@@ -147,6 +147,7 @@ translation_pair: reporting-spread-properly
     <div class="table-wrap">
 
       <table>
+<caption>Measure of spread that goes with each measure of center</caption>
 
         <thead>
 
@@ -268,6 +269,7 @@ translation_pair: reporting-spread-properly
     <div class="table-wrap">
 
       <table>
+<caption>Preferred measure of spread in each situation</caption>
 
         <thead>
 
@@ -296,7 +298,7 @@ translation_pair: reporting-spread-properly
           </tr>
 
           <tr>
-            <td>Comparing different scales</td>
+            <td>Comparing relative spread (ratio scale, positive mean)</td>
             <td>Coefficient of Variation</td>
           </tr>
 
@@ -373,6 +375,7 @@ translation_pair: reporting-spread-properly
     <div class="table-wrap">
 
       <table>
+<caption>Mean and standard deviation of height and weight</caption>
 
         <thead>
 
@@ -462,19 +465,24 @@ translation_pair: reporting-spread-properly
     <div class="example-box">
 
       <p>
-        "Median household income was $58,000 (IQR: $44,000–$71,000)."
+        "Median household income was $58,000 (quartiles: $44,000–$71,000; IQR = $27,000)."
       </p>
     </div>
 
     <div class="example-box">
 
       <p>
-        "The coefficient of variation was 12%, indicating relatively low variability."
+        "The coefficient of variation of the filling weights was 12%, compared with 5% for the other machine."
       </p>
     </div>
 
     <p>
-      These statements provide both numerical values and interpretation.
+      These statements name the measure, the variable and the values.
+    </p>
+
+    <p>
+      The IQR is one number, Q3 − Q1. If you give an interval, call it the quartiles.
+      No general limit makes a coefficient of variation "low" or "high", so compare it with a similar process or an earlier study.
     </p>
 
     <h2>Common Reporting Mistakes</h2>

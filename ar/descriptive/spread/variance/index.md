@@ -72,6 +72,7 @@ s^2 = \frac{\sum_{i=1}^{n}(x_i - \bar{x})^2}{n - 1}
 
 <h2>7. تباين العيّنة مقابل تباين المجتمع</h2>
 <div class="table-wrap"><table>
+<caption>رمزا التباينين ومقاماهما</caption>
 <thead><tr><th scope="col">المقياس</th><th scope="col">الرمز</th><th scope="col">المقام</th></tr></thead>
 <tbody>
 <tr><td>تباين العيّنة</td><td dir="ltr">s²</td><td dir="ltr">n − 1</td></tr>

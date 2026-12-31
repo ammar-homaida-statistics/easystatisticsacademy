@@ -20,6 +20,7 @@ translation_pair: dv-units-observations-and-variables
 <p>يمكن النظر إلى معظم مجموعات البيانات على أنها جداول.</p>
 <p>فمثلًا، العبارة:</p>
 <div class="table-wrap"><table>
+<caption>بيانات طلاب بصف واحد لكل طالب</caption>
 <thead>
 <tr>
 <th scope="col">الطالب</th><th scope="col">العمر</th><th scope="col">التخصص</th><th scope="col">المعدل التراكمي (GPA)</th></tr>
@@ -66,10 +67,11 @@ translation_pair: dv-units-observations-and-variables
 </div>
 
 <h2>3. ما المشاهدة؟</h2>
-<p><strong>المشاهدة</strong> هي مجموعة المعلومات الكاملة المسجّلة عن وحدة واحدة.</p>
+<p><strong>المشاهدة</strong> هي مجموعة القيم المسجّلة عن وحدة واحدة في مناسبة قياس واحدة. وإذا قيست كل وحدة مرة واحدة فقط كانت لكل وحدة مشاهدة واحدة.</p>
 <p>في مجموعة البيانات يمثّل كل صف عادةً مشاهدة واحدة.</p>
 <p>فمثلًا، العبارة:</p>
 <div class="table-wrap"><table>
+<caption>مشاهدة واحدة من بيانات الطلاب</caption>
 <thead>
 <tr>
 <th scope="col">الطالب</th><th scope="col">العمر</th><th scope="col">التخصص</th><th scope="col">المعدل التراكمي (GPA)</th></tr>
@@ -100,6 +102,7 @@ translation_pair: dv-units-observations-and-variables
 
 <h2>5. الصفوف والأعمدة في البيانات الإحصائية</h2>
 <div class="table-wrap"><table>
+<caption>أجزاء مجموعة البيانات ومعناها</caption>
 <thead>
 <tr>
 <th scope="col">جزء البيانات</th><th scope="col">المعنى</th></tr>
@@ -139,6 +142,7 @@ translation_pair: dv-units-observations-and-variables
 <h2>7. مثال من الواقع</h2>
 <p>لنفترض أن مستشفى يدرس المرضى.</p>
 <div class="table-wrap"><table>
+<caption>بيانات مرضى بصف واحد لكل مريض</caption>
 <thead>
 <tr>
 <th scope="col">رقم المريض</th><th scope="col">العمر</th><th scope="col">ضغط الدم</th><th scope="col">مدخّن</th></tr>
@@ -193,7 +197,7 @@ data = pd.DataFrame({
 <div class="summary-box"><h2>خلاصات الدرس</h2>
 <ul class="bullets">
 <li>الوحدات هي الكيانات المدروسة؛</li>
-<li>المشاهدات سجلات كاملة لوحدة واحدة؛</li>
+<li>المشاهدة سجل وحدة واحدة في مناسبة قياس واحدة؛</li>
 <li>المتغيرات خصائص تُقاس على الوحدات؛</li>
 <li>تمثّل الصفوف عادةً المشاهدات؛</li>
 <li>تمثّل الأعمدة عادةً المتغيرات؛</li>

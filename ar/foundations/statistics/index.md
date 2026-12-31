@@ -63,6 +63,7 @@ translation_pair: fnd-statistics
 <div class="content-narrow">
 <h2>الإحصاءات مقابل المعلمات</h2>
 <div style="margin:24px 0;"><div style="max-width:900px; margin:auto; overflow-x:auto;"><table style="width:100%; border-collapse:collapse; background:#ffffff; border-radius:10px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,0.05); font-size:14px;">
+<caption>مقارنة المعلمات والإحصاءات</caption>
 <thead style="background:#f1f3f5;">
 <tr>
 <th scope="col" style="padding:14px 16px; text-align:right; font-weight:600;">المعلمة</th><th scope="col" style="padding:14px 16px; text-align:right; font-weight:600;">الإحصاءة</th></tr>

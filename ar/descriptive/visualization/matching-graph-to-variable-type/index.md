@@ -167,6 +167,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <h2>دليل بسيط لاختيار الرسم</h2>
 <div class="table-wrap">
 <table>
+<caption>الرسم الشائع لكل هدف</caption>
 <thead>
 <tr>
 <th scope="col">الهدف</th>

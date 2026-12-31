@@ -159,6 +159,7 @@ translation_pair: fnd-types-of-data
     <h2>Example Dataset</h2>
 
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+<caption>Types of three example variables</caption>
       <thead>
         <tr style="background:#f3f4f6;">
           <th scope="col" style="padding:10px; border:1px solid #ddd;">Variable</th>

@@ -20,6 +20,7 @@ translation_pair: ts-handling-missing-values
 <p>بدل القيمة المسجّلة تحتوي مجموعة البيانات على خلية فارغة أو رمز خاص أو مؤشر للبيانات المفقودة.</p>
 <p>مثال:</p>
 <div class="table-wrap"><table>
+<caption>مشاركون مع قيمة مفقودة</caption>
 <thead>
 <tr>
 <th scope="col">المشارك</th><th scope="col">العمر</th><th scope="col">الدخل</th></tr>
@@ -72,6 +73,7 @@ translation_pair: ts-handling-missing-values
 <h2>4. كيف تظهر البيانات المفقودة في مجموعات البيانات؟</h2>
 <p>تستعمل البرامج المختلفة تمثيلات مختلفة.</p>
 <div class="table-wrap"><table>
+<caption>كيف تُكتب القيم المفقودة في ملفات البيانات</caption>
 <thead>
 <tr>
 <th scope="col">التمثيل</th><th scope="col">مثال</th></tr>
@@ -122,6 +124,7 @@ translation_pair: ts-handling-missing-values
 <p>تتطلب الممارسة الإحصائية الجيدة الإبلاغ عن البيانات المفقودة صراحةً.</p>
 <p>مثال:</p>
 <div class="table-wrap"><table>
+<caption>الإجابات الصالحة والمفقودة لكل متغير</caption>
 <thead>
 <tr>
 <th scope="col">المتغير</th><th scope="col">الإجابات الصالحة</th><th scope="col">الإجابات المفقودة</th></tr>
@@ -146,6 +149,7 @@ translation_pair: ts-handling-missing-values
 </ul>
 <p>مثال:</p>
 <div class="table-wrap"><table style="display:table;min-width:0;white-space:normal">
+<caption>النسبة المئوية والنسبة الصالحة مع إجابات مفقودة</caption>
 <thead>
 <tr>
 <th scope="col">الإجابة</th><th scope="col">التكرار</th><th scope="col">النسبة المئوية</th><th scope="col">النسبة المئوية الصالحة</th></tr>

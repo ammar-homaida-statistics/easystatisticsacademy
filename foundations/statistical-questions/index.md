@@ -101,6 +101,7 @@ translation_pair: fnd-statistical-questions
     <h2>Compare Carefully</h2>
 
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+<caption>Non-statistical and statistical questions</caption>
       <thead>
         <tr style="background:#f3f4f6;">
           <th scope="col" style="padding:10px; border:1px solid #ddd;">Non-Statistical</th>

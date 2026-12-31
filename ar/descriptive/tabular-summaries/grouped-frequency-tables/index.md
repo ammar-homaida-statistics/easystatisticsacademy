@@ -35,6 +35,7 @@ translation_pair: ts-grouped-frequency-tables
 <p>يعطي التجميع ملخصًا تقريبيًا للتوزيع العددي الأصلي.</p>
 <p>مثال:</p>
 <div class="table-wrap"><table>
+<caption>درجات الامتحان مجمّعة في فترات</caption>
 <thead>
 <tr>
 <th scope="col">فترة درجة الامتحان</th><th scope="col">التكرار</th></tr>
@@ -90,6 +91,7 @@ translation_pair: ts-grouped-frequency-tables
 <p>وتساعد المحللين على فهم التوزيعات العددية الكبيرة بسرعة.</p>
 <h2>6. الجداول المجمّعة مقابل غير المجمّعة</h2>
 <div class="table-wrap"><table>
+<caption>مقارنة الجداول غير المجمّعة والمجمّعة</caption>
 <thead>
 <tr>
 <th scope="col">جدول غير مجمّع</th><th scope="col">جدول مجمّع</th></tr>
@@ -126,6 +128,7 @@ translation_pair: ts-grouped-frequency-tables
 <h2>8. مثال: أطوال الطلاب</h2>
 <p>لنفترض أن أطوال الطلاب مجمّعة كما يلي:</p>
 <div class="table-wrap"><table>
+<caption>أطوال الطلاب مجمّعة في فترات</caption>
 <thead>
 <tr>
 <th scope="col">الطول (سم)</th><th scope="col">التكرار</th></tr>

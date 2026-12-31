@@ -153,6 +153,7 @@ Small design choices can dramatically affect how easily readers understand a tab
     <div class="table-wrap">
 
       <table>
+<caption>Example of a table without labels</caption>
 
         <thead>
           <tr>
@@ -218,6 +219,7 @@ Small design choices can dramatically affect how easily readers understand a tab
     <div class="table-wrap">
 
       <table>
+<caption>Example with too many decimal places</caption>
 
         <thead>
           <tr>

@@ -341,7 +341,8 @@ parcels: 1.87 (95% CI 1.36 to 2.38)</code></pre>
 
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/ar/software/compare-several-groups/">→ الدليل 5: مقارنة عدة مجموعات</a>
-    <a class="btn" href="/ar/modeling/multiple-regression/">دروس الانحدار المتعدد ←</a>
+    <a class="btn btn-outline" href="/ar/modeling/multiple-regression/">دروس الانحدار المتعدد</a>
+    <a class="btn" href="/ar/software/logistic-regression/">الدليل 7: الانحدار اللوجستي ←</a>
   </div>
 </div>
 </section>

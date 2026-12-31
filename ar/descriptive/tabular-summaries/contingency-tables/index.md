@@ -45,6 +45,7 @@ translation_pair: ts-contingency-tables
 <h2>3. مثال: التدخين والجنس</h2>
 <p>لنفترض أن استبانة سجّلت حالة التدخين والجنس.</p>
 <div class="table-wrap"><table>
+<caption>حالة التدخين حسب الجنس</caption>
 <thead>
 <tr>
 <th scope="col"></th><th scope="col">مدخّن</th><th scope="col">غير مدخّن</th><th scope="col">المجموع</th></tr>

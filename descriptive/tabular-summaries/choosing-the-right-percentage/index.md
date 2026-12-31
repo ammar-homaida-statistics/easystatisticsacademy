@@ -125,6 +125,7 @@ translation_pair: ts-choosing-the-right-percentage
     <div class="table-wrap">
 
       <table>
+<caption>Smoking status by gender</caption>
 
         <thead>
           <tr>
@@ -293,6 +294,7 @@ translation_pair: ts-choosing-the-right-percentage
     <div class="table-wrap">
 
       <table>
+<caption>Different percentages from the same cell</caption>
 
         <thead>
           <tr>
@@ -355,6 +357,7 @@ The same frequency can produce different percentages depending on the denominato
     <div class="table-wrap">
 
       <table>
+<caption>Percentage type for each question</caption>
 
         <thead>
           <tr>

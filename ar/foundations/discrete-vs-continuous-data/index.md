@@ -162,6 +162,7 @@ translation_pair: fnd-discrete-vs-continuous-data
     <h2>جدول المقارنة</h2>
 
     <table style="width:100%; border-collapse:collapse;">
+<caption>مقارنة البيانات المنفصلة والمتصلة</caption>
       <thead>
         <tr style="background:#f3f4f6;">
           <th scope="col" style="padding:10px; border:1px solid #ddd;">الخاصية</th>

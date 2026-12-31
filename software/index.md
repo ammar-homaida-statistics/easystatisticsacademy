@@ -17,7 +17,7 @@ translation_pair: software-section
       <div class="badge-row">
         <span class="badge">R</span>
         <span class="badge">Python</span>
-        <span class="badge">6 guides</span>
+        <span class="badge">7 guides</span>
       </div>
 
       <h1>Statistical Software</h1>
@@ -69,7 +69,7 @@ translation_pair: software-section
       <ul class="bullets">
         <li>Import, check and clean a file</li>
         <li>Plots, intervals and tests</li>
-        <li>Regression with one or several predictors</li>
+        <li>Linear and logistic regression</li>
       </ul>
 
       <p><a class="btn btn-outline" href="/software/import-to-description/">Guide 1: from a CSV file to a description</a></p>
@@ -78,16 +78,17 @@ translation_pair: software-section
       <p><a class="btn btn-outline" href="/software/simple-linear-regression/">Guide 4: simple linear regression</a></p>
       <p><a class="btn btn-outline" href="/software/compare-several-groups/">Guide 5: comparing several groups</a></p>
       <p><a class="btn btn-outline" href="/software/multiple-linear-regression/">Guide 6: multiple linear regression</a></p>
-      <span class="pill">6 guides available · more planned</span>
+      <p><a class="btn btn-outline" href="/software/logistic-regression/">Guide 7: logistic regression</a></p>
+      <span class="pill">7 guides available · more planned</span>
     </div>
 
     <div class="card lesson-card">
       <h3>Python</h3>
-      <p>The same analyses with pandas, Matplotlib, SciPy and, in guide 6, statsmodels.</p>
+      <p>The same analyses with pandas, Matplotlib, SciPy and, in guides 6 and 7, statsmodels.</p>
       <ul class="bullets">
         <li>Import, check and clean a file</li>
         <li>Plots, intervals and tests</li>
-        <li>Regression with one or several predictors</li>
+        <li>Linear and logistic regression</li>
       </ul>
 
       <p><a class="btn btn-outline" href="/software/import-to-description/">Guide 1: from a CSV file to a description</a></p>
@@ -96,7 +97,8 @@ translation_pair: software-section
       <p><a class="btn btn-outline" href="/software/simple-linear-regression/">Guide 4: simple linear regression</a></p>
       <p><a class="btn btn-outline" href="/software/compare-several-groups/">Guide 5: comparing several groups</a></p>
       <p><a class="btn btn-outline" href="/software/multiple-linear-regression/">Guide 6: multiple linear regression</a></p>
-      <span class="pill">6 guides available · more planned</span>
+      <p><a class="btn btn-outline" href="/software/logistic-regression/">Guide 7: logistic regression</a></p>
+      <span class="pill">7 guides available · more planned</span>
     </div>
 
     <div class="card lesson-card">

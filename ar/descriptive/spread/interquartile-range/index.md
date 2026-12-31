@@ -25,6 +25,7 @@ translation_pair: interquartile-range
 <h2>2. ما الربيعيات؟</h2>
 <p>تقسم الربيعياتُ مجموعةَ البيانات المرتّبة إلى أربعة أجزاء متساوية تقريبًا.</p>
 <div class="table-wrap"><table>
+<caption>الربيعات والمئينات المقابلة لها</caption>
 <thead><tr><th scope="col">الربيع</th><th scope="col">الوصف</th></tr></thead>
 <tbody>
 <tr><td dir="ltr">Q1</td><td>المئين الخامس والعشرون</td></tr>
@@ -92,6 +93,7 @@ translation_pair: interquartile-range
 
 <h2>9. مقارنة المدى بالمدى الربيعي</h2>
 <div class="table-wrap"><table>
+<caption>مقارنة المدى والمدى الربيعي</caption>
 <thead><tr><th scope="col">المدى</th><th scope="col">المدى الربيعي</th></tr></thead>
 <tbody>
 <tr><td>يستعمل القيمة الصغرى والقيمة الكبرى</td><td>يستعمل Q1 وQ3</td></tr>

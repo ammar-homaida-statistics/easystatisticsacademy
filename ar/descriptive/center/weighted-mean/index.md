@@ -54,6 +54,7 @@ translation_pair: weighted-mean
 </div>
 <p>حيث:</p>
 <div class="table-wrap"><table>
+<caption>رموز صيغة المتوسط المرجّح</caption>
 <thead><tr><th scope="col">الرمز</th><th scope="col">المعنى</th></tr></thead>
 <tbody>
 <tr><td dir="ltr">xᵢ</td><td>قيمة المشاهدة</td></tr>
@@ -73,6 +74,7 @@ translation_pair: weighted-mean
 <img src="{{ 'descriptive/images/course-grade-weights.png' | relative_url }}" width="900" height="500" alt="مكوّنات المقرر بأوزان مختلفة" style="margin-top:15px;max-width:100%;height:auto">
 <p>يسهم الاختبار النهائي بالحصة الأكبر في الدرجة الكلية للمقرر. لنفترض أن الطالب حصل على:</p>
 <div class="table-wrap"><table>
+<caption>الدرجات والأوزان في تقدير المقرر</caption>
 <thead><tr><th scope="col">المكوّن</th><th scope="col">الدرجة</th><th scope="col">الوزن</th></tr></thead>
 <tbody>
 <tr><td>الواجبات</td><td>90</td><td>20%</td></tr>
@@ -152,6 +154,7 @@ translation_pair: weighted-mean
 
 <h2>16. المتوسط المرجّح مقابل المتوسط الحسابي</h2>
 <div class="table-wrap"><table>
+<caption>مقارنة المتوسط الحسابي والمتوسط المرجّح</caption>
 <thead><tr><th scope="col">المتوسط الحسابي</th><th scope="col">المتوسط المرجّح</th></tr></thead>
 <tbody>
 <tr><td>أهمية متساوية</td><td>أهمية غير متساوية</td></tr>

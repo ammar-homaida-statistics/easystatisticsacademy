@@ -67,6 +67,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>كثيرًا ما تُنشأ مخططات الأعمدة مباشرة من جداول التكرار.</p>
 <div class="table-wrap">
 <table>
+<caption>تكرارات فصائل الدم</caption>
 <thead>
 <tr>
 <th scope="col">فصيلة الدم</th>
@@ -134,6 +135,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>كثيرًا ما يخلط المبتدئون بين مخططات الأعمدة والمدرّجات التكرارية.</p>
 <div class="table-wrap">
 <table>
+<caption>مقارنة مخططات الأعمدة والمدرّجات التكرارية</caption>
 <thead>
 <tr>
 <th scope="col">مخطط الأعمدة</th>

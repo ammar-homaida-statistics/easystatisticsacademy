@@ -92,6 +92,7 @@ translation_pair: ts-why-tables-come-first
     <div class="table-wrap">
 
       <table>
+<caption>Exam scores as raw data</caption>
 
         <tbody>
           <tr>
@@ -244,6 +245,7 @@ that are easier to interpret.
     <div class="table-wrap">
 
       <table>
+<caption>Survey responses on operating systems</caption>
 
         <thead>
           <tr>

@@ -168,6 +168,7 @@ Professional tables contain clearly labeled components that support interpretati
     <div class="table-wrap">
 
       <table>
+<caption>Example of a poorly designed table</caption>
 
         <thead>
           <tr>
@@ -346,6 +347,7 @@ Good table design improves clarity, context, and interpretation.
     <div class="table-wrap">
 
       <table>
+<caption>Weight and height with units</caption>
 
         <thead>
 
@@ -456,6 +458,7 @@ Good table design improves clarity, context, and interpretation.
     <div class="table-wrap">
 
       <table>
+<caption>Responses with frequencies and percentages</caption>
 
         <thead>
 
@@ -509,6 +512,7 @@ Good table design improves clarity, context, and interpretation.
     <div class="table-wrap">
 
       <table>
+<caption>Responses including missing values</caption>
 
         <thead>
 

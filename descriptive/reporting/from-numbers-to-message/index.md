@@ -156,6 +156,7 @@ translation_pair: rep-from-numbers-to-message
     <div class="table-wrap">
 
       <table>
+<caption>Levels of reporting with examples</caption>
 
         <thead>
 

@@ -28,7 +28,7 @@ paths_styles: true
 <section class="section" id="module-2-lessons">
   <div class="section-head">
     <h2>الدروس</h2>
-    <p>المتطلبات: الوحدة 1 وأساسيات الجبر الخطي. والمثال المستمر هو بيانات Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span>. الدروس من 2.1 إلى 2.6 متاحة بالعربية والإنجليزية، وبقية الدروس بالإنجليزية حتى الآن.</p>
+    <p>المتطلبات: الوحدة 1 وأساسيات الجبر الخطي. والمثال المستمر هو بيانات Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span>. الدروس من 2.1 إلى 2.9 متاحة بالعربية والإنجليزية، وبقية الدروس بالإنجليزية حتى الآن.</p>
   </div>
 
   <div class="grid grid-3">
@@ -78,22 +78,22 @@ paths_styles: true
     <div class="card">
       <h3>2.7 اختبارات الفرضيات ومقارنة النماذج</h3>
       <p>الفرضية الخطية العامة، والنماذج المتداخلة، واختبارات F الجزئية، ومعامل التحديد المعدَّل.</p>
-      <p class="muted-mini">الحالة: متاح بالإنجليزية</p>
-      <a class="card-foot" href="/courses/regression/module-2/hypothesis-tests-model-comparison/" hreflang="en">افتح الدرس (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: متاح</p>
+      <a class="card-foot" href="/ar/courses/regression/module-2/hypothesis-tests-model-comparison/">افتح الدرس ←</a>
     </div>
 
     <div class="card">
       <h3>2.8 جدول تحليل التباين ومجاميع المربعات</h3>
       <p>اختبار F الكلي، ومجاميع المربعات المتتابعة والجزئية، والإعدادات الافتراضية للبرامج.</p>
-      <p class="muted-mini">الحالة: متاح بالإنجليزية</p>
-      <a class="card-foot" href="/courses/regression/module-2/anova-sums-of-squares/" hreflang="en">افتح الدرس (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: متاح</p>
+      <a class="card-foot" href="/ar/courses/regression/module-2/anova-sums-of-squares/">افتح الدرس ←</a>
     </div>
 
     <div class="card">
       <h3>2.9 المتنبئات الفئوية</h3>
       <p>المتغيرات المؤشرة، والفئات المرجعية، وفخ المتغيرات الصورية، واختبار عامل كامل.</p>
-      <p class="muted-mini">الحالة: متاح بالإنجليزية</p>
-      <a class="card-foot" href="/courses/regression/module-2/categorical-predictors/" hreflang="en">افتح الدرس (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: متاح</p>
+      <a class="card-foot" href="/ar/courses/regression/module-2/categorical-predictors/">افتح الدرس ←</a>
     </div>
 
     <div class="card">

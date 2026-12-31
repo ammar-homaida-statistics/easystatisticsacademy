@@ -133,6 +133,7 @@ translation_pair: vis-boxplots
     <div class="table-wrap">
 
       <table>
+<caption>The numbers in a five-number summary</caption>
 
         <thead>
           <tr>
@@ -225,6 +226,7 @@ translation_pair: vis-boxplots
     <div class="table-wrap">
 
       <table>
+<caption>Five-number summary of the example</caption>
 
         <thead>
 
@@ -552,6 +554,7 @@ translation_pair: vis-boxplots
     <div class="table-wrap">
 
       <table>
+<caption>Boxplots and histograms compared</caption>
 
         <thead>
 

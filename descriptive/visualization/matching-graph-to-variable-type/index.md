@@ -467,6 +467,7 @@ Variable type provides the starting point for selecting an appropriate graph.
     <div class="table-wrap">
 
       <table>
+<caption>Common graph for each goal</caption>
 
         <thead>
 

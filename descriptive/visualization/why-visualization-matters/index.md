@@ -88,6 +88,7 @@ translation_pair: vis-why-visualization-matters
     <div class="table-wrap">
 
       <table>
+<caption>Employees by department</caption>
 
         <thead>
           <tr>
@@ -221,6 +222,7 @@ Different graph types help reveal different kinds of statistical patterns.
     <div class="table-wrap">
 
       <table>
+<caption>Sales by month</caption>
 
         <thead>
           <tr>

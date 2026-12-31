@@ -112,6 +112,7 @@ translation_pair: rep-mini-case-study-end-to-end
 <p>لاحظ كيف ضمّت دراسة الحالة هذه مفاهيم من المقرر كله:</p>
 <div class="table-wrap">
 <table>
+<caption>الموضوعات المستخدمة في دراسة الحالة</caption>
 <thead>
 <tr>
 <th scope="col">الموضوع</th>

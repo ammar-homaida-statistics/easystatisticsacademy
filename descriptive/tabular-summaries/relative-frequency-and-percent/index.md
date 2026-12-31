@@ -90,6 +90,7 @@ translation_pair: ts-relative-frequency-and-percent
     <div class="table-wrap">
 
       <table>
+<caption>Students passing in two classes</caption>
 
         <thead>
           <tr>
@@ -217,6 +218,7 @@ Relative frequency converts raw counts into proportions of the total sample.
     <div class="table-wrap">
 
       <table>
+<caption>Frequencies of operating systems</caption>
 
         <thead>
           <tr>
@@ -255,6 +257,7 @@ Relative frequency converts raw counts into proportions of the total sample.
     <div class="table-wrap">
 
       <table>
+<caption>Relative frequencies of operating systems</caption>
 
         <thead>
           <tr>
@@ -311,6 +314,7 @@ Relative frequency converts raw counts into proportions of the total sample.
     <div class="table-wrap">
 
       <table>
+<caption>Percentages of operating systems</caption>
 
         <thead>
           <tr>
@@ -356,6 +360,7 @@ Relative frequency converts raw counts into proportions of the total sample.
     <div class="table-wrap">
 
       <table>
+<caption>Frequency, relative frequency and percent by category</caption>
 
         <thead>
           <tr>

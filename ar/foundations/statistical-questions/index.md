@@ -100,6 +100,7 @@ translation_pair: fnd-statistical-questions
     <h2>قارن بعناية</h2>
 
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+<caption>أسئلة غير إحصائية وأسئلة إحصائية</caption>
       <thead>
         <tr style="background:#f3f4f6;">
           <th scope="col" style="padding:10px; border:1px solid #ddd;">غير إحصائي</th>

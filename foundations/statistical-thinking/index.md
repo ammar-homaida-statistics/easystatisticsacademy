@@ -160,6 +160,7 @@ translation_pair: fnd-statistical-thinking
     <h2>Key Differences</h2>
 
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+<caption>Deterministic and statistical thinking compared</caption>
       <thead>
         <tr style="background:#f3f4f6;">
           <th scope="col" style="padding:10px; border:1px solid #ddd;">Deterministic Thinking</th>

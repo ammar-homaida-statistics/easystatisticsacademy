@@ -286,6 +286,7 @@ translation_pair: center-for-ordinal-data
     <div class="table-wrap">
 
       <table>
+<caption>Which measures of center suit ordinal data</caption>
 
         <thead>
 
@@ -378,6 +379,7 @@ translation_pair: center-for-ordinal-data
     <div class="table-wrap">
 
       <table>
+<caption>Nominal and ordinal data compared</caption>
 
         <thead>
 

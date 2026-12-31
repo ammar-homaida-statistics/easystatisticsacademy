@@ -94,6 +94,7 @@ translation_pair: rep-reporting-tables-properly
 <h2>مثال على جدول جيد</h2>
 <div class="table-wrap">
 <table>
+<caption>الموظفون ومتوسط الراتب حسب القسم</caption>
 <thead>
 <tr>
 <th scope="col">القسم</th>

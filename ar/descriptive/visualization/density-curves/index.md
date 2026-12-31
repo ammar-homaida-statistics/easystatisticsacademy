@@ -191,6 +191,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>المدرّجات التكرارية ومنحنيات الكثافة مترابطة ترابطًا وثيقًا.</p>
 <div class="table-wrap">
 <table>
+<caption>مقارنة المدرّجات التكرارية ومنحنيات الكثافة</caption>
 <thead>
 <tr>
 <th scope="col">المدرّج التكراري</th>

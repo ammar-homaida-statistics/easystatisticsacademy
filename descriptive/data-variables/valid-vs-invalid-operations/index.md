@@ -125,6 +125,7 @@ translation_pair: dv-valid-vs-invalid-operations
     <div class="table-wrap">
 
       <table>
+<caption>Numerical codes for eye color</caption>
 
         <thead>
           <tr>
@@ -190,6 +191,7 @@ and statistical operations.
     <div class="table-wrap">
 
       <table>
+<caption>Valid operations for each scale</caption>
 
         <thead>
           <tr>
@@ -310,6 +312,7 @@ Different measurement scales support different mathematical operations.
     <div class="table-wrap">
 
       <table>
+<caption>Numerical codes for satisfaction</caption>
 
         <thead>
           <tr>
@@ -484,6 +487,7 @@ even when the result has no statistical meaning.
     <div class="table-wrap">
 
       <table>
+<caption>Whether a mean is meaningful for each variable</caption>
 
         <thead>
           <tr>

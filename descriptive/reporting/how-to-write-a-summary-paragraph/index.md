@@ -332,6 +332,7 @@ translation_pair: rep-how-to-write-a-summary-paragraph
     <div class="table-wrap">
 
       <table>
+<caption>Writing style for each audience</caption>
 
         <thead>
 

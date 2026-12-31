@@ -207,6 +207,7 @@ translation_pair: fnd-measurement-scales
     <h2>Comparison Summary</h2>
 
     <table style="width:100%; border-collapse:collapse;">
+<caption>Properties of the four measurement scales</caption>
       <thead>
         <tr style="background:#f3f4f6;">
           <th scope="col" style="padding:10px; border:1px solid #ddd;">Scale</th>

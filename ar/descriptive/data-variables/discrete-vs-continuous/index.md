@@ -37,6 +37,7 @@ translation_pair: dv-discrete-vs-continuous
 <p>كثيرًا ما تكون المتغيرات المنفصلة أعدادًا صحيحة، لكن السمة الأساسية أن القيم منفصلة وقابلة للعدّ.</p>
 <p>أمثلة:</p>
 <div class="table-wrap"><table>
+<caption>أمثلة على المتغيرات المنفصلة</caption>
 <thead>
 <tr>
 <th scope="col">المتغير</th><th scope="col">القيم الممكنة</th></tr>
@@ -66,6 +67,7 @@ translation_pair: dv-discrete-vs-continuous
 <p>وتنشأ هذه المتغيرات عادةً من القياس.</p>
 <p>أمثلة:</p>
 <div class="table-wrap"><table>
+<caption>أمثلة على المتغيرات المتصلة</caption>
 <thead>
 <tr>
 <th scope="col">المتغير</th><th scope="col">القيم الممكنة</th></tr>
@@ -82,10 +84,11 @@ translation_pair: dv-discrete-vs-continuous
 </tbody>
 </table>
 </div>
-<p>بين أي قيمتين متصلتين يمكن أن توجد قيم أخرى.</p>
+<p>من حيث المبدأ تكون كل قيمة في المجال ممكنة، لا نقاط مختارة فقط. ولا يكفي أن توجد دائمًا قيمة أخرى بين كل قيمتين: فللكسور هذه الخاصية أيضًا، ومع ذلك يمكن عدّها.</p>
 
 <h2>4. الفرق الأساسي بينهما</h2>
 <div class="table-wrap"><table>
+<caption>مقارنة البيانات المنفصلة والمتصلة</caption>
 <thead>
 <tr>
 <th scope="col">منفصل</th><th scope="col">متصل</th></tr>
@@ -151,6 +154,7 @@ translation_pair: dv-discrete-vs-continuous
 <h2>7. مثال من الواقع</h2>
 <p>لنفترض أن مستشفى يدرس المرضى.</p>
 <div class="table-wrap"><table>
+<caption>أنواع المتغيرات في دراسة بمستشفى</caption>
 <thead>
 <tr>
 <th scope="col">المتغير</th><th scope="col">النوع</th></tr>

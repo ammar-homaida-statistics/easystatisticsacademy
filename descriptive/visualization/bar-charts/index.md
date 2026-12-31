@@ -211,6 +211,7 @@ translation_pair: vis-bar-charts
     <div class="table-wrap">
 
       <table>
+<caption>Frequencies of blood types</caption>
 
         <thead>
           <tr>
@@ -359,6 +360,7 @@ translation_pair: vis-bar-charts
     <div class="table-wrap">
 
       <table>
+<caption>Bar charts and histograms compared</caption>
 
         <thead>
 

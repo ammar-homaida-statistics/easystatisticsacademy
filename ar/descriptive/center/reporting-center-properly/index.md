@@ -60,6 +60,7 @@ translation_pair: reporting-center-properly
 
 <h2>6. طابق المقياس مع نوع البيانات</h2>
 <div class="table-wrap"><table>
+<caption>مقاييس المركز لكل نوع من البيانات</caption>
 <thead><tr><th scope="col">نوع البيانات</th><th scope="col">المقاييس الشائعة</th></tr></thead>
 <tbody>
 <tr><td>اسمية</td><td>المنوال</td></tr>

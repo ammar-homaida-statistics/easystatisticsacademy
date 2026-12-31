@@ -307,6 +307,26 @@ The tallest bar represents the value that occurs most frequently, which is the m
       Histograms frequently reveal bimodal patterns.
     </p>
 
+    <p>
+      The reverse does not hold: two distinct groups do not always give two peaks.
+      Two normal groups of equal size and equal standard deviation show a single peak
+      until their means are more than 2 standard deviations apart.
+      A small sample can also show two peaks by chance.
+    </p>
+
+    <h2>The Mode of Continuous Data</h2>
+
+    <p>
+      Measurements such as height or time rarely repeat exactly, so the most frequent value depends on the rounding.
+      For 30 values from a normal distribution with a standard deviation of 10, no value repeats
+      in about 88% of samples when the data are recorded to two decimals, and in about 29% when they are recorded to one decimal.
+    </p>
+
+    <p>
+      For continuous data, report the <strong>modal class</strong> of a histogram or the peak of a density curve instead,
+      and state the class width or the bandwidth, because the answer depends on it.
+    </p>
+
     <h2>Multimodal Distributions</h2>
 
     <p>
@@ -435,6 +455,8 @@ If the mode of customers' preferred payment method is <strong>Credit Card</stron
 
       <li>Some datasets have several modes</li>
 
+      <li>Depends on rounding or on the class width when the data are continuous</li>
+
       <li>May not represent the center well</li>
 
       <li>Uses only frequency information</li>
@@ -468,6 +490,7 @@ The three measures summarize different aspects of the same dataset.
     <div class="table-wrap">
 
       <table>
+<caption>Mode, median and mean of the same data</caption>
 
         <thead>
 
@@ -669,7 +692,9 @@ table(colors)
 
         <li>The mode is not affected by outliers</li>
 
-        <li>Bimodal and multimodal patterns may reveal hidden groups</li>
+        <li>Bimodal and multimodal patterns may reveal hidden groups, but groups can also hide behind a single peak</li>
+
+        <li>For continuous data, report a modal class together with its width</li>
 
         <li>The mode focuses on frequency rather than position or arithmetic averages</li>
 

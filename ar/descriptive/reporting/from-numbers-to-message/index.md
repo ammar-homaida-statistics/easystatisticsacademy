@@ -40,6 +40,7 @@ translation_pair: rep-from-numbers-to-message
 <p>يمر التقرير الفعّال غالبًا بثلاثة مستويات:</p>
 <div class="table-wrap">
 <table>
+<caption>مستويات العرض مع أمثلة</caption>
 <thead>
 <tr>
 <th scope="col">المستوى</th>

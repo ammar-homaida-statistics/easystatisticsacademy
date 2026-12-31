@@ -91,7 +91,7 @@ class Sections(unittest.TestCase):
         self.assertNotRegex(raw("about.md"),"SPSS|Excel")
         for f in ("beginner","index","intermediate"):self.assertNotRegex(re.sub(r"[Gg]uides for SPSS and Excel are planned","",raw("learning-paths/%s.md"%f)),"SPSS|Excel",f)
         for p in ("","/ar"):self.assertNotRegex(front(page(p+"/software/"),"description"),"SPSS|Excel")
-        n=len([d for d in (ROOT/"software").iterdir() if d.is_dir()]);self.assertEqual(n,6);self.assertIn("Six guides cover R and Python",raw("learning-paths/index.md"));self.assertIn("Its six guides",raw("learning-paths/beginner.md"))
+        n=len([d for d in (ROOT/"software").iterdir() if d.is_dir()]);self.assertEqual(n,7);self.assertIn("Seven guides cover R and Python",raw("learning-paths/index.md"));self.assertIn("Its seven guides",raw("learning-paths/beginner.md"))
 
 class SelfChecks(unittest.TestCase):
     def test_structure_keys_and_parity(self):

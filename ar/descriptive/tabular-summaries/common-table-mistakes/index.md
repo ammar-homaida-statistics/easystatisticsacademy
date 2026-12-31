@@ -38,6 +38,7 @@ translation_pair: ts-common-table-mistakes
 <h2>الخطأ 2: تسميات مفقودة</h2>
 <p>يصعب تفسير الجداول التي ليس لصفوفها وأعمدتها تسميات واضحة.</p>
 <div class="table-wrap"><table>
+<caption>مثال على جدول بلا تسميات</caption>
 <thead>
 <tr>
 <th scope="col">A</th><th scope="col">B</th></tr>
@@ -65,6 +66,7 @@ translation_pair: ts-common-table-mistakes
 <p>الدقة العددية المفرطة تسبّب الازدحام.</p>
 <p>مثال:</p>
 <div class="table-wrap"><table>
+<caption>مثال بمنازل عشرية كثيرة</caption>
 <thead>
 <tr>
 <th scope="col">الفئة</th><th scope="col">النسبة المئوية</th></tr>

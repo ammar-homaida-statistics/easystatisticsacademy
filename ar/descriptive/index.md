@@ -34,6 +34,7 @@ translation_pair: descriptive-section
 
       <div class="hero-actions">
         <a class="btn" href="#blocks">ابدأ التعلّم</a>
+        <a class="btn btn-outline" href="/ar/descriptive/summary/">ملخص للطباعة</a>
         <a class="btn btn-outline" href="/ar/probability/">التالي: الاحتمالات</a>
       </div>
 

@@ -19,6 +19,7 @@ translation_pair: ts-why-tables-come-first
 <p>تخيّل أننا جمعنا درجات امتحان 100 طالب.</p>
 <p>قد تبدو البيانات الخام هكذا:</p>
 <div class="table-wrap"><table>
+<caption>درجات امتحان بيانات خامًا</caption>
 <tbody>
 <tr>
 <td>71</td><td>84</td><td>68</td><td>90</td><td>73</td><td>81</td><td>66</td><td>79</td><td>88</td><td>74</td></tr>
@@ -72,6 +73,7 @@ translation_pair: ts-why-tables-come-first
 <p><span dir="ltr">Windows, macOS, Windows, Linux, Windows, macOS, Windows, Linux, Windows...</span></p>
 <p>يصبح فهم ذلك أسهل باستعمال جدول:</p>
 <div class="table-wrap"><table>
+<caption>إجابات استبانة عن أنظمة التشغيل</caption>
 <thead>
 <tr>
 <th scope="col">نظام التشغيل</th><th scope="col">العدد</th></tr>

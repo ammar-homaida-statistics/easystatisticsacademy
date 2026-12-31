@@ -484,6 +484,7 @@ translation_pair: vis-density-curves
     <div class="table-wrap">
 
       <table>
+<caption>Histograms and density curves compared</caption>
 
         <thead>
 
