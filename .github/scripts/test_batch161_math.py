@@ -96,7 +96,7 @@ class ArabicLessons(unittest.TestCase):
     def test_language_and_links(self):
         known={r[2] for r in pairs(ROOT)};english={r[1] for r in pairs(ROOT)}
         for l,_,a in self.both():
-            self.assertEqual([x for x in no_english(a) if x not in ("Auto MPG","DFBETAS","DFFITS","PRESS","RESET","Buick Estate")],[],l);body=re.sub(r"<pre.*?</pre>|<style.*?</style>|<span class=\"math.*?</span>|<code.*?</code>","",a,flags=re.S);self.assertNotRegex(body,r"\[\[|\]\]|\{\d+\}|</s>|عبار(?:ة|ات) عن");self.assertNotIn("<code>",re.sub(r"<pre.*?</pre>","",a,flags=re.S))
+            self.assertEqual([x for x in no_english(a) if x not in ("Auto MPG","DFBETAS","DFFITS","PRESS","RESET","Buick Estate","Oldsmobile Omega","Pontiac Grand")],[],l);body=re.sub(r"<pre.*?</pre>|<style.*?</style>|<span class=\"math.*?</span>|<code.*?</code>","",a,flags=re.S);self.assertNotRegex(body,r"\[\[|\]\]|\{\d+\}|</s>|عبار(?:ة|ات) عن");self.assertNotIn("<code>",re.sub(r"<pre.*?</pre>","",a,flags=re.S))
             self.assertIn('.esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr',a);self.assertFalse(re.findall(r'(?:aria-label|alt)="[^"\u0600-\u06ff]*"',a))
             for attrs,h in re.findall(r'<a ((?:[^>]*?)href="(/[^"#]+)[^>]*)>',a):
                 if h.startswith("/ar/"):self.assertIn(h,known,l)
