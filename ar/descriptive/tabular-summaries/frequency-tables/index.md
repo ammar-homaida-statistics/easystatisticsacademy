@@ -24,6 +24,7 @@ translation_pair: ts-frequency-tables
 <p>يمكن لبرامج الجداول الإلكترونية مثل Excel أن تنشئ ملخصات التكرار باستعمال دوال مثل <span dir="ltr">COUNTIF()</span>.</p>
 <p>يمكننا أن نعدّ مرات ظهور كل فئة.</p>
 <div class="table-wrap"><table>
+<caption>تكرارات المشروبات المفضلة</caption>
 <thead>
 <tr>
 <th scope="col">المشروب</th><th scope="col">التكرار</th></tr>
@@ -62,6 +63,7 @@ translation_pair: ts-frequency-tables
 <p>جداول التكرار مفيدة خصوصًا للبيانات الفئوية.</p>
 <p>مثال:</p>
 <div class="table-wrap"><table>
+<caption>تكرارات فصائل الدم</caption>
 <thead>
 <tr>
 <th scope="col">فصيلة الدم</th><th scope="col">التكرار</th></tr>
@@ -86,6 +88,7 @@ translation_pair: ts-frequency-tables
 <p><span dir="ltr" style="white-space:nowrap">0, 1, 2, 2, 3, 1, 0, 2, 1, 4</span></p>
 </div>
 <div class="table-wrap"><table>
+<caption>تكرارات عدد الأطفال</caption>
 <thead>
 <tr>
 <th scope="col">عدد الأطفال</th><th scope="col">التكرار</th></tr>
@@ -122,6 +125,7 @@ translation_pair: ts-frequency-tables
 <p>عندئذٍ تُجمَّع القيم في فترات.</p>
 <p>مثال:</p>
 <div class="table-wrap"><table>
+<caption>درجات الامتحان مجمّعة في فترات</caption>
 <thead>
 <tr>
 <th scope="col">فترة درجة الامتحان</th><th scope="col">التكرار</th></tr>

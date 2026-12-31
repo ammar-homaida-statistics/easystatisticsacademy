@@ -32,6 +32,7 @@ translation_pair: dv-nominal-vs-ordinal
 <p>والفئات مجرد تسميات أو أسماء.</p>
 <p>أمثلة:</p>
 <div class="table-wrap"><table>
+<caption>أمثلة على المتغيرات الاسمية</caption>
 <thead>
 <tr>
 <th scope="col">المتغير</th><th scope="col">الفئات</th></tr>
@@ -54,6 +55,7 @@ translation_pair: dv-nominal-vs-ordinal
 <p><strong>البيانات الرتبية</strong> فئات لها ترتيب ذو معنى.</p>
 <p>أمثلة:</p>
 <div class="table-wrap"><table>
+<caption>أمثلة على المتغيرات الرتبية</caption>
 <thead>
 <tr>
 <th scope="col">المتغير</th><th scope="col">الفئات المرتبة</th></tr>
@@ -76,6 +78,7 @@ translation_pair: dv-nominal-vs-ordinal
 <p>تقع المتغيرات الرتبية مفاهيميًا بين المتغيرات الاسمية والمتغيرات العددية الكاملة.</p>
 <p>فهي تحمل معلومات أكثر من التسميات المجردة، وأقل من القياسات العددية الحقيقية.</p>
 <div class="table-wrap"><table>
+<caption>مقارنة البيانات الاسمية والرتبية</caption>
 <thead>
 <tr>
 <th scope="col">اسمي (Nominal)</th><th scope="col">رتبي (Ordinal)</th></tr>
@@ -99,6 +102,7 @@ translation_pair: dv-nominal-vs-ordinal
 <p>من الأخطاء الشائعة معاملة المتغيرات الرتبية كأنها متغيرات عددية كاملة.</p>
 <p>تأمّل استبانة رضا:</p>
 <div class="table-wrap"><table>
+<caption>رموز إجابات الرضا</caption>
 <thead>
 <tr>
 <th scope="col">الإجابة</th><th scope="col">الرمز</th></tr>
@@ -161,6 +165,7 @@ translation_pair: dv-nominal-vs-ordinal
 <h2>7. مثال من الواقع</h2>
 <p>لنفترض أن مستشفى يستطلع رضا المرضى:</p>
 <div class="table-wrap"><table>
+<caption>رضا كل مريض</caption>
 <thead>
 <tr>
 <th scope="col">المريض</th><th scope="col">الرضا</th></tr>

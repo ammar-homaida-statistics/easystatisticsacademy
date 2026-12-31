@@ -396,6 +396,7 @@ translation_pair: vis-time-series-line-charts
     <div class="table-wrap">
 
       <table>
+<caption>Line charts and bar charts compared</caption>
 
         <thead>
 

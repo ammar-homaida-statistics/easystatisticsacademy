@@ -99,7 +99,7 @@ translation_pair: what-is-center
      style="margin-top:15px; max-width:100%; height:auto;">
 
 <p>
-Measures of center attempt to summarize where observations tend to cluster.
+Measures of center summarize where the data are located.
 </p>
 
     <p>
@@ -150,7 +150,13 @@ Measures of center attempt to summarize where observations tend to cluster.
 
     <p>
       When statisticians talk about center,
-      they are usually interested in the location where observations tend to cluster.
+      they usually mean the location of the data as a whole: a balance point, a middle position, or a most frequent value.
+    </p>
+
+    <p>
+      Often many observations lie near the center, but not always.
+      If waiting times are either about 5 minutes or about 25 minutes, in equal numbers, the mean is 15 minutes, and nobody waits 15 minutes.
+      In such a case describe the two groups separately.
     </p>
 
     <p>
@@ -274,6 +280,7 @@ Datasets can have similar centers while differing substantially in variability.
     <div class="table-wrap">
 
       <table>
+<caption>The main measures of center</caption>
 
         <thead>
 
@@ -342,7 +349,8 @@ Datasets can have similar centers while differing substantially in variability.
 
     <p>
       In a perfectly symmetric distribution,
-      different measures of center are often very similar.
+      the mean and the median are equal, and with a single peak the mode agrees with them.
+      In a sample they are usually close.
     </p>
 
     <p>

@@ -159,6 +159,7 @@ translation_pair: dv-measurement-scales
     <div class="table-wrap">
 
       <table>
+<caption>Properties of the nominal scale</caption>
 
         <thead>
           <tr>
@@ -221,6 +222,7 @@ translation_pair: dv-measurement-scales
     <div class="table-wrap">
 
       <table>
+<caption>Properties of the ordinal scale</caption>
 
         <thead>
           <tr>
@@ -312,6 +314,7 @@ translation_pair: dv-measurement-scales
     <div class="table-wrap">
 
       <table>
+<caption>Properties of the interval scale</caption>
 
         <thead>
           <tr>
@@ -394,6 +397,7 @@ while ratio scales contain meaningful zero values.
     <div class="table-wrap">
 
       <table>
+<caption>Properties of the ratio scale</caption>
 
         <thead>
           <tr>
@@ -439,6 +443,7 @@ while ratio scales contain meaningful zero values.
     <div class="table-wrap">
 
       <table>
+<caption>What each scale adds to the one before</caption>
 
         <thead>
           <tr>
@@ -556,6 +561,7 @@ These settings influence available summaries and visualizations.
     <div class="table-wrap">
 
       <table>
+<caption>Measurement scales of example variables</caption>
 
         <thead>
           <tr>

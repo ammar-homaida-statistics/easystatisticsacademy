@@ -55,6 +55,7 @@ translation_pair: rep-reporting-graphs-properly
 <p>صُممت الرسوم المختلفة لأنواع مختلفة من البيانات.</p>
 <div class="table-wrap">
 <table>
+<caption>الرسم الموصى به لكل هدف</caption>
 <thead>
 <tr>
 <th scope="col">الهدف</th>
@@ -180,6 +181,7 @@ translation_pair: rep-reporting-graphs-properly
 <p>الجداول والرسوم أداتان متكاملتان.</p>
 <div class="table-wrap">
 <table>
+<caption>متى نستخدم الجدول ومتى نستخدم الرسم</caption>
 <thead>
 <tr>
 <th scope="col">الأداة</th>

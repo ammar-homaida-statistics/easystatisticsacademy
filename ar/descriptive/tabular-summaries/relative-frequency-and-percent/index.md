@@ -19,6 +19,7 @@ translation_pair: ts-relative-frequency-and-percent
 <p>تبيّن جداول التكرار عدد مرات ظهور القيم، لكن الأعداد الخام تعتمد كثيرًا على حجم العيّنة.</p>
 <p>مثال:</p>
 <div class="table-wrap"><table>
+<caption>الطلاب الناجحون في صفين</caption>
 <thead>
 <tr>
 <th scope="col">الصف</th><th scope="col">عدد الطلاب الناجحين</th></tr>
@@ -67,6 +68,7 @@ translation_pair: ts-relative-frequency-and-percent
 <h2>3. مثال حسابي</h2>
 <p>لنفترض أننا سألنا 20 طالبًا عن نظام التشغيل المفضل لديهم:</p>
 <div class="table-wrap"><table>
+<caption>تكرارات أنظمة التشغيل</caption>
 <thead>
 <tr>
 <th scope="col">نظام التشغيل</th><th scope="col">التكرار</th></tr>
@@ -83,6 +85,7 @@ translation_pair: ts-relative-frequency-and-percent
 </div>
 <p>التكرارات النسبية:</p>
 <div class="table-wrap"><table>
+<caption>التكرارات النسبية لأنظمة التشغيل</caption>
 <thead>
 <tr>
 <th scope="col">نظام التشغيل</th><th scope="col">التكرار النسبي</th></tr>
@@ -104,6 +107,7 @@ translation_pair: ts-relative-frequency-and-percent
 <div class="formula-box">النسبة المئوية = التكرار النسبي × 100</div>
 <p>باستعمال المثال السابق:</p>
 <div class="table-wrap"><table>
+<caption>النسب المئوية لأنظمة التشغيل</caption>
 <thead>
 <tr>
 <th scope="col">نظام التشغيل</th><th scope="col">النسبة المئوية</th></tr>
@@ -122,6 +126,7 @@ translation_pair: ts-relative-frequency-and-percent
 <h2>5. جداول التكرار النسبي</h2>
 <p>كثيرًا ما تُوسَّع جداول التكرار لتشمل التكرارات النسبية والنسب المئوية معًا.</p>
 <div class="table-wrap"><table>
+<caption>التكرار والتكرار النسبي والنسبة المئوية حسب الفئة</caption>
 <thead>
 <tr>
 <th scope="col">الفئة</th><th scope="col">التكرار</th><th scope="col">التكرار النسبي</th><th scope="col">النسبة المئوية</th></tr>

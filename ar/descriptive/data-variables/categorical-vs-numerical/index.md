@@ -42,6 +42,7 @@ translation_pair: dv-categorical-vs-numerical
 <p>وتصف هذه الفئات صفات أو تسميات، لا كميات عددية.</p>
 <p>أمثلة:</p>
 <div class="table-wrap"><table>
+<caption>أمثلة على المتغيرات الفئوية</caption>
 <thead>
 <tr>
 <th scope="col">المتغير</th><th scope="col">الفئات الممكنة</th></tr>
@@ -65,6 +66,7 @@ translation_pair: dv-categorical-vs-numerical
 <p>المتغيرات العددية أرقام حقيقية يكون للعمليات الحسابية عليها معنى.</p>
 <p>أمثلة:</p>
 <div class="table-wrap"><table>
+<caption>أمثلة على المتغيرات العددية</caption>
 <thead>
 <tr>
 <th scope="col">المتغير</th><th scope="col">أمثلة على القيم</th></tr>
@@ -90,6 +92,7 @@ translation_pair: dv-categorical-vs-numerical
 
 <h2>4. الفرق الأساسي</h2>
 <div class="table-wrap"><table>
+<caption>مقارنة البيانات الفئوية والعددية</caption>
 <thead>
 <tr>
 <th scope="col">فئوي</th><th scope="col">عددي</th></tr>
@@ -131,6 +134,7 @@ translation_pair: dv-categorical-vs-numerical
 <p>فالأرقام أحيانًا مجرد تسميات.</p>
 <p>أمثلة:</p>
 <div class="table-wrap"><table>
+<caption>أرقام هي مجرد تسميات</caption>
 <thead>
 <tr>
 <th scope="col">المتغير</th><th scope="col">المعنى</th><th scope="col">النوع</th></tr>

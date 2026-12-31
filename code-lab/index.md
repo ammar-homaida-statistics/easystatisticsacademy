@@ -104,7 +104,7 @@ translation_pair: code-lab-section
     </div>
     <div class="card card-muted">
       <h3>Want a step-by-step guide?</h3>
-      <p>The Software section is being built step by step. Its six guides go from a CSV file to group comparisons and a regression line in R and Python. Code Lab is the practice room: short exercises you solve yourself.</p>
+      <p>The Software section is being built step by step. Its seven guides go from a CSV file to group comparisons and a regression line in R and Python. Code Lab is the practice room: short exercises you solve yourself.</p>
       <a class="card-foot" href="/software/">Go to Software →</a>
     </div>
     <div class="card card-muted">

@@ -142,6 +142,7 @@ translation_pair: mean-median
     <div class="table-wrap">
 
       <table>
+<caption>Definitions of the mean and the median</caption>
 
         <thead>
 
@@ -348,6 +349,7 @@ The outlier shifts the mean toward the extreme value, while the median remains s
     <div class="table-wrap">
 
       <table>
+<caption>Main differences between the mean and the median</caption>
 
         <thead>
 
@@ -497,6 +499,7 @@ The relative positions of the mean and median provide clues about distribution s
     <div class="table-wrap">
 
       <table>
+<caption>What the order of mean and median may indicate</caption>
 
         <thead>
 

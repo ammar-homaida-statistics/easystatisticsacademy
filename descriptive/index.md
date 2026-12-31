@@ -38,6 +38,7 @@ translation_pair: descriptive-section
 
       <div class="hero-actions">
         <a class="btn" href="#blocks">Start Learning</a>
+        <a class="btn btn-outline" href="/descriptive/summary/">Printable summary</a>
         <a class="btn btn-outline" href="/probability/">Next: Probability</a>
       </div>
 

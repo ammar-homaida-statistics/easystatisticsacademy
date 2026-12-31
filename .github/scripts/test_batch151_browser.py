@@ -19,7 +19,7 @@ NEW=[CL+"data-types/"+s+"/" for s in ("factors-and-categories","text-to-numbers"
 G9=[LA+s+"/" for s in ("normal-equations-or-qr","redundant-columns","centring-and-scaling")]
 QUIZ={"/modeling/foundations/":("esa-mfound-check","bcacba"),SL:("esa-slr-check","cabacb"),AS:("esa-assump-check","bacbac")}
 BOTH=NEW+list(QUIZ)+["/code-lab/"]+[AS+s+"/" for s in ("independence","outliers","normality","homoscedasticity")]+[SL+s+"/" for s in ("r-squared","slope","residuals")]
-PRICES={"/descriptive/center/mean-vs-median/":"$30,000, $35,000, $40,000, $45,000, $500,000","/descriptive/shape/shape-in-reporting/":"(IQR $27,000; quartiles $44,000 and $71,000)","/descriptive/spread/reporting-spread-properly/":"was $58,000 (IQR: $44,000–$71,000)",
+PRICES={"/descriptive/center/mean-vs-median/":"$30,000, $35,000, $40,000, $45,000, $500,000","/descriptive/shape/shape-in-reporting/":"(IQR $27,000; quartiles $44,000 and $71,000)","/descriptive/spread/reporting-spread-properly/":"was $58,000 (quartiles: $44,000–$71,000; IQR = $27,000)",
     "/inference/foundations/point-vs-interval-estimation/":"$125 (95% CI: $118 to $132)","/probability/random-variables/expectation/":"Actual payout = $0 or $100","/probability/random-variables/variance-and-standard-deviation/":"returns either $0 or $200"}
 OTHER=["/","/ar/","/code-lab/intermediate/","/code-lab/intermediate/testing/reference-check/","/ar/code-lab/beginner/vectors-and-arrays/comparing-decimals/"]+list(PRICES)
 

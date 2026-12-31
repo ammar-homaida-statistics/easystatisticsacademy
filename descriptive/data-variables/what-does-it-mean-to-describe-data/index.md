@@ -86,6 +86,7 @@ translation_pair: dv-what-does-it-mean-to-describe-data
 
     <div class="table-wrap">
       <table>
+<caption>Exam scores as raw data</caption>
         <thead>
           <tr>
             <th scope="col">Scores</th>
@@ -148,6 +149,7 @@ making patterns easier to understand than raw values alone.
 
     <div class="table-wrap">
       <table>
+<caption>Questions about data and common tools</caption>
         <thead>
           <tr>
             <th scope="col">Question</th>

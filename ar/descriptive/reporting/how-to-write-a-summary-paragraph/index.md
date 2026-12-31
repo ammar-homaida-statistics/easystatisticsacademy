@@ -102,6 +102,7 @@ translation_pair: rep-how-to-write-a-summary-paragraph
 <p>ينبغي أن يعتمد مستوى التفصيل على الجمهور.</p>
 <div class="table-wrap">
 <table>
+<caption>أسلوب الكتابة لكل جمهور</caption>
 <thead>
 <tr>
 <th scope="col">الجمهور</th>

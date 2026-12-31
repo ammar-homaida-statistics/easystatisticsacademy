@@ -311,6 +311,7 @@ Common trimming levels remove equal percentages from both ends of the ordered da
     <div class="table-wrap">
 
       <table>
+<caption>Use of the data and resistance to outliers</caption>
 
         <thead>
 
@@ -636,7 +637,7 @@ When 5% of the sample size is not a whole number, programs may treat the partial
 
 <p>
 
-Compare the trimmed mean with the arithmetic mean. If the two values are very similar, outliers are unlikely to have much influence. A noticeable difference suggests that extreme observations may be affecting the ordinary mean.
+Compare the trimmed mean with the arithmetic mean. A noticeable difference suggests that extreme observations are pulling the ordinary mean to one side. Similar values do not show that outliers are harmless, because outliers on both sides can cancel. For −100, 10, 11, 12, 13, 14, 124 the mean and the 20% trimmed mean are both 12, but the standard deviation is 64.7, compared with 1.6 for the five middle values. The mean is then very imprecise, so always look at a plot as well.
 
 </p>
 

@@ -115,6 +115,7 @@ translation_pair: rep-outliers-and-exclusions
 <p>تتأثر بعض الإحصاءات بالقيم الشاذة أكثر من غيرها.</p>
 <div class="table-wrap">
 <table>
+<caption>حساسية الإحصاءات للقيم الشاذة</caption>
 <thead>
 <tr>
 <th scope="col">الإحصاءة</th>

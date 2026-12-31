@@ -34,6 +34,7 @@ translation_pair: ts-cumulative-frequency
 <h2>3. مثال أساسي</h2>
 <p>لنفترض أن درجات الامتحان ملخّصة كما يلي:</p>
 <div class="table-wrap"><table>
+<caption>تكرارات الدرجات</caption>
 <thead>
 <tr>
 <th scope="col">الدرجة</th><th scope="col">التكرار</th></tr>
@@ -56,6 +57,7 @@ translation_pair: ts-cumulative-frequency
 <p>تبيّن التكرارات العدد عند كل قيمة، بينما تبيّن التكرارات التراكمية كيف تتراكم الأعداد عبر القيم.</p>
 <p>نحسب الآن المجاميع الجارية:</p>
 <div class="table-wrap"><table>
+<caption>التكرارات والتكرارات التراكمية للدرجات</caption>
 <thead>
 <tr>
 <th scope="col">الدرجة</th><th scope="col">التكرار</th><th scope="col">التكرار التراكمي</th></tr>
@@ -90,6 +92,7 @@ translation_pair: ts-cumulative-frequency
 <p>يمكننا أيضًا أن نجمع التكرارات النسبية أو النسب المئوية تراكميًا.</p>
 <p>مثال:</p>
 <div class="table-wrap"><table>
+<caption>النسب المئوية والنسب التراكمية للدرجات</caption>
 <thead>
 <tr>
 <th scope="col">الدرجة</th><th scope="col">النسبة المئوية</th><th scope="col">النسبة المئوية التراكمية</th></tr>
@@ -134,6 +137,7 @@ translation_pair: ts-cumulative-frequency
 <h2>9. مثال: أوقات انتظار الزبائن</h2>
 <p>لنفترض أن أوقات الانتظار ملخّصة كما يلي:</p>
 <div class="table-wrap"><table>
+<caption>النسبة التراكمية للعملاء حسب زمن الانتظار</caption>
 <thead>
 <tr>
 <th scope="col">وقت الانتظار (دقيقة)</th><th scope="col">النسبة المئوية التراكمية</th></tr>

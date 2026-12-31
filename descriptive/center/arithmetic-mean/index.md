@@ -127,6 +127,7 @@ $$
     <div class="table-wrap">
 
       <table>
+<caption>Symbols in the formula of the mean</caption>
 
         <thead>
           <tr>
@@ -476,6 +477,7 @@ A single extreme observation can substantially change the mean.
     <div class="table-wrap">
 
       <table>
+<caption>Notation for the sample mean and the population mean</caption>
 
         <thead>
 

@@ -135,6 +135,7 @@ translation_pair: vis-choosing-the-right-graph
     <div class="table-wrap">
 
       <table>
+<caption>Variable types with examples</caption>
 
         <thead>
 
@@ -182,6 +183,7 @@ translation_pair: vis-choosing-the-right-graph
     <div class="table-wrap">
 
       <table>
+<caption>Graphs for categorical variables</caption>
 
         <thead>
 
@@ -225,6 +227,7 @@ translation_pair: vis-choosing-the-right-graph
     <div class="table-wrap">
 
       <table>
+<caption>Graphs for numerical variables</caption>
 
         <thead>
 
@@ -268,6 +271,7 @@ translation_pair: vis-choosing-the-right-graph
     <div class="table-wrap">
 
       <table>
+<caption>Graph for the relationship between two variables</caption>
 
         <thead>
 
@@ -308,6 +312,7 @@ translation_pair: vis-choosing-the-right-graph
     <div class="table-wrap">
 
       <table>
+<caption>Graph for change over time</caption>
 
         <thead>
 
@@ -574,6 +579,7 @@ Choosing the correct graph follows the same principles discussed in this lesson.
 <div class="table-wrap">
 
 <table>
+<caption>Graphs in SPSS for each goal</caption>
 
 <thead>
 <tr>

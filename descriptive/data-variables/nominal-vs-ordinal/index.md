@@ -127,6 +127,7 @@ translation_pair: dv-nominal-vs-ordinal
     <div class="table-wrap">
 
       <table>
+<caption>Examples of nominal variables</caption>
 
         <thead>
           <tr>
@@ -182,6 +183,7 @@ translation_pair: dv-nominal-vs-ordinal
     <div class="table-wrap">
 
       <table>
+<caption>Examples of ordinal variables</caption>
 
         <thead>
           <tr>
@@ -238,6 +240,7 @@ translation_pair: dv-nominal-vs-ordinal
     <div class="table-wrap">
 
       <table>
+<caption>Nominal and ordinal data compared</caption>
 
         <thead>
           <tr>
@@ -297,6 +300,7 @@ while ordinal categories contain meaningful ranking information.
     <div class="table-wrap">
 
       <table>
+<caption>Codes for satisfaction responses</caption>
 
         <thead>
           <tr>
@@ -448,6 +452,7 @@ Choosing the correct measurement level affects available analyses and graphs.
     <div class="table-wrap">
 
       <table>
+<caption>Satisfaction of individual patients</caption>
 
         <thead>
           <tr>

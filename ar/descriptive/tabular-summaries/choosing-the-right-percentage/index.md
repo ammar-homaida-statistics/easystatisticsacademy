@@ -27,6 +27,7 @@ translation_pair: ts-choosing-the-right-percentage
 <h2>2. مثال على جدول توافق</h2>
 <p>لننظر في بيانات الاستبانة التالية:</p>
 <div class="table-wrap"><table>
+<caption>حالة التدخين حسب الجنس</caption>
 <thead>
 <tr>
 <th scope="col"></th><th scope="col">مدخّن</th><th scope="col">غير مدخّن</th><th scope="col">المجموع</th></tr>
@@ -87,6 +88,7 @@ translation_pair: ts-choosing-the-right-percentage
 </div>
 <p>لاحظ أن القيمة 30 تعطي:</p>
 <div class="table-wrap"><table>
+<caption>نسب مئوية مختلفة من الخلية نفسها</caption>
 <thead>
 <tr>
 <th scope="col">نوع النسبة المئوية</th><th scope="col">النتيجة</th></tr>
@@ -111,6 +113,7 @@ translation_pair: ts-choosing-the-right-percentage
 <p>يعتمد الجواب على سؤال البحث.</p>
 <p>ولهذا تُعرض جداول التوافق غالبًا مع نسب الصفوف أو نسب الأعمدة أو كلتيهما.</p>
 <div class="table-wrap"><table>
+<caption>نوع النسبة المئوية لكل سؤال</caption>
 <thead>
 <tr>
 <th scope="col">السؤال</th><th scope="col">نوع النسبة المئوية</th></tr>

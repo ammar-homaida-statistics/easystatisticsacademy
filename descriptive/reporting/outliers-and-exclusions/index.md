@@ -354,6 +354,7 @@ translation_pair: rep-outliers-and-exclusions
     <div class="table-wrap">
 
       <table>
+<caption>Sensitivity of statistics to outliers</caption>
 
         <thead>
 

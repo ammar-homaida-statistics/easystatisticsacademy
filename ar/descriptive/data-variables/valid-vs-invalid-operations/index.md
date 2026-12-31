@@ -33,6 +33,7 @@ translation_pair: dv-valid-vs-invalid-operations
 <h2>2. مثال: لون العينين</h2>
 <p>لنفترض أننا رمّزنا لون العينين بأرقام:</p>
 <div class="table-wrap"><table>
+<caption>رموز رقمية للون العين</caption>
 <thead>
 <tr>
 <th scope="col">لون العينين</th><th scope="col">الرمز</th></tr>
@@ -60,6 +61,7 @@ translation_pair: dv-valid-vs-invalid-operations
 <h2>3. العمليات تعتمد على مقياس القياس</h2>
 <p>تدعم مقاييس القياس المختلفة عمليات رياضية وإحصائية مختلفة.</p>
 <div class="table-wrap"><table>
+<caption>العمليات الصالحة لكل مقياس</caption>
 <thead>
 <tr>
 <th scope="col">كمّي (Scale)</th><th scope="col">العمليات الصالحة</th></tr>
@@ -113,6 +115,7 @@ translation_pair: dv-valid-vs-invalid-operations
 </ul>
 <p>مثال:</p>
 <div class="table-wrap"><table>
+<caption>رموز رقمية للرضا</caption>
 <thead>
 <tr>
 <th scope="col">الرضا</th><th scope="col">الرمز</th></tr>
@@ -183,6 +186,7 @@ translation_pair: dv-valid-vs-invalid-operations
 <h2>9. مثال من الواقع</h2>
 <p>لنفترض أن بيانات مستشفى تحتوي على:</p>
 <div class="table-wrap"><table>
+<caption>هل للمتوسط معنى لكل متغير</caption>
 <thead>
 <tr>
 <th scope="col">المتغير</th><th scope="col">هل للمتوسط معنى؟</th></tr>

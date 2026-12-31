@@ -73,6 +73,7 @@ translation_pair: fnd-observational-units
     <h2>مثال على مجموعة بيانات</h2>
 
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+<caption>طول كل طالب ودرجته</caption>
       <thead>
         <tr style="background:#f3f4f6;">
           <th scope="col" style="padding:10px; border:1px solid #ddd;">الطالب</th>

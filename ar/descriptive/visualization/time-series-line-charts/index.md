@@ -141,6 +141,7 @@ alt="مخطط خطي مقارنًا بمخطط أعمدة"
 style="margin-top:15px; max-width:100%; height:auto;">
 <div class="table-wrap">
 <table>
+<caption>مقارنة المخططات الخطية ومخططات الأعمدة</caption>
 <thead>
 <tr>
 <th scope="col">المخطط الخطي</th>

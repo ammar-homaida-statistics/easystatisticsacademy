@@ -107,7 +107,7 @@ class Guide5(unittest.TestCase):
         for p in ("","/ar"):
             t=page(p+G5);balanced(self,t,p);ids=re.findall(r'\bid="([^"]+)"',t);self.assertEqual(len(ids),len(set(ids)));[self.assertIn(a,ids) for a in re.findall(r'href="#([^"]+)"',t)];self.assertTrue(70<=len(front(t,"description"))<=200)
             self.assertEqual(page(p+"/software/").count('href="%s%s"'%(p,G5)),2);self.assertIn('href="%s%s"'%(p,G5),page(p+G4))
-        self.assertIn("6 أدلة متاحة",page("/ar/software/"));self.assertEqual(page("/ar/").count('href="/ar%s"'%G5),1)
+        self.assertIn("7 أدلة متاحة",page("/ar/software/"));self.assertEqual(page("/ar/").count('href="/ar%s"'%G5),1)
 
 class RegressionSummary(unittest.TestCase):
     def test_numbers(self):

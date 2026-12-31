@@ -54,6 +54,7 @@ translation_pair: dv-data-structure-and-datasets
 <p>بل هي تمثيل منظّم لنظام من العالم الواقعي.</p>
 <p>أمثلة:</p>
 <div class="table-wrap"><table>
+<caption>ما تمثله مجموعات بيانات مختلفة</caption>
 <thead>
 <tr>
 <th scope="col">مجموعة البيانات</th><th scope="col">ما تمثّله</th></tr>
@@ -86,6 +87,7 @@ translation_pair: dv-data-structure-and-datasets
 
 <h2>6. مثال على بيانات منظّمة</h2>
 <div class="table-wrap"><table>
+<caption>بيانات مرضى بصف واحد لكل مريض</caption>
 <thead>
 <tr>
 <th scope="col">رقم المريض</th><th scope="col">العمر</th><th scope="col">ضغط الدم</th><th scope="col">مدخّن</th></tr>
@@ -114,9 +116,10 @@ translation_pair: dv-data-structure-and-datasets
 <li>عدة متغيرات في عمود واحد؛</li>
 <li>تسميات مفقودة؛</li>
 <li>صيغ غير متسقة؛</li>
-<li>مشاهدات مكررة؛</li>
+<li>سجلات أُدخلت مرتين بالخطأ؛</li>
 <li>وحدات قياس مختلطة.</li>
 </ul>
+<p>ولا تُعدّ الصفوف المتعددة للوحدة نفسها خطأً إذا قيست الوحدة عدة مرات. وتحتاج هذه البيانات إلى عمود يحدد الوحدة وعمود يحدد زمن القياس أو مناسبته، وإلى تحليل لا يعامل الصفوف بوصفها مستقلة.</p>
 <img src="{{ 'descriptive/images/clean-vs-messy-data.png' | relative_url }}" width="1000" height="500" alt="بنية بيانات نظيفة مقابل بنية غير مرتبة" style="margin-top:15px; max-width:100%; height:auto;">
 <p>البنية الواضحة تحسّن الاتساق وتقلّل الأخطاء التحليلية.</p>
 <p>ويصبح التحليل الإحصائي صعبًا حين تكون بنية البيانات غير واضحة.</p>

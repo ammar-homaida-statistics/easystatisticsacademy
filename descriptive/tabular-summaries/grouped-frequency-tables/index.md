@@ -150,6 +150,7 @@ into compact interval summaries.
     <div class="table-wrap">
 
       <table>
+<caption>Exam scores grouped in intervals</caption>
 
         <thead>
           <tr>
@@ -292,6 +293,7 @@ into compact interval summaries.
     <div class="table-wrap">
 
       <table>
+<caption>Ungrouped and grouped tables compared</caption>
 
         <thead>
           <tr>
@@ -373,6 +375,7 @@ Interval choice strongly influences how distributions appear.
     <div class="table-wrap">
 
       <table>
+<caption>Heights of students grouped in intervals</caption>
 
         <thead>
           <tr>

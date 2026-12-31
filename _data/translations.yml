@@ -1460,6 +1460,12 @@
 - id: software-multiple-linear-regression
   en: /software/multiple-linear-regression/
   ar: /ar/software/multiple-linear-regression/
+- id: software-logistic-regression
+  en: /software/logistic-regression/
+  ar: /ar/software/logistic-regression/
+- id: descriptive-summary
+  en: /descriptive/summary/
+  ar: /ar/descriptive/summary/
 - id: probability-summary
   en: /probability/summary/
   ar: /ar/probability/summary/
@@ -1487,6 +1493,15 @@
 - id: course-inference-coefficients
   en: /courses/regression/module-2/inference-coefficients/
   ar: /ar/courses/regression/module-2/inference-coefficients/
+- id: course-hypothesis-tests-model-comparison
+  en: /courses/regression/module-2/hypothesis-tests-model-comparison/
+  ar: /ar/courses/regression/module-2/hypothesis-tests-model-comparison/
+- id: course-anova-sums-of-squares
+  en: /courses/regression/module-2/anova-sums-of-squares/
+  ar: /ar/courses/regression/module-2/anova-sums-of-squares/
+- id: course-categorical-predictors
+  en: /courses/regression/module-2/categorical-predictors/
+  ar: /ar/courses/regression/module-2/categorical-predictors/
 - id: code-lab-advanced-section
   en: /code-lab/advanced/
   ar: /ar/code-lab/advanced/

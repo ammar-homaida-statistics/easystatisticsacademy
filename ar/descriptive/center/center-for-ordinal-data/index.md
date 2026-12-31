@@ -56,6 +56,7 @@ translation_pair: center-for-ordinal-data
 
 <h2>7. الوسيط مقابل المنوال في البيانات الرتبية</h2>
 <div class="table-wrap"><table>
+<caption>مقاييس المركز المناسبة للبيانات الرتبية</caption>
 <thead><tr><th scope="col">المقياس</th><th scope="col">هل يمكن استخدامه؟</th><th scope="col">لماذا؟</th></tr></thead>
 <tbody>
 <tr><td>المتوسط الحسابي</td><td>لا عادةً</td><td>يتطلب مسافات عددية ذات معنى</td></tr>
@@ -74,6 +75,7 @@ translation_pair: center-for-ordinal-data
 
 <h2>10. البيانات الاسمية مقابل الرتبية</h2>
 <div class="table-wrap"><table>
+<caption>مقارنة البيانات الاسمية والرتبية</caption>
 <thead><tr><th scope="col">الخاصية</th><th scope="col">اسمية</th><th scope="col">رتبية</th></tr></thead>
 <tbody>
 <tr><td>فئات</td><td>نعم</td><td>نعم</td></tr>

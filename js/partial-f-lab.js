@@ -56,10 +56,17 @@ window.esaPartialF={PRESETS,ibeta,fTail,fDensity,fCritical,check,analyze};
 
 const root=document.getElementById("esa-pf-lab");
 if(!root)return;
-const TX={
+const AR=root.dataset.locale==="ar",iso=v=>"\u2066"+v+"\u2069";
+const TX=AR?{
+ counts:"أدخل أعدادًا صحيحة: n من 4 إلى 100000، وr من 0 إلى 50، وq من 1 إلى 50، على أن تبقى درجتا حرية للبواقي على الأقل.",
+ sums:"يجب أن تحقق مجاميع المربعات: "+iso("SST ≥ SSE")+" للنموذج المختزل، وهو لا يقل عن SSE للنموذج الكامل، وأن يكون الأخير موجبًا.",
+ empty:"إذا لم يكن في النموذج المختزل متنبئات "+iso("(r = 0)")+" فإن SSE له يساوي SST.",
+ chart:"توزيع F عندما تكون جميع المعاملات المضافة أصفارًا",critical:"القيمة الحرجة ",adj:"R² المعدَّل"
+}:{
  counts:"Enter whole numbers: n from 4 to 100000, r from 0 to 50, q from 1 to 50, with at least 2 residual degrees of freedom left.",
  sums:"The sums of squares must satisfy SST ≥ SSE of the reduced model ≥ SSE of the full model > 0.",
- empty:"A reduced model without predictors (r = 0) has SSE equal to SST."
+ empty:"A reduced model without predictors (r = 0) has SSE equal to SST.",
+ chart:"F distribution when the added coefficients are all zero",critical:"critical ",adj:"Adjusted R²"
 };
 const $=id=>document.getElementById(id),KEYS=["n","r","q","sst","ssr","ssf"],NS="http://www.w3.org/2000/svg";
 const input={};KEYS.forEach(k=>{input[k]=$("esa-pf-"+k);});
@@ -71,7 +78,7 @@ function draw(r,q){
  const xs=Array.from({length:241},(_,i)=>max*(i+0.5)/241),ys=xs.map(x=>fDensity(x,q,r.m));
  const top=1.05*Math.min(Math.max(...ys),q<3?1.2:Infinity),X=v=>L+v*(W-L-R)/max,Y=v=>H-B-Math.min(v,top)*(H-T-B)/top;
  const path=(a,b)=>a.map((x,i)=>(i?"L":"M")+X(x).toFixed(1)+" "+Y(b[i]).toFixed(1)).join("");
- svg.appendChild(el("title",{},"F distribution when the added coefficients are all zero"));
+ svg.appendChild(el("title",{},TX.chart));
  const k=xs.findIndex(x=>x>=r.critical),tx=xs.slice(k);
  svg.appendChild(el("path",{d:path(tx,ys.slice(k))+"L"+X(tx[tx.length-1]).toFixed(1)+" "+(H-B)+"L"+X(tx[0]).toFixed(1)+" "+(H-B)+"Z",fill:"#c2410c","fill-opacity":".35"}));
  svg.appendChild(el("path",{d:path(xs,ys),fill:"none",stroke:"currentColor","stroke-width":"2"}));
@@ -79,7 +86,7 @@ function draw(r,q){
  const off=r.F>max,f=off?max:r.F;
  svg.appendChild(el("line",{x1:X(f).toFixed(1),y1:T,x2:X(f).toFixed(1),y2:H-B,stroke:"#1d4ed8","stroke-width":"2","stroke-dasharray":off?"4 3":"none"}));
  for(const v of [0,1])svg.appendChild(el("text",{x:X(v).toFixed(1),y:H-B+15,"text-anchor":"middle","font-size":"11",fill:"currentColor"},String(v)));
- svg.appendChild(el("text",{x:X(r.critical).toFixed(1),y:H-B+28,"text-anchor":"middle","font-size":"11",fill:"currentColor"},"critical "+r.critical.toFixed(2)));
+ svg.appendChild(el("text",{x:X(r.critical).toFixed(1),y:H-B+28,"text-anchor":"middle","font-size":"11",fill:"currentColor"},TX.critical+r.critical.toFixed(2)));
 }
 function render(){
  const p={};KEYS.forEach(k=>{p[k]=input[k].value.trim()===""?NaN:Number(input[k].value);});
@@ -87,10 +94,11 @@ function render(){
  const problem=check(p);
  if(problem){status.textContent=TX[problem];return;}
  const r=analyze(p),reject=r.F>r.critical,rises=r.adj[1]>r.adj[0];
- for(const row of [["R²",r.r2[0].toFixed(4),r.r2[1].toFixed(4)],["Adjusted R²",r.adj[0].toFixed(4),r.adj[1].toFixed(4)],["σ̂",r.s[0].toFixed(3),r.s[1].toFixed(3)]]){
+ for(const row of [["R²",r.r2[0].toFixed(4),r.r2[1].toFixed(4)],[TX.adj,r.adj[0].toFixed(4),r.adj[1].toFixed(4)],["σ̂",r.s[0].toFixed(3),r.s[1].toFixed(3)]]){
   const tr=document.createElement("tr");for(const v of row){const td=document.createElement("td");td.textContent=v;tr.appendChild(td);}body.appendChild(tr);
  }
- status.textContent="F = "+r.F.toFixed(3)+" on "+p.q+" and "+r.m+" degrees of freedom, p "+pText(r.p)+". At the 5% level the test "+(reject?"rejects":"does not reject")+" the reduced model. Adjusted R² "+(rises?"rises, because F is above 1.":"does not rise, because F is not above 1.");
+ if(AR)status.textContent=iso("F = "+r.F.toFixed(3))+" بدرجتي حرية "+p.q+" و"+r.m+"، و"+iso("p "+pText(r.p))+". عند المستوى 5% "+(reject?"يرفض الاختبار":"لا يرفض الاختبار")+" النموذج المختزل. "+(rises?"ويرتفع R² المعدَّل لأن F أكبر من 1.":"ولا يرتفع R² المعدَّل لأن F ليست أكبر من 1.");
+ else status.textContent="F = "+r.F.toFixed(3)+" on "+p.q+" and "+r.m+" degrees of freedom, p "+pText(r.p)+". At the 5% level the test "+(reject?"rejects":"does not reject")+" the reduced model. Adjusted R² "+(rises?"rises, because F is above 1.":"does not rise, because F is not above 1.");
  draw(r,p.q);
 }
 function set(name){KEYS.forEach(k=>{input[k].value=String(PRESETS[name][k]);});render();}

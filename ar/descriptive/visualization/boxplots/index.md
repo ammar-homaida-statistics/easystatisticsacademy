@@ -37,6 +37,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>تصف هذه القيم موضع البيانات وتشتتها.</p>
 <div class="table-wrap">
 <table>
+<caption>الأعداد في ملخص الأعداد الخمسة</caption>
 <thead>
 <tr>
 <th scope="col">الإحصاءة</th>
@@ -87,6 +88,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>ملخص الأعداد الخمسة هو:</p>
 <div class="table-wrap">
 <table>
+<caption>ملخص الأعداد الخمسة للمثال</caption>
 <thead>
 <tr>
 <th scope="col">الحد الأدنى</th>
@@ -241,6 +243,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <h2>المخططات الصندوقية والمدرّجات التكرارية</h2>
 <div class="table-wrap">
 <table>
+<caption>مقارنة المخططات الصندوقية والمدرّجات التكرارية</caption>
 <thead>
 <tr>
 <th scope="col">المخطط الصندوقي</th>

@@ -165,6 +165,7 @@ translation_pair: vis-histograms
     <div class="table-wrap">
 
       <table>
+<caption>Exam scores by interval</caption>
 
         <thead>
           <tr>
@@ -236,6 +237,7 @@ translation_pair: vis-histograms
     <div class="table-wrap">
 
       <table>
+<caption>Histograms and bar charts compared</caption>
 
         <thead>
 

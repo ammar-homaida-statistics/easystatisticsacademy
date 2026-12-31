@@ -198,6 +198,7 @@ commonly used in statistical datasets.
     <div class="table-wrap">
 
       <table>
+<caption>What different datasets represent</caption>
 
         <thead>
           <tr>
@@ -280,6 +281,7 @@ and columns for variables.
     <div class="table-wrap">
 
       <table>
+<caption>Patient data with one row per patient</caption>
 
         <thead>
           <tr>
@@ -344,9 +346,15 @@ and columns for variables.
       <li>Multiple variables inside one column</li>
       <li>Missing labels</li>
       <li>Inconsistent formats</li>
-      <li>Repeated observations</li>
+      <li>Records entered twice by mistake</li>
       <li>Mixed measurement units</li>
     </ul>
+
+    <p>
+      Several rows for the same unit are not an error when the unit was measured several times.
+      Such data need a column that identifies the unit and one that gives the time or occasion,
+      and an analysis that does not treat the rows as independent.
+    </p>
 
     <img src="{{ 'descriptive/images/clean-vs-messy-data.png' | relative_url }}" width="1000" height="500" 
      alt="Clean versus messy dataset structure" 

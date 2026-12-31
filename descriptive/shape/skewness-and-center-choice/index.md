@@ -253,6 +253,7 @@ translation_pair: skewness-and-center-choice
     <div class="table-wrap">
 
       <table>
+<caption>Usual order of mean and median by shape</caption>
 
         <thead>
 
@@ -351,6 +352,7 @@ translation_pair: skewness-and-center-choice
     <div class="table-wrap">
 
       <table>
+<caption>Preferred measure of center in each situation</caption>
 
         <thead>
 

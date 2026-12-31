@@ -101,6 +101,7 @@ translation_pair: ts-handling-missing-values
     <div class="table-wrap">
 
       <table>
+<caption>Participants with a missing value</caption>
 
         <thead>
           <tr>
@@ -240,6 +241,7 @@ A missing value indicates unknown information.
     <div class="table-wrap">
 
       <table>
+<caption>How missing values are written in data files</caption>
 
         <thead>
           <tr>
@@ -385,6 +387,7 @@ Mean = (3000 + 3500 + 4000) / 3 = 3500
     <div class="table-wrap">
 
       <table>
+<caption>Valid and missing responses for each variable</caption>
 
         <thead>
           <tr>
@@ -450,6 +453,7 @@ Mean = (3000 + 3500 + 4000) / 3 = 3500
     <div class="table-wrap">
 
       <table style="display:table;min-width:0;white-space:normal">
+<caption>Percent and valid percent with missing responses</caption>
 
         <thead>
           <tr>

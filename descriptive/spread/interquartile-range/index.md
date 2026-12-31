@@ -111,6 +111,7 @@ translation_pair: interquartile-range
     <div class="table-wrap">
 
       <table>
+<caption>The quartiles and their percentiles</caption>
 
         <thead>
 
@@ -380,6 +381,7 @@ translation_pair: interquartile-range
     <div class="table-wrap">
 
       <table>
+<caption>Range and interquartile range compared</caption>
 
         <thead>
 

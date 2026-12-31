@@ -199,6 +199,7 @@ translation_pair: rep-reporting-graphs-properly
     <div class="table-wrap">
 
       <table>
+<caption>Recommended graph for each goal</caption>
 
         <thead>
 
@@ -514,6 +515,7 @@ translation_pair: rep-reporting-graphs-properly
     <div class="table-wrap">
 
       <table>
+<caption>When to use a table and when a graph</caption>
 
         <thead>
 

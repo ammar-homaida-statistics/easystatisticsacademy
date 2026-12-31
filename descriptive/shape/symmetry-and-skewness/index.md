@@ -281,6 +281,7 @@ translation_pair: symmetry-and-skewness
     <div class="table-wrap">
 
       <table>
+<caption>Symmetric and skewed distributions compared</caption>
 
         <thead>
 

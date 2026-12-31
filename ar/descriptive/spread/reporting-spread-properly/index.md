@@ -34,6 +34,7 @@ translation_pair: reporting-spread-properly
 <h2>3. طابِق بين المركز والتشتت على نحو مناسب</h2>
 <p>تقترن بعض مقاييس المركز اقترانًا طبيعيًا ببعض مقاييس التشتت.</p>
 <div class="table-wrap"><table>
+<caption>مقياس التشتت المقابل لكل مقياس مركز</caption>
 <thead><tr><th scope="col">مقياس المركز</th><th scope="col">مقياس التشتت الشائع</th></tr></thead>
 <tbody>
 <tr><td>المتوسط</td><td><a href="/ar/descriptive/spread/standard-deviation/">الانحراف المعياري</a></td></tr>
@@ -68,12 +69,13 @@ translation_pair: reporting-spread-properly
 <h2>7. اختر المقياس المناسب</h2>
 <p>تفيد مقاييس التشتت المختلفة في مواقف مختلفة.</p>
 <div class="table-wrap"><table>
+<caption>مقياس التشتت المفضل في كل حالة</caption>
 <thead><tr><th scope="col">الموقف</th><th scope="col">المقياس المفضَّل</th></tr></thead>
 <tbody>
 <tr><td>ملخص سريع</td><td><a href="/ar/descriptive/spread/range/">المدى</a></td></tr>
 <tr><td>وجود قيم متطرفة</td><td>المدى الربيعي (IQR)</td></tr>
 <tr><td>بيانات رقمية متماثلة</td><td>الانحراف المعياري</td></tr>
-<tr><td>المقارنة بين مقاييس مختلفة</td><td><a href="/ar/descriptive/spread/coefficient-of-variation/">معامل الاختلاف</a></td></tr>
+<tr><td>مقارنة التشتت النسبي (مقياس نسبي ومتوسط موجب)</td><td><a href="/ar/descriptive/spread/coefficient-of-variation/">معامل الاختلاف</a></td></tr>
 </tbody></table></div>
 <p>وينبغي أن يعكس الاختيار خصائص البيانات.</p>
 
@@ -96,6 +98,7 @@ translation_pair: reporting-spread-properly
 <h2>10. استعمل الجداول عند الحاجة</h2>
 <p>تسهل المقارنة بين عدة مقاييس للتشتت في الغالب حين تُعرض في جدول.</p>
 <div class="table-wrap"><table>
+<caption>متوسط الطول والوزن وانحرافهما المعياري</caption>
 <thead><tr><th scope="col">المتغير</th><th scope="col">المتوسط</th><th scope="col">الانحراف المعياري</th></tr></thead>
 <tbody>
 <tr><td>الطول</td><td dir="ltr">170.4</td><td dir="ltr">8.2</td></tr>
@@ -121,8 +124,9 @@ translation_pair: reporting-spread-properly
 
 <h2>13. أمثلة على عرض جيد</h2>
 <div class="example-box"><p>«بلغ متوسط درجات الامتحان <span dir="ltr">78.4</span> درجة (الانحراف المعياري = <span dir="ltr">8.1</span> درجة).»</p></div>
-<div class="example-box"><p>«بلغ وسيط دخل الأسرة <span dir="ltr">58,000</span> دولار (المدى الربيعي: <span dir="ltr">44,000–71,000</span> دولار).»</p></div>
-<div class="example-box"><p>«بلغ معامل الاختلاف <span dir="ltr">12%</span>، مما يدل على تشتت منخفض نسبيًا.»</p></div>
+<div class="example-box"><p>«بلغ وسيط دخل الأسرة <span dir="ltr">58,000</span> دولار (الربيعان: <span dir="ltr">44,000–71,000</span> دولار؛ المدى الربيعي = <span dir="ltr">27,000</span> دولار).»</p></div>
+<div class="example-box"><p>«بلغ معامل اختلاف أوزان التعبئة <span dir="ltr">12%</span>، مقابل <span dir="ltr">5%</span> للآلة الأخرى.»</p></div>
+<p>المدى الربيعي رقم واحد هو <span dir="ltr">Q3 − Q1</span>. فإذا ذكرت مجالًا فسمِّه الربيعين. ولا يوجد حد عام يجعل معامل الاختلاف «منخفضًا» أو «مرتفعًا»، فقارنه بعملية مشابهة أو بدراسة سابقة.</p>
 <p>تقدّم هذه العبارات القيم الرقمية وتفسيرها معًا.</p>
 
 <h2>14. أخطاء شائعة في العرض</h2>

@@ -46,6 +46,7 @@ translation_pair: vis-histograms
 <p>لنفترض أن درجات امتحان جُمعت في فترات:</p>
 <div class="table-wrap">
 <table>
+<caption>درجات الامتحان حسب الفترة</caption>
 <thead>
 <tr>
 <th scope="col">مدى الدرجات</th>
@@ -90,6 +91,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>قد تتشابه المدرّجات التكرارية ومخططات الأعمدة في المظهر، لكن لكل منهما غرضًا مختلفًا.</p>
 <div class="table-wrap">
 <table>
+<caption>مقارنة المدرّجات التكرارية ومخططات الأعمدة</caption>
 <thead>
 <tr>
 <th scope="col">المدرّج التكراري</th>

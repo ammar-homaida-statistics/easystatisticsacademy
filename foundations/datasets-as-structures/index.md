@@ -65,6 +65,7 @@ translation_pair: fnd-datasets-as-structures
     <h2>Example Dataset</h2>
 
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+<caption>Student data with one row per student</caption>
       <thead>
         <tr style="background:#f3f4f6;">
           <th scope="col" style="padding:10px; border:1px solid #ddd;">Student</th>
@@ -240,6 +241,7 @@ translation_pair: fnd-datasets-as-structures
     <p><strong>Wide format:</strong></p>
 
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+<caption>Wide format: one column per exam</caption>
       <thead>
         <tr style="background:#f3f4f6;">
           <th scope="col" style="padding:10px; border:1px solid #ddd;">Student</th>
@@ -259,6 +261,7 @@ translation_pair: fnd-datasets-as-structures
     <p><strong>Long format:</strong></p>
 
     <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+<caption>Long format: one row per exam</caption>
       <thead>
         <tr style="background:#f3f4f6;">
           <th scope="col" style="padding:10px; border:1px solid #ddd;">Student</th>

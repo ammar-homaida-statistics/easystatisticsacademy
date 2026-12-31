@@ -103,7 +103,7 @@ class Guide3(unittest.TestCase):
         for tag in ("h2","p","li","tr","th","td","details","strong"):self.assertEqual(len(re.findall(r"<%s[ >]"%tag,en)),len(re.findall(r"<%s[ >]"%tag,ar)),tag)
         strip=lambda t:re.sub(r"<pre.*?</pre>|<noscript>.*?</noscript>","",t,flags=re.S);self.assertEqual(nums(strip(page(G3))),nums(strip(page("/ar"+G3))))
         for u in (G3,"/ar"+G3):t=page(u);balanced(self,t,u);ids=re.findall(r'\bid="([^"]+)"',t);self.assertEqual(len(ids),len(set(ids)));[self.assertIn(a,ids) for a in re.findall(r'href="#([^"]+)"',t)]
-        self.assertEqual(page("/software/").count('href="%s"'%G3),2);self.assertEqual(page("/software/").count("6 guides available"),2)
+        self.assertEqual(page("/software/").count('href="%s"'%G3),2);self.assertEqual(page("/software/").count("7 guides available"),2)
         for p in ("","/ar"):self.assertIn('href="%s%s"'%(p,G3),page(p+"/software/compare-two-groups/"))
 
 class SiteQuality(unittest.TestCase):

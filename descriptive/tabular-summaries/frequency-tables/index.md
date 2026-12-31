@@ -113,6 +113,7 @@ using functions like COUNTIF().
     <div class="table-wrap">
 
       <table>
+<caption>Frequencies of preferred drinks</caption>
 
         <thead>
           <tr>
@@ -215,6 +216,7 @@ Frequency tables organize repeated observations into structured summaries.
     <div class="table-wrap">
 
       <table>
+<caption>Frequencies of blood types</caption>
 
         <thead>
           <tr>
@@ -281,6 +283,7 @@ the distribution of blood types in the sample.
     <div class="table-wrap">
 
       <table>
+<caption>Frequencies of the number of children</caption>
 
         <thead>
           <tr>
@@ -374,6 +377,7 @@ the distribution of blood types in the sample.
     <div class="table-wrap">
 
       <table>
+<caption>Exam scores grouped in intervals</caption>
 
         <thead>
           <tr>

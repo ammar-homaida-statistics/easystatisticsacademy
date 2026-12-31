@@ -221,6 +221,7 @@ translation_pair: reporting-center-properly
     <div class="table-wrap">
 
       <table>
+<caption>Measures of center for each type of data</caption>
 
         <thead>
 

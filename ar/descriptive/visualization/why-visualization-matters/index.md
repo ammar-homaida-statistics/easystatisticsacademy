@@ -20,6 +20,7 @@ translation_pair: vis-why-visualization-matters
 <p>انظر إلى جدول التكرار التالي:</p>
 <div class="table-wrap">
 <table>
+<caption>الموظفون حسب القسم</caption>
 <thead>
 <tr>
 <th scope="col">القسم</th>
@@ -82,6 +83,7 @@ style="margin-top:15px; max-width:100%; height:auto;">
 <p>لنفترض أن المبيعات الشهرية هي:</p>
 <div class="table-wrap">
 <table>
+<caption>المبيعات حسب الشهر</caption>
 <thead>
 <tr>
 <th scope="col">الشهر</th>

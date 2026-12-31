@@ -104,6 +104,7 @@ translation_pair: coefficient-of-variation
     <div class="table-wrap">
 
       <table>
+<caption>Net weight of two products</caption>
 
         <thead>
           <tr>
@@ -307,6 +308,7 @@ translation_pair: coefficient-of-variation
     <div class="table-wrap">
 
       <table>
+<caption>Mean and standard deviation of two datasets</caption>
 
         <thead>
 
@@ -372,18 +374,25 @@ translation_pair: coefficient-of-variation
 
     <ul class="bullets">
 
-      <li>Heights and weights</li>
+      <li>The weights of newborns and the weights of adults</li>
 
       <li>Absolute (Kelvin) temperatures and incomes, interpreted in their own contexts</li>
 
       <li>Sales and production levels</li>
 
-      <li>Variables measured on different scales</li>
+      <li>The same quantity recorded in different units, such as kilograms and pounds</li>
 
     </ul>
 
     <p>
       Standard deviation alone cannot make these comparisons directly.
+    </p>
+
+    <p>
+      Be careful when the variables are different kinds of quantity, such as a length and a weight.
+      Without units the numbers can be compared, but they need not mean the same.
+      If height has mean 170 cm and standard deviation 8 cm and is roughly normal, its CV is 4.7%, while the CV of height cubed is 14.1%.
+      Weight and volume often grow faster than length, so a larger CV for weight does not by itself show that people differ more in weight than in height.
     </p>
 
     <h2>CV and Consistency</h2>
@@ -434,7 +443,8 @@ translation_pair: coefficient-of-variation
     </p>
 
     <p>
-      Experiments with smaller coefficients of variation are often considered more consistent and reliable.
+      A smaller coefficient of variation means that repeated measurements agree more closely, relative to their mean.
+      It says nothing about bias: a scale that always shows 5% too much can have a very small CV and still be wrong.
     </p>
 
     <p>
@@ -496,6 +506,7 @@ translation_pair: coefficient-of-variation
     <div class="table-wrap">
 
       <table>
+<caption>Standard deviation and coefficient of variation compared</caption>
 
         <thead>
 

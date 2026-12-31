@@ -1,0 +1,715 @@
+---
+layout: default
+title: "جدول تحليل التباين ومجاميع المربعات — مقرر الانحدار، الدرس 2.8"
+description: "درس بمستوى جامعي في جدول تحليل التباين للانحدار: اختبار F الكلي، ومجاميع المربعات التتابعية والجزئية، والأنواع I وII وIII، والإعدادات الافتراضية للبرامج، مع R وPython."
+permalink: /ar/courses/regression/module-2/anova-sums-of-squares/
+lang: ar
+sidebar: false
+math: true
+learning_resource: true
+translation_pair: course-anova-sums-of-squares
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span>
+      <span class="badge">تحليل الانحدار</span>
+      <span class="badge">الوحدة 2 · الانحدار المتعدد</span>
+      <span class="badge">الدرس 2.8</span>
+    </div>
+    <h1>الدرس 2.8 — جدول تحليل التباين ومجاميع المربعات</h1>
+    <p><a href="/courses/regression/module-2/anova-sums-of-squares/" lang="en" dir="ltr">English version</a></p>
+    <p class="lead">ما الذي يحتويه جدول تحليل التباين في الانحدار، ولماذا يمكن أن يتغير سطر متنبئ واحد من 14,433 إلى 3.3، وما الذي تختبره الأنواع I وII وIII حقًا.</p>
+    <p class="muted-mini">المستوى: متوسط · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: الدرس 2.7 · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span> ومجموعة بيانات صغيرة مختلقة ومحاكاة</p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/">دروس الوحدة 2</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-2-8.py">نص Python البرمجي</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-2-8.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example">مثال محلول</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تبني جدول تحليل التباين لانحدار متعدد وتجري اختبار <span class="math inline">\(F\)</span> الكلي؛</li>
+<li>تحسب مجاميع المربعات التتابعية وتشرح لماذا تتوقف على ترتيب الحدود؛</li>
+<li>تحسب مجاميع المربعات الجزئية وتربطها باختبارات <span class="math inline">\(t\)</span> للمعاملات؛</li>
+<li>تذكر ما تختبره مجاميع المربعات من النوع I والنوع II والنوع III في تصميم غير متوازن فيه تفاعل؛</li>
+<li>تذكر أي نوع يطبعه برنامجك افتراضيًا، ولماذا قد يختلف برنامجان في البيانات نفسها.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>لائم mpg على الوزن وسنة الطراز والقوة في R ثم استدعِ <code dir="ltr">anova()</code>. يعرض سطر القوة مجموع مربعات قدره 3.3. واكتب النموذج نفسه مع وضع القوة أولًا، فيعرض السطر 14,433. لم تتغير المعاملات ولا القيم الملائَمة ولا <span class="math inline">\(R^2\)</span>. فأي الرقمين صحيح؟ كلاهما. فهما يجيبان عن سؤالين مختلفين، ويقدّم <a href="/ar/courses/regression/module-2/hypothesis-tests-model-comparison/">الدرس 2.7</a> الأداة التي تحدد السؤالين: كل سطر في جدول تحليل التباين يقارن نموذجين متداخلين. والسؤال الوحيد هو <strong>أي نموذجين</strong>.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\mathrm{SST} = \sum(y_i - \bar y)^2\)</span></td>
+<td>مجموع المربعات الكلي، مصحَّحًا بالمتوسط، بدرجات حرية <span class="math inline">\(n - 1\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathrm{SSR} = \sum(\hat y_i - \bar y)^2\)</span></td>
+<td>مجموع مربعات الانحدار، بدرجات حرية <span class="math inline">\(p\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathrm{SSE} = \sum(y_i - \hat y_i)^2\)</span></td>
+<td>مجموع مربعات البواقي، بدرجات حرية <span class="math inline">\(m = n - p - 1\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathrm{SS}(A \mid B)\)</span></td>
+<td>الانخفاض في SSE عند إضافة الحدود <span class="math inline">\(A\)</span> إلى نموذج فيه الحد الثابت والحدود <span class="math inline">\(B\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{H}_j\)</span></td>
+<td>مصفوفة القبعة للنموذج الذي فيه الحد الثابت وأول <span class="math inline">\(j\)</span> من المتنبئات؛ <span class="math inline">\(\mathbf{H}_0 = \mathbf{J}/n\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>الافتراضات المستخدمة في هذا الدرس</strong>
+</p>
+<p>النموذج هو <span class="math inline">\(\mathbf{y} = \mathbf{X}\boldsymbol\beta + \boldsymbol\varepsilon\)</span> مع حد ثابت. <strong>لا تحتاج التجزئات إلا إلى A0. أما توزيعات <span class="math inline">\(F\)</span> فتحتاج إلى <span dir="ltr" style="white-space:nowrap">A0–A4</span></strong>، كما في <a href="/ar/courses/regression/module-2/hypothesis-tests-model-comparison/">الدرس 2.7</a>.</p>
+</div>
+
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<h3 data-number="4.1" id="the-anova-table-and-the-overall-f-test"><span class="header-section-number">4.1</span> جدول تحليل التباين واختبار F الكلي</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.8.1 (تحليل التباين)</strong>
+</p>
+<p>(أ) لنموذج له حد ثابت، <span class="math inline">\(\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}\)</span> (تستخدم A0). (ب) مع <span dir="ltr" style="white-space:nowrap">A0–A4</span> يكون <span class="math inline">\(\mathrm{SSR}\)</span> و<span class="math inline">\(\mathrm{SSE}\)</span> مستقلين، و<span class="math inline">\(\mathrm{SSE}/\sigma^2 \sim \chi^2_m\)</span>، وإذا كان <span class="math inline">\(\beta_1 = \dots = \beta_p = 0\)</span> فإن <span class="math inline">\(\mathrm{SSR}/\sigma^2 \sim \chi^2_p\)</span> و <span class="math display">\[F = \frac{\mathrm{MSR}}{\mathrm{MSE}} = \frac{\mathrm{SSR}/p}{\mathrm{SSE}/m} \sim F_{p,m}.\]</span> (ج) لتكن <span class="math inline">\(\mathbf{X}_c\)</span> مصفوفة المتنبئات المتمركزة و<span class="math inline">\(\boldsymbol\beta_*\)</span> متجه الميول وعددها <span class="math inline">\(p\)</span>. مع <span dir="ltr" style="white-space:nowrap">A0–A3</span> يكون <span class="math inline">\(E(\mathrm{MSE}) = \sigma^2\)</span> و <span class="math display">\[E(\mathrm{MSR}) = \sigma^2 + \boldsymbol\beta_*^\top\mathbf{X}_c^\top\mathbf{X}_c\boldsymbol\beta_*/p.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>(أ) اكتب <span class="math display">\[\mathbf{y} - \bar y\mathbf{1} = (\mathbf{H} - \mathbf{H}_0)\mathbf{y} + (\mathbf{I} - \mathbf{H})\mathbf{y}.\]</span> لأن <span class="math inline">\(\mathbf{1}\)</span> عمود في <span class="math inline">\(\mathbf{X}\)</span> فإن <span class="math inline">\(\mathbf{H}\mathbf{H}_0 = \mathbf{H}_0\)</span>، ولذلك يتعامد الجزءان ويُجمع مربعا طوليهما.</p>
+<p>(ب) هذه هي النتيجة 2.7.3 عندما <span class="math inline">\(q = p\)</span>: فالنموذج المختزل فيه الحد الثابت فقط، و<span class="math inline">\(\mathrm{SSE}_R = \mathrm{SST}\)</span>، و<span class="math inline">\(\mathrm{SSE}_R - \mathrm{SSE}_F = \mathrm{SSR}\)</span>. ويتحقق الاستقلال لأن <span class="math inline">\((\mathbf{H} - \mathbf{H}_0)(\mathbf{I} - \mathbf{H}) = \mathbf{0}\)</span> ولأن الأخطاء طبيعية.</p>
+<p>(ج) لأي مصفوفة متناظرة <span class="math inline">\(\mathbf{A}\)</span>، <span class="math display">\[E(\mathbf{y}^\top\mathbf{A}\mathbf{y}) = \sigma^2\operatorname{tr}(\mathbf{A}) + \boldsymbol\mu^\top\mathbf{A}\boldsymbol\mu,\quad \boldsymbol\mu = E(\mathbf{y}).\]</span> طبّق ذلك على <span class="math inline">\(\mathbf{A} = \mathbf{H} - \mathbf{H}_0\)</span>، وأثرها <span class="math inline">\(p\)</span>. ولأن <span class="math inline">\(\boldsymbol\mu\)</span> تساوي متجهًا ثابتًا زائد <span class="math inline">\(\mathbf{X}_c\boldsymbol\beta_*\)</span> فإن <span class="math inline">\((\mathbf{H} - \mathbf{H}_0)\boldsymbol\mu = \mathbf{X}_c\boldsymbol\beta_*\)</span>. ثم اقسم على <span class="math inline">\(p\)</span>.</p>
+</details>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">المصدر</th>
+<th scope="col">درجات الحرية</th>
+<th scope="col">مجموع المربعات</th>
+<th scope="col">متوسط المربعات</th>
+<th scope="col"><span class="math inline">\(F\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الانحدار</td>
+<td><span class="math inline">\(p\)</span></td>
+<td><span dir="ltr" style="white-space:nowrap">SSR</span></td>
+<td><span class="math inline">\(\mathrm{MSR} = \mathrm{SSR}/p\)</span></td>
+<td><span dir="ltr" style="white-space:nowrap">MSR/MSE</span></td>
+</tr>
+<tr class="even">
+<td>الخطأ</td>
+<td><span class="math inline">\(m = n - p - 1\)</span></td>
+<td><span dir="ltr" style="white-space:nowrap">SSE</span></td>
+<td><span class="math inline">\(\mathrm{MSE} = \hat\sigma^2 = \mathrm{SSE}/m\)</span></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>الكلي</td>
+<td><span class="math inline">\(n - 1\)</span></td>
+<td><span dir="ltr" style="white-space:nowrap">SST</span></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>يسأل الاختبار الكلي هل يختلف <strong>أي</strong> ميل عن الصفر. ولا تقول النتيجة الدالة أي ميل هو، ولا مقدار الأثر، ولا هل النموذج ملائم. وعندما تكون <span class="math inline">\(n\)</span> كبيرة تكون النتيجة دالة دائمًا تقريبًا.</p>
+<h3 data-number="4.2" id="sequential-sums-of-squares"><span class="header-section-number">4.2</span> مجاميع المربعات التتابعية</h3>
+<p>أضف المتنبئات واحدًا بعد الآخر. مجموع المربعات التتابعي للمتنبئ <span class="math inline">\(x_j\)</span> هو الانخفاض في SSE لحظة دخوله: <span class="math inline">\(\mathrm{SS}(x_j \mid x_1, \dots, x_{j-1})\)</span>.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 2.8.2 (التجزئة التتابعية)</strong>
+</p>
+<p>(أ) لكل ترتيب للمتنبئات (تستخدم A0)، <span class="math display">\[\mathrm{SSR} = \mathrm{SS}(x_1) + \mathrm{SS}(x_2 \mid x_1) + \dots + \mathrm{SS}(x_p \mid x_1, \dots, x_{p-1}).\]</span> (ب) مع <span dir="ltr" style="white-space:nowrap">A0–A4</span> تكون الحدود، وعددها <span class="math inline">\(p\)</span>، وSSE مستقلة بعضها عن بعض.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>كل حد صيغة تربيعية، <span class="math display">\[\mathrm{SS}(x_j \mid x_1, \dots, x_{j-1}) = \mathbf{y}^\top(\mathbf{H}_j - \mathbf{H}_{j-1})\mathbf{y},\]</span> ويُختصر المجموع إلى <span class="math inline">\(\mathbf{y}^\top(\mathbf{H}_p - \mathbf{H}_0)\mathbf{y}\)</span>، وهو SSR. ولأن فضاءات الأعمدة متداخلة فإن <span class="math inline">\(\mathbf{H}_i\mathbf{H}_j = \mathbf{H}_{\min(i,j)}\)</span>. ولذلك تكون المصفوفات <span class="math inline">\(\mathbf{H}_j - \mathbf{H}_{j-1}\)</span> و<span class="math inline">\(\mathbf{I} - \mathbf{H}_p\)</span> متناظرة ومتساوية القوى، وحاصل ضرب أي اثنتين مختلفتين منها صفر. وعندما تكون الأخطاء طبيعية تكون الإسقاطات المقابلة للمتجه <span class="math inline">\(\mathbf{y}\)</span> مستقلة.</p>
+</details>
+<p>المجموع الكلي ثابت، لكن توزيعه على المتنبئات يتوقف على الترتيب. فإذا كان <span class="math inline">\(x_1\)</span> و<span class="math inline">\(x_2\)</span> مترابطين فإن الجزء المشترك بينهما من التغير المفسَّر يذهب إلى الذي يدخل أولًا. ويكون للاختبار التتابعي معنى عندما يأتي الترتيب من السؤال نفسه: مثلًا، هل يضيف <span class="math inline">\(x_3\)</span> شيئًا بعد عوامل الخطر المعروفة، أو هل يضيف حد تربيعي شيئًا بعد الحد الخطي؟</p>
+<h3 data-number="4.3" id="partial-sums-of-squares"><span class="header-section-number">4.3</span> مجاميع المربعات الجزئية</h3>
+<p>يضع مجموع المربعات الجزئي المتنبئ <span class="math inline">\(x_j\)</span> في المكان الأخير: <span class="math inline">\(\mathrm{SS}(x_j \mid \text{all others})\)</span>. وبحسب النتيجة 2.7.3 عندما <span class="math inline">\(q = 1\)</span>، <span class="math display">\[\mathrm{SS}(x_j \mid \text{all others}) = \frac{\hat\beta_j^2}{c_{jj}} = \hat\sigma^2\,T_j^2.\]</span> إذن تكرر اختبارات <span class="math inline">\(F\)</span> الجزئية اختبارات <span class="math inline">\(t\)</span> للمعاملات. وهي لا تتوقف على الترتيب، لكن <strong>مجموعها لا يساوي SSR</strong> عمومًا. فقد يكون مجموعها أصغر من SSR عندما تشترك المتنبئات في التغير المفسَّر، أو أكبر منه عندما يصبح متنبئ أكثر فائدة بوجود آخر. وإذا كانت المتنبئات المتمركزة متعامدة فيما بينها، كما في التجربة المصممة المتوازنة، تساوت المجاميع التتابعية والجزئية ولم يعد الترتيب مهمًا.</p>
+<h3 data-number="4.4" id="type-i-type-ii-and-type-iii"><span class="header-section-number">4.4</span> النوع I والنوع II والنوع III</h3>
+<p>جاءت هذه الأسماء من برنامج SAS. وتظهر أهميتها عندما يحتوي النموذج على عوامل وتفاعلات. لعاملين <span class="math inline">\(A\)</span> و<span class="math inline">\(B\)</span> مع التفاعل <span class="math inline">\(AB\)</span>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">السطر</th>
+<th scope="col">النوع I (الترتيب <span class="math inline">\(A\)</span>، <span class="math inline">\(B\)</span>، <span class="math inline">\(AB\)</span>)</th>
+<th scope="col">النوع II</th>
+<th scope="col">النوع III</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(A\)</span></td>
+<td><span class="math inline">\(\mathrm{SS}(A)\)</span></td>
+<td><span class="math inline">\(\mathrm{SS}(A \mid B)\)</span></td>
+<td><span class="math inline">\(\mathrm{SS}(A \mid B, AB)\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(B\)</span></td>
+<td><span class="math inline">\(\mathrm{SS}(B \mid A)\)</span></td>
+<td><span class="math inline">\(\mathrm{SS}(B \mid A)\)</span></td>
+<td><span class="math inline">\(\mathrm{SS}(B \mid A, AB)\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(AB\)</span></td>
+<td><span class="math inline">\(\mathrm{SS}(AB \mid A, B)\)</span></td>
+<td><span class="math inline">\(\mathrm{SS}(AB \mid A, B)\)</span></td>
+<td><span class="math inline">\(\mathrm{SS}(AB \mid A, B)\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>النوع I</strong> تتابعي. وسطر <span class="math inline">\(A\)</span> يتجاهل <span class="math inline">\(B\)</span>.</li>
+<li><strong>النوع II</strong> يعدّل كل حد بجميع الحدود الأخرى التي لا تحتوي عليه. فسطر <span class="math inline">\(A\)</span> معدَّل بـ <span class="math inline">\(B\)</span> وغير معدَّل بـ <span class="math inline">\(AB\)</span>، لأن <span class="math inline">\(AB\)</span> يحتوي على <span class="math inline">\(A\)</span>. ويحترم ذلك <strong>مبدأ الهامشية</strong>: لا يُختبر أثر رئيس في نموذج يُبقي على تفاعله.</li>
+<li><strong>النوع III</strong> يعدّل كل حد بجميع الحدود الأخرى، ومنها التفاعلات التي تحتوي عليه. وهو يختبر للعامل <span class="math inline">\(A\)</span> تساوي المتوسطات <strong>غير المرجَّحة</strong> لمتوسطات الخلايا عبر مستويات <span class="math inline">\(A\)</span>. ولا يصح ذلك إلا بترميز مجموعه صفر للعوامل (أو بترميز آخر تتعامد تبايناته مع الثابت). أما بالترميز <span dir="ltr" style="white-space:nowrap">0/1</span> فتختبر الحسابات نفسها أثر <span class="math inline">\(A\)</span> عند المستوى المرجعي للعامل <span class="math inline">\(B\)</span>.</li>
+</ul>
+<p>تتفق الأنواع الثلاثة دائمًا في سطر <span class="math inline">\(AB\)</span>. وتتفق في جميع الأسطر إذا كان التصميم متوازنًا. وفي نموذج بلا تفاعلات يكون النوعان II وIII شيئًا واحدًا: ففي انحدار متنبئاته عددية يكون كلاهما مجاميع المربعات الجزئية.</p>
+<p>يستمر الجدل منذ عقود حول النوع الأفضل. فإذا لم يوجد تفاعل كانت اختبارات النوع II للآثار الرئيسة أعلى قوة في المتوسط <span dir="ltr" style="white-space:nowrap">(Langsrud, 2003)</span>. وإذا وجد تفاعل فاسأل أولًا هل يكون «أثر رئيس» واحد ملخصًا مفيدًا أصلًا.</p>
+<h3 data-number="4.5" id="software-defaults"><span class="header-section-number">4.5</span> الإعدادات الافتراضية في البرامج</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">البرنامج والأمر</th>
+<th scope="col">الافتراضي</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R، <code dir="ltr">anova(fit)</code></td>
+<td>النوع I (بترتيب الصيغة)</td>
+</tr>
+<tr class="even">
+<td>R، <code dir="ltr">car::Anova(fit)</code></td>
+<td>النوع II</td>
+</tr>
+<tr class="odd">
+<td><span dir="ltr" style="white-space:nowrap">Python</span>، <code dir="ltr">statsmodels</code> <code dir="ltr">anova_lm(fit)</code></td>
+<td>النوع I (<code dir="ltr">typ=1</code>)</td>
+</tr>
+<tr class="even">
+<td><span dir="ltr" style="white-space:nowrap">SAS, PROC GLM</span></td>
+<td>النوع I والنوع III، ويُطبعان معًا</td>
+</tr>
+<tr class="odd">
+<td><span dir="ltr" style="white-space:nowrap">SPSS, GLM Univariate</span></td>
+<td>النوع III</td>
+</tr>
+<tr class="even">
+<td><span dir="ltr" style="white-space:nowrap">Stata</span>، <code dir="ltr">anova</code></td>
+<td>جزئي (يقابل النوع III)</td>
+</tr>
+</tbody>
+</table></div>
+<p>قد تتغير الإعدادات الافتراضية بين الإصدارات، فراجع وثائق الإصدار الذي تستخدمه. واذكر في التقرير النوع والبرنامج، واذكر الترميز أيضًا مع النوع III.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> مثال محلول</h2>
+<h3 data-number="5.1" id="the-overall-test-for-auto-mpg"><span class="header-section-number">5.1</span> الاختبار الكلي لبيانات Auto MPG</h3>
+<p>النموذج هو mpg ~ الوزن (1000 رطل) + سنة الطراز + القوة (100 حصان)، كما في الدرس 2.6.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">المصدر</th>
+<th scope="col">درجات الحرية</th>
+<th scope="col">مجموع المربعات</th>
+<th scope="col">متوسط المربعات</th>
+<th scope="col"><span class="math inline">\(F\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الانحدار</td>
+<td>3</td>
+<td>19,253.34</td>
+<td>6417.78</td>
+<td>545.40</td>
+</tr>
+<tr class="even">
+<td>الخطأ</td>
+<td>388</td>
+<td>4565.65</td>
+<td>11.767</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>الكلي</td>
+<td>391</td>
+<td>23,818.99</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>يفسر الانحدار <span class="math inline">\(19{,}253.34/23{,}818.99 = 80.8\%\)</span> من التغير في mpg. وتُرفض فرضية أن الميول الثلاثة كلها أصفار عند أي مستوى معتاد. وكان ذلك متوقعًا؛ وليس علامة على صحة النموذج.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto &lt;- transform(auto, w = weight / 1000, hp = horsepower / 100, disp = displacement / 100)
+fit &lt;- lm(mpg ~ w + model_year + hp, data = auto)
+SST &lt;- sum((auto$mpg - mean(auto$mpg))^2); SSE &lt;- deviance(fit); m &lt;- df.residual(fit)
+MSR &lt;- (SST - SSE) / 3; MSE &lt;- SSE / m
+c(SSR = SST - SSE, SSE = SSE, SST = SST, MSR = MSR, MSE = MSE, F = MSR / MSE)
+summary(fit)$fstatistic</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+auto[&quot;w&quot;], auto[&quot;hp&quot;], auto[&quot;disp&quot;] = auto[&quot;weight&quot;] / 1000, auto[&quot;horsepower&quot;] / 100, auto[&quot;displacement&quot;] / 100
+y = auto[&quot;mpg&quot;].to_numpy(); n = len(y)
+
+def sse(names):
+    X = np.column_stack([np.ones(n)] + [auto[v] for v in names])
+    e = y - X @ np.linalg.lstsq(X, y, rcond=None)[0]
+    return e @ e
+
+names = [&quot;w&quot;, &quot;model_year&quot;, &quot;hp&quot;]; p = len(names); m = n - p - 1
+SST, SSE = sse([]), sse(names); SSR = SST - SSE; MSE = SSE / m
+F = SSR / p / MSE
+print(pd.DataFrame({&quot;df&quot;: [p, m, n - 1], &quot;SS&quot;: [SSR, SSE, SST], &quot;MS&quot;: [SSR / p, MSE, np.nan]},
+                   index=[&quot;regression&quot;, &quot;error&quot;, &quot;total&quot;]).round(3).to_string())
+print(f&quot;F = {F:.2f}, R2 = {SSR / SST:.4f}, F from R2 = {(SSR / SST / p) / ((1 - SSR / SST) / m):.2f}&quot;)</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>             df         SS        MS
+regression    3  19253.343  6417.781
+error       388   4565.651    11.767
+total       391  23818.993       NaN
+F = 545.40, R2 = 0.8083, F from R2 = 545.40</code></pre>
+</details>
+</div>
+<h3 data-number="5.2" id="the-same-model-in-two-orders"><span class="header-section-number">5.2</span> النموذج نفسه بترتيبين</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">المتنبئ</th>
+<th scope="col">تتابعي: الوزن، السنة، القوة</th>
+<th scope="col">تتابعي: القوة، السنة، الوزن</th>
+<th scope="col">جزئي</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الوزن</td>
+<td>16,497.76</td>
+<td>2925.49</td>
+<td>2925.49</td>
+</tr>
+<tr class="even">
+<td>سنة الطراز</td>
+<td>2752.28</td>
+<td>1894.77</td>
+<td>2428.19</td>
+</tr>
+<tr class="odd">
+<td>القوة</td>
+<td>3.30</td>
+<td>14,433.08</td>
+<td>3.30</td>
+</tr>
+<tr class="even">
+<td>المجموع</td>
+<td>19,253.34</td>
+<td>19,253.34</td>
+<td>5356.99</td>
+</tr>
+</tbody>
+</table></div>
+<p>تفسر القوة 14,433 عندما تدخل أولًا، لأنها تنوب وحدها عن الوزن. وتفسر 3.3 عندما تدخل أخيرًا. وقيمة <span class="math inline">\(F\)</span> الجزئية لها هي <span class="math inline">\(3.30/11.767 = 0.28\)</span>، أي مربع <span class="math inline">\(t = -0.53\)</span> من الدرس 2.6، بقيمة <span class="math inline">\(p\)</span> نفسها وهي 0.597. ومجموع مجاميع المربعات الجزئية لا يزيد على 5357، أي نحو 28% من SSR. أما بقية التغير المفسَّر فمشتركة، ولا يعرضها أي سطر في الجدول الجزئي.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto and fit from Section 5.1 (run that code first).
+anova(fit)                                        # sequential: weight, year, horsepower
+anova(lm(mpg ~ hp + model_year + w, data = auto)) # sequential: horsepower, year, weight
+drop1(fit, test = &quot;F&quot;)                            # partial: each term given the others</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses sse, stats, pd, MSE, SSR and m from Section 5.1 (run that code first).
+def sequential(order):
+    steps = [sse(order[:j]) for j in range(len(order) + 1)]
+    return pd.Series(-np.diff(steps), index=order)
+
+partial = pd.Series({v: sse([u for u in names if u != v]) - SSE for v in names})
+table = pd.DataFrame({&quot;weight first&quot;: sequential([&quot;w&quot;, &quot;model_year&quot;, &quot;hp&quot;]),
+                      &quot;horsepower first&quot;: sequential([&quot;hp&quot;, &quot;model_year&quot;, &quot;w&quot;]),
+                      &quot;partial&quot;: partial}).loc[names]
+print(table.round(2).to_string())
+print(&quot;column sums:&quot;, table.sum().round(2).to_dict(), &quot; SSR =&quot;, round(SSR, 2))
+print(&quot;partial F:&quot;, (partial / MSE).round(2).to_dict())
+print(&quot;partial p:&quot;, {v: float(f&quot;{stats.f.sf(f, 1, m):.2g}&quot;) for v, f in (partial / MSE).items()})
+
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(figsize=(6.8, 2.9))
+label = {&quot;w&quot;: &quot;weight&quot;, &quot;model_year&quot;: &quot;model year&quot;, &quot;hp&quot;: &quot;horsepower&quot;}
+colour = {&quot;w&quot;: &quot;#1d4ed8&quot;, &quot;model_year&quot;: &quot;#0d9488&quot;, &quot;hp&quot;: &quot;#c2410c&quot;}
+hatch = {&quot;w&quot;: &quot;&quot;, &quot;model_year&quot;: &quot;//&quot;, &quot;hp&quot;: &quot;..&quot;}
+for row, order in enumerate(([&quot;w&quot;, &quot;model_year&quot;, &quot;hp&quot;], [&quot;hp&quot;, &quot;model_year&quot;, &quot;w&quot;])):
+    left = 0
+    for v, ss in sequential(order).items():
+        ax.barh(1 - row, ss, left=left, color=colour[v], hatch=hatch[v], edgecolor=&quot;white&quot;,
+                label=label[v] if row == 0 else None)
+        left += ss
+ax.set_yticks([1, 0], [&quot;weight,\nyear, hp&quot;, &quot;hp, year,\nweight&quot;])
+ax.set_xlabel(&quot;sequential sum of squares (total = SSR)&quot;)
+ax.legend(frameon=False, ncol=3, loc=&quot;upper center&quot;, bbox_to_anchor=(0.5, 1.2))
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>            weight first  horsepower first  partial
+w               16497.76           2925.49  2925.49
+model_year       2752.28           1894.77  2428.19
+hp                  3.30          14433.08     3.30
+column sums: {&#x27;weight first&#x27;: 19253.34, &#x27;horsepower first&#x27;: 19253.34, &#x27;partial&#x27;: 5356.99}  SSR = 19253.34
+partial F: {&#x27;w&#x27;: 248.62, &#x27;model_year&#x27;: 206.35, &#x27;hp&#x27;: 0.28}
+partial p: {&#x27;w&#x27;: 1.2e-43, &#x27;model_year&#x27;: 8e-38, &#x27;hp&#x27;: 0.6}</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-2-8-fig1.png" alt="مجاميع المربعات التتابعية للنموذج نفسه بترتيبين. طول كل من العمودين 19,253. يأخذ الوزن معظمه عندما يدخل أولًا، وتأخذ القوة معظمه عندما تدخل أولًا." loading="lazy" width="900" height="384">
+<figcaption>
+مجاميع المربعات التتابعية للنموذج نفسه بترتيبين. طول كل من العمودين SSR = 19,253. يأخذ الوزن معظمه عندما يدخل أولًا، وتأخذ القوة معظمه عندما تدخل أولًا.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.3" id="an-unbalanced-two-factor-example"><span class="header-section-number">5.3</span> مثال غير متوازن بعاملين</h3>
+<p>اثنتا عشرة مشاهدة مختلقة في ترتيب <span dir="ltr" style="white-space:nowrap">2 × 2</span> بخلايا غير متساوية الحجم. متوسطات الخلايا، وأحجامها بين قوسين:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col"></th>
+<th scope="col"><span class="math inline">\(b_1\)</span></th>
+<th scope="col"><span class="math inline">\(b_2\)</span></th>
+<th scope="col">المتوسط المرجَّح</th>
+<th scope="col">المتوسط غير المرجَّح</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(a_1\)</span></td>
+<td><span dir="ltr" style="white-space:nowrap">12 (4)</span></td>
+<td><span dir="ltr" style="white-space:nowrap">20 (1)</span></td>
+<td>13.60</td>
+<td>16</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(a_2\)</span></td>
+<td><span dir="ltr" style="white-space:nowrap">14 (2)</span></td>
+<td><span dir="ltr" style="white-space:nowrap">18 (5)</span></td>
+<td>16.86</td>
+<td>16</td>
+</tr>
+</tbody>
+</table></div>
+<p>يتوقف سطر <span class="math inline">\(A\)</span> الآن بشدة على النوع (MSE = 1.5 بدرجات حرية 8):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">اختبار <span class="math inline">\(A\)</span></th>
+<th scope="col">مجموع المربعات</th>
+<th scope="col"><span class="math inline">\(F\)</span></th>
+<th scope="col">قيمة <span class="math inline">\(p\)</span></th>
+<th scope="col">ما الذي يُقارَن</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>النوع I، <span class="math inline">\(A\)</span> أولًا</td>
+<td>30.943</td>
+<td>20.63</td>
+<td>0.0019</td>
+<td>المتوسطان المرجَّحان 13.60 و16.86</td>
+</tr>
+<tr class="even">
+<td>النوع I، <span class="math inline">\(B\)</span> أولًا</td>
+<td>0.462</td>
+<td>0.31</td>
+<td>0.594</td>
+<td>مستويات <span class="math inline">\(A\)</span> بعد التعديل بـ <span class="math inline">\(B\)</span></td>
+</tr>
+<tr class="odd">
+<td>النوع II</td>
+<td>0.462</td>
+<td>0.31</td>
+<td>0.594</td>
+<td>مثل السطر السابق</td>
+</tr>
+<tr class="even">
+<td>النوع III، ترميز مجموعه صفر</td>
+<td>0.000</td>
+<td>0.00</td>
+<td>1.000</td>
+<td>المتوسطان غير المرجَّحين 16 و16</td>
+</tr>
+<tr class="odd">
+<td>الأمر نفسه بالترميز <span dir="ltr" style="white-space:nowrap">0/1</span></td>
+<td>5.333</td>
+<td>3.56</td>
+<td>0.096</td>
+<td>12 و14: الخلايا التي فيها <span class="math inline">\(b_1\)</span> فقط</td>
+</tr>
+</tbody>
+</table></div>
+<p>السطر الأول شديد الدلالة لسبب واحد هو أن <span class="math inline">\(a_2\)</span> شوهد في الغالب مع <span class="math inline">\(b_2\)</span>، وقيم <span class="math inline">\(b_2\)</span> أعلى. ويقارن اختبار النوع III بين 16 و16. أما السطر الأخير فخطأ شائع: جدول «النوع III» المحسوب بالترميز الافتراضي في R أو Python يختبر شيئًا آخر. وللتفاعل <span class="math inline">\(\mathrm{SS} = 8.205\)</span> و<span class="math inline">\(F = 5.47\)</span> و<span class="math inline">\(p = 0.048\)</span> في كل جدول. وأثر <span class="math inline">\(A\)</span> هو <span class="math inline">\(+2\)</span> عند <span class="math inline">\(b_1\)</span> و<span class="math inline">\(-2\)</span> عند <span class="math inline">\(b_2\)</span>، ولذلك يخفي أثر رئيس واحد للعامل <span class="math inline">\(A\)</span> هذا النمط أيًا كان النوع المختار.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Self-contained: twelve observations in an unbalanced 2 x 2 layout.
+d &lt;- data.frame(A = factor(rep(c(&quot;a1&quot;, &quot;a1&quot;, &quot;a2&quot;, &quot;a2&quot;), c(4, 1, 2, 5))),
+                B = factor(rep(c(&quot;b1&quot;, &quot;b2&quot;, &quot;b1&quot;, &quot;b2&quot;), c(4, 1, 2, 5))),
+                y = c(10, 12, 14, 12,  20,  13, 15,  17, 19, 18, 18, 18))
+with(d, tapply(y, list(A, B), mean)); with(d, table(A, B))
+anova(lm(y ~ A * B, data = d))                                  # Type I, A first
+anova(lm(y ~ B * A, data = d))                                  # Type I, B first
+library(car)
+Anova(lm(y ~ A * B, data = d), type = 2)                        # Type II
+sum0 &lt;- list(A = &quot;contr.sum&quot;, B = &quot;contr.sum&quot;)
+Anova(lm(y ~ A * B, data = d, contrasts = sum0), type = 3)      # Type III, sum-to-zero coding
+Anova(lm(y ~ A * B, data = d), type = 3)                        # treatment coding: other hypotheses</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Self-contained: twelve observations in an unbalanced 2 x 2 layout.
+import pandas as pd
+import statsmodels.formula.api as smf
+from statsmodels.stats.anova import anova_lm
+
+d = pd.DataFrame({&quot;A&quot;: [&quot;a1&quot;] * 5 + [&quot;a2&quot;] * 7,
+                  &quot;B&quot;: [&quot;b1&quot;] * 4 + [&quot;b2&quot;] + [&quot;b1&quot;] * 2 + [&quot;b2&quot;] * 5,
+                  &quot;y&quot;: [10, 12, 14, 12, 20, 13, 15, 17, 19, 18, 18, 18]})
+print(d.groupby([&quot;A&quot;, &quot;B&quot;])[&quot;y&quot;].agg([&quot;size&quot;, &quot;mean&quot;]).to_string())
+AB, BA = smf.ols(&quot;y ~ A * B&quot;, d).fit(), smf.ols(&quot;y ~ B * A&quot;, d).fit()
+zero = smf.ols(&quot;y ~ C(A, Sum) * C(B, Sum)&quot;, d).fit()
+tables = {&quot;Type I, A first&quot;: anova_lm(AB), &quot;Type I, B first&quot;: anova_lm(BA),
+          &quot;Type II&quot;: anova_lm(AB, typ=2), &quot;Type III, sum-to-zero&quot;: anova_lm(zero, typ=3),
+          &quot;typ=3, treatment coding&quot;: anova_lm(AB, typ=3)}
+for name, t in tables.items():
+    t = t.rename(index={&quot;C(A, Sum)&quot;: &quot;A&quot;, &quot;C(B, Sum)&quot;: &quot;B&quot;, &quot;C(A, Sum):C(B, Sum)&quot;: &quot;A:B&quot;, &quot;B:A&quot;: &quot;A:B&quot;})
+    print(f&quot;{name:24s}&quot;, &quot;  &quot;.join(f&quot;{k}: SS {t.loc[k, &#x27;sum_sq&#x27;]:6.3f}, p {t.loc[k, &#x27;PR(&gt;F)&#x27;]:.4f}&quot; for k in (&quot;A&quot;, &quot;B&quot;, &quot;A:B&quot;)))</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>       size  mean
+A  B             
+a1 b1     4  12.0
+   b2     1  20.0
+a2 b1     2  14.0
+   b2     5  18.0
+Type I, A first          A: SS 30.943, p 0.0019  B: SS 65.852, p 0.0002  A:B: SS  8.205, p 0.0475
+Type I, B first          A: SS  0.462, p 0.5943  B: SS 96.333, p 0.0000  A:B: SS  8.205, p 0.0475
+Type II                  A: SS  0.462, p 0.5943  B: SS 65.852, p 0.0002  A:B: SS  8.205, p 0.0475
+Type III, sum-to-zero    A: SS  0.000, p 1.0000  B: SS 73.846, p 0.0001  A:B: SS  8.205, p 0.0475
+typ=3, treatment coding  A: SS  5.333, p 0.0961  B: SS 51.200, p 0.0004  A:B: SS  8.205, p 0.0475</code></pre>
+</details>
+</div>
+<h3 data-number="5.4" id="simulation-the-price-of-the-wrong-order"><span class="header-section-number">5.4</span> محاكاة: ثمن الترتيب الخاطئ</h3>
+<p>خذ خلايا أحجامها 16 و4 و8 و20. لا أثر إلا للعامل <span class="math inline">\(B\)</span> (انحراف معياري واحد)، ولا يوجد تفاعل. نحاكي 10,000 مجموعة بيانات ونختبر <span class="math inline">\(A\)</span> في نموذج الآثار الرئيسة عند المستوى 5% (Python، البذرة 2026).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">اختبار <span class="math inline">\(A\)</span></th>
+<th scope="col">نسبة إعلان الدلالة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>يدخل أولًا: <span class="math inline">\(\mathrm{SS}(A)\)</span></td>
+<td>0.408</td>
+</tr>
+<tr class="even">
+<td>بعد <span class="math inline">\(B\)</span>: <span class="math inline">\(\mathrm{SS}(A \mid B)\)</span></td>
+<td>0.049</td>
+</tr>
+</tbody>
+</table></div>
+
+<p>عندما يدخل <span class="math inline">\(A\)</span> أولًا يُنسب إليه أثر <span class="math inline">\(B\)</span>. والاختبار التتابعي ليس خاطئًا: فمتوسط الاستجابة يختلف فعلًا بين مجموعتي <span class="math inline">\(A\)</span> في هذا التصميم. لكنه الاختبار الخاطئ للسؤال «هل للعامل <span class="math inline">\(A\)</span> أهمية بعد أخذ <span class="math inline">\(B\)</span> في الحسبان؟».</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Self-contained: only B has an effect; how often is A declared significant?
+size &lt;- c(16, 4, 8, 20); A &lt;- rep(c(0, 0, 1, 1), size); B &lt;- rep(c(0, 1, 0, 1), size)
+n &lt;- length(A); R &lt;- 10000; crit &lt;- qf(0.95, 1, n - 3)
+sse &lt;- function(X, Y) colSums(qr.resid(qr(X), Y)^2)
+set.seed(2026)
+Y &lt;- 1.0 * B + matrix(rnorm(n * R), n, R)
+full &lt;- sse(cbind(1, A, B), Y); mse &lt;- full / (n - 3)
+first &lt;- (sse(matrix(1, n), Y) - sse(cbind(1, A), Y)) / mse      # SS(A)
+last  &lt;- (sse(cbind(1, B), Y) - full) / mse                      # SS(A | B)
+c(A_first = mean(first &gt; crit), A_after_B = mean(last &gt; crit))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Self-contained: only B has an effect; how often is A declared significant?
+import numpy as np
+from scipy import stats
+
+size = [16, 4, 8, 20]
+A, B = np.repeat([0, 0, 1, 1], size), np.repeat([0, 1, 0, 1], size)
+n, R = len(A), 10_000; crit = stats.f.ppf(0.95, 1, n - 3); one = np.ones(n)
+def sse(X, Y):
+    Q = np.linalg.qr(np.column_stack(X))[0]
+    return (Y**2).sum(axis=1) - ((Y @ Q)**2).sum(axis=1)
+rng = np.random.default_rng(2026)
+Y = 1.0 * B + rng.standard_normal((R, n))
+full = sse([one, A, B], Y); mse = full / (n - 3)
+first = (sse([one], Y) - sse([one, A], Y)) / mse                # SS(A)
+last = (sse([one, B], Y) - full) / mse                          # SS(A | B)
+print(f&quot;A declared significant: entered first {np.mean(first &gt; crit):.3f}, after B {np.mean(last &gt; crit):.3f}&quot;)</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>A declared significant: entered first 0.408, after B 0.049</code></pre>
+</details>
+</div>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«جدول تحليل التباين للنموذج وحيد.»</strong> — SSE وSSR وحيدان. أما أسطر الحدود المفردة فتتوقف على النوع، وتتوقف في النوع I على الترتيب أيضًا.</li>
+<li><strong>«مجموع المربعات الكبير لمتنبئ يدل على أهميته.»</strong> — كان للقوة 14,433 أو 3.3 في النموذج نفسه.</li>
+<li><strong>«تقسّم مجاميع المربعات الجزئية التغير المفسَّر.»</strong> — لا يساوي مجموعها SSR إلا إذا كانت المتنبئات متعامدة.</li>
+<li><strong>«النوع III هو الصحيح لأنه الافتراضي في SPSS.»</strong> — الإعداد الافتراضي ليس حجة. فالأنواع تختبر فرضيات مختلفة.</li>
+<li><strong>«طلبت النوع III، إذن لدي اختبارات النوع III المعتادة.»</strong> — في R وPython لا يصح ذلك إلا بترميز مجموعه صفر.</li>
+</ol>
+</div>
+
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li><span class="math inline">\(\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}\)</span>، ويقارن الاختبار الكلي النموذج بنموذج فيه الحد الثابت فقط.</li>
+<li>كل سطر في جدول تحليل التباين مقارنة بين نموذجين متداخلين.</li>
+<li>مجموع المجاميع التتابعية يساوي SSR وتتوقف على الترتيب. أما المجاميع الجزئية فلا تتوقف على الترتيب ولا يساوي مجموعها SSR عادةً.</li>
+<li>عندما تكون المتنبئات عددية وبلا تفاعلات: النوع II = النوع III = مربعات إحصاءات <span class="math inline">\(t\)</span> مضروبة في <span class="math inline">\(\hat\sigma^2\)</span>.</li>
+<li>مع عوامل غير متوازنة وتفاعل تختبر الأنواع I وII وIII فرضيات مختلفة. فاذكر النوع الذي استخدمته.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a.-conceptual"><span class="header-section-number">8.1</span> أ. تمارين مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). في ناتج <code dir="ltr">anova(fit)</code> للنموذج <code dir="ltr">y ~ x1 + x2</code> يعرض سطر <span class="math inline">\(x_1\)</span> القيمة <span class="math inline">\(p = 0.001\)</span>، لكن اختبار <span class="math inline">\(t\)</span> للمتنبئ <span class="math inline">\(x_1\)</span> في <code dir="ltr">summary()</code> يعطي <span class="math inline">\(p = 0.40\)</span>. اشرح ذلك.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>سطر <span class="math inline">\(x_1\)</span> هو <span class="math inline">\(\mathrm{SS}(x_1)\)</span>: فقد دخل <span class="math inline">\(x_1\)</span> أولًا، ولذلك هو غير معدَّل بـ <span class="math inline">\(x_2\)</span>. أما اختبار <span class="math inline">\(t\)</span> فيقابل <span class="math inline">\(\mathrm{SS}(x_1 \mid x_2)\)</span>. وهنا يرتبط <span class="math inline">\(x_1\)</span> بـ <span class="math inline">\(y\)</span>، لكنه لا يضيف إلا القليل بعد معرفة <span class="math inline">\(x_2\)</span>. وللحد الأخير <span class="math inline">\(x_2\)</span> تتساوى قيمتا <span class="math inline">\(p\)</span>.</p>
+</details>
+<p><strong>أ.2</strong> (★★). يحصل زميل على <span class="math inline">\(p = 0.03\)</span> لأثر رئيس في SPSS وعلى <span class="math inline">\(p = 0.20\)</span> في R بالدالة <code dir="ltr">anova()</code>، للبيانات نفسها غير المتوازنة ذات العاملين. اذكر سببين محتملين.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>يطبع SPSS النوع III افتراضيًا، وتطبع <code dir="ltr">anova()</code> النوع I. ويتوقف سطر النوع I أيضًا على ترتيب العوامل في الصيغة، ولذلك قد يغيّر تبديل الترتيب القيمة مرة أخرى. وثمة احتمال آخر هو عامل مخزَّن بصورة رقم، فيُلاءَم بميل واحد. وتكشف درجات الحرية ذلك.</p>
+</details>
+<h3 data-number="8.2" id="b.-mathematical"><span class="header-section-number">8.2</span> ب. تمارين رياضية</h3>
+<p><strong>ب.1</strong> (★★). ليكن <span class="math inline">\(x_1\)</span> و<span class="math inline">\(x_2\)</span> متمركزين و<span class="math inline">\(\mathbf{x}_1^\top\mathbf{x}_2 = 0\)</span>. بيّن أن <span class="math inline">\(\mathrm{SS}(x_1) = \mathrm{SS}(x_1 \mid x_2)\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>عندما تكون المتنبئات متمركزة ومتعامدة تكون <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> قطرية، ولذلك <span class="math inline">\(\hat\beta_1 = \mathbf{x}_1^\top\mathbf{y}/\mathbf{x}_1^\top\mathbf{x}_1\)</span> في النموذجين، و<span class="math inline">\(c_{11} = 1/\mathbf{x}_1^\top\mathbf{x}_1\)</span> في كليهما. ومن ثم فإن <span class="math inline">\(\hat\beta_1^2/c_{11}\)</span> هو نفسه فيهما، وهو مجموع مربعات <span class="math inline">\(x_1\)</span> عندما يدخل <span class="math inline">\(x_1\)</span> أخيرًا في كل نموذج.</p>
+</details>
+<p><strong>ب.2</strong> (★★★). أعطِ متنبئين متمركزين واستجابة يزيد فيها مجموع مجاميع المربعات الجزئية على SSR.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>ليكن <span class="math inline">\(\mathbf{x}_1 = (1, -1, 1, -1)^\top\)</span> و<span class="math inline">\(\mathbf{x}_2 = (2, -1, 0, -1)^\top\)</span> و<span class="math inline">\(\mathbf{y} = \mathbf{x}_2 - \mathbf{x}_1\)</span>، أي <span class="math inline">\((1, 0, -1, 0)^\top\)</span>. المتنبئان متمركزان، و<span class="math inline">\(\mathbf{x}_1^\top\mathbf{x}_1 = 4\)</span> و<span class="math inline">\(\mathbf{x}_2^\top\mathbf{x}_2 = 6\)</span> و<span class="math inline">\(\mathbf{x}_1^\top\mathbf{x}_2 = 4\)</span>. والملاءمة تامة: <span class="math inline">\(\mathrm{SSR} = \mathrm{SST} = 2\)</span>. وهنا <span class="math inline">\(\mathbf{x}_1^\top\mathbf{y} = 0\)</span>، ولذلك <span class="math inline">\(\mathrm{SS}(x_1) = 0\)</span> و<span class="math inline">\(\mathrm{SS}(x_2 \mid x_1) = 2\)</span>. وكذلك <span class="math inline">\(\mathbf{x}_2^\top\mathbf{y} = 2\)</span>، ولذلك <span class="math inline">\(\mathrm{SS}(x_2) = 4/6 = 0.667\)</span> و<span class="math inline">\(\mathrm{SS}(x_1 \mid x_2) = 1.333\)</span>. ومجموع مجاميع المربعات الجزئية <span class="math inline">\(3.333 &gt; 2\)</span>. فالمتنبئ <span class="math inline">\(x_1\)</span> غير مرتبط بـ <span class="math inline">\(y\)</span> وحده، لكنه مفيد مع <span class="math inline">\(x_2\)</span>.</p>
+</details>
+<h3 data-number="8.3" id="c.-applied"><span class="header-section-number">8.3</span> ج. تمارين تطبيقية</h3>
+<p><strong>ج.1</strong> (★★). من الجدول في القسم 5.2 احسب اختبار «لا تضيف سنة الطراز والقوة شيئًا إلى الوزن» دون ملاءمة نموذج آخر.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>في الترتيب الأول يدخل الوزن أولًا، ولذلك <span class="math display">\[\mathrm{SS}(\text{year, hp} \mid \text{weight}) = 2752.28 + 3.30 = 2755.58\]</span> بدرجتي حرية. عندئذ <span class="math display">\[F = \frac{2755.58/2}{11.767} = 117.09\]</span> بدرجتي حرية 2 و388، و<span class="math inline">\(p &lt; 10^{-39}\)</span>. ويمكن جمع مجاميع المربعات التتابعية لحدود يلي بعضها بعضًا. ولا يمكن ذلك في الجزئية.</p>
+</details>
+<p><strong>ج.2</strong> (★★). في مثال <span dir="ltr" style="white-space:nowrap">2 × 2</span> استبدل بأحجام الخلايا مشاهدتين لكل خلية مع متوسطات الخلايا نفسها. ما مجاميع المربعات لـ <span class="math inline">\(A\)</span> و<span class="math inline">\(B\)</span> و<span class="math inline">\(AB\)</span> من كل نوع؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>التصميم متوازن، ولذلك تتفق جميع الأنواع. المتوسطان الهامشيان للعامل <span class="math inline">\(A\)</span> هما 16 و16، ولذلك <span class="math inline">\(\mathrm{SS}(A) = 0\)</span>. والمتوسطان الهامشيان للعامل <span class="math inline">\(B\)</span> هما 13 و19، ولذلك <span class="math inline">\(\mathrm{SS}(B) = 8\cdot3^2 = 72\)</span>. وبواقي التفاعل لمتوسطات الخلايا هي <span class="math inline">\(\pm1\)</span>، ولذلك <span class="math inline">\(\mathrm{SS}(AB) = 8\cdot1^2 = 8\)</span>.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Seber, G. A. F., &amp; Lee, A. J. (2003). <em>Linear Regression Analysis</em> (2nd ed.). Wiley. — Chapter 4, Hypothesis Testing, and Chapter 8, Analysis of Variance and Covariance.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Kutner, M. H., Nachtsheim, C. J., Neter, J., &amp; Li, W. (2005). <em>Applied Linear Statistical Models</em> (5th ed.). McGraw-Hill/Irwin. — Chapter 7, Multiple Regression II (extra sums of squares).</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 3, Multiple Linear Regression.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Langsrud, Ø. (2003). ANOVA for unbalanced data: Use Type II instead of Type III sums of squares. <em>Statistics and Computing</em>, 13(2), 163–167.</span></li>
+<li>وثائق البرامج: <span dir="ltr" style="white-space:nowrap">SAS/STAT User’s Guide</span>، الإجراء <span dir="ltr" style="white-space:nowrap">GLM</span>؛ و<span dir="ltr">IBM SPSS Statistics, GLM Univariate</span>؛ وحزمة R المسماة <em>car</em>، <code dir="ltr">Anova</code>؛ وstatsmodels، <code dir="ltr">anova_lm</code>.</li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/hypothesis-tests-model-comparison/">→ الدرس 2.7: اختبارات الفرضيات ومقارنة النماذج</a> <a class="btn" href="/ar/courses/regression/module-2/categorical-predictors/">التالي: الدرس 2.9 ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+</style>

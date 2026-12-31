@@ -92,6 +92,7 @@ translation_pair: dv-units-observations-and-variables
     <div class="table-wrap">
 
       <table>
+<caption>Student data with one row per student</caption>
 
         <thead>
           <tr>
@@ -212,7 +213,8 @@ while columns represent variables.
 
     <p>
       An <strong>observation</strong>
-      is the complete set of recorded information for one unit.
+      is the set of values recorded for one unit on one occasion.
+      If each unit is measured only once, there is one observation per unit.
     </p>
 
     <p>
@@ -227,6 +229,7 @@ while columns represent variables.
     <div class="table-wrap">
 
       <table>
+<caption>One observation from the student data</caption>
 
         <thead>
           <tr>
@@ -308,6 +311,7 @@ while columns represent variables.
     <div class="table-wrap">
 
       <table>
+<caption>Parts of a dataset and their meaning</caption>
 
         <thead>
           <tr>
@@ -406,6 +410,7 @@ In SPSS Data View:
     <div class="table-wrap">
 
       <table>
+<caption>Patient data with one row per patient</caption>
 
         <thead>
           <tr>
@@ -536,7 +541,7 @@ This code creates a dataset using a data frame.
 
         <li>Units are the entities being studied</li>
 
-        <li>Observations are complete records for one unit</li>
+        <li>An observation is the record of one unit on one occasion</li>
 
         <li>Variables are characteristics measured on units</li>
 

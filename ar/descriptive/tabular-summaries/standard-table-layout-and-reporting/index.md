@@ -48,6 +48,7 @@ translation_pair: ts-standard-table-layout-and-reporting
 <p>ينبغي أن يسهم كل مكوّن في الفهم.</p>
 <h2>3. جدول سيئ التصميم</h2>
 <div class="table-wrap"><table>
+<caption>مثال على جدول سيئ التصميم</caption>
 <thead>
 <tr>
 <th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr>
@@ -115,6 +116,7 @@ translation_pair: ts-standard-table-layout-and-reporting
 <p>تتطلب القيم العددية غالبًا وحدات قياس.</p>
 <p>مثال:</p>
 <div class="table-wrap"><table>
+<caption>الوزن والطول مع الوحدات</caption>
 <thead>
 <tr>
 <th scope="col">المشارك</th><th scope="col">الوزن (كغ)</th><th scope="col">الطول (سم)</th></tr>
@@ -155,6 +157,7 @@ translation_pair: ts-standard-table-layout-and-reporting
 </ul>
 <p>مثال:</p>
 <div class="table-wrap"><table>
+<caption>الإجابات مع التكرارات والنسب المئوية</caption>
 <thead>
 <tr>
 <th scope="col">الإجابة</th><th scope="col">التكرار</th><th scope="col">النسبة المئوية</th></tr>
@@ -173,6 +176,7 @@ translation_pair: ts-standard-table-layout-and-reporting
 <p>ينبغي عادةً الإبلاغ عن المشاهدات المفقودة.</p>
 <p>مثال:</p>
 <div class="table-wrap"><table>
+<caption>الإجابات مع ذكر القيم المفقودة</caption>
 <thead>
 <tr>
 <th scope="col">الإجابة</th><th scope="col">التكرار</th></tr>

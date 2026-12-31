@@ -289,6 +289,7 @@ translation_pair: descriptive-variance
     <div class="table-wrap">
 
       <table>
+<caption>Symbols and denominators of the two variances</caption>
 
         <thead>
 

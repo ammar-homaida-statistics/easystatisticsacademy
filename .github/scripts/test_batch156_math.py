@@ -77,7 +77,7 @@ class ArabicLessons(unittest.TestCase):
             e,a=clean(e),clean(a);self.assertEqual(pre(e),pre(a),l);rx=r'<span class="math (?:inline|display)">(.*?)</span>';self.assertEqual(sorted(re.findall(rx,e,re.S)),sorted(re.findall(rx,a,re.S)),l)
             for tag in ("h1","h2","h3","h4","p","ul","ol","li","table","tr","th","td","details","summary","strong","em","figure","img","section","figcaption"):self.assertEqual(len(re.findall("<%s[ >]"%tag,e)),len(re.findall("<%s[ >]"%tag,a)),(l,tag))
             self.assertEqual(re.findall(r'\bid="([^"]+)"',e),re.findall(r'\bid="([^"]+)"',a));self.assertEqual(sorted(re.findall(r"<code[^>]*>([^<]*)</code>",e)),sorted(re.findall(r"<code[^>]*>([^<]*)</code>",a)),l)
-            cells=lambda t:[x for x in re.findall(r"<td>([^<]*)</td>",t) if re.fullmatch(r"[\d.,–−+()/ -]+",x)];self.assertEqual(cells(e),cells(a),l)
+            cells=lambda t:[x for x in re.findall(r"<td>([^<]*)</td>",re.sub(r'<td><span dir="ltr"[^>]*>([^<]*)</span></td>',r"<td>\1</td>",t)) if re.fullmatch(r"[\d.,–−+()/ -]+",x)];self.assertEqual(cells(e),cells(a),l)
     def test_language_and_links(self):
         known={r[2] for r in pairs(ROOT)}
         for l,_,a in self.both():

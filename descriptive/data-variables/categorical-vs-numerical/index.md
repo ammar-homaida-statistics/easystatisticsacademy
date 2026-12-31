@@ -151,6 +151,7 @@ variables are classified using measurement types such as:
     <div class="table-wrap">
 
       <table>
+<caption>Examples of categorical variables</caption>
 
         <thead>
           <tr>
@@ -211,6 +212,7 @@ variables are classified using measurement types such as:
     <div class="table-wrap">
 
       <table>
+<caption>Examples of numerical variables</caption>
 
         <thead>
           <tr>
@@ -265,6 +267,7 @@ variables are classified using measurement types such as:
     <div class="table-wrap">
 
       <table>
+<caption>Categorical and numerical data compared</caption>
 
         <thead>
           <tr>
@@ -378,6 +381,7 @@ but they still function as categorical labels.
     <div class="table-wrap">
 
       <table>
+<caption>Numbers that are only labels</caption>
 
         <thead>
           <tr>

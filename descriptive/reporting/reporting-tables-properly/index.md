@@ -313,6 +313,7 @@ translation_pair: rep-reporting-tables-properly
     <div class="table-wrap">
 
       <table>
+<caption>Employees and average salary by department</caption>
 
         <thead>
 

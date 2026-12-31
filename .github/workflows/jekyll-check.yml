@@ -214,6 +214,8 @@ jobs:
         run: python -m unittest discover -s .github/scripts -p 'test_batch157_math.py' -v
       - name: Verify Batch 158 corrections, Arabic Lessons 2.4 to 2.6, resampling exercises, self-checks and the CI split
         run: python -m unittest discover -s .github/scripts -p 'test_batch158_math.py' -v
+      - name: Verify Batch 159 corrections, Arabic Lessons 2.7 to 2.9, guide 7, Descriptive summary and table captions
+        run: python -m unittest discover -s .github/scripts -p 'test_batch159_math.py' -v
       - name: Verify homepage Courses and Code Lab showcase links, counts and markup
         run: python -m unittest discover -s .github/scripts -p 'test_home_showcase.py' -v
       - name: Inventory mathematical placeholders and reject new damage
@@ -528,6 +530,8 @@ jobs:
         run: python .github/scripts/test_batch157_browser.py --site _site
       - name: Check Batch 158 corrected lessons, Arabic lessons, resampling exercises and self-checks at 320/375 px
         run: python .github/scripts/test_batch158_browser.py --site _site
+      - name: Check Batch 159 corrected lessons, Arabic lessons, partial F explorer, software guide 7, Descriptive summary and captions
+        run: python .github/scripts/test_batch159_browser.py --site _site
       - name: Check homepage Courses and Code Lab tabs, keyboard, no-JS fallback and widths
         run: python .github/scripts/test_home_showcase_browser.py --site _site
 

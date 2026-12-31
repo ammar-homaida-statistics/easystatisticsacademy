@@ -188,6 +188,7 @@ translation_pair: weighted-mean
     <div class="table-wrap">
 
       <table>
+<caption>Symbols in the formula of the weighted mean</caption>
 
         <thead>
           <tr>
@@ -254,6 +255,7 @@ The final examination contributes the largest share to the overall course grade.
     <div class="table-wrap">
 
       <table>
+<caption>Scores and weights of the course grade</caption>
 
         <thead>
 
@@ -528,6 +530,7 @@ Observations with larger weights pull the weighted mean closer to their values.
     <div class="table-wrap">
 
       <table>
+<caption>Arithmetic mean and weighted mean compared</caption>
 
         <thead>
 
