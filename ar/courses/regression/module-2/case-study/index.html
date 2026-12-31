@@ -1,0 +1,603 @@
+---
+layout: default
+title: "دراسة حالة: الوزن واستهلاك الوقود — مقرر الانحدار، الدرس 2.12"
+description: "تحليل انحدار متعدد كامل لبيانات Auto MPG في R وPython: اختيار الاستجابة، والتوصيف، والتشخيص، والأخطاء المعيارية الحصينة، والتقرير."
+permalink: /ar/courses/regression/module-2/case-study/
+lang: ar
+sidebar: false
+math: true
+learning_resource: true
+translation_pair: course-multiple-regression-case-study
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span> <span class="badge">تحليل الانحدار</span> <span class="badge">الوحدة 2 · الانحدار المتعدد</span> <span class="badge">الدرس 2.12</span>
+    </div>
+    <h1>الدرس 2.12 — دراسة حالة: الوزن واستهلاك الوقود</h1>
+    <p><a href="/courses/regression/module-2/case-study/" lang="en" dir="ltr">English version</a></p>
+    <p><a href="/ar/courses/regression/module-2/case-study/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية</a></p>
+    <p class="lead">تحليل كامل من السؤال إلى التقرير، مع الاختيارات التي لا يُظهرها جدول المعاملات.</p>
+    <p class="muted-mini">المستوى: متوسط · مدة الدراسة: 60 دقيقة مع التمارين · المتطلبات: الدروس من 2.5 إلى 2.11 · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/">دروس الوحدة 2</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-2-12.py">نص Python البرمجي</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-2-12.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#plan-of-the-analysis">خطة التحليل</a></li><li><a href="#theory-used-in-this-case">النظرية المستخدمة في هذه الحالة</a></li><li><a href="#worked-example">مثال محلول</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تحوّل سؤالًا عمليًا إلى نموذج انحدار، وتذكر ما الذي لا يستطيع النموذج أن يجيب عنه؛</li>
+<li>تقارن نماذج استجاباتها على مقاييس مختلفة؛</li>
+<li>تتعامل مع التباينات غير المتساوية بأخطاء معيارية حصينة، وترى أين لا يكفي ذلك؛</li>
+<li>تعرض التقديرات والتنبؤ وحدود التحليل بكلمات واضحة.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>يستخدم هذا الدرس أدوات الوحدة 2 معًا، وبترتيب تحليل حقيقي. والسؤال هو: <strong>ما علاقة وزن السيارة باستهلاكها للوقود، بين السيارات المتساوية في القوة وسنة الطراز ومنطقة المنشأ؟</strong></p>
+<p>أمران يجعلان الحالة مفيدة للتعلّم. فالمتغير الموجود في الملف، وهو الأميال للغالون، ليس أفضل استجابة. وهناك افتراض لا يتحقق حتى في النموذج النهائي، ولذلك على التحليل أن يقول أي النتائج تصمد.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="plan-of-the-analysis"><span class="header-section-number">3</span> خطة التحليل</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الخطوة</th>
+<th scope="col">القرار</th>
+<th scope="col">القسم</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>السؤال والبيانات والقيم المفقودة</td>
+<td>5.1</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>مقياس الاستجابة</td>
+<td>5.2</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>الافتراضات والأخطاء المعيارية والتأثير</td>
+<td>5.3</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>الإجابة والتنبؤ والحدود</td>
+<td>5.4</td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>ما الذي تقرر قبل النظر إلى النتائج</strong>
+</p>
+<p>تأتي المتنبئات من السؤال: الوزن، والمتغيرات التي ينبغي تثبيتها. ولا يُحذف أي متنبئ بسبب قيمة <span class="math inline">\(p\)</span> الخاصة به. أما مقياس الاستجابة فاختير من البيانات في الخطوة 2، ويذكر التقرير ذلك.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory-used-in-this-case"><span class="header-section-number">4</span> النظرية المستخدمة في هذه الحالة</h2>
+<h3 data-number="4.1" id="fuel-use-instead-of-miles-per-gallon"><span class="header-section-number">4.1</span> استهلاك الوقود بدلًا من الأميال للغالون</h3>
+<p>استهلاك الوقود لمسافة ثابتة هو <span class="math inline">\(u = 100/\text{mpg}\)</span>، بالغالونات لكل 100 ميل. وتوحي الفيزياء البسيطة بأن الوقود اللازم لمسافة معينة يزداد متناسبًا تقريبًا مع الوزن. وإذا كان <span class="math inline">\(u\)</span> خطيًا في الوزن فإن mpg متناسب مع <span class="math inline">\(1/u\)</span> <strong>ولا بد</strong> أن يكون منحنيًا. ويغيّر المقياس أيضًا معنى الفرق: فالانتقال من 10 إلى 12 ميلًا للغالون يوفر 1.67 غالون لكل 100 ميل، ومن 30 إلى 32 يوفر 0.21 فقط.</p>
+<h3 data-number="4.2" id="comparing-models-with-different-responses"><span class="header-section-number">4.2</span> مقارنة نماذج استجاباتها مختلفة</h3>
+<p>لا يمكن مقارنة <span class="math inline">\(R^2\)</span> وAIC و<span class="math inline">\(\hat\sigma\)</span> بين mpg و<span class="math inline">\(\log(\text{mpg})\)</span> و<span class="math inline">\(u\)</span>، لأنها تقيس الأخطاء بوحدات مختلفة. والمقارنة العادلة تتنبأ بسيارات لم تُستخدم في الملاءمة، وتعيد كل تنبؤ إلى المقياس الأصلي، وتقيس جميع الأخطاء بالأميال للغالون. وهذا ما يفعله التحقق المتقاطع بعشر طيات.</p>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>تفصيل عن العودة إلى المقياس الأصلي</strong>
+</p>
+<p>إذا كان لـ <span class="math inline">\(u\)</span> توزيع متماثل حول متوسطه فإن <span class="math inline">\(100/\hat u\)</span> يقدّر <strong>وسيط</strong> mpg لا متوسطه. ويمكن تحويل طرفي فترة التنبؤ مباشرة، لأن <span class="math inline">\(100/u\)</span> مطّردة: فلا يفعل الطرفان إلا تبادل الموضعين.</p>
+</div>
+<h3 data-number="4.3" id="unequal-variances"><span class="header-section-number">4.3</span> تباينات غير متساوية</h3>
+<p>إذا لم يتحقق A2 بقي <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> غير متحيز، لكن الأخطاء المعيارية المعتادة لا تكون صالحة. ويضع مقدِّر HC3 مكان <span class="math inline">\(\hat\sigma^2\)</span> حدًا لكل مشاهدة: <span class="math display">\[\mathbf{C}\Big(\sum_{i=1}^{n} \tfrac{e_i^2}{(1 - h_{ii})^2}\,\mathbf{x}_i\mathbf{x}_i^\top\Big)\mathbf{C},\]</span> حيث <span class="math inline">\(\mathbf{C} = (\mathbf{X}^\top\mathbf{X})^{-1}\)</span> والرفع <span class="math inline">\(h_{ii}\)</span>. والفترات المبنية عليه تقريبية لا دقيقة. وهي تتعلق <strong>بالمعاملات والمتوسط</strong>. أما فترة التنبؤ لسيارة واحدة فتحتاج أيضًا إلى تباين تلك السيارة، وHC3 لا يعطيه.</p>
+<p>يُجري اختبار بروش–باغان المعياري <span dir="ltr" style="white-space:nowrap">(Koenker 1981)</span> انحدار <span class="math inline">\(e_i^2\)</span> على المتنبئات. وعندما تتساوى التباينات يتبع حاصل ضرب <span class="math inline">\(n\)</span> في <span class="math inline">\(R^2\)</span> لهذا الانحدار توزيع <span class="math inline">\(\chi^2\)</span> تقريبًا، بدرجة حرية واحدة لكل متنبئ.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> مثال محلول</h2>
+<h3 data-number="5.1" id="question-and-data"><span class="header-section-number">5.1</span> السؤال والبيانات</h3>
+<p>يحتوي الملف على 398 سيارة من سنوات الطراز من 1970 إلى 1982. والقوة مفقودة في 6 منها، ونستخدم السيارات المكتملة وعددها 392. وهذا آمن إذا كان سبب القيم المفقودة غير مرتبط باستهلاك الوقود بشرط المتنبئات الأخرى، ولا نستطيع التحقق من ذلك. ومع 1.5% من السيارات يكون الضرر المحتمل صغيرًا.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">المنطقة</th>
+<th scope="col">الغالونات لكل 100 ميل</th>
+<th scope="col">الوزن (1000 رطل)</th>
+<th scope="col">القوة (100 حصان)</th>
+<th scope="col">عدد السيارات</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الولايات المتحدة</td>
+<td>5.49</td>
+<td>3.37</td>
+<td>1.19</td>
+<td>245</td>
+</tr>
+<tr class="even">
+<td>أوروبا</td>
+<td>3.82</td>
+<td>2.43</td>
+<td>0.81</td>
+<td>68</td>
+</tr>
+<tr class="odd">
+<td>اليابان</td>
+<td>3.43</td>
+<td>2.22</td>
+<td>0.80</td>
+<td>79</td>
+</tr>
+</tbody>
+</table></div>
+<p>ارتباط الوزن والقوة 0.86. والمقارنة البسيطة بين السيارات الثقيلة والخفيفة تخلط الاثنين.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+raw &lt;- read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;)
+auto &lt;- transform(na.omit(raw), w = weight / 1000, hp = horsepower / 100, year = model_year - 76,
+                  region = factor(origin, levels = 1:3, labels = c(&quot;USA&quot;, &quot;Europe&quot;, &quot;Japan&quot;)),
+                  use = 100 / mpg)           # gallons per 100 miles
+c(cars = nrow(raw), complete = nrow(auto), missing_horsepower = sum(is.na(raw$horsepower)))
+aggregate(cbind(use, w, hp) ~ region, data = auto, FUN = mean)
+round(cor(auto[c(&quot;use&quot;, &quot;w&quot;, &quot;hp&quot;, &quot;year&quot;)]), 2)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+raw = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None, names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;)
+auto[&quot;w&quot;], auto[&quot;hp&quot;], auto[&quot;year&quot;] = auto[&quot;weight&quot;] / 1000, auto[&quot;horsepower&quot;] / 100, auto[&quot;model_year&quot;] - 76
+auto[&quot;region&quot;] = auto[&quot;origin&quot;].map({1: &quot;USA&quot;, 2: &quot;Europe&quot;, 3: &quot;Japan&quot;})
+auto[&quot;use&quot;] = 100 / auto[&quot;mpg&quot;]              # gallons per 100 miles
+print(f&quot;cars: {len(raw)}, complete: {len(auto)}, missing horsepower: {raw[&#x27;horsepower&#x27;].isna().sum()}&quot;)
+print(auto.groupby(&quot;region&quot;)[[&quot;use&quot;, &quot;w&quot;, &quot;hp&quot;]].mean().round(2).assign(cars=auto[&quot;region&quot;].value_counts()).to_string())
+print(auto[[&quot;use&quot;, &quot;w&quot;, &quot;hp&quot;, &quot;year&quot;]].corr().round(2).to_string())</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>cars: 398, complete: 392, missing horsepower: 6
+         use     w    hp  cars
+region                        
+Europe  3.82  2.43  0.81    68
+Japan   3.43  2.22  0.80    79
+USA     5.49  3.37  1.19   245
+       use     w    hp  year
+use   1.00  0.89  0.85 -0.56
+w     0.89  1.00  0.86 -0.31
+hp    0.85  0.86  1.00 -0.42
+year -0.56 -0.31 -0.42  1.00</code></pre>
+</details>
+</div>
+<h3 data-number="5.2" id="which-scale"><span class="header-section-number">5.2</span> أي مقياس؟</h3>
+<p>تحتوي جميع النماذج على الوزن والقوة وسنة الطراز والمنطقة.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الاستجابة</th>
+<th scope="col"><span class="math inline">\(F\)</span> في RESET</th>
+<th scope="col"><span class="math inline">\(p\)</span></th>
+<th scope="col">خطأ التنبؤ (mpg)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>mpg، خطوط مستقيمة</td>
+<td>75.1</td>
+<td><span dir="ltr" style="white-space:nowrap">< 0.0001</span></td>
+<td>3.37</td>
+</tr>
+<tr class="even">
+<td>mpg مع <span class="math inline">\(w^2\)</span> و<span class="math inline">\(\text{hp}^2\)</span></td>
+<td>18.1</td>
+<td><span dir="ltr" style="white-space:nowrap">< 0.0001</span></td>
+<td>2.95</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\log(\text{mpg})\)</span></td>
+<td>21.7</td>
+<td><span dir="ltr" style="white-space:nowrap">< 0.0001</span></td>
+<td>2.97</td>
+</tr>
+<tr class="even">
+<td>الغالونات لكل 100 ميل</td>
+<td>1.3</td>
+<td>0.28</td>
+<td>2.96</td>
+</tr>
+</tbody>
+</table></div>
+<p>ثلاثة نماذج تتنبأ بالجودة نفسها تقريبًا. ونموذج استهلاك الوقود وحده لا يُظهر علامة على صورة خاطئة، ولا يحتاج إلى حدود منحنية ولا إلى تفسير خاص. ونتابع به.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto from Section 5.1 (run that code first).
+reset &lt;- function(model) {
+  d &lt;- transform(auto, f = as.vector(scale(fitted(model))))
+  anova(model, lm(update(formula(model), . ~ . + I(f^2) + I(f^3)), data = d))[2, c(&quot;F&quot;, &quot;Pr(&gt;F)&quot;)]
+}
+m_mpg &lt;- lm(mpg ~ w + hp + year + region, data = auto)
+m_log &lt;- update(m_mpg, log(mpg) ~ .)
+m_curved &lt;- update(m_mpg, . ~ . + I(w^2) + I(hp^2))
+m_use &lt;- update(m_mpg, use ~ .)
+rbind(mpg = reset(m_mpg), log = reset(m_log), curved = reset(m_curved), use = reset(m_use))
+cv_rmse &lt;- function(model, back, folds) {    # error in mpg for cars that were left out
+  err &lt;- numeric(nrow(auto))
+  for (k in 1:10) {
+    out &lt;- folds == k
+    err[out] &lt;- auto$mpg[out] - back(predict(update(model, data = auto[!out, ]), auto[out, ]))
+  }
+  sqrt(mean(err^2))
+}
+set.seed(2026)
+splits &lt;- replicate(50, sample(rep_len(1:10, nrow(auto))), simplify = FALSE)
+cv &lt;- function(model, back) mean(sapply(splits, function(f) cv_rmse(model, back, f)))
+c(mpg = cv(m_mpg, identity), curved = cv(m_curved, identity), log = cv(m_log, exp),
+  use = cv(m_use, function(v) 100 / v))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses auto, np, pd and stats from Section 5.1 (run that code first).
+def ols(columns, y):
+    X = np.column_stack([np.ones(len(y))] + list(columns.values()))
+    C = np.linalg.inv(X.T @ X); b = C @ X.T @ y; e = y - X @ b
+    n, k = X.shape; m = n - k; s2 = e @ e / m; se = np.sqrt(s2 * np.diag(C))
+    table = pd.DataFrame({&quot;estimate&quot;: b, &quot;SE&quot;: se, &quot;t&quot;: b / se, &quot;p&quot;: 2 * stats.t.sf(abs(b / se), m)},
+                         index=[&quot;(intercept)&quot;] + list(columns))
+    aic = n * np.log(e @ e / n) + n * (1 + np.log(2 * np.pi)) + 2 * (k + 1)
+    return {&quot;table&quot;: table.round(4), &quot;X&quot;: X, &quot;b&quot;: b, &quot;C&quot;: C, &quot;cov&quot;: s2 * C, &quot;e&quot;: e,
+            &quot;sse&quot;: e @ e, &quot;m&quot;: m, &quot;s&quot;: np.sqrt(s2), &quot;fit&quot;: X @ b, &quot;aic&quot;: aic}
+
+def reset(columns, y):                       # add powers of the fitted values, partial F-test
+    small = ols(columns, y); f = (small[&quot;fit&quot;] - small[&quot;fit&quot;].mean()) / small[&quot;fit&quot;].std()
+    big = ols({**columns, &quot;fit^2&quot;: f**2, &quot;fit^3&quot;: f**3}, y)
+    F = (small[&quot;sse&quot;] - big[&quot;sse&quot;]) / 2 / (big[&quot;sse&quot;] / big[&quot;m&quot;])
+    return f&quot;F = {F:.2f} on 2 and {big[&#x27;m&#x27;]} df, p = {stats.f.sf(F, 2, big[&#x27;m&#x27;]):.2g}&quot;
+
+base = {&quot;w&quot;: auto[&quot;w&quot;], &quot;hp&quot;: auto[&quot;hp&quot;], &quot;year&quot;: auto[&quot;year&quot;],
+        &quot;Europe&quot;: (auto[&quot;region&quot;] == &quot;Europe&quot;).astype(float), &quot;Japan&quot;: (auto[&quot;region&quot;] == &quot;Japan&quot;).astype(float)}
+base = {k: v.to_numpy() for k, v in base.items()}
+mpg, use = auto[&quot;mpg&quot;].to_numpy(), auto[&quot;use&quot;].to_numpy()
+curved = {**base, &quot;w^2&quot;: base[&quot;w&quot;]**2, &quot;hp^2&quot;: base[&quot;hp&quot;]**2}
+print(&quot;mpg, straight lines:       &quot;, reset(base, mpg))
+print(&quot;log(mpg), straight lines:  &quot;, reset(base, np.log(mpg)))
+print(&quot;mpg, w^2 and hp^2 added:   &quot;, reset(curved, mpg))
+print(&quot;gallons/100 mi, straight:  &quot;, reset(base, use))
+
+def cv_rmse(columns, y, back, folds):        # error in mpg for cars that were left out
+    X = np.column_stack([np.ones(len(y))] + list(columns.values())); err = np.empty(len(y))
+    for k in np.unique(folds):
+        out = folds == k; b = np.linalg.lstsq(X[~out], y[~out], rcond=None)[0]
+        err[out] = mpg[out] - back(X[out] @ b)
+    return np.sqrt(np.mean(err**2))
+rng = np.random.default_rng(2026); same = lambda v: v
+splits = [rng.permutation(np.arange(len(mpg)) % 10) for _ in range(50)]
+for name, args in {&quot;mpg, straight&quot;: (base, mpg, same), &quot;mpg, curved&quot;: (curved, mpg, same),
+                   &quot;log(mpg)&quot;: (base, np.log(mpg), np.exp), &quot;gallons/100 mi&quot;: (base, use, lambda v: 100 / v)}.items():
+    print(f&quot;{name:15s} CV error {np.mean([cv_rmse(*args, f) for f in splits]):.2f} mpg&quot;)</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>mpg, straight lines:        F = 75.14 on 2 and 384 df, p = 2.9e-28
+log(mpg), straight lines:   F = 21.71 on 2 and 384 df, p = 1.2e-09
+mpg, w^2 and hp^2 added:    F = 18.06 on 2 and 382 df, p = 3.2e-08
+gallons/100 mi, straight:   F = 1.29 on 2 and 384 df, p = 0.28
+mpg, straight   CV error 3.37 mpg
+mpg, curved     CV error 2.95 mpg
+log(mpg)        CV error 2.97 mpg
+gallons/100 mi  CV error 2.96 mpg</code></pre>
+</details>
+</div>
+<h3 data-number="5.3" id="assumptions-standard-errors-influence"><span class="header-section-number">5.3</span> الافتراضات والأخطاء المعيارية والتأثير</h3>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto and m_use from Sections 5.1 and 5.2 (run that code first).
+X &lt;- model.matrix(m_use); e &lt;- resid(m_use); h &lt;- hatvalues(m_use)
+bp &lt;- nrow(X) * summary(lm(e^2 ~ X[, -1]))$r.squared
+c(BP = bp, p = pchisq(bp, ncol(X) - 1, lower.tail = FALSE))
+C &lt;- solve(crossprod(X)); hc3 &lt;- C %*% crossprod(X * (e / (1 - h))) %*% C
+q &lt;- qt(0.975, df.residual(m_use)); se &lt;- sqrt(diag(hc3)); b &lt;- coef(m_use)
+round(cbind(estimate = b, SE = sqrt(diag(vcov(m_use))), HC3 = se, lower = b - q * se, upper = b + q * se), 3)
+round(diag(solve(cor(X[, -1]))), 1)          # variance inflation factors
+i &lt;- which.max(cooks.distance(m_use))
+list(car = auto$car_name[i], D = max(cooks.distance(m_use)), slope_without = coef(update(m_use, data = auto[-i, ]))[&quot;w&quot;])</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses base, use, ols, auto, np, pd and stats from Sections 5.1 and 5.2 (run that code first).
+fit = ols(base, use); X, e, C = fit[&quot;X&quot;], fit[&quot;e&quot;], fit[&quot;C&quot;]
+h = np.sum(X @ C * X, axis=1); n, p = X.shape
+r2_aux = 1 - ols(base, e**2)[&quot;sse&quot;] / np.sum((e**2 - np.mean(e**2))**2)
+print(f&quot;Breusch-Pagan (Koenker form): {n * r2_aux:.1f} on {p - 1} df, p = {stats.chi2.sf(n * r2_aux, p - 1):.2g}&quot;)
+hc3 = C @ (X.T * (e / (1 - h))**2) @ X @ C
+q = stats.t.ppf(0.975, fit[&quot;m&quot;]); se = np.sqrt(np.diag(hc3))
+table = fit[&quot;table&quot;][[&quot;estimate&quot;, &quot;SE&quot;]].assign(HC3=se, lower=fit[&quot;b&quot;] - q * se, upper=fit[&quot;b&quot;] + q * se)
+print(table.round(3).to_string())
+print(f&quot;sigma-hat {fit[&#x27;s&#x27;]:.3f}, R^2 {1 - fit[&#x27;sse&#x27;] / np.sum((use - use.mean())**2):.3f}&quot;)
+vif = {k: 1 / (1 - (1 - ols({j: v for j, v in base.items() if j != k}, base[k])[&quot;sse&quot;]
+                   / np.sum((base[k] - base[k].mean())**2))) for k in base}
+print(&quot;VIF:&quot;, &quot;, &quot;.join(f&quot;{k} {v:.1f}&quot; for k, v in vif.items()))
+cook = e**2 * h / (p * fit[&quot;s&quot;]**2 * (1 - h)**2); i = np.argmax(cook)
+keep = np.arange(n) != i
+less = ols({k: v[keep] for k, v in base.items()}, use[keep])
+print(f&quot;largest Cook&#x27;s distance {cook[i]:.3f}: {auto[&#x27;car_name&#x27;][i]}; slope of w without it {less[&#x27;b&#x27;][1]:.3f}&quot;)
+
+import matplotlib.pyplot as plt
+fig, axes = plt.subplots(1, 2, figsize=(6.8, 3.4))
+for ax, y, title in zip(axes, (auto[&quot;mpg&quot;].to_numpy(), use), (&quot;Response: mpg&quot;, &quot;Response: gallons per 100 miles&quot;)):
+    f = ols(base, y); order = np.argsort(f[&quot;fit&quot;])
+    ax.scatter(f[&quot;fit&quot;], f[&quot;e&quot;] / f[&quot;s&quot;], s=9, alpha=0.4, color=&quot;#1d4ed8&quot;); ax.axhline(0, color=&quot;#0f172a&quot;, linewidth=1)
+    bins = np.array_split(order, 12)
+    ax.plot([f[&quot;fit&quot;][k].mean() for k in bins], [np.mean(f[&quot;e&quot;][k] / f[&quot;s&quot;]) for k in bins], color=&quot;#c2410c&quot;, linewidth=2.5)
+    ax.set_title(title, fontsize=10); ax.set_xlabel(&quot;fitted value&quot;)
+axes[0].set_ylabel(&quot;residual / sigma-hat&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>Breusch-Pagan (Koenker form): 41.6 on 5 df, p = 7e-08
+             estimate     SE    HC3  lower  upper
+(intercept)     0.481  0.155  0.143  0.199  0.763
+w               1.184  0.076  0.090  1.007  1.360
+hp              0.805  0.160  0.235  0.342  1.268
+year           -0.131  0.009  0.008 -0.147 -0.114
+Europe         -0.231  0.089  0.081 -0.390 -0.073
+Japan          -0.137  0.090  0.072 -0.279  0.005
+sigma-hat 0.573, R^2 0.883
+VIF: w 4.9, hp 4.5, year 1.3, Europe 1.4, Japan 1.6
+largest Cook&#x27;s distance 0.070: hi 1200d; slope of w without it 1.176</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-2-12-fig1.png" alt="البواقي المعيارية مقابل القيم الملائَمة، مع متوسطات في اثنتي عشرة مجموعة. للاستجابة mpg تشكّل متوسطات المجموعات منحنى واضحًا. وللغالونات لكل 100 ميل تبقى قرب الصفر، لكن النقاط أكثر انتشارًا إلى اليمين." loading="lazy" width="900" height="450">
+<figcaption>
+البواقي المعيارية مقابل القيم الملائَمة، مع متوسطات في اثنتي عشرة مجموعة. للاستجابة mpg تشكّل متوسطات المجموعات منحنى واضحًا. وللغالونات لكل 100 ميل تبقى قرب الصفر، لكن النقاط أكثر انتشارًا إلى اليمين.
+</figcaption>
+</figure>
+</details>
+</div>
+<p>الصورة صحيحة، لكن الانتشار غير ثابت. إحصاءة بروش–باغان 41.6 بدرجات حرية 5، و<span class="math inline">\(p &lt; 0.0001\)</span>. ولذلك نذكر أخطاء HC3 المعيارية:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">المتنبئ</th>
+<th scope="col">التقدير</th>
+<th scope="col">الخطأ المعياري</th>
+<th scope="col"><span dir="ltr" style="white-space:nowrap">HC3</span></th>
+<th scope="col">فترة 95% <span dir="ltr" style="white-space:nowrap">(HC3)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الوزن (1000 رطل)</td>
+<td>1.18</td>
+<td>0.076</td>
+<td>0.090</td>
+<td>من 1.01 إلى 1.36</td>
+</tr>
+<tr class="even">
+<td>القوة (100 حصان)</td>
+<td>0.81</td>
+<td>0.160</td>
+<td>0.235</td>
+<td>من 0.34 إلى 1.27</td>
+</tr>
+<tr class="odd">
+<td>سنة الطراز</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.13</span></td>
+<td>0.009</td>
+<td>0.008</td>
+<td>من <span dir="ltr" style="white-space:nowrap">−0.15</span> إلى <span dir="ltr" style="white-space:nowrap">−0.11</span></td>
+</tr>
+<tr class="even">
+<td>أوروبا − الولايات المتحدة</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.23</span></td>
+<td>0.089</td>
+<td>0.081</td>
+<td>من <span dir="ltr" style="white-space:nowrap">−0.39</span> إلى <span dir="ltr" style="white-space:nowrap">−0.07</span></td>
+</tr>
+<tr class="odd">
+<td>اليابان − الولايات المتحدة</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.14</span></td>
+<td>0.090</td>
+<td>0.072</td>
+<td>من <span dir="ltr" style="white-space:nowrap">−0.28</span> إلى 0.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>للقوة يكون الخطأ المعياري المعتاد أصغر مما ينبغي بنحو الثلث. وأكبر قيمة VIF هي 4.9: يشترك الوزن والقوة في كثير من المعلومات، لكن الأثرين يبقيان ظاهرين مع 392 سيارة. وأكبر مسافة كوك 0.07، ومن دون تلك السيارة يبقى ميل الوزن 1.18 كما كان. فلا توجد سيارة واحدة تحسم النتيجة.</p>
+<h3 data-number="5.4" id="answer-prediction-and-limits"><span class="header-section-number">5.4</span> الإجابة والتنبؤ والحدود</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">المتنبئات في النموذج</th>
+<th scope="col">ميل الوزن</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الوزن فقط</td>
+<td>1.73</td>
+</tr>
+<tr class="even">
+<td>الوزن والقوة</td>
+<td>1.13</td>
+</tr>
+<tr class="odd">
+<td>جميع المتنبئات</td>
+<td>1.18</td>
+</tr>
+</tbody>
+</table></div>
+<p>من دون المتنبئات الأخرى يكون الميل أكبر بنحو النصف، لأن السيارات الثقيلة أقوى أيضًا، وهي في هذا الملف أقدم.</p>
+<p>والآن سيارة وزنها 3000 رطل وقوتها 100 حصان وسنة طرازها 1976، من الولايات المتحدة. الاستهلاك الملائَم 4.84 غالون لكل 100 ميل. ويقع متوسط هذه السيارات بين 4.77 و4.91، وتقع سيارة جديدة واحدة بين 3.71 و5.97. وبالأميال للغالون يكون ذلك 20.7، ومن 16.8 إلى 27.0 لسيارة واحدة.</p>
+<p>تفترض فترة التنبؤ تساوي التباينات، وهذا هو الافتراض الذي لم يتحقق. فالانحراف المعياري للبواقي 0.35 في ثلث السيارات ذي القيم الملائَمة الأدنى، و0.74 في الثلث الأعلى. فالفترة إذن <strong>أعرض مما ينبغي للسيارات الموفِّرة وأضيق مما ينبغي للسيارات كثيرة الاستهلاك</strong>. والخطوة التالية هي المربعات الصغرى الموزونة أو نموذج للتباين.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code># Uses auto, m_use and hc3 from Sections 5.1 to 5.3 (run that code first).
+sapply(list(weight = use ~ w, with_hp = use ~ w + hp, all = formula(m_use)),
+       function(f) summary(lm(f, data = auto))$coefficients[&quot;w&quot;, 1:2])
+car &lt;- data.frame(w = 3, hp = 1, year = 0, region = &quot;USA&quot;)
+new &lt;- predict(m_use, car, interval = &quot;prediction&quot;)
+x0 &lt;- c(1, 3, 1, 0, 0, 0); q &lt;- qt(0.975, df.residual(m_use))
+rbind(mean = new[1] + c(-1, 1) * q * sqrt(drop(x0 %*% hc3 %*% x0)), one_car = new[2:3])
+rev(100 / new)                               # in mpg: lower, upper, fitted
+third &lt;- cut(rank(fitted(m_use)), 3, labels = c(&quot;low&quot;, &quot;middle&quot;, &quot;high&quot;))
+tapply(resid(m_use), third, sd)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code># Uses base, use, ols, fit, hc3, np, stats from Sections 5.1 to 5.3 (run that code first).
+for name, cols_ in {&quot;weight only&quot;: [&quot;w&quot;], &quot;weight, horsepower&quot;: [&quot;w&quot;, &quot;hp&quot;], &quot;all predictors&quot;: list(base)}.items():
+    f = ols({k: base[k] for k in cols_}, use)
+    print(f&quot;{name:19s} slope of weight {f[&#x27;b&#x27;][1]:.2f}, SE {np.sqrt(f[&#x27;cov&#x27;][1, 1]):.2f}&quot;)
+x0 = np.array([1, 3.0, 1.0, 0, 0, 0])        # 3000 lb, 100 hp, model year 1976, USA
+q = stats.t.ppf(0.975, fit[&quot;m&quot;]); centre = x0 @ fit[&quot;b&quot;]
+mean = centre + np.array([-1, 1]) * q * np.sqrt(x0 @ hc3 @ x0)
+new = centre + np.array([-1, 1]) * q * fit[&quot;s&quot;] * np.sqrt(1 + x0 @ fit[&quot;C&quot;] @ x0)
+print(f&quot;fitted {centre:.2f} gallons/100 mi; mean {mean[0]:.2f} to {mean[1]:.2f}; one car {new[0]:.2f} to {new[1]:.2f}&quot;)
+print(f&quot;in mpg: fitted {100 / centre:.1f}; one car {100 / new[1]:.1f} to {100 / new[0]:.1f}&quot;)
+light = fit[&quot;fit&quot;] &lt; np.quantile(fit[&quot;fit&quot;], 1 / 3); heavy = fit[&quot;fit&quot;] &gt; np.quantile(fit[&quot;fit&quot;], 2 / 3)
+print(f&quot;residual SD: lowest third {fit[&#x27;e&#x27;][light].std():.2f}, highest third {fit[&#x27;e&#x27;][heavy].std():.2f}&quot;)</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>weight only         slope of weight 1.73, SE 0.05
+weight, horsepower  slope of weight 1.13, SE 0.08
+all predictors      slope of weight 1.18, SE 0.08
+fitted 4.84 gallons/100 mi; mean 4.77 to 4.91; one car 3.71 to 5.97
+in mpg: fitted 20.7; one car 16.8 to 27.0
+residual SD: lowest third 0.35, highest third 0.74</code></pre>
+</details>
+</div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>التقرير في خمس جمل</strong>
+</p>
+<p>بين 392 سيارة من سنوات الطراز من 1970 إلى 1982 رافقت زيادةَ الوزن 1000 رطل زيادةٌ في الاستهلاك مقدارها 1.18 غالون لكل 100 ميل (فترة 95% من 1.01 إلى 1.36)، عند تساوي القوة وسنة الطراز والمنطقة. وغُيّرت الاستجابة من الأميال للغالون إلى استهلاك الوقود بعد فحص صورة النموذج. وتأخذ الأخطاء المعيارية التباينات غير المتساوية في الحسبان. وللتنبؤات بسيارات منفردة خطأ معتاد مقداره نحو 3 أميال للغالون، وهي للسيارات الثقيلة أقل موثوقية مما توحي به الفترة. وهذه ارتباطات بين سيارات في السوق، لا أثر إضافة وزن إلى سيارة معينة.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«يفوز النموذج صاحب أعلى <span class="math inline">\(R^2\)</span>.»</strong> — لا يمكن مقارنة <span class="math inline">\(R^2\)</span> بين استجابات مختلفة. قارن التنبؤات على مقياس واحد.</li>
+<li><strong>«تصلح الأخطاء المعيارية الحصينة التباينات غير المتساوية.»</strong> — تصلح اختبارات المعاملات وفتراتها، لا فترات التنبؤ.</li>
+<li><strong>«لاختبار RESET‏ <span class="math inline">\(p = 0.28\)</span>، إذن النموذج صحيح.»</strong> — لم يجد الاختبار دليلًا ضد الصورة. وتبقى المتغيرات الناقصة ممكنة، مثل نسب التروس أو ظروف القيادة.</li>
+<li><strong>«ضبط القوة يعطي دائمًا أثر الوزن.»</strong> — هو يجيب عن سؤال هذا الدرس. أما المصمم الذي يجعل السيارة أثقل فكثيرًا ما يغيّر المحرك أيضًا، وهذا سؤال آخر.</li>
+<li><strong>«معامل السنة <span dir="ltr" style="white-space:nowrap">−0.13</span>، إذن الزمن يحسّن السيارات.»</strong> — تمثل السنة كل ما تغير بين سنوات الطراز، ومنه نوع السيارات التي اختُبرت.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li>ابدأ من السؤال. فهو يحدد المتنبئات وما الذي يُثبَّت.</li>
+<li>اختر استجابة تكون العلاقة معها بسيطة ويكون للفروق معنى.</li>
+<li>قارن النماذج ذات الاستجابات المختلفة بتنبؤاتها بعد تحويلها إلى مقياس واحد.</li>
+<li>اذكر أي افتراض لم يتحقق، وأي النتائج تعتمد عليه.</li>
+<li>اذكر التقديرات بوحداتها وفتراتها، والاختيارات التي تمت بعد رؤية البيانات، والحدود.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> أ. تمارين مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). تنتقل الأسرة أ من سيارة 10 أميال للغالون إلى سيارة 12 ميلًا للغالون، والأسرة ب من 30 إلى 40 ميلًا للغالون. وتقود كل منهما 10,000 ميل في السنة. أيهما توفر وقودًا أكثر؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>توفر الأسرة أ <span class="math inline">\(1000 - 833 = 167\)</span> غالونًا، وتوفر الأسرة ب <span class="math inline">\(333 - 250 = 83\)</span> غالونًا. تخفي الأميال للغالون ذلك، وتُظهره الغالونات لكل 100 ميل مباشرة.</p>
+</details>
+<p><strong>أ.2</strong> (★★). لماذا لم نحذف المتغير «اليابان» مع أن فترة 95% الخاصة به تبلغ 0 بالكاد؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>المنطقة جزء من السؤال: نريد سيارات من المنطقة نفسها. وحذف متغير مؤشر واحد يدمج أيضًا اليابان مع الولايات المتحدة (الدرس 2.9)، وهذا زعم قائم بذاته. ثم إن الفترة التي تشمل 0 لا تبيّن أن الفرق 0.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> ب. تمارين رياضية</h3>
+<p><strong>ب.1</strong> (★★). ليكن <span class="math inline">\(u = a + bw\)</span> مع <span class="math inline">\(b > 0\)</span>. بيّن أن <span class="math inline">\(\text{mpg} = 100/u\)</span> متناقصة ومحدبة في <span class="math inline">\(w\)</span> حيث <span class="math inline">\(u > 0\)</span>. ماذا يعني ذلك لخط مستقيم لوئم على mpg؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>المشتقة الأولى <span class="math inline">\(-100b/u^2 &lt; 0\)</span>، والثانية <span class="math inline">\(200b^2/u^3 > 0\)</span>. فالخط المستقيم إذن منخفض أكثر مما ينبغي عند الطرفين ومرتفع أكثر مما ينبغي في الوسط، وهذا هو النمط في اللوحة اليسرى من الشكل.</p>
+</details>
+<p><strong>ب.2</strong> (★★). بيّن أن فترة التنبؤ لـ mpg تنتج عن فترة <span class="math inline">\(u\)</span> بتبديل الطرفين.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>عندما <span class="math inline">\(0 &lt; L &lt; U\)</span> يكون الحدث <span class="math inline">\(L \le u \le U\)</span> هو نفسه <span class="math display">\[100/U \le 100/u \le 100/L,\]</span> لأن <span class="math inline">\(100/u\)</span> متناقصة. وللحدثين الاحتمال نفسه. ومع <span class="math inline">\(L = 3.71\)</span> و<span class="math inline">\(U = 5.97\)</span> نحصل على 16.8 و27.0.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> ج. تمارين تطبيقية</h3>
+<p><strong>ج.1</strong> (★★). استخدم معاملات القسم 5.3 (الحد الثابت 0.481) لحساب القيمة الملائَمة لسيارة يابانية وزنها 2200 رطل وقوتها 70 حصانًا وسنة طرازها 1980.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math display">\[0.481 + 1.184\cdot2.2 + 0.805\cdot0.7\]</span> <span class="math display">\[-\ 0.131\cdot4 - 0.137 = 2.99\]</span> غالون لكل 100 ميل، أي نحو 33 ميلًا للغالون.</p>
+</details>
+<p><strong>ج.2</strong> (★★★). مع <span class="math inline">\(\hat\sigma = 0.573\)</span> و<span class="math inline">\(t = 1.966\)</span> ينبغي أن يحتوي النطاق <span class="math inline">\(\pm1.126\)</span> على نحو 95% من البواقي. وهو يحتوي في أثلاث القيم الملائَمة على 100% و95% و88%. فسّر ذلك واقترح تحسينًا.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>المجموع قريب من 95%، لكن النطاق نفسه لجميع السيارات بينما يزداد الانتشار مع القيمة الملائَمة. ومن التحسينات المربعات الصغرى الموزونة بانحراف معياري متناسب مع القيمة الملائَمة: اقسم <span class="math inline">\(u\)</span> وجميع الأعمدة، ومنها عمود الحد الثابت، على القيم الملائَمة من الملاءمة الأولى، ثم لائم من جديد. فتصبح الفترات ضيقة للسيارات الموفِّرة وعريضة للسيارات كثيرة الاستهلاك.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Breusch, T. S., &amp; Pagan, A. R. (1979). A simple test for heteroscedasticity and random coefficient variation. <em>Econometrica</em>, 47(5), 1287–1294.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Koenker, R. (1981). A note on studentizing a test for heteroscedasticity. <em>Journal of Econometrics</em>, 17(1), 107–112.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Long, J. S., &amp; Ervin, L. H. (2000). Using heteroscedasticity consistent standard errors in the linear regression model. <em>The American Statistician</em>, 54(3), 217–224.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley. — Chapter 5, Transformations and Weighting to Correct Model Inadequacies.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-2/polynomial-terms-model-specification/">→ الدرس 2.11: كثيرات الحدود</a> <a hreflang="en" class="btn" href="/courses/regression/module-3/assumptions-and-violations/">الدرس 3.1: ماذا يفعل كل افتراض ← (بالإنجليزية)</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+</style>

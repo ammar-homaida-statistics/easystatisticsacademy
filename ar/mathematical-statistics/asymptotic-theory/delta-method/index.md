@@ -158,7 +158,7 @@ N(0,[g'(\theta)]^2\sigma^2).
 <div class="card">
 <h3>أثر التحويل</h3>
 <p style="margin:0;">
-تغيّر التحويلات غير الخطية تباين المقدِّر.
+يغيّر التحويل تباين المقدِّر، حتى لو كان خطيًا: فتباين <span dir="ltr" style="white-space:nowrap">2θ̂</span> أربعة أمثال تباين <span dir="ltr" style="white-space:nowrap">θ̂</span>. وفي الدوال غير الخطية يتوقف العامل على θ.
 </p>
 </div>
 

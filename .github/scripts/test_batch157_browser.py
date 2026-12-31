@@ -67,7 +67,7 @@ class Browser157(unittest.TestCase):
         for u,want in ((RV+"continuous-random-variables/","if no single value has a positive probability"),(DI+"exponential-distribution/","rate × time"),(DI+"poisson-distribution/","it is 4.6%"),(DI+"lognormal-distribution/","1.65 times the median"),(MC,"Compare the model with data"),("/ar"+MC,"قارن النموذج بالبيانات إن وُجدت")):
             self.visit(u);self.assertIn(want," ".join(self.page.locator("main").inner_text().split()))
     def test_related_lessons_on_every_page(self):
-        """The built pages: 130 English and 130 Arabic lessons have two named links to published pages in the same language."""
+        """The built pages: 223 English and 223 Arabic lessons have two named links to published pages in the same language."""
         site=args.site.resolve();n={"en":0,"ar":0}
         for f in site.rglob("index.html"):
             t=f.read_text(encoding="utf-8");b=re.findall(r'<section class="esa-related">.*?</section>',t,re.S)
@@ -76,7 +76,7 @@ class Browser157(unittest.TestCase):
             for h,name,place in links:
                 self.assertEqual(h.startswith("/ar/"),ar);self.assertTrue((site/h.strip("/")/"index.html").is_file(),h);self.assertGreater(len(html.unescape(name).strip()),2,f);self.assertNotRegex(name,r"^\d+\. ")
                 if ar:self.assertRegex(name+place,"[\u0600-\u06ff]")
-        self.assertEqual(n,{"en":130,"ar":130})
+        self.assertEqual(n,{"en":223,"ar":223})
     def test_related_block(self):
         q=self.page
         for p,title in (("","Related lessons in other sections"),("/ar","دروس مرتبطة في أقسام أخرى")):

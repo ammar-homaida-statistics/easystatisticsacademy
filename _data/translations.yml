@@ -1514,3 +1514,12 @@
 - id: codelab-cluster-bootstrap
   en: /code-lab/advanced/resampling/cluster-bootstrap/
   ar: /ar/code-lab/advanced/resampling/cluster-bootstrap/
+- id: course-interaction-terms
+  en: /courses/regression/module-2/interaction-terms/
+  ar: /ar/courses/regression/module-2/interaction-terms/
+- id: course-polynomial-terms-model-specification
+  en: /courses/regression/module-2/polynomial-terms-model-specification/
+  ar: /ar/courses/regression/module-2/polynomial-terms-model-specification/
+- id: course-multiple-regression-case-study
+  en: /courses/regression/module-2/case-study/
+  ar: /ar/courses/regression/module-2/case-study/

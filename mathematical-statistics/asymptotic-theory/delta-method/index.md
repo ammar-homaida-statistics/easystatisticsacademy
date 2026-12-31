@@ -194,7 +194,7 @@ The variance of the limit is scaled by the square of the derivative.
 <div class="card">
 <h3>Transformation effect</h3>
 <p style="margin:0;">
-Nonlinear transformations change estimator variance.
+A transformation changes the variance of the estimator, also a linear one: 2θ̂ has four times the variance of θ̂. For nonlinear functions the factor depends on θ.
 </p>
 </div>
 

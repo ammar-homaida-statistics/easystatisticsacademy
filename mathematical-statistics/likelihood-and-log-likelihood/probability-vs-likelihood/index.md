@@ -133,13 +133,13 @@ translation_pair: probability-vs-likelihood
       <tbody>
         <tr><th scope="row">Fixed</th><td>θ</td><td>the data</td></tr>
         <tr><th scope="row">Varies</th><td>the data</td><td>θ</td></tr>
-        <tr><th scope="row">Total over what varies</th><td>1</td><td>any positive number</td></tr>
+        <tr><th scope="row">Total over what varies</th><td>1</td><td>any positive number, or infinite</td></tr>
         <tr><th scope="row">Question</th><td>Which data does this θ produce?</td><td>Which θ explains these data?</td></tr>
       </tbody>
     </table>
   </div>
   <p>
-    In the example, the area under L(p) for p from 0 to 1 is 1/11 = 0.091, not 1. So the likelihood is <strong>not</strong> a probability distribution for the parameter.
+    In the example, the area under L(p) for p from 0 to 1 is 1/11 = 0.091, not 1. So the likelihood is <strong>not</strong> a probability distribution for the parameter. The area can even be infinite: for one observation x from Uniform(0, θ) the likelihood is 1/θ for θ ≥ x, and its total has no limit.
   </p>
   <div class="card">
     <strong>Common mistake.</strong> “The likelihood of p = 0.7 is 0.267, so p = 0.7 has probability 26.7%.” The number 0.267 is the probability of the data if p = 0.7. A probability for the parameter needs a prior distribution, as in <a href="/mathematical-statistics/alternative-estimation-methods/bayesian-point-estimation-preview/">Bayesian estimation</a>.

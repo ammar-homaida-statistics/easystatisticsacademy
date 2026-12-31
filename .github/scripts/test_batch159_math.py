@@ -56,7 +56,7 @@ class ArabicLessons(unittest.TestCase):
     def both(self):
         for l in LESSONS:yield l,raw(M2[1:]+l+"/index.html"),raw("ar"+M2+l+"/index.html")
     def test_pairs_and_links(self):
-        rows=pairs(ROOT);home=page("/ar/");hub=page("/ar"+M2);self.assertIn("الدروس من 2.1 إلى 2.9",hub);chain=["inference-coefficients",*LESSONS]
+        rows=pairs(ROOT);home=page("/ar/");hub=page("/ar"+M2);self.assertIn("الدروس من 2.1 إلى 2.12",hub);chain=["inference-coefficients",*LESSONS]
         for a,b in zip(chain,chain[1:]):self.assertIn('<a class="btn" href="/ar%s%s/">التالي'%(M2,b),raw("ar"+M2+a+"/index.html"));self.assertIn('<a class="btn btn-outline" href="/ar%s%s/">→'%(M2,a),raw("ar"+M2+b+"/index.html"))
         for l,e,a in self.both():
             u=M2+l+"/";self.assertIn(("course-"+l,u,"/ar"+u),rows);self.assertEqual((front(e,"translation_pair"),front(a,"translation_pair")),("course-"+l,)*2);self.assertEqual((front(a,"lang"),front(a,"permalink")),("ar","/ar"+u));self.assertTrue(70<=len(front(a,"description"))<=200)

@@ -24,7 +24,7 @@ lang: ar
 <p><a href="/ar/learning-paths/intermediate/">مسار التعلّم المتوسط</a></p>
 <p><a href="/ar/learning-paths/advanced/">مسار التعلّم المتقدم</a></p>
 <p><a href="/ar/software/"><strong>قسم البرمجيات الإحصائية — صفحة القسم بسبعة أدلة</strong></a></p>
-<p><a href="/ar/glossary/"><strong>مسرد المصطلحات الإحصائية — 127 مصطلحًا بالعربية والإنجليزية مع بحث</strong></a></p>
+<p><a href="/ar/glossary/"><strong>مسرد المصطلحات الإحصائية — 139 مصطلحًا بالعربية والإنجليزية مع بحث</strong></a></p>
 <p><a href="/ar/software/import-to-description/"><strong>البرمجيات، الدليل 1 — من ملف CSV إلى الوصف في R وPython</strong></a></p>
 <p><a href="/ar/software/compare-two-groups/"><strong>البرمجيات، الدليل 2 — مقارنة مجموعتين في R وPython</strong></a></p>
 <p><a href="/ar/software/two-categorical-variables/"><strong>البرمجيات، الدليل 3 — متغيران فئويان في R وPython</strong></a></p>
@@ -119,6 +119,9 @@ lang: ar
 <p><a href="/ar/courses/regression/module-2/hypothesis-tests-model-comparison/">مقرر الانحدار، الدرس 2.7 — اختبارات الفرضيات ومقارنة النماذج</a></p>
 <p><a href="/ar/courses/regression/module-2/anova-sums-of-squares/">مقرر الانحدار، الدرس 2.8 — جدول تحليل التباين ومجاميع المربعات</a></p>
 <p><a href="/ar/courses/regression/module-2/categorical-predictors/">مقرر الانحدار، الدرس 2.9 — المتنبئات الفئوية</a></p>
+<p><a href="/ar/courses/regression/module-2/interaction-terms/">مقرر الانحدار، الدرس 2.10 — حدود التفاعل</a></p>
+<p><a href="/ar/courses/regression/module-2/polynomial-terms-model-specification/">مقرر الانحدار، الدرس 2.11 — كثيرات الحدود وتوصيف النموذج</a></p>
+<p><a href="/ar/courses/regression/module-2/case-study/">مقرر الانحدار، الدرس 2.12 — دراسة حالة: الوزن واستهلاك الوقود</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/">وحدة الانحدار الخطي البسيط — صفحة الوحدة بتسعة دروس عربية</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/what-is-regression/">ما الانحدار؟ — درس عربي يفتتح الانحدار الخطي البسيط</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/regression-equation/">معادلة الانحدار الخطي البسيط — درس عربي في مكوناتها ومعانيها</a></p>

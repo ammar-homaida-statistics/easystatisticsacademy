@@ -112,13 +112,13 @@ math: true
       <tbody>
         <tr><th scope="row">الثابت</th><td><span dir="ltr" style="white-space:nowrap">θ</span></td><td>البيانات</td></tr>
         <tr><th scope="row">المتغير</th><td>البيانات</td><td><span dir="ltr" style="white-space:nowrap">θ</span></td></tr>
-        <tr><th scope="row">المجموع على ما يتغير</th><td>1</td><td>أي عدد موجب</td></tr>
+        <tr><th scope="row">المجموع على ما يتغير</th><td>1</td><td>أي عدد موجب، أو ما لا نهاية</td></tr>
         <tr><th scope="row">السؤال</th><td>أي بيانات تولّدها هذه القيمة من <span dir="ltr" style="white-space:nowrap">θ</span>؟</td><td>أي قيمة من <span dir="ltr" style="white-space:nowrap">θ</span> تفسر هذه البيانات؟</td></tr>
       </tbody>
     </table>
   </div>
   <p>
-    في المثال، المساحة تحت <span dir="ltr" style="white-space:nowrap">L(p)</span> عندما تتغير <span dir="ltr" style="white-space:nowrap">p</span> من 0 إلى 1 هي <span dir="ltr" style="white-space:nowrap">1/11 = 0.091</span>، لا 1. فالإمكان <strong>ليس</strong> توزيعًا احتماليًا للمعلمة.
+    في المثال، المساحة تحت <span dir="ltr" style="white-space:nowrap">L(p)</span> عندما تتغير <span dir="ltr" style="white-space:nowrap">p</span> من 0 إلى 1 هي <span dir="ltr" style="white-space:nowrap">1/11 = 0.091</span>، لا 1. فالإمكان <strong>ليس</strong> توزيعًا احتماليًا للمعلمة. وقد تكون المساحة غير منتهية: لمشاهدة واحدة x من <span dir="ltr" style="white-space:nowrap">Uniform(0, θ)</span> يكون الإمكان <span dir="ltr" style="white-space:nowrap">1/θ</span> عندما <span dir="ltr" style="white-space:nowrap">θ ≥ x</span>، ولا حد لمجموعه.
   </p>
   <div class="card">
     <strong>خطأ شائع.</strong> «إمكان <span dir="ltr" style="white-space:nowrap">p = 0.7</span> هو 0.267، إذن احتمال أن يكون <span dir="ltr" style="white-space:nowrap">p = 0.7</span> هو 26.7%.» العدد 0.267 هو احتمال البيانات إذا كان <span dir="ltr" style="white-space:nowrap">p = 0.7</span>. أما احتمال المعلمة فيحتاج إلى توزيع قبلي، كما في <a href="/ar/mathematical-statistics/alternative-estimation-methods/bayesian-point-estimation-preview/">درس التقدير البايزي</a>.

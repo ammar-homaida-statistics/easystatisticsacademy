@@ -136,7 +136,7 @@ class Shared(unittest.TestCase):
     TERMS=("variance-inflation-factor","dummy-variable","mediator","collider","link-function","overdispersion","robust-standard-error","underfitting","adjusted-r-squared","aic","bic","cross-validation")
     def test_glossary(self):
         for p in ("","/ar"):
-            t=page(p+"/glossary/");[self.assertEqual(t.count('<div id="%s">'%i),1,i) for i in self.TERMS];self.assertEqual(len(re.findall(r'<div id="[a-z0-9-]+"><dt>',t)),127);self.assertNotRegex(text(t),r"\b103\b")
+            t=page(p+"/glossary/");[self.assertEqual(t.count('<div id="%s">'%i),1,i) for i in self.TERMS];self.assertEqual(len(re.findall(r'<div id="[a-z0-9-]+"><dt>',t)),139);self.assertNotRegex(text(t),r"\b103\b")
     def test_arabic_footer_and_header(self):
         f=raw("_includes/footer.html");l=raw("_layouts/default.html");h=raw("_includes/header.html")
         for en,ar in (("Educational content","محتوى تعليمي"),("Social media","وسائل التواصل"),("YouTube (opens","يوتيوب"),("LinkedIn (opens","لينكدإن"),("Facebook (opens","فيسبوك")):self.assertRegex(f,r'\{%% if page\.lang == "ar" %%\}%s[^{]*\{%% else %%\}%s'%(ar,re.escape(en)))

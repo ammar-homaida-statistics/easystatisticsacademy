@@ -28,7 +28,7 @@ paths_styles: true
 <section class="section" id="module-2-lessons">
   <div class="section-head">
     <h2>الدروس</h2>
-    <p>المتطلبات: الوحدة 1 وأساسيات الجبر الخطي. والمثال المستمر هو بيانات Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span>. الدروس من 2.1 إلى 2.9 متاحة بالعربية والإنجليزية، وبقية الدروس بالإنجليزية حتى الآن.</p>
+    <p>المتطلبات: الوحدة 1 وأساسيات الجبر الخطي. والمثال المستمر هو بيانات Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span>. الدروس من 2.1 إلى 2.12 متاحة بالعربية والإنجليزية.</p>
   </div>
 
   <div class="grid grid-3">
@@ -99,22 +99,22 @@ paths_styles: true
     <div class="card">
       <h3>2.10 حدود التفاعل</h3>
       <p>ميول مختلفة لمجموعات مختلفة، والتفاعلات المتصلة، والتمركز، ومبدأ التسلسل الهرمي.</p>
-      <p class="muted-mini">الحالة: متاح بالإنجليزية</p>
-      <a class="card-foot" href="/courses/regression/module-2/interaction-terms/" hreflang="en">افتح الدرس (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: متاح</p>
+      <a class="card-foot" href="/ar/courses/regression/module-2/interaction-terms/">افتح الدرس ←</a>
     </div>
 
     <div class="card">
-      <h3>2.11 الحدود كثيرة الحدود وتوصيف النموذج</h3>
+      <h3>2.11 كثيرات الحدود وتوصيف النموذج</h3>
       <p>الانحناء، وتحويلات المتنبئات، وحذف المتغيرات مقابل إضافتها.</p>
-      <p class="muted-mini">الحالة: متاح بالإنجليزية</p>
-      <a class="card-foot" href="/courses/regression/module-2/polynomial-terms-model-specification/" hreflang="en">افتح الدرس (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: متاح</p>
+      <a class="card-foot" href="/ar/courses/regression/module-2/polynomial-terms-model-specification/">افتح الدرس ←</a>
     </div>
 
     <div class="card">
       <h3>2.12 دراسة حالة</h3>
       <p>تحليل كامل بالانحدار المتعدد لبيانات Auto MPG في R وPython.</p>
-      <p class="muted-mini">الحالة: متاح بالإنجليزية</p>
-      <a class="card-foot" href="/courses/regression/module-2/case-study/" hreflang="en">افتح الدرس (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: متاح</p>
+      <a class="card-foot" href="/ar/courses/regression/module-2/case-study/">افتح الدرس ←</a>
     </div>
 
   </div>

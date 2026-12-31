@@ -97,7 +97,7 @@ class Browser155(unittest.TestCase):
         for u,want in (("/courses/","Course overview"),)+tuple(("/courses/regression/module-%d/"%k,"Unit overview") for k in (1,2,3,4)):self.assertEqual([d["learningResourceType"] for d in self.data(u) if d["@type"]=="LearningResource"],[want],u)
         for p,lang in (("","en"),("/ar","ar")):
             c=[d for d in self.data(p+"/courses/regression/") if d["@type"]=="Course"];self.assertEqual(len(c),1);self.assertEqual((c[0]["inLanguage"],c[0]["url"],c[0]["provider"]["name"]),(lang,"https://easystatisticsacademy.com"+p+"/courses/regression/","EasyStatisticsAcademy"))
-            g=[d for d in self.data(p+"/glossary/") if d["@type"]=="DefinedTermSet"];self.assertEqual(len(g),1);T=g[0]["hasDefinedTerm"];self.assertEqual(len(T),127);self.assertTrue(all(x["name"] and "<" not in x["name"] for x in T))
+            g=[d for d in self.data(p+"/glossary/") if d["@type"]=="DefinedTermSet"];self.assertEqual(len(g),1);T=g[0]["hasDefinedTerm"];self.assertEqual(len(T),139);self.assertTrue(all(x["name"] and "<" not in x["name"] for x in T))
             self.visit(p+"/glossary/");self.assertEqual([x["url"].split("#")[1] for x in T],self.page.locator("#esa-gloss dl > div").evaluate_all("e=>e.map(x=>x.id)"))
         self.assertFalse([d for d in self.data(COURSE[0]) if d["@type"] in ("Course","DefinedTermSet")])
 
