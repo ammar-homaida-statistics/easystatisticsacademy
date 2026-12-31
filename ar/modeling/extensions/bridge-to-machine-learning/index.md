@@ -56,6 +56,7 @@ translation_pair: ext-bridge-to-machine-learning
 <p>ظهر كثير من الأفكار الجوهرية لتعلم الآلة خلال مسار التعلم هذا.</p>
 <div class="table-wrap">
 <table>
+<caption>مفاهيم إحصائية وأسماؤها في تعلم الآلة</caption>
 <thead><tr><th scope="col">المفهوم الإحصائي</th><th scope="col">المقابل في تعلم الآلة</th></tr></thead>
 <tbody>
 <tr><td>المتنبئات</td><td>السمات (features)</td></tr>
@@ -125,6 +126,7 @@ translation_pair: ext-bridge-to-machine-learning
 <p>يختار المحللون الجيدون الطرائق التي تناسب أهدافهم.</p>
 <div class="table-wrap">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>الأهداف والنماذج المفضلة عادةً لها</caption>
 <thead><tr><th scope="col">الهدف</th><th scope="col">التفضيل الشائع</th></tr></thead>
 <tbody>
 <tr><td>التفسير</td><td>نماذج إحصائية أبسط</td></tr>

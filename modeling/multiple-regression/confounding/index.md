@@ -369,6 +369,7 @@ translation_pair: mr-confounding
     <div class="table-wrap">
 
       <table style="display:table;min-width:0;white-space:normal">
+<caption>Roles of a third variable and whether to adjust</caption>
 
         <thead>
           <tr>

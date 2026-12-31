@@ -272,6 +272,7 @@ translation_pair: aic-bic
     <div class="table-wrap">
 
       <table>
+<caption>AIC and BIC of three models</caption>
 
         <thead>
           <tr>
@@ -346,6 +347,7 @@ translation_pair: aic-bic
     <div class="table-wrap">
 
       <table>
+<caption>AIC and BIC compared</caption>
 
         <thead>
           <tr>

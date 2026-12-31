@@ -450,6 +450,7 @@ translation_pair: diagnostic-workflow
     <div class="table-wrap">
 
       <table>
+<caption>Diagnostic areas and the question for each</caption>
 
         <thead>
           <tr>

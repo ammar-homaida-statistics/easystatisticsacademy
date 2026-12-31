@@ -117,6 +117,7 @@ Y = \beta_0 + \beta_1 X + \varepsilon
 <p>فهناك إذن سؤالان مختلفان يحسن الفصل بينهما:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="الخطية في المعاملات والاستقامة في X">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>الخطية في المعاملات والاستقامة في X</caption>
 <thead><tr><th scope="col">متوسط Y</th><th scope="col">خطي في المعاملات؟</th><th scope="col">خط مستقيم في X؟</th></tr></thead>
 <tbody>
 <tr><th scope="row" dir="ltr">β₀ + β₁X</th><td>نعم</td><td>نعم</td></tr>

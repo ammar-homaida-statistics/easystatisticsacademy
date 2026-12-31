@@ -59,6 +59,7 @@ translation_pair: slr-intercept
 <p>ويتحكم الحد الثابت في موضع بدايته.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="دور كل من الحد الثابت والميل">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>دور الحد الثابت ودور الميل</caption>
 <thead><tr><th scope="col">المعلمة</th><th scope="col">الدور</th></tr></thead>
 <tbody>
 <tr><td>الحد الثابت (β₀)</td><td>المستوى الأساسي</td></tr>

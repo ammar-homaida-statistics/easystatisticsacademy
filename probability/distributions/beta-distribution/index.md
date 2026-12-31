@@ -542,6 +542,7 @@ translation_pair: beta-distribution
     <div class="table-wrap">
 
       <table>
+<caption>Distributions related to the beta distribution</caption>
 
         <thead>
 

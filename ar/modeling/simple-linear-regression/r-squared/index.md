@@ -49,6 +49,7 @@ math: true
 <p>ويُعبَّر عن معامل التحديد غالبًا بنسبة عشرية أو مئوية.</p>
 <div class="table-wrap">
 <table>
+<caption>معنى قيم معامل التحديد</caption>
 <thead><tr><th scope="col">قيمة R²</th><th scope="col">التفسير</th></tr></thead>
 <tbody>
 <tr><td>0</td><td>لا يفسّر شيئًا من التغير</td></tr>
@@ -72,6 +73,7 @@ math: true
 <p>وهو حصة لا مقدار. فقد يقترن حجم الخطأ نفسه بمعامل تحديد مرتفع أو منخفض، كما يتبين أدناه.</p>
 <div class="table-wrap">
 <table>
+<caption>التباين المفسَّر وغير المفسَّر</caption>
 <thead><tr><th scope="col">المكوّن</th><th scope="col">المعنى</th></tr></thead>
 <tbody>
 <tr><td>التغير المفسَّر</td><td>يلتقطه نموذج الانحدار</td></tr>
@@ -171,6 +173,7 @@ math: true
 <p>فالميل والأخطاء جزء فقط من هذه الصيغة. ولانتشار X الأهمية نفسها. لنأخذ درجات امتحان تتبع 30 + 4 × الساعات، بانحراف معياري للأخطاء قدره 8، ولندرس ثلاث مجموعات من الطلاب تتوزع ساعاتهم بانتظام على مدى مختلف:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="معامل التحديد لثلاثة مديات من ساعات الدراسة">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>معامل التحديد لثلاثة مديات من ساعات الدراسة</caption>
 <thead><tr><th scope="col">ساعات الدراسة</th><th scope="col">الميل</th><th scope="col">انحراف الأخطاء</th><th scope="col">R²</th></tr></thead>
 <tbody>
 <tr><th scope="row">من 5 إلى 8</th><td>4</td><td>8</td><td>15.8%</td></tr>

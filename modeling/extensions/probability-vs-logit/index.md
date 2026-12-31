@@ -225,6 +225,7 @@ translation_pair: ext-probability-vs-logit
     <div class="table-wrap">
 
       <table>
+<caption>Meaning of values on the probability scale</caption>
 
         <thead>
           <tr>
@@ -279,6 +280,7 @@ translation_pair: ext-probability-vs-logit
     <div class="table-wrap">
 
       <table>
+<caption>Probabilities and their approximate logits</caption>
 
         <thead>
           <tr>

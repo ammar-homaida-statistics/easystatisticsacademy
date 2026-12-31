@@ -1,0 +1,525 @@
+---
+layout: default
+title: "الحالات المؤثرة — مقرر الانحدار، الدرس 3.3"
+description: "درس بمستوى جامعي في الحالات المؤثرة: DFBETAS وDFFITS ومسافة كوك وحذف مجموعة من الحالات، مع اشتقاقات ومثال من بيانات السيارات في R وPython."
+permalink: /ar/courses/regression/module-3/influential-cases/
+lang: ar
+sidebar: false
+math: true
+learning_resource: true
+translation_pair: course-influential-cases
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span> <span class="badge">تحليل الانحدار</span> <span class="badge">الوحدة 3 · التشخيص</span> <span class="badge">الدرس 3.3</span>
+    </div>
+    <h1>الدرس 3.3 — الحالات المؤثرة</h1>
+    <p><a href="/courses/regression/module-3/influential-cases/" lang="en" dir="ltr">English version</a></p>
+    <p class="lead">بأي قدر تغيّر حالة واحدة أو مجموعة من الحالات النتائج، وما الذي ينبغي فعله حيال ذلك.</p>
+    <p class="muted-mini">المستوى: متوسط · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: الدروس 2.5 و2.12 و3.2 · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-3/">دروس الوحدة 3</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-3-3.py">نص Python البرمجي</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-3-3.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example">مثال محلول</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تحسب كيف تغيّر حالة واحدة كل معامل، من دون ملاءمة ثانية؛</li>
+<li>تقرأ DFBETAS وDFFITS ومسافة كوك، وتذكر العلاقة بينها؛</li>
+<li>تشرح لماذا لا تُعد مسافة كوك إحصاءة اختبار؛</li>
+<li>تجد مجموعة من الحالات يخفي بعضها بعضًا؛</li>
+<li>تقرر ما الذي تفعله بحالة مؤثرة.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>وجد الدرس 3.2 حالات غير معتادة في اتجاهين. فلسيارة <span dir="ltr" style="white-space:nowrap">Buick Estate Wagon</span> رفع كبير، ولسيارة <span dir="ltr" style="white-space:nowrap">Hi 1200D</span> بقية كبيرة. ولا تجيب أي من الحقيقتين وحدها عما نريد معرفته: <strong>هل كانت الاستنتاجات ستتغير من دون هذه الحالة؟</strong></p>
+<p>يقيس هذا الدرس ذلك التغير مباشرة. ويبيّن أيضًا حدود النظر إلى حالة واحدة في كل مرة. ففي بيانات السيارات تبدو أربع شاحنات غير ضارة واحدة واحدة، لكنها معًا تحرّك معامل القدرة الحصانية بأكثر من خطأ معياري واحد.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{C}\)</span></td>
+<td><span class="math inline">\((\mathbf{X}^\top\mathbf{X})^{-1}\)</span>، بعناصر القطر <span class="math inline">\(c_{jj}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(h_{ii},\ r_i,\ t_i\)</span></td>
+<td>الرفع والبقية المعيارية الداخلية والخارجية (الدرس 3.2)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(m\)</span></td>
+<td>درجات حرية البواقي <span class="math inline">\(n - p - 1\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\hat{\boldsymbol\beta}_{(i)},\ \hat\sigma_{(i)}\)</span></td>
+<td>التقديرات من البيانات من دون الحالة <span class="math inline">\(i\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(G\)</span></td>
+<td>مجموعة من الحالات؛ و<span class="math inline">\(\mathbf{X}_G\)</span> و<span class="math inline">\(\mathbf{e}_G\)</span> صفوفها وبواقيها</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(D_i\)</span></td>
+<td>مسافة كوك للحالة <span class="math inline">\(i\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>الافتراضات المستخدمة في هذا الدرس</strong>
+</p>
+<p>جميع صيغ الحالات المحذوفة علاقات جبرية لا تحتاج إلا إلى A0. أما مقارنة <span class="math inline">\(D_i\)</span> بمنطقة ثقة في القسم 4.3 فتستخدم <span dir="ltr" style="white-space:nowrap">A1–A4</span>.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<h3 data-number="4.1" id="change-in-the-coefficients"><span class="header-section-number">4.1</span> التغير في المعاملات</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 3.3.1 (حذف حالة واحدة)</strong>
+</p>
+<p>إذا كان <span class="math inline">\(h_{ii} &lt; 1\)</span> فإن <span class="math display">\[\hat{\boldsymbol\beta} - \hat{\boldsymbol\beta}_{(i)} = \frac{e_i}{1 - h_{ii}}\,\mathbf{C}\mathbf{x}_i.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>بيّن الدرس 3.2 أن وضع <span class="math inline">\(\hat y_{(i)}\)</span> مكان <span class="math inline">\(y_i\)</span> وملاءمة جميع الحالات يعطي <span class="math inline">\(\hat{\boldsymbol\beta}_{(i)}\)</span>. والمقدِّر <span class="math inline">\(\mathbf{C}\mathbf{X}^\top\mathbf{y}\)</span> خطي في <span class="math inline">\(\mathbf{y}\)</span>، وتدخل <span class="math inline">\(y_i\)</span> فيه عبر <span class="math inline">\(\mathbf{C}\mathbf{x}_i\)</span>. إذن الفرق هو <span class="math display">\[\mathbf{C}\mathbf{x}_i\,(y_i - \hat y_{(i)}),\]</span> و<span class="math inline">\(y_i - \hat y_{(i)} = e_i/(1 - h_{ii})\)</span>.</p>
+</details>
+<p>التغير هو حاصل ضرب بقية في اتجاه. والحالة التي لها <span class="math inline">\(e_i = 0\)</span> لا تغيّر أي معامل، مهما كبر رفعها. ولمقارنة معاملات بوحدات مختلفة اقسم على خطأ معياري: <span class="math display">\[\mathrm{DFBETAS}_{ij} = \frac{\hat\beta_j - \hat\beta_{j(i)}}{\hat\sigma_{(i)}\sqrt{c_{jj}}}.\]</span> وتعني القيمة 0.5 أن الحالة تحرّك المعامل بنحو نصف خطأ معياري. وهناك قيمة واحدة لكل حالة ولكل معامل.</p>
+<h3 data-number="4.2" id="change-in-the-fit"><span class="header-section-number">4.2</span> التغير في القيمة الملائَمة</h3>
+<p>بضرب النظرية 3.3.1 في <span class="math inline">\(\mathbf{x}_i^\top\)</span> نحصل على التغير في القيمة الملائَمة للحالة نفسها، <span class="math inline">\(h_{ii}e_i/(1 - h_{ii})\)</span>. وبوحدات خطئه المعياري يكون <span class="math display">\[\mathrm{DFFITS}_i = t_i\sqrt{\frac{h_{ii}}{1 - h_{ii}}}.\]</span> وتُظهر الصيغة مكوّني التأثير: استجابة غير معتادة (<span class="math inline">\(t_i\)</span>) ومتنبئات غير معتادة (<span class="math inline">\(h_{ii}\)</span>). وإذا كان أحدهما قريبًا من الصفر فحاصل الضرب كذلك.</p>
+<h3 data-number="4.3" id="cooks-distance"><span class="header-section-number">4.3</span> مسافة كوك</h3>
+<p>جمع <span dir="ltr" style="white-space:nowrap">Cook (1977)</span> التغيرات في جميع المعاملات في عدد واحد: <span class="math display">\[D_i = \frac{\mathbf{d}_i^\top(\mathbf{X}^\top\mathbf{X})\,\mathbf{d}_i}{(p + 1)\,\hat\sigma^2},\]</span> حيث <span class="math inline">\(\mathbf{d}_i = \hat{\boldsymbol\beta} - \hat{\boldsymbol\beta}_{(i)}\)</span>.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 3.3.2 (مسافة كوك من ملاءمة واحدة)</strong>
+</p>
+<p><span class="math display">\[D_i = \frac{r_i^2}{p + 1}\cdot\frac{h_{ii}}{1 - h_{ii}}.\]</span> وهي أيضًا مجموع مربعات تغيرات جميع القيم الملائَمة التي عددها <span class="math inline">\(n\)</span>، مقسومًا على <span class="math inline">\((p + 1)\hat\sigma^2\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>بحسب النظرية 3.3.1 يكون <span class="math display">\[\mathbf{d}_i^\top\mathbf{X}^\top\mathbf{X}\,\mathbf{d}_i = \frac{e_i^2\,\mathbf{x}_i^\top\mathbf{C}\mathbf{x}_i}{(1 - h_{ii})^2} = \frac{e_i^2\,h_{ii}}{(1 - h_{ii})^2}.\]</span> عوّض <span class="math inline">\(e_i^2 = r_i^2\,\hat\sigma^2(1 - h_{ii})\)</span>. وتصح العبارة الثانية لأن الطرف الأيسر هو <span class="math inline">\(\lVert\mathbf{X}\mathbf{d}_i\rVert^2\)</span>.</p>
+</details>
+<p>تحتوي <span class="math inline">\(D_i\)</span> وDFFITS على المعلومات نفسها تقريبًا: فـ <span class="math inline">\(D_i\)</span> هي <span class="math inline">\(\mathrm{DFFITS}_i^2/(p + 1)\)</span>، إلا أنها تستخدم <span class="math inline">\(\hat\sigma\)</span> بدلًا من <span class="math inline">\(\hat\sigma_{(i)}\)</span>. وليس لـ <span class="math inline">\(D_i\)</span> إشارة.</p>
+<p><strong>متى تكون القيمة كبيرة؟</strong> تحتوي منطقة الثقة المشتركة لـ <span class="math inline">\(\boldsymbol\beta\)</span> على جميع قيم <span class="math inline">\(\boldsymbol\beta\)</span> التي لا تزيد مسافتها، مقيسة بالطريقة نفسها، على مئين من <span class="math inline">\(F_{p+1,\,m}\)</span>. فإذا ساوت <span class="math inline">\(D_i\)</span> وسيط هذا التوزيع نقل حذف الحالة التقدير إلى حافة منطقة 50%. ومع ثلاثة معاملات أو أكثر يقع الوسيط تقريبًا بين 0.8 و1، فتُعد <span class="math inline">\(D_i &gt; 1\)</span> علامة شائعة على مشكلة جدية.</p>
+<p>هذا مقياس وليس اختبارًا. فلا تتبع <span class="math inline">\(D_i\)</span> توزيع <span class="math inline">\(F\)</span>، ولا تقابلها قيمة <span class="math inline">\(p\)</span>. وهناك حدود أخرى هي <span class="math inline">\(4/n\)</span> لـ <span class="math inline">\(D_i\)</span>، و<span class="math inline">\(2\sqrt{(p + 1)/n}\)</span> لـ DFFITS و<span class="math inline">\(2/\sqrt n\)</span> لـ DFBETAS <span dir="ltr">(Belsley, Kuh &amp; Welsch, 1980)</span>. وهي تصغر عندما تكبر <span class="math inline">\(n\)</span>، فتختار دائمًا جزءًا من البيانات لنظرة أدق. ولا تقول إن هذه الحالات مشكلة.</p>
+<h3 data-number="4.4" id="groups-of-cases"><span class="header-section-number">4.4</span> مجموعات من الحالات</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 3.3.3 (حذف مجموعة)</strong>
+</p>
+<p>ليكن <span class="math inline">\(\mathbf{H}_G\)</span> الجزء من مصفوفة القبعة الذي يخص الحالات في <span class="math inline">\(G\)</span>. إذا كانت <span class="math inline">\(\mathbf{I} - \mathbf{H}_G\)</span> قابلة للعكس فإن التغير في المعاملات هو <span class="math display">\[\mathbf{C}\mathbf{X}_G^\top(\mathbf{I} - \mathbf{H}_G)^{-1}\mathbf{e}_G.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>استخدم حجة النظرية 3.3.1 لجميع الحالات في <span class="math inline">\(G\)</span> دفعة واحدة. إذا احتوى <span class="math inline">\(\mathbf{u}\)</span> على أخطاء التنبؤ بها من الحالات الأخرى فإن <span class="math inline">\(\mathbf{u} - \mathbf{H}_G\mathbf{u} = \mathbf{e}_G\)</span>. حُلّ المعادلة لإيجاد <span class="math inline">\(\mathbf{u}\)</span> واضرب في <span class="math inline">\(\mathbf{C}\mathbf{X}_G^\top\)</span>.</p>
+</details>
+<p>هذا التغير <strong>ليس</strong> مجموع التغيرات المنفردة. فالحالات المتشابهة يسند بعضها بعضًا: عندما تُحذف واحدة تُبقي الأخريات الملاءمة في مكانها. فلكل منها <span class="math inline">\(D_i\)</span> صغيرة، وللمجموعة قيمة كبيرة. وهذا هو <strong>الحجب</strong> مرة أخرى، كما في الدرس 3.2.</p>
+<p>مع 392 سيارة هناك 76,636 زوجًا، ومن المستحيل تجربة جميع المجموعات. وعمليًا تأتي المجموعة من معرفة البيانات: المصدر نفسه، أو اليوم نفسه، أو نوع المركبة نفسه.</p>
+<h3 data-number="4.5" id="what-to-do"><span class="header-section-number">4.5</span> ماذا نفعل بحالة مؤثرة؟</h3>
+<ul>
+<li>افحصها. يُصحَّح خطأ البيانات، فإن تعذر ذلك حُذفت الحالة وذُكر الحذف في التقرير.</li>
+<li>إذا كانت القيمة صحيحة فاسأل هل ينطبق النموذج على هذه الحالة. فربما كان هناك متنبئ مفقود.</li>
+<li>إذا لم يوجد سبب لحذفها فأبقِها. واذكر كيف يتغير الاستنتاج من دونها.</li>
+<li>لا تحذف حالات لأنها تُضعف نتيجة. فالأخطاء المعيارية للبيانات المختصرة لا تعلم بهذا الاختيار.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> مثال محلول</h2>
+<h3 data-number="5.1" id="three-measures"><span class="header-section-number">5.1</span> ثلاثة مقاييس لنموذج السيارات</h3>
+<p>نستخدم نموذج الدرس 2.12 مرة أخرى: الغالونات لكل 100 ميل على الوزن والقدرة الحصانية وسنة الطراز والمنطقة.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">السيارة</th>
+<th scope="col">الرفع</th>
+<th scope="col"><span class="math inline">\(t\)</span></th>
+<th scope="col"><span class="math inline">\(D\)</span></th>
+<th scope="col"><span dir="ltr" style="white-space:nowrap">DFFITS</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span dir="ltr" style="white-space:nowrap">Hi 1200D</span></td>
+<td>0.018</td>
+<td>4.88</td>
+<td>0.070</td>
+<td>0.67</td>
+</tr>
+<tr class="even">
+<td><span dir="ltr" style="white-space:nowrap">Oldsmobile Omega</span></td>
+<td>0.022</td>
+<td>4.39</td>
+<td>0.067</td>
+<td>0.65</td>
+</tr>
+<tr class="odd">
+<td><span dir="ltr" style="white-space:nowrap">Pontiac Grand Prix</span></td>
+<td>0.049</td>
+<td><span dir="ltr" style="white-space:nowrap">−2.78</span></td>
+<td>0.066</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.63</span></td>
+</tr>
+<tr class="even">
+<td><span dir="ltr" style="white-space:nowrap">Chevy C20</span></td>
+<td>0.022</td>
+<td>3.48</td>
+<td>0.043</td>
+<td>0.52</td>
+</tr>
+</tbody>
+</table></div>
+<p>ليست سيارة <span dir="ltr" style="white-space:nowrap">Pontiac</span> قيمة شاذة بحسب حد بونفيروني في الدرس 3.2، لكن رفعها يجعلها مؤثرة بقدر <span dir="ltr" style="white-space:nowrap">Omega</span>. وليست سيارة <span dir="ltr" style="white-space:nowrap">Buick</span> ذات أكبر رفع في القائمة، لأن بقيتها صغيرة.</p>
+<p>أكبر قيمة لـ <span class="math inline">\(D\)</span> هي 0.070، وهي أقل بكثير من وسيط <span class="math inline">\(F_{6,386}\)</span> البالغ 0.89. فلا توجد سيارة منفردة تحرّك متجه المعاملات كله بعيدًا. ومع ذلك تقع 27 سيارة فوق الحد <span class="math inline">\(4/n = 0.0102\)</span>. ومع 392 سيارة تكون هذه قائمة للقراءة، لا قائمة أخطاء.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto &lt;- transform(auto, use = 100 / mpg, w = weight / 1000, hp = horsepower / 100,
+                  year = model_year - 76, region = factor(origin))
+model &lt;- lm(use ~ w + hp + year + region, data = auto)
+n &lt;- nrow(auto); k &lt;- length(coef(model))
+D &lt;- cooks.distance(model); dff &lt;- dffits(model)
+out &lt;- data.frame(car = auto$car_name, leverage = round(hatvalues(model), 3), t = round(rstudent(model), 2),
+                  cook = round(D, 3), dffits = round(dff, 2))
+head(out[order(-D), ], 4)
+c(median_F = qf(0.5, k, n - k), above_4_n = sum(D &gt; 4 / n), above_dffits = sum(abs(dff) &gt; 2 * sqrt(k / n)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+names = [&quot;intercept&quot;, &quot;weight&quot;, &quot;horsepower&quot;, &quot;year&quot;, &quot;Europe&quot;, &quot;Japan&quot;]
+X = np.column_stack([np.ones(len(auto)), auto[&quot;weight&quot;] / 1000, auto[&quot;horsepower&quot;] / 100, auto[&quot;model_year&quot;] - 76,
+                     auto[&quot;origin&quot;] == 2, auto[&quot;origin&quot;] == 3]).astype(float)
+y = 100 / auto[&quot;mpg&quot;].to_numpy()                          # gallons per 100 miles
+n, k = X.shape                                            # k = p + 1
+m = n - k
+C = np.linalg.inv(X.T @ X)
+b = C @ X.T @ y
+e = y - X @ b
+h = np.sum(X @ C * X, axis=1)
+s2 = e @ e / m
+r = e / np.sqrt(s2 * (1 - h))
+t = r * np.sqrt((m - 1) / (m - r**2))
+cook = r**2 / k * h / (1 - h)
+dffits = t * np.sqrt(h / (1 - h))
+out = auto[[&quot;car_name&quot;]].assign(leverage=h.round(3), t=t.round(2), cook=cook.round(3), dffits=dffits.round(2))
+print(out.iloc[np.argsort(-cook)[:4]].to_string(index=False))
+print(f&quot;median of F({k}, {m}): {stats.f.ppf(0.5, k, m):.2f}&quot;)
+print(f&quot;above 4/n = {4 / n:.4f}: {np.sum(cook &gt; 4 / n)} cars; |DFFITS| above {2 * np.sqrt(k / n):.3f}: {np.sum(np.abs(dffits) &gt; 2 * np.sqrt(k / n))} cars&quot;)</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>          car_name  leverage     t  cook  dffits
+          hi 1200d     0.018  4.88 0.070    0.67
+  oldsmobile omega     0.022  4.39 0.067    0.65
+pontiac grand prix     0.049 -2.78 0.066   -0.63
+         chevy c20     0.022  3.48 0.043    0.52
+median of F(6, 386): 0.89
+above 4/n = 0.0102: 27 cars; |DFFITS| above 0.247: 27 cars</code></pre>
+</details>
+</div>
+<h3 data-number="5.2" id="which-coefficient"><span class="header-section-number">5.2</span> أي معامل يتغير؟</h3>
+<p>قد يخفي عدد صغير واحد للنموذج كله تغيرًا في المعامل الوحيد الذي يهمنا. وللقدرة الحصانية تكون أكبر أربع قيم لـ DFBETAS هي:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">السيارة</th>
+<th scope="col">الوزن</th>
+<th scope="col">القدرة الحصانية</th>
+<th scope="col">المعامل من دونها</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span dir="ltr" style="white-space:nowrap">Pontiac Grand Prix</span></td>
+<td>0.36</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.57</span></td>
+<td>0.896</td>
+</tr>
+<tr class="even">
+<td><span dir="ltr" style="white-space:nowrap">Oldsmobile Omega</span></td>
+<td><span dir="ltr" style="white-space:nowrap">−0.42</span></td>
+<td>0.56</td>
+<td>0.717</td>
+</tr>
+<tr class="odd">
+<td><span dir="ltr" style="white-space:nowrap">Mercury Monarch</span></td>
+<td>0.29</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.36</span></td>
+<td>0.862</td>
+</tr>
+<tr class="even">
+<td><span dir="ltr" style="white-space:nowrap">Ford Maverick</span></td>
+<td>0.25</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.35</span></td>
+<td>0.860</td>
+</tr>
+</tbody>
+</table></div>
+<p>مع جميع السيارات يكون المعامل 0.805 بخطأ معياري 0.160. وتجذبه <span dir="ltr" style="white-space:nowrap">Pontiac</span> إلى الأسفل وتجذبه <span dir="ltr" style="white-space:nowrap">Omega</span> إلى الأعلى، كل منهما بنحو 0.09. وفي الصفوف الأربعة كلها يتحرك الوزن والقدرة الحصانية في اتجاهين متعاكسين، لأن المتنبئين شديدا الارتباط: ما يخسره أحدهما يكسبه الآخر.</p>
+<p>يُظهر مخطط المتغير المضاف في الدرس 2.5 الأمر نفسه. فميله هو معامل القدرة الحصانية، وتجذب السيارتان الخط في اتجاهين متعاكسين.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>db &lt;- dfbetas(model); change &lt;- dfbeta(model)
+top &lt;- order(-abs(db[, &quot;hp&quot;]))[1:4]
+data.frame(car = auto$car_name[top], round(db[top, c(&quot;w&quot;, &quot;hp&quot;)], 2),
+           b_hp_without = round(coef(model)[&quot;hp&quot;] - change[top, &quot;hp&quot;], 3))
+summary(model)$coefficients[&quot;hp&quot;, 1:2]
+max(abs(coef(model) - coef(update(model, data = auto[-top[1], ])) - change[top[1], ]))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>change = X @ C * (e / (1 - h))[:, None]                   # row i: all coefficients minus those without case i
+s_i = np.sqrt((m * s2 - e**2 / (1 - h)) / (m - 1))
+dfbetas = change / (s_i[:, None] * np.sqrt(np.diag(C)))
+i = np.argmax(np.abs(dfbetas[:, 2]))
+keep = np.arange(n) != i
+refit = np.linalg.lstsq(X[keep], y[keep], rcond=None)[0]
+print(f&quot;largest difference from a real refit: {np.max(np.abs(b - refit - change[i])):.0e}&quot;)
+top = np.argsort(-np.abs(dfbetas[:, 2]))[:4]
+table = pd.DataFrame(dfbetas[top][:, 1:3].round(2), columns=[&quot;weight&quot;, &quot;horsepower&quot;])
+table.insert(0, &quot;car&quot;, auto[&quot;car_name&quot;].to_numpy()[top])
+table[&quot;b_hp_without&quot;] = (b[2] - change[top, 2]).round(3)
+print(table.to_string(index=False))
+print(f&quot;horsepower coefficient with all cars: {b[2]:.3f} (standard error {np.sqrt(s2 * C[2, 2]):.3f})&quot;)
+
+import matplotlib.pyplot as plt
+others = np.delete(X, 2, axis=1)
+part = lambda v: v - others @ np.linalg.lstsq(others, v, rcond=None)[0]
+hp_part, y_part = part(X[:, 2]), part(y)
+fig, ax = plt.subplots(figsize=(6.8, 4.0))
+ax.scatter(hp_part, y_part, s=12, alpha=0.45, color=&quot;#475569&quot;)
+line = np.array([hp_part.min(), hp_part.max()])
+ax.plot(line, b[2] * line, color=&quot;#1d4ed8&quot;, linewidth=2)
+for j, dx, dy in [(top[0], 8, -4), (top[1], 8, -4)]:
+    ax.scatter(hp_part[j], y_part[j], s=40, color=&quot;#c2410c&quot;)
+    ax.annotate(auto[&quot;car_name&quot;][j], (hp_part[j], y_part[j]), xytext=(dx, dy), textcoords=&quot;offset points&quot;)
+ax.set_ylim(-1.8, 3.2); ax.set_xlabel(&quot;horsepower (100 hp), adjusted for the other predictors&quot;)
+ax.set_ylabel(&quot;fuel use, adjusted&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>largest difference from a real refit: 6e-14
+               car  weight  horsepower  b_hp_without
+pontiac grand prix    0.36       -0.57         0.896
+  oldsmobile omega   -0.42        0.56         0.717
+   mercury monarch    0.29       -0.36         0.862
+     ford maverick    0.25       -0.35         0.860
+horsepower coefficient with all cars: 0.805 (standard error 0.160)</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-3-3-fig1.png" alt="استهلاك الوقود مقابل القدرة الحصانية، وكلاهما معدَّل بحسب المتنبئات الأخرى. وميل الخط هو معامل القدرة الحصانية. تقع Oldsmobile Omega فوق الخط بكثير وتجذبه إلى الأعلى. وتقع Pontiac Grand Prix تحته بكثير في الجهة اليمنى وتجذبه إلى الأسفل." loading="lazy" width="900" height="529">
+<figcaption>
+استهلاك الوقود مقابل القدرة الحصانية، وكلاهما معدَّل بحسب المتنبئات الأخرى. وميل الخط هو معامل القدرة الحصانية. تقع <span dir="ltr" style="white-space:nowrap">Oldsmobile Omega</span> فوق الخط بكثير وتجذبه إلى الأعلى. وتقع <span dir="ltr" style="white-space:nowrap">Pontiac Grand Prix</span> تحته بكثير في الجهة اليمنى وتجذبه إلى الأسفل.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.3" id="a-group-of-trucks"><span class="header-section-number">5.3</span> مجموعة من الشاحنات</h3>
+<p>يحتوي الملف على أربع شاحنات كبيرة من عام 1970: <span dir="ltr" style="white-space:nowrap">Ford F250</span> و<span dir="ltr" style="white-space:nowrap">Chevy C20</span> و<span dir="ltr" style="white-space:nowrap">Dodge D200</span> و<span dir="ltr" style="white-space:nowrap">Hi 1200D</span>. وتستهلك الأربع كلها وقودًا أكثر مما يقوله النموذج. فلدينا سبب من الموضوع نفسه للنظر إليها معًا.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">المحذوف</th>
+<th scope="col"><span class="math inline">\(D\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span dir="ltr" style="white-space:nowrap">Ford F250</span></td>
+<td>0.035</td>
+</tr>
+<tr class="even">
+<td><span dir="ltr" style="white-space:nowrap">Chevy C20</span></td>
+<td>0.043</td>
+</tr>
+<tr class="odd">
+<td><span dir="ltr" style="white-space:nowrap">Dodge D200</span></td>
+<td>0.013</td>
+</tr>
+<tr class="even">
+<td><span dir="ltr" style="white-space:nowrap">Hi 1200D</span></td>
+<td>0.070</td>
+</tr>
+<tr class="odd">
+<td>الأربع كلها</td>
+<td>0.654</td>
+</tr>
+</tbody>
+</table></div>
+<p>مجموع القيم الأربع المنفردة هو 0.161. أما الشاحنات معًا فتبلغ 0.654، أي أربعة أمثال ذلك. وينخفض معامل القدرة الحصانية من 0.805 إلى 0.635، أي بمقدار 1.06 خطأ معياري. ولا تُظهر ذلك أي قائمة من القيم المنفردة.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>trucks &lt;- auto$car_name %in% c(&quot;hi 1200d&quot;, &quot;chevy c20&quot;, &quot;ford f250&quot;, &quot;dodge d200&quot;)
+without &lt;- update(model, data = auto[!trucks, ])
+d &lt;- coef(model) - coef(without)
+c(one_at_a_time = round(D[trucks], 3), sum = sum(D[trucks]),
+  together = c(t(d) %*% crossprod(model.matrix(model)) %*% d) / (k * sigma(model)^2))
+round(cbind(all = coef(model), without_trucks = coef(without),
+            change_in_SE = -d / sqrt(diag(vcov(model)))), 3)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>trucks = np.flatnonzero(auto[&quot;car_name&quot;].isin([&quot;hi 1200d&quot;, &quot;chevy c20&quot;, &quot;ford f250&quot;, &quot;dodge d200&quot;]))
+def group_change(g):
+    return C @ X[g].T @ np.linalg.solve(np.eye(len(g)) - X[g] @ C @ X[g].T, e[g])
+d = group_change(trucks)
+keep = ~np.isin(np.arange(n), trucks)
+refit = np.linalg.lstsq(X[keep], y[keep], rcond=None)[0]
+print(f&quot;formula and refit agree: {np.allclose(b - refit, d)}&quot;)
+print(&quot;Cook&#x27;s distance, one truck at a time:&quot;, cook[trucks].round(3), &quot;sum&quot;, cook[trucks].sum().round(3))
+print(f&quot;the four trucks together: {d @ X.T @ X @ d / (k * s2):.3f}&quot;)
+print(pd.DataFrame({&quot;all&quot;: b, &quot;without_trucks&quot;: refit, &quot;change_in_SE&quot;: -d / np.sqrt(s2 * np.diag(C))}, index=names).round(3).to_string())</code></pre>
+<p class="esa-output-label">
+المخرجات
+</p>
+<pre class="esa-output"><code>formula and refit agree: True
+Cook&#x27;s distance, one truck at a time: [0.035 0.043 0.013 0.07 ] sum 0.161
+the four trucks together: 0.654
+              all  without_trucks  change_in_SE
+intercept   0.481           0.578         0.623
+weight      1.184           1.206         0.294
+horsepower  0.805           0.635        -1.059
+year       -0.131          -0.127         0.370
+Europe     -0.231          -0.244        -0.145
+Japan      -0.137          -0.152        -0.168</code></pre>
+</details>
+</div>
+<p>ماذا يترتب على ذلك؟ الشاحنات حقيقية والقيم معقولة، فلا خطأ يُصحَّح. والسؤال هو أي سيارات ينبغي أن يصفها النموذج. فلسيارات الركاب يكون استبعاد الشاحنات تعريفًا واضحًا للمجتمع يمكن الدفاع عنه، إذا ذُكر صراحة. ولجميع المركبات تنتمي الشاحنات إلى البيانات، ويكون متغير مؤشر للشاحنات جوابًا أفضل من الحذف. وفي الحالتين ينبغي أن يعرض التقرير المعاملين كليهما.</p>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«مسافة كوك التي تزيد على <span class="math inline">\(4/n\)</span> قيمة شاذة.»</strong> — ليست اختبارًا ولا قولًا عن القيم الشاذة. ففي مجموعة بيانات كبيرة تقع حالات عادية كثيرة فوق هذا الحد.</li>
+<li><strong>«الرفع الكبير يعني تأثيرًا كبيرًا.»</strong> — لا يكون ذلك إلا مع بقية. فلسيارة <span dir="ltr" style="white-space:nowrap">Buick</span> أكبر رفع وليست من بين أكثر السيارات تأثيرًا.</li>
+<li><strong>«جميع قيم <span class="math inline">\(D\)</span> صغيرة، إذن لا تهم أي حالة.»</strong> — قد تهم مجموعة، وقد يتغير معامل واحد مع أن <span class="math inline">\(D\)</span> صغيرة.</li>
+<li><strong>«يجب حذف الحالات المؤثرة.»</strong> — كثيرًا ما تكون هي الأغنى بالمعلومات. ويحتاج الحذف إلى سبب لا يعتمد على النتيجة.</li>
+<li><strong>«بعد الحذف تكون قيم <span class="math inline">\(p\)</span> المعتادة صالحة.»</strong> — إنها تتجاهل أن البيانات اختيرت بعد النظر إليها.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li>التأثير هو حاصل ضرب البقية في الرفع. وتعطيه ملاءمة واحدة لجميع الحالات: <span class="math inline">\(e_i/(1 - h_{ii})\,\mathbf{C}\mathbf{x}_i\)</span>.</li>
+<li>تجيب DFBETAS عن السؤال «أي معامل؟»، وتجيب DFFITS عن «بأي قدر تتحرك القيمة الملائَمة للحالة نفسها؟»، وتجيب مسافة كوك عن «إلى أي بعد يتحرك المتجه كله؟».</li>
+<li>قارن <span class="math inline">\(D\)</span> بوسيط <span class="math inline">\(F_{p+1,\,m}\)</span>. وهو مقياس وليس اختبارًا.</li>
+<li>انظر إلى المجموعات التي تنتمي حالاتها بعضها إلى بعض. فقد يكون تأثيرها المشترك أكبر بكثير من مجموع القيم المنفردة.</li>
+<li>في R: <code dir="ltr">dfbeta</code> و<code dir="ltr">dfbetas</code> و<code dir="ltr">dffits</code> و<code dir="ltr">cooks.distance</code>.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> أ. تمارين مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). تقع حالة على سطح الانحدار تمامًا، ورفعها 0.6. ماذا يحدث للمعاملات إذا حُذفت؟ وماذا يحدث لأخطائها المعيارية؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>مع <span class="math inline">\(e_i = 0\)</span> لا تتغير المعاملات، و<span class="math inline">\(D_i = 0\)</span>. وتكبر الأخطاء المعيارية عادةً، لأن الحالة ذات الرفع الكبير تضيف معلومات كثيرة. فالتأثير في التقديرات والتأثير في الدقة أمران مختلفان.</p>
+</details>
+<p><strong>أ.2</strong> (★★). تحذف زميلة السيارات التي تزيد على <span class="math inline">\(4/n\)</span> وعددها 27، وتلائم النموذج من جديد، فتجد سيارات جديدة فوق الحد. لماذا كان هذا متوقعًا؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>الحد نسبي إلى <span class="math inline">\(\hat\sigma^2\)</span>. وحذف السيارات ذات البواقي الكبيرة يصغّر <span class="math inline">\(\hat\sigma^2\)</span>، فتنتقل سيارات أخرى إلى ما فوق الحد. وليس للإجراء نهاية طبيعية، وتكون أخطاؤه المعيارية النهائية أصغر من اللازم.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> ب. تمارين رياضية</h3>
+<p><strong>ب.1</strong> (★★). بيّن أن القيمة المعتادة لـ <span class="math inline">\(D_i\)</span> هي نحو <span class="math inline">\(1/n\)</span> في نموذج صحيح عندما تكون <span class="math inline">\(n\)</span> كبيرة.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>تحت <span dir="ltr" style="white-space:nowrap">A1–A3</span> تكون <span class="math inline">\(E(r_i^2)\)</span> نحو 1، ومتوسط الرفع <span class="math inline">\((p + 1)/n\)</span>. وإذا كانت جميع قيم <span class="math inline">\(h_{ii}\)</span> قريبة منه فإن <span class="math display">\[D_i \approx \frac{1}{p + 1}\cdot\frac{p + 1}{n} = \frac1n.\]</span> والحد <span class="math inline">\(4/n\)</span> يعادل أربعة أمثال هذه القيمة، أو <span class="math inline">\(|r_i| = 2\)</span> عند متوسط الرفع.</p>
+</details>
+<p><strong>ب.2</strong> (★★). أوجد <span class="math inline">\(D_i\)</span> لمتوسط <span class="math inline">\(n\)</span> من القيم، وبيّن أنها لا يمكن أن تتجاوز 1.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>للنموذج معامل واحد و<span class="math inline">\(h_{ii} = 1/n\)</span>، إذن <span class="math inline">\(h_{ii}/(1 - h_{ii}) = 1/(n - 1)\)</span> و<span class="math display">\[D_i = \frac{r_i^2}{n - 1}.\]</span> وبحسب التمرين ب.1 في الدرس 3.2 يكون <span class="math inline">\(r_i^2 \le m = n - 1\)</span>.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> ج. تمارين تطبيقية</h3>
+<p><strong>ج.1</strong> (★). لسيارة <span dir="ltr" style="white-space:nowrap">Pontiac Grand Prix</span> يكون <span class="math inline">\(r = -2.76\)</span> و<span class="math inline">\(t = -2.78\)</span> و<span class="math inline">\(h = 0.0493\)</span>. احسب <span class="math inline">\(D\)</span> وDFFITS مع <span class="math inline">\(p + 1 = 6\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p><span class="math inline">\(h/(1 - h) = 0.0519\)</span>. إذن <span class="math display">\[D = \frac{2.76^2}{6}\cdot0.0519 = 0.066,\]</span> <span class="math display">\[\mathrm{DFFITS} = -2.78\sqrt{0.0519} = -0.63.\]</span></p>
+</details>
+<p><strong>ج.2</strong> (★★★). ست نقاط هي <span dir="ltr" style="white-space:nowrap">(1, 1), (2, 2), (3, 3)</span> و<span dir="ltr" style="white-space:nowrap">(4, 4), (10, 4), (10, 4)</span>. لائم خطًا مستقيمًا. وقارن مسافتي كوك للنقطتين الأخيرتين بأثر حذفهما معًا.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>الخط هو <span class="math inline">\(1.75 + 0.25x\)</span>. ولكل من النقطتين الأخيرتين <span class="math inline">\(D = 0.07\)</span>، وللنقطة الأولى أكبر قيمة وهي 0.61. وحذف إحدى الأخيرتين يعطي الميل 0.28. وحذفهما معًا يعطي الميل 1 وملاءمة تامة؛ ومسافتهما المشتركة 46. فكل نقطة تحميها الأخرى. ويُظهر مخطط الانتشار ذلك فورًا، ولا تُظهره القيم المنفردة.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Belsley, D. A., Kuh, E., &amp; Welsch, R. E. (1980). <em>Regression Diagnostics: Identifying Influential Data and Sources of Collinearity</em>. Wiley.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Cook, R. D. (1977). Detection of influential observation in linear regression. <em>Technometrics</em>, 19(1), 15–18.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Montgomery, D. C., Peck, E. A., &amp; Vining, G. G. (2021). <em>Introduction to Linear Regression Analysis</em> (6th ed.). Wiley.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-3/residuals-leverage-hat-matrix/">→ الدرس 3.2: البواقي والرفع</a> <a hreflang="en" class="btn" href="/courses/regression/module-3/unequal-variances/">الدرس 3.4: التباينات غير المتساوية (بالإنجليزية) ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+</style>

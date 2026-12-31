@@ -202,6 +202,7 @@ mass_100g  2.18  1.48  3.21</code></pre>
 </div>
   <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Odds ratios with 95% intervals">
     <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <caption>Odds ratios with confidence intervals</caption>
       <thead><tr><th scope="col">One step more</th><th scope="col">Odds ratio</th><th scope="col">95% interval</th></tr></thead>
       <tbody>
         <tr><th scope="row">Bill length, 1 mm</th><td>2.32</td><td>1.45 to 3.69</td></tr>
@@ -334,6 +335,7 @@ male         6    67
 </div>
   <div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="Performance on the same birds and on new nests">
     <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+      <caption>Performance on the same birds and on new nests</caption>
       <thead><tr><th scope="col">Birds</th><th scope="col">Accuracy</th><th scope="col">AUC</th><th scope="col">Brier score</th></tr></thead>
       <tbody>
         <tr><th scope="row">Guessing</th><td>0.500</td><td>0.500</td><td>0.250</td></tr>

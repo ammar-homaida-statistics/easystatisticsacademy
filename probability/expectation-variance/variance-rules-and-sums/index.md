@@ -563,6 +563,7 @@ translation_pair: ev-variance-rules
     <div class="table-wrap">
 
       <table>
+<caption>Addition rules for the expectation and the variance</caption>
 
         <thead>
 

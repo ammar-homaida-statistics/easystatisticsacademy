@@ -68,6 +68,7 @@ translation_pair: ext-interpreting-logistic-coefficients
 <p>يعني المعامل الموجب أن النتيجة أكثر احتمالًا عند قيم المتنبئ الأكبر، مع تثبيت المتنبئات الأخرى.</p>
 <div class="table-wrap">
 <table>
+<caption>إشارة المعامل وأثره في الأرجحية</caption>
 <thead><tr><th scope="col">المعامل</th><th scope="col">الأثر في الأرجحية</th></tr></thead>
 <tbody>
 <tr><td>موجب</td><td>تزداد الأرجحية</td></tr>
@@ -88,6 +89,7 @@ translation_pair: ext-interpreting-logistic-coefficients
 <p>القيمة المرجعية لنسب الأرجحية هي 1.</p>
 <div class="table-wrap">
 <table>
+<caption>قراءة نسبة الأرجحية</caption>
 <thead><tr><th scope="col">نسبة الأرجحية</th><th scope="col">التفسير</th></tr></thead>
 <tbody>
 <tr><td>1.00</td><td>لا أثر</td></tr>

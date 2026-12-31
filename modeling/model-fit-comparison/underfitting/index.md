@@ -257,6 +257,7 @@ translation_pair: underfitting
     <div class="table-wrap">
 
       <table>
+<caption>Underfitting and overfitting compared</caption>
 
         <thead>
           <tr>

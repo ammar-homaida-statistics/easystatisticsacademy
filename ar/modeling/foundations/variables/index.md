@@ -110,6 +110,7 @@ translation_pair: found-variables
 <p>تؤدي المتغيرات أدوارًا مختلفة في كثير من النماذج الإحصائية.</p>
 <div class="table-wrap">
 <table>
+<caption>أدوار المتغيرات في النموذج</caption>
 <thead><tr><th scope="col">الدور</th><th scope="col">الغرض</th></tr></thead>
 <tbody>
 <tr><td>المتنبئ</td><td>يُستعمل لتفسير متغير آخر أو التنبؤ به</td></tr>

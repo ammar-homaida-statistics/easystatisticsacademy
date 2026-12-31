@@ -122,6 +122,10 @@ lang: ar
 <p><a href="/ar/courses/regression/module-2/interaction-terms/">مقرر الانحدار، الدرس 2.10 — حدود التفاعل</a></p>
 <p><a href="/ar/courses/regression/module-2/polynomial-terms-model-specification/">مقرر الانحدار، الدرس 2.11 — كثيرات الحدود وتوصيف النموذج</a></p>
 <p><a href="/ar/courses/regression/module-2/case-study/">مقرر الانحدار، الدرس 2.12 — دراسة حالة: الوزن واستهلاك الوقود</a></p>
+<p><a href="/ar/courses/regression/module-3/">مقرر الانحدار، الوحدة 3 — التشخيص</a></p>
+<p><a href="/ar/courses/regression/module-3/assumptions-and-violations/">مقرر الانحدار، الدرس 3.1 — ماذا يفعل كل افتراض؟</a></p>
+<p><a href="/ar/courses/regression/module-3/residuals-leverage-hat-matrix/">مقرر الانحدار، الدرس 3.2 — البواقي والرفع ومصفوفة القبعة</a></p>
+<p><a href="/ar/courses/regression/module-3/influential-cases/">مقرر الانحدار، الدرس 3.3 — الحالات المؤثرة</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/">وحدة الانحدار الخطي البسيط — صفحة الوحدة بتسعة دروس عربية</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/what-is-regression/">ما الانحدار؟ — درس عربي يفتتح الانحدار الخطي البسيط</a></p>
 <p><a href="/ar/modeling/simple-linear-regression/regression-equation/">معادلة الانحدار الخطي البسيط — درس عربي في مكوناتها ومعانيها</a></p>
@@ -419,6 +423,9 @@ lang: ar
 <p><a href="/ar/code-lab/advanced/resampling/bootstrap-interval/">التمرين 11.1: فترة بوتستراب</a></p>
 <p><a href="/ar/code-lab/advanced/resampling/permutation-test/">التمرين 11.2: اختبار التباديل</a></p>
 <p><a href="/ar/code-lab/advanced/resampling/cluster-bootstrap/">التمرين 11.3: بوتستراب العناقيد</a></p>
+<p><a href="/ar/code-lab/advanced/reproducibility/one-clean-run/">التمرين 12.1: تشغيل واحد نظيف</a></p>
+<p><a href="/ar/code-lab/advanced/reproducibility/independent-random-streams/">التمرين 12.2: تدفقات عشوائية مستقلة</a></p>
+<p><a href="/ar/code-lab/advanced/reproducibility/detect-changes/">التمرين 12.3: كشف التغيّرات</a></p>
 <p><a href="/ar/inference/classical-tests/mcnemar-test/">اختبار ماكنمار للنسب المزدوجة — درس عربي ومختبر تفاعلي</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-homogeneity-test/">اختبار كاي تربيع للتجانس — درس عربي ومختبر تفاعلي مع البواقي المعدّلة</a></p>
 <p><a href="/ar/inference/classical-tests/chi-square-independence-test/">اختبار كاي تربيع للاستقلال — درس عربي ومختبر تفاعلي لجدول 2 × 2</a></p>

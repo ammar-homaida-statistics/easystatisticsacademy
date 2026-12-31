@@ -65,6 +65,7 @@ translation_pair: assumption-outliers
 <p>وليست كل مشاهدة مؤثرة قيمة شاذة واضحة بالضرورة.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="القيمة الشاذة والمشاهدة المؤثرة">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>القيم الشاذة والمشاهدات المؤثرة</caption>
 <thead><tr><th scope="col">المفهوم</th><th scope="col">المعنى</th></tr></thead>
 <tbody>
 <tr><td>القيمة الشاذة</td><td>مشاهدة بعيدة عن غيرها على نحو غير معتاد</td></tr>

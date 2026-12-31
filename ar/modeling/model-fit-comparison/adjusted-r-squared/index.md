@@ -126,6 +126,7 @@ R^2_{\text{adj}} = 1 - (1 - R^2)\,\frac{n - 1}{n - p - 1}
 <h2>10. مقارنة نموذجين</h2>
 <p>تأمّل النموذجين الآتيين:</p>
 <div class="table-wrap"><table>
+<caption>ملاءمة نموذجين بعددين مختلفين من المتنبئات</caption>
 <thead><tr><th scope="col">النموذج</th><th scope="col">عدد المتنبئات</th><th scope="col">R²</th><th scope="col">R² المعدَّل</th></tr></thead>
 <tbody>
 <tr><td>A</td><td dir="ltr">3</td><td dir="ltr">0.72</td><td dir="ltr">0.70</td></tr>
@@ -168,6 +169,7 @@ R^2_{\text{adj}} = 1 - (1 - R^2)\,\frac{n - 1}{n - p - 1}
 
 <h2>15. R² المعدَّل مقابل R²</h2>
 <div class="table-wrap"><table>
+<caption>مقارنة معامل التحديد ومعامل التحديد المعدَّل</caption>
 <thead><tr><th scope="col">الخاصية</th><th scope="col">R²</th><th scope="col">R² المعدَّل</th></tr></thead>
 <tbody>
 <tr><td>يقيس التباين المفسَّر</td><td>نعم</td><td>نعم</td></tr>

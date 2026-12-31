@@ -575,6 +575,7 @@ translation_pair: geometric-distribution
     <div class="table-wrap">
 
       <table>
+<caption>Questions answered by the binomial and the geometric distribution</caption>
 
         <thead>
 

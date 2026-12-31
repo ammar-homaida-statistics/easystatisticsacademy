@@ -55,6 +55,7 @@ P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)},\quad P(B)>0.
 \]
 </div>
 <div class="table-wrap"><table>
+<caption>حدود نظرية بايز</caption>
 <thead><tr><th scope="col">الرمز</th><th scope="col">المعنى</th></tr></thead>
 <tbody>
 <tr><td dir="ltr">P(A)</td><td>الاحتمال الأولي للحدث قبل مشاهدة الدليل</td></tr>

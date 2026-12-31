@@ -277,6 +277,7 @@ translation_pair: gamma-distribution
     <div class="table-wrap">
 
       <table>
+<caption>Meaning of whole-number values of the shape</caption>
 
         <thead>
 
@@ -545,6 +546,7 @@ translation_pair: gamma-distribution
     <div class="table-wrap">
 
       <table>
+<caption>Distributions related to the gamma distribution</caption>
 
         <thead>
 

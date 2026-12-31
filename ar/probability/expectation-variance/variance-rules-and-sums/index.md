@@ -433,6 +433,7 @@ translation_pair: ev-variance-rules
     <div class="table-wrap">
 
       <table>
+<caption>قاعدتا الجمع للتوقع والتباين</caption>
 
         <thead>
 

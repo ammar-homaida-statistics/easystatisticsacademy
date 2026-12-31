@@ -45,6 +45,7 @@ math: true
 <h2>4. مقارنة بسيطة</h2>
 <div class="table-wrap">
 <table>
+<caption>أسئلة الارتباط وأسئلة الانحدار</caption>
 <thead><tr><th scope="col">السؤال</th><th scope="col">الارتباط</th><th scope="col">الانحدار</th></tr></thead>
 <tbody>
 <tr><td>هل المتغيران مرتبطان؟</td><td>نعم</td><td>نعم</td></tr>
@@ -77,6 +78,7 @@ math: true
 <p>لنأخذ النقاط الخمس <span dir="ltr" style="white-space:nowrap">(1, 2)</span> و<span dir="ltr" style="white-space:nowrap">(2, 4)</span> و<span dir="ltr" style="white-space:nowrap">(3, 5)</span> و<span dir="ltr" style="white-space:nowrap">(4, 4)</span> و<span dir="ltr" style="white-space:nowrap">(5, 5)</span>. معامل ارتباطها <span dir="ltr" style="white-space:nowrap">r = 0.775</span>، مع <span dir="ltr" style="white-space:nowrap">s<sub>x</sub> = 1.581</span> و<span dir="ltr" style="white-space:nowrap">s<sub>y</sub> = 1.225</span>.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="ميلا الانحدارين للنقاط الخمس نفسها">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>ميلا الانحدارين للنقاط الخمس نفسها</caption>
 <thead><tr><th scope="col">الانحدار</th><th scope="col">الصيغة</th><th scope="col">الميل</th></tr></thead>
 <tbody>
 <tr><th scope="row">y على x</th><td><span dir="ltr" style="white-space:nowrap">r s<sub>y</sub> / s<sub>x</sub></span></td><td>0.6</td></tr>

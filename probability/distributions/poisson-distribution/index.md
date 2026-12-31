@@ -236,6 +236,7 @@ translation_pair: poisson-distribution
     <div class="table-wrap">
 
       <table>
+<caption>Factors in the Poisson formula</caption>
 
         <thead>
 
@@ -466,6 +467,7 @@ translation_pair: poisson-distribution
     <div class="table-wrap">
 
       <table>
+<caption>What the binomial and the Poisson distribution model</caption>
 
         <thead>
 

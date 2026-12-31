@@ -82,6 +82,7 @@ translation_pair: basics-what-is-probability
     <div class="table-wrap">
 
       <table>
+<caption>معنى القيم على مقياس الاحتمال</caption>
 
         <thead>
 
@@ -136,6 +137,7 @@ translation_pair: basics-what-is-probability
     <div class="table-wrap">
 
       <table>
+<caption>احتمالات مكتوبة نسبًا مئوية</caption>
 
         <thead>
 

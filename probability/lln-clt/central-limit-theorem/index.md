@@ -342,6 +342,7 @@ math: true
     <div class="table-wrap">
 
       <table>
+<caption>The sampling distribution of the mean as the sample grows</caption>
 
         <thead>
 
@@ -477,6 +478,7 @@ math: true
     <div class="table-wrap">
 
       <table>
+<caption>Questions answered by the two theorems</caption>
 
         <thead>
 

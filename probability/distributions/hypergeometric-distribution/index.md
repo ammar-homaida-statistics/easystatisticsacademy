@@ -158,6 +158,7 @@ math: true
     <div class="table-wrap">
 
       <table>
+<caption>Symbols of the hypergeometric distribution</caption>
 
         <thead>
 
@@ -443,6 +444,7 @@ P(X=x)=\frac{\binom{K}{x}\binom{N-K}{n-x}}{\binom{N}{n}},
     <div class="table-wrap">
 
       <table>
+<caption>Binomial and hypergeometric distribution compared</caption>
 
         <thead>
 

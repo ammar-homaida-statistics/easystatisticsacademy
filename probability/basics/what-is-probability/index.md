@@ -145,6 +145,7 @@ translation_pair: basics-what-is-probability
     <div class="table-wrap">
 
       <table>
+<caption>Meaning of values on the probability scale</caption>
 
         <thead>
 
@@ -207,6 +208,7 @@ translation_pair: basics-what-is-probability
     <div class="table-wrap">
 
       <table>
+<caption>Probabilities written as percentages</caption>
 
         <thead>
 

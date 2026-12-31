@@ -56,8 +56,8 @@ translation_pair: code-lab-section
     <div class="card">
       <span class="clab-level-badge">Level 3</span>
       <h3>Advanced</h3>
-      <p>Bootstrap and permutation tests written from scratch. Planned: performance, reproducible workflows, small packages, and data in SQL.</p>
-      <p class="muted-mini">Status: Available · 3 exercises</p>
+      <p>Bootstrap and permutation tests written from scratch, and reproducible workflows. Planned: performance, small packages, and data in SQL.</p>
+      <p class="muted-mini">Status: Available · 6 exercises</p>
       <a class="card-foot" href="/code-lab/advanced/">Open Advanced →</a>
     </div>
 

@@ -299,6 +299,7 @@ translation_pair: sd-f-distribution
     <div class="table-wrap">
 
       <table>
+<caption>قراءة قيمة إحصاءة F</caption>
 
         <thead>
 
@@ -387,6 +388,7 @@ translation_pair: sd-f-distribution
     <div class="table-wrap">
 
       <table>
+<caption>عائلة توزيعات الاستدلال واستخدامها الرئيس</caption>
 
         <thead>
 

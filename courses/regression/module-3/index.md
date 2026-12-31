@@ -6,7 +6,7 @@ permalink: /courses/regression/module-3/
 sidebar: false
 paths_styles: true
 learning_resource: true
-resource_type: Unit overview
+translation_pair: regression-module-3-hub
 ---
 
 <div class="esa-paths">
@@ -14,6 +14,7 @@ resource_type: Unit overview
 <section class="esa-paths-hero" aria-labelledby="esa-module3-title">
   <p class="esa-paths-eyebrow">Regression Analysis: From Foundations to Mastery · Module 3</p>
   <h1 id="esa-module3-title">Module 3: Diagnostics</h1>
+    <p><a style="color:#fff" href="/ar/courses/regression/module-3/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية</a></p>
   <p class="esa-paths-lead">
     What each assumption protects, how to find violations and unusual cases, and what to do about them.
     Each lesson corresponds to one 50-minute lecture.

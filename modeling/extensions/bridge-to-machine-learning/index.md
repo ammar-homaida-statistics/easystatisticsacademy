@@ -187,6 +187,7 @@ translation_pair: ext-bridge-to-machine-learning
     <div class="table-wrap">
 
       <table>
+<caption>Statistical concepts and their machine learning names</caption>
 
         <thead>
           <tr>
@@ -371,6 +372,7 @@ translation_pair: ext-bridge-to-machine-learning
     <div class="table-wrap">
 
       <table style="display:table;min-width:0;white-space:normal">
+<caption>Goals and the models commonly preferred</caption>
 
         <thead>
           <tr>

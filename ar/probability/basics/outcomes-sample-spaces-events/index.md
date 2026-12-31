@@ -90,6 +90,7 @@ translation_pair: basics-outcomes-sample-spaces-events
     <div class="table-wrap">
 
       <table>
+<caption>تجارب ونتيجة ممكنة لكل منها</caption>
 
         <thead>
           <tr>
@@ -234,6 +235,7 @@ translation_pair: basics-outcomes-sample-spaces-events
     <div class="table-wrap">
 
       <table>
+<caption>مثالان على حدث بسيط وحدث مركّب</caption>
 
         <thead>
           <tr>

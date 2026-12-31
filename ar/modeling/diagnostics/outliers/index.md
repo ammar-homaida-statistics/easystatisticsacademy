@@ -64,6 +64,7 @@ translation_pair: diagnosing-outliers
 <p>المفهومان متصلان لكنهما غير متطابقين.</p>
 <div class="table-wrap">
 <table>
+<caption>القيم الشاذة والمشاهدات المؤثرة</caption>
 <thead><tr><th scope="col">المفهوم</th><th scope="col">المعنى</th></tr></thead>
 <tbody>
 <tr><td>القيمة الشاذة</td><td>مشاهدة تختلف اختلافًا كبيرًا عن البقية</td></tr>

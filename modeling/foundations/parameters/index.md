@@ -144,6 +144,7 @@ translation_pair: found-parameters
     <div class="table-wrap">
 
       <table>
+<caption>Parameters and statistics compared</caption>
 
         <thead>
           <tr>

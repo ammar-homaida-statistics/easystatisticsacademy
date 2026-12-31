@@ -120,6 +120,7 @@ translation_pair: mr-confounding
 <p>قد تبدو ثلاثة أنواع من المتغير الثالث متشابهة في جدول الارتباطات:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="أدوار المتغير الثالث ومتى نعدّل له">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>أدوار المتغير الثالث وهل نعدّل بحسبه</caption>
 <thead><tr><th scope="col">دور Z</th><th scope="col">البنية</th><th scope="col">هل نعدّل له؟</th></tr></thead>
 <tbody>
 <tr><th scope="row">المُربِك (confounder)</th><td>Z يسبب X وY</td><td>نعم</td></tr>

@@ -75,6 +75,7 @@ translation_pair: assumption-robustness
 <p>فعلى سبيل المثال:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="حصانة الانحدار أمام مخالفة الافتراضات">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>الحصانة المعتادة للانحدار أمام كل مخالفة</caption>
 <thead><tr><th scope="col">الافتراض</th><th scope="col">الحصانة المعتادة</th></tr></thead>
 <tbody>
 <tr><td>الطبيعية</td><td>حصانة عالية غالبًا</td></tr>

@@ -173,6 +173,7 @@ translation_pair: sd-t-distribution
     <div class="table-wrap">
 
       <table>
+<caption>Normal and t distribution compared</caption>
 
         <thead>
 

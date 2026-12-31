@@ -179,6 +179,7 @@ aria-label="منحنى الاحتمال اللوجستي والمتنبئ الم
 <p>مثال:</p>
 <div class="table-wrap">
 <table>
+<caption>احتمالات متنبأ بها وتصنيفات ممكنة</caption>
 <thead><tr><th scope="col">الاحتمال المتنبأ به</th><th scope="col">التصنيف</th></tr></thead>
 <tbody>
 <tr><td>0.90</td><td>نعم على الأرجح</td></tr>
@@ -210,6 +211,7 @@ aria-label="منحنى الاحتمال اللوجستي والمتنبئ الم
 <p>وهو لا يزيد على 0 أبدًا، والقيمة الأكبر أفضل. وهذه ثلاثة منحنيات لهؤلاء الطلاب:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="لوغاريتم الإمكان لثلاثة منحنيات للطلاب العشرة">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>لوغاريتم الإمكان لثلاثة منحنيات للطلاب العشرة</caption>
 <thead><tr><th scope="col">المنحنى</th><th scope="col">β₀</th><th scope="col">β₁</th><th scope="col">لوغاريتم الإمكان</th></tr></thead>
 <tbody>
 <tr><th scope="row"><span dir="ltr" style="white-space:nowrap">p = 0.5</span> للجميع</th><td>0</td><td>0</td><td><span dir="ltr" style="white-space:nowrap">−6.931</span></td></tr>
@@ -223,6 +225,7 @@ aria-label="منحنى الاحتمال اللوجستي والمتنبئ الم
 <p>لنفترض بدل ذلك أن كل من درس 5 ساعات أو أقل رسب، وكل من درس 6 أو أكثر نجح. عندئذ تفصل نقطة قطع واحدة بين المجموعتين فصلًا تامًا. والمنحنى الأشد انحدارًا المار بالقيمة 5.5 ساعة أفضل ملاءمةً دائمًا:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="لوغاريتم الإمكان لمنحنيات أشد انحدارًا حين تنفصل المجموعتان">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>لوغاريتم الإمكان لمنحنيات أشد انحدارًا حين تنفصل المجموعتان</caption>
 <thead><tr><th scope="col">الميل β₁</th><th scope="col">لوغاريتم الإمكان</th></tr></thead>
 <tbody>
 <tr><th scope="row">1</th><td><span dir="ltr" style="white-space:nowrap">−1.590</span></td></tr>

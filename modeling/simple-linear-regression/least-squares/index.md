@@ -187,6 +187,7 @@ localStorage.setItem(KEY, JSON.stringify({
     <div class="table-wrap">
 
       <table>
+<caption>Residuals and their squares</caption>
 
         <thead>
           <tr>
@@ -360,6 +361,7 @@ localStorage.setItem(KEY, JSON.stringify({
     <div class="table-wrap">
 
       <table>
+<caption>Squares of a small and a large residual</caption>
 
         <thead>
           <tr>

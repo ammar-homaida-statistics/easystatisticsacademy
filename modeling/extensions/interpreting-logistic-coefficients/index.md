@@ -226,6 +226,7 @@ translation_pair: ext-interpreting-logistic-coefficients
     <div class="table-wrap">
 
       <table>
+<caption>Sign of the coefficient and its effect on the odds</caption>
 
         <thead>
           <tr>
@@ -294,6 +295,7 @@ translation_pair: ext-interpreting-logistic-coefficients
     <div class="table-wrap">
 
       <table>
+<caption>Reading an odds ratio</caption>
 
         <thead>
           <tr>

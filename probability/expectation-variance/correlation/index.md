@@ -267,6 +267,7 @@ translation_pair: ev-correlation
     <div class="table-wrap">
 
       <table>
+<caption>Reading the value of a correlation</caption>
 
         <thead>
 

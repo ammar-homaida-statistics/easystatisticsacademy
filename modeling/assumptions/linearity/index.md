@@ -341,6 +341,7 @@ translation_pair: assumption-linearity
     <div class="table-wrap" tabindex="0" role="region" aria-label="Linear in the coefficients and straight in X">
 
       <table style="display:table;min-width:0;white-space:normal">
+<caption>Linear in the coefficients and straight in X</caption>
 
         <thead>
           <tr>

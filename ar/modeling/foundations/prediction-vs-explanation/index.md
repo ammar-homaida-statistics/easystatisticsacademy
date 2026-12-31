@@ -79,6 +79,7 @@ translation_pair: found-prediction-vs-explanation
 <p>ويهتم التنبؤ غالبًا بالدقة.</p>
 <div class="table-wrap">
 <table>
+<caption>الأولويات في التفسير وفي التنبؤ</caption>
 <thead><tr><th scope="col">الأولوية</th><th scope="col">التفسير</th><th scope="col">التنبؤ</th></tr></thead>
 <tbody>
 <tr><td>قابلية الفهم</td><td>عالية</td><td>قد تكون أقل أهمية</td></tr>
@@ -214,6 +215,7 @@ translation_pair: found-prediction-vs-explanation
 <h2>17. أمثلة من الواقع</h2>
 <div class="table-wrap">
 <table>
+<caption>مسائل وهدفها الرئيس</caption>
 <thead><tr><th scope="col">المسألة</th><th scope="col">الهدف الأول</th></tr></thead>
 <tbody>
 <tr><td>اختبار نظرية علمية</td><td>التفسير</td></tr>

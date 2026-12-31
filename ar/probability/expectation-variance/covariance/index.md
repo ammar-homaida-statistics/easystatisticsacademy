@@ -284,6 +284,7 @@ translation_pair: ev-covariance
     <div class="table-wrap">
 
       <table>
+<caption>معنى إشارة التغاير</caption>
 
         <thead>
 

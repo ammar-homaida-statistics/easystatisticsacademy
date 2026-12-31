@@ -42,6 +42,7 @@ translation_pair: influence
 <p>ويتداخل المفهومان لكنهما غير متطابقين.</p>
 <div class="table-wrap">
 <table>
+<caption>محور القيمة الشاذة ومحور التأثير</caption>
 <thead><tr><th scope="col">المفهوم</th><th scope="col">موضع التركيز</th></tr></thead>
 <tbody>
 <tr><td>القيمة الشاذة</td><td>المشاهدة غير معتادة</td></tr>

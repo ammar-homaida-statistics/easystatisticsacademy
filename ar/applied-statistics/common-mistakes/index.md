@@ -366,3 +366,55 @@ translation_pair: common-mistakes-hub
 
 </section>
 
+<section class="section" id="self-check" aria-labelledby="esa-cm-check-heading">
+  <div class="content-narrow esa-self-check" id="esa-cm-check" data-self-check>
+    <h2 id="esa-cm-check-heading">اختبر فهمك: الأخطاء الشائعة</h2>
+    <p>ستة أسئلة عن دروس هذه الوحدة. تحصل بعد كل إجابة على شرح، وعلى رابط الدرس لمراجعته. لا تُحفظ الإجابات ولا تُرسل.</p>
+    <fieldset data-answer="b" data-lesson="/ar/applied-statistics/common-mistakes/choosing-the-wrong-statistical-test/" data-title="اختيار الاختبار الإحصائي الخاطئ">
+      <legend>1. يؤدي 12 شخصًا اختبارًا قبل دورة وبعدها. وتريد مقارنة المتوسطين. أي اختبار يناسب التصميم؟</legend>
+      <label><input type="radio" name="esa-cm-check-1" value="a" data-why="يفترض مجموعتين مستقلتين. وهنا قيس الأشخاص أنفسهم مرتين."> <span>اختبار ويلش لعيّنتين</span></label>
+      <label><input type="radio" name="esa-cm-check-1" value="b" data-why="يعمل على الفروق وعددها 12، فتسقط الفروق بين الأشخاص."> <span>اختبار t للعيّنات المزدوجة</span></label>
+      <label><input type="radio" name="esa-cm-check-1" value="c" data-why="هو للتكرارات في الفئات، لا لمتوسطات قياس."> <span>اختبار كاي تربيع</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/applied-statistics/common-mistakes/misinterpreting-p-values/" data-title="سوء تفسير القيم الاحتمالية">
+      <legend>2. يختبر فريق 1,000 فكرة، منها 200 صحيحة. مستوى الاختبار 5% والقوة 80%. ما نسبة النتائج الخاطئة بين النتائج الدالّة؟</legend>
+      <label><input type="radio" name="esa-cm-check-2" value="a" data-why="هذه نسبة النتائج الدالّة بين الأفكار الخاطئة وعددها 800."> <span>5%</span></label>
+      <label><input type="radio" name="esa-cm-check-2" value="b" data-why="هذه هي القوة: نسبة الأفكار الصحيحة التي تُكتشف."> <span>80%</span></label>
+      <label><input type="radio" name="esa-cm-check-2" value="c" data-why="يُكتشف 160 أثرًا حقيقيًا، وتعطي 5% من 800 عدد 40 إيجابية كاذبة: ⁦40/200 = 20%⁩."> <span>20%</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/applied-statistics/common-mistakes/multiple-comparisons-problem/" data-title="مشكلة المقارنات المتعددة">
+      <legend>3. تُجرى عشرة اختبارات مستقلة عند مستوى 5%، ولا يوجد أي أثر. ما احتمال ظهور نتيجة دالّة واحدة على الأقل؟</legend>
+      <label><input type="radio" name="esa-cm-check-3" value="a" data-why="⁦1 − 0.95¹⁰ = 0.40⁩."> <span>نحو 40%</span></label>
+      <label><input type="radio" name="esa-cm-check-3" value="b" data-why="يصح هذا لاختبار واحد اختير مسبقًا."> <span>5%</span></label>
+      <label><input type="radio" name="esa-cm-check-3" value="c" data-why="جمع المستويات العشرة يعطي حدًا أعلى، لا الاحتمال نفسه."> <span>50% تمامًا</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="c" data-lesson="/ar/applied-statistics/common-mistakes/misinterpreting-non-significant-results/" data-title="سوء تفسير النتائج غير الدالّة">
+      <legend>4. الفروق التي تقل عن 4 نقاط لا تهم. وتجد دراسة فرقًا قدره نقطتان بفترة 95% من <span dir="ltr" style="white-space:nowrap">−3</span> إلى 7. ما الاستنتاج الصحيح؟</legend>
+      <label><input type="radio" name="esa-cm-check-4" value="a" data-why="عدم الدلالة لا يعني الصفر. فالقيم حتى 7 متوافقة مع البيانات."> <span>لا يوجد فرق.</span></label>
+      <label><input type="radio" name="esa-cm-check-4" value="b" data-why="تحتوي الفترة على قيم أكبر من 4، فلا يُستبعد فرق مهم."> <span>لا يوجد فرق مهم.</span></label>
+      <label><input type="radio" name="esa-cm-check-4" value="c" data-why="تحتوي الفترة على 0 وكذلك على قيم أكبر من 4."> <span>تترك الدراسة مسألة وجود فرق مهم مفتوحة.</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="b" data-lesson="/ar/applied-statistics/common-mistakes/misinterpreting-non-significant-results/" data-title="سوء تفسير النتائج غير الدالّة">
+      <legend>5. لم يحدث أي أثر جانبي خطير لدى 60 مريضًا. إلى أي حد تقريبًا قد يصل الخطر الحقيقي مع ذلك (الحد الأعلى 95%)؟</legend>
+      <label><input type="radio" name="esa-cm-check-5" value="a" data-why="هذا هو التقدير. وهو لا يقول شيئًا عن عدم اليقين فيه."> <span>0%</span></label>
+      <label><input type="radio" name="esa-cm-check-5" value="b" data-why="تعطي القاعدة السريعة ⁦3/60 = 5%⁩. والحد المضبوط 4.9%."> <span>5%</span></label>
+      <label><input type="radio" name="esa-cm-check-5" value="c" data-why="مع خطر بهذا الارتفاع يكاد يستحيل ألا تظهر أي حالة لدى 60 مريضًا."> <span>50%</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <fieldset data-answer="a" data-lesson="/ar/applied-statistics/common-mistakes/overinterpretation-of-results/" data-title="المبالغة في تفسير النتائج">
+      <legend>6. متوسط ضغط الدم 130، والارتباط بين قياسين 0.6. اختير مرضى لأن قيمتهم الأولى كانت 150. ما المتوسط الذي نتوقعه في القياس الثاني من دون أي علاج؟</legend>
+      <label><input type="radio" name="esa-cm-check-6" value="a" data-why="⁦130 + 0.6 × 20 = 142⁩. والانخفاض بمقدار 8 هو الانحدار نحو المتوسط."> <span>142</span></label>
+      <label><input type="radio" name="esa-cm-check-6" value="b" data-why="كان جزء من القيمة الأولى المرتفعة صدفة، والصدفة لا تكرر نفسها."> <span>150</span></label>
+      <label><input type="radio" name="esa-cm-check-6" value="c" data-why="يحتاج هذا إلى ارتباط يساوي 0. وكان جزء من القيمة الأولى فرقًا حقيقيًا."> <span>130</span></label>
+      <p class="esa-check-feedback" role="status" aria-live="polite"></p>
+    </fieldset>
+    <noscript><p class="esa-noscript" role="note">يحتاج التصحيح إلى JavaScript. الإجابات الصحيحة: 1: الخيار الثاني؛ 2: الخيار الثالث؛ 3: الخيار الأول؛ 4: الخيار الثالث؛ 5: الخيار الثاني؛ 6: الخيار الأول.</p></noscript>
+  </div>
+</section>
+<script src="/js/self-check.js" defer></script>
+
+

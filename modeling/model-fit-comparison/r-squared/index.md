@@ -144,6 +144,7 @@ translation_pair: model-fit-r-squared
     <div class="table-wrap">
 
       <table>
+<caption>Meaning of values of R-squared</caption>
 
         <thead>
           <tr>
@@ -317,6 +318,7 @@ translation_pair: model-fit-r-squared
     <div class="table-wrap">
 
       <table>
+<caption>Typical values of R-squared by field</caption>
 
         <thead>
           <tr>

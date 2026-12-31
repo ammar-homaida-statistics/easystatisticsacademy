@@ -206,6 +206,7 @@ translation_pair: model-selection-thinking
     <div class="table-wrap">
 
       <table>
+<caption>Considerations and the question behind each</caption>
 
         <thead>
           <tr>

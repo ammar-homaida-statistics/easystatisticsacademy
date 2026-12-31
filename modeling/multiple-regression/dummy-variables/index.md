@@ -125,6 +125,7 @@ translation_pair: mr-dummy-variables
     <div class="table-wrap">
 
       <table>
+<caption>Values of a dummy variable</caption>
 
         <thead>
           <tr>
@@ -175,6 +176,7 @@ translation_pair: mr-dummy-variables
     <div class="table-wrap">
 
       <table>
+<caption>Dummy variable for the treatment group</caption>
 
         <thead>
           <tr>
@@ -278,6 +280,7 @@ translation_pair: mr-dummy-variables
     <div class="table-wrap">
 
       <table>
+<caption>Dummy variable for gender</caption>
 
         <thead>
           <tr>
@@ -420,6 +423,7 @@ translation_pair: mr-dummy-variables
     <div class="table-wrap" tabindex="0" role="region" aria-label="Coefficients for two choices of the reference region">
 
       <table style="display:table;min-width:0;white-space:normal">
+<caption>Coefficients for two choices of the reference region</caption>
 
         <thead>
           <tr>

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Advanced — Code Lab"
-description: "Advanced R and Python exercises for statistics: bootstrap intervals, permutation tests with exact p-values, and the bootstrap for clustered data."
+description: "Advanced R and Python exercises for statistics: bootstrap intervals, permutation tests, the bootstrap for clustered data, and reproducible workflows."
 permalink: /code-lab/advanced/
 sidebar: false
 paths_styles: true
@@ -45,9 +45,21 @@ translation_pair: code-lab-advanced-section
       <a class="card-foot" href="/code-lab/advanced/resampling/bootstrap-interval/">Start the group →</a>
     </div>
 
+    <div class="card">
+      <h3>12. Reproducible workflows</h3>
+      <p>One run from raw data to result, random streams that do not disturb each other, and a record that shows what has changed.</p>
+      <ul class="bullets">
+        <li><a href="/code-lab/advanced/reproducibility/one-clean-run/">12.1 One Clean Run</a></li>
+        <li><a href="/code-lab/advanced/reproducibility/independent-random-streams/">12.2 Independent Random Streams</a></li>
+        <li><a href="/code-lab/advanced/reproducibility/detect-changes/">12.3 Detect Changes</a></li>
+      </ul>
+      <p class="muted-mini">Status: Available · 3 exercises</p>
+      <a class="card-foot" href="/code-lab/advanced/reproducibility/one-clean-run/">Start the group →</a>
+    </div>
+
     <div class="card card-muted">
       <h3>Next groups</h3>
-      <p>Performance, reproducible workflows, building small packages, and working with data in SQL.</p>
+      <p>Performance, building small packages, and working with data in SQL.</p>
       <p class="muted-mini">Status: Planned</p>
     </div>
 

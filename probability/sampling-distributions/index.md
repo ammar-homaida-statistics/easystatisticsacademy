@@ -391,6 +391,7 @@ translation_pair: sampling-distributions-hub
       <div class="table-wrap">
 
         <table>
+<caption>Concepts of this block and why they matter for inference</caption>
 
           <thead>
 

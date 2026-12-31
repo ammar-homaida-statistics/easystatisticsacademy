@@ -135,6 +135,7 @@ translation_pair: sd-z-statistic-and-ci
     <div class="table-wrap">
 
       <table>
+<caption>معنى بعض قيم z</caption>
 
         <thead>
 
@@ -415,6 +416,7 @@ translation_pair: sd-z-statistic-and-ci
     <div class="table-wrap">
 
       <table>
+<caption>المضاعفات لمستويات الثقة الشائعة</caption>
 
         <thead>
 

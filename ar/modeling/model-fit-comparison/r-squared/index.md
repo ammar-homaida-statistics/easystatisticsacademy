@@ -40,6 +40,7 @@ R^2 = 1 - \frac{\text{SS}_{\text{res}}}{\text{SS}_{\text{tot}}} = 1 - \frac{\sum
 <h2>4. تفسير R²</h2>
 <p>في نموذج مربعات صغرى يتضمّن حدًّا ثابتًا، ويُقيَّم على البيانات نفسها التي لوئم عليها، تتراوح قيمة R² بين 0 و1. أما من غير حد ثابت، أو على بيانات جديدة، فقد تعطي الصيغة أعلاه قيمة سالبة.</p>
 <div class="table-wrap"><table>
+<caption>معنى قيم معامل التحديد</caption>
 <thead><tr><th scope="col">قيمة R²</th><th scope="col">التفسير</th></tr></thead>
 <tbody>
 <tr><td dir="ltr">0.00</td><td>لا يفسّر النموذج شيئًا من التباين</td></tr>
@@ -81,6 +82,7 @@ R^2 = 1 - \frac{\text{SS}_{\text{res}}}{\text{SS}_{\text{tot}}} = 1 - \frac{\sum
 <h2>11. القيم المقبولة تتوقف على السياق</h2>
 <p>تختلف التوقعات في الغالب من تخصص إلى آخر.</p>
 <div class="table-wrap"><table>
+<caption>قيم معامل التحديد المعتادة بحسب المجال</caption>
 <thead><tr><th scope="col">السياق</th><th scope="col">التوقعات المعتادة</th></tr></thead>
 <tbody>
 <tr><td>العلوم الفيزيائية</td><td>قيم R² أعلى في الغالب</td></tr>

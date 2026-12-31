@@ -152,6 +152,7 @@ translation_pair: sd-t-distribution
     <div class="table-wrap">
 
       <table>
+<caption>مقارنة التوزيع الطبيعي وتوزيع t</caption>
 
         <thead>
 

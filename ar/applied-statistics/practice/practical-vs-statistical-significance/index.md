@@ -46,7 +46,7 @@ translation_pair: practice-practical-significance
 <tbody>
 <tr><td>100</td><td>من <span dir="ltr" style="white-space:nowrap">−1.8</span> إلى 3.8</td><td>0.48</td></tr>
 <tr><td>1,000</td><td>من 0.1 إلى 1.9</td><td>0.025</td></tr>
-<tr><td>10,000</td><td>من 0.7 إلى 1.3</td><td>&lt; 0.001</td></tr>
+<tr><td>10,000</td><td>من 0.7 إلى 1.3</td><td><span dir="ltr" style="white-space:nowrap">&lt; 0.001</span></td></tr>
 </tbody>
 </table>
 </div>

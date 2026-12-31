@@ -75,6 +75,7 @@ translation_pair: sd-standard-error-and-estimators
     <div class="table-wrap">
 
       <table>
+<caption>معلمات المجتمع ومقدِّراتها</caption>
 
         <thead>
 
@@ -323,6 +324,7 @@ translation_pair: sd-standard-error-and-estimators
     <div class="table-wrap">
 
       <table>
+<caption>مقارنة الانحراف المعياري والخطأ المعياري</caption>
 
         <thead>
 
@@ -404,6 +406,7 @@ translation_pair: sd-standard-error-and-estimators
     <div class="table-wrap">
 
       <table>
+<caption>حجم العيّنة ومقدار الخطأ المعياري</caption>
 
         <thead>
 

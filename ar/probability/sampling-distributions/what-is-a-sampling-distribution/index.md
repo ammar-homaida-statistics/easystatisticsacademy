@@ -159,6 +159,7 @@ translation_pair: sd-what-is-sampling-distribution
     <div class="table-wrap">
 
       <table>
+<caption>مقارنة توزيع المجتمع وتوزيع المعاينة</caption>
 
         <thead>
 

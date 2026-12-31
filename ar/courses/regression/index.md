@@ -95,8 +95,8 @@ structured_data: course
     <div class="card">
       <h3>الوحدة 3: التشخيص</h3>
       <p>الافتراضات، وتحليل البواقي، وعدم تجانس التباين، والارتباط الذاتي، والتعددية الخطية، والتأثير.</p>
-      <p class="muted-mini">الحالة: مكتملة بالإنجليزية (6 دروس)</p>
-      <a class="card-foot" href="/courses/regression/module-3/" hreflang="en">افتح الوحدة 3 (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: 3 دروس متاحة بالعربية من أصل 6 · مكتملة بالإنجليزية</p>
+      <a class="card-foot" href="/ar/courses/regression/module-3/">افتح الوحدة 3 ←</a>
     </div>
 
     <div class="card">

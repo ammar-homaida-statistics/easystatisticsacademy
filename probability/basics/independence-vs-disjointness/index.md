@@ -285,6 +285,7 @@ translation_pair: basics-independence-vs-disjointness
     <div class="table-wrap">
 
       <table>
+<caption>Independent and mutually exclusive events compared</caption>
 
         <thead>
 

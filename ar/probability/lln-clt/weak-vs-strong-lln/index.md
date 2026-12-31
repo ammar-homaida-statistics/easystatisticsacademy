@@ -156,6 +156,7 @@ P\!\left(\lim_{n\to\infty}\bar X_n=\mu\right)=1
     <div class="table-wrap">
 
       <table>
+<caption>مقارنة القانون الضعيف والقانون القوي</caption>
 
         <thead>
 

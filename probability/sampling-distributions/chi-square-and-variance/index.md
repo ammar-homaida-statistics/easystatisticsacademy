@@ -480,6 +480,7 @@ translation_pair: sd-chi-square-and-variance
     <div class="table-wrap">
 
       <table>
+<caption>Distributions used in inference and their main use</caption>
 
         <thead>
 

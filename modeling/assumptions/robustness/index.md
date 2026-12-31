@@ -236,6 +236,7 @@ translation_pair: assumption-robustness
     <div class="table-wrap">
 
       <table>
+<caption>How robust regression usually is to each violation</caption>
 
         <thead>
           <tr>

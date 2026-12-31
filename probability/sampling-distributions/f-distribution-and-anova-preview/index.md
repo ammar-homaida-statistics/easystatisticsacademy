@@ -320,6 +320,7 @@ translation_pair: sd-f-distribution
     <div class="table-wrap">
 
       <table>
+<caption>Reading the value of the F statistic</caption>
 
         <thead>
 
@@ -408,6 +409,7 @@ translation_pair: sd-f-distribution
     <div class="table-wrap">
 
       <table>
+<caption>The family of inference distributions and their main use</caption>
 
         <thead>
 

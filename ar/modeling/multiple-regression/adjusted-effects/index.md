@@ -58,6 +58,7 @@ translation_pair: mr-adjusted-effects
 <h2>6. مقارنة الانحدار البسيط بالمتعدد</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="تفسير المعامل في الانحدار البسيط والمتعدد">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>معنى المعامل في الانحدار البسيط وفي المتعدد</caption>
 <thead><tr><th scope="col">نوع النموذج</th><th scope="col">تفسير المعامل</th></tr></thead>
 <tbody>
 <tr><td>الانحدار البسيط</td><td>الأثر من دون تعديل للمتغيرات الأخرى</td></tr>
@@ -91,6 +92,7 @@ translation_pair: mr-adjusted-effects
 <p>لدينا القيم التالية لخمسة موظفين. والراتب بآلاف الدولارات.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="التعليم والخبرة والراتب لخمسة موظفين">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>التعليم والخبرة والراتب لخمسة موظفين</caption>
 <thead><tr><th scope="col">الموظف</th><th scope="col">التعليم (سنوات)</th><th scope="col">الخبرة (سنوات)</th><th scope="col">الراتب</th></tr></thead>
 <tbody>
 <tr><th scope="row">A</th><td>20</td><td>2</td><td>73</td></tr>

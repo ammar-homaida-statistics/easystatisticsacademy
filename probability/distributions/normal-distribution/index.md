@@ -402,6 +402,7 @@ Z=\frac{X-\mu}{\sigma}\sim N(0,1)
     <div class="table-wrap">
 
       <table>
+<caption>Meaning of some z-scores</caption>
 
         <thead>
 
@@ -454,6 +455,7 @@ Z=\frac{X-\mu}{\sigma}\sim N(0,1)
     <div class="table-wrap">
 
       <table>
+<caption>Probability within one, two and three standard deviations</caption>
 
         <thead>
 

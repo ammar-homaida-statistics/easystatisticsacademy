@@ -58,6 +58,7 @@ translation_pair: train-vs-test
 
 <h2>9. ثلاثة سيناريوهات شائعة</h2>
 <div class="table-wrap"><table>
+<caption>أداء التدريب والاختبار في ثلاثة سيناريوهات</caption>
 <thead><tr><th scope="col">أداء التدريب</th><th scope="col">أداء الاختبار</th><th scope="col">التفسير</th></tr></thead>
 <tbody>
 <tr><td>مرتفع</td><td>مرتفع</td><td>تعميم جيد</td></tr>

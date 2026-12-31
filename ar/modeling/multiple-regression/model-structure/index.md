@@ -35,6 +35,7 @@ translation_pair: mr-model-structure
 <h2>3. معاني الرموز</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="رموز معادلة الانحدار المتعدد ومعانيها">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>رموز نموذج الانحدار المتعدد</caption>
 <thead><tr><th scope="col">الرمز</th><th scope="col">المعنى</th></tr></thead>
 <tbody>
 <tr><td><span dir="ltr" style="white-space:nowrap">y</span></td><td>متغير النتيجة</td></tr>

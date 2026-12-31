@@ -130,6 +130,7 @@ localStorage.setItem(KEY, JSON.stringify({
     <div class="table-wrap">
 
       <table>
+<caption>Symbols in the regression equation</caption>
 
         <thead>
           <tr>

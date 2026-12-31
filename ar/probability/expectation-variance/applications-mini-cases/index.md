@@ -122,6 +122,7 @@ translation_pair: ev-applications
     <div class="table-wrap">
 
       <table>
+<caption>المتوسط والانحراف المعياري لصفين دراسيين</caption>
 
         <thead>
 
@@ -179,6 +180,7 @@ translation_pair: ev-applications
 
     <div class="table-wrap">
     <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+    <caption>الانحراف المعياري للمحفظة عند ارتباطات مختلفة</caption>
     <thead><tr><th scope="col">الارتباط <span dir="ltr" style="white-space:nowrap">ρ</span></th><th scope="col">الانحراف المعياري للمحفظة</th></tr></thead>
     <tbody>
     <tr><td>1</td><td>20.0%</td></tr>
@@ -298,6 +300,7 @@ translation_pair: ev-applications
     <div class="table-wrap">
 
       <table>
+<caption>أسئلة والكمية التي تجيب عن كل منها</caption>
 
         <thead>
 
@@ -366,6 +369,7 @@ translation_pair: ev-applications
     <div class="table-wrap">
 
       <table>
+<caption>الأفكار الرئيسة لدروس هذه الوحدة</caption>
 
         <thead>
 

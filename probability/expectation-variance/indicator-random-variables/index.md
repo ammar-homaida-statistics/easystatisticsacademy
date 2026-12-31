@@ -202,6 +202,7 @@ translation_pair: ev-indicators
     <div class="table-wrap">
 
       <table>
+<caption>Values of an indicator and their probabilities</caption>
 
         <thead>
 

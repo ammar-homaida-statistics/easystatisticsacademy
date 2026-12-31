@@ -99,7 +99,7 @@ class Resampling(unittest.TestCase):
         s=[c+d for c in self.C for d in (-6,-2,2,6)];a,b=self.root(s),self.root(self.C);self.assertEqual((f"{a:.2f}",f"{b:.2f}",f"{b/a:.1f}"),("1.22","2.07","1.7"));self.assertEqual((f"{(2*4*52.5+4*72.5)/12:.1f}",f"{100*(1-math.sqrt(11/12)):.0f}"),("59.2","4"))
         r=random.Random(158);m=[(lambda q:sum(q)/len(q))([self.C[k] for k in {r.randrange(12) for _ in range(12)}]) for _ in range(20000)];u=sum(m)/len(m);self.assertEqual(f"{math.sqrt(sum((v-u)**2 for v in m)/len(m)):.1f}","1.6")
     def test_pages(self):
-        chain=["/code-lab/intermediate/debugging/minimal-example/"]+G11+[AD];rows=pairs(ROOT);pre=lambda t:[x.replace(' dir="ltr"',"") for x in re.findall(r"<pre.*?</pre>",t,re.S)]
+        chain=["/code-lab/intermediate/debugging/minimal-example/"]+G11+[AD+"reproducibility/one-clean-run/"];rows=pairs(ROOT);pre=lambda t:[x.replace(' dir="ltr"',"") for x in re.findall(r"<pre.*?</pre>",t,re.S)]
         for a,b in zip(chain,chain[1:]):
             for p in ("","/ar"):self.assertIn('<a class="btn" href="%s%s">'%(p,b),page(p+a))
         for a,b in zip(chain,chain[1:-1]):
@@ -112,7 +112,7 @@ class Resampling(unittest.TestCase):
             self.assertIn('href="%s"'%u,raw("index.html"));self.assertIn('href="/ar%s"'%u,page("/ar/"));self.assertIn('href="/ar%s"'%u,page("/ar/code-lab/"));self.assertNotIn("<code>",re.sub(r"<pre.*?</pre>","",a,flags=re.S))
             for c in re.findall(r'<pre class="python"><code>(.*?)</code></pre>',e,re.S):compile(html.unescape(c),u,"exec")
         for u,p in (("/code-lab/",""),("/ar/code-lab/","/ar")):self.assertIn('href="%s%s"'%(p,AD),page(u))
-        self.assertIn("Status: Available · 3 exercises",page("/code-lab/"));self.assertIn("متاح · 3 تمارين (كلها بالعربية)",page("/ar/code-lab/"));self.assertIn(("code-lab-advanced-section",AD,"/ar"+AD),rows)
+        self.assertIn("Status: Available · 6 exercises",page("/code-lab/"));self.assertIn("متاح · 6 تمارين (كلها بالعربية)",page("/ar/code-lab/"));self.assertIn(("code-lab-advanced-section",AD,"/ar"+AD),rows)
 
 class SelfChecks(unittest.TestCase):
     CASES=((AP+"method-selection/","esa-ms-check","acbcab"),(AP+"study-design/","esa-sd-check","bacbca"),(AP+"assumptions/","esa-asm-check","cbaacb"),(AP+"effect-sizes/","esa-es-check","bcacba"))

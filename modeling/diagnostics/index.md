@@ -454,6 +454,7 @@ translation_pair: diagnostics-hub
       <div class="table-wrap">
 
         <table style="display:table;min-width:0;white-space:normal">
+<caption>Concepts of this block and why they matter later</caption>
 
           <thead>
             <tr>

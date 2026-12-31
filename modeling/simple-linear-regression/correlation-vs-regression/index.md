@@ -151,6 +151,7 @@ localStorage.setItem(KEY, JSON.stringify({
     <div class="table-wrap">
 
       <table>
+<caption>Questions for correlation and for regression</caption>
 
         <thead>
           <tr>
@@ -245,6 +246,7 @@ localStorage.setItem(KEY, JSON.stringify({
 
     <div class="table-wrap" tabindex="0" role="region" aria-label="Slopes of the two regressions for the same five points">
       <table style="display:table;min-width:0;white-space:normal">
+        <caption>Slopes of the two regressions for the same five points</caption>
         <thead><tr><th scope="col">Regression</th><th scope="col">Formula</th><th scope="col">Slope</th></tr></thead>
         <tbody>
           <tr><th scope="row">y on x</th><td>r s<sub>y</sub> / s<sub>x</sub></td><td>0.6</td></tr>

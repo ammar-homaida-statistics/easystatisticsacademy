@@ -1,0 +1,249 @@
+---
+layout: default
+title: "One Seed Is Not Enough — Code Lab, Exercise 12.2"
+description: "Advanced R and Python exercise: give every part of a simulation its own random stream, so that order, parallel runs and new scenarios change no result."
+permalink: /code-lab/advanced/reproducibility/independent-random-streams/
+sidebar: false
+learning_resource: true
+translation_pair: codelab-independent-random-streams
+---
+{% include code-lab-styles.html %}
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">Code Lab</span>
+      <span class="badge">Advanced</span>
+      <span class="badge">Group 12 · Reproducible Workflows</span>
+      <span class="badge">Exercise 12.2</span>
+    </div>
+    <h1>Exercise 12.2 — One Seed Is Not Enough</h1>
+    <p><a href="/ar/code-lab/advanced/reproducibility/independent-random-streams/" lang="ar" dir="rtl">اقرأ بالعربية: التمرين 12.2: بذرة واحدة لا تكفي</a></p>
+    <p class="lead">A seed at the top makes a script repeatable only as long as nothing in it moves. Separate random streams remove this limit.</p>
+    <p class="muted-mini">Difficulty: <span class="clab-stars" aria-label="3 of 3">★★★</span> · Time: 40 min · Prerequisites: Exercises 7.1, 7.2 and 12.1</p>
+    <ul class="clab-chips" aria-label="Languages and skills">
+      <li class="clab-chip-r">R</li>
+      <li class="clab-chip-py">Python · NumPy</li>
+      <li>random streams</li>
+      <li>simulation</li>
+      <li>parallel runs</li>
+    </ul>
+    <noscript><p class="muted-mini">Without JavaScript the R and Python versions appear one below the other.</p></noscript>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/code-lab/advanced/">Advanced exercises</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="On this page"><details><summary>On this page</summary><ol>
+  <li><a href="#goal">Goal</a></li>
+  <li><a href="#predict">Predict first</a></li>
+  <li><a href="#idea">The idea</a></li>
+  <li><a href="#task">Your task</a></li>
+  <li><a href="#hints">Hints</a></li>
+  <li><a href="#solution">Solution</a></li>
+  <li><a href="#check">Check yourself</a></li>
+  <li><a href="#why">Why it matters</a></li>
+  <li><a href="#further">Going further</a></li>
+  <li><a href="#references">References</a></li>
+</ol></details></nav>
+
+<section>
+<div class="content-narrow clab">
+{% raw %}
+
+<h2 id="goal">1 Goal</h2>
+<p>By the end of this exercise you will be able to:</p>
+<ol>
+  <li>explain why one shared generator ties all parts of a simulation together;</li>
+  <li>give each scenario its own reproducible stream;</li>
+  <li>test that the order of the scenarios does not matter.</li>
+</ol>
+
+<h2 id="predict">2 Predict first</h2>
+<div class="clab-box clab-box--predict">
+  <p class="clab-box-title">A script simulates one study with 10, one with 20 and one with 40 cases. Then the first scenario is dropped, with the same seed. Do the results for 20 and 40 stay the same?</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>study &lt;- function(n) mean(rexp(n))     # one simulated study
+set.seed(12)
+all_three &lt;- sapply(c(10, 20, 40), study)
+set.seed(12)
+last_two &lt;- sapply(c(20, 40), study)   # the first scenario is dropped
+round(all_three, 3)
+round(last_two, 3)</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+
+def study(n, rng):                     # one simulated study
+    return rng.exponential(size=n).mean()
+
+rng = np.random.default_rng(12)
+all_three = [study(n, rng) for n in (10, 20, 40)]
+rng = np.random.default_rng(12)
+last_two = [study(n, rng) for n in (20, 40)]   # the first is dropped
+print(np.round(all_three, 3))
+print(np.round(last_two, 3))</code></pre>
+    </div>
+  </div>
+  <details class="clab-answer">
+    <summary>Show the answer</summary>
+    <p>No. The scenario with 20 cases now receives the random numbers that the scenario with 10 cases used before. All later results change, although their code is the same.</p>
+    <p><strong>R:</strong></p>
+<pre class="clab-output"><code>[1] 1.795 0.973 1.017
+[1] 1.561 0.829</code></pre>
+    <p><strong>Python:</strong></p>
+<pre class="clab-output"><code>[1.388 1.035 1.001]
+[1.026 1.135]</code></pre>
+  </details>
+</div>
+
+<h2 id="idea">3 The idea</h2>
+<p>A generator produces one long sequence of numbers. If all scenarios draw from it, each one depends on <strong>how many numbers were used before it</strong>. Adding a scenario, changing the order or running in parallel then changes everything.</p>
+<p>The remedy is one <strong>stream</strong> per scenario, built from the main seed and the number of the scenario.</p>
+<p>Do not use seed + 1, seed + 2 and so on. With main seeds 12 and 13 two runs would then share most of their streams. NumPy accepts a list such as [scenario, seed]. In R the package <code>parallel</code> moves far ahead in one very long sequence.</p>
+
+<h2 id="task">4 Your task</h2>
+<div class="clab-box clab-box--task">
+  <p class="clab-box-title">Coverage that does not depend on the order</p>
+  <p>For exponential data with mean 1, simulate the coverage of the 95% t interval for the mean with 10, 20 and 40 cases, 2000 samples each. Give every sample size its own stream from the main seed 12. Then run the three sizes in reverse order, and run the size 20 alone. The results must be identical.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R — starter code</p>
+<pre class="r"><code>library(parallel)                      # part of R: nextRNGStream()
+sizes &lt;- c(10, 20, 40)
+# Your code: streams &lt;- function(seed, k) { ... }
+# Your code: coverage &lt;- function(n, stream, reps = 2000) { ... }</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python — starter code</p>
+<pre class="python"><code>from scipy import stats
+
+sizes = (10, 20, 40)
+# Your code: def stream(seed, i): ...
+# Your code: def coverage(n, rng, reps=2000): ...</code></pre>
+    </div>
+  </div>
+</div>
+
+<h2 id="hints">5 Hints</h2>
+<details class="clab-hint">
+  <summary>Hint 1</summary>
+  <p>R: <code>RNGkind("L'Ecuyer-CMRG")</code>, then <code>nextRNGStream(.Random.seed)</code> gives the start of the next stream.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 2</summary>
+  <p>R: a function uses a stream if you assign it to <code>.Random.seed</code> in the global environment. Python: pass a generator as an argument.</p>
+</details>
+<details class="clab-hint">
+  <summary>Hint 3</summary>
+  <p>Compare with exact equality. A tolerance could hide the error that you are looking for.</p>
+</details>
+
+<h2 id="solution">6 Solution</h2>
+<details class="clab-solution">
+  <summary>Show the solution</summary>
+  <p>The solution follows the starter code and uses its objects.</p>
+  <div class="clab-tabs" data-label="Language">
+    <div class="clab-panel" data-lang="r" data-title="R">
+      <p class="clab-panel-label">R</p>
+<pre class="r"><code>library(parallel)
+streams &lt;- function(seed, k) {
+  RNGkind("L'Ecuyer-CMRG")
+  set.seed(seed)
+  s &lt;- list(.Random.seed)
+  while (length(s) &lt; k) s &lt;- c(s, list(nextRNGStream(s[[length(s)]])))
+  s
+}
+coverage &lt;- function(n, stream, reps = 2000) {
+  assign(".Random.seed", stream, envir = globalenv())
+  hit &lt;- replicate(reps, {
+    x &lt;- rexp(n)
+    abs(mean(x) - 1) &lt;= qt(0.975, n - 1) * sd(x) / sqrt(n)
+  })
+  mean(hit)
+}
+
+sizes &lt;- c(10, 20, 40)
+s &lt;- streams(12, 3)
+forward &lt;- sapply(1:3, function(i) coverage(sizes[i], s[[i]]))
+backward &lt;- sapply(3:1, function(i) coverage(sizes[i], s[[i]]))
+alone &lt;- coverage(sizes[2], s[[2]])
+forward
+identical(forward, rev(backward))      # the order does not matter
+identical(forward[2], alone)           # nor do the other scenarios</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[1] 0.904 0.910 0.931
+[1] TRUE
+[1] TRUE</code></pre>
+    </div>
+    <div class="clab-panel" data-lang="py" data-title="Python">
+      <p class="clab-panel-label">Python</p>
+<pre class="python"><code>import numpy as np
+from scipy import stats
+
+def stream(seed, i):
+    return np.random.default_rng([i, seed])
+
+def coverage(n, rng, reps=2000):
+    x = rng.exponential(size=(reps, n))
+    half = stats.t.ppf(0.975, n - 1) * x.std(axis=1, ddof=1) / np.sqrt(n)
+    return float(np.mean(np.abs(x.mean(axis=1) - 1) &lt;= half))
+
+sizes = (10, 20, 40)
+forward = [coverage(sizes[i], stream(12, i)) for i in (0, 1, 2)]
+backward = [coverage(sizes[i], stream(12, i)) for i in (2, 1, 0)]
+alone = coverage(sizes[1], stream(12, 1))
+print(forward)
+print(forward == backward[::-1])       # the order does not matter
+print(forward[1] == alone)             # nor do the other scenarios</code></pre>
+<p class="clab-output-label">Output</p>
+<pre class="clab-output"><code>[0.909, 0.918, 0.9315]
+True
+True</code></pre>
+    </div>
+  </div>
+  <p>The coverage is below 95% because the data are skewed, and it rises with the sample size. Long simulations with 200,000 samples give 90.0%, 91.9% and 93.2%. With 2000 samples the standard error is about 0.7, 0.6 and 0.6 points, so both programs agree with these values. The two tests are exact: order and neighbours no longer matter.</p>
+</details>
+
+<h2 id="check">7 Check yourself</h2>
+<div class="clab-box clab-box--check">
+  <p class="clab-box-title">Your answer is correct if</p>
+  <ul>
+  <li>the three values lie near 0.90, 0.92 and 0.93;</li>
+  <li>the reversed run gives identical values;</li>
+  <li>the size 20 alone gives the same value as before.</li>
+  </ul>
+</div>
+
+<h2 id="why">8 Why it matters</h2>
+<div class="clab-box clab-box--ai">
+  <p class="clab-box-title">When this saves a study</p>
+  <p>A simulation study often gets one more scenario after the review. With one shared generator every number in the table changes, and nobody can see whether the change comes from chance or from an error. With separate streams the old rows stay exactly as they were.</p>
+</div>
+
+<h2 id="further">9 Going further</h2>
+<ul>
+  <li><strong>R:</strong> run the three sizes with <code>parallel::mclapply()</code> (not on Windows). Do the values stay the same?</li>
+  <li><strong>Python:</strong> <code>SeedSequence(12).spawn(3)</code> also gives three streams. What happens to the first three if you ask for four?</li>
+  <li><strong>Both:</strong> sometimes scenarios should share the same random numbers, for example to compare two methods. Why does this make the comparison more precise?</li>
+</ul>
+
+<h2 id="references">10 References</h2>
+<ul>
+  <li>L’Ecuyer P, Simard R, Chen EJ, Kelton WD (2002). An object-oriented random-number package with many long streams and substreams. <em>Operations Research</em> 50(6), 1073–1075.</li>
+  <li>NumPy documentation: Parallel random number generation, section “Sequence of integer seeds”.</li>
+</ul>
+
+{% endraw %}
+  <div class="lesson-nav">
+    <a class="btn btn-outline" href="/code-lab/advanced/reproducibility/one-clean-run/">← Exercise 12.1: From Raw Data to Result in One Run</a>
+    <a class="btn" href="/code-lab/advanced/reproducibility/detect-changes/">Exercise 12.3: Notice When a Result Has Changed →</a>
+  </div>
+</div>
+</section>
+
+<script src="/js/code-lab.js" defer></script>

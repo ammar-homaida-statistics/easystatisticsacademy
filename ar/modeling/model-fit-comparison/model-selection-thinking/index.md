@@ -56,6 +56,7 @@ translation_pair: model-selection-thinking
 <h2>6. فكّر فيما يتجاوز الملاءمة</h2>
 <p>يراعي الاختيار الجيد للنموذج أبعادًا متعددة في آن واحد.</p>
 <div class="table-wrap"><table>
+<caption>الاعتبارات والسؤال الكامن وراء كل منها</caption>
 <thead><tr><th scope="col">الاعتبار</th><th scope="col">السؤال</th></tr></thead>
 <tbody>
 <tr><td>الملاءمة</td><td>هل يمثّل النموذج البيانات جيدًا؟</td></tr>

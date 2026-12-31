@@ -549,6 +549,8 @@ translation_pair: decision-framework
 
       <li>Determine the analytical goal.</li>
 
+      <li>Check whether the observations are independent, paired, or clustered.</li>
+
       <li>Review assumptions.</li>
 
       <li>Select an appropriate method.</li>
@@ -580,7 +582,7 @@ translation_pair: decision-framework
       <strong>Core message:</strong>
 
       <p>
-        Effective method selection follows a structured process that considers research questions, variable types, analytical goals, and assumptions. This framework helps analysts move logically from questions to appropriate statistical methods.
+        Effective method selection follows a structured process that considers research questions, variable types, analytical goals, the structure of the data, and assumptions. This framework helps analysts move logically from questions to appropriate statistical methods.
       </p>
 
     </div>

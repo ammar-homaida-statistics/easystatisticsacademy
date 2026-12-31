@@ -195,6 +195,7 @@ math: true
     <div class="table-wrap">
 
       <table>
+<caption>Discrete and continuous random variables compared</caption>
 
         <thead>
 

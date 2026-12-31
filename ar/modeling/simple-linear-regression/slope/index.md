@@ -74,6 +74,7 @@ translation_pair: slr-slope
 <p>ينقل الميل معلومتين مهمتين:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="ما تدل عليه إشارة الميل وحجمه">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>إشارة الميل ومقداره</caption>
 <thead><tr><th scope="col">السمة</th><th scope="col">المعنى</th></tr></thead>
 <tbody>
 <tr><td>الإشارة</td><td>اتجاه العلاقة</td></tr>

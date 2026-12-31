@@ -31,6 +31,7 @@ translation_pair: mr-dummy-variables
 <p>المتغير الصوري متغير ثنائي لا يأخذ إلا قيمتين:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="معنى قيمتي المتغير الصوري">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>قيم المتغير الصوري</caption>
 <thead><tr><th scope="col">القيمة</th><th scope="col">المعنى</th></tr></thead>
 <tbody>
 <tr><td>0</td><td>الفئة غير موجودة</td></tr>
@@ -46,6 +47,7 @@ translation_pair: mr-dummy-variables
 <p>يمكننا أن نعرّف:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="ترميز مجموعتي الضبط والمعالجة">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>المتغير الصوري لمجموعة العلاج</caption>
 <thead><tr><th scope="col">المجموعة</th><th scope="col">المتغير الصوري</th></tr></thead>
 <tbody>
 <tr><td>الضابطة</td><td>0</td></tr>
@@ -77,6 +79,7 @@ translation_pair: mr-dummy-variables
 <p>لنفترض أن:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="ترميز الجنس بمتغير صوري">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>المتغير الصوري للجنس</caption>
 <thead><tr><th scope="col">الفئة</th><th scope="col">المتغير الصوري</th></tr></thead>
 <tbody>
 <tr><td>أنثى</td><td>0</td></tr>
@@ -125,6 +128,7 @@ translation_pair: mr-dummy-variables
 <p>لنفترض أن متوسطات النتيجة هي 50 في الشمال و57 في الجنوب و46 في الشرق و52 في الغرب. حين تكون المنطقة هي المتنبئ الوحيد يغيّر اختيار المرجع المعاملات:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="المعاملات عند اختيارين للمنطقة المرجعية">
 <table style="display:table;min-width:0;white-space:normal">
+<caption>المعاملات عند اختيارين للمنطقة المرجعية</caption>
 <thead><tr><th scope="col">المعامل</th><th scope="col">المرجع: الشمال</th><th scope="col">المرجع: الجنوب</th></tr></thead>
 <tbody>
 <tr><th scope="row">الحد الثابت</th><td>50</td><td>57</td></tr>

@@ -119,6 +119,7 @@ translation_pair: mr-interactions
     <div class="table-wrap">
 
       <table>
+<caption>Meaning of the coefficients in a model with an interaction</caption>
 
         <thead>
           <tr>

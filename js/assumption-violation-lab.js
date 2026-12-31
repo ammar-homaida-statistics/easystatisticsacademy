@@ -3,7 +3,7 @@
    none; curve: mean + 2s x^2 (A1); spread: SD proportional to 1 + 0.9 s x (A2); serial: corr(e_i, e_j) = (0.9 s)^|i-j| (A3);
    skew: error (1 - s)Z + s(E - 1), scaled to variance 1, Z normal and E exponential (A4).
    Exact: bias w'm - target, SD = sqrt(w'Vw), E(s^2) = (tr(MV) + m'Mm)/(n - 2). Coverage: simulation, 4000 samples.
-   Pure math is exposed on window.esaViolation before any DOM work. English page only. */
+   Pure math is exposed on window.esaViolation before any DOM work. Bilingual through data-locale="ar" on #esa-viol-lab. */
 (function(){
 "use strict";
 const DEFAULTS={kind:"spread",strength:0.8,n:40,x0:1,seed:135},KINDS=["none","curve","spread","serial","skew"],REPS=4000;
@@ -46,11 +46,11 @@ window.esaViolation={DEFAULTS,KINDS,REPS,valid,tcrit,setup,exact,analyze};
 const root=document.getElementById("esa-viol-lab");
 if(!root)return;
 const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg",E={kind:$("esa-viol-kind"),strength:$("esa-viol-strength"),n:$("esa-viol-n"),x0:$("esa-viol-x0"),seed:$("esa-viol-seed")};
-const status=$("esa-viol-status"),body=$("esa-viol-table"),svg=$("esa-viol-chart"),NAMES={slope:"Slope",mean:"Mean",fresh:"New case"};
+const status=$("esa-viol-status"),body=$("esa-viol-table"),svg=$("esa-viol-chart"),AR=root.dataset.locale==="ar",iso=v=>"\u2066"+v+"\u2069",NAMES=AR?{slope:"الميل",mean:"المتوسط",fresh:"حالة جديدة"}:{slope:"Slope",mean:"Mean",fresh:"New case"};
 const read=e=>e.value.trim()===""?NaN:Number(e.value),fix=(v,d)=>{const s=v.toFixed(d);return Number(s)===0?(0).toFixed(d):s.replace("-","−");},pct=v=>(100*v).toFixed(1)+"%";
 function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;svg.appendChild(e);}
 function draw(r){
- const X=v=>108+Math.max(0,Math.min(1,v))*220;svg.setAttribute("aria-label","Simulated coverage of the 95% intervals: "+Object.keys(NAMES).map(k=>NAMES[k]+" "+pct(r[k].cover)).join(", "));
+ const X=v=>108+Math.max(0,Math.min(1,v))*220;svg.setAttribute("aria-label",(AR?"التغطية المحاكاة لفترات 95%: ":"Simulated coverage of the 95% intervals: ")+Object.keys(NAMES).map(k=>NAMES[k]+" "+pct(r[k].cover)).join(AR?"، ":", "));
  Object.keys(NAMES).forEach((k,i)=>{const y=14+i*34,ok=Math.abs(r[k].cover-.95)<=.015;
   el("text",{x:102,y:y+14,"text-anchor":"end","font-size":12,fill:"currentColor"},NAMES[k]);el("rect",{x:108,y,width:(X(r[k].cover)-108).toFixed(1),height:20,fill:ok?"#0f766e":"#c2410c","data-bar":k});});
  el("line",{x1:X(.95),x2:X(.95),y1:6,y2:112,stroke:"currentColor","stroke-width":2,"stroke-dasharray":"5 3"});
@@ -59,12 +59,12 @@ function draw(r){
 function render(){
  body.replaceChildren();svg.replaceChildren();
  const kind=E.kind.value,r=analyze(kind,read(E.strength),read(E.n),read(E.x0),read(E.seed));
- if(!r){status.textContent="Enter a strength from 0 to 1, a whole number of observations from 10 to 200, x₀ from −1 to 1 and a whole-number seed from 1 to 2147483646.";return;}
+ if(!r){status.textContent=AR?"أدخل شدة من 0 إلى 1، وعددًا صحيحًا من المشاهدات من 10 إلى 200، وقيمة x₀ من "+iso("−1")+" إلى 1، وبذرة صحيحة من 1 إلى 2147483646.":"Enter a strength from 0 to 1, a whole number of observations from 10 to 200, x₀ from −1 to 1 and a whole-number seed from 1 to 2147483646.";return;}
  for(const k in NAMES){const tr=document.createElement("tr"),th=document.createElement("th");th.scope="row";th.textContent=NAMES[k];tr.appendChild(th);
   for(const c of [fix(r[k].bias,3),r[k].sd.toFixed(3),r[k].se.toFixed(3),pct(r[k].cover)]){const td=document.createElement("td");td.textContent=c;tr.appendChild(td);}body.appendChild(tr);}
  draw(r);
  const bad=Object.keys(NAMES).filter(k=>Math.abs(r[k].cover-.95)>.015).map(k=>NAMES[k].toLowerCase());
- status.textContent=bad.length?"Coverage differs from 95% by more than 1.5 points for: "+bad.join(", ")+".":"All three intervals have a coverage within 1.5 points of 95%.";
+ status.textContent=AR?(bad.length?"تختلف التغطية عن 95% بأكثر من 1.5 نقطة مئوية في: "+bad.join("، ")+".":"تغطية الفترات الثلاث كلها ضمن 1.5 نقطة مئوية من 95%."):bad.length?"Coverage differs from 95% by more than 1.5 points for: "+bad.join(", ")+".":"All three intervals have a coverage within 1.5 points of 95%.";
 }
 const load=v=>{for(const k in v)E[k].value=String(v[k]);render();};
 for(const k in E)E[k].addEventListener("change",render);

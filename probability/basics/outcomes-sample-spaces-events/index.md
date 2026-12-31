@@ -146,6 +146,7 @@ translation_pair: basics-outcomes-sample-spaces-events
     <div class="table-wrap">
 
       <table>
+<caption>Experiments and one possible outcome of each</caption>
 
         <thead>
           <tr>
@@ -356,6 +357,7 @@ translation_pair: basics-outcomes-sample-spaces-events
     <div class="table-wrap">
 
       <table>
+<caption>Examples of a simple and a compound event</caption>
 
         <thead>
           <tr>

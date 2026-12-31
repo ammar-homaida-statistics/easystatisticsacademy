@@ -552,6 +552,7 @@ translation_pair: basics-union-intersection-and-venn-thinking
     <div class="table-wrap">
 
       <table>
+<caption>Symbols for combining events</caption>
 
         <thead>
           <tr>

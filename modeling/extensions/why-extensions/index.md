@@ -361,6 +361,7 @@ translation_pair: ext-why-extensions
     <div class="table-wrap">
 
       <table>
+<caption>Extended models and their common use</caption>
 
         <thead>
           <tr>

@@ -186,6 +186,7 @@ translation_pair: sd-what-is-sampling-distribution
     <div class="table-wrap">
 
       <table>
+<caption>Population distribution and sampling distribution compared</caption>
 
         <thead>
 

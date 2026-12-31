@@ -91,6 +91,7 @@ translation_pair: aic-bic
 
 <h2>9. مثال على المقارنة</h2>
 <div class="table-wrap"><table>
+<caption>قيم AIC وBIC لثلاثة نماذج</caption>
 <thead><tr><th scope="col">النموذج</th><th scope="col">AIC</th><th scope="col">BIC</th></tr></thead>
 <tbody>
 <tr><td>النموذج A</td><td dir="ltr">420</td><td dir="ltr">435</td></tr>
@@ -112,6 +113,7 @@ translation_pair: aic-bic
 
 <h2>11. AIC مقابل BIC</h2>
 <div class="table-wrap"><table>
+<caption>مقارنة AIC وBIC</caption>
 <thead><tr><th scope="col">الخاصية</th><th scope="col">AIC</th><th scope="col">BIC</th></tr></thead>
 <tbody>
 <tr><td>يعاقب التعقيد</td><td>نعم</td><td>نعم</td></tr>

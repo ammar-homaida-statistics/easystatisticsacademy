@@ -309,6 +309,7 @@ translation_pair: adjusted-r-squared
     <div class="table-wrap">
 
       <table>
+<caption>Fit of two models with different numbers of predictors</caption>
 
         <thead>
           <tr>
@@ -450,6 +451,7 @@ translation_pair: adjusted-r-squared
     <div class="table-wrap">
 
       <table>
+<caption>R-squared and adjusted R-squared compared</caption>
 
         <thead>
           <tr>

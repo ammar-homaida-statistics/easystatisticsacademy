@@ -238,6 +238,7 @@ translation_pair: found-prediction-vs-explanation
     <div class="table-wrap">
 
       <table>
+<caption>Priorities in explanation and in prediction</caption>
 
         <thead>
           <tr>
@@ -501,6 +502,7 @@ translation_pair: found-prediction-vs-explanation
     <div class="table-wrap">
 
       <table>
+<caption>Problems and their primary goal</caption>
 
         <thead>
           <tr>

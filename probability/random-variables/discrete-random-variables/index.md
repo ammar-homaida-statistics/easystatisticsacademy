@@ -345,6 +345,7 @@ math: true
     <div class="table-wrap">
 
       <table>
+<caption>Distribution of the number of heads in two tosses</caption>
 
         <thead>
 

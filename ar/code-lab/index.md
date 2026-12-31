@@ -34,7 +34,7 @@ translation_pair: code-lab-section
 <section class="section" id="exercises">
   <div class="section-head">
     <h2>التمارين المتاحة بالعربية</h2>
-    <p>المستوى المبتدئ كاملًا: 18 تمرينًا في ست مجموعات. والمستوى المتوسط: 12 تمرينًا في أربع مجموعات. والمستوى المتقدم: 3 تمارين في مجموعة واحدة.</p>
+    <p>المستوى المبتدئ كاملًا: 18 تمرينًا في ست مجموعات. والمستوى المتوسط: 12 تمرينًا في أربع مجموعات. والمستوى المتقدم: 6 تمارين في مجموعتين.</p>
   </div>
 
   <div class="grid grid-3">
@@ -203,6 +203,21 @@ translation_pair: code-lab-section
       <p>سحب صفوف دراسية كاملة، ومرشّح يحذف المكرر منها بصمت.</p>
       <a class="card-foot" href="/ar/code-lab/advanced/resampling/cluster-bootstrap/">افتح التمرين 11.3 ←</a>
     </div>
+    <div class="card">
+      <h3>12.1 تشغيل واحد نظيف</h3>
+      <p>كل خطوة دالة، والبيانات الخام لا تتغير، ولكل استبعاد سببه وعدده.</p>
+      <a class="card-foot" href="/ar/code-lab/advanced/reproducibility/one-clean-run/">افتح التمرين 12.1 ←</a>
+    </div>
+    <div class="card">
+      <h3>12.2 تدفقات عشوائية مستقلة</h3>
+      <p>سيناريو جديد أو ترتيب آخر لا يغيّر أي نتيجة قديمة.</p>
+      <a class="card-foot" href="/ar/code-lab/advanced/reproducibility/independent-random-streams/">افتح التمرين 12.2 ←</a>
+    </div>
+    <div class="card">
+      <h3>12.3 كشف التغيّرات</h3>
+      <p>بصمة الملف وإصدار البرنامج وهامش سماح: ما الذي تغيّر؟</p>
+      <a class="card-foot" href="/ar/code-lab/advanced/reproducibility/detect-changes/">افتح التمرين 12.3 ←</a>
+    </div>
   </div>
 </section>
 
@@ -234,8 +249,8 @@ translation_pair: code-lab-section
     <div class="card">
       <span class="clab-level-badge">المستوى 3</span>
       <h3>المتقدم</h3>
-      <p>بوتستراب واختبارات التباديل مكتوبة من البداية. ومن المخطط له: الأداء، وسير العمل القابل لإعادة الإنتاج، والحزم الصغيرة، والبيانات بلغة SQL.</p>
-      <p class="muted-mini">الحالة: متاح · 3 تمارين (كلها بالعربية)</p>
+      <p>بوتستراب واختبارات التباديل مكتوبة من البداية، وسير العمل القابل لإعادة الإنتاج. ومن المخطط له: الأداء، والحزم الصغيرة، والبيانات بلغة SQL.</p>
+      <p class="muted-mini">الحالة: متاح · 6 تمارين (كلها بالعربية)</p>
       <a class="card-foot" href="/ar/code-lab/advanced/">افتح المستوى المتقدم ←</a>
     </div>
 
