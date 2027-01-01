@@ -1,0 +1,618 @@
+---
+layout: default
+title: "الأخطاء المترابطة — مقرر الانحدار، الدرس 3.5"
+description: "درس بمستوى جامعي في الأخطاء المترابطة: الترابط التسلسلي والعناقيد، وإحصاءة دوربن–واتسون، والأخطاء المعيارية الحصينة للعناقيد، والمربعات الصغرى المعمَّمة، مع مختبر."
+permalink: /ar/courses/regression/module-3/correlated-errors/
+lang: ar
+sidebar: false
+math: true
+learning_resource: true
+translation_pair: course-correlated-errors
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span> <span class="badge">تحليل الانحدار</span> <span class="badge">الوحدة 3 · التشخيص</span> <span class="badge">الدرس 3.5</span>
+    </div>
+    <h1>الدرس 3.5 — الأخطاء المترابطة</h1>
+    {% include lab-noscript.html %}
+    <p><a href="/courses/regression/module-3/correlated-errors/" lang="en" dir="ltr">English version</a></p>
+    <p><a href="/ar/courses/regression/module-3/correlated-errors/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية</a></p>
+    <p class="lead">ما الذي يحدث عندما تترابط الأخطاء عبر الزمن أو داخل المجموعات، وما الذي ينبغي فعله.</p>
+    <p class="muted-mini">المستوى: متوسط · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: الدروس 2.4 و3.1 و3.4 · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-3/">دروس الوحدة 3</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-3-5.py">نص Python البرمجي</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-3-5.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example">مثال محلول</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تذكر متى تجعل الأخطاء المترابطة الخطأ المعياري المعتاد أصغر مما ينبغي، ومتى تجعله أكبر؛</li>
+<li>تحسب أثر العناقيد في دقة الميل؛</li>
+<li>تبحث عن الترابط في البواقي، وتعرف حدود إحصاءة دوربن–واتسون؛</li>
+<li>تحسب الأخطاء المعيارية الحصينة للعناقيد وتشرحها؛</li>
+<li>تشتق المربعات الصغرى المعمَّمة، وتذكر متى تفيد.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>يغيّر متجر موقعه الإلكتروني بعد الأسبوع 20، ويقارن 20 أسبوعًا قبل التغيير بـ 20 أسبوعًا بعده. والأسابيع الجيدة والسيئة تأتي غالبًا متتابعة، فأخطاء الأسابيع المتجاورة مترابطة. وإذا كان هذا الارتباط 0.6، فإن فترة 95% لأثر التغيير لا تغطي القيمة الحقيقية إلا في نحو 67% من جميع الدراسات.</p>
+<p>لنفترض الآن أن المتجر يستخدم النسختين بالتناوب، أسبوعًا لكل منهما. عند الارتباط نفسه تغطي الفترة المعتادة الأثر الحقيقي دائمًا تقريبًا، لأنها أوسع بكثير مما ينبغي. إذن لا يخبرنا الارتباط وحده بما يختل. فالتصميم مهم بالقدر نفسه.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\sigma^2\mathbf{R}\)</span></td>
+<td>مصفوفة تغاير الأخطاء؛ وتحتوي <span class="math inline">\(\mathbf{R}\)</span> على معاملات ارتباطها</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\rho_k\)</span></td>
+<td>ارتباط الأخطاء التي تفصل بينها <span class="math inline">\(k\)</span> من الخطوات</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(u_i\)</span></td>
+<td><span class="math inline">\(x_i - \bar x\)</span> في انحدار بسيط؛ و<span class="math inline">\(S_{xx} = \sum u_i^2\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(G,\ m\)</span></td>
+<td>عدد العناقيد، وحجم العنقود</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{C}\)</span></td>
+<td><span class="math inline">\((\mathbf{X}^\top\mathbf{X})^{-1}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>الافتراضات المستخدمة في هذا الدرس</strong>
+</p>
+<p>يتحقق A0 وA1: دالة المتوسط صحيحة. ويتحقق A2 أيضًا ما لم نذكر غير ذلك. ونتخلى عن A3. والمتنبئات ثابتة، فلا تؤثر الأخطاء في قيم <span class="math inline">\(x\)</span> اللاحقة.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<h3 data-number="4.1" id="two-sources"><span class="header-section-number">4.1</span> مصدران للترابط</h3>
+<p>تترابط الأخطاء إذا اشتركت الحالات في شيء ليس في النموذج. وهناك نمطان شائعان.</p>
+<ul>
+<li><strong>الترتيب في الزمن أو المكان.</strong> تشترك الحالات المتجاورة في الطقس أو الطلب أو جهاز القياس. ويضعف الترابط مع المسافة. وأبسط نموذج هو <span class="math inline">\(\rho_k = \rho^k\)</span>، ويُسمى <span dir="ltr" style="white-space:nowrap">AR(1)</span>.</li>
+<li><strong>العناقيد.</strong> يشترك تلاميذ الصف الواحد أو سيارات الصانع الواحد في ظروف كثيرة. وفي أبسط نموذج يكون الارتباط <span class="math inline">\(\rho\)</span> نفسه لكل زوج داخل العنقود، و0 بين العناقيد.</li>
+</ul>
+<p>تبقى التقديرات غير متحيزة، كما بيّن الدرس 3.1. والمشكلة في الأخطاء المعيارية.</p>
+<h3 data-number="4.2" id="what-happens"><span class="header-section-number">4.2</span> ماذا يحدث للميل؟</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 3.5.1 (الترابط عبر الزمن)</strong>
+</p>
+<p>في انحدار بسيط تباين خطئه <span class="math inline">\(\sigma^2\)</span> ومعاملات الارتباط <span class="math inline">\(\rho_k\)</span>، <span class="math display">\[\operatorname{Var}(\hat\beta_1) = \frac{\sigma^2}{S_{xx}}\Big(1 + 2\sum_{k=1}^{n-1}\rho_k r_k\Big),\]</span> حيث <span class="math inline">\(r_k = \sum_{i=1}^{n-k} u_i u_{i+k}/S_{xx}\)</span> هو الارتباط الذاتي للمتنبئ.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>خطأ الميل هو <span class="math inline">\(\sum_i u_i\varepsilon_i/S_{xx}\)</span>. وتباينه هو <span class="math display">\[\frac{\sigma^2}{S_{xx}^2}\sum_i\sum_j u_i u_j\,\rho_{|i-j|}.\]</span> والحدود التي فيها <span class="math inline">\(i = j\)</span> مجموعها <span class="math inline">\(S_{xx}\)</span>. والأزواج التي تفصلها المسافة <span class="math inline">\(k\)</span> ترد مرتين، ومجموعها <span class="math inline">\(2\rho_k r_k S_{xx}\)</span>.</p>
+</details>
+<p>يحتاج العامل الذي بين القوسين إلى <strong>الارتباطين معًا</strong>. فإذا تغيرت الأخطاء والمتنبئ كلاهما ببطء، كانت حواصل الضرب موجبة وكبر التباين. وإذا غيّر المتنبئ إشارته من خطوة إلى التالية، كانت حواصل الضرب سالبة وصغر التباين. وإذا لم يكن للمتنبئ ارتباط ذاتي، لم تضر الأخطاء المترابطة ميله كثيرًا.</p>
+<p>والفكرة نفسها تصح للعناقيد.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 3.5.2 (الترابط داخل العناقيد)</strong>
+</p>
+<p>لتكن في كل عنقود <span class="math inline">\(m\)</span> من الحالات، بارتباط أخطاء <span class="math inline">\(\rho\)</span> داخل العنقود و0 بين العناقيد. إذا كان <span class="math inline">\(x\)</span> ثابتًا في كل عنقود، فإن <span class="math display">\[\operatorname{Var}(\hat\beta_1) = \frac{\sigma^2}{S_{xx}}\big(1 + (m - 1)\rho\big).\]</span> وإذا كان متوسط <span class="math inline">\(x\)</span> هو نفسه في كل عنقود، فالعامل هو <span class="math inline">\(1 - \rho\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>ليكن <span class="math inline">\(U_g\)</span> مجموع <span class="math inline">\(u_i\)</span> في العنقود <span class="math inline">\(g\)</span>. عندئذ <span class="math display">\[\sum_i\sum_j u_i u_j R_{ij} = (1 - \rho)S_{xx} + \rho\sum_g U_g^2.\]</span> وإذا كان <span class="math inline">\(x\)</span> ثابتًا في العناقيد، فإن <span class="math inline">\(\sum_g U_g^2 = m S_{xx}\)</span>، وهذا يعطي العامل الأول. وإذا تساوت متوسطات جميع العناقيد، فكل <span class="math inline">\(U_g\)</span> تساوي 0.</p>
+</details>
+<p>العامل الأول هو <strong>أثر التصميم</strong>. وقد بيّن <span dir="ltr" style="white-space:nowrap">Moulton (1986)</span> كم تصبح الأخطاء المعيارية المعتادة مضللة في هذه الحالة. ويكفي ارتباط صغير: فمع <span class="math inline">\(\rho = 0.05\)</span> وعناقيد في كل منها 100 حالة يبلغ التباين ستة أمثاله تقريبًا. والمزيد من الحالات في العناقيد نفسها لا يكاد يفيد، أما المزيد من العناقيد فيفيد.</p>
+<h3 data-number="4.3" id="finding-the-correlation"><span class="header-section-number">4.3</span> إيجاد الترابط</h3>
+<p>ارسم البواقي بترتيبها الزمني وابحث عن تتابعات طويلة في جهة واحدة من الصفر. ومن الأعداد المفيدة إحصاءة دوربن–واتسون <span dir="ltr" style="white-space:nowrap">(Durbin &amp; Watson, 1950)</span>: <span class="math display">\[d = \frac{\sum_{i=2}^n (e_i - e_{i-1})^2}{\sum_{i=1}^n e_i^2} \approx 2(1 - \hat\rho_1).\]</span> والقيم القريبة من 2 لا تُظهر ترابطًا بين المتجاورين. والقيم الأقل من 2 بوضوح تُظهر ترابطًا موجبًا. وللعناقيد قارن تباين البواقي بين العناقيد وداخلها. ويقيس ذلك معامل الارتباط داخل العنقود.</p>
+<p>وهناك حدود:</p>
+<ul>
+<li>تحتاج الإحصاءة إلى ترتيب ذي معنى. فإذا رُتبت الصفوف بطريقة أخرى، لم تقل شيئًا عن الزمن.</li>
+<li>لا ترى إلا المتجاورين. فقد يبقى ترابط على مسافة 12 شهرًا مخفيًا.</li>
+<li>دالة المتوسط الخاطئة (A1) تنتج تتابعات أيضًا. فافحص شكل النموذج أولًا.</li>
+<li>البواقي أقل ترابطًا من الأخطاء في السلاسل القصيرة، ولذلك يكون التقدير <span class="math inline">\(\hat\rho_1\)</span> أصغر مما ينبغي عادةً إذا كان <span class="math inline">\(\rho\)</span> موجبًا.</li>
+</ul>
+<p>بنية البيانات هي الدليل الأفضل. فإذا عوينت صفوف كاملة أو عولجت صفوف كاملة، فاستخدم العناقيد مهما كانت نتيجة الاختبار.</p>
+<h3 data-number="4.4" id="robust-standard-errors"><span class="header-section-number">4.4</span> أخطاء معيارية حصينة للأخطاء المترابطة</h3>
+<p>يسمح HC3 في الدرس 3.4 بتباينات غير متساوية، لكنه يفترض أخطاء غير مترابطة. وللعناقيد تُجمع الحدود أولًا داخل كل عنقود:</p>
+<p><span class="math display">\[\mathbf{C}\Big(\sum_{g=1}^G \mathbf{s}_g\mathbf{s}_g^\top\Big)\mathbf{C}, \qquad \mathbf{s}_g = \sum_{i\in g}\mathbf{x}_i e_i.\]</span></p>
+<p>تُضرب هذه المصفوفة عادةً في <span class="math inline">\(\tfrac{G}{G-1}\cdot\tfrac{n-1}{n-k}\)</span>، حيث <span class="math inline">\(k\)</span> عدد المعاملات. وهي لا تحتاج إلى نموذج للترابط داخل العنقود، لكنها تحتاج إلى <strong>عناقيد كثيرة</strong>. والعدد المهم هو <span class="math inline">\(G\)</span>، لا <span class="math inline">\(n\)</span>، وتستخدم الفترات مئينات <span class="math inline">\(t\)</span> بدرجات حرية <span class="math inline">\(G - 1\)</span>. ومع عناقيد قليلة، أو عناقيد تختلف أحجامها كثيرًا، قد يكون هذا أيضًا متفائلًا أكثر مما ينبغي <span dir="ltr" style="white-space:nowrap">(Cameron &amp; Miller, 2015)</span>.</p>
+<p>وللسلاسل الزمنية يضيف <span dir="ltr" style="white-space:nowrap">Newey &amp; West (1987)</span> حواصل ضرب الحدود المتقاربة، بأوزان تنخفض إلى 0. وخطؤهما المعياري صحيح في السلاسل الطويلة. أما في السلاسل القصيرة فيبقى غالبًا أصغر مما ينبغي، كما يُظهر المختبر أدناه.</p>
+<h3 data-number="4.5" id="generalized-least-squares"><span class="header-section-number">4.5</span> المربعات الصغرى المعمَّمة</h3>
+<p>تُبقي الأخطاء المعيارية الحصينة المقدِّر. وإذا كانت <span class="math inline">\(\mathbf{R}\)</span> معلومة، فهناك مقدِّر أفضل.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 3.5.3 (المربعات الصغرى المعمَّمة، <span dir="ltr" style="white-space:nowrap">Aitken 1935</span>)</strong>
+</p>
+<p>ليتحقق A0 وA1، ولتكن مصفوفة تغاير الأخطاء <span class="math inline">\(\sigma^2\mathbf{R}\)</span> حيث <span class="math inline">\(\mathbf{R}\)</span> معلومة وموجبة التحديد. عندئذ يكون <span class="math display">\[\hat{\boldsymbol\beta}_G = (\mathbf{X}^\top\mathbf{R}^{-1}\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{R}^{-1}\mathbf{y}\]</span> أفضل مقدِّر خطي غير متحيز. ومصفوفة تغايره هي <span class="math inline">\(\sigma^2(\mathbf{X}^\top\mathbf{R}^{-1}\mathbf{X})^{-1}\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>اكتب <span class="math inline">\(\mathbf{R} = \mathbf{L}\mathbf{L}^\top\)</span> واضرب النموذج في <span class="math inline">\(\mathbf{L}^{-1}\)</span>. عندئذ تكون مصفوفة تغاير الأخطاء الجديدة <span class="math inline">\(\sigma^2\mathbf{L}^{-1}\mathbf{R}(\mathbf{L}^{-1})^\top = \sigma^2\mathbf{I}\)</span>. فتنطبق نظرية غاوس–ماركوف (الدرس 2.4) على النموذج الجديد. وإذا كُتب مقدِّر المربعات الصغرى فيه بالمتغيرات الأصلية، كان <span class="math inline">\(\hat{\boldsymbol\beta}_G\)</span>.</p>
+</details>
+<p>المربعات الصغرى الموزونة هي الحالة الخاصة التي تكون فيها <span class="math inline">\(\mathbf{R}\)</span> قطرية. ولأخطاء <span dir="ltr" style="white-space:nowrap">AR(1)</span> يكون التحويل بسيطًا. فكل حالة بدءًا من الثانية يحل محلها الفرق بينها وبين حاصل ضرب <span class="math inline">\(\rho\)</span> في الحالة السابقة، <span class="math inline">\(y_i - \rho y_{i-1}\)</span>، وبالطريقة نفسها لكل عمود من <span class="math inline">\(\mathbf{X}\)</span>. وتُضرب الحالة الأولى في <span class="math inline">\(\sqrt{1 - \rho^2}\)</span>.</p>
+<p>عمليًا يُقدَّر <span class="math inline">\(\rho\)</span> من البواقي. ويُسمى ذلك المربعات الصغرى المعمَّمة الممكنة. وعندئذ لا تصح النظرية 3.5.3 إلا تقريبًا، في العيّنات الكبيرة. وكما في الأوزان، لا تسبب <span class="math inline">\(\mathbf{R}\)</span> الخاطئة تحيزًا إذا تحقق A1، لكن الأخطاء المعيارية المعروضة تكون خاطئة من جديد.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> مثال محلول</h2>
+<h3 data-number="5.1" id="cars-from-the-same-maker"><span class="header-section-number">5.1</span> سيارات من الصانع نفسه</h3>
+<p>نتابع بنموذج السيارات في الدرس 3.4. تأتي السيارات وعددها 392 من 30 صانعًا، بعد ربط سبع صيغ إملائية مختلفة في الملف بالاسم الصحيح. ولشركة فورد 48 سيارة، ولأربعة صانعين سيارة واحدة فقط لكل منهم.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الحد</th>
+<th scope="col">التقدير</th>
+<th scope="col">الخطأ المعياري المعتاد</th>
+<th scope="col"><span dir="ltr" style="white-space:nowrap">HC3</span></th>
+<th scope="col">الخطأ المعياري للعناقيد</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الوزن</td>
+<td>1.184</td>
+<td>0.076</td>
+<td>0.090</td>
+<td>0.096</td>
+</tr>
+<tr class="even">
+<td>القدرة الحصانية</td>
+<td>0.805</td>
+<td>0.160</td>
+<td>0.235</td>
+<td>0.260</td>
+</tr>
+<tr class="odd">
+<td>السنة</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.131</span></td>
+<td>0.009</td>
+<td>0.008</td>
+<td>0.009</td>
+</tr>
+<tr class="even">
+<td>أوروبا</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.231</span></td>
+<td>0.089</td>
+<td>0.081</td>
+<td>0.088</td>
+</tr>
+<tr class="odd">
+<td>اليابان</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.137</span></td>
+<td>0.090</td>
+<td>0.072</td>
+<td>0.108</td>
+</tr>
+</tbody>
+</table></div>
+<p>في القدرة الحصانية يأتي معظم التغير من التباينات غير المتساوية: من 0.160 إلى 0.235. وتضيف العناقيد قليلًا. أما في اليابان فالعناقيد هي الأهم. فلجميع سيارات الصانع الواحد القيمة نفسها لهذا المتنبئ، كما في النظرية 3.5.2، ويرتفع الخطأ المعياري من 0.072 (HC3) إلى 0.108.</p>
+<p>ويتغير أيضًا عامل فترة 95%، من 1.966 إلى 2.045، لأن درجات الحرية 29 فقط. كانت فترة القدرة الحصانية من 0.49 إلى 1.12. وهي الآن من 0.27 إلى 1.34. ويبقى تحذير واحد: ستة صانعين فقط يابانيون، فالخطأ المعياري لليابان يستند إلى عناقيد قليلة جدًا.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto &lt;- transform(auto, use = 100 / mpg, w = weight / 1000, hp = horsepower / 100,
+                  year = model_year - 76, region = factor(origin))
+model &lt;- lm(use ~ w + hp + year + region, data = auto)
+X &lt;- model.matrix(model); n &lt;- nrow(X); k &lt;- ncol(X); e &lt;- residuals(model); C &lt;- solve(crossprod(X))
+maker &lt;- sub(&quot; .*&quot;, &quot;&quot;, auto$car_name)
+spelling &lt;- c(chevroelt = &quot;chevrolet&quot;, chevy = &quot;chevrolet&quot;, maxda = &quot;mazda&quot;, toyouta = &quot;toyota&quot;,
+              vokswagen = &quot;volkswagen&quot;, vw = &quot;volkswagen&quot;, mercedes = &quot;mercedes-benz&quot;)
+wrong &lt;- maker %in% names(spelling); maker[wrong] &lt;- spelling[maker[wrong]]
+g &lt;- factor(maker); G &lt;- nlevels(g); m &lt;- table(g)
+cluster_se &lt;- function(scores, C)                         # sum the scores within each maker first
+  sqrt(G / (G - 1) * (n - 1) / (n - k) * diag(C %*% crossprod(rowsum(scores, g)) %*% C))
+usual &lt;- sqrt(diag(vcov(model))); robust &lt;- cluster_se(X * e, C)
+hc3 &lt;- sqrt(diag(C %*% crossprod(X * (e / (1 - hatvalues(model)))) %*% C))
+c(makers = G, cars = n, largest = max(m), single = sum(m == 1))
+round(cbind(estimate = coef(model), usual, HC3 = hc3, cluster = robust, ratio = robust / usual), 3)
+round(qt(0.975, c(G - 1, n - k)), 3)
+# With the sandwich package: sqrt(diag(sandwich::vcovCL(model, cluster = g)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+names = [&quot;intercept&quot;, &quot;weight&quot;, &quot;horsepower&quot;, &quot;year&quot;, &quot;Europe&quot;, &quot;Japan&quot;]
+X = np.column_stack([np.ones(len(auto)), auto[&quot;weight&quot;] / 1000, auto[&quot;horsepower&quot;] / 100, auto[&quot;model_year&quot;] - 76,
+                     auto[&quot;origin&quot;] == 2, auto[&quot;origin&quot;] == 3]).astype(float)
+y = 100 / auto[&quot;mpg&quot;].to_numpy()                          # gallons per 100 miles
+n, k = X.shape
+spelling = {&quot;chevroelt&quot;: &quot;chevrolet&quot;, &quot;chevy&quot;: &quot;chevrolet&quot;, &quot;maxda&quot;: &quot;mazda&quot;, &quot;toyouta&quot;: &quot;toyota&quot;,
+            &quot;vokswagen&quot;: &quot;volkswagen&quot;, &quot;vw&quot;: &quot;volkswagen&quot;, &quot;mercedes&quot;: &quot;mercedes-benz&quot;}
+maker = auto[&quot;car_name&quot;].str.split().str[0].replace(spelling).to_numpy()
+makers, g = np.unique(maker, return_inverse=True)         # g: number of the cluster of each car
+G, m = len(makers), np.bincount(g)
+C = np.linalg.inv(X.T @ X)
+b = C @ X.T @ y
+e, h = y - X @ b, np.sum(X @ C * X, axis=1)
+usual = np.sqrt(e @ e / (n - k) * np.diag(C))
+hc3 = np.sqrt(np.diag(C @ (X.T * (e / (1 - h))**2) @ X @ C))
+def cluster_se(X, C, e):                                  # sum the scores within each maker first
+    scores = np.zeros((G, k))
+    np.add.at(scores, g, X * e[:, None])
+    return np.sqrt(G / (G - 1) * (n - 1) / (n - k) * np.diag(C @ scores.T @ scores @ C))
+robust = cluster_se(X, C, e)
+print(f&quot;{G} makers, {n} cars, largest cluster {m.max()}, clusters with one car {np.sum(m == 1)}&quot;)
+print(pd.DataFrame({&quot;estimate&quot;: b, &quot;usual&quot;: usual, &quot;HC3&quot;: hc3, &quot;cluster&quot;: robust,
+                    &quot;cluster/usual&quot;: robust / usual}, index=names).round(3).to_string())
+print(f&quot;factor for 95% intervals: {stats.t.ppf(0.975, G - 1):.3f} with {G - 1} df, {stats.t.ppf(0.975, n - k):.3f} with {n - k} df&quot;)</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>30 makers, 392 cars, largest cluster 48, clusters with one car 4
+            estimate  usual    HC3  cluster  cluster/usual
+intercept      0.481  0.155  0.143    0.157          1.016
+weight         1.184  0.076  0.090    0.096          1.273
+horsepower     0.805  0.160  0.235    0.260          1.620
+year          -0.131  0.009  0.008    0.009          0.997
+Europe        -0.231  0.089  0.081    0.088          0.991
+Japan         -0.137  0.090  0.072    0.108          1.204
+factor for 95% intervals: 2.045 with 29 df, 1.966 with 386 df</code></pre>
+</details>
+</div>
+<h3 data-number="5.2" id="gls-example"><span class="header-section-number">5.2</span> المربعات الصغرى المعمَّمة للسيارات</h3>
+<p>للبواقي معامل ارتباط داخل الصانع مقداره 0.139. ونستخدم هذه القيمة لكل زوج من السيارات من الصانع نفسه.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الحد</th>
+<th scope="col"><span dir="ltr" style="white-space:nowrap">OLS</span></th>
+<th scope="col">الخطأ المعياري للعناقيد</th>
+<th scope="col"><span dir="ltr" style="white-space:nowrap">GLS</span></th>
+<th scope="col">الخطأ المعتاد (GLS)</th>
+<th scope="col">خطأ العناقيد (GLS)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الوزن</td>
+<td>1.184</td>
+<td>0.096</td>
+<td>1.169</td>
+<td>0.074</td>
+<td>0.099</td>
+</tr>
+<tr class="even">
+<td>القدرة الحصانية</td>
+<td>0.805</td>
+<td>0.260</td>
+<td>0.910</td>
+<td>0.158</td>
+<td>0.263</td>
+</tr>
+<tr class="odd">
+<td>السنة</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.131</span></td>
+<td>0.009</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.128</span></td>
+<td>0.009</td>
+<td>0.009</td>
+</tr>
+<tr class="even">
+<td>أوروبا</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.231</span></td>
+<td>0.088</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.235</span></td>
+<td>0.134</td>
+<td>0.092</td>
+</tr>
+<tr class="odd">
+<td>اليابان</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.137</span></td>
+<td>0.108</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.056</span></td>
+<td>0.151</td>
+<td>0.114</td>
+</tr>
+</tbody>
+</table></div>
+<p>لا يتغير أي تقدير بأكثر من خطأ معياري عنقودي واحد. والأخطاء المعيارية الحصينة هي نفسها تقريبًا كما من قبل، فلا تحقق المربعات الصغرى المعمَّمة مكسبًا واضحًا هنا. والسبب أن <span class="math inline">\(\mathbf{R}\)</span> لدينا ليست صحيحة: فهي تفترض تباينات متساوية، وقد بيّن الدرس 3.4 أنها ليست كذلك. ويفسر هذا أيضًا لماذا لا يمكن الوثوق بأخطائها المعيارية المعتادة. ففي القدرة الحصانية 0.158 أصغر بكثير من 0.263.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>ms &lt;- anova(lm(e ~ g))$&quot;Mean Sq&quot;
+m0 &lt;- (n - sum(m^2) / n) / (G - 1)
+rho &lt;- (ms[1] - ms[2]) / (ms[1] + (m0 - 1) * ms[2]); round(rho, 3)
+R &lt;- ifelse(outer(maker, maker, &quot;==&quot;), rho, 0); diag(R) &lt;- 1
+Ri &lt;- solve(R); Cg &lt;- solve(t(X) %*% Ri %*% X)
+bg &lt;- drop(Cg %*% t(X) %*% Ri %*% auto$use); eg &lt;- drop(auto$use - X %*% bg)
+model_se &lt;- sqrt(sum(eg * Ri %*% eg) / (n - k) * diag(Cg))
+round(cbind(OLS = coef(model), cluster = robust, GLS = bg, GLS_usual = model_se,
+            GLS_cluster = cluster_se(X * drop(Ri %*% eg), Cg)), 3)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>means = np.bincount(g, e) / m
+msb = np.sum(m * (means - e.mean())**2) / (G - 1)
+msw = np.sum((e - means[g])**2) / (n - G)
+m0 = (n - np.sum(m**2) / n) / (G - 1)
+rho = (msb - msw) / (msb + (m0 - 1) * msw)
+print(f&quot;intraclass correlation of the residuals: {rho:.3f}&quot;)
+R = np.where(g[:, None] == g[None, :], rho, 0.0)
+np.fill_diagonal(R, 1.0)
+Ri = np.linalg.inv(R)
+Cg = np.linalg.inv(X.T @ Ri @ X)
+bg = Cg @ X.T @ Ri @ y
+eg = y - X @ bg
+model_se = np.sqrt(eg @ Ri @ eg / (n - k) * np.diag(Cg))
+scores = np.zeros((G, k))
+np.add.at(scores, g, X * (Ri @ eg)[:, None])
+robust_gls = np.sqrt(G / (G - 1) * (n - 1) / (n - k) * np.diag(Cg @ scores.T @ scores @ Cg))
+print(pd.DataFrame({&quot;OLS&quot;: b, &quot;cluster&quot;: robust, &quot;GLS&quot;: bg, &quot;GLS_usual&quot;: model_se,
+                    &quot;GLS_cluster&quot;: robust_gls}, index=names).round(3).to_string())</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>intraclass correlation of the residuals: 0.139
+              OLS  cluster    GLS  GLS_usual  GLS_cluster
+intercept   0.481    0.157  0.383      0.171        0.117
+weight      1.184    0.096  1.169      0.074        0.099
+horsepower  0.805    0.260  0.910      0.158        0.263
+year       -0.131    0.009 -0.128      0.009        0.009
+Europe     -0.231    0.088 -0.235      0.134        0.092
+Japan      -0.137    0.108 -0.056      0.151        0.114</code></pre>
+</details>
+</div>
+<h3 data-number="5.3" id="three-designs"><span class="header-section-number">5.3</span> الارتباط نفسه وثلاثة تصاميم</h3>
+<p>نعود إلى أسابيع المتجر، بحسابات مضبوطة. هناك 40 مشاهدة حيث <span class="math inline">\(\rho_k = 0.6^k\)</span> وتباين الخطأ 1.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">التصميم</th>
+<th scope="col">الانحراف المعياري الحقيقي</th>
+<th scope="col">الخطأ المعياري المعروض</th>
+<th scope="col">النسبة</th>
+<th scope="col">الانحراف المعياري لـ GLS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>اتجاه عام</td>
+<td>0.991</td>
+<td>0.496</td>
+<td>2.00</td>
+<td>0.959</td>
+</tr>
+<tr class="even">
+<td>قبل/<wbr>بعد</td>
+<td>0.586</td>
+<td>0.294</td>
+<td>2.00</td>
+<td>0.525</td>
+</tr>
+<tr class="odd">
+<td>بالتناوب</td>
+<td>0.162</td>
+<td>0.307</td>
+<td>0.53</td>
+<td>0.160</td>
+</tr>
+</tbody>
+</table></div>
+<p>في الاتجاه العام وفي مقارنة قبل/بعد لا يبلغ الخطأ المعياري المعتاد إلا نصف ما ينبغي. وفي تصميم التناوب يكاد يبلغ ضعف ما ينبغي. وتصميم التناوب أدق بكثير أيضًا: فانحرافه المعياري الحقيقي 0.162 بدلًا من 0.586. والتصميم الجيد يحقق هنا مكسبًا أكبر من أي طريقة تحليل. وعمليًا ينبغي أن يكون الترتيب داخل كل زوج من الأسابيع عشوائيًا.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>n &lt;- 40; rho &lt;- 0.6; time &lt;- 0:(n - 1)
+R &lt;- rho^abs(outer(time, time, &quot;-&quot;))                      # AR(1) errors with variance 1
+designs &lt;- list(trend = time / (n - 1), &quot;before/after&quot; = as.numeric(time &gt;= n / 2), alternating = time %% 2)
+round(t(sapply(designs, function(x) {
+  X &lt;- cbind(1, x); C &lt;- solve(crossprod(X))
+  true &lt;- sqrt((C %*% t(X) %*% R %*% X %*% C)[2, 2])
+  s2 &lt;- sum(diag(R - X %*% C %*% t(X) %*% R)) / (n - 2)   # mean of the usual variance estimate
+  reported &lt;- sqrt(s2 * C[2, 2])
+  c(true_SD = true, reported_SE = reported, ratio = true / reported,
+    SD_of_GLS = sqrt(solve(t(X) %*% solve(R, X))[2, 2]))
+})), 3)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>n, rho = 40, 0.6
+t = np.arange(n)
+R = rho ** np.abs(t[:, None] - t[None, :])                # AR(1) errors with variance 1
+designs = {&quot;trend&quot;: t / (n - 1), &quot;before/after&quot;: (t &gt;= n / 2).astype(float), &quot;alternating&quot;: (t % 2).astype(float)}
+rows = {}
+for name, x in designs.items():
+    X = np.column_stack([np.ones(n), x])
+    C = np.linalg.inv(X.T @ X)
+    true = np.sqrt((C @ X.T @ R @ X @ C)[1, 1])
+    s2 = np.trace(R - X @ C @ X.T @ R) / (n - 2)          # mean of the usual variance estimate
+    gls = np.sqrt(np.linalg.inv(X.T @ np.linalg.solve(R, X))[1, 1])
+    rows[name] = [true, np.sqrt(s2 * C[1, 1]), true / np.sqrt(s2 * C[1, 1]), gls]
+print(pd.DataFrame(rows, index=[&quot;true SD&quot;, &quot;reported SE&quot;, &quot;ratio&quot;, &quot;SD of GLS&quot;]).T.round(3).to_string())
+
+import matplotlib.pyplot as plt
+grid = np.linspace(-0.8, 0.8, 81)
+fig, ax = plt.subplots(figsize=(6.8, 4.0))
+for (name, x), color, line in zip(designs.items(), [&quot;#1d4ed8&quot;, &quot;#0f766e&quot;, &quot;#c2410c&quot;], [&quot;-&quot;, &quot;--&quot;, &quot;:&quot;]):
+    X = np.column_stack([np.ones(n), x])
+    C = np.linalg.inv(X.T @ X)
+    ratio = []
+    for r in grid:
+        V = r ** np.abs(t[:, None] - t[None, :])
+        ratio.append(np.sqrt((C @ X.T @ V @ X @ C)[1, 1] / (np.trace(V - X @ C @ X.T @ V) / (n - 2) * C[1, 1])))
+    ax.plot(grid, ratio, line, color=color, linewidth=2, label=name)
+ax.axhline(1, color=&quot;#475569&quot;, linewidth=1)
+ax.set_xlabel(&quot;correlation of neighbouring errors&quot;); ax.set_ylabel(&quot;true SD / reported SE of the slope&quot;)
+ax.legend()
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>              true SD  reported SE  ratio  SD of GLS
+trend           0.991        0.496  1.999      0.959
+before/after    0.586        0.294  1.997      0.525
+alternating     0.162        0.307  0.526      0.160</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-3-5-fig1.png" alt="الانحراف المعياري الحقيقي للميل مقسومًا على خطئه المعياري المعروض، لـ 40 مشاهدة. في الاتجاه العام وفي تصميم قبل/بعد تكبر النسبة مع الارتباط. وفي تصميم التناوب تصغر." loading="lazy" width="1360" height="800">
+<figcaption>
+الانحراف المعياري الحقيقي للميل مقسومًا على خطئه المعياري المعروض، لـ 40 مشاهدة. في الاتجاه العام وفي تصميم قبل/بعد تكبر النسبة مع الارتباط. وفي تصميم التناوب تصغر.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.4" id="repair-lab"><span class="header-section-number">5.4</span> هل يمكن إصلاح الفترة؟</h3>
+<div class="concept-box" id="esa-corr-lab" data-locale="ar" aria-labelledby="esa-corr-title" style="min-width:0;overflow-wrap:anywhere">
+<p class="esa-box-title" id="esa-corr-title"><strong>مختبر تفاعلي: ارتباط واحد وثلاثة تصاميم وأربع فترات</strong></p>
+<p>المتوسط هو <span dir="ltr" style="white-space:nowrap">1 + 2<em>x</em></span>، وللأخطاء المتجاورة الارتباط r. اختر كيف تتغير <em>x</em> عبر الزمن. وجميع النتائج للميل.</p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+<label style="flex:1 1 180px">التصميم<select id="esa-corr-design" style="display:block;width:100%;max-width:240px"><option value="trend">اتجاه عام: تزداد x بانتظام</option><option value="step" selected>قبل/بعد: x تساوي 0 ثم 1</option><option value="turns">بالتناوب: x تساوي 0 ثم 1 ثم 0 ثم 1</option></select></label>
+<label style="flex:1 1 130px">الارتباط r (من <span dir="ltr" style="white-space:nowrap">−0.9</span> إلى 0.9)<input id="esa-corr-r" type="number" min="-0.9" max="0.9" step="any" value="0.6" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">عدد المشاهدات (زوجي، من 10 إلى 200)<input id="esa-corr-n" type="number" min="10" max="200" step="2" value="40" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">البذرة العشوائية<input id="esa-corr-seed" type="number" min="1" max="2147483646" step="1" value="141" style="display:block;width:100%;max-width:150px"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-corr-new">عيّنات جديدة</button>
+<button type="button" class="btn btn-outline" id="esa-corr-reset">إعادة الضبط</button>
+</div>
+<p id="esa-corr-status" role="status" aria-live="polite"></p>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="الدقة والتغطية لأربع فترات للميل">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>الدقة والتغطية للميل</caption>
+<thead><tr><th scope="col">الطريقة</th><th scope="col">الانحراف المعياري الحقيقي</th><th scope="col">التغطية</th></tr></thead>
+<tbody id="esa-corr-table"></tbody>
+</table>
+</div>
+<figure style="margin:0;max-width:460px"><svg id="esa-corr-chart" viewBox="0 0 360 210" role="img" aria-label="الانحراف المعياري الحقيقي للميل مقسومًا على الخطأ المعياري المعتاد" style="width:100%;height:auto"></svg>
+<figcaption>الانحراف المعياري الحقيقي مقسومًا على الخطأ المعياري المعتاد، لكل ارتباط. الخط المتقطع: الخطأ المعياري المعتاد صحيح. والدائرة: الارتباط الذي اخترته. والانحرافات المعيارية الحقيقية مضبوطة، إلا لطريقة GLS مع r مقدَّر. وهذا الانحراف وجميع قيم التغطية تأتي من 4000 عيّنة محاكاة.</figcaption>
+</figure>
+</div>
+<script src="/js/correlated-errors-lab.js" defer></script>
+<p>في البداية تغطي الفترة المعتادة 66.9%. وترفعها طريقة نيوي–وست إلى 79.5%، وطريقة GLS مع ارتباط مقدَّر إلى 86.8%. ولا تبلغ 95% إلا GLS مع الارتباط الحقيقي، ولا أحد يعرفه عمليًا. ارفع الآن عدد المشاهدات إلى 200. لا تتحسن الفترة المعتادة، بينما تقترب الفترتان المصحَّحتان من 95%. ثم اختر تصميم التناوب وانظر في أي اتجاه تخطئ الفترة المعتادة.</p>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«الأخطاء المترابطة تجعل الميل متحيزًا.»</strong> — لا، إذا تحقق A1 وكانت المتنبئات ثابتة. وقد لا يصح هذا إذا اعتمد متنبئ على أخطاء سابقة، مثلًا إذا استُخدمت القيمة السابقة لـ <span class="math inline">\(y\)</span> متنبئًا.</li>
+<li><strong>«الأخطاء المترابطة تجعل الخطأ المعياري دائمًا أصغر مما ينبغي.»</strong> — في تصميم التناوب يكون أكبر مما ينبغي.</li>
+<li><strong>«لدينا 1,000 حالة، إذن الدقة ليست مشكلة.»</strong> — مع 10 عناقيد ومتنبئ ثابت داخلها يكون العدد المهم هو 10.</li>
+<li><strong>«HC3 حصين، إذن يشمل هذه الحالة.»</strong> — يفترض HC3 أخطاء غير مترابطة.</li>
+<li><strong>«إحصاءة دوربن–واتسون قريبة من 2، إذن لا يوجد ترابط.»</strong> — هي لا تفحص إلا المتجاورين في الترتيب المعطى.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li>تترك الأخطاء المترابطة المربعات الصغرى غير متحيزة، لكنها تجعل الأخطاء المعيارية المعتادة خاطئة، في أي من الاتجاهين.</li>
+<li>يعتمد الأثر على ترابط الأخطاء <strong>وعلى</strong> نمط المتنبئ.</li>
+<li>لمتنبئ ثابت داخل العناقيد يكبر التباين بالعامل <span class="math inline">\(1 + (m - 1)\rho\)</span>.</li>
+<li>تحتاج الأخطاء المعيارية الحصينة للعناقيد إلى عناقيد كثيرة. واستخدم درجات الحرية <span class="math inline">\(G - 1\)</span>.</li>
+<li>المربعات الصغرى المعمَّمة هي الأفضل إذا كانت بنية الترابط معلومة. ومع بنية مقدَّرة استخدم الأخطاء المعيارية الحصينة أيضًا.</li>
+<li>قرر بشأن العناقيد من طريقة جمع البيانات، لا من اختبار.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> أ. أسئلة مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). في دراسة 40 صفًا، في كل منها 25 تلميذًا. وتُسند طريقة تدريس إلى صفوف كاملة، وللأخطاء داخل الصف ارتباط 0.05. ما مقدار أثر التصميم، وكم تلميذًا مستقلًا يعطي الدقة نفسها؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>أثر التصميم هو <span class="math inline">\(1 + 24\cdot 0.05 = 2.2\)</span>. والتلاميذ وعددهم 1,000 يعادلون نحو <span class="math inline">\(1000/2.2 = 455\)</span> مستقلين. والخطأ المعياري المعتاد أصغر مما ينبغي بالعامل <span class="math inline">\(\sqrt{2.2} = 1.48\)</span>.</p>
+</details>
+<p><strong>أ.2</strong> (★). يرتب زميل صفوف سلسلة زمنية بحسب الاستجابة، فيجد إحصاءة دوربن–واتسون 0.3، ويستنتج أن الأخطاء مترابطة عبر الزمن. بماذا تجيب؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>تقارن الإحصاءة الصفوف المتجاورة. وبعد الترتيب بحسب الاستجابة يتشابه المتجاورون بحكم الترتيب نفسه، فلا تقول القيمة شيئًا عن الزمن. أعد الترتيب الزمني واحسبها من جديد.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> ب. أسئلة رياضية</h3>
+<p><strong>ب.1</strong> (★★). لجميع أزواج <span class="math inline">\(n\)</span> من الأخطاء الارتباط نفسه <span class="math inline">\(\rho &gt; 0\)</span>. أوجد تباين المتوسط، ونهايته عندما تكبر <span class="math inline">\(n\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>مجموع جميع عناصر <span class="math inline">\(\mathbf{R}\)</span> هو <span class="math inline">\(n + n(n - 1)\rho\)</span>. إذن <span class="math display">\[\operatorname{Var}(\bar y) = \frac{\sigma^2}{n}\big(1 + (n - 1)\rho\big),\]</span> والنهاية هي <span class="math inline">\(\rho\sigma^2\)</span>. فالمزيد من الحالات من العنقود نفسه لا يوصل التباين إلى 0 أبدًا.</p>
+</details>
+<p><strong>ب.2</strong> (★★). بيّن أن <span class="math inline">\(d = 2(1 - \hat\rho_1) - (e_1^2 + e_n^2)/\sum e_i^2\)</span>، حيث <span class="math inline">\(\hat\rho_1 = \sum_{i=2}^n e_i e_{i-1}/\sum e_i^2\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>افتح المربعات في بسط <span class="math inline">\(d\)</span>. مجموع <span class="math inline">\(e_i^2\)</span> من 2 إلى <span class="math inline">\(n\)</span> هو المجموع الكامل من دون <span class="math inline">\(e_1^2\)</span>. ومجموع <span class="math inline">\(e_{i-1}^2\)</span> هو المجموع الكامل من دون <span class="math inline">\(e_n^2\)</span>. والحد المختلط هو <span class="math inline">\(-2\sum e_i e_{i-1}\)</span>. ثم اقسم على <span class="math inline">\(\sum e_i^2\)</span>.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> ج. أسئلة تطبيقية</h3>
+<p><strong>ج.1</strong> (★★). في تجربة 12 عيادة، في كل منها 10 مرضى. والمعالجة هي نفسها للعيادة كلها. ويعطي التحليل من دون عناقيد أثرًا 0.8 بخطأ معياري 0.2. ومعامل الارتباط داخل العيادة 0.3. أعطِ فترة تقريبية عند 95% تراعي العناقيد. ومئين <span class="math inline">\(t\)</span> بـ 11 درجة حرية هو 2.201.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>أثر التصميم هو <span class="math inline">\(1 + 9\cdot 0.3 = 3.7\)</span>، فيكون الخطأ المعياري نحو <span class="math inline">\(0.2\sqrt{3.7} = 0.385\)</span>. والفترة هي <span class="math inline">\(0.8 \pm 2.201\cdot 0.385\)</span>، أي من <span dir="ltr" style="white-space:nowrap">−0.05</span> إلى 1.65. ومن دون العناقيد كانت ستكون من 0.40 إلى 1.20. فالدليل على وجود أثر أضعف بكثير مما بدا.</p>
+</details>
+<p><strong>ج.2</strong> (★★). ثلاث قيم بترتيبها الزمني هي 2 و3 و5. والأخطاء <span dir="ltr" style="white-space:nowrap">AR(1)</span> حيث <span class="math inline">\(\rho = 0.5\)</span>. احسب تقدير GLS لمتوسط ثابت، وقارنه بالمتوسط البسيط.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>القيم المحوَّلة هي <span class="math inline">\(\sqrt{0.75}\cdot 2 = 1.732\)</span> و<span class="math inline">\(3 - 1 = 2\)</span> و<span class="math inline">\(5 - 1.5 = 3.5\)</span>. ويصبح عمود الآحاد 0.866 و0.5 و0.5. وتعطي المربعات الصغرى <span class="math display">\[\frac{0.866\cdot 1.732 + 0.5\cdot 2 + 0.5\cdot 3.5}{0.75 + 0.25 + 0.25} = \frac{4.25}{1.25} = 3.4.\]</span> والمتوسط البسيط هو 3.33. ويعطي GLS الطرفين وزنًا أكبر، لأن لكل منهما جارًا واحدًا فقط.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Aitken, A. C. (1935). On least squares and linear combination of observations. <em>Proceedings of the Royal Society of Edinburgh</em>, 55, 42–48.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Cameron, A. C., &amp; Miller, D. L. (2015). A practitioner’s guide to cluster-robust inference. <em>Journal of Human Resources</em>, 50(2), 317–372.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Durbin, J., &amp; Watson, G. S. (1950). Testing for serial correlation in least squares regression: I. <em>Biometrika</em>, 37(3–4), 409–428.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Moulton, B. R. (1986). Random group effects and the precision of regression estimates. <em>Journal of Econometrics</em>, 32(3), 385–397.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Newey, W. K., &amp; West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. <em>Econometrica</em>, 55(3), 703–708.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-3/unequal-variances/">→ الدرس 3.4: التباينات غير المتساوية</a> <a class="btn" href="/ar/courses/regression/module-3/multicollinearity/">الدرس 3.6: التعددية الخطية ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+</style>

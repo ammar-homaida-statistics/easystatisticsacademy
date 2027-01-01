@@ -105,11 +105,12 @@ translation_pair: applied-statistical-vs-practical
       <thead><tr><th scope="col"></th><th scope="col">Large enough to matter</th><th scope="col">Too small to matter</th></tr></thead>
       <tbody>
       <tr><th scope="row">Significant</th><td>Act, after checking design and costs</td><td>Real, but probably not worth acting on</td></tr>
-      <tr><th scope="row">Not significant</th><td>Promising but uncertain: collect more data</td><td>No evidence of a useful effect; check the interval</td></tr>
+      <tr><th scope="row">Not significant</th><td>Promising but uncertain: plan a larger study</td><td>No evidence of a useful effect; check the interval</td></tr>
       </tbody>
     </table>
   </div>
 <p>The table is a first guide. It uses only the estimate. The interval shows whether the size is really known, and that is the topic of Lesson 4.</p>
+<p>A larger study means a new one, or an extension that was planned with a correction. If 20 people per group give no significant result, and you add 20 more per group and test again at 5%, the chance of a false positive is no longer 5%. It is about 8%. See <a href="/applied-statistics/common-mistakes/misinterpreting-p-values/">Misinterpreting P-values</a>.</p>
 <p>See also <a href="/inference/interpretation-reporting/statistical-vs-practical-significance/">Statistical vs Practical Significance</a> in the Inference section, with an interactive comparison.</p>
 
 <div class="summary-box">

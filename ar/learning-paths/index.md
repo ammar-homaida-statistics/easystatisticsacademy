@@ -71,7 +71,7 @@ paths_styles: true
     <div class="card card-muted">
       <h3>التطبيق بالبرمجيات</h3>
       <p>استخدم R أو Python مع كل خطوة.</p>
-      <p class="muted-mini">تغطي سبعة أدلة R وPython. وأدلة SPSS وExcel مخطط لها؛ وهذه الصفحة نظرة عامة على المنهج.</p>
+      <p class="muted-mini">تغطي ثمانية أدلة R وPython. وأدلة SPSS وExcel مخطط لها؛ وهذه الصفحة نظرة عامة على المنهج.</p>
       <a class="card-foot" href="/ar/software/">اعرض نظرة عامة على البرمجيات ←</a>
     </div>
 

@@ -147,7 +147,7 @@ class Related(unittest.TestCase):
             if l.startswith("  - "):cls.map[k].append(l[4:])
             else:k=l.rstrip(":");assert k not in cls.map,k;cls.map[k]=[]
     def test_every_lesson_has_two_links_to_other_sections(self):
-        en={r[1] for r in pairs(ROOT)};want={u for u in en if re.fullmatch(r"/(probability|inference|modeling|mathematical-statistics)/[^/]+/[^/]+/",u) and not u.endswith("/summary/")};self.assertEqual(set(self.map),want);self.assertEqual(len(want),223)
+        en={r[1] for r in pairs(ROOT)};want={u for u in en if re.fullmatch(r"/(probability|inference|modeling|mathematical-statistics|descriptive|applied-statistics)/[^/]+/[^/]+/|/foundations/[^/]+/",u) and not u.endswith("/summary/")};self.assertEqual(set(self.map),want);self.assertEqual(len(want),357)
         for k,v in self.map.items():
             self.assertEqual(len(set(v)),2,k);s=page(k)
             for x in v:self.assertIn(x,en,k);self.assertNotEqual(x.split("/")[1],k.split("/")[1]);self.assertEqual(x.strip("/").count("/"),2);self.assertNotIn('href="%s"'%x,s,"the lesson already links to it")

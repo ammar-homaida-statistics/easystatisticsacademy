@@ -260,6 +260,10 @@ translation_pair: applied-statistics-section
         افتح دراسة الحالة
       </a>
 
+      <a class="btn btn-outline" href="/ar/applied-statistics/summary/">
+        ملخص للطباعة
+      </a>
+
     </div>
 
   </div>

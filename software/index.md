@@ -17,7 +17,7 @@ translation_pair: software-section
       <div class="badge-row">
         <span class="badge">R</span>
         <span class="badge">Python</span>
-        <span class="badge">7 guides</span>
+        <span class="badge">8 guides</span>
       </div>
 
       <h1>Statistical Software</h1>
@@ -79,12 +79,13 @@ translation_pair: software-section
       <p><a class="btn btn-outline" href="/software/compare-several-groups/">Guide 5: comparing several groups</a></p>
       <p><a class="btn btn-outline" href="/software/multiple-linear-regression/">Guide 6: multiple linear regression</a></p>
       <p><a class="btn btn-outline" href="/software/logistic-regression/">Guide 7: logistic regression</a></p>
-      <span class="pill">7 guides available · more planned</span>
+      <p><a class="btn btn-outline" href="/software/before-after-control/">Guide 8: before and after with a control group</a></p>
+      <span class="pill">8 guides available · more planned</span>
     </div>
 
     <div class="card lesson-card">
       <h3>Python</h3>
-      <p>The same analyses with pandas, Matplotlib, SciPy and, in guides 6 and 7, statsmodels.</p>
+      <p>The same analyses with pandas, Matplotlib, SciPy and, in guides 6 to 8, statsmodels.</p>
       <ul class="bullets">
         <li>Import, check and clean a file</li>
         <li>Plots, intervals and tests</li>
@@ -98,7 +99,8 @@ translation_pair: software-section
       <p><a class="btn btn-outline" href="/software/compare-several-groups/">Guide 5: comparing several groups</a></p>
       <p><a class="btn btn-outline" href="/software/multiple-linear-regression/">Guide 6: multiple linear regression</a></p>
       <p><a class="btn btn-outline" href="/software/logistic-regression/">Guide 7: logistic regression</a></p>
-      <span class="pill">7 guides available · more planned</span>
+      <p><a class="btn btn-outline" href="/software/before-after-control/">Guide 8: before and after with a control group</a></p>
+      <span class="pill">8 guides available · more planned</span>
     </div>
 
     <div class="card lesson-card">

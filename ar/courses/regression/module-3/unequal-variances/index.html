@@ -1,0 +1,639 @@
+---
+layout: default
+title: "التباينات غير المتساوية — مقرر الانحدار، الدرس 3.4"
+description: "درس بمستوى جامعي في عدم تجانس التباين: اختبار كونكر، والأخطاء المعيارية HC0 وHC3، والمربعات الصغرى الموزونة، والأوزان الخاطئة، مع براهين ومختبر وR وPython."
+permalink: /ar/courses/regression/module-3/unequal-variances/
+lang: ar
+sidebar: false
+math: true
+learning_resource: true
+translation_pair: course-unequal-variances
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span> <span class="badge">تحليل الانحدار</span> <span class="badge">الوحدة 3 · التشخيص</span> <span class="badge">الدرس 3.4</span>
+    </div>
+    <h1>الدرس 3.4 — التباينات غير المتساوية</h1>
+    {% include lab-noscript.html %}
+    <p><a href="/courses/regression/module-3/unequal-variances/" lang="en" dir="ltr">English version</a></p>
+    <p><a href="/ar/courses/regression/module-3/unequal-variances/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية</a></p>
+    <p class="lead">ما الذي تفعله تباينات الأخطاء غير المتساوية بالمربعات الصغرى، وطريقتان للتعامل معها.</p>
+    <p class="muted-mini">المستوى: متوسط · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: الدروس 2.4 و2.12 و3.1 و3.3 · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-3/">دروس الوحدة 3</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-3-4.py">نص Python البرمجي</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-3-4.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example">مثال محلول</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تذكر ما الذي تفعله التباينات غير المتساوية بالمربعات الصغرى، وفي أي اتجاه تخطئ الأخطاء المعيارية؛</li>
+<li>تجد نمط التباينات، وتعرف حدود الاختبار؛</li>
+<li>تحسب الأخطاء المعيارية الحصينة وتشرحها؛</li>
+<li>تشتق المربعات الصغرى الموزونة وتختار الأوزان؛</li>
+<li>تذكر ما الذي يحدث إذا كانت الأوزان خاطئة.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>بقيت في النموذج النهائي للدرس 2.12 مشكلة واحدة مفتوحة. فأخطاء السيارات ذات استهلاك الوقود العالي أكبر من أخطاء السيارات الاقتصادية. وقد عرضنا أخطاء HC3 المعيارية، ولاحظنا أنه لا توجد فترة تنبؤ واحدة تناسب جميع السيارات.</p>
+<p>يقدّم هذا الدرس الأسباب وإجابة أفضل. فالخطأ المعياري المعتاد للقدرة الحصانية 0.160، أما الحصين فهو 0.235. ومع أوزان مناسبة تعطي صيغة واحدة فترات تنبؤ جيدة للسيارات الصغيرة والكبيرة معًا.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\sigma_i^2\)</span></td>
+<td>تباين الخطأ <span class="math inline">\(\varepsilon_i\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{C}\)</span></td>
+<td><span class="math inline">\((\mathbf{X}^\top\mathbf{X})^{-1}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(a_{ij}\)</span></td>
+<td>وزن <span class="math inline">\(y_i\)</span> في <span class="math inline">\(\hat\beta_j\)</span>، أي إن <span class="math inline">\(\hat\beta_j = \sum_i a_{ij}y_i\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(w_i,\ \mathbf{W}\)</span></td>
+<td>الأوزان، والمصفوفة القطرية التي تحتويها</td>
+</tr>
+<tr class="odd">
+<td><span dir="ltr" style="white-space:nowrap">HC0, HC3</span></td>
+<td>خطآن معياريان حصينان</td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>الافتراضات المستخدمة في هذا الدرس</strong>
+</p>
+<p>يتحقق A0 وA1 وA3: دالة المتوسط صحيحة والأخطاء غير مترابطة. ونتخلى عن A2. وتحتاج فترات <span class="math inline">\(t\)</span> المضبوطة بعد الترجيح إلى A4 أيضًا.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<h3 data-number="4.1" id="what-goes-wrong"><span class="header-section-number">4.1</span> ما الذي يختل؟</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 3.4.1 (المربعات الصغرى مع تباينات غير متساوية)</strong>
+</p>
+<p>عند تحقق A0 وA1 وA3 يكون <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> غير متحيز، ومصفوفة تغايره هي <span class="math display">\[\mathbf{C}\Big(\sum_{i=1}^n \sigma_i^2\,\mathbf{x}_i\mathbf{x}_i^\top\Big)\mathbf{C}.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p><span class="math inline">\(\hat{\boldsymbol\beta} = \boldsymbol\beta + \mathbf{C}\mathbf{X}^\top\boldsymbol\varepsilon\)</span>. ومتوسط <span class="math inline">\(\boldsymbol\varepsilon\)</span> هو <span class="math inline">\(\mathbf{0}\)</span>، وهذا يعطي عدم التحيز. ومصفوفة تغاير <span class="math inline">\(\mathbf{X}^\top\boldsymbol\varepsilon\)</span> هي <span class="math inline">\(\sum_i \sigma_i^2\mathbf{x}_i\mathbf{x}_i^\top\)</span>، لأن الأخطاء غير مترابطة.</p>
+</details>
+<p>إذن ليست التقديرات هي المشكلة، بل الخطأ المعياري المعتاد. فالتباين الحقيقي لمعامل واحد هو <span class="math inline">\(\sum_i a_{ij}^2\sigma_i^2\)</span>. وتضع الصيغة المعتادة قيمة متوسطة واحدة مكان كل <span class="math inline">\(\sigma_i^2\)</span>.</p>
+<p>ومن هنا يُعرف اتجاه الخطأ. فإذا كانت التباينات الكبيرة للحالات ذات <span class="math inline">\(a_{ij}^2\)</span> الكبيرة، كان الخطأ المعياري المعتاد <strong>أصغر مما ينبغي</strong>. وإذا كانت لحالات ذات <span class="math inline">\(a_{ij}^2\)</span> صغيرة، كان <strong>أكبر مما ينبغي</strong>. وإذا لم تكن بينهما علاقة، كان صحيحًا تقريبًا مع أن A2 غير متحقق. ولا تزيل العيّنة الأكبر هذا الخطأ.</p>
+<h3 data-number="4.2" id="finding-the-pattern"><span class="header-section-number">4.2</span> إيجاد النمط</h3>
+<p>ابدأ برسم البواقي مقابل القيم الملائَمة ومقابل كل متنبئ. وابحث عن تغير في الاتساع، لا في المركز.</p>
+<p>ينفّذ اختبار بروش–باغان المعياري <span dir="ltr" style="white-space:nowrap">(Koenker, 1981)</span> انحدار <span class="math inline">\(e_i^2\)</span> على المتنبئات أو على القيم الملائَمة. وعند تحقق A2 يتبع حاصل ضرب <span class="math inline">\(n\)</span> في <span class="math inline">\(R^2\)</span> لهذا الانحدار توزيع <span class="math inline">\(\chi^2\)</span> تقريبًا.</p>
+<p>لمثل هذا الاختبار ثلاثة حدود:</p>
+<ul>
+<li>لا يرى إلا الأنماط الخطية في المتغيرات التي تعطيه إياها.</li>
+<li>دالة المتوسط الخاطئة (A1) تجعل مربعات البواقي تتغير أيضًا مع المتنبئات. فافحص شكل النموذج أولًا.</li>
+<li>العيّنة الصغيرة تخفي نمطًا جديًا، والعيّنة الكبيرة تُظهر نمطًا غير ضار.</li>
+</ul>
+<p>لذلك لا ينبغي أن يقرر الاختبار أي خطأ معياري يُستخدم. وقد درس <span dir="ltr" style="white-space:nowrap">Long &amp; Ervin (2000)</span> ذلك بالمحاكاة ونصحا بعدم فعله. فإذا كانت التباينات غير المتساوية محتملة، فاستخدم الأخطاء المعيارية الحصينة من البداية.</p>
+<h3 data-number="4.3" id="robust-standard-errors"><span class="header-section-number">4.3</span> الأخطاء المعيارية الحصينة</h3>
+<p>وضع <span dir="ltr" style="white-space:nowrap">White (1980)</span> <span class="math inline">\(e_i^2\)</span> مكان <span class="math inline">\(\sigma_i^2\)</span> المجهولة في النظرية 3.4.1. ويُسمى هذا المقدِّر HC0. ومربع بقية واحدة تقدير رديء لتباين واحد، لكننا لا نحتاج إلا إلى المجموع على جميع الحالات، ويُقدَّر هذا المجموع جيدًا إذا كانت <span class="math inline">\(n\)</span> كبيرة.</p>
+<p>في العيّنات الصغيرة يكون HC0 أصغر مما ينبغي. فالبواقي أصغر من الأخطاء: عند تساوي التباينات <span class="math inline">\(E(e_i^2) = \sigma^2(1 - h_{ii})\)</span>. ويستخدم HC3 <span dir="ltr" style="white-space:nowrap">(MacKinnon &amp; White, 1985)</span> <span class="math inline">\(e_i^2/(1 - h_{ii})^2\)</span> بدلًا من ذلك.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 3.4.2 (HC3 والحذف)</strong>
+</p>
+<p>تباين HC3 للمعامل <span class="math inline">\(\hat\beta_j\)</span> هو مجموع مربعات تغيراته عند الحذف: <span class="math display">\[\sum_{i=1}^n\big(\hat\beta_j - \hat\beta_{j(i)}\big)^2.\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>وزن <span class="math inline">\(y_i\)</span> في <span class="math inline">\(\hat\beta_j\)</span> هو العنصر <span class="math inline">\(j\)</span> من <span class="math inline">\(\mathbf{C}\mathbf{x}_i\)</span>. وبحسب النظرية 3.3.1 يكون التغير عند الحذف <span class="math inline">\(a_{ij}\,e_i/(1 - h_{ii})\)</span>. ومربعه هو إسهام الحالة <span class="math inline">\(i\)</span> في تباين HC3.</p>
+</details>
+<p>هذا يربط الدرسين. فإذا اعتمدت النتائج على حالات مؤثرة قليلة، كان HC3 كبيرًا. ويُظهر ذلك ضعفًا أيضًا: فمع حالة مهيمنة واحدة يستند HC3 إلى هذه الحالة وحدها، فلا يكون هو نفسه موثوقًا.</p>
+<h3 data-number="4.4" id="weighted-least-squares"><span class="header-section-number">4.4</span> المربعات الصغرى الموزونة</h3>
+<p>تُصلح الأخطاء المعيارية الحصينة الاستدلال، لكنها تُبقي المقدِّر. وتعطي المربعات الصغرى الحالة الدقيقة وغير الدقيقة التأثير نفسه، وهذا يهدر معلومات.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 3.4.3 (المربعات الصغرى الموزونة)</strong>
+</p>
+<p>ليكن <span class="math inline">\(\sigma_i^2 = \sigma^2/w_i\)</span> حيث <span class="math inline">\(w_i &gt; 0\)</span> معلومة. عند تحقق A0 وA1 وA3 يكون <span class="math display">\[\hat{\boldsymbol\beta}_w = (\mathbf{X}^\top\mathbf{W}\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{W}\mathbf{y}\]</span> أفضل مقدِّر خطي غير متحيز. ومصفوفة تغايره هي <span class="math inline">\(\sigma^2(\mathbf{X}^\top\mathbf{W}\mathbf{X})^{-1}\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>اضرب كل صف من النموذج، أي الاستجابة والمتنبئات، في <span class="math inline">\(\sqrt{w_i}\)</span>. عندئذ يكون للأخطاء الجديدة <span class="math inline">\(\sqrt{w_i}\,\varepsilon_i\)</span> جميعها التباين <span class="math inline">\(\sigma^2\)</span>. فالنموذج المحوَّل يحقق <span dir="ltr" style="white-space:nowrap">A0–A3</span>، والمربعات الصغرى هي الأفضل فيه بحسب نظرية غاوس–ماركوف (الدرس 2.4). وإذا كُتبت بالمتغيرات الأصلية كانت <span class="math inline">\(\hat{\boldsymbol\beta}_w\)</span>. وكل مقدِّر خطي غير متحيز في أحد النموذجين هو كذلك في الآخر، فهي الأفضل في كليهما.</p>
+</details>
+<p>من أين تأتي الأوزان؟</p>
+<ul>
+<li>إذا كانت <span class="math inline">\(y_i\)</span> <strong>متوسط <span class="math inline">\(n_i\)</span></strong> من القيم ذات التباين نفسه، فإن <span class="math inline">\(w_i = n_i\)</span>.</li>
+<li>إذا كان خطأ القياس معلومًا، فإن <span class="math inline">\(w_i = 1/\sigma_i^2\)</span>.</li>
+<li>إذا كان الانحراف المعياري <strong>متناسبًا مع المتوسط</strong>، فإن <span class="math inline">\(w_i = 1/\hat y_i^2\)</span>، بقيم ملائَمة من ملاءمة أولى.</li>
+</ul>
+<p>هذه أوزان دقة. ولأوزان المسح غرض آخر، والأخطاء المعيارية المعتادة للانحدار الموزون غير صالحة لها.</p>
+<h3 data-number="4.5" id="wrong-weights"><span class="header-section-number">4.5</span> إذا كانت الأوزان خاطئة</h3>
+<p>الأوزان التي لا تعتمد إلا على المتنبئات لا تسبب تحيزًا، صحيحة كانت أو خاطئة، ما دام A1 متحققًا. لكن أمرين قد يفشلان. فالأخطاء المعيارية المعتادة بعد الترجيح تفترض أن الأوزان صحيحة. والأوزان الشديدة الخطأ قد تجعل المقدِّر <strong>أقل</strong> دقة مما لو لم توجد أوزان أصلًا.</p>
+<p>للمشكلة الأولى حل بسيط: استخدم أخطاء HC3 المعيارية بعد الترجيح أيضًا. أما الأوزان المأخوذة من القيم الملائَمة فهي مقدَّرة، وعندئذ لا تصح النظرية 3.4.3 إلا تقريبًا، في العيّنات الكبيرة.</p>
+<p>وهناك فحص مفيد أيضًا. فإذا كان A1 صحيحًا، لم تختلف التقديرات الموزونة وغير الموزونة إلا بالمصادفة. ويشير الفرق الكبير إلى دالة متوسط خاطئة، لأن الطريقتين تصفان عندئذ جزأين مختلفين من المنحنى.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> مثال محلول</h2>
+<h3 data-number="5.1" id="the-pattern"><span class="header-section-number">5.1</span> النمط في نموذج السيارات</h3>
+<p>نقسم السيارات وعددها 392 إلى أربع مجموعات في كل منها 98 سيارة بحسب استهلاكها الملائَم للوقود:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الربع</th>
+<th scope="col">متوسط القيمة الملائَمة</th>
+<th scope="col">البقية النموذجية</th>
+<th scope="col">النسبة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>3.01</td>
+<td>0.32</td>
+<td>0.107</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>4.02</td>
+<td>0.50</td>
+<td>0.124</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>5.07</td>
+<td>0.59</td>
+<td>0.117</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>7.03</td>
+<td>0.77</td>
+<td>0.109</td>
+</tr>
+</tbody>
+</table></div>
+<p>تزيد البقية النموذجية (جذر متوسط المربعات) على الضعف. والنسبة في العمود الأخير ثابتة تقريبًا. وهذا هو نمط «الانحراف المعياري متناسب مع المتوسط»: أخطاء بنحو 11% من استهلاك الوقود، للسيارات الصغيرة والكبيرة.</p>
+<p>وتتفق مع ذلك نتيجتان أخريان. فإحصاءة كونكر 41.6 بـ 5 درجات حرية للمتنبئات، و31.6 بـ 1 للقيم الملائَمة. وفي انحدار <span class="math inline">\(\log e^2\)</span> على لوغاريتم القيم الملائَمة يكون الميل 1.99، والتباين المتناسب مع مربع المتوسط يقابل 2.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto &lt;- transform(auto, use = 100 / mpg, w = weight / 1000, hp = horsepower / 100,
+                  year = model_year - 76, region = factor(origin))
+model &lt;- lm(use ~ w + hp + year + region, data = auto)
+n &lt;- nrow(auto); k &lt;- length(coef(model)); e &lt;- residuals(model); f &lt;- fitted(model); X &lt;- model.matrix(model)
+koenker &lt;- function(Z, u) {
+  stat &lt;- n * summary(lm(u ~ Z))$r.squared
+  c(statistic = stat, p = pchisq(stat, NCOL(Z), lower.tail = FALSE))
+}
+rbind(all_predictors = koenker(X[, -1], e^2), fitted_values = koenker(f, e^2))
+quarter &lt;- cut(f, quantile(f), include.lowest = TRUE, labels = 1:4)
+rms &lt;- sqrt(tapply(e^2, quarter, mean)); mean_f &lt;- tapply(f, quarter, mean)
+round(cbind(fitted = mean_f, rms, ratio = rms / mean_f), 3)
+coef(lm(log(e^2) ~ log(f)))[2]</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+names = [&quot;intercept&quot;, &quot;weight&quot;, &quot;horsepower&quot;, &quot;year&quot;, &quot;Europe&quot;, &quot;Japan&quot;]
+X = np.column_stack([np.ones(len(auto)), auto[&quot;weight&quot;] / 1000, auto[&quot;horsepower&quot;] / 100, auto[&quot;model_year&quot;] - 76,
+                     auto[&quot;origin&quot;] == 2, auto[&quot;origin&quot;] == 3]).astype(float)
+y = 100 / auto[&quot;mpg&quot;].to_numpy()                          # gallons per 100 miles
+n, k = X.shape                                            # k = p + 1
+C = np.linalg.inv(X.T @ X)
+b = C @ X.T @ y
+fit, e = X @ b, y - X @ b
+def koenker(Z, u):                                        # Z contains a column of ones
+    g = np.linalg.lstsq(Z, u, rcond=None)[0]
+    stat = n * (1 - np.sum((u - Z @ g)**2) / np.sum((u - u.mean())**2))
+    return stat, stats.chi2.sf(stat, Z.shape[1] - 1)
+print(&quot;Koenker test, all predictors: %.1f, p = %.0e&quot; % koenker(X, e**2))
+print(&quot;Koenker test, fitted values:  %.1f, p = %.0e&quot; % koenker(np.column_stack([np.ones(n), fit]), e**2))
+quarter = pd.qcut(fit, 4, labels=False)
+spread = pd.DataFrame({&quot;fitted&quot;: fit, &quot;e2&quot;: e**2}).groupby(quarter).mean()
+spread[&quot;rms&quot;] = np.sqrt(spread[&quot;e2&quot;]); spread[&quot;rms/fitted&quot;] = spread[&quot;rms&quot;] / spread[&quot;fitted&quot;]
+print(spread.drop(columns=&quot;e2&quot;).round(3).to_string())
+power = np.polyfit(np.log(fit), np.log(e**2), 1)[0]
+print(f&quot;variance grows like fitted^{power:.2f}&quot;)
+
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(figsize=(6.8, 4.0))
+ax.scatter(fit, e, s=12, alpha=0.45, color=&quot;#475569&quot;)
+grid = np.array([fit.min(), fit.max()])
+ratio = np.sqrt(np.mean((e / fit)**2))
+for sign in (-2, 2):
+    ax.plot(grid, sign * ratio * grid, color=&quot;#c2410c&quot;, linestyle=&quot;--&quot;, linewidth=1.5)
+    ax.axhline(sign * np.sqrt(e @ e / (n - k)), color=&quot;#1d4ed8&quot;, linestyle=&quot;:&quot;, linewidth=1.5)
+ax.set_xlabel(&quot;fitted fuel use (gallons per 100 miles)&quot;); ax.set_ylabel(&quot;residual&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>Koenker test, all predictors: 41.6, p = 7e-08
+Koenker test, fitted values:  31.6, p = 2e-08
+   fitted    rms  rms/fitted
+0   3.013  0.323       0.107
+1   4.016  0.499       0.124
+2   5.072  0.591       0.117
+3   7.029  0.767       0.109
+variance grows like fitted^1.99</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-3-4-fig1.png" alt="البواقي مقابل استهلاك الوقود الملائَم لـ 392 سيارة. تتسع السحابة من اليسار إلى اليمين. وتفترض الخطوط المنقطة انحرافًا معياريًا واحدًا لجميع السيارات. وتفترض الخطوط المتقطعة انحرافًا معياريًا متناسبًا مع القيمة الملائَمة، وهي تتبع السحابة." loading="lazy" width="900" height="529">
+<figcaption>
+البواقي مقابل استهلاك الوقود الملائَم لـ 392 سيارة. تتسع السحابة من اليسار إلى اليمين. وتفترض الخطوط المنقطة انحرافًا معياريًا واحدًا لجميع السيارات. وتفترض الخطوط المتقطعة انحرافًا معياريًا متناسبًا مع القيمة الملائَمة، وهي تتبع السحابة.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.2" id="robust-errors-example"><span class="header-section-number">5.2</span> الأخطاء المعيارية الحصينة</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الحد</th>
+<th scope="col">التقدير</th>
+<th scope="col">الخطأ المعياري المعتاد</th>
+<th scope="col"><span dir="ltr" style="white-space:nowrap">HC3</span></th>
+<th scope="col">النسبة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الوزن</td>
+<td>1.184</td>
+<td>0.076</td>
+<td>0.090</td>
+<td>1.19</td>
+</tr>
+<tr class="even">
+<td>القدرة الحصانية</td>
+<td>0.805</td>
+<td>0.160</td>
+<td>0.235</td>
+<td>1.47</td>
+</tr>
+<tr class="odd">
+<td>السنة</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.131</span></td>
+<td>0.009</td>
+<td>0.008</td>
+<td>0.93</td>
+</tr>
+<tr class="even">
+<td>أوروبا</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.231</span></td>
+<td>0.089</td>
+<td>0.081</td>
+<td>0.91</td>
+</tr>
+<tr class="odd">
+<td>اليابان</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.137</span></td>
+<td>0.090</td>
+<td>0.072</td>
+<td>0.80</td>
+</tr>
+</tbody>
+</table></div>
+<p>يظهر الاتجاهان في نموذج واحد. فللسيارات الثقيلة والقوية أخطاء كبيرة وأوزان <span class="math inline">\(a_{ij}^2\)</span> كبيرة، ولذلك يكون الخطأ المعياري المعتاد للقدرة الحصانية أصغر بكثير مما ينبغي. والسيارات الأوروبية واليابانية صغيرة وأخطاؤها صغيرة، فيكون لها أكبر مما ينبغي. ويؤكد البرنامج النظرية 3.4.2 أيضًا.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>h &lt;- hatvalues(model); C &lt;- solve(crossprod(X))
+sandwich_se &lt;- function(v) sqrt(diag(C %*% crossprod(X * sqrt(v)) %*% C))
+usual &lt;- sqrt(diag(vcov(model))); hc0 &lt;- sandwich_se(e^2); hc3 &lt;- sandwich_se((e / (1 - h))^2)
+round(cbind(estimate = coef(model), usual, HC0 = hc0, HC3 = hc3, ratio = hc3 / usual), 3)
+all.equal(hc3^2, colSums(dfbeta(model)^2))                # deletion changes from Lesson 3.3
+# With the sandwich package: sqrt(diag(sandwich::vcovHC(model, type = &quot;HC3&quot;)))</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>h = np.sum(X @ C * X, axis=1)
+usual = np.sqrt(e @ e / (n - k) * np.diag(C))
+def sandwich(v):
+    return np.sqrt(np.diag(C @ (X.T * v) @ X @ C))
+hc0, hc3 = sandwich(e**2), sandwich((e / (1 - h))**2)
+print(pd.DataFrame({&quot;estimate&quot;: b, &quot;usual&quot;: usual, &quot;HC0&quot;: hc0, &quot;HC3&quot;: hc3, &quot;HC3/usual&quot;: hc3 / usual}, index=names).round(3).to_string())
+change = X @ C * (e / (1 - h))[:, None]                   # deletion changes from Lesson 3.3
+print(f&quot;HC3 equals the sum of squared deletion changes: {np.allclose(hc3**2, np.sum(change**2, axis=0))}&quot;)</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>            estimate  usual    HC0    HC3  HC3/usual
+intercept      0.481  0.155  0.141  0.143      0.926
+weight         1.184  0.076  0.087  0.090      1.187
+horsepower     0.805  0.160  0.229  0.235      1.469
+year          -0.131  0.009  0.008  0.008      0.931
+Europe        -0.231  0.089  0.079  0.081      0.906
+Japan         -0.137  0.090  0.071  0.072      0.801
+HC3 equals the sum of squared deletion changes: True</code></pre>
+</details>
+</div>
+<h3 data-number="5.3" id="wls-example"><span class="header-section-number">5.3</span> المربعات الصغرى الموزونة</h3>
+<p>نستخدم <span class="math inline">\(w_i = 1/\hat y_i^2\)</span>. وبعد الترجيح تنخفض إحصاءة كونكر للقيم الملائَمة من 31.6 إلى 0.2 (<span class="math inline">\(p = 0.65\)</span>). ولا يبقى نمط في هذا الاتجاه.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الحد</th>
+<th scope="col"><span dir="ltr" style="white-space:nowrap">OLS</span></th>
+<th scope="col"><span dir="ltr" style="white-space:nowrap">HC3</span></th>
+<th scope="col"><span dir="ltr" style="white-space:nowrap">WLS</span></th>
+<th scope="col"><span dir="ltr" style="white-space:nowrap">HC3 (WLS)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الوزن</td>
+<td>1.184</td>
+<td>0.090</td>
+<td>1.098</td>
+<td>0.087</td>
+</tr>
+<tr class="even">
+<td>القدرة الحصانية</td>
+<td>0.805</td>
+<td>0.235</td>
+<td>0.975</td>
+<td>0.215</td>
+</tr>
+<tr class="odd">
+<td>السنة</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.131</span></td>
+<td>0.008</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.124</span></td>
+<td>0.008</td>
+</tr>
+<tr class="even">
+<td>أوروبا</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.231</span></td>
+<td>0.081</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.198</span></td>
+<td>0.074</td>
+</tr>
+<tr class="odd">
+<td>اليابان</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.137</span></td>
+<td>0.072</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.109</span></td>
+<td>0.061</td>
+</tr>
+</tbody>
+</table></div>
+<p>لا يتغير أي تقدير بأكثر من خطأ HC3 معياري واحد، ولا تكبر الأخطاء المعيارية الحصينة، إلا بمقدار التقريب. والمكسب في المعاملات متواضع. أما في <strong>التنبؤات</strong> فهو كبير:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الربع</th>
+<th scope="col">نصف العرض، OLS</th>
+<th scope="col">داخل الفترة</th>
+<th scope="col">نصف العرض، WLS</th>
+<th scope="col">داخل الفترة</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>1.14</td>
+<td>100.0%</td>
+<td>0.69</td>
+<td>94.9%</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>1.14</td>
+<td>96.9%</td>
+<td>0.92</td>
+<td>94.9%</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>1.13</td>
+<td>92.9%</td>
+<td>1.16</td>
+<td>92.9%</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>1.13</td>
+<td>87.8%</td>
+<td>1.60</td>
+<td>94.9%</td>
+</tr>
+</tbody>
+</table></div>
+<p>يعرض الجدول فترات التنبؤ عند 95% ونسبة السيارات الواقعة داخلها. وللفترات غير الموزونة العرض نفسه تقريبًا لجميع السيارات. فهي أوسع مما ينبغي للسيارات الاقتصادية وأضيق مما ينبغي للسيارات الكثيرة الاستهلاك. ويلغي الخطآن أحدهما الآخر في المجموع، إذ تقع 94.4% من السيارات داخل الفترات، وهذا يخفي المشكلة. أما الفترات الموزونة فتتسع مع القيمة المتنبأ بها وتناسب الأرباع الأربعة جميعها. والنسب محسوبة على البيانات المستخدمة في الملاءمة، فهي متفائلة قليلًا.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>auto$weights_f &lt;- 1 / f^2                                 # standard deviation proportional to the mean
+weighted &lt;- update(model, weights = weights_f)
+ew &lt;- residuals(weighted); hw &lt;- hatvalues(weighted); Cw &lt;- summary(weighted)$cov.unscaled
+robust_w &lt;- sqrt(diag(Cw %*% crossprod(X * (auto$weights_f * ew / (1 - hw))) %*% Cw))
+round(cbind(OLS = coef(model), HC3 = hc3, WLS = coef(weighted),
+            WLS_usual = sqrt(diag(vcov(weighted))), WLS_HC3 = robust_w), 3)
+koenker(f, auto$weights_f * ew^2)
+half &lt;- function(fit, extra) qt(0.975, n - k) * sqrt(fit$se.fit^2 + extra)
+half_ols &lt;- half(predict(model, se.fit = TRUE), sigma(model)^2)
+half_wls &lt;- half(predict(weighted, se.fit = TRUE), sigma(weighted)^2 * f^2)
+round(cbind(half_OLS = tapply(half_ols, quarter, mean), inside_OLS = tapply(abs(e) &lt;= half_ols, quarter, mean),
+            half_WLS = tapply(half_wls, quarter, mean), inside_WLS = tapply(abs(ew) &lt;= half_wls, quarter, mean)), 3)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>w = 1 / fit**2                                            # standard deviation proportional to the mean
+Cw = np.linalg.inv((X.T * w) @ X)
+bw = Cw @ (X.T * w) @ y
+ew = y - X @ bw
+s2w = np.sum(w * ew**2) / (n - k)
+hw = w * np.sum(X @ Cw * X, axis=1)
+model_se = np.sqrt(s2w * np.diag(Cw))
+robust_se = np.sqrt(np.diag(Cw @ (X.T * (w * ew / (1 - hw))**2) @ X @ Cw))
+print(pd.DataFrame({&quot;OLS&quot;: b, &quot;HC3&quot;: hc3, &quot;WLS&quot;: bw, &quot;WLS_usual&quot;: model_se, &quot;WLS_HC3&quot;: robust_se}, index=names).round(3).to_string())
+print(&quot;Koenker test after weighting: %.1f, p = %.2f&quot; % koenker(np.column_stack([np.ones(n), fit]), w * ew**2))
+q = stats.t.ppf(0.975, n - k)
+half_ols = q * np.sqrt(e @ e / (n - k) * (1 + h))
+half_wls = q * np.sqrt(s2w * (1 / w + np.sum(X @ Cw * X, axis=1)))
+inside = pd.DataFrame({&quot;half_OLS&quot;: half_ols, &quot;inside_OLS&quot;: np.abs(e) &lt;= half_ols,
+                       &quot;half_WLS&quot;: half_wls, &quot;inside_WLS&quot;: np.abs(ew) &lt;= half_wls}).groupby(quarter).mean()
+print(inside.round(3).to_string())</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>              OLS    HC3    WLS  WLS_usual  WLS_HC3
+intercept   0.481  0.143  0.542      0.137    0.127
+weight      1.184  0.090  1.098      0.075    0.087
+horsepower  0.805  0.235  0.975      0.171    0.215
+year       -0.131  0.008 -0.124      0.007    0.008
+Europe     -0.231  0.081 -0.198      0.069    0.074
+Japan      -0.137  0.072 -0.109      0.066    0.061
+Koenker test after weighting: 0.2, p = 0.65
+   half_OLS  inside_OLS  half_WLS  inside_WLS
+0     1.135       1.000     0.692       0.949
+1     1.135       0.969     0.919       0.949
+2     1.133       0.929     1.158       0.929
+3     1.135       0.878     1.605       0.949</code></pre>
+</details>
+</div>
+<h3 data-number="5.4" id="wrong-weights-lab"><span class="header-section-number">5.4</span> عندما تكون الأوزان خاطئة</h3>
+<div class="concept-box" id="esa-wls-lab" data-locale="ar" aria-labelledby="esa-wls-title" style="min-width:0;overflow-wrap:anywhere">
+<p class="esa-box-title" id="esa-wls-title"><strong>مختبر تفاعلي: أوزان صحيحة وخاطئة وغائبة</strong></p>
+<p>انحدار بسيط فيه قيم <em>x</em> متباعدة بالتساوي من 1 إلى 5، والمتوسط <span dir="ltr" style="white-space:nowrap">1 + 2<em>x</em></span>. ويتناسب تباين الخطأ مع <span dir="ltr" style="white-space:nowrap"><em>x</em><sup>g</sup></span>، وأنت تختار الأوزان <span dir="ltr" style="white-space:nowrap"><em>x</em><sup>−a</sup></span>. وتكون الأوزان صحيحة إذا كان <span dir="ltr" style="white-space:nowrap">a = g</span>. وجميع النتائج للميل.</p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+<label style="flex:1 1 130px">الأس الحقيقي g (من 0 إلى 4)<input id="esa-wls-g" type="number" min="0" max="4" step="any" value="2" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">الأس الذي تختاره a (من 0 إلى 4)<input id="esa-wls-a" type="number" min="0" max="4" step="any" value="4" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">عدد المشاهدات (من 10 إلى 200)<input id="esa-wls-n" type="number" min="10" max="200" step="1" value="40" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">البذرة العشوائية<input id="esa-wls-seed" type="number" min="1" max="2147483646" step="1" value="137" style="display:block;width:100%;max-width:150px"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-wls-new">عيّنات جديدة</button>
+<button type="button" class="btn btn-outline" id="esa-wls-reset">إعادة الضبط</button>
+</div>
+<p id="esa-wls-status" role="status" aria-live="polite"></p>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="الدقة والتغطية لثلاث مجموعات من الأوزان">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>الدقة والتغطية للميل</caption>
+<thead><tr><th scope="col">الطريقة</th><th scope="col">الانحراف المعياري</th><th scope="col">الخطأ المعياري المعتاد</th><th scope="col">التغطية، المعتاد</th><th scope="col">التغطية، HC3</th></tr></thead>
+<tbody id="esa-wls-table"></tbody>
+</table>
+</div>
+<figure style="margin:0;max-width:460px"><svg id="esa-wls-chart" viewBox="0 0 360 210" role="img" aria-label="الانحراف المعياري الحقيقي للميل بحسب أس الأوزان" style="width:100%;height:auto"></svg>
+<figcaption>الانحراف المعياري الحقيقي للميل لكل أس للأوزان. النقطة الممتلئة: الأوزان الصحيحة. والدائرة المفرغة: أوزانك. وفي الجدول يكون الانحراف المعياري هو الحقيقي، ويأتي الخطأ المعياري المعتاد من متوسط التباين المقدَّر، وكلاهما مضبوط. وتأتي التغطية من 4000 عيّنة محاكاة.</figcaption>
+</figure>
+</div>
+<script src="/js/variance-weights-lab.js" defer></script>
+<p>في البداية يكون الأس الحقيقي 2 وتستخدم الأوزان 4. فهذه الأوزان في الاتجاه الصحيح، لكنها تبالغ فيه. وتباين الميل أكبر بنسبة 22% مما هو من دون أوزان، ولا تغطي الفترة المعتادة إلا نحو 90%. اضبط الآن الأس الذي تختاره على 1. فنصف التصحيح الصحيح يعطي معظم المكسب. ثم اضبط الأس الحقيقي على 0 وانظر كم تكلف الأوزان غير اللازمة.</p>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«التباينات غير المتساوية تجعل المعاملات متحيزة.»</strong> — لا، إذا تحقق A1. وهي تؤثر في الأخطاء المعيارية والدقة وفترات التنبؤ.</li>
+<li><strong>«الأخطاء المعيارية الحصينة أكبر دائمًا.»</strong> — هي أصغر لثلاثة من الحدود الخمسة في نموذج السيارات.</li>
+<li><strong>«الاختبار غير دالّ، إذن الأخطاء المعيارية المعتادة آمنة.»</strong> — قد يفوّت الاختبار النمط. ولا ينبغي أن يختار الطريقة.</li>
+<li><strong>«يُصلح HC3 فترات التنبؤ أيضًا.»</strong> — هو يُصلح الأخطاء المعيارية للمعاملات ولمتوسطات الاستجابة. أما الحالة الجديدة فتحتاج إلى <span class="math inline">\(\sigma_i\)</span> الخاصة بها.</li>
+<li><strong>«أي أوزان معقولة أفضل من عدمها.»</strong> — الأوزان التي تبالغ في التصحيح قد تزيد التباين.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li>تبقى المربعات الصغرى غير متحيزة. أما الأخطاء المعيارية المعتادة فقد تكون أصغر أو أكبر مما ينبغي.</li>
+<li>استخدم الأخطاء المعيارية الحصينة كلما كانت التباينات غير المتساوية محتملة. وHC3 هو الخيار المعتاد في العيّنات الصغيرة والمتوسطة.</li>
+<li>تباين HC3 هو مجموع مربعات التغيرات عند الحذف.</li>
+<li>المربعات الصغرى الموزونة بالأوزان <span class="math inline">\(1/\sigma_i^2\)</span> هي الأفضل. وهي تعطي أيضًا فترات تنبؤ بالعرض الصحيح.</li>
+<li>الأوزان نموذج للتباينات. فافحصها، واستخدم HC3 بعد الترجيح أيضًا.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> أ. أسئلة مفاهيمية</h3>
+<p><strong>أ.1</strong> (★★). في انحدار بسيط يكون تباين الخطأ أكبر ما يكون في وسط مدى <span class="math inline">\(x\)</span>. هل الخطأ المعياري المعتاد للميل أصغر أم أكبر مما ينبغي؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>أكبر مما ينبغي. فوزن <span class="math inline">\(y_i\)</span> في الميل يتناسب مع <span class="math inline">\(x_i - \bar x\)</span>، وهو صغير في الوسط. والتباينات الكبيرة تخص حالات لا تكاد تؤثر في الميل، لكنها ترفع التباين المتوسط الذي تستخدمه الصيغة المعتادة.</p>
+</details>
+<p><strong>أ.2</strong> (★). مع 25 حالة يعطي اختبار كونكر <span class="math inline">\(p = 0.40\)</span>. ويستنتج زميل أن A2 متحقق. بماذا تجيب؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>لم يجد الاختبار نمطًا، وهذا ليس دليلًا على عدم وجوده. فمع 25 حالة تكون قوته منخفضة. انظر إلى الرسم، وفكّر في كيفية نشوء الأخطاء، واستخدم HC3 إذا كانت التباينات غير المتساوية محتملة.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> ب. أسئلة رياضية</h3>
+<p><strong>ب.1</strong> (★★). لمتوسط <span class="math inline">\(n\)</span> من القيم، قارن HC0 وHC3 بالتباين المعتاد <span class="math inline">\(s^2/n\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>هنا <span class="math inline">\(a_i = 1/n\)</span> و<span class="math inline">\(h_{ii} = 1/n\)</span>، و<span class="math inline">\(\sum e_i^2 = (n - 1)s^2\)</span>. إذن يعطي HC0 <span class="math display">\[\frac{\sum e_i^2}{n^2} = \frac{n - 1}{n}\cdot\frac{s^2}{n},\]</span> ويقسم HC3 ذلك على <span class="math inline">\((1 - 1/n)^2\)</span>: <span class="math display">\[\frac{n}{n - 1}\cdot\frac{s^2}{n}.\]</span> فـ HC0 أصغر قليلًا مما ينبغي، وHC3 أكبر قليلًا مما ينبغي.</p>
+</details>
+<p><strong>ب.2</strong> (★★). البيانات متوسطات مجموعات <span class="math inline">\(\bar y_i\)</span> لعدد <span class="math inline">\(n_i\)</span> من القيم. بيّن أن المربعات الصغرى الموزونة بـ <span class="math inline">\(w_i = n_i\)</span> وبحد ثابت فقط تعطي متوسط جميع القيم المفردة.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>مع حد ثابت فقط، <span class="math display">\[\hat\beta_w = \frac{\sum n_i\bar y_i}{\sum n_i}.\]</span> وحاصل الضرب <span class="math inline">\(n_i\bar y_i\)</span> هو مجموع المجموعة <span class="math inline">\(i\)</span>، فهذا هو مجموع جميع القيم مقسومًا على عددها.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> ج. أسئلة تطبيقية</h3>
+<p><strong>ج.1</strong> (★). يقيس مختبران الكمية نفسها: 10.2 بانحراف معياري 0.1، و10.8 بانحراف معياري 0.3. احسب المتوسط المرجّح وخطأه المعياري، وقارنهما بالمتوسط البسيط.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>الوزنان هما 100 و11.11. والمتوسط المرجّح هو <span class="math display">\[\frac{1020 + 120}{111.11} = 10.26,\]</span> بخطأ معياري <span class="math inline">\(1/\sqrt{111.11} = 0.095\)</span>. والمتوسط البسيط هو 10.50، بخطأ معياري <span class="math inline">\(\tfrac12\sqrt{0.01 + 0.09} = 0.158\)</span>. فهو أقل دقة من المختبر الأول وحده.</p>
+</details>
+<p><strong>ج.2</strong> (★★). لسيارة استهلاك وقود ملائَم مقداره 3.0 غالونات لكل 100 ميل، ولأخرى 8.0. وفي الملاءمة الموزونة <span class="math inline">\(\hat\sigma_w = 0.115\)</span>. أعطِ فترتي تنبؤ تقريبيتين عند 95%. وأهمل عدم اليقين في المعاملات.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>الانحرافان المعياريان هما <span class="math inline">\(0.115\cdot3 = 0.35\)</span> و<span class="math inline">\(0.115\cdot8 = 0.92\)</span>. وبالعامل 1.97 تكون الفترتان <span class="math inline">\(3.0 \pm 0.7\)</span> و<span class="math inline">\(8.0 \pm 1.8\)</span>. وبالأميال لكل غالون يقابل ذلك نحو 27 إلى 43، و10 إلى 16.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Koenker, R. (1981). A note on studentizing a test for heteroscedasticity. <em>Journal of Econometrics</em>, 17(1), 107–112.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Long, J. S., &amp; Ervin, L. H. (2000). Using heteroscedasticity consistent standard errors in the linear regression model. <em>The American Statistician</em>, 54(3), 217–224.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">MacKinnon, J. G., &amp; White, H. (1985). Some heteroskedasticity-<wbr>consistent covariance matrix estimators with improved finite sample properties. <em>Journal of Econometrics</em>, 29(3), 305–325.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">White, H. (1980). A heteroskedasticity-<wbr>consistent covariance matrix estimator and a direct test for heteroskedasticity. <em>Econometrica</em>, 48(4), 817–838.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-3/influential-cases/">→ الدرس 3.3: الحالات المؤثرة</a> <a class="btn" href="/ar/courses/regression/module-3/correlated-errors/">الدرس 3.5: الأخطاء المترابطة ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+</style>

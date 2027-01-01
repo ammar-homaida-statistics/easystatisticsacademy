@@ -65,7 +65,8 @@ translation_pair: context-and-domain-knowledge
 </tbody>
 </table>
 </div>
-<p>The test is the same. In screening, most positive results are false alarms, because very few people have the condition. The data of the test cannot show this. Someone has to know the setting. See <a href="/probability/conditional/bayes-theorem/">Bayes’ Theorem</a> for the calculation.</p>
+<p>The test is the same, and we assume that it has the same sensitivity and specificity in both settings. In practice they can differ, for example because a clinic sees more advanced cases, which are easier to detect.</p>
+<p>In screening, most positive results are false alarms, because very few people have the condition. The data of the test cannot show this. Someone has to know the setting. See <a href="/probability/conditional/bayes-theorem/">Bayes’ Theorem</a> for the calculation.</p>
 <h2>One Effect, Two Populations</h2>
 <p>A program reduces a risk by a quarter. We assume that this relative effect is the same everywhere:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="The same relative effect in two populations">

@@ -366,7 +366,7 @@ translation_pair: why-assumptions-matter
 
           <tr>
             <td>ANOVA</td>
-            <td>The same problem for several groups; dependent observations make the F-test reject too often in most designs</td>
+            <td>The same problem for several groups; dependent observations make the F-test reject too often or too rarely, depending on the design</td>
           </tr>
 
           <tr>
@@ -384,6 +384,10 @@ translation_pair: why-assumptions-matter
       </table>
 
     </div>
+
+    <p>
+      The direction of the error can change with the design. Take three groups of 20 values without any real difference, and an F-test at 5%. If the same 20 people are in every group and their values have correlation 0.5, the test rejects in only about 0.4% of studies. If each group consists of 4 clusters of 5 people with correlation 0.2 inside a cluster, it rejects in about 20%.
+    </p>
 
     <p>
       The consequences depend on the specific assumption and analytical context.

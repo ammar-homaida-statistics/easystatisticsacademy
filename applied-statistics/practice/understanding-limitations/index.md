@@ -102,7 +102,9 @@ translation_pair: understanding-limitations
 <li>For the estimate: 2.0 + √(2.0 × 1.0) = 3.41</li>
 <li>For the lower limit of the interval: 1.2 + √(1.2 × 0.2) = 1.69</li>
 </ul>
-<p>To explain away the estimate completely, a hidden cause would need a risk ratio of at least 3.41 with the exposure and also with the outcome, beyond the measured variables. To move the interval to 1, about 1.69 with both would be enough. Whether such a cause is plausible is a question for subject knowledge. The E-value does not show that there is none.</p>
+<p>A hidden cause with a risk ratio of 3.41 with the exposure and also with the outcome, beyond the measured variables, could explain away the estimate completely. If both ratios are smaller than 3.41, it could not. To move the interval to 1, about 1.69 with both would be enough.</p>
+<p>The two ratios do not have to be equal. If they are a and b, confounding can multiply the risk ratio by at most a × b ÷ (a + b − 1). With 2.5 and 6 this is 15 ÷ 7.5 = 2.0, so these values are also enough. A weaker link on one side can be balanced by a stronger one on the other. But neither can be below 2.0, the estimate itself.</p>
+<p>Whether such a cause is plausible is a question for subject knowledge. The E-value does not show that there is none.</p>
 <h2>Limits of the Question</h2>
 <ul class="bullets">
 <li><strong>Population:</strong> the study covers the people it could include. Others may react differently.</li>

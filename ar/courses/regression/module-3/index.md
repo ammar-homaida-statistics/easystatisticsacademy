@@ -28,7 +28,7 @@ paths_styles: true
 <section class="section" id="module-3-lessons">
   <div class="section-head">
     <h2>الدروس</h2>
-    <p>المتطلب السابق: الوحدة 2. والمثال المستمر هو بيانات Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span>. الدروس من 3.1 إلى 3.3 متاحة بالعربية والإنجليزية، والبقية بالإنجليزية.</p>
+    <p>المتطلب السابق: الوحدة 2. والمثال المستمر هو بيانات Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span>. جميع الدروس متاحة بالعربية والإنجليزية.</p>
   </div>
 
   <div class="grid grid-3">
@@ -57,22 +57,22 @@ paths_styles: true
     <div class="card">
       <h3>3.4 التباينات غير المتساوية</h3>
       <p>كشف النمط، والأخطاء المعيارية الحصينة، والمربعات الصغرى الموزونة، مع مختبر تفاعلي.</p>
-      <p class="muted-mini">الحالة: متاح بالإنجليزية</p>
-      <a class="card-foot" href="/courses/regression/module-3/unequal-variances/" hreflang="en">افتح الدرس (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: متاح</p>
+      <a class="card-foot" href="/ar/courses/regression/module-3/unequal-variances/">افتح الدرس ←</a>
     </div>
 
     <div class="card">
       <h3>3.5 الأخطاء المترابطة</h3>
       <p>الترابط التسلسلي، والعناقيد، والأخطاء المعيارية الحصينة، والمربعات الصغرى المعمَّمة، مع مختبر تفاعلي.</p>
-      <p class="muted-mini">الحالة: متاح بالإنجليزية</p>
-      <a class="card-foot" href="/courses/regression/module-3/correlated-errors/" hreflang="en">افتح الدرس (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: متاح</p>
+      <a class="card-foot" href="/ar/courses/regression/module-3/correlated-errors/">افتح الدرس ←</a>
     </div>
 
     <div class="card">
       <h3>3.6 التعددية الخطية</h3>
       <p>الاتجاهات الضعيفة، ومؤشرات الشرط، وما يظل قابلًا للتقدير، ومتى يُحذف متنبئ، مع مختبر تفاعلي.</p>
-      <p class="muted-mini">الحالة: متاح بالإنجليزية</p>
-      <a class="card-foot" href="/courses/regression/module-3/multicollinearity/" hreflang="en">افتح الدرس (بالإنجليزية) ←</a>
+      <p class="muted-mini">الحالة: متاح</p>
+      <a class="card-foot" href="/ar/courses/regression/module-3/multicollinearity/">افتح الدرس ←</a>
     </div>
 
   </div>

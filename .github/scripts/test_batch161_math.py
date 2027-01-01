@@ -79,9 +79,9 @@ class ArabicLessons(unittest.TestCase):
             u=M3+l+"/";i="course-"+l;self.assertIn((i,u,"/ar"+u),rows);self.assertEqual((front(e,"translation_pair"),front(a,"translation_pair")),(i,i));self.assertEqual((front(a,"lang"),front(a,"permalink")),("ar","/ar"+u));self.assertTrue(70<=len(front(a,"description"))<=200)
             self.assertEqual((e.count('href="/ar%s"'%u),home.count('href="/ar%s"'%u)),(1,1),l);self.assertIn('href="%s" lang="en" dir="ltr">English version'%u,a);self.assertIn('href="/ar%s"'%u,hub);balanced(self,e,u);balanced(self,a,"/ar"+u)
     def test_module_page(self):
-        e,a=page(M3),page("/ar"+M3);self.assertIn(("regression-module-3-hub",M3,"/ar"+M3),pairs(ROOT));self.assertEqual(e.count('<div class="card">'),a.count('<div class="card">'));self.assertEqual((a.count("الحالة: متاح</p>"),a.count("الحالة: متاح بالإنجليزية</p>")),(3,3));self.assertIn('href="/ar%s"'%M3,e);self.assertIn('href="/ar%s"'%M3,page("/ar/"))
-        for s in ("unequal-variances","correlated-errors","multicollinearity"):self.assertIn('href="%s%s/" hreflang="en"'%(M3,s),a)
-        c=page("/ar/courses/regression/");self.assertIn('href="/ar%s"'%M3,c);self.assertIn("3 دروس متاحة بالعربية من أصل 6",c);balanced(self,a,M3)
+        e,a=page(M3),page("/ar"+M3);self.assertIn(("regression-module-3-hub",M3,"/ar"+M3),pairs(ROOT));self.assertEqual(e.count('<div class="card">'),a.count('<div class="card">'));self.assertEqual((a.count("الحالة: متاح</p>"),a.count("الحالة: متاح بالإنجليزية</p>")),(6,0));self.assertIn('href="/ar%s"'%M3,e);self.assertIn('href="/ar%s"'%M3,page("/ar/"))
+        for s in ("unequal-variances","correlated-errors","multicollinearity"):self.assertIn('href="/ar%s%s/"'%(M3,s),a)
+        c=page("/ar/courses/regression/");self.assertIn('href="/ar%s"'%M3,c);self.assertIn("6 دروس متاحة من أصل 6",c);balanced(self,a,M3)
     def test_same_structure_formulas_and_code(self):
         clean=lambda t:re.sub(r'<p><a [^>]*>(?:النسخة العربية|English version)</a></p>',"",t);pre=lambda t:re.findall(r"<pre.*?</pre>",t,re.S);rx=r'<span class="math (?:inline|display)">(.*?)</span>'
         for l,e,a in self.both():
