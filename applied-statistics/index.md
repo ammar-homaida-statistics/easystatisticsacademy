@@ -334,6 +334,10 @@ translation_pair: applied-statistics-section
         Open the case study
       </a>
 
+      <a class="btn btn-outline" href="/applied-statistics/summary/">
+        Printable summary
+      </a>
+
     </div>
 
   </div>

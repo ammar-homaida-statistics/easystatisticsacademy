@@ -55,7 +55,8 @@ translation_pair: mistakes-overinterpretation
 <div class="content-narrow">
 
 <h2>1. From the Average to Everyone</h2>
-<p>A treatment improves the average by d = 0.4 standard deviations. This does not mean that every patient improves. If the scores are normal with equal spread, 66% of treated patients lie above the average of the control group, instead of 50%. The two groups overlap widely.</p>
+<p>A treatment improves the average by d = 0.4 standard deviations. This does not mean that every patient improves. The same average arises if all patients gain a little, or if some gain a lot while others get worse.</p>
+<p>Percentages from the two groups do not settle this question. If the scores are normal with equal spread, 66% of treated patients lie above the average of the control group. This would also be true if every single patient gained exactly 0.4 standard deviations. So 66% is not the share of patients who benefit. Each patient was observed with or without the treatment, never both, and therefore the data show the average effect, not the effect on each person.</p>
 <div class="example-box">
 <p><strong>Better:</strong> “Patients in the treatment group scored higher on average.”</p>
 </div>
@@ -131,7 +132,7 @@ translation_pair: mistakes-overinterpretation
 <ul class="bullets">
 <li>An average effect is not an effect on everyone</li>
 <li>Group data cannot settle questions about individuals</li>
-<li>Extreme values move back toward the mean without any treatment</li>
+<li>Extreme values move back toward the mean on average, without any treatment</li>
 <li>Do not predict outside the range of the data</li>
 <li>Say whether a finding was planned or exploratory</li>
 </ul>

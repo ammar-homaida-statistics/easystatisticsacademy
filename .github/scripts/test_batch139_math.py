@@ -17,7 +17,9 @@ UNIT=[AS]+[AS+s+"/" for s in ("modes-of-convergence-review","consistency-of-mle-
 FIXED=[RB+s+"/" for s in ("independence-and-dependence","heteroscedasticity-variance-issues","checking-normality-what-and-why","outliers-and-influence","robust-alternatives-nonparametric","sensitivity-analysis-and-specification")]
 
 def page(route):
-    d=ROOT/route.strip("/");return next(p for p in (d/"index.md",d/"index.html") if p.is_file()).read_text(encoding="utf-8")
+    d=ROOT/route.strip("/")
+    if route=="/foundations/statistical-thinking-vs-deterministic-thinking/":d=ROOT/"foundations/statistical-thinking"   # the folder differs from the address
+    return next(p for p in (d/"index.md",d/"index.html") if p.is_file()).read_text(encoding="utf-8")
 def text(t):
     t=re.sub(r"^---.*?^---","",t,count=1,flags=re.S|re.M);t=re.sub(r"<script.*?</script>|<style.*?</style>|<!--.*?-->|\{%.*?%\}"," ",t,flags=re.S)
     return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",t)))

@@ -340,7 +340,7 @@ hours: OR 1.39 (95% CI 1.24 to 1.56)</code></pre>
 
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/software/multiple-linear-regression/">← Guide 6: multiple linear regression</a>
-    <a class="btn" href="/modeling/extensions/">Lessons on logistic regression →</a>
+    <a class="btn" href="/software/before-after-control/">Guide 8: before and after with a control group →</a>
   </div>
 </div>
 </section>

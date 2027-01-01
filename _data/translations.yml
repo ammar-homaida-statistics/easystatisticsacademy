@@ -1544,3 +1544,18 @@
 - id: codelab-detect-changes
   en: /code-lab/advanced/reproducibility/detect-changes/
   ar: /ar/code-lab/advanced/reproducibility/detect-changes/
+- id: course-unequal-variances
+  en: /courses/regression/module-3/unequal-variances/
+  ar: /ar/courses/regression/module-3/unequal-variances/
+- id: course-correlated-errors
+  en: /courses/regression/module-3/correlated-errors/
+  ar: /ar/courses/regression/module-3/correlated-errors/
+- id: course-multicollinearity
+  en: /courses/regression/module-3/multicollinearity/
+  ar: /ar/courses/regression/module-3/multicollinearity/
+- id: software-before-after-control
+  en: /software/before-after-control/
+  ar: /ar/software/before-after-control/
+- id: applied-statistics-summary
+  en: /applied-statistics/summary/
+  ar: /ar/applied-statistics/summary/

@@ -59,11 +59,13 @@ translation_pair: practice-practical-significance
 <thead><tr><th scope="col"></th><th scope="col">الفترة أعلى من 3 أو قريبة منها</th><th scope="col">الفترة أدنى من 3 بوضوح</th></tr></thead>
 <tbody>
 <tr><td><strong>دالّة</strong></td><td>أثر قد يكون مهمًا</td><td>أثر حقيقي لكنه صغير</td></tr>
-<tr><td><strong>غير دالّة</strong></td><td>السؤال مفتوح: نحتاج إلى بيانات أكثر</td><td>لا يوجد أثر مهم</td></tr>
+<tr><td><strong>غير دالّة</strong></td><td>السؤال مفتوح: لا تستطيع الدراسة الحسم</td><td>لا يوجد أثر مهم، إذا كانت الفترة أيضًا فوق <span dir="ltr" style="white-space:nowrap">−3</span></td></tr>
 </tbody>
 </table>
 </div>
 <p>مع 100 شخص في كل مجموعة تحتوي الفترة من <span dir="ltr" style="white-space:nowrap">−1.8</span> إلى 3.8 على 0 وعلى قيم أكبر من 3 أيضًا. فالدراسة لا تُظهر أثرًا، ولا تستبعد أثرًا مهمًا. ومع 10,000 في كل مجموعة يكون الفرق موجودًا بوضوح، وأصغر من أن يهم بوضوح.</p>
+<p>افحص طرفي الفترة معًا. فالفترة من <span dir="ltr" style="white-space:nowrap">−8</span> إلى 2 تقع تحت 3، لكنها ما زالت تسمح بضرر مهم.</p>
+<p>وإذا بقي السؤال مفتوحًا، فخطِّط لدراسة جديدة أكبر. أما إضافة أشخاص إلى الدراسة نفسها ثم إعادة الاختبار كأن شيئًا لم يحدث، فترفع معدل النتائج الإيجابية الكاذبة. انظر <a href="/ar/applied-statistics/common-mistakes/misinterpreting-p-values/">سوء تفسير القيم الاحتمالية</a>.</p>
 <h2>قد تُخفي الآثار النسبية المقدار الفعلي</h2>
 <p>يخفّض برنامجان خطر حدث غير مرغوب فيه:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="الانخفاض النسبي والمطلق في الخطر">
@@ -92,7 +94,7 @@ translation_pair: practice-practical-significance
 <p>هذا يعادل 0.1 نقطة مئوية، أي 10,000 عملية بيع إضافية.</p>
 </div>
 <h2>المتوسطات ليست أشخاصًا</h2>
-<p>لا يعني فرق المتوسطين أن الجميع يستفيد. لنأخذ توزيعين طبيعيين لهما التشتت نفسه، ونختر عشوائيًا شخصًا واحدًا من كل مجموعة. كم مرة تكون درجة الشخص المختار من المجموعة الأفضل هي الأعلى؟</p>
+<p>لا يبيّن فرق المتوسطين هل يستفيد الجميع، ولا يبيّن ذلك تداخل المجموعتين. لنأخذ توزيعين طبيعيين لهما التشتت نفسه، ونختر عشوائيًا شخصًا واحدًا من كل مجموعة. كم مرة تكون درجة الشخص المختار من المجموعة الأفضل هي الأعلى؟</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="احتمال أن تكون درجة شخص عشوائي من المجموعة الأفضل هي الأعلى">
 <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
 <thead><tr><th scope="col">الفرق المعياري d</th><th scope="col">الأعلى من المجموعة الأفضل</th></tr></thead>
@@ -104,6 +106,7 @@ translation_pair: practice-practical-significance
 </table>
 </div>
 <p>من دون أي أثر تكون النسبة 50%. وتقابل القيمة 64% الفرق <span dir="ltr" style="white-space:nowrap">d = 0.5</span>، وهو المقدار الذي وُجد في دراسة التدريس. فالمجموعتان متداخلتان إلى حد كبير.</p>
+<p>وليست 64% نسبة الأشخاص المستفيدين. فلو استفاد كل شخص بنصف انحراف معياري تمامًا، لكانت النسبة هي نفسها. والمجموعتان المنفصلتان تُظهران الأثر المتوسط، ولا تُظهران من يستفيد ومن يتضرر.</p>
 <h2>كيف تحكم على الأهمية العملية؟</h2>
 <ul class="bullets">
 <li>حدّد أصغر فرق مهم قبل التحليل، واذكر مصدره</li>
@@ -117,7 +120,7 @@ translation_pair: practice-practical-significance
 </div>
 <p>المرجع:</p>
 <ul class="bullets">
-<li><span dir="ltr">Wasserstein, R. L., &amp; Lazar, N. A. (2016). The ASA statement on p-values: context, process, and purpose. <em>The American Statistician</em>, 70(2), 129–133.</span></li>
+<li><span dir="ltr">Wasserstein, R. L., &amp; Lazar, N. A. (2016). The ASA’s statement on p-values: context, process, and purpose. <em>The American Statistician</em>, 70(2), 129–133.</span></li>
 </ul>
 <p>تجد النظرية في درس <a href="/ar/inference/interpretation-reporting/statistical-vs-practical-significance/">الدلالة الإحصائية مقابل الأهمية العملية</a> في قسم الاستدلال.</p>
 

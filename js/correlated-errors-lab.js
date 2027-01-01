@@ -3,7 +3,7 @@
    Exact: SD of the least squares slope, usual SE = sqrt(E(s^2)/Sxx), SD of the generalized least squares (GLS) slope with known r.
    Coverage of the 95% intervals: 4000 simulated samples. Usual; Newey-West with lag floor(4(n/100)^(2/9)), Bartlett weights and factor n/(n-2);
    GLS with the true r; GLS with r estimated from the least squares residuals, sum e_i e_(i-1) / sum e_i^2. All use t quantiles with n - 2 df.
-   Pure math is exposed on window.esaCorr before any DOM work. English page only. */
+   Pure math is exposed on window.esaCorr before any DOM work. Bilingual through data-locale="ar" on #esa-corr-lab. */
 (function(){
 "use strict";
 const DEFAULTS={design:"step",r:0.6,n:40,seed:141},DESIGNS=["trend","step","turns"],REPS=4000;
@@ -51,31 +51,31 @@ window.esaCorr={DEFAULTS,DESIGNS,REPS,valid,tcrit,design,gls,exact,analyze};
 const root=document.getElementById("esa-corr-lab");
 if(!root)return;
 const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg",E={design:$("esa-corr-design"),r:$("esa-corr-r"),n:$("esa-corr-n"),seed:$("esa-corr-seed")};
-const status=$("esa-corr-status"),body=$("esa-corr-table"),svg=$("esa-corr-chart");
+const status=$("esa-corr-status"),body=$("esa-corr-table"),svg=$("esa-corr-chart"),AR=root.dataset.locale==="ar",iso=v=>"\u2066"+v+"\u2069";
 const read=e=>e.value.trim()===""?NaN:Number(e.value),pct=v=>(100*v).toFixed(1)+"%";
 function el(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;svg.appendChild(e);}
 /* Ratio true SD / usual SE for every correlation from -0.9 to 0.9. */
 function draw(d,r,n){
  const f=v=>{const q=exact(d,v,n);return q.sd/q.se;},pts=Array.from({length:37},(_,i)=>[-.9+i/20,f(-.9+i/20)]),hi=Math.max(2,...pts.map(p=>p[1]))*1.08,X=v=>190+v*155,Y=v=>168-v/hi*152,now=f(r);
- svg.setAttribute("aria-label","True standard deviation of the slope divided by the usual standard error, for correlations from -0.9 to 0.9. At "+r+" the ratio is "+now.toFixed(2)+".");
+ svg.setAttribute("aria-label",AR?"الانحراف المعياري الحقيقي للميل مقسومًا على الخطأ المعياري المعتاد، لمعاملات ارتباط من "+iso("\u22120.9")+" إلى 0.9. عند "+iso(String(r).replace("-","\u2212"))+" تكون النسبة "+now.toFixed(2)+".":"True standard deviation of the slope divided by the usual standard error, for correlations from -0.9 to 0.9. At "+r+" the ratio is "+now.toFixed(2)+".");
  el("line",{x1:46,x2:334,y1:168,y2:168,stroke:"currentColor"});el("line",{x1:46,x2:46,y1:10,y2:168,stroke:"currentColor"});
  el("line",{x1:46,x2:334,y1:Y(1),y2:Y(1),stroke:"currentColor","stroke-dasharray":"4 4"});
  for(const p of [-.9,-.5,0,.5,.9])el("text",{x:X(p),y:184,"text-anchor":"middle","font-size":11,fill:"currentColor"},String(p).replace("-","\u2212"));
  el("text",{x:40,y:172,"text-anchor":"end","font-size":11,fill:"currentColor"},"0");el("text",{x:40,y:Y(1)+4,"text-anchor":"end","font-size":11,fill:"currentColor"},"1");el("text",{x:40,y:Y(hi/1.08)+4,"text-anchor":"end","font-size":11,fill:"currentColor"},(hi/1.08).toFixed(1));
- el("text",{x:190,y:202,"text-anchor":"middle","font-size":12,fill:"currentColor"},"correlation of neighbouring errors");
+ el("text",{x:190,y:202,"text-anchor":"middle","font-size":12,fill:"currentColor"},AR?"ارتباط الأخطاء المتجاورة":"correlation of neighbouring errors");
  el("polyline",{points:pts.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" "),fill:"none",stroke:"#0f766e","stroke-width":2.5});
  el("circle",{cx:X(r),cy:Y(now),r:7,fill:"none",stroke:"#c2410c","stroke-width":3});
 }
 function render(){
  body.replaceChildren();svg.replaceChildren();
  const d=E.design.value,r=read(E.r),n=read(E.n),q=analyze(d,r,n,read(E.seed));
- if(!q){status.textContent="Enter a correlation from \u22120.9 to 0.9, an even number of observations from 10 to 200 and a whole-number seed from 1 to 2147483646.";return;}
- for(const [name,sd,cover] of [["Usual",q.sd,q.cover.usual],["Newey\u2013West",q.sd,q.cover.nw],["GLS, true r",q.gls,q.cover.known],["GLS, estimated r",q.estSD,q.cover.est]]){
+ if(!q){status.textContent=AR?"أدخل ارتباطًا من "+iso("\u22120.9")+" إلى 0.9، وعددًا زوجيًا من المشاهدات من 10 إلى 200، وبذرة صحيحة من 1 إلى 2147483646.":"Enter a correlation from \u22120.9 to 0.9, an even number of observations from 10 to 200 and a whole-number seed from 1 to 2147483646.";return;}
+ for(const [name,sd,cover] of [[AR?"المعتادة":"Usual",q.sd,q.cover.usual],[AR?"نيوي\u2013وست":"Newey\u2013West",q.sd,q.cover.nw],[AR?"GLS، r الحقيقي":"GLS, true r",q.gls,q.cover.known],[AR?"GLS، r مقدَّر":"GLS, estimated r",q.estSD,q.cover.est]]){
   const tr=document.createElement("tr"),th=document.createElement("th");th.scope="row";th.textContent=name;tr.appendChild(th);
   for(const c of [sd.toFixed(3),pct(cover)]){const td=document.createElement("td");td.textContent=c;tr.appendChild(td);}body.appendChild(tr);}
  draw(d,r,n);
  const ratio=q.sd/q.se;
- status.textContent="The usual standard error is "+q.se.toFixed(3)+". The true standard deviation is "+q.sd.toFixed(3)+", "+(Math.abs(ratio-1)<.02?"almost the same.":ratio.toFixed(2)+" times the usual standard error, which is too "+(ratio>1?"small.":"large."));
+ status.textContent=AR?"الخطأ المعياري المعتاد هو "+q.se.toFixed(3)+". والانحراف المعياري الحقيقي هو "+q.sd.toFixed(3)+"، "+(Math.abs(ratio-1)<.02?"وهما متساويان تقريبًا.":"أي "+ratio.toFixed(2)+" من الخطأ المعياري المعتاد، فهذا الخطأ "+(ratio>1?"أصغر مما ينبغي.":"أكبر مما ينبغي.")):"The usual standard error is "+q.se.toFixed(3)+". The true standard deviation is "+q.sd.toFixed(3)+", "+(Math.abs(ratio-1)<.02?"almost the same.":ratio.toFixed(2)+" times the usual standard error, which is too "+(ratio>1?"small.":"large."));
 }
 const load=v=>{for(const k in v)E[k].value=String(v[k]);render();};
 for(const k in E)E[k].addEventListener("change",render);

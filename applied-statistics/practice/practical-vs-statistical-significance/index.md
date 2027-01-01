@@ -76,11 +76,13 @@ translation_pair: practice-practical-significance
 <thead><tr><th scope="col"></th><th scope="col">Interval above 3 or near it</th><th scope="col">Interval clearly below 3</th></tr></thead>
 <tbody>
 <tr><td><strong>Significant</strong></td><td>An effect that may matter</td><td>A real but small effect</td></tr>
-<tr><td><strong>Not significant</strong></td><td>Open: more data are needed</td><td>No important effect</td></tr>
+<tr><td><strong>Not significant</strong></td><td>Open: the study cannot decide</td><td>No important effect, if the interval also lies above −3</td></tr>
 </tbody>
 </table>
 </div>
 <p>With 100 people per group, the interval −1.8 to 3.8 contains 0 and also values above 3. The study does not show an effect, and it does not rule out an important one. With 10,000 per group the difference is clearly there, and clearly too small.</p>
+<p>Check both sides of the interval. An interval from −8 to 2 lies below 3, but it still allows important harm.</p>
+<p>If the question stays open, plan a new and larger study. Adding people to the same study and testing again as if nothing had happened raises the false positive rate. See <a href="/applied-statistics/common-mistakes/misinterpreting-p-values/">Misinterpreting P-values</a>.</p>
 <h2>Relative Effects Can Hide the Size</h2>
 <p>Two programs reduce the risk of an unwanted event:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Relative and absolute reduction of risk">
@@ -109,7 +111,7 @@ translation_pair: practice-practical-significance
 <p>That is 0.1 percentage points, and 10,000 additional sales.</p>
 </div>
 <h2>Averages Are Not People</h2>
-<p>A mean difference does not say that everyone gains. For two normal distributions with the same spread, take one person from each group at random. How often does the person from the better group have the higher score?</p>
+<p>A mean difference does not say whether everyone gains, and neither does the overlap of the two groups. For two normal distributions with the same spread, take one person from each group at random. How often does the person from the better group have the higher score?</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Probability that a random person from the better group scores higher">
 <table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
 <thead><tr><th scope="col">Standardized difference d</th><th scope="col">Higher in the better group</th></tr></thead>
@@ -121,6 +123,7 @@ translation_pair: practice-practical-significance
 </table>
 </div>
 <p>Without any effect the share would be 50%. The value 64% belongs to d = 0.5, the size found in the teaching study. The groups overlap a lot.</p>
+<p>The 64% is not the share of people who benefit. If every person gained exactly half a standard deviation, the share would be the same. Two separate groups show the average effect. They do not show who gains and who loses.</p>
 <h2>How to Judge Practical Significance</h2>
 <ul class="bullets">
 <li>Name the smallest important difference before the analysis, and say where it comes from</li>
@@ -134,7 +137,7 @@ translation_pair: practice-practical-significance
 </div>
 <p>Reference:</p>
 <ul class="bullets">
-<li>Wasserstein, R. L., &amp; Lazar, N. A. (2016). The ASA statement on p-values: context, process, and purpose. <em>The American Statistician</em>, 70(2), 129–133.</li>
+<li>Wasserstein, R. L., &amp; Lazar, N. A. (2016). The ASA’s statement on p-values: context, process, and purpose. <em>The American Statistician</em>, 70(2), 129–133.</li>
 </ul>
 <p>The theory is in <a href="/inference/interpretation-reporting/statistical-vs-practical-significance/">Statistical vs Practical Significance</a> in the inference section.</p>
 

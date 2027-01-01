@@ -18,7 +18,7 @@ translation_pair: software-section
       <div class="badge-row">
         <span class="badge">R</span>
         <span class="badge">Python</span>
-        <span class="badge">7 أدلة</span>
+        <span class="badge">8 أدلة</span>
       </div>
 
       <h1>البرمجيات الإحصائية</h1>
@@ -80,12 +80,13 @@ translation_pair: software-section
       <p><a class="btn btn-outline" href="/ar/software/compare-several-groups/">الدليل 5: مقارنة عدة مجموعات</a></p>
       <p><a class="btn btn-outline" href="/ar/software/multiple-linear-regression/">الدليل 6: الانحدار الخطي المتعدد</a></p>
       <p><a class="btn btn-outline" href="/ar/software/logistic-regression/">الدليل 7: الانحدار اللوجستي</a></p>
-      <span class="pill">7 أدلة متاحة · والمزيد مخطط له</span>
+      <p><a class="btn btn-outline" href="/ar/software/before-after-control/">الدليل 8: قبل وبعد مع مجموعة ضابطة</a></p>
+      <span class="pill">8 أدلة متاحة · والمزيد مخطط له</span>
     </div>
 
     <div class="card lesson-card">
       <h3>Python</h3>
-      <p>التحليلات نفسها باستخدام pandas وMatplotlib وSciPy، ومكتبة statsmodels في الدليلين 6 و7.</p>
+      <p>التحليلات نفسها باستخدام pandas وMatplotlib وSciPy، ومكتبة statsmodels في الأدلة من 6 إلى 8.</p>
       <ul class="bullets">
         <li>استيراد ملف وفحصه وتنظيفه</li>
         <li>الرسوم والفترات والاختبارات</li>
@@ -99,7 +100,8 @@ translation_pair: software-section
       <p><a class="btn btn-outline" href="/ar/software/compare-several-groups/">الدليل 5: مقارنة عدة مجموعات</a></p>
       <p><a class="btn btn-outline" href="/ar/software/multiple-linear-regression/">الدليل 6: الانحدار الخطي المتعدد</a></p>
       <p><a class="btn btn-outline" href="/ar/software/logistic-regression/">الدليل 7: الانحدار اللوجستي</a></p>
-      <span class="pill">7 أدلة متاحة · والمزيد مخطط له</span>
+      <p><a class="btn btn-outline" href="/ar/software/before-after-control/">الدليل 8: قبل وبعد مع مجموعة ضابطة</a></p>
+      <span class="pill">8 أدلة متاحة · والمزيد مخطط له</span>
     </div>
 
     <div class="card lesson-card">

@@ -341,7 +341,7 @@ hours: OR 1.39 (95% CI 1.24 to 1.56)</code></pre>
 
   <div class="lesson-nav">
     <a class="btn btn-outline" href="/ar/software/multiple-linear-regression/">→ الدليل 6: الانحدار الخطي المتعدد</a>
-    <a class="btn" href="/ar/modeling/extensions/">دروس الانحدار اللوجستي ←</a>
+    <a class="btn" href="/ar/software/before-after-control/">الدليل 8: قبل وبعد مع مجموعة ضابطة ←</a>
   </div>
 </div>
 </section>

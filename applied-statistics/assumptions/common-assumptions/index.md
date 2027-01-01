@@ -311,7 +311,7 @@ translation_pair: common-assumptions
 
     <ul class="bullets">
 
-      <li>Chi-square tests do not require normality</li>
+      <li>Chi-square tests for counts do not require normality, but the chi-square test for a <a href="/probability/sampling-distributions/chi-square-and-variance/">variance</a> does, in large samples too: with exponential data it rejects a true value in about 27% of samples of 20 and 33% of samples of 1,000, instead of 5%</li>
 
       <li>Regression makes no assumption about the distribution of the predictors</li>
 

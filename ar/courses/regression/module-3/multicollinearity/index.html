@@ -1,0 +1,620 @@
+---
+layout: default
+title: "التعددية الخطية — مقرر الانحدار، الدرس 3.6"
+description: "درس بمستوى جامعي في التعددية الخطية: الاتجاهات الضعيفة، ومؤشرات الشرط، ونسب التباين، وما يظل دقيقًا، ومتى يفيد حذف متنبئ، مع براهين ومختبر وR وPython."
+permalink: /ar/courses/regression/module-3/multicollinearity/
+lang: ar
+sidebar: false
+math: true
+learning_resource: true
+translation_pair: course-multicollinearity
+---
+
+<section class="hero hero-section">
+  <div class="hero-card">
+    <div class="badge-row">
+      <span class="badge">مقرر</span> <span class="badge">تحليل الانحدار</span> <span class="badge">الوحدة 3 · التشخيص</span> <span class="badge">الدرس 3.6</span>
+    </div>
+    <h1>الدرس 3.6 — التعددية الخطية</h1>
+    {% include lab-noscript.html %}
+    <p><a href="/courses/regression/module-3/multicollinearity/" lang="en" dir="ltr">English version</a></p>
+    <p><a href="/ar/courses/regression/module-3/multicollinearity/" lang="ar" dir="rtl" hreflang="ar">النسخة العربية</a></p>
+    <p class="lead">ما الذي تفعله المتنبئات المترابطة بالانحدار، وكيف نجد الاتجاهات الضعيفة، وما الذي ما زالت البيانات قادرة على إخبارنا به.</p>
+    <p class="muted-mini">المستوى: متوسط · مدة الدراسة: 50 دقيقة مع التمارين · المتطلبات: الدروس 2.4 و2.5 و2.7 · البيانات: Auto MPG <span dir="ltr" style="white-space:nowrap">(UCI, CC BY 4.0)</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-3/">دروس الوحدة 3</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-3-6.py">نص Python البرمجي</a> <a class="btn btn-outline" href="/courses/regression/code/lesson-3-6.R">نص R البرمجي</a>
+    </div>
+  </div>
+</section>
+
+<nav class="esa-lesson-toc" aria-label="في هذه الصفحة"><details><summary>في هذه الصفحة</summary><ol><li><a href="#learning-objectives">أهداف التعلّم</a></li><li><a href="#motivation">الدافع</a></li><li><a href="#notation-for-this-lesson">رموز هذا الدرس</a></li><li><a href="#theory">النظرية</a></li><li><a href="#worked-example">مثال محلول</a></li><li><a href="#common-misconceptions">مفاهيم خاطئة شائعة</a></li><li><a href="#key-takeaways">أهم النقاط</a></li><li><a href="#exercises">التمارين</a></li><li><a href="#references">المراجع</a></li></ol></details></nav>
+
+<section>
+  <div class="content-narrow esa-course-lesson">
+{% raw %}
+<h2 class="esa-lesson-anchor" data-number="1" id="learning-objectives"><span class="header-section-number">1</span> أهداف التعلّم</h2>
+<p>في نهاية هذا الدرس ستكون قادرًا على أن:</p>
+<ol type="1">
+<li>تشرح أي افتراض تكسره التعددية الخطية التامة، ولماذا لا تكسر التعددية القريبة من التامة أي افتراض؛</li>
+<li>تربط عوامل تضخم التباين بالقيم الذاتية لمصفوفة الارتباط؛</li>
+<li>تجد الاتجاهات الضعيفة بمؤشرات الشرط ونسب التباين؛</li>
+<li>تذكر أي تركيبات من المعاملات وأي تنبؤات تظل دقيقة؛</li>
+<li>تقرر متى يفيد حذف متنبئ، وما كلفته.</li>
+</ol>
+<h2 class="esa-lesson-anchor" data-number="2" id="motivation"><span class="header-section-number">2</span> الدافع</h2>
+<p>السيارات الكبيرة ثقيلة. ولها أيضًا محركات كبيرة وأسطوانات كثيرة وقدرة حصانية عالية. والانحدار على المتغيرات الأربعة جميعها يطرح سؤالًا صعبًا: ماذا يفعل أحدها بينما تبقى الثلاثة الأخرى ثابتة؟ ولا تستطيع الإجابة عنه إلا سيارات قليلة في البيانات.</p>
+<p>في مثالنا يبلغ الخطأ المعياري للأثر المشترك لحجم السيارة نحو 3% من تقديره. أما للأثر المنفصل لسعة المحرك فيبلغ 37%. ويشرح هذا الدرس الفرق.</p>
+<h2 class="esa-lesson-anchor" data-number="3" id="notation-for-this-lesson"><span class="header-section-number">3</span> رموز هذا الدرس</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الرمز</th>
+<th scope="col">المعنى</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\mathbf{z}_j\)</span></td>
+<td>المتنبئ <span class="math inline">\(j\)</span>، ممركزًا ومقسومًا على <span class="math inline">\(\sqrt{S_{jj}}\)</span>، فيكون طوله 1</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mathbf{R}\)</span></td>
+<td>مصفوفة ارتباط المتنبئات التي عددها <span class="math inline">\(p\)</span>؛ و<span class="math inline">\(\mathbf{R} = \mathbf{Z}^\top\mathbf{Z}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\lambda_k,\ \mathbf{v}_k\)</span></td>
+<td>القيم الذاتية لـ <span class="math inline">\(\mathbf{R}\)</span> بترتيب تنازلي، ومتجهاتها الذاتية التي طولها 1</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\gamma_j\)</span></td>
+<td>معامل <span class="math inline">\(\mathbf{z}_j\)</span>؛ و<span class="math inline">\(\gamma_j = \beta_j\sqrt{S_{jj}}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\eta_k\)</span></td>
+<td>مؤشر الشرط، <span class="math inline">\(\sqrt{\lambda_1/\lambda_k}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="concept-box esa-callout-note">
+<p class="esa-box-title">
+<strong>الافتراضات المستخدمة في هذا الدرس</strong>
+</p>
+<p>يتحقق A0 إلى A3: المتنبئات كاملة الرتبة، ودالة المتوسط صحيحة، والأخطاء غير مترابطة وتباينها ثابت. وقد رأينا في الدرس 3.4 أن تباينات بيانات السيارات ليست ثابتة. ونستخدم هنا الأخطاء المعيارية المعتادة لنُبقي مشكلة واحدة أمامنا في كل مرة.</p>
+</div>
+<h2 class="esa-lesson-anchor" data-number="4" id="theory"><span class="header-section-number">4</span> النظرية</h2>
+<h3 data-number="4.1" id="exact-and-near"><span class="header-section-number">4.1</span> التعددية الخطية التامة والقريبة من التامة</h3>
+<p>إذا كان أحد المتنبئات تركيبة خطية تامة من المتنبئات الأخرى، فليس لـ <span class="math inline">\(\mathbf{X}^\top\mathbf{X}\)</span> معكوس. وعندئذ لا يتحقق A0، ولا تحدد البيانات المعاملات المفردة. ومن الأسباب المعتادة متغير صوري لكل فئة مع حد ثابت، أو مجموع كلي مع جميع أجزائه. وعندئذ يحذف البرنامج عمودًا أو يتوقف.</p>
+<p>والتعددية القريبة من التامة مختلفة. <strong>فلا يُخالَف أي افتراض.</strong> وتبقى المربعات الصغرى غير متحيزة، وتبقى أفضل مقدِّر خطي غير متحيز. والأخطاء المعيارية والاختبارات والفترات صالحة. لكن الأخطاء المعيارية كبيرة ببساطة، لأن البيانات تحتوي على معلومات قليلة عن بعض الأسئلة. وهذه خاصية للبيانات وليست خطأ في النموذج.</p>
+<h3 data-number="4.2" id="weak-directions"><span class="header-section-number">4.2</span> الاتجاهات الضعيفة</h3>
+<p>يصف عامل تضخم التباين في الدرس 2.5 معاملًا واحدًا في كل مرة. أما القيم الذاتية فتصف جميع التركيبات.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 3.6.1 (الدقة بحسب الاتجاه)</strong>
+</p>
+<p>لكل متجه <span class="math inline">\(\mathbf{a}\)</span>، <span class="math display">\[\operatorname{Var}(\mathbf{a}^\top\hat{\boldsymbol\gamma}) = \sigma^2\sum_{k=1}^{p}\frac{(\mathbf{a}^\top\mathbf{v}_k)^2}{\lambda_k}.\]</span> وبوجه خاص <span class="math inline">\(\operatorname{Var}(\mathbf{v}_k^\top\hat{\boldsymbol\gamma}) = \sigma^2/\lambda_k\)</span>. ومجموع جميع عوامل تضخم التباين هو <span class="math inline">\(\sum_k 1/\lambda_k\)</span>.</p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>مصفوفة تغاير <span class="math inline">\(\hat{\boldsymbol\gamma}\)</span> هي <span class="math inline">\(\sigma^2\mathbf{R}^{-1}\)</span>، و<span class="math display">\[\mathbf{R}^{-1} = \sum_k \frac{1}{\lambda_k}\mathbf{v}_k\mathbf{v}_k^\top.\]</span> اضرب في <span class="math inline">\(\mathbf{a}\)</span> من الجهتين. وعندما <span class="math inline">\(\mathbf{a} = \mathbf{v}_k\)</span> لا يبقى إلا حد واحد، لأن المتجهات الذاتية متعامدة.</p>
+<p>أعطى الدرس 2.5 أن <span class="math inline">\(\operatorname{Var}(\hat\beta_j) = \mathrm{VIF}_j\,\sigma^2/S_{jj}\)</span>، إذن <span class="math inline">\(\operatorname{Var}(\hat\gamma_j) = \sigma^2\,\mathrm{VIF}_j\)</span>. فعوامل تضخم التباين هي قطر <span class="math inline">\(\mathbf{R}^{-1}\)</span>، ومجموعها هو أثر المصفوفة، <span class="math inline">\(\sum_k 1/\lambda_k\)</span>.</p>
+</details>
+<p>تدل القيمة الذاتية القريبة من 0 على <strong>اتجاه ضعيف</strong>: تركيبة من المتنبئات لا تكاد تتغير في البيانات. والمعاملات الواقعة على امتداده غير دقيقة. وكل ما هو متعامد معه لا يتأثر على الإطلاق.</p>
+<p>مع متنبئين وارتباط <span class="math inline">\(r &gt; 0\)</span> يسهل تسمية الاتجاهين. فالقيمتان الذاتيتان هما <span class="math inline">\(1 + r\)</span> و<span class="math inline">\(1 - r\)</span>. والمجموع <span class="math inline">\(\gamma_1 + \gamma_2\)</span> دقيق، والفرق <span class="math inline">\(\gamma_1 - \gamma_2\)</span> ليس كذلك.</p>
+<h3 data-number="4.3" id="diagnostics"><span class="header-section-number">4.3</span> التشخيص</h3>
+<ul>
+<li><strong>الارتباطات الثنائية</strong> لا تُظهر إلا الأزواج. وقد تقترب ثلاثة متنبئات أو أكثر من الارتباط الخطي التام مع أنه لا يوجد زوج مترابط بشدة.</li>
+<li><strong>عامل تضخم التباين.</strong> يُظهر أي المعاملات تتضرر، لكنه لا يُظهر أي المتنبئات تسبب ذلك. ولعامل له عدة متغيرات صورية تعتمد القيم المفردة على الفئة المرجعية. أما الصيغة المعمَّمة لدى <span dir="ltr" style="white-space:nowrap">Fox &amp; Monette (1992)</span> فلا تعتمد عليها.</li>
+<li><strong>مؤشرات الشرط</strong> <span class="math inline">\(\eta_k\)</span>. وهي تَعُدّ الاتجاهات الضعيفة. ونسب التباين، أي حصص <span class="math inline">\(\operatorname{Var}(\hat\beta_j)\)</span> التي تأتي من كل قيمة ذاتية، تُظهر أي المعاملات معنية. فإذا أخذ اتجاه ضعيف واحد أكثر من نصف تباين معاملين أو أكثر، فهذه المتنبئات مرتبطة معًا <span dir="ltr">(Belsley, Kuh &amp; Welsch, 1980)</span>.</li>
+</ul>
+<p>يحسب <span dir="ltr" style="white-space:nowrap">Belsley, Kuh &amp; Welsch</span> المؤشرات مع الحد الثابت ومن دون تمركز. وتعطي المتنبئات الممركزة أعدادًا أصغر، لأن التمركز يزيل التعددية مع الحد الثابت. وقد عارض <span dir="ltr" style="white-space:nowrap">Belsley (1984)</span> التمركز هنا. ونُشرت مقالته مع عدة تعليقات، وما زالت المسألة موضع نقاش. فاذكر دائمًا أي صيغة تعرضها.</p>
+<p>الحدان الشائعان هما 10 لعامل تضخم التباين و30 للمؤشر. وهما عُرف لا أكثر. فالتباين هو <span class="math inline">\(\mathrm{VIF}_j\,\sigma^2/S_{jj}\)</span>، ولذلك يمكن لعيّنة كبيرة أو لتباين خطأ صغير أن يعوّض عامل تضخم كبيرًا. ويبيّن <span dir="ltr" style="white-space:nowrap">O’Brien (2007)</span> ذلك بالتفصيل، ويحذّر من حذف المتنبئات بسبب عامل تضخم التباين وحده. فانظر إلى عرض الفترة أولًا. وإذا كانت ضيقة بما يكفي لسؤالك، فلا توجد مشكلة تحتاج إلى حل.</p>
+<h3 data-number="4.4" id="what-stays-precise"><span class="header-section-number">4.4</span> ما الذي يظل دقيقًا؟</h3>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 3.6.2 (القيم الملائَمة)</strong>
+</p>
+<p>لنموذج فيه <span class="math inline">\(p\)</span> من المتنبئات وحد ثابت يكون متوسط تباين القيم الملائَمة هو <span class="math display">\[\frac{1}{n}\sum_{i=1}^n\operatorname{Var}(\hat y_i) = \frac{(p + 1)\sigma^2}{n},\]</span> مهما كانت التعددية شديدة. ولحالة جديدة متنبئاتها الممركزة والمقيَّسة <span class="math inline">\(\mathbf{z}_0\)</span>، <span class="math display">\[\operatorname{Var}(\hat y_0) = \sigma^2\Big(\frac{1}{n} + \sum_{k=1}^p\frac{(\mathbf{z}_0^\top\mathbf{v}_k)^2}{\lambda_k}\Big).\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>تباينات القيم الملائَمة هي <span class="math inline">\(\sigma^2 h_{ii}\)</span>، ومجموع قيم الرفع هو <span class="math inline">\(p + 1\)</span> (الدرس 3.2). وللجزء الثاني اكتب <span class="math inline">\(\hat y_0 = \bar y + \mathbf{z}_0^\top\hat{\boldsymbol\gamma}\)</span>. والحدان غير مترابطين لأن المتنبئات ممركزة. ثم استخدم النظرية 3.6.1 مع <span class="math inline">\(\mathbf{a} = \mathbf{z}_0\)</span>.</p>
+</details>
+<p>إذن التنبؤات آمنة للحالات التي تتبع نمط البيانات. أما الحالة التي تكسر النمط فلها مركّبة كبيرة في اتجاه ضعيف، وتنبؤها غير دقيق. وقد تكون حالة كهذه غير معتادة حتى لو كانت كل قيمة من قيمها عادية.</p>
+<p>وقد تبقى اختبارات عدة معاملات معًا قوية أيضًا. فاختبار <span class="math inline">\(F\)</span> في الدرس 2.7 قد يرفض بوضوح بينما لا يرفض أي اختبار <span class="math inline">\(t\)</span> مفرد.</p>
+<h3 data-number="4.5" id="what-to-do"><span class="header-section-number">4.5</span> ماذا نفعل؟</h3>
+<p>اسأل أولًا هل يحتاج السؤال إلى المعامل غير الدقيق. فإذا احتاج إليه، فهناك خمسة خيارات.</p>
+<ul>
+<li><strong>اترك النموذج كما هو</strong> واعرض الفترة الواسعة. فهذا أمين، وكافٍ في كثير من الأحيان.</li>
+<li><strong>اجمع بيانات أخرى</strong> فيها حالات تكسر النمط. وهذا هو العلاج الكامل الوحيد. أما المزيد من الحالات بالنمط نفسه فلا يفيد إلا عبر <span class="math inline">\(n\)</span>.</li>
+<li><strong>اطرح سؤالًا تستطيع البيانات الإجابة عنه.</strong> اعرض الأثر المشترك للمجموعة، أو اختبرها بوصفها مجموعة.</li>
+<li><strong>ادمج المتنبئات أو أعد تعريفها</strong> إذا قدّم الموضوع سببًا لذلك، مثل مؤشر واحد للحجم.</li>
+<li><strong>اقبل بعض التحيز</strong>: احذف متنبئًا، أو قلّص المعاملات (<a hreflang="en" href="/courses/regression/module-5/ridge-regression/">الدرس 5.1، بالإنجليزية</a>).</li>
+</ul>
+<p>يفيد التمركز في حالة خاصة واحدة. فإذا احتوى النموذج على <span class="math inline">\(x\)</span> و<span class="math inline">\(x^2\)</span>، أو على حد جداء، أزال التمركز جزء التعددية الذي لا يأتي إلا من اختيار نقطة الصفر (الدرسان 2.10 و2.11). وتبقى القيم الملائَمة ومعامل الرتبة العليا كما هي.</p>
+<p>يغيّر حذف متنبئ معنى المتنبئات الأخرى، ويجعلها متحيزة عادةً. ومع ذلك قد يقلل الخطأ الكلي.</p>
+<div class="concept-box esa-callout-important">
+<p class="esa-box-title">
+<strong>النظرية 3.6.3 (متى يفيد الحذف)</strong>
+</p>
+<p>ليكن <span class="math inline">\(y = \beta_0 + \beta_1x_1 + \beta_2x_2 + \varepsilon\)</span>، وليكن <span class="math inline">\(x_1\)</span> و<span class="math inline">\(x_2\)</span> مترابطين في البيانات. وليكن <span class="math inline">\(\tilde\beta_1\)</span> الميل من الانحدار على <span class="math inline">\(x_1\)</span> وحده. عندئذ يكون لـ <span class="math inline">\(\tilde\beta_1\)</span> متوسط مربع خطأ أصغر مما لـ <span class="math inline">\(\hat\beta_1\)</span> إذا وفقط إذا <span class="math display">\[|\beta_2| < \operatorname{SD}(\hat\beta_2).\]</span></p>
+</div>
+<details class="esa-derivation">
+<summary>
+الاشتقاق
+</summary>
+<p>اكتب <span class="math inline">\(r\)</span> للارتباط و<span class="math inline">\(S_{12}\)</span> لمجموع حواصل الضرب، فيكون <span class="math inline">\(S_{12}^2 = r^2S_{11}S_{22}\)</span>. وتحيز <span class="math inline">\(\tilde\beta_1\)</span> هو <span class="math inline">\(\beta_2S_{12}/S_{11}\)</span> (الدرس 2.5). ومربعه هو <span class="math inline">\(\beta_2^2r^2S_{22}/S_{11}\)</span>.</p>
+<p>ينخفض التباين من <span class="math inline">\(\sigma^2/[(1 - r^2)S_{11}]\)</span> إلى <span class="math inline">\(\sigma^2/S_{11}\)</span>. والوفر هو <span class="math display">\[\frac{\sigma^2}{S_{11}}\cdot\frac{r^2}{1 - r^2}.\]</span> ويكون مربع التحيز أصغر من الوفر إذا وفقط إذا <span class="math display">\[\beta_2^2 < \frac{\sigma^2}{(1 - r^2)S_{22}} = \operatorname{Var}(\hat\beta_2).\]</span></p>
+</details>
+<p>حوّل <span dir="ltr">Toro-Vizcarrondo &amp; Wallace (1968)</span> هذا الشرط إلى اختبار. وهو يتضمن <span class="math inline">\(\beta_2\)</span> المجهول، فقاعدة مثل «احذف إذا <span class="math inline">\(|t| &lt; 1\)</span>» ليست إلا تقديرًا للقرار الصحيح. ولا تراعي الفترات المعتادة اختيارًا جرى بالبيانات نفسها. وإذا كان <span class="math inline">\(x_2\)</span> متغيرًا مُربِكًا، فإن حذفه يجيب أيضًا عن سؤال آخر.</p>
+<h2 class="esa-lesson-anchor" data-number="5" id="worked-example"><span class="header-section-number">5</span> مثال محلول</h2>
+<h3 data-number="5.1" id="two-more-size-variables"><span class="header-section-number">5.1</span> متغيران إضافيان للحجم</h3>
+<p>نأخذ نموذج السيارات في الدرس 3.4 لاستهلاك الوقود بالغالونات لكل 100 ميل، ونضيف سعة المحرك (بوحدة 100 بوصة مكعبة) وعدد الأسطوانات.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">الحد</th>
+<th scope="col">التقدير</th>
+<th scope="col">الخطأ المعياري</th>
+<th scope="col"><span dir="ltr" style="white-space:nowrap">VIF</span></th>
+<th scope="col">التقدير، الكبير</th>
+<th scope="col">الخطأ المعياري، الكبير</th>
+<th scope="col">VIF، الكبير</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الوزن</td>
+<td>1.184</td>
+<td>0.076</td>
+<td>4.92</td>
+<td>1.234</td>
+<td>0.099</td>
+<td>8.58</td>
+</tr>
+<tr class="even">
+<td>القدرة الحصانية</td>
+<td>0.805</td>
+<td>0.160</td>
+<td>4.54</td>
+<td>0.978</td>
+<td>0.185</td>
+<td>6.16</td>
+</tr>
+<tr class="odd">
+<td>السنة</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.131</span></td>
+<td>0.009</td>
+<td>1.27</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.132</span></td>
+<td>0.009</td>
+<td>1.29</td>
+</tr>
+<tr class="even">
+<td>أوروبا</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.231</span></td>
+<td>0.089</td>
+<td>1.36</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.294</span></td>
+<td>0.097</td>
+<td>1.65</td>
+</tr>
+<tr class="odd">
+<td>اليابان</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.137</span></td>
+<td>0.090</td>
+<td>1.56</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.201</span></td>
+<td>0.095</td>
+<td>1.76</td>
+</tr>
+<tr class="even">
+<td>سعة المحرك</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.349</span></td>
+<td>0.131</td>
+<td>22.72</td>
+</tr>
+<tr class="odd">
+<td>الأسطوانات</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>0.145</td>
+<td>0.055</td>
+<td>10.71</td>
+</tr>
+</tbody>
+</table></div>
+<p>يكبر الخطأ المعياري للوزن بالعامل 1.31. ويفسر عامل تضخم التباين منه <span class="math inline">\(\sqrt{8.58/4.92} = 1.32\)</span>، ويفسر تباين البواقي الأصغر قليلًا الباقي. ولا تكاد السنة ترتبط بالحجم، فتحتفظ بدقتها.</p>
+<p>للمتغيرين الجديدين أكبر عاملي تضخم، ومع ذلك ليسا عديمي الفائدة: فهما معًا يعطيان <span dir="ltr" style="white-space:nowrap"><em>F</em> = 4.23</span> (<span dir="ltr" style="white-space:nowrap"><em>p</em> = 0.015</span>). ولا يقول عامل تضخم التباين شيئًا عن أهمية المتنبئ.</p>
+<p>تبدو الإشارة السالبة لسعة المحرك خاطئة، لأن المحركات الأكبر تستهلك وقودًا أكثر. لكن المعامل يقارن سيارات لها الوزن نفسه والقدرة نفسها وعدد الأسطوانات نفسه. وهذه مقارنة غير معتادة، ولا يلزم أن تتفق إشارتها مع إشارة المقارنة البسيطة. والفترة واسعة أيضًا.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>cols &lt;- c(&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+          &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;)
+auto &lt;- na.omit(read.table(&quot;data/auto-mpg.data&quot;, col.names = cols, na.strings = &quot;?&quot;))
+auto &lt;- transform(auto, use = 100 / mpg, w = weight / 1000, hp = horsepower / 100, year = model_year - 76,
+                  Europe = as.numeric(origin == 2), Japan = as.numeric(origin == 3), disp = displacement / 100)
+small &lt;- lm(use ~ w + hp + year + Europe + Japan, data = auto)
+large &lt;- update(small, . ~ . + disp + cylinders)
+vif &lt;- function(m) diag(solve(cor(model.matrix(m)[, -1])))
+show &lt;- function(m) round(cbind(coef(summary(m))[-1, 1:2], VIF = vif(m)), 3)
+show(small); show(large)
+round(c(summary(small)$r.squared, summary(large)$r.squared), 3)
+anova(small, large)                                       # displacement and cylinders together</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+from scipy import stats
+
+cols = [&quot;mpg&quot;, &quot;cylinders&quot;, &quot;displacement&quot;, &quot;horsepower&quot;, &quot;weight&quot;,
+        &quot;acceleration&quot;, &quot;model_year&quot;, &quot;origin&quot;, &quot;car_name&quot;]
+auto = pd.read_csv(&quot;data/auto-mpg.data&quot;, sep=r&quot;\s+&quot;, header=None,
+                   names=cols, na_values=&quot;?&quot;, quotechar=&#x27;&quot;&#x27;).dropna().reset_index(drop=True)
+D = pd.DataFrame({&quot;weight&quot;: auto[&quot;weight&quot;] / 1000, &quot;horsepower&quot;: auto[&quot;horsepower&quot;] / 100,
+                  &quot;year&quot;: auto[&quot;model_year&quot;] - 76, &quot;Europe&quot;: auto[&quot;origin&quot;] == 2, &quot;Japan&quot;: auto[&quot;origin&quot;] == 3,
+                  &quot;displacement&quot;: auto[&quot;displacement&quot;] / 100, &quot;cylinders&quot;: auto[&quot;cylinders&quot;]}).astype(float)
+y = 100 / auto[&quot;mpg&quot;].to_numpy()                          # gallons per 100 miles
+n = len(y)
+def fit(names):
+    X = np.column_stack([np.ones(n), D[names]])
+    C = np.linalg.inv(X.T @ X)
+    b = C @ X.T @ y
+    sse = np.sum((y - X @ b)**2)
+    vif = np.diag(np.linalg.inv(np.corrcoef(X[:, 1:].T)))
+    s2 = sse / (n - X.shape[1])
+    table = pd.DataFrame({&quot;estimate&quot;: b[1:], &quot;SE&quot;: np.sqrt(s2 * np.diag(C))[1:], &quot;VIF&quot;: vif}, index=names)
+    return X, C, b, s2, sse, table
+small = [&quot;weight&quot;, &quot;horsepower&quot;, &quot;year&quot;, &quot;Europe&quot;, &quot;Japan&quot;]
+large = small + [&quot;displacement&quot;, &quot;cylinders&quot;]
+_, _, _, s2_small, sse_small, table_small = fit(small)
+X, C, b, s2, sse, table = fit(large)
+print(table_small.round(3).to_string())
+print(table.round(3).to_string())
+F = (sse_small - sse) / 2 / s2
+print(f&quot;R2: {1 - sse_small / np.sum((y - y.mean())**2):.3f} and {1 - sse / np.sum((y - y.mean())**2):.3f}&quot;)
+print(f&quot;displacement and cylinders together: F = {F:.2f}, p = {stats.f.sf(F, 2, n - 8):.3f}&quot;)</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>            estimate     SE    VIF
+weight         1.184  0.076  4.919
+horsepower     0.805  0.160  4.538
+year          -0.131  0.009  1.266
+Europe        -0.231  0.089  1.357
+Japan         -0.137  0.090  1.556
+              estimate     SE     VIF
+weight           1.234  0.099   8.577
+horsepower       0.978  0.185   6.159
+year            -0.132  0.009   1.294
+Europe          -0.294  0.097   1.649
+Japan           -0.201  0.095   1.763
+displacement    -0.349  0.131  22.716
+cylinders        0.145  0.055  10.710
+R2: 0.883 and 0.886
+displacement and cylinders together: F = 4.23, p = 0.015</code></pre>
+</details>
+</div>
+<h3 data-number="5.2" id="finding-the-weak-direction"><span class="header-section-number">5.2</span> إيجاد الاتجاه الضعيف</h3>
+<p>أصغر قيمة ذاتية لمصفوفة الارتباط هي 0.033. واتجاهها في المقام الأول سعة المحرك (<span dir="ltr" style="white-space:nowrap">−0.85</span>) مقابل الأسطوانات (0.44). والسيارات ذات السعة الكبيرة والأسطوانات القليلة، أو العكس، نادرة، فلا تقول البيانات إلا القليل عن هذه المقابلة بينهما.</p>
+<p>مجموع مقلوبات القيم الذاتية هو 52.87، وكذلك مجموع عوامل تضخم التباين السبعة، كما تقول النظرية 3.6.1. ويسهم الاتجاه الأضعف وحده بـ <span dir="ltr" style="white-space:nowrap">1/0.0325 = 30.8</span>.</p>
+<p>أكبر مؤشر شرط هو 11.4 مع متنبئات ممركزة. ومع الحد الثابت ومن دون تمركز هو 34.2. والبيانات هي نفسها. وفي هذه الصيغة الثانية يأخذ الاتجاه الأضعف 89% من تباين سعة المحرك و62% من تباين الأسطوانات و71% من تباين الحد الثابت. ويأخذ اتجاه ثانٍ، مؤشره 26.2، 81% من تباين الوزن.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>X &lt;- model.matrix(large); C &lt;- solve(crossprod(X)); n &lt;- nrow(X)
+ev &lt;- eigen(cor(X[, -1]))                                 # centred predictors, largest eigenvalue first
+round(ev$values, 3); round(sqrt(ev$values[1] / ev$values), 1)
+setNames(round(ev$vectors[, 7] * sign(ev$vectors[7, 7]), 2), colnames(X)[-1])
+c(sum(1 / ev$values), sum(vif(large)))
+Z &lt;- sweep(X, 2, sqrt(colSums(X^2)), &quot;/&quot;)                 # not centred, with the intercept
+e0 &lt;- eigen(crossprod(Z))
+share &lt;- prop.table(sweep(e0$vectors^2, 2, e0$values, &quot;/&quot;), 1)   # variance proportions
+rownames(share) &lt;- colnames(X)
+round(sqrt(e0$values[1] / e0$values), 1); round(t(share[, 8:6]), 2)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>R = np.corrcoef(X[:, 1:].T)                               # centred predictors
+lam, V = np.linalg.eigh(R)                                # smallest eigenvalue first
+print(&quot;eigenvalues:      &quot;, lam.round(3))
+print(&quot;condition indexes:&quot;, np.sqrt(lam.max() / lam).round(1))
+print(&quot;weakest direction:&quot;, dict(zip(large, (V[:, 0] * np.sign(V[6, 0])).round(2).tolist())))
+print(f&quot;sum of 1/eigenvalue {np.sum(1 / lam):.2f}, sum of the VIFs {table[&#x27;VIF&#x27;].sum():.2f}&quot;)
+Z = X / np.sqrt(np.sum(X**2, axis=0))                     # not centred, with the intercept
+lam0, V0 = np.linalg.eigh(Z.T @ Z)
+share = V0**2 / lam0
+share = share / share.sum(axis=1, keepdims=True)          # variance proportions
+print(&quot;condition indexes with intercept:&quot;, np.sqrt(lam0.max() / lam0).round(1))
+print(pd.DataFrame(share[:, :3].T, columns=[&quot;intercept&quot;] + large, index=[&quot;first&quot;, &quot;second&quot;, &quot;third&quot;]).round(2).to_string())</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>eigenvalues:       [0.033 0.094 0.144 0.43  0.831 1.276 4.192]
+condition indexes: [11.4  6.7  5.4  3.1  2.2  1.8  1. ]
+weakest direction: {&#x27;weight&#x27;: 0.18, &#x27;horsepower&#x27;: 0.19, &#x27;year&#x27;: -0.02, &#x27;Europe&#x27;: -0.07, &#x27;Japan&#x27;: -0.07, &#x27;displacement&#x27;: -0.85, &#x27;cylinders&#x27;: 0.44}
+sum of 1/eigenvalue 52.87, sum of the VIFs 52.87
+condition indexes with intercept: [34.2 26.2 17.5 10.5  2.7  2.3  2.1  1. ]
+        intercept  weight  horsepower  year  Europe  Japan  displacement  cylinders
+first        0.71    0.18        0.09  0.00    0.03   0.01          0.89       0.62
+second       0.05    0.81        0.11  0.03    0.00   0.03          0.00       0.27
+third        0.01    0.00        0.77  0.01    0.07   0.11          0.06       0.11</code></pre>
+</details>
+</div>
+<h3 data-number="5.3" id="what-the-data-can-answer"><span class="header-section-number">5.3</span> ما الذي تستطيع البيانات الإجابة عنه؟</h3>
+<p>نطرح الآن ستة أسئلة. وكل أثر لتغير مقداره انحراف معياري واحد، مع ثبات المتنبئات الأخرى.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th scope="col">التغير</th>
+<th scope="col">الأثر</th>
+<th scope="col">الخطأ المعياري</th>
+<th scope="col">فترة 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>الوزن</td>
+<td>1.048</td>
+<td>0.084</td>
+<td>0.88 إلى 1.21</td>
+</tr>
+<tr class="even">
+<td>القدرة الحصانية</td>
+<td>0.376</td>
+<td>0.071</td>
+<td>0.24 إلى 0.52</td>
+</tr>
+<tr class="odd">
+<td>سعة المحرك</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.366</span></td>
+<td>0.137</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.63</span> إلى <span dir="ltr" style="white-space:nowrap">−0.10</span></td>
+</tr>
+<tr class="even">
+<td>الأسطوانات</td>
+<td>0.247</td>
+<td>0.094</td>
+<td>0.06 إلى 0.43</td>
+</tr>
+<tr class="odd">
+<td>زيادة الأربعة معًا</td>
+<td>1.305</td>
+<td>0.041</td>
+<td>1.22 إلى 1.39</td>
+</tr>
+<tr class="even">
+<td>زيادة سعة المحرك ونقص الأسطوانات</td>
+<td><span dir="ltr" style="white-space:nowrap">−0.612</span></td>
+<td>0.211</td>
+<td><span dir="ltr" style="white-space:nowrap">−1.03</span> إلى <span dir="ltr" style="white-space:nowrap">−0.20</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>أثر الأربعة معًا هو الأدق بينها جميعًا، بخطأ معياري 0.041. فهكذا تختلف السيارات في الواقع، ولذلك تكون البيانات غنية في هذا الاتجاه. أما المقارنة في الصف الأخير فخطؤها المعياري خمسة أمثال ذلك.</p>
+<p>وتسلك التنبؤات السلوك نفسه. فلسيارة وزنها 4,100 رطل وقدرتها 150 حصانًا وسعة محركها 350 بوصة مكعبة ولها 8 أسطوانات يُقدَّر المتوسط بـ 6.52 بخطأ معياري 0.057. غيّر الأسطوانات وحدها إلى 4. كل قيمة ما زالت شائعة، لكن لا توجد سيارة في البيانات تجمع بينها. فيرتفع الخطأ المعياري إلى 0.222، والرفع من 0.010 إلى 0.153.</p>
+<div class="esa-code-tabs">
+<details class="esa-code">
+<summary>
+شيفرة R
+</summary>
+<pre class="r"><code>sds &lt;- apply(X[, -1], 2, sd); b &lt;- coef(large); s2 &lt;- sigma(large)^2; tq &lt;- qt(0.975, n - 8)
+change &lt;- function(steps) {                               # steps in standard deviations
+  a &lt;- setNames(numeric(8), colnames(X)); a[names(steps)] &lt;- steps * sds[names(steps)]
+  est &lt;- sum(a * b); se &lt;- sqrt(s2 * drop(t(a) %*% C %*% a))
+  c(effect = est, SE = se, lower = est - tq * se, upper = est + tq * se)
+}
+round(rbind(weight = change(c(w = 1)), horsepower = change(c(hp = 1)),
+            displacement = change(c(disp = 1)), cylinders = change(c(cylinders = 1)),
+            &quot;all four up&quot; = change(c(w = 1, hp = 1, disp = 1, cylinders = 1)),
+            &quot;displ. up, cyl. down&quot; = change(c(disp = 1, cylinders = -1))), 3)
+new &lt;- data.frame(w = 4.1, hp = 1.5, year = 0, Europe = 0, Japan = 0, disp = 3.5, cylinders = c(8, 4))
+round(sapply(predict(large, new, se.fit = TRUE)[1:2], c), 3)</code></pre>
+</details>
+<details class="esa-code" open>
+<summary>
+شيفرة Python
+</summary>
+<pre class="python"><code>sd = X[:, 1:].std(axis=0, ddof=1)
+t = stats.t.ppf(0.975, n - 8)
+def change(**steps):                                      # steps in standard deviations
+    a = np.zeros(8)
+    for name, step in steps.items():
+        a[1 + large.index(name)] = step * sd[large.index(name)]
+    return a @ b, np.sqrt(s2 * a @ C @ a)
+rows = {&quot;weight&quot;: change(weight=1), &quot;horsepower&quot;: change(horsepower=1),
+        &quot;displacement&quot;: change(displacement=1), &quot;cylinders&quot;: change(cylinders=1),
+        &quot;all four up&quot;: change(weight=1, horsepower=1, displacement=1, cylinders=1),
+        &quot;displ. up, cyl. down&quot;: change(displacement=1, cylinders=-1)}
+print(pd.DataFrame({k: [e, se, e - t * se, e + t * se] for k, (e, se) in rows.items()},
+                   index=[&quot;effect&quot;, &quot;SE&quot;, &quot;lower&quot;, &quot;upper&quot;]).T.round(3).to_string())
+for label, cylinders in ((&quot;8 cylinders&quot;, 8), (&quot;4 cylinders&quot;, 4)):
+    x0 = np.array([1, 4.1, 1.5, 0, 0, 0, 3.5, cylinders])
+    h0 = x0 @ C @ x0
+    print(f&quot;{label}: mean {x0 @ b:.2f}, SE {np.sqrt(s2 * h0):.3f}, h0 {h0:.3f}&quot;)
+
+import matplotlib.pyplot as plt
+i, j = 6, 7                                               # displacement and cylinders, per standard deviation
+S = s2 * C[np.ix_([i, j], [i, j])] * np.outer(sd[[5, 6]], sd[[5, 6]])
+center = b[[i, j]] * sd[[5, 6]]
+angle = np.linspace(0, 2 * np.pi, 400)
+circle = np.vstack([np.cos(angle), np.sin(angle)])
+ellipse = center[:, None] + np.sqrt(2 * stats.f.ppf(0.95, 2, n - 8)) * np.linalg.cholesky(S) @ circle
+half = t * np.sqrt(np.diag(S))
+fig, ax = plt.subplots(figsize=(6.8, 4.4))
+ax.plot(ellipse[0], ellipse[1], color=&quot;#1d4ed8&quot;, linewidth=2, label=&quot;95% region for both&quot;)
+ax.add_patch(plt.Rectangle(center - half, *(2 * half), fill=False, linestyle=&quot;--&quot;, edgecolor=&quot;#c2410c&quot;, label=&quot;two separate 95% intervals&quot;))
+ax.plot(*center, &quot;o&quot;, color=&quot;#1d4ed8&quot;)
+ax.plot(0, 0, &quot;+&quot;, color=&quot;#111827&quot;, markersize=12, markeredgewidth=2, label=&quot;no effect of either&quot;)
+ax.set_xlabel(&quot;displacement: effect of one SD&quot;); ax.set_ylabel(&quot;cylinders: effect of one SD&quot;)
+ax.legend(loc=&quot;lower left&quot;)
+plt.tight_layout()
+plt.show()</code></pre>
+<p class="esa-output-label">
+الناتج
+</p>
+<pre class="esa-output"><code>                      effect     SE  lower  upper
+weight                 1.048  0.084  0.883  1.213
+horsepower             0.376  0.071  0.236  0.517
+displacement          -0.366  0.137 -0.635 -0.096
+cylinders              0.247  0.094  0.062  0.431
+all four up            1.305  0.041  1.224  1.386
+displ. up, cyl. down  -0.612  0.211 -1.027 -0.198
+8 cylinders: mean 6.52, SE 0.057, h0 0.010
+4 cylinders: mean 5.94, SE 0.222, h0 0.153</code></pre>
+<figure class="esa-figure">
+<img src="/images/courses/regression/lesson-3-6-fig1.png" alt="أثرا سعة المحرك والأسطوانات، كل منهما لانحراف معياري واحد. منطقة الثقة 95% للأثرين معًا قطع ناقص ضيق ومائل. وهي تستبعد النقطة التي لا يكون فيها أثر لأي من المتغيرين. وتشكل الفترتان المنفصلتان عند 95% مستطيلًا حولها." loading="lazy" width="1360" height="880">
+<figcaption>
+أثرا سعة المحرك والأسطوانات، كل منهما لانحراف معياري واحد. منطقة الثقة 95% للأثرين معًا قطع ناقص ضيق ومائل. وهي تستبعد النقطة التي لا يكون فيها أثر لأي من المتغيرين.
+</figcaption>
+</figure>
+</details>
+</div>
+<h3 data-number="5.4" id="estimates-lab"><span class="header-section-number">5.4</span> أي التركيبات قابلة للتقدير؟</h3>
+<div class="concept-box" id="esa-colle-lab" data-locale="ar" aria-labelledby="esa-colle-title" style="min-width:0;overflow-wrap:anywhere">
+<p class="esa-box-title" id="esa-colle-title"><strong>مختبر تفاعلي: 1000 دراسة ومتنبئان مترابطان</strong></p>
+<p>الميلان الحقيقيان هما 1 و0.5. ولكلا المتنبئين متوسط 0 وتباين 1. اختر ارتباطهما وانظر كيف تتشتت التقديرات.</p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+<label style="flex:1 1 130px">الارتباط (من <span dir="ltr" style="white-space:nowrap">−0.99</span> إلى 0.99)<input id="esa-colle-r" type="number" min="-0.99" max="0.99" step="any" value="0.9" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">عدد الحالات في الدراسة (من 10 إلى 1000)<input id="esa-colle-n" type="number" min="10" max="1000" step="1" value="50" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">الانحراف المعياري للخطأ (من 0.1 إلى 10)<input id="esa-colle-s" type="number" min="0.1" max="10" step="any" value="2" style="display:block;width:100%;max-width:150px"></label>
+<label style="flex:1 1 130px">البذرة العشوائية<input id="esa-colle-seed" type="number" min="1" max="2147483646" step="1" value="143" style="display:block;width:100%;max-width:150px"></label>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem">
+<button type="button" class="btn btn-outline" id="esa-colle-new">عيّنات جديدة</button>
+<button type="button" class="btn btn-outline" id="esa-colle-reset">إعادة الضبط</button>
+</div>
+<p id="esa-colle-status" role="status" aria-live="polite"></p>
+<div style="max-width:100%;overflow-x:auto" tabindex="0" role="region" aria-label="دقة الميلين ومجموعهما وفرقهما">
+<table style="display:table;min-width:0;white-space:normal;overflow-wrap:normal">
+<caption>دقة أربع كميات</caption>
+<thead><tr><th scope="col">الكمية</th><th scope="col">الحقيقي</th><th scope="col">الانحراف المعياري المضبوط</th><th scope="col">الانحراف المعياري، 1000 دراسة</th><th scope="col">إشارة خاطئة</th></tr></thead>
+<tbody id="esa-colle-table"></tbody>
+</table>
+</div>
+<figure style="margin:0;max-width:460px"><svg id="esa-colle-chart" viewBox="0 0 340 330" role="img" aria-label="الميول المقدَّرة في 300 دراسة متخيَّلة" style="width:100%;height:auto"></svg>
+<figcaption>كل نقطة هي زوج التقديرين من دراسة واحدة (يُعرض 300 من أصل 1000). الدائرة: الميلان الحقيقيان. والخطوط المتقطعة: الميل 0. و«إشارة خاطئة» هو الاحتمال المضبوط لأن تكون إشارة التقدير عكس إشارة القيمة الحقيقية.</figcaption>
+</figure>
+</div>
+<script src="/js/collinear-estimates-lab.js" defer></script>
+<p>في البداية يكون عامل تضخم التباين 5.26. ويأخذ الميل 2 إشارة خاطئة في 22.0% من جميع الدراسات، أما المجموع فلا يكاد يأخذها أبدًا. ودقة المجموع 4.4 أمثال دقة الفرق. اضبط الآن الارتباط على <span dir="ltr" style="white-space:nowrap">−0.9</span>: يتبادل المجموع والفرق مكانيهما. ثم عد إلى 0.9 وارفع عدد الحالات إلى 1000. ما زال عامل تضخم التباين 5.26، لكن الإشارات الخاطئة اختفت تقريبًا.</p>
+<h2 class="esa-lesson-anchor" data-number="6" id="common-misconceptions"><span class="header-section-number">6</span> مفاهيم خاطئة شائعة</h2>
+<div class="example-box esa-callout-caution">
+<p class="esa-box-title">
+<strong>مفاهيم خاطئة</strong>
+</p>
+<ol type="1">
+<li><strong>«التعددية الخطية تخالف افتراضًا.»</strong> — لا تفعل ذلك إلا التعددية التامة. أما القريبة من التامة فتترك التقديرات غير متحيزة والاختبارات صالحة.</li>
+<li><strong>«هي تجعل المعاملات متحيزة.»</strong> — هي تجعلها غير دقيقة. والذي يسبب التحيز هو حذف متنبئ.</li>
+<li><strong>«عامل تضخم أكبر من 10 يعني وجوب حذف المتنبئ.»</strong> — في مثالنا يسهم المتنبئ الذي عامل تضخمه 22.7 في النموذج. والمهم هو الفترة، لا عامل التضخم.</li>
+<li><strong>«لا يوجد ارتباط كبير، إذن لا توجد مشكلة.»</strong> — قد تقترب عدة متنبئات من الارتباط الخطي التام بينما تبدو جميع الأزواج غير ضارة.</li>
+<li><strong>«لا تتأثر التنبؤات أبدًا.»</strong> — يصح هذا للحالات التي تتبع نمط البيانات. وتُظهر السيارة ذات 4 أسطوانات الاستثناء.</li>
+<li><strong>«الإشارة غير المتوقعة تثبت التعددية الخطية.»</strong> — قد تكون الإشارة صحيحة للمقارنة المعدَّلة. وقد يكون السبب أيضًا مصادفة أو متغيرًا مُربِكًا مفقودًا أو نموذجًا خاطئًا.</li>
+</ol>
+</div>
+<h2 class="esa-lesson-anchor" data-number="7" id="key-takeaways"><span class="header-section-number">7</span> أهم النقاط</h2>
+<ul>
+<li>تكسر التعددية الخطية التامة A0. أما القريبة من التامة فلا تكسر أي افتراض، لكنها تترك بعض الأسئلة بلا إجابة تقريبًا.</li>
+<li>التباين في الاتجاه <span class="math inline">\(\mathbf{v}_k\)</span> هو <span class="math inline">\(\sigma^2/\lambda_k\)</span>. والقيم الذاتية الصغيرة تدل على اتجاهات ضعيفة.</li>
+<li>تُظهر عوامل تضخم التباين أي المعاملات تتضرر. وتُظهر مؤشرات الشرط ونسب التباين أي المتنبئات مرتبطة معًا.</li>
+<li>الحدود الفاصلة عُرف لا أكثر. فاحكم على عرض الفترة بالنظر إلى السؤال الذي لديك.</li>
+<li>تظل الآثار المشتركة والاختبارات المشتركة والتنبؤات الواقعة ضمن نمط البيانات دقيقة.</li>
+<li>لا يحسّن حذف <span class="math inline">\(x_2\)</span> ميل <span class="math inline">\(x_1\)</span> إلا إذا كان <span class="math inline">\(|\beta_2|\)</span> أصغر من الانحراف المعياري لتقديره.</li>
+</ul>
+<h2 class="esa-lesson-anchor" data-number="8" id="exercises"><span class="header-section-number">8</span> التمارين</h2>
+<h3 data-number="8.1" id="a-conceptual"><span class="header-section-number">8.1</span> أ. أسئلة مفاهيمية</h3>
+<p><strong>أ.1</strong> (★). لمتنبئ عامل تضخم تباين مقداره 16. بأي عامل يكبر خطؤه المعياري مقارنةً بمتنبئات غير مترابطة؟ وكم مثلًا من الحالات، بالتشتت نفسه وعامل التضخم نفسه، يعوّض ذلك؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>العامل هو <span class="math inline">\(\sqrt{16} = 4\)</span>. وينخفض التباين بالتناسب مع <span class="math inline">\(n\)</span>، فيلزم 16 مثلًا من الحالات.</p>
+</details>
+<p><strong>أ.2</strong> (★). في نموذج فيه متنبئان تزيد قيمتا <em>p</em> كلتاهما على 0.3، لكن اختبار <em>F</em> لهما معًا يعطي <span dir="ltr" style="white-space:nowrap"><em>p</em> &lt; 0.001</span>. كيف يمكن ذلك، وماذا تعرض في التقرير؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>المتنبئان مترابطان بشدة. وتُظهر البيانات أن واحدًا منهما على الأقل مرتبط بالاستجابة، لكنها لا تُظهر أيهما. فاعرض الاختبار المشترك وتركيبة دقيقة، مثل أثر زيادة الاثنين معًا بانحراف معياري واحد. ولا تحذف الاثنين معًا بسبب قيمتي <em>p</em> المفردتين.</p>
+</details>
+<h3 data-number="8.2" id="b-mathematical"><span class="header-section-number">8.2</span> ب. أسئلة رياضية</h3>
+<p><strong>ب.1</strong> (★★). لمتنبئين الارتباط <span class="math inline">\(r &gt; 0\)</span>. أوجد تبايني <span class="math inline">\(\hat\gamma_1 + \hat\gamma_2\)</span> و<span class="math inline">\(\hat\gamma_1 - \hat\gamma_2\)</span>، ونسبة انحرافيهما المعياريين عند <span class="math inline">\(r = 0.95\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>المتجهان الذاتيان هما <span class="math inline">\((1, 1)/\sqrt2\)</span> و<span class="math inline">\((1, -1)/\sqrt2\)</span>، بالقيمتين الذاتيتين <span class="math inline">\(1 + r\)</span> و<span class="math inline">\(1 - r\)</span>. وبحسب النظرية 3.6.1 يكون التباينان <span class="math inline">\(2\sigma^2/(1 + r)\)</span> و<span class="math inline">\(2\sigma^2/(1 - r)\)</span>. ونسبة الانحرافين المعياريين هي <span class="math display">\[\sqrt{\frac{1 + r}{1 - r}} = \sqrt{39} = 6.24.\]</span> وهذه أيضًا أكبر مؤشر شرط.</p>
+</details>
+<p><strong>ب.2</strong> (★★). بيّن أن <span class="math inline">\(\lambda_p \ge 1/\sum_j\mathrm{VIF}_j\)</span>، وأن أكبر عامل تضخم تباين لا يزيد على <span class="math inline">\(1/\lambda_p\)</span>.</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>جميع حدود <span class="math inline">\(\sum_k 1/\lambda_k = \sum_j\mathrm{VIF}_j\)</span> موجبة، فلا يزيد <span class="math inline">\(1/\lambda_p\)</span> على المجموع. وهذه هي العبارة الأولى. وللثانية خذ متجه وحدة لـ <span class="math inline">\(\mathbf{a}\)</span> في النظرية 3.6.1: <span class="math inline">\(\mathrm{VIF}_j = \sum_k v_{jk}^2/\lambda_k\)</span>. ومجموع الأوزان <span class="math inline">\(v_{jk}^2\)</span> هو 1، فهذا متوسط لقيم <span class="math inline">\(1/\lambda_k\)</span>، ولا يمكن أن يتجاوز أكبرها.</p>
+</details>
+<h3 data-number="8.3" id="c-applied"><span class="header-section-number">8.3</span> ج. أسئلة تطبيقية</h3>
+<p><strong>ج.1</strong> (★★). احذف الأسطوانات من نموذج السيارات الكبير وقارن معامل سعة المحرك. ثم ضع السعة لكل أسطوانة مكان سعة المحرك، وقارن عوامل تضخم التباين. عن أي سؤال يجيب كل نموذج؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>من دون الأسطوانات يتغير معامل سعة المحرك من <span dir="ltr" style="white-space:nowrap">−0.349</span> (بخطأ معياري 0.131) إلى <span dir="ltr" style="white-space:nowrap">−0.125</span> (بخطأ معياري 0.100). وينخفض عامل تضخمه من 22.7 إلى 13.0. وهو يصف الآن سيارات لها الوزن نفسه والقدرة نفسها، وقد يختلف عدد أسطواناتها.</p>
+<p>ومع السعة لكل أسطوانة بدلًا من سعة المحرك يكون عامل تضخم هذا المتغير 6.2 وعامل الأسطوانات 6.6. والسؤال الآن عن حجم الأسطوانة الواحدة عند ثبات عددها. وهذا نموذج مختلف وليس نموذجًا مصلَّحًا: فالانحراف المعياري للبواقي يتغير من 0.568 إلى 0.570.</p>
+</details>
+<p><strong>ج.2</strong> (★★). في انحدار على متنبئين، <span class="math inline">\(\hat\beta_2 = 0.6\)</span> بخطأ معياري 0.5. ويحذف زميل <span class="math inline">\(x_2\)</span> لأنه غير دالّ. هل تدعم النظرية 3.6.3 هذا القرار؟</p>
+<details class="esa-solution">
+<summary>
+الحل
+</summary>
+<p>ليس بوضوح. فالنظرية تقارن <span class="math inline">\(|\beta_2|\)</span> الحقيقي بالانحراف المعياري، وهو نحو 0.5. والتقدير 0.6 أكبر قليلًا، فإن دلّ على شيء فعلى إبقاء <span class="math inline">\(x_2\)</span>. لكن فترة تقريبية عند 95% لـ <span class="math inline">\(\beta_2\)</span> تمتد من <span dir="ltr" style="white-space:nowrap">−0.4</span> إلى 1.6. وهي تحتوي على قيم يفيد معها الحذف، وعلى قيم يضر معها كثيرًا. والنتيجة غير الدالّة لا تُظهر أن المعامل صغير.</p>
+</details>
+<h2 class="esa-lesson-anchor" data-number="9" id="references"><span class="header-section-number">9</span> المراجع</h2>
+<ul>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Belsley, D. A. (1984). Demeaning conditioning diagnostics through centering. <em>The American Statistician</em>, 38(2), 73–77.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Belsley, D. A., Kuh, E., &amp; Welsch, R. E. (1980). <em>Regression Diagnostics: Identifying Influential Data and Sources of Collinearity</em>. Wiley.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Fox, J., &amp; Monette, G. (1992). Generalized collinearity diagnostics. <em>Journal of the American Statistical Association</em>, 87(417), 178–183.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">O’Brien, R. M. (2007). A caution regarding rules of thumb for variance inflation factors. <em>Quality &amp; Quantity</em>, 41(5), 673–690.</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Quinlan, R. (1993). <em>Auto MPG</em> [Data set]. UCI Machine Learning Repository. https://doi.org/<wbr>10.24432/C5859H</span></li>
+<li><span dir="ltr" lang="en" style="overflow-wrap:anywhere">Toro-Vizcarrondo, C., &amp; Wallace, T. D. (1968). A test of the mean square error criterion for restrictions in linear regression. <em>Journal of the American Statistical Association</em>, 63(322), 558–572.</span></li>
+</ul>
+
+{% endraw %}
+    <div class="lesson-nav">
+      <a class="btn btn-outline" href="/ar/courses/regression/module-3/correlated-errors/">→ الدرس 3.5: الأخطاء المترابطة</a> <a hreflang="en" class="btn" href="/courses/regression/module-4/selection-criteria/">الدرس 4.1: معايير الاختيار ←</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .esa-course-lesson details{border:1px solid var(--border-strong,#d0d7de);border-radius:9px;padding:.4rem .9rem;margin:1rem 0}
+  .esa-course-lesson details>summary{cursor:pointer;font-weight:700}
+  .esa-course-lesson .esa-code-tabs{margin:1rem 0}
+  .esa-course-lesson .esa-code-tabs details{margin:.4rem 0}
+  .esa-course-lesson pre{max-width:100%}
+  .esa-course-lesson pre.esa-output{border-left:5px solid #0d9488}
+  .esa-course-lesson .esa-output-label{font-size:.85rem;font-weight:700;margin:.6rem 0 .2rem}
+  .esa-course-lesson .esa-figure{margin:1rem 0}
+  .esa-course-lesson .esa-figure img{max-width:100%;height:auto}
+  .esa-course-lesson .esa-figure figcaption{font-size:.9rem}
+  .esa-course-lesson mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  /* MathJax keeps a hidden MathML copy for screen readers; at a line end its width could widen the page on phones. */
+  .esa-course-lesson mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}
+  .esa-course-lesson mjx-container,.esa-course-lesson .esa-long-math{direction:ltr;unicode-bidi:isolate}
+</style>

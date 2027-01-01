@@ -47,7 +47,7 @@ translation_pair: mr-dummy-variables
 <p>يمكننا أن نعرّف:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="ترميز مجموعتي الضبط والمعالجة">
 <table style="display:table;min-width:0;white-space:normal">
-<caption>المتغير الصوري لمجموعة العلاج</caption>
+<caption>المتغير الصوري لمجموعة المعالجة</caption>
 <thead><tr><th scope="col">المجموعة</th><th scope="col">المتغير الصوري</th></tr></thead>
 <tbody>
 <tr><td>الضابطة</td><td>0</td></tr>
